@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Rust
+target/
+**/*.rs.bk
+Cargo.lock.bak
+
+# Native addons
+*.node
+
+# Build output
+dist/
+build/
+.next/
+out/
+
+# Reference clones are local-only (pinned via docs/migration/reference-commits.md)
+/reference/9router/
+/reference/openproxy/
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
