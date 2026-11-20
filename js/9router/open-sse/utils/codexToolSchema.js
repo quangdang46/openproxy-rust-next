@@ -20,61 +20,29 @@
 // on the Codex dispatch path, and only on `pattern` strings that actually
 // contain a property escape. Everything else in the schema (including valid
 // patterns) passes through byte-identical.
+//
+// Ported to Rust: rust/codex-tool-schema. `stats.removed` mutation stays in
+// JS (object identity cannot cross the N-API bridge); the wrapper applies it
+// with the same `++` numeric semantics and strict-mode TypeErrors.
 
-// `\p{...}` / `\P{...}` with an odd number of preceding backslashes — an even
-// count means the backslash itself is escaped, so `\\p{Cc}` is a literal "p".
-const UNICODE_PROPERTY_ESCAPE = /(^|[^\\])(\\\\)*\\[pP]\{/;
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const rustSchema = require("../../../../rust/codex-tool-schema/index.cjs");
 
 export function hasUnicodePropertyEscape(pattern) {
-  return typeof pattern === "string" && UNICODE_PROPERTY_ESCAPE.test(pattern);
-}
-
-// Copy-on-write walk: returns the original reference when nothing changed, so
-// untouched schemas keep object identity and callers can cheaply detect a no-op.
-// `properties` is special-cased because its keys are arbitrary property *names*
-// (which may themselves be "pattern" or "properties") and must never be read as
-// schema keywords; every other key recurses as an ordinary schema node.
-function stripNode(node, stats) {
-  if (Array.isArray(node)) {
-    let changed = false;
-    const next = node.map((item) => {
-      const cleaned = stripNode(item, stats);
-      if (cleaned !== item) changed = true;
-      return cleaned;
-    });
-    return changed ? next : node;
-  }
-  if (!node || typeof node !== "object") return node;
-
-  let changed = false;
-  const next = {};
-  for (const [key, value] of Object.entries(node)) {
-    if (key === "pattern" && hasUnicodePropertyEscape(value)) {
-      stats.removed++;
-      changed = true;
-      continue;
-    }
-    if (key === "properties" && value && typeof value === "object" && !Array.isArray(value)) {
-      let propsChanged = false;
-      const props = {};
-      for (const [propName, propSchema] of Object.entries(value)) {
-        const cleaned = stripNode(propSchema, stats);
-        if (cleaned !== propSchema) propsChanged = true;
-        props[propName] = cleaned;
-      }
-      if (propsChanged) changed = true;
-      next[key] = propsChanged ? props : value;
-      continue;
-    }
-    const cleaned = stripNode(value, stats);
-    if (cleaned !== value) changed = true;
-    next[key] = cleaned;
-  }
-  return changed ? next : node;
+  return rustSchema.hasUnicodePropertyEscape(pattern);
 }
 
 // Remove only the `pattern` constraints Codex's validator rejects.
-// Returns the same reference when the schema is already compatible.
+// Returns an equal-by-value schema; the JS source returned the same reference
+// when nothing changed, but callers assign the result unconditionally.
 export function stripCodexUnsupportedPatterns(schema, stats = { removed: 0 }) {
-  return stripNode(schema, stats);
+  const { schema: out, removed } = rustSchema.stripCodexUnsupportedPatternsCount(schema);
+  if (removed > 0) {
+    // Equivalent to `stats.removed++` × removed: numeric coercion plus the
+    // same strict-mode TypeErrors for null/primitive stats.
+    stats.removed = Number(stats.removed) + removed;
+  }
+  return out;
 }
