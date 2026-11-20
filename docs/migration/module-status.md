@@ -12,6 +12,7 @@ One row per migration PR. Update in the same PR that migrates a module.
 | `open-sse/shared/qoder/encoding.js` (`qoderEncodeBody`) | behavioral-spec — qoder area | local | yes | diff 200/200, gate pass | RUST_PASS |
 | `src/lib/oauth/kiroExternalIdp.js` (4 of 5 exports) | behavioral-spec — oauth area | local | yes | diff 48/48 + manual parity, gate pass | RUST_PASS |
 | `open-sse/shared/qoder/contextTier.js` (4 of 5 exports) | behavioral-spec — qoder area | local | yes | diff 239/239, gate pass | RUST_PASS |
+| `open-sse/shared/qoder/sse.js` (`canonicalizeQoderUsage`) | behavioral-spec — qoder area | local | yes | diff 12/12 + 37-case manual parity, gate pass | RUST_PASS |
 
 Notes:
 
@@ -67,6 +68,17 @@ Notes:
   `undefined`/`null`; the bindings were adjusted to `read_dyn` so the
   `{$undefined:true}` marker survives and `null` still throws where the
   source does.
+- `open-sse/shared/qoder/sse.js`: `canonicalizeQoderUsage` ported.
+  `createQoderSseCoalescer` stays JS (`js_only` — holds a
+  ReadableStream controller, TextEncoder and mutable cursor; its internal
+  call to `canonicalizeQoderUsage` now routes through the Rust export).
+  The port replicates JS `Number()` coercion (radix literals, array join,
+  bool/null/string), `??`-before-`num()` ordering, object/array spread,
+  and `-0` normalization. Recorded fuzz covered only 12 cases, so a
+  37-case manual parity sweep was run (cached_tokens top-level +
+  details duplication, details arrays, reasoning_tokens fallback,
+  non-finite/hex/array coercions — one real bug found and fixed:
+  `out.cached_tokens` was initially missed).
 - Workflow note: `rust-anything gate` verifies the JS source still matches
   the recorded hash, so gate must run BEFORE disabling the JS bodies.
   Integrate into JS only after gate passes.

@@ -11,60 +11,18 @@
  * include_usage-style chunk: `{choices:[{delta:{}, finish_reason}], usage}`.
  */
 
-function num(v) {
-  const n = Number(v);
-  return Number.isFinite(n) ? n : null;
-}
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const rustQoderSse = require("../../../../../rust/qoder-sse/index.cjs");
 
 /**
  * Normalize Qoder/OpenAI usage into the shape stream.js + Claude translation
  * already understand (prompt_tokens + prompt_tokens_details.cached_tokens).
  */
+// Rust port: rust/qoder-sse. The JS body is disabled; Rust errors propagate.
 export function canonicalizeQoderUsage(usage) {
-  if (!usage || typeof usage !== "object" || Array.isArray(usage)) return null;
-
-  const prompt = num(usage.prompt_tokens ?? usage.input_tokens);
-  const completion = num(usage.completion_tokens ?? usage.output_tokens);
-  if (prompt == null && completion == null) return null;
-
-  const details = (usage.prompt_tokens_details && typeof usage.prompt_tokens_details === "object")
-    ? { ...usage.prompt_tokens_details }
-    : {};
-  const cached = num(
-    details.cached_tokens ??
-    usage.cached_tokens ??
-    usage.prompt_cache_hit_tokens ??
-    usage.cache_read_input_tokens,
-  );
-  const cacheCreation = num(
-    details.cache_creation_tokens ??
-    usage.cache_creation_input_tokens,
-  );
-
-  const promptTokens = prompt || 0;
-  const completionTokens = completion || 0;
-  const out = {
-    prompt_tokens: promptTokens,
-    completion_tokens: completionTokens,
-    total_tokens: num(usage.total_tokens) ?? (promptTokens + completionTokens),
-  };
-
-  if (cached != null) {
-    out.cached_tokens = cached;
-    details.cached_tokens = cached;
-  }
-  if (cacheCreation != null) {
-    details.cache_creation_tokens = cacheCreation;
-  }
-  if (Object.keys(details).length) out.prompt_tokens_details = details;
-
-  if (usage.completion_tokens_details && typeof usage.completion_tokens_details === "object") {
-    out.completion_tokens_details = usage.completion_tokens_details;
-  }
-  const reasoning = num(usage.reasoning_tokens ?? usage.completion_tokens_details?.reasoning_tokens);
-  if (reasoning != null) out.reasoning_tokens = reasoning;
-
-  return out;
+  return rustQoderSse.canonicalizeQoderUsage(usage);
 }
 
 function finishReasonOf(parsed) {
