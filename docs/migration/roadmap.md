@@ -19,3 +19,7 @@ early, before complex routing.
 | 10 | OAuth Providers | Pending |
 
 Status values: `Pending` → `In Progress` → `RUST_PASS`.
+
+See also `rust-anything-plan.md` — the machine-generated unit map
+(302 units, port order, readiness scores) produced by
+`rust-anything analyze --whole-app`.
