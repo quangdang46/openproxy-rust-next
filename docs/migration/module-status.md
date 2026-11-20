@@ -13,6 +13,7 @@ One row per migration PR. Update in the same PR that migrates a module.
 | `src/lib/oauth/kiroExternalIdp.js` (4 of 5 exports) | behavioral-spec — oauth area | local | yes | diff 48/48 + manual parity, gate pass | RUST_PASS |
 | `open-sse/shared/qoder/contextTier.js` (4 of 5 exports) | behavioral-spec — qoder area | local | yes | diff 239/239, gate pass | RUST_PASS |
 | `open-sse/shared/qoder/sse.js` (`canonicalizeQoderUsage`) | behavioral-spec — qoder area | local | yes | diff 12/12 + 37-case manual parity, gate pass | RUST_PASS |
+| `open-sse/shared/qoder/constants.js` (13 function exports) | behavioral-spec — qoder area | local | yes | diff 248/248 + 44-case manual parity, gate pass | RUST_PASS |
 
 Notes:
 
@@ -79,6 +80,17 @@ Notes:
   details duplication, details arrays, reasoning_tokens fallback,
   non-finite/hex/array coercions — one real bug found and fixed:
   `out.cached_tokens` was initially missed).
+- `open-sse/shared/qoder/constants.js`: all 13 function exports ported
+  (region bases/URL builders, `qoderInferenceBase`,
+  `getQoderStaticModelConfig`); all `QODER_*` data constants stay JS.
+  The port replicates JS `ToPropertyKey` coercion on object lookups
+  (`["cn"]` → `"cn"`, `{}` → `"[object Object]"`) and `Object.prototype`
+  member hits (`"__proto__"`, `"constructor"`, `"toString"`, …): URL
+  builders yield `"undefined/…"` strings or `undefined` exactly like the
+  source, and `qoderInferenceBase` reproduces the V8 TypeError when a
+  truthy non-string `accessToken` reaches `.startsWith`. Documented gap:
+  `qoderRegionBases("constructor"|"toString"|…)` returns a JS function in
+  the source — unrepresentable over JSON — approximated as `{}`.
 - Workflow note: `rust-anything gate` verifies the JS source still matches
   the recorded hash, so gate must run BEFORE disabling the JS bodies.
   Integrate into JS only after gate passes.

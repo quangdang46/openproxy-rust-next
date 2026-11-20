@@ -14,6 +14,11 @@
  * QODER_* constants below keep the intl defaults for backward compatibility.
  */
 
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const rustQoderConstants = require("../../../../../rust/qoder-constants/index.cjs");
+
 export const QODER_REGION_INTL = "intl";
 export const QODER_REGION_CN = "cn";
 
@@ -39,13 +44,15 @@ const QODER_REGION_BASES = {
 };
 
 /** Base URL set for a region; unknown regions fall back to intl. */
+// Rust port: rust/qoder-constants. The JS body is disabled; Rust errors propagate.
 export function qoderRegionBases(region) {
-  return QODER_REGION_BASES[region] || QODER_REGION_BASES[QODER_REGION_INTL];
+  return rustQoderConstants.qoderRegionBases(region);
 }
 
 /** Region for a provider id — "cn" for qoder-cn, "intl" otherwise. */
+// Rust port: rust/qoder-constants. The JS body is disabled; Rust errors propagate.
 export function qoderRegionOf(providerId) {
-  return providerId === "qoder-cn" ? QODER_REGION_CN : QODER_REGION_INTL;
+  return rustQoderConstants.qoderRegionOf(providerId);
 }
 
 export const QODER_OPENAPI_BASE = QODER_REGION_BASES[QODER_REGION_INTL].openApi;
@@ -58,26 +65,33 @@ export const QODER_CHAT_BASE_ALT = QODER_REGION_BASES[QODER_REGION_INTL].chatAlt
 export const QODER_LOGIN_URL = QODER_REGION_BASES[QODER_REGION_INTL].login;
 
 // Device flow endpoints (region-aware variants; these are the intl defaults)
+// Rust port: rust/qoder-constants. The JS body is disabled; Rust errors propagate.
 export function qoderOpenApiBase(region) {
-  return qoderRegionBases(region).openApi;
+  return rustQoderConstants.qoderOpenApiBase(region);
 }
+// Rust port: rust/qoder-constants. The JS body is disabled; Rust errors propagate.
 export function qoderDeviceTokenUrl(region) {
-  return `${qoderOpenApiBase(region)}/api/v1/deviceToken/poll`;
+  return rustQoderConstants.qoderDeviceTokenUrl(region);
 }
+// Rust port: rust/qoder-constants. The JS body is disabled; Rust errors propagate.
 export function qoderUserInfoUrl(region) {
-  return `${qoderOpenApiBase(region)}/api/v1/userinfo`;
+  return rustQoderConstants.qoderUserInfoUrl(region);
 }
+// Rust port: rust/qoder-constants. The JS body is disabled; Rust errors propagate.
 export function qoderQuotaUsageUrl(region) {
-  return `${qoderOpenApiBase(region)}/api/v2/quota/usage`;
+  return rustQoderConstants.qoderQuotaUsageUrl(region);
 }
+// Rust port: rust/qoder-constants. The JS body is disabled; Rust errors propagate.
 export function qoderRefreshTokenUrl(region) {
-  return `${qoderRegionBases(region).center}/algo/api/v3/user/refresh_token`;
+  return rustQoderConstants.qoderRefreshTokenUrl(region);
 }
+// Rust port: rust/qoder-constants. The JS body is disabled; Rust errors propagate.
 export function qoderLoginUrl(region) {
-  return qoderRegionBases(region).login;
+  return rustQoderConstants.qoderLoginUrl(region);
 }
+// Rust port: rust/qoder-constants. The JS body is disabled; Rust errors propagate.
 export function qoderWebsiteUrl(region) {
-  return qoderRegionBases(region).website;
+  return rustQoderConstants.qoderWebsiteUrl(region);
 }
 
 export const QODER_DEVICE_TOKEN_URL = qoderDeviceTokenUrl(QODER_REGION_INTL);
@@ -88,8 +102,9 @@ export const QODER_REFRESH_TOKEN_URL = qoderRefreshTokenUrl(QODER_REGION_INTL);
 // PAT (Personal Access Token, pt-...) → short-lived job token (jt-...) exchange.
 // PATs cannot sign COSY requests directly — they must be exchanged first.
 // This endpoint is NOT COSY-signed (plain JSON POST).
+// Rust port: rust/qoder-constants. The JS body is disabled; Rust errors propagate.
 export function qoderJobTokenExchangeUrl(region) {
-  return `${qoderOpenApiBase(region)}/api/v1/jobToken/exchange`;
+  return rustQoderConstants.qoderJobTokenExchangeUrl(region);
 }
 export const QODER_JOB_TOKEN_EXCHANGE_URL = qoderJobTokenExchangeUrl(QODER_REGION_INTL);
 
@@ -97,8 +112,9 @@ export const QODER_JOB_TOKEN_EXCHANGE_URL = qoderJobTokenExchangeUrl(QODER_REGIO
 export const QODER_CHAT_SIG_PATH = "/api/v2/service/pro/sse/agent_chat_generation";
 export const QODER_CHAT_URL = `${QODER_CHAT_BASE}/algo${QODER_CHAT_SIG_PATH}?FetchKeys=llm_model_result&AgentId=agent_common`;
 export const QODER_CHAT_URL_ENCODED = `${QODER_CHAT_URL}&Encode=1`;
+// Rust port: rust/qoder-constants. The JS body is disabled; Rust errors propagate.
 export function qoderModelListUrl(region) {
-  return `${qoderRegionBases(region).chat}/algo/api/v2/model/list`;
+  return rustQoderConstants.qoderModelListUrl(region);
 }
 export const QODER_MODEL_LIST_URL = qoderModelListUrl(QODER_REGION_INTL);
 // Official qodercli uploads images here (COSY-signed PUT multipart, field "file")
@@ -123,18 +139,9 @@ export const QODER_CONTEXT_TIER_MODES = Object.freeze({ AUTO: "auto", MAX: "max"
  * "Login expired" (403). Device tokens (dt-...) stay on api3. PATs (pt-...)
  * are exchanged for jt- before this is consulted.
  */
-export function qoderInferenceBase(credentials, region = QODER_REGION_INTL) {
-  // CN serves every token kind from the single gateway host.
-  if (region === QODER_REGION_CN) return QODER_REGION_BASES[QODER_REGION_CN].chat;
-  const raw = credentials?.apiKey || credentials?.accessToken;
-  if (
-    typeof raw === "string" &&
-    !raw.startsWith("pt-") &&
-    (raw.startsWith("jt-") || (credentials?.accessToken || "").startsWith("jt-"))
-  ) {
-    return QODER_CHAT_BASE_ALT;
-  }
-  return QODER_CHAT_BASE;
+// Rust port: rust/qoder-constants. The JS body is disabled; Rust errors propagate.
+export function qoderInferenceBase(credentials, region) {
+  return rustQoderConstants.qoderInferenceBase(credentials, region);
 }
 
 // COSY header constants. These are not arbitrary — the upstream signature
@@ -224,9 +231,9 @@ export const QODER_STATIC_MODEL_CONFIGS = Object.freeze({
  * block for it (so genuinely unknown keys still fail loudly). Returns a fresh
  * copy — callers may mutate `key` while aligning the alias path.
  */
+// Rust port: rust/qoder-constants. The JS body is disabled; Rust errors propagate.
 export function getQoderStaticModelConfig(key) {
-  const cfg = QODER_STATIC_MODEL_CONFIGS[key];
-  return cfg ? { ...cfg, key } : null;
+  return rustQoderConstants.getQoderStaticModelConfig(key);
 }
 
 // RSA public key for COSY encryption (extracted from Qoder IDE v0.9).

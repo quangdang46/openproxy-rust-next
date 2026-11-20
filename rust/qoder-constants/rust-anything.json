@@ -1,0 +1,252 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "open-sse/shared/qoder/constants.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "qoder-constants-rs",
+  "exports": [
+    {
+      "name": "qoderRegionBases",
+      "file": "open-sse/shared/qoder/constants.js",
+      "line": 42,
+      "params": [
+        {
+          "name": "region",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "qoderRegionOf",
+      "file": "open-sse/shared/qoder/constants.js",
+      "line": 47,
+      "params": [
+        {
+          "name": "providerId",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "qoderOpenApiBase",
+      "file": "open-sse/shared/qoder/constants.js",
+      "line": 61,
+      "params": [
+        {
+          "name": "region",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "qoderDeviceTokenUrl",
+      "file": "open-sse/shared/qoder/constants.js",
+      "line": 64,
+      "params": [
+        {
+          "name": "region",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "qoderUserInfoUrl",
+      "file": "open-sse/shared/qoder/constants.js",
+      "line": 67,
+      "params": [
+        {
+          "name": "region",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "qoderQuotaUsageUrl",
+      "file": "open-sse/shared/qoder/constants.js",
+      "line": 70,
+      "params": [
+        {
+          "name": "region",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "qoderRefreshTokenUrl",
+      "file": "open-sse/shared/qoder/constants.js",
+      "line": 73,
+      "params": [
+        {
+          "name": "region",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "qoderLoginUrl",
+      "file": "open-sse/shared/qoder/constants.js",
+      "line": 76,
+      "params": [
+        {
+          "name": "region",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "qoderWebsiteUrl",
+      "file": "open-sse/shared/qoder/constants.js",
+      "line": 79,
+      "params": [
+        {
+          "name": "region",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "qoderJobTokenExchangeUrl",
+      "file": "open-sse/shared/qoder/constants.js",
+      "line": 91,
+      "params": [
+        {
+          "name": "region",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "qoderModelListUrl",
+      "file": "open-sse/shared/qoder/constants.js",
+      "line": 100,
+      "params": [
+        {
+          "name": "region",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "qoderInferenceBase",
+      "file": "open-sse/shared/qoder/constants.js",
+      "line": 126,
+      "params": [
+        {
+          "name": "credentials",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "region",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getQoderStaticModelConfig",
+      "file": "open-sse/shared/qoder/constants.js",
+      "line": 227,
+      "params": [
+        {
+          "name": "key",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}
