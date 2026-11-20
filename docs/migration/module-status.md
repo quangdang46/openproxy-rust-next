@@ -8,6 +8,7 @@ One row per migration PR. Update in the same PR that migrates a module.
 | `src/lib/modelCatalog/` (`build`) | behavioral-spec/04-core-engine (model-resolution area) | local | yes | diff 88/88, gate pass | RUST_PASS |
 | `src/sse/utils/` (`fmtThink`, `maskKey`) | behavioral-spec/04-core-engine | local | yes | diff 24/24, gate pass | RUST_PASS |
 | `open-sse/providers/models/` (all 13 exports) | behavioral-spec/04-core-engine | local | yes | diff 156/156, gate pass | RUST_PASS |
+| `src/lib/oauth/providerHelpers.js` (5 of 6 exports) | behavioral-spec — oauth area | local | yes | diff 136/136, gate pass | RUST_PASS |
 
 Notes:
 
@@ -31,6 +32,12 @@ Notes:
   family descriptor whose `match` field is a JS RegExp; the Rust port emits
   `{}` for it (RegExp has no JSON-serializable state) — verified consumers
   only read `supportedFormats`/`targetFormat`.
+- `src/lib/oauth/providerHelpers.js`: ported `validateXaiOAuthEndpoint`,
+  `decodeXaiIdTokenEmail`, `decodeJwtPayload`, `extractEmailFromAccessToken`,
+  `extractCodexAccountInfo`. `fetchKiroProfileArn` stays JS (`js_only` —
+  live HTTPS fetch to AWS). JWT/base64url decoding replicates Node's
+  lenient `Buffer.from(.., "base64")`; `undefined` results use the
+  `{$undefined:true}` wire marker, unwrapped by `index.cjs`.
 - Workflow note: `rust-anything gate` verifies the JS source still matches
   the recorded hash, so gate must run BEFORE disabling the JS bodies.
   Integrate into JS only after gate passes.

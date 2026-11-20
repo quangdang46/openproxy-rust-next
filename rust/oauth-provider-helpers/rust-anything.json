@@ -1,0 +1,115 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "src/lib/oauth/providerHelpers.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "providerhelpers-rs",
+  "exports": [
+    {
+      "name": "extractCodexAccountInfo",
+      "file": "src/lib/oauth/providerHelpers.js",
+      "line": 73,
+      "params": [
+        {
+          "name": "idToken",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "validateXaiOAuthEndpoint",
+      "file": "src/lib/oauth/providerHelpers.js",
+      "line": 3,
+      "params": [
+        {
+          "name": "rawUrl",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "field",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "decodeXaiIdTokenEmail",
+      "file": "src/lib/oauth/providerHelpers.js",
+      "line": 18,
+      "params": [
+        {
+          "name": "idToken",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "decodeJwtPayload",
+      "file": "src/lib/oauth/providerHelpers.js",
+      "line": 33,
+      "params": [
+        {
+          "name": "jwt",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "extractEmailFromAccessToken",
+      "file": "src/lib/oauth/providerHelpers.js",
+      "line": 47,
+      "params": [
+        {
+          "name": "accessToken",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "fetchKiroProfileArn",
+      "file": "src/lib/oauth/providerHelpers.js",
+      "line": 53,
+      "reason": "network fetch to AWS, needs HTTP runtime"
+    }
+  ]
+}
