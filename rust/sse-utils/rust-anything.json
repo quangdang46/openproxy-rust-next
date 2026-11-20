@@ -1,0 +1,115 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "src/sse/utils/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "utils-rs",
+  "exports": [
+    {
+      "name": "fmtThink",
+      "file": "src/sse/utils/logger.js",
+      "line": 47,
+      "params": [
+        {
+          "name": "intent",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "maskKey",
+      "file": "src/sse/utils/logger.js",
+      "line": 114,
+      "params": [
+        {
+          "name": "key",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "nextTag",
+      "file": "src/sse/utils/logger.js",
+      "line": 21,
+      "reason": "module-level mutable cursor"
+    },
+    {
+      "name": "tagForSession",
+      "file": "src/sse/utils/logger.js",
+      "line": 28,
+      "reason": "calls nextTag, module state"
+    },
+    {
+      "name": "line",
+      "file": "src/sse/utils/logger.js",
+      "line": 36,
+      "reason": "console side effect"
+    },
+    {
+      "name": "errorLine",
+      "file": "src/sse/utils/logger.js",
+      "line": 42,
+      "reason": "console side effect"
+    },
+    {
+      "name": "debug",
+      "file": "src/sse/utils/logger.js",
+      "line": 69,
+      "reason": "console side effect"
+    },
+    {
+      "name": "info",
+      "file": "src/sse/utils/logger.js",
+      "line": 76,
+      "reason": "console side effect"
+    },
+    {
+      "name": "warn",
+      "file": "src/sse/utils/logger.js",
+      "line": 83,
+      "reason": "console side effect"
+    },
+    {
+      "name": "error",
+      "file": "src/sse/utils/logger.js",
+      "line": 90,
+      "reason": "console side effect"
+    },
+    {
+      "name": "request",
+      "file": "src/sse/utils/logger.js",
+      "line": 97,
+      "reason": "console side effect"
+    },
+    {
+      "name": "response",
+      "file": "src/sse/utils/logger.js",
+      "line": 102,
+      "reason": "console side effect"
+    },
+    {
+      "name": "stream",
+      "file": "src/sse/utils/logger.js",
+      "line": 108,
+      "reason": "console side effect"
+    }
+  ]
+}

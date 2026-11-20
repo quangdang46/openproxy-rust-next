@@ -38,3 +38,12 @@
   same `paths` (`@/*`, `open-sse*`) so `record` resolves aliases.
 - TypeScript is not a project dependency, so Next.js ignores it.
 - Status: accepted (verified: record resolves `@/shared/...` correctly).
+
+## ADR-0005: rust-anything build/gate need absolute crate paths on Windows
+
+- `rust-anything build rust/<crate>` and `rust-anything gate rust/<crate>`
+  fail with "manifest path does not exist" when given a relative path on
+  Windows; passing the absolute crate directory works.
+- Workaround: always pass the absolute path (e.g.
+  `rust-anything gate "C:/.../rust/<crate>"`).
+- Status: accepted (verified on `rust/sse-utils`).

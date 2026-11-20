@@ -1,5 +1,10 @@
 // Logger utility for cloud
 
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const rustSseUtils = require("../../../../../rust/sse-utils/index.cjs");
+
 const LOG_LEVELS = {
   DEBUG: 0,
   INFO: 1,
@@ -44,16 +49,10 @@ export function errorLine(tag, symbol, message) {
 }
 
 // Format thinking intent for the request line ("high(10k)" / "off" / "auto")
+// Rust port: rust/sse-utils (`src/sse/utils/` unit). The JS body is disabled;
+// Rust errors propagate.
 export function fmtThink(intent) {
-  if (!intent || !intent.mode) return null;
-  if (intent.mode === "none") return "off";
-  if (intent.mode === "auto") return "auto";
-  if (intent.mode === "budget") {
-    const k = intent.budget >= 1000 ? `${Math.round(intent.budget / 1000)}k` : `${intent.budget}`;
-    return k;
-  }
-  if (intent.mode === "level") return intent.level;
-  return null;
+  return rustSseUtils.fmtThink(intent);
 }
 
 function formatData(data) {
@@ -111,7 +110,8 @@ export function stream(event, data) {
 }
 
 // Mask sensitive data
+// Rust port: rust/sse-utils (`src/sse/utils/` unit). The JS body is disabled;
+// Rust errors propagate.
 export function maskKey(key) {
-  if (!key || key.length < 8) return "***";
-  return `${key.slice(0, 4)}...${key.slice(-4)}`;
+  return rustSseUtils.maskKey(key);
 }
