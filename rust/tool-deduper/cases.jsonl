@@ -1,0 +1,233 @@
+{"fn":"dedupeTools","args":[["a",1],{"model":"hello world","messages":null}],"ok":{"tools":["a",1],"stripped":[]}}
+{"fn":"dedupeTools","args":["x",{"clientTool":null,"model":null,"messages":{"a":{"b":"c"}}}],"ok":{"tools":"x","stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":"b"},{"clientTool":null,"model":null}],"ok":{"tools":{"a":"b"},"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":"b"},{"messages":[]}],"ok":{"tools":{"a":"b"},"stripped":[]}}
+{"fn":"dedupeTools","args":[true,{"messages":null}],"ok":{"tools":true,"stripped":[]}}
+{"fn":"dedupeTools","args":[["a",1],{"clientTool":"Hello World","model":null}],"ok":{"tools":["a",1],"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":{"b":"c"}},true],"ok":{"tools":{"a":{"b":"c"}},"stripped":[]}}
+{"fn":"dedupeTools","args":[0,{"clientTool":"trailing."}],"ok":{"tools":0,"stripped":[]}}
+{"fn":"dedupeTools","args":[["a",1],{"$undefined":true}],"ok":{"tools":["a",1],"stripped":[]}}
+{"fn":"dedupeTools","args":["x",{"clientTool":null,"model":null,"messages":null}],"ok":{"tools":"x","stripped":[]}}
+{"fn":"dedupeTools","args":[["a",1]],"ok":{"tools":["a",1],"stripped":[]}}
+{"fn":"dedupeTools","args":[{},{"clientTool":"key_name-1","messages":0}],"ok":{"tools":{},"stripped":[]}}
+{"fn":"dedupeTools","args":["x",{"clientTool":"trailing.","model":null,"messages":null}],"ok":{"tools":"x","stripped":[]}}
+{"fn":"dedupeTools","args":[0,{"$undefined":true}],"ok":{"tools":0,"stripped":[]}}
+{"fn":"dedupeTools","args":[[],{"clientTool":null,"model":"ΣΊΣΥΦΟΣ"}],"ok":{"tools":[],"stripped":[]}}
+{"fn":"dedupeTools","args":[null,{"$undefined":true}],"ok":{"tools":null,"stripped":[]}}
+{"fn":"dedupeTools","args":[null,{"clientTool":"a..b"}],"ok":{"tools":null,"stripped":[]}}
+{"fn":"dedupeTools","args":[[],{"model":"helloé","messages":true}],"ok":{"tools":[],"stripped":[]}}
+{"fn":"dedupeTools","args":["x",{"clientTool":null,"model":"ab","messages":null}],"ok":{"tools":"x","stripped":[]}}
+{"fn":"dedupeTools","args":[null,{"clientTool":"a.b.c{name} has {count} items","model":null,"messages":null}],"ok":{"tools":null,"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":"b"},null],"ok":{"tools":{"a":"b"},"stripped":[]}}
+{"fn":"dedupeTools","args":[["a",1],{"clientTool":null,"model":"İstanbul","messages":null}],"ok":{"tools":["a",1],"stripped":[]}}
+{"fn":"dedupeTools","args":[["a",1],{"clientTool":null,"model":"straße","messages":null}],"ok":{"tools":["a",1],"stripped":[]}}
+{"fn":"dedupeTools","args":["x",{"clientTool":"hello","messages":null}],"ok":{"tools":"x","stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":{"b":"c"}},{"clientTool":null,"model":"","messages":0}],"ok":{"tools":{"a":{"b":"c"}},"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":{"b":"c"}},{"clientTool":null,"model":"hello","messages":null}],"ok":{"tools":{"a":{"b":"c"}},"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":{"b":"c"}},{"clientTool":null,"messages":true}],"ok":{"tools":{"a":{"b":"c"}},"stripped":[]}}
+{"fn":"dedupeTools","args":[{},0],"ok":{"tools":{},"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":"b"},{"clientTool":null,"model":"","messages":["a",1]}],"ok":{"tools":{"a":"b"},"stripped":[]}}
+{"fn":"dedupeTools","args":[true],"ok":{"tools":true,"stripped":[]}}
+{"fn":"dedupeTools","args":[[],{"a":{"b":"c"}}],"ok":{"tools":[],"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":"b"},{}],"ok":{"tools":{"a":"b"},"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":{"b":"c"}},{"model":".leading😀"}],"ok":{"tools":{"a":{"b":"c"}},"stripped":[]}}
+{"fn":"dedupeTools","args":[[],{"model":"éabc","messages":null}],"ok":{"tools":[],"stripped":[]}}
+{"fn":"dedupeTools","args":[{},{"clientTool":"emoji 👍🏽 mix","model":"HELLO","messages":["a",1]}],"ok":{"tools":{},"stripped":[]}}
+{"fn":"dedupeTools","args":[true,{"clientTool":null,"model":"a","messages":null}],"ok":{"tools":true,"stripped":[]}}
+{"fn":"dedupeTools","args":[[],{"clientTool":"src/a/b.ts","model":"  padded  "}],"ok":{"tools":[],"stripped":[]}}
+{"fn":"dedupeTools","args":[true,{"clientTool":null,"model":"😀"}],"ok":{"tools":true,"stripped":[]}}
+{"fn":"dedupeTools","args":[null,{"clientTool":null,"model":null,"messages":"x"}],"ok":{"tools":null,"stripped":[]}}
+{"fn":"dedupeTools","args":[[],{"clientTool":null,"model":"İstanbulab","messages":null}],"ok":{"tools":[],"stripped":[]}}
+{"fn":"dedupeTools","args":[0,{"a":"b"}],"ok":{"tools":0,"stripped":[]}}
+{"fn":"dedupeTools","args":[true,{"clientTool":null,"messages":null}],"ok":{"tools":true,"stripped":[]}}
+{"fn":"dedupeTools","args":[true,{"clientTool":null,"model":null,"messages":null}],"ok":{"tools":true,"stripped":[]}}
+{"fn":"dedupeTools","args":[0,{"clientTool":"a😀b😀c","model":null,"messages":null}],"ok":{"tools":0,"stripped":[]}}
+{"fn":"dedupeTools","args":[true,{"model":null,"messages":null}],"ok":{"tools":true,"stripped":[]}}
+{"fn":"dedupeTools","args":[0,{"clientTool":"ns:key.path","model":"","messages":[]}],"ok":{"tools":0,"stripped":[]}}
+{"fn":"dedupeTools","args":[0,{"clientTool":"{name} has {count} items","model":null,"messages":{}}],"ok":{"tools":0,"stripped":[]}}
+{"fn":"dedupeTools","args":[[],{"clientTool":"  padded  ","model":"straße","messages":null}],"ok":{"tools":[],"stripped":[]}}
+{"fn":"dedupeTools","args":[0],"ok":{"tools":0,"stripped":[]}}
+{"fn":"dedupeTools","args":["x",{"clientTool":null,"model":null,"messages":[]}],"ok":{"tools":"x","stripped":[]}}
+{"fn":"dedupeTools","args":[0,{"model":"HELLO","messages":0}],"ok":{"tools":0,"stripped":[]}}
+{"fn":"dedupeTools","args":[{},{"model":null,"messages":null}],"ok":{"tools":{},"stripped":[]}}
+{"fn":"dedupeTools","args":[[],{"model":null,"messages":null}],"ok":{"tools":[],"stripped":[]}}
+{"fn":"dedupeTools","args":[[],{"clientTool":null,"messages":{}}],"ok":{"tools":[],"stripped":[]}}
+{"fn":"dedupeTools","args":[[],{"clientTool":null,"model":null,"messages":null}],"ok":{"tools":[],"stripped":[]}}
+{"fn":"dedupeTools","args":[[],["a",1]],"ok":{"tools":[],"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":"b"},{"clientTool":"😀","messages":0}],"ok":{"tools":{"a":"b"},"stripped":[]}}
+{"fn":"dedupeTools","args":[[],{"clientTool":null,"messages":null}],"ok":{"tools":[],"stripped":[]}}
+{"fn":"dedupeTools","args":[0,{"messages":null}],"ok":{"tools":0,"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":"b"}],"ok":{"tools":{"a":"b"},"stripped":[]}}
+{"fn":"dedupeTools","args":[[],{"clientTool":"src/a/b.tsns:key.path","model":".leading","messages":null}],"ok":{"tools":[],"stripped":[]}}
+{"fn":"dedupeTools","args":[[]],"ok":{"tools":[],"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":{"b":"c"}},{"clientTool":"😀","messages":0}],"ok":{"tools":{"a":{"b":"c"}},"stripped":[]}}
+{"fn":"dedupeTools","args":[0,{"clientTool":"straße","model":".leading"}],"ok":{"tools":0,"stripped":[]}}
+{"fn":"dedupeTools","args":[{},{"clientTool":"a","messages":{"a":"b"}}],"ok":{"tools":{},"stripped":[]}}
+{"fn":"dedupeTools","args":[{},{"clientTool":"İstanbul","model":"src/a/b.ts","messages":null}],"ok":{"tools":{},"stripped":[]}}
+{"fn":"dedupeTools","args":[{},{"a":{"b":"c"}}],"ok":{"tools":{},"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":"b"},{"clientTool":"a..b"}],"ok":{"tools":{"a":"b"},"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":"b"},{"clientTool":null,"model":"HELLO","messages":["a",1]}],"ok":{"tools":{"a":"b"},"stripped":[]}}
+{"fn":"dedupeTools","args":[0,{"clientTool":null,"model":"HELLO","messages":"x"}],"ok":{"tools":0,"stripped":[]}}
+{"fn":"dedupeTools","args":[{},{"$undefined":true}],"ok":{"tools":{},"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":"b"},{"model":"﻿bom"}],"ok":{"tools":{"a":"b"},"stripped":[]}}
+{"fn":"dedupeTools","args":[true,{"clientTool":null,"model":".leadingsrc/a/b.ts","messages":null}],"ok":{"tools":true,"stripped":[]}}
+{"fn":"dedupeTools","args":[null,{"clientTool":"HELLO","model":null,"messages":null}],"ok":{"tools":null,"stripped":[]}}
+{"fn":"dedupeTools","args":[0,[]],"ok":{"tools":0,"stripped":[]}}
+{"fn":"dedupeTools","args":["x",0],"ok":{"tools":"x","stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":{"b":"c"}},{"model":"src/a/b.ts","messages":null}],"ok":{"tools":{"a":{"b":"c"}},"stripped":[]}}
+{"fn":"dedupeTools","args":[true,{"clientTool":"a..b","model":null}],"ok":{"tools":true,"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":{"b":"c"}},{"model":"a.b.c","messages":null}],"ok":{"tools":{"a":{"b":"c"}},"stripped":[]}}
+{"fn":"dedupeTools","args":[0,true],"ok":{"tools":0,"stripped":[]}}
+{"fn":"dedupeTools","args":[["a",1],{"clientTool":"é","model":"﻿bom"}],"ok":{"tools":["a",1],"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":{"b":"c"}},{"messages":null}],"ok":{"tools":{"a":{"b":"c"}},"stripped":[]}}
+{"fn":"dedupeTools","args":[["a",1],{"model":null,"messages":null}],"ok":{"tools":["a",1],"stripped":[]}}
+{"fn":"dedupeTools","args":[null,{"clientTool":"ünïcödé","model":"﻿bom","messages":null}],"ok":{"tools":null,"stripped":[]}}
+{"fn":"dedupeTools","args":["x",{"clientTool":null,"model":"tab\tseparated","messages":null}],"ok":{"tools":"x","stripped":[]}}
+{"fn":"dedupeTools","args":["x",{"$undefined":true}],"ok":{"tools":"x","stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":"b"},{"clientTool":":","model":"ab","messages":null}],"ok":{"tools":{"a":"b"},"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":{"b":"c"}},{"$undefined":true}],"ok":{"tools":{"a":{"b":"c"}},"stripped":[]}}
+{"fn":"dedupeTools","args":[{},{"clientTool":null,"messages":[]}],"ok":{"tools":{},"stripped":[]}}
+{"fn":"dedupeTools","args":[["a",1],{"model":null,"messages":0}],"ok":{"tools":["a",1],"stripped":[]}}
+{"fn":"dedupeTools","args":["x"],"ok":{"tools":"x","stripped":[]}}
+{"fn":"dedupeTools","args":[{},{"model":".leading","messages":null}],"ok":{"tools":{},"stripped":[]}}
+{"fn":"dedupeTools","args":[{},{"a":"b"}],"ok":{"tools":{},"stripped":[]}}
+{"fn":"dedupeTools","args":[null,{"clientTool":"  padded  ","model":null,"messages":0}],"ok":{"tools":null,"stripped":[]}}
+{"fn":"dedupeTools","args":["x",{"messages":["a",1]}],"ok":{"tools":"x","stripped":[]}}
+{"fn":"dedupeTools","args":[[],{"clientTool":null,"model":null,"messages":"x"}],"ok":{"tools":[],"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":{"b":"c"}},{"clientTool":"aa","model":null,"messages":{"a":{"b":"c"}}}],"ok":{"tools":{"a":{"b":"c"}},"stripped":[]}}
+{"fn":"dedupeTools","args":[0,{"clientTool":":","model":null,"messages":{"a":{"b":"c"}}}],"ok":{"tools":0,"stripped":[]}}
+{"fn":"dedupeTools","args":[true,{"clientTool":null,"model":"","messages":null}],"ok":{"tools":true,"stripped":[]}}
+{"fn":"dedupeTools","args":[null,{"clientTool":null,"model":"trailing.","messages":null}],"ok":{"tools":null,"stripped":[]}}
+{"fn":"dedupeTools","args":[null,{"clientTool":"line1\nline2HELLO","model":null,"messages":[]}],"ok":{"tools":null,"stripped":[]}}
+{"fn":"dedupeTools","args":[0,"x"],"ok":{"tools":0,"stripped":[]}}
+{"fn":"dedupeTools","args":[0,{"clientTool":null,"model":null,"messages":null}],"ok":{"tools":0,"stripped":[]}}
+{"fn":"dedupeTools","args":["x",{"clientTool":null,"messages":0}],"ok":{"tools":"x","stripped":[]}}
+{"fn":"dedupeTools","args":[["a",1],null],"error":"Cannot read properties of null (reading 'clientTool')"}
+{"fn":"dedupeTools","args":[null,{"a":"b"}],"ok":{"tools":null,"stripped":[]}}
+{"fn":"dedupeTools","args":[true,{"clientTool":null,"model":"ns:key.path","messages":["a",1]}],"ok":{"tools":true,"stripped":[]}}
+{"fn":"dedupeTools","args":[null,{"clientTool":null}],"ok":{"tools":null,"stripped":[]}}
+{"fn":"dedupeTools","args":[null],"ok":{"tools":null,"stripped":[]}}
+{"fn":"dedupeTools","args":[true,{"clientTool":"abc","model":null,"messages":{"a":{"b":"c"}}}],"ok":{"tools":true,"stripped":[]}}
+{"fn":"dedupeTools","args":[null,"x"],"ok":{"tools":null,"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":{"b":"c"}},{"clientTool":"  padded  ","model":":","messages":{"a":{"b":"c"}}}],"ok":{"tools":{"a":{"b":"c"}},"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":{"b":"c"}},{"clientTool":null,"model":"Hello World","messages":null}],"ok":{"tools":{"a":{"b":"c"}},"stripped":[]}}
+{"fn":"dedupeTools","args":[0,{"model":"hello","messages":null}],"ok":{"tools":0,"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":{"b":"c"}},{"clientTool":null,"model":"ns:key.path"}],"ok":{"tools":{"a":{"b":"c"}},"stripped":[]}}
+{"fn":"dedupeTools","args":[["a",1],{"model":"trailing."}],"ok":{"tools":["a",1],"stripped":[]}}
+{"fn":"dedupeTools","args":[true,{"clientTool":"  padded  ","model":"hello","messages":[]}],"ok":{"tools":true,"stripped":[]}}
+{"fn":"dedupeTools","args":[["a",1],{"messages":null}],"ok":{"tools":["a",1],"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":"b"},{"clientTool":"ünïcödé","messages":{}}],"ok":{"tools":{"a":"b"},"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":{"b":"c"}},{"clientTool":null}],"ok":{"tools":{"a":{"b":"c"}},"stripped":[]}}
+{"fn":"dedupeTools","args":[["a",1],{"clientTool":null,"model":null,"messages":null}],"ok":{"tools":["a",1],"stripped":[]}}
+{"fn":"dedupeTools","args":[true,{"clientTool":"  padded  ","model":"😀","messages":["a",1]}],"ok":{"tools":true,"stripped":[]}}
+{"fn":"dedupeTools","args":[true,{"clientTool":null,"model":"line1\nline2"}],"ok":{"tools":true,"stripped":[]}}
+{"fn":"dedupeTools","args":[null,{"clientTool":null,"model":"a..b","messages":"x"}],"ok":{"tools":null,"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":{"b":"c"}},{"clientTool":"./x/**/*.json","model":null,"messages":null}],"ok":{"tools":{"a":{"b":"c"}},"stripped":[]}}
+{"fn":"dedupeTools","args":["x",{"model":"ünïcödé"}],"ok":{"tools":"x","stripped":[]}}
+{"fn":"dedupeTools","args":[["a",1],{"a":{"b":"c"}}],"ok":{"tools":["a",1],"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":{"b":"c"}},{"clientTool":"hello","model":"﻿bom"}],"ok":{"tools":{"a":{"b":"c"}},"stripped":[]}}
+{"fn":"dedupeTools","args":[{},{"clientTool":"emoji 👍🏽 mixHello World","messages":{"a":{"b":"c"}}}],"ok":{"tools":{},"stripped":[]}}
+{"fn":"dedupeTools","args":[0,["a",1]],"ok":{"tools":0,"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":{"b":"c"}},{"clientTool":null,"model":null,"messages":null}],"ok":{"tools":{"a":{"b":"c"}},"stripped":[]}}
+{"fn":"dedupeTools","args":[0,{"clientTool":null,"model":null,"messages":0}],"ok":{"tools":0,"stripped":[]}}
+{"fn":"dedupeTools","args":[true,["a",1]],"ok":{"tools":true,"stripped":[]}}
+{"fn":"dedupeTools","args":[null,{"clientTool":"tab\tseparated{name} has {count} items","model":"﻿bom","messages":null}],"ok":{"tools":null,"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":{"b":"c"}},{"clientTool":null,"messages":null}],"ok":{"tools":{"a":{"b":"c"}},"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":"b"},{"clientTool":"hello","model":null,"messages":null}],"ok":{"tools":{"a":"b"},"stripped":[]}}
+{"fn":"dedupeTools","args":[0,{"clientTool":"日本語のテキスト","model":"ns:key.path","messages":null}],"ok":{"tools":0,"stripped":[]}}
+{"fn":"dedupeTools","args":[{},{"clientTool":null,"model":"İstanbul","messages":null}],"ok":{"tools":{},"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":{"b":"c"}},{"clientTool":"hello worldtab\tseparated","model":"İstanbul","messages":[]}],"ok":{"tools":{"a":{"b":"c"}},"stripped":[]}}
+{"fn":"dedupeTools","args":[0,{"clientTool":"  padded  ","model":"emoji 👍🏽 mix","messages":"x"}],"ok":{"tools":0,"stripped":[]}}
+{"fn":"dedupeTools","args":[["a",1],["a",1]],"ok":{"tools":["a",1],"stripped":[]}}
+{"fn":"dedupeTools","args":[null,{"model":"a.b.c"}],"ok":{"tools":null,"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":{"b":"c"}},0],"ok":{"tools":{"a":{"b":"c"}},"stripped":[]}}
+{"fn":"dedupeTools","args":[["a",1],{"clientTool":null,"messages":null}],"ok":{"tools":["a",1],"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":"b"},0],"ok":{"tools":{"a":"b"},"stripped":[]}}
+{"fn":"dedupeTools","args":[0,{"model":"{name} has {count} itemstab\tseparated","messages":{"a":{"b":"c"}}}],"ok":{"tools":0,"stripped":[]}}
+{"fn":"dedupeTools","args":[{},{}],"ok":{"tools":{},"stripped":[]}}
+{"fn":"dedupeTools","args":[true,{"clientTool":null,"messages":"x"}],"ok":{"tools":true,"stripped":[]}}
+{"fn":"dedupeTools","args":[null,{"model":"hello"}],"ok":{"tools":null,"stripped":[]}}
+{"fn":"dedupeTools","args":[true,{"model":"😀","messages":null}],"ok":{"tools":true,"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":"b"},{"clientTool":"  padded  ","model":"a","messages":{"a":"b"}}],"ok":{"tools":{"a":"b"},"stripped":[]}}
+{"fn":"dedupeTools","args":[true,{"model":null}],"ok":{"tools":true,"stripped":[]}}
+{"fn":"dedupeTools","args":[{},{"clientTool":null,"messages":{"a":{"b":"c"}}}],"ok":{"tools":{},"stripped":[]}}
+{"fn":"dedupeTools","args":[{},{"clientTool":null,"model":"hello world"}],"ok":{"tools":{},"stripped":[]}}
+{"fn":"dedupeTools","args":[{},{"clientTool":"line1\nline2","model":null}],"ok":{"tools":{},"stripped":[]}}
+{"fn":"dedupeTools","args":["x",{"clientTool":"a.b.c","model":null}],"ok":{"tools":"x","stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":{"b":"c"}},{"clientTool":"./x/**/*.json","messages":true}],"ok":{"tools":{"a":{"b":"c"}},"stripped":[]}}
+{"fn":"dedupeTools","args":[["a",1],{"clientTool":"éé","model":"straßetrailing.","messages":null}],"ok":{"tools":["a",1],"stripped":[]}}
+{"fn":"dedupeTools","args":[{},{"clientTool":"{name} has {count} items","messages":{"a":"b"}}],"ok":{"tools":{},"stripped":[]}}
+{"fn":"dedupeTools","args":[[],{"model":"key_name-1","messages":null}],"ok":{"tools":[],"stripped":[]}}
+{"fn":"dedupeTools","args":[null,{"clientTool":null,"messages":null}],"ok":{"tools":null,"stripped":[]}}
+{"fn":"dedupeTools","args":[["a",1],[]],"ok":{"tools":["a",1],"stripped":[]}}
+{"fn":"dedupeTools","args":[[],{"model":null,"messages":[]}],"ok":{"tools":[],"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":{"b":"c"}},{"clientTool":null,"model":":ab","messages":true}],"ok":{"tools":{"a":{"b":"c"}},"stripped":[]}}
+{"fn":"dedupeTools","args":[["a",1],{"clientTool":null,"messages":["a",1]}],"ok":{"tools":["a",1],"stripped":[]}}
+{"fn":"dedupeTools","args":[null,{"clientTool":"Hello World","model":null}],"ok":{"tools":null,"stripped":[]}}
+{"fn":"dedupeTools","args":[[],true],"ok":{"tools":[],"stripped":[]}}
+{"fn":"dedupeTools","args":[["a",1],{"clientTool":null,"model":"a😀b😀c","messages":{"a":"b"}}],"ok":{"tools":["a",1],"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":{"b":"c"}}],"ok":{"tools":{"a":{"b":"c"}},"stripped":[]}}
+{"fn":"dedupeTools","args":["x",{"a":{"b":"c"}}],"ok":{"tools":"x","stripped":[]}}
+{"fn":"dedupeTools","args":[[],{"$undefined":true}],"ok":{"tools":[],"stripped":[]}}
+{"fn":"dedupeTools","args":[true,{"clientTool":"helloabc","model":null}],"ok":{"tools":true,"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":{"tools":{"a":"b"},"stripped":[]}}
+{"fn":"dedupeTools","args":[true,{"$undefined":true}],"ok":{"tools":true,"stripped":[]}}
+{"fn":"dedupeTools","args":[{},{"clientTool":"abc","model":"hello"}],"ok":{"tools":{},"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":{"b":"c"}},{"clientTool":null,"model":null,"messages":["a",1]}],"ok":{"tools":{"a":{"b":"c"}},"stripped":[]}}
+{"fn":"dedupeTools","args":[0,{"clientTool":null,"model":null,"messages":"x"}],"ok":{"tools":0,"stripped":[]}}
+{"fn":"dedupeTools","args":[[],{"clientTool":"key_name-1ünïcödé","model":null,"messages":null}],"ok":{"tools":[],"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":"b"},{"clientTool":"key_name-1","model":"hello world","messages":null}],"ok":{"tools":{"a":"b"},"stripped":[]}}
+{"fn":"dedupeTools","args":[null,null],"ok":{"tools":null,"stripped":[]}}
+{"fn":"dedupeTools","args":[null,{"messages":null}],"ok":{"tools":null,"stripped":[]}}
+{"fn":"dedupeTools","args":[["a",1],{"clientTool":"ΣΊΣΥΦΟΣ","model":"trailing.","messages":null}],"ok":{"tools":["a",1],"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":{"b":"c"}},{"clientTool":"a"}],"ok":{"tools":{"a":{"b":"c"}},"stripped":[]}}
+{"fn":"dedupeTools","args":[null,{"clientTool":null,"model":"﻿bom","messages":null}],"ok":{"tools":null,"stripped":[]}}
+{"fn":"dedupeTools","args":[{},true],"ok":{"tools":{},"stripped":[]}}
+{"fn":"dedupeTools","args":[{},{"clientTool":"hello","model":null,"messages":"x"}],"ok":{"tools":{},"stripped":[]}}
+{"fn":"dedupeTools","args":[0,{"model":"hello","messages":{"a":"b"}}],"ok":{"tools":0,"stripped":[]}}
+{"fn":"dedupeTools","args":[{},{"clientTool":null,"model":null,"messages":{}}],"ok":{"tools":{},"stripped":[]}}
+{"fn":"dedupeTools","args":[["a",1],{"clientTool":null,"messages":"x"}],"ok":{"tools":["a",1],"stripped":[]}}
+{"fn":"dedupeTools","args":[{"a":{"b":"c"}},{"clientTool":"a:b:c","model":null,"messages":null}],"ok":{"tools":{"a":{"b":"c"}},"stripped":[]}}
+{"fn":"dedupeTools","args":[{},["a",1]],"ok":{"tools":{},"stripped":[]}}
+{"fn":"dedupeTools","args":[["a",1],{"clientTool":null,"model":"HELLO","messages":{}}],"ok":{"tools":["a",1],"stripped":[]}}
+{"fn":"dedupeTools","args":[0,{}],"ok":{"tools":0,"stripped":[]}}
+{"fn":"dedupeTools","args":[0,{"clientTool":"HELLO","messages":null}],"ok":{"tools":0,"stripped":[]}}
+{"fn":"dedupeTools","args":["x",{"clientTool":null,"model":"ns:key.pathns:key.path"}],"ok":{"tools":"x","stripped":[]}}
+{"fn":"dedupeTools","args":[{},{"model":null,"messages":{}}],"ok":{"tools":{},"stripped":[]}}
+{"fn":"dedupeTools","args":["x",{"model":null,"messages":0}],"ok":{"tools":"x","stripped":[]}}
+{"fn":"dedupeTools","args":[null,{"clientTool":null,"model":null,"messages":null}],"ok":{"tools":null,"stripped":[]}}
+{"fn":"dedupeTools","args":[{}],"ok":{"tools":{},"stripped":[]}}
+{"fn":"dedupeTools","args":[[],{"model":"Hello World","messages":true}],"ok":{"tools":[],"stripped":[]}}
+{"fn":"dedupeTools","args":[[{"name":"WebSearch"},{"name":"WebFetch"},{"name":"mcp__workspace__web_fetch"},{"name":"mcp__exa__web_search_exa"},{"name":"Read"}],{"clientTool":"claude"}],"ok":{"tools":[{"name":"mcp__exa__web_search_exa"},{"name":"Read"}],"stripped":["WebSearch","WebFetch","mcp__workspace__web_fetch"]}}
+{"fn":"dedupeTools","args":[[{"name":"WebSearch"},{"name":"mcp__tavily__tavily_extract"}],{"clientTool":"claude"}],"ok":{"tools":[{"name":"mcp__tavily__tavily_extract"}],"stripped":["WebSearch"]}}
+{"fn":"dedupeTools","args":[[{"name":"mcp__Claude_in_Chrome__navigate"},{"name":"mcp__browsermcp__click"},{"name":"Other"}],{"clientTool":"claude"}],"ok":{"tools":[{"name":"mcp__browsermcp__click"},{"name":"Other"}],"stripped":["mcp__Claude_in_Chrome__navigate"]}}
+{"fn":"dedupeTools","args":[[{"name":"WebSearch"},{"name":"mcp__exa__web_search_exa"}],{"clientTool":"codex"}],"ok":{"tools":[{"name":"WebSearch"},{"name":"mcp__exa__web_search_exa"}],"stripped":[]}}
+{"fn":"dedupeTools","args":[[{"name":"WebSearch"},{"name":"mcp__exa__web_search_exa"}],{"clientTool":"Claude"}],"ok":{"tools":[{"name":"WebSearch"},{"name":"mcp__exa__web_search_exa"}],"stripped":[]}}
+{"fn":"dedupeTools","args":[[{"function":{"name":"WebSearch"}},{"name":"mcp__exa__web_fetch_exa"}],{"clientTool":"claude"}],"ok":{"tools":[{"name":"mcp__exa__web_fetch_exa"}],"stripped":["WebSearch"]}}
+{"fn":"dedupeTools","args":[[{"name":""},{"function":{"name":"fn1"}},{"name":0,"function":{"name":"fn2"}},{"name":false},{"name":null},{"function":{}},{}],{"clientTool":"claude","model":"deepseek-chat"}],"ok":{"tools":[{"name":""},{"function":{"name":"fn1"}},{"name":0,"function":{"name":"fn2"}},{"name":false},{"name":null},{"function":{}},{}],"stripped":[]}}
+{"fn":"dedupeTools","args":[[{"name":"a"},{"name":"b"},{"name":"a"},{"name":"c"},{"name":"b"}],{"model":"deepseek-v4-pro(max)"}],"ok":{"tools":[{"name":"a"},{"name":"b"},{"name":"c"}],"stripped":["a","b"]}}
+{"fn":"dedupeTools","args":[[{"name":"a"},{"name":"a"}],{"model":"DeepSeek-V3"}],"ok":{"tools":[{"name":"a"}],"stripped":["a"]}}
+{"fn":"dedupeTools","args":[[{"name":"a"},{"name":"a"}],{"model":"deepseek"}],"ok":{"tools":[{"name":"a"},{"name":"a"}],"stripped":[]}}
+{"fn":"dedupeTools","args":[[{"name":"a"},{"name":"a"}],{"model":"deepseek-chat/free"}],"ok":{"tools":[{"name":"a"},{"name":"a"}],"stripped":[]}}
+{"fn":"dedupeTools","args":[[{"name":"a"},{"name":"a"}],{"model":"proxy/deepseek-v3"}],"ok":{"tools":[{"name":"a"}],"stripped":["a"]}}
+{"fn":"dedupeTools","args":[[{"name":"a"},{"name":"a"}],{"model":"notdeepseek-x"}],"ok":{"tools":[{"name":"a"},{"name":"a"}],"stripped":[]}}
+{"fn":"dedupeTools","args":[[{"name":"a"},{"name":"a"}],{"model":null}],"ok":{"tools":[{"name":"a"},{"name":"a"}],"stripped":[]}}
+{"fn":"dedupeTools","args":[[{"name":"a"},{"name":"a"}],{"model":5}],"ok":{"tools":[{"name":"a"},{"name":"a"}],"stripped":[]}}
+{"fn":"dedupeTools","args":[[{"name":"a"},{"name":"a"}],{"model":"DEEPSEEK-CHAT"}],"ok":{"tools":[{"name":"a"}],"stripped":["a"]}}
+{"fn":"dedupeTools","args":[[{"name":"WebSearch"},{"name":"mcp__browsermcp__x"},{"name":"a"},{"name":"a"}],{"clientTool":"claude","model":"deepseek-v4-flash","messages":[{"role":"user","content":[{"type":"tool_result","content":[{"type":"tool_reference","tool_name":"WebSearch"},{"type":"tool_reference","tool_name":"a"},{"type":"text","text":"t"}]}]},{"role":"assistant","content":"str"},{"content":[{"type":"tool_result","tool_name":"x","content":[{"type":"tool_reference","tool_name":"WebSearch"}]}]}]}],"ok":{"tools":[{"name":"WebSearch"},{"name":"mcp__browsermcp__x"},{"name":"a"}],"stripped":["a"]}}
+{"fn":"dedupeTools","args":[[{"name":"WebSearch"},{"name":"mcp__exa__web_search_exa"}],{"clientTool":"claude","messages":"notarray"}],"ok":{"tools":[{"name":"mcp__exa__web_search_exa"}],"stripped":["WebSearch"]}}
+{"fn":"dedupeTools","args":[[{"name":"WebSearch"},{"name":"mcp__exa__web_search_exa"}],{"clientTool":"claude","messages":[{"content":"str"},{"content":[{"type":"tool_result","content":"str"}]}]}],"ok":{"tools":[{"name":"mcp__exa__web_search_exa"}],"stripped":["WebSearch"]}}
+{"fn":"dedupeTools","args":[],"ok":{"tools":{"$undefined":true},"stripped":[]}}
+{"fn":"dedupeTools","args":[null],"ok":{"tools":null,"stripped":[]}}
+{"fn":"dedupeTools","args":[[]],"ok":{"tools":[],"stripped":[]}}
+{"fn":"dedupeTools","args":["tools"],"ok":{"tools":"tools","stripped":[]}}
+{"fn":"dedupeTools","args":[[{"name":"a"}]],"ok":{"tools":[{"name":"a"}],"stripped":[]}}
+{"fn":"dedupeTools","args":[[{"name":"a"}],null],"error":"Cannot read properties of null (reading 'clientTool')"}
+{"fn":"dedupeTools","args":[[{"name":"a"}],5],"ok":{"tools":[{"name":"a"}],"stripped":[]}}
+{"fn":"dedupeTools","args":[[{"name":"a"}],"x"],"ok":{"tools":[{"name":"a"}],"stripped":[]}}
+{"fn":"dedupeTools","args":[[{"name":"a"}],[]],"ok":{"tools":[{"name":"a"}],"stripped":[]}}
+{"fn":"dedupeTools","args":[[{"name":"a"},{"name":"b"},{"name":"a"}],{"clientTool":"claude","model":"deepseek-chat"}],"ok":{"tools":[{"name":"a"},{"name":"b"}],"stripped":["a"]}}
+{"fn":"dedupeTools","args":[[{"name":5},{"name":"5"},{"name":5}],{"model":"deepseek-chat"}],"ok":{"tools":[{"name":5},{"name":"5"}],"stripped":[5]}}
+{"fn":"dedupeTools","args":[[{"name":{"$utf16":[87,101,98,83,101,97,114,99,104]}},{"name":"mcp__exa__web_search_exa"}],{"clientTool":"claude"}],"ok":{"tools":[{"name":"mcp__exa__web_search_exa"}],"stripped":["WebSearch"]}}
+{"fn":"dedupeTools","args":[[{"name":["Web","Search"]},{"name":"mcp__exa__web_search_exa"}],{"clientTool":"claude"}],"ok":{"tools":[{"name":["Web","Search"]},{"name":"mcp__exa__web_search_exa"}],"stripped":[]}}
+{"fn":"dedupeTools","args":[[{"name":"WebSearch","extra":1},{"name":"WebSearch"},{"name":"mcp__exa__web_search_exa"},{"name":"WebSearch"}],{"clientTool":"claude"}],"ok":{"tools":[{"name":"mcp__exa__web_search_exa"}],"stripped":["WebSearch"]}}
