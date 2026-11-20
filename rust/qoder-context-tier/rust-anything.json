@@ -1,0 +1,103 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "open-sse/shared/qoder/contextTier.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "contexttier-rs",
+  "exports": [
+    {
+      "name": "parseTierTokenCount",
+      "file": "open-sse/shared/qoder/contextTier.js",
+      "line": 27,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getQoderContextTiers",
+      "file": "open-sse/shared/qoder/contextTier.js",
+      "line": 48,
+      "params": [
+        {
+          "name": "modelConfig",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "estimateQoderPromptTokens",
+      "file": "open-sse/shared/qoder/contextTier.js",
+      "line": 76,
+      "params": [
+        {
+          "name": "arg0",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "resolveQoderContextTier",
+      "file": "open-sse/shared/qoder/contextTier.js",
+      "line": 107,
+      "params": [
+        {
+          "name": "modelConfig",
+          "ts_type": "object",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "prompt",
+          "ts_type": "{system?: string, messages?: any[], tools?: any[]}",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "options",
+          "ts_type": "{preference?: string, headroom?: number}",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "{ tier: {name, tokenCount, isDefault}, estimatedTokens: number, reason: string } | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "applyQoderContextTier",
+      "file": "open-sse/shared/qoder/contextTier.js",
+      "line": 145,
+      "reason": "mutates payload in place; N-API JSON copy cannot preserve identity"
+    }
+  ]
+}

@@ -11,6 +11,7 @@ One row per migration PR. Update in the same PR that migrates a module.
 | `src/lib/oauth/providerHelpers.js` (5 of 6 exports) | behavioral-spec — oauth area | local | yes | diff 136/136, gate pass | RUST_PASS |
 | `open-sse/shared/qoder/encoding.js` (`qoderEncodeBody`) | behavioral-spec — qoder area | local | yes | diff 200/200, gate pass | RUST_PASS |
 | `src/lib/oauth/kiroExternalIdp.js` (4 of 5 exports) | behavioral-spec — oauth area | local | yes | diff 48/48 + manual parity, gate pass | RUST_PASS |
+| `open-sse/shared/qoder/contextTier.js` (4 of 5 exports) | behavioral-spec — qoder area | local | yes | diff 239/239, gate pass | RUST_PASS |
 
 Notes:
 
@@ -53,6 +54,19 @@ Notes:
   the expires_in/default path. Recorded fuzz cases never reached the
   success path, so parity was additionally verified manually on valid
   inputs (expires_in, JWT exp, error messages all identical).
+- `open-sse/shared/qoder/contextTier.js`: ported `parseTierTokenCount`,
+  `getQoderContextTiers`, `estimateQoderPromptTokens`,
+  `resolveQoderContextTier`. `applyQoderContextTier` stays JS (`js_only` —
+  mutates the payload object in place; object identity cannot cross the
+  JSON wire). `estimateQoderPromptTokens` replicates `JSON.stringify`
+  undefined semantics (dropped object props, `null` in arrays) and counts
+  CJK over UTF-16 code units. `resolveQoderContextTier` reads
+  `options.preference` only after the empty-tiers early return, matching
+  source order (verified by diff: `options=null` + no tiers → `null`,
+  not a throw). The generated wire used `read_dyn_opt`, which collapses
+  `undefined`/`null`; the bindings were adjusted to `read_dyn` so the
+  `{$undefined:true}` marker survives and `null` still throws where the
+  source does.
 - Workflow note: `rust-anything gate` verifies the JS source still matches
   the recorded hash, so gate must run BEFORE disabling the JS bodies.
   Integrate into JS only after gate passes.
