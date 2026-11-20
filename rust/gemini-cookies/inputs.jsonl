@@ -1,0 +1,46 @@
+{"fn":"normalizeGeminiCookieInput","args":["{\"cookies\":{\"__Secure-1PSID\":\"  tok  \",\"other\":\"v\"}}"]}
+{"fn":"normalizeGeminiCookieInput","args":["{\"cookies\":{\"2\":\"b\",\"1\":\"a\",\"x\":\"z\"}}"]}
+{"fn":"normalizeGeminiCookieInput","args":["{\"a\":\"1\",\"b\":\"2\"}"]}
+{"fn":"normalizeGeminiCookieInput","args":["{\"cookies\":\"str\"}"]}
+{"fn":"normalizeGeminiCookieInput","args":["{\"cookies\":[1,2]}"]}
+{"fn":"normalizeGeminiCookieInput","args":["{\"cookies\":null}"]}
+{"fn":"normalizeGeminiCookieInput","args":["{\"cookies\":{\"a\":\"  \"}}"]}
+{"fn":"normalizeGeminiCookieInput","args":["{\"cookies\":{\"a\":5,\"b\":true,\"c\":null}}"]}
+{"fn":"normalizeGeminiCookieInput","args":["{invalid json"]}
+{"fn":"normalizeGeminiCookieInput","args":["{\"a\":\"x=y\"}"]}
+{"fn":"normalizeGeminiCookieInput","args":["prefix {\"a\":\"1\"}"]}
+{"fn":"normalizeGeminiCookieInput","args":["{\"a\":1} trailing"]}
+{"fn":"normalizeGeminiCookieInput","args":["baretoken", "CustomName"]}
+{"fn":"normalizeGeminiCookieInput","args":["baretoken", null]}
+{"fn":"normalizeGeminiCookieInput","args":["baretoken", 5]}
+{"fn":"normalizeGeminiCookieInput","args":["a=b", "Ignored"]}
+{"fn":"normalizeGeminiCookieInput","args":["  spaced  "]}
+{"fn":"normalizeGeminiCookieInput","args":["\uFEFFtrimmed\uFEFF"]}
+{"fn":"normalizeGeminiCookieInput","args":["\u0085nel\u0085"]}
+{"fn":"normalizeGeminiCookieInput","args":["line\nbreak\ttab"]}
+{"fn":"normalizeGeminiCookieInput","args":["{\"cookies\":{\"\u00e9\":\"v\"}}"]}
+{"fn":"normalizeGeminiCookieInput","args":["{\"cookies\":{\"a\":\"\u00e9\"}}"]}
+{"fn":"normalizeGeminiCookieInput","args":["{}"]}
+{"fn":"normalizeGeminiCookieInput","args":["{\"cookies\":{}}"]}
+{"fn":"normalizeGeminiCookieInput","args":["null"]}
+{"fn":"normalizeGeminiCookieInput","args":["[1,2]"]}
+{"fn":"normalizeGeminiCookieInput","args":["\"quoted\""]}
+{"fn":"normalizeGeminiCookieInput","args":["5"]}
+{"fn":"normalizeGeminiCookieInput","args":[true]}
+{"fn":"normalizeGeminiCookieInput","args":[null]}
+{"fn":"normalizeGeminiCookieInput","args":[]}
+{"fn":"normalizeGeminiCookieInput","args":[{}]}
+{"fn":"normalizeGeminiCookieInput","args":[["a"]]}
+{"fn":"normalizeGeminiCookieInput","args":[{"$bytes":[1,2]}]}
+{"fn":"normalizeGeminiCookieInput","args":[{"$utf16":[97,98]}]}
+{"fn":"normalizeGeminiValidationCookie","args":["Cookie: __Secure-1PSID=tok123; theme=dark"]}
+{"fn":"normalizeGeminiValidationCookie","args":["cookie:__Secure-1PSID=x"]}
+{"fn":"normalizeGeminiValidationCookie","args":["COOKIE:\t __Secure-1PSID = y ; a=b"]}
+{"fn":"normalizeGeminiValidationCookie","args":["notcookie: __Secure-1PSID=z"]}
+{"fn":"normalizeGeminiValidationCookie","args":["__Secure-1PSID="]}
+{"fn":"normalizeGeminiValidationCookie","args":["__Secure-1PSID=   "]}
+{"fn":"normalizeGeminiValidationCookie","args":["a=1; __SECURE-1PSID=tok; b=2"]}
+{"fn":"normalizeGeminiValidationCookie","args":["{\"cookies\":{\"__Secure-1PSID\":\"j\"}}"]}
+{"fn":"normalizeGeminiValidationCookie","args":["  "]}
+{"fn":"normalizeGeminiValidationCookie","args":[null]}
+{"fn":"normalizeGeminiValidationCookie","args":[5]}
