@@ -1,26 +1,19 @@
 // Helpers for OpenAI Responses API streaming termination + event framing
 import { FORMATS } from "../translator/formats.js";
 import { formatSSE } from "./streamHelpers.js";
+import { createRequire } from "node:module";
 
-// Responses API events that signal the stream has reached a terminal state
-const OPENAI_RESPONSES_TERMINAL_EVENTS = new Set([
-  "response.completed",
-  "response.done",
-  "response.failed",
-  "error"
-]);
+const require = createRequire(import.meta.url);
+const rustHelpers = require("../../../../rust/responses-stream-helpers/index.cjs");
 
+// Ported to Rust: rust/responses-stream-helpers (pure event-name/status logic;
+// the terminal-event set lives in the Rust port).
 export function getOpenAIResponsesEventName(eventName, chunk) {
-  if (eventName) return eventName;
-  if (chunk && typeof chunk.type === "string") return chunk.type;
-  return null;
+  return rustHelpers.getOpenAIResponsesEventName(eventName, chunk);
 }
 
 export function isOpenAIResponsesTerminalEvent(eventName, chunk) {
-  const type = getOpenAIResponsesEventName(eventName, chunk);
-  if (OPENAI_RESPONSES_TERMINAL_EVENTS.has(type)) return true;
-  const status = chunk?.response?.status;
-  return status === "completed" || status === "failed";
+  return rustHelpers.isOpenAIResponsesTerminalEvent(eventName, chunk);
 }
 
 const sharedEncoder = new TextEncoder();
