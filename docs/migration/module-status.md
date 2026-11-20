@@ -9,6 +9,7 @@ One row per migration PR. Update in the same PR that migrates a module.
 | `src/sse/utils/` (`fmtThink`, `maskKey`) | behavioral-spec/04-core-engine | local | yes | diff 24/24, gate pass | RUST_PASS |
 | `open-sse/providers/models/` (all 13 exports) | behavioral-spec/04-core-engine | local | yes | diff 156/156, gate pass | RUST_PASS |
 | `src/lib/oauth/providerHelpers.js` (5 of 6 exports) | behavioral-spec — oauth area | local | yes | diff 136/136, gate pass | RUST_PASS |
+| `open-sse/shared/qoder/encoding.js` (`qoderEncodeBody`) | behavioral-spec — qoder area | local | yes | diff 200/200, gate pass | RUST_PASS |
 
 Notes:
 
@@ -38,6 +39,10 @@ Notes:
   live HTTPS fetch to AWS). JWT/base64url decoding replicates Node's
   lenient `Buffer.from(.., "base64")`; `undefined` results use the
   `{$undefined:true}` wire marker, unwrapped by `index.cjs`.
+- `open-sse/shared/qoder/encoding.js`: `qoderEncodeBody` ported — WAF-bypass
+  base64 rearrange+substitute. `Buffer.from(array)` element coercion
+  replicates ToUint8 semantics ("a"→0, verified by diff case
+  `["a",1]` → `$_T_`).
 - Workflow note: `rust-anything gate` verifies the JS source still matches
   the recorded hash, so gate must run BEFORE disabling the JS bodies.
   Integrate into JS only after gate passes.
