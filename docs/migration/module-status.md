@@ -23,6 +23,7 @@ One row per migration PR. Update in the same PR that migrates a module.
 | `open-sse/utils/claudeSignature.js` (both fns) | behavioral-spec/04-core-engine/claude-signature | local | yes | diff 24/24 + 44-case manual parity (real E/R-form sigs) | RUST_PASS |
 | `open-sse/utils/modelMarkers.js` (`stripModelContextMarker`) | behavioral-spec/04-core-engine/model-markers | local | yes | diff 12/12 + 15-case manual parity, model-context-marker test 6/6 | RUST_PASS |
 | `open-sse/shared/commandCodeHeaders.js` (`slugifyPath`; uuid/headers/env stay js_only) | behavioral-spec/04-core-engine/commandcode-headers | local | yes | diff 12/12 + 20-case manual parity, commandcode-headers test 18/18 | RUST_PASS |
+| `open-sse/utils/clientDetector.js` (both exports) | behavioral-spec/04-core-engine/client-detector | local | yes | diff 344/344 pre-integration corpus (post-delegation stale-hash warning expected), consumer tests 4/4 | RUST_PASS |
 
 Notes:
 

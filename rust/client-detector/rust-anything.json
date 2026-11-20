@@ -1,0 +1,60 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "open-sse/utils/clientDetector.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "clientdetector-rs",
+  "exports": [
+    {
+      "name": "detectClientTool",
+      "file": "open-sse/utils/clientDetector.js",
+      "line": 20,
+      "params": [
+        {
+          "name": "headers",
+          "ts_type": "object",
+          "optional": true,
+          "rest": false
+        },
+        {
+          "name": "body",
+          "ts_type": "object",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isNativePassthrough",
+      "file": "open-sse/utils/clientDetector.js",
+      "line": 57,
+      "params": [
+        {
+          "name": "clientTool",
+          "ts_type": "string|null",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "provider",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}
