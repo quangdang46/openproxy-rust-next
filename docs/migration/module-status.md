@@ -17,6 +17,7 @@ One row per migration PR. Update in the same PR that migrates a module.
 | `open-sse/shared/qoder/queue.js` (4 of 6 exports) | behavioral-spec — qoder area | local | yes | diff 135/135 + 24-case manual parity, gate pass | RUST_PASS |
 | `src/lib/db/helpers/` (`parseJson`, `stringifyJson`, `stripNullBytes`) | behavioral-spec/05-data-behavior | local | yes | diff 127/127 + 60-case manual parity, gate pass | RUST_PASS |
 | `open-sse/translator/concerns/` (28 pure exports ported, 10 js_only) | behavioral-spec/04-core-engine (request/response-translation, tool-calling, streaming-sse) | local | yes | diff 1539/1539 + 508-case manual parity, translator suite regression-clean; gate DoD items pass individually, gate wrapper hung in coverage phase — documented below | RUST_PASS |
+| `open-sse/lib/deepseek-pow{,-hash}.js` (`findDeepSeekPowNonce`, `solveDeepSeekPow`; async worker stays js_only) | behavioral-spec/04-core-engine/deepseek-pow | local | yes | diff 431/431 + 60-case manual parity (real nonce vectors), cli-build-artifacts test pass | RUST_PASS |
 
 Notes:
 

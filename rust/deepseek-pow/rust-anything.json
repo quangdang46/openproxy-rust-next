@@ -1,0 +1,91 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "open-sse/lib/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "deepseek-pow-rs",
+  "exports": [
+    {
+      "name": "findDeepSeekPowNonce",
+      "file": "open-sse/lib/deepseek-pow-hash.js",
+      "line": 92,
+      "params": [
+        {
+          "name": "prefix",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "challenge",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "difficulty",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "solveDeepSeekPow",
+      "file": "open-sse/lib/deepseek-pow.js",
+      "line": 150,
+      "params": [
+        {
+          "name": "algorithm",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "challenge",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "salt",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "difficulty",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "expireAt",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "solveDeepSeekPowAsync",
+      "file": "open-sse/lib/deepseek-pow.js",
+      "line": 138,
+      "reason": "worker_threads Worker pool + fs worker path resolution"
+    }
+  ]
+}

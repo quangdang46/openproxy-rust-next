@@ -1,8 +1,12 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { Worker } from "node:worker_threads";
+import { createRequire } from "node:module";
 
-import { findDeepSeekPowNonce, MAX_DEEPSEEK_POW_DIFFICULTY } from "./deepseek-pow-hash.js";
+import { MAX_DEEPSEEK_POW_DIFFICULTY } from "./deepseek-pow-hash.js";
+
+const require = createRequire(import.meta.url);
+const rustPow = require("../../../../rust/deepseek-pow/index.cjs");
 
 const DEEPSEEK_POW_ALGORITHM = "DeepSeekHashV1";
 const SHA3_256_HEX_PATTERN = /^[a-f0-9]{64}$/i;
@@ -52,9 +56,8 @@ function resolveTimeoutMs(timeoutMs) {
   return timeoutMs;
 }
 
-function solveSynchronously(validated) {
-  return findDeepSeekPowNonce(validated.prefix, validated.challenge, validated.difficulty);
-}
+// solveSynchronously removed: the sync path delegates to Rust
+// (rust/deepseek-pow) which implements validateChallenge + the nonce search.
 
 // Anchored on process.cwd(), never import.meta.url: the production standalone
 // bundle freezes import.meta.url to the build-machine path, leaving an
@@ -147,10 +150,10 @@ export async function solveDeepSeekPowAsync(
   return solveInWorker(validated, options);
 }
 
-export function solveDeepSeekPow(algorithm, challenge, salt, difficulty, expireAt) {
+export function solveDeepSeekPow(...args) {
   // Compatibility-only synchronous API. The validated difficulty ceiling bounds
   // CPU use; request handling must use solveDeepSeekPowAsync() so hashing stays
   // off the event loop and remains abortable.
-  const validated = validateChallenge(algorithm, challenge, salt, difficulty, expireAt);
-  return solveSynchronously(validated);
+  // Ported to Rust (rust/deepseek-pow) — validateChallenge + nonce search.
+  return rustPow.solveDeepSeekPow(...args);
 }
