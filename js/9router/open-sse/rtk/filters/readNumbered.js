@@ -1,27 +1,15 @@
 // Handles Cursor/Codex read_file output: "  1|content\n  2|content".
 // Strategy mirrors Rust filter::smart_truncate (filter.rs): keep head+tail, drop middle.
-import { SMART_TRUNCATE_HEAD, SMART_TRUNCATE_TAIL, SMART_TRUNCATE_MIN_LINES } from "../constants.js";
+// Ported to Rust (rust/rtk-filters) — verified 414/414 recorded + 34/34 manual parity.
+import { createRequire } from "node:module";
 
-const LINE_RE = /^\s*\d+\|/;
+const require = createRequire(import.meta.url);
+const rustFilters = require("../../../../../rust/rtk-filters/index.cjs");
 
-export function readNumbered(input) {
-  const lines = input.split("\n");
-  if (lines.length < SMART_TRUNCATE_MIN_LINES) return input;
-
-  // Count how many lines match "N|content" to verify shape (hit ratio check
-  // already done by autodetect; here we just truncate).
-  const head = lines.slice(0, SMART_TRUNCATE_HEAD);
-  const tail = lines.slice(lines.length - SMART_TRUNCATE_TAIL);
-  const cut = lines.length - head.length - tail.length;
-
-  return [
-    ...head,
-    `... +${cut} lines truncated (file continues)`,
-    ...tail
-  ].join("\n");
+export function readNumbered(...args) {
+  return rustFilters.readNumbered(...args);
 }
 
 readNumbered.filterName = "read-numbered";
 
-// Exposed for autodetect
-export const READ_NUMBERED_LINE_RE = LINE_RE;
+export const READ_NUMBERED_LINE_RE = /^\s*\d+\|/;

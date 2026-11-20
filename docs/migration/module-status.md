@@ -18,6 +18,7 @@ One row per migration PR. Update in the same PR that migrates a module.
 | `src/lib/db/helpers/` (`parseJson`, `stringifyJson`, `stripNullBytes`) | behavioral-spec/05-data-behavior | local | yes | diff 127/127 + 60-case manual parity, gate pass | RUST_PASS |
 | `open-sse/translator/concerns/` (28 pure exports ported, 10 js_only) | behavioral-spec/04-core-engine (request/response-translation, tool-calling, streaming-sse) | local | yes | diff 1539/1539 + 508-case manual parity, translator suite regression-clean; gate DoD items pass individually, gate wrapper hung in coverage phase — documented below | RUST_PASS |
 | `open-sse/lib/deepseek-pow{,-hash}.js` (`findDeepSeekPowNonce`, `solveDeepSeekPow`; async worker stays js_only) | behavioral-spec/04-core-engine/deepseek-pow | local | yes | diff 431/431 + 60-case manual parity (real nonce vectors), cli-build-artifacts test pass | RUST_PASS |
+| `open-sse/rtk/filters/` (all 12 filter fns; regex consts + filterName stay JS) | behavioral-spec/04-core-engine/rtk-filters | local | yes | diff 414/414 + 34-case manual parity, rtk suites 104 pass / 0 fail | RUST_PASS |
 
 Notes:
 
