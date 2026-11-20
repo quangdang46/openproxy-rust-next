@@ -11,37 +11,16 @@
 
 import { createHash, randomUUID } from "crypto";
 import { PROVIDERS } from "../config/providers.js";
+import { createRequire } from "node:module";
 
-// Subset of @sindresorhus/slugify's built-in replacements + the transliterate
-// table entries that Unicode NFD decomposition does not cover.
-const CHAR_REPLACEMENTS = new Map([
-  ["&", " and "], ["🦄", " unicorn "], ["♥", " love "],
-  ["ß", "ss"], ["ẞ", "Ss"], ["ä", "ae"], ["Ä", "Ae"], ["ö", "oe"], ["Ö", "Oe"], ["ü", "ue"], ["Ü", "Ue"],
-  ["Æ", "AE"], ["æ", "ae"], ["Ø", "O"], ["ø", "o"], ["Œ", "OE"], ["œ", "oe"],
-  ["Ð", "D"], ["ð", "d"], ["Đ", "D"], ["đ", "d"], ["Þ", "TH"], ["þ", "th"], ["Ł", "L"], ["ł", "l"], ["ı", "i"],
-]);
+const require = createRequire(import.meta.url);
+const rustHeaders = require("../../../../rust/commandcode-headers/index.cjs");
 
-function transliterate(value) {
-  let out = "";
-  for (const ch of value) out += CHAR_REPLACEMENTS.get(ch) ?? ch;
-  return out.normalize("NFD").replace(/[̀-ͯ]/g, "");
-}
-
-// Same splitting rules as @sindresorhus/slugify's decamelize (default on).
-function decamelize(value) {
-  return value
-    .replace(/([A-Z]{2,})(\d+)/g, "$1 $2")
-    .replace(/([a-z\d]+)([A-Z]{2,})/g, "$1 $2")
-    .replace(/([a-z\d])([A-Z])/g, "$1 $2")
-    .replace(/([A-Z]+)([A-Z][a-rt-z\d]+)/g, "$1 $2");
-}
-
-/** slugify(path) with @sindresorhus/slugify defaults: "/home/u/My Project" → "home-u-my-project". */
-export function slugifyPath(value) {
-  return decamelize(transliterate(String(value ?? "")))
-    .toLowerCase()
-    .replace(/[^a-z\d]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+/** slugify(path) with @sindresorhus/slugify defaults: "/home/u/My Project" → "home-u-my-project".
+ *  Ported to Rust (rust/commandcode-headers): transliteration table + NFD +
+ *  decamelize + dash normalization. */
+export function slugifyPath(...args) {
+  return rustHeaders.slugifyPath(...args);
 }
 
 /** Deterministic UUID-shaped id, so a stable session keeps the format upstream already accepts. */
