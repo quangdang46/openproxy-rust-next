@@ -1,0 +1,55 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "open-sse/shared/clineAuth.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "clineauth-rs",
+  "exports": [
+    {
+      "name": "getClineAccessToken",
+      "file": "open-sse/shared/clineAuth.js",
+      "line": 5,
+      "params": [
+        {
+          "name": "token",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getClineAuthorizationHeader",
+      "file": "open-sse/shared/clineAuth.js",
+      "line": 19,
+      "params": [
+        {
+          "name": "token",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "buildClineHeaders",
+      "file": "open-sse/shared/clineAuth.js",
+      "line": 24,
+      "reason": "uses process.platform/version + package.json version"
+    }
+  ]
+}

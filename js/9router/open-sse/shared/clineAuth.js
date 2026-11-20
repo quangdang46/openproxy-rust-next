@@ -1,24 +1,18 @@
 import pkg from "../../package.json" with { type: "json" };
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const rustAuth = require("../../../../rust/cline-auth/index.cjs");
 
 const APP_VERSION = pkg.version || "0.0.0";
 
-export function getClineAccessToken(token) {
-  if (typeof token !== "string") return "";
-  const trimmed = token.trim();
-  if (!trimmed) return "";
-  if (trimmed.toLowerCase().startsWith("workos:")) return trimmed;
-  // Cline OAuth access tokens are WorkOS JWTs (base64url `eyJ…` header).
-  // ClinePass API keys (category "apikey", e.g. `clp_…`) are NOT JWTs and must
-  // be sent verbatim — prefixing them with `workos:` makes the Cline API reject
-  // the request with HTTP 401 ("Please make sure you're using the latest
-  // version of Cline and re-authenticate your Cline account.").
-  const isWorkOsJwt = /^eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/.test(trimmed);
-  return isWorkOsJwt ? `workos:${trimmed}` : trimmed;
+// Ported to Rust (rust/cline-auth) — WorkOS JWT detection + header build.
+export function getClineAccessToken(...args) {
+  return rustAuth.getClineAccessToken(...args);
 }
 
-export function getClineAuthorizationHeader(token) {
-  const accessToken = getClineAccessToken(token);
-  return accessToken ? `Bearer ${accessToken}` : "";
+export function getClineAuthorizationHeader(...args) {
+  return rustAuth.getClineAuthorizationHeader(...args);
 }
 
 export function buildClineHeaders(token, extraHeaders = {}) {
