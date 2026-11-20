@@ -1,0 +1,61 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "open-sse/utils/awsEventStream.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "awseventstream-rs",
+  "exports": [
+    {
+      "name": "crc32",
+      "file": "open-sse/utils/awsEventStream.js",
+      "line": 23,
+      "params": [
+        {
+          "name": "bytes",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "encodeEventFrame",
+      "file": "open-sse/utils/awsEventStream.js",
+      "line": 147,
+      "params": [
+        {
+          "name": "headers",
+          "ts_type": "object",
+          "optional": true,
+          "rest": false
+        },
+        {
+          "name": "payload",
+          "ts_type": "object|null",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "Uint8Array",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "parseEventFrame",
+      "file": "open-sse/utils/awsEventStream.js",
+      "line": 38,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    }
+  ]
+}

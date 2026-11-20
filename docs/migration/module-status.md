@@ -167,3 +167,4 @@ Notes:
 - Next.js route handlers returning `Response` objects are NOT portable via
   the JSON-value bridge (recordings capture `{}`); they need a
   `{status, headers, body}` contract — see `docs/migration/decisions.md`.
+| `open-sse/utils/awsEventStream.js` (`crc32`, `encodeEventFrame`; `parseEventFrame` stays js_only — `instanceof Uint8Array`) | behavioral-spec/04-core-engine/aws-event-stream | local | yes | diff 123/123 + JS smoke (crc32("123456789")=0xCBF43926, encode→parse round-trip) | RUST_PASS |

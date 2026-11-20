@@ -1,4 +1,8 @@
 import { AWS_EVENTSTREAM } from "../config/awsConstants.js";
+import {
+  crc32 as rustCrc32,
+  encodeEventFrame as rustEncodeEventFrame,
+} from "../../../../rust/aws-event-stream/index.cjs";
 
 /**
  * AWS EventStream binary framing: CRC32 and single-frame decoding.
@@ -12,20 +16,7 @@ import { AWS_EVENTSTREAM } from "../config/awsConstants.js";
 
 const decoder = new TextDecoder();
 
-const CRC32_TABLE = Uint32Array.from({ length: 256 }, (_, index) => {
-  let value = index;
-  for (let bit = 0; bit < 8; bit++) {
-    value = (value >>> 1) ^ (value & 1 ? 0xedb88320 : 0);
-  }
-  return value >>> 0;
-});
-
-export function crc32(bytes) {
-  let crc = 0xffffffff;
-  for (const byte of bytes)
-    crc = CRC32_TABLE[(crc ^ byte) & 0xff] ^ (crc >>> 8);
-  return (crc ^ 0xffffffff) >>> 0;
-}
+export const crc32 = rustCrc32;
 
 /**
  * Decode one complete frame. Throws on any integrity failure rather than returning partial
@@ -144,52 +135,4 @@ export function parseEventFrame(data, limits = AWS_EVENTSTREAM) {
  * @param {object|null} payload - JSON-serialisable payload.
  * @returns {Uint8Array}
  */
-export function encodeEventFrame(headers = {}, payload = null) {
-  const encoder = new TextEncoder();
-  const headerChunks = Object.entries(headers).map(([name, value]) => {
-    const nameBytes = encoder.encode(name);
-    const valueBytes = encoder.encode(String(value));
-    const chunk = new Uint8Array(
-      1 + nameBytes.length + 1 + 2 + valueBytes.length,
-    );
-    const chunkView = new DataView(chunk.buffer);
-    let cursor = 0;
-    chunk[cursor++] = nameBytes.length;
-    chunk.set(nameBytes, cursor);
-    cursor += nameBytes.length;
-    chunk[cursor++] = 7; // string
-    chunkView.setUint16(cursor, valueBytes.length, false);
-    cursor += 2;
-    chunk.set(valueBytes, cursor);
-    return chunk;
-  });
-
-  const headersLength = headerChunks.reduce(
-    (sum, chunk) => sum + chunk.length,
-    0,
-  );
-  const payloadBytes =
-    payload === null
-      ? new Uint8Array(0)
-      : encoder.encode(JSON.stringify(payload));
-  const totalLength = 16 + headersLength + payloadBytes.length;
-
-  const frame = new Uint8Array(totalLength);
-  const view = new DataView(frame.buffer);
-  view.setUint32(0, totalLength, false);
-  view.setUint32(4, headersLength, false);
-  view.setUint32(8, crc32(frame.subarray(0, 8)), false);
-
-  let offset = 12;
-  for (const chunk of headerChunks) {
-    frame.set(chunk, offset);
-    offset += chunk.length;
-  }
-  frame.set(payloadBytes, offset);
-  view.setUint32(
-    totalLength - 4,
-    crc32(frame.subarray(0, totalLength - 4)),
-    false,
-  );
-  return frame;
-}
+export const encodeEventFrame = rustEncodeEventFrame;
