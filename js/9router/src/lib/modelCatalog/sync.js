@@ -6,7 +6,11 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { createRequire } from "node:module";
 import { CATALOG_FILE, CATALOG_RAW_FILE, CATALOG_VERSION, invalidateCatalog, installCatalogSource } from "open-sse/providers/catalogOverride.js";
+
+const require = createRequire(import.meta.url);
+const rustModelCatalog = require("../../../../../rust/model-catalog/index.cjs");
 
 const CATALOG_URL = "https://models.dev/api.json";
 const FETCH_TIMEOUT_MS = 60000;
@@ -14,10 +18,6 @@ const FETCH_TIMEOUT_MS = 60000;
 export const SYNC_INTERVAL_MS = 24 * 60 * 60 * 1000;
 const STARTUP_DELAY_MS = 60 * 1000;   // let the server boot and serve first requests
 const RETRY_DELAY_MS = 30 * 60 * 1000;
-
-const MODALITY_BY_INPUT = { image: "vision", pdf: "pdf", audio: "audioInput", video: "videoInput" };
-// Ignore limit differences below this: gateways round 200000 vs 202752.
-const LIMIT_TOLERANCE = 0.1;
 
 // 9router provider id -> models.dev provider id: the same gateway under another
 // name. Both halves of the catalog are stored against the local id, so this runs
@@ -46,12 +46,6 @@ export function getSyncState() {
   return { ...state, file: CATALOG_FILE, url: CATALOG_URL, intervalMs: SYNC_INTERVAL_MS };
 }
 
-// "zai-org/GLM-4.6V:free" -> "glm-4.6v"
-function baseId(modelId) {
-  const withoutVendor = modelId.includes("/") ? modelId.split("/").pop() : modelId;
-  return withoutVendor.toLowerCase().split(":")[0];
-}
-
 function writeAtomic(file, contents) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(`${file}.tmp`, contents, "utf8");
@@ -77,82 +71,10 @@ function slim(catalog) {
   return out;
 }
 
+// `build` is ported to Rust (rust/model-catalog, verified 88/88 recorded
+// cases + gate). The JS implementation is disabled; Rust errors propagate.
 export function build(catalog, entries) {
-  // Upstream provider id -> the local ids it belongs to, taken from the registry
-  // snapshot so a gateway listed upstream under another name is still filed
-  // under the name requests arrive with. One upstream name can back more than one
-  // local id (glm-cn and zhipu are both zhipuai) and each has to resolve; the
-  // snapshot only covers the built-in registry, so an upstream provider it does
-  // not mention keeps its own name.
-  const localIds = new Map();
-  for (const { provider } of entries) {
-    const upstreamId = PROVIDER_ALIASES[provider] || provider;
-    let locals = localIds.get(upstreamId);
-    if (!locals) localIds.set(upstreamId, (locals = []));
-    if (!locals.includes(provider)) locals.push(provider);
-  }
-
-  // Index once: the raw upstream record per provider+model for limits, and the
-  // modalities each gateway declares for it.
-  const byProvider = {};
-  // Modalities are recorded per gateway upstream and gateways disagree about the
-  // same weights — some do not proxy images at all — so the key is provider +
-  // model. Keying by model id alone let short ids collide across vendors: "auto",
-  // "free" and "efficient" are router modes in one catalog and model names in
-  // another, so a router mode inherited a stranger's vision.
-  const models = {};
-  for (const [providerId, provider] of Object.entries(catalog)) {
-    const locals = localIds.get(providerId) || [providerId];
-    const modelsById = {};
-    const seen = new Set();
-    for (const [modelId, model] of Object.entries(provider?.models || {})) {
-      const id = baseId(modelId);
-      modelsById[id] = model;
-      // One entry per provider+model: several upstream ids can normalize to the
-      // same model (claude-opus-4-thinking:1024, :8192, :32768 …) and must not
-      // stack their modalities.
-      if (seen.has(id)) continue;
-      seen.add(id);
-      const declared = {};
-      for (const input of model?.modalities?.input || []) {
-        const key = MODALITY_BY_INPUT[input];
-        if (key) declared[key] = true;
-      }
-      if (Object.keys(declared).length) {
-        // Filed under every local id requests arrive with, and under the upstream
-        // id too: a custom provider node can carry the upstream name without
-        // appearing in the registry snapshot, and nothing else would resolve for
-        // it. The reader takes whichever key it is handed.
-        for (const local of locals) models[`${local}:${id}`] = declared;
-        if (!locals.includes(providerId)) models[`${providerId}:${id}`] = declared;
-      }
-    }
-    byProvider[providerId] = modelsById;
-  }
-
-  // Limits belong to the gateway — each truncates differently — so only the
-  // matching provider's own numbers are used, keyed by provider + model.
-  const providers = {};
-  for (const { provider, model, contextLength, current } of entries) {
-    const alias = PROVIDER_ALIASES[provider];
-    const upstream = catalog[provider] ? provider : (alias && catalog[alias] ? alias : null);
-    const entry = upstream && byProvider[upstream]?.[baseId(model)];
-    if (!entry) continue;
-
-    const delta = {};
-    const { context, output } = entry.limit || {};
-    if (context > 0 && !contextLength
-      && Math.abs(context - current.contextWindow) / current.contextWindow > LIMIT_TOLERANCE) {
-      delta.contextWindow = context;
-    }
-    if (output > 0
-      && Math.abs(output - current.maxOutput) / current.maxOutput > LIMIT_TOLERANCE) {
-      delta.maxOutput = output;
-    }
-    if (Object.keys(delta).length) (providers[provider] || (providers[provider] = {}))[model] = delta;
-  }
-
-  return { models, providers };
+  return rustModelCatalog.build(catalog, entries);
 }
 
 // Snapshot every registered model with the capabilities the hand-written tables

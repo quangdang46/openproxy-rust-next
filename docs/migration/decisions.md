@@ -21,3 +21,20 @@
 - `docs/behavioral-spec/` remains the human/agent contract; rust-anything
   recordings are the machine-checkable evidence layer beneath it.
 - Status: accepted (owner request, 2026-11-20).
+
+## ADR-0003: Next.js route handlers need a Response contract
+
+- `rust-anything record` serializes return values as JSON; a Next.js
+  `Response` records as `{}`, so status/headers/body are unverifiable.
+- Route-handler units (`src/app/api/**/route.js`) must either be bridged
+  with a `{status, headers, body}` contract or kept in TS until the Rust
+  runtime owns the HTTP layer.
+- Status: proposed — validate on the first route-handler port attempt.
+
+## ADR-0004: jsconfig aliases mirrored into tsconfig.json
+
+- rust-anything's resolver reads `tsconfig.json` `paths` only; 9Router
+  uses `jsconfig.json`. A minimal `js/9router/tsconfig.json` mirrors the
+  same `paths` (`@/*`, `open-sse*`) so `record` resolves aliases.
+- TypeScript is not a project dependency, so Next.js ignores it.
+- Status: accepted (verified: record resolves `@/shared/...` correctly).

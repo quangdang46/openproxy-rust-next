@@ -1,0 +1,55 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "src/lib/modelCatalog/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "modelcatalog-rs",
+  "exports": [
+    {
+      "name": "build",
+      "file": "src/lib/modelCatalog/sync.js",
+      "line": 80,
+      "params": [
+        {
+          "name": "catalog",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "entries",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "getSyncState",
+      "file": "src/lib/modelCatalog/sync.js",
+      "line": 45,
+      "reason": "returns live mutable state + fs paths"
+    },
+    {
+      "name": "syncModelCatalog",
+      "file": "src/lib/modelCatalog/sync.js",
+      "line": 186,
+      "reason": "network fetch + fs writes"
+    },
+    {
+      "name": "startModelCatalogSync",
+      "file": "src/lib/modelCatalog/sync.js",
+      "line": 256,
+      "reason": "timers + process.env"
+    }
+  ]
+}

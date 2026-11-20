@@ -1,0 +1,19 @@
+{
+  // Mirrors jsconfig.json `paths` so rust-anything's resolver picks up the
+  // `@/` and `open-sse` aliases (it only reads tsconfig.json). Next.js does
+  // not install typescript in this project, so this file does not affect
+  // the build; keep it in sync with jsconfig.json.
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "open-sse": ["./open-sse"],
+      "open-sse/*": ["./open-sse/*"]
+    },
+    "allowJs": true,
+    "checkJs": false,
+    "module": "ESNext",
+    "moduleResolution": "bundler"
+  },
+  "include": ["src/**/*", "open-sse/**/*", "cli/**/*", "custom-server.js"]
+}
