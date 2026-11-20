@@ -21,6 +21,11 @@
  * tree and parses JSON-encoded string fields as it goes.
  */
 
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const rustQoderQueue = require("../../../../../rust/qoder-queue/index.cjs");
+
 export const QODER_QUEUE_CODE = "10605";
 export const QODER_MODEL_QUEUE_MAX_WAIT_ENV = "QODER_MODEL_QUEUE_MAX_WAIT_MS";
 
@@ -29,84 +34,6 @@ export const QODER_MODEL_QUEUE_MAX_WAIT_ENV = "QODER_MODEL_QUEUE_MAX_WAIT_MS";
 // of them and still returns a retryable error instead of hanging. Raise it with
 // QODER_MODEL_QUEUE_MAX_WAIT_MS when the caller can afford to wait.
 const DEFAULT_MAX_WAIT_MS = 600_000;
-const DEFAULT_RETRY_MS = 30_000;
-// A sub-second floor came from qodercli, but Qoder's queue now answers
-// retryAfterSeconds:2 while still refusing the request. Replaying that fast
-// makes the throttle worse, so the floor is a full retry interval.
-const MIN_RETRY_MS = 15_000;
-const MAX_RETRY_MS = 60_000;
-// The queue-status endpoint can report isQueued:false while the inference call
-// is still refused, so its hint is not trusted below the default interval.
-const STATUS_HINT_FLOOR_MS = 30_000;
-
-const NESTED_KEYS = ["error", "data", "body", "message", "cause", "result", "payload"];
-
-function isPlainObject(v) {
-  return v !== null && typeof v === "object" && !Array.isArray(v);
-}
-
-function toNumber(v) {
-  if (typeof v === "number" && Number.isFinite(v)) return v;
-  if (typeof v === "string" && /^-?\d+(?:\.\d+)?$/.test(v.trim())) return Number(v.trim());
-  return undefined;
-}
-
-function toString(v) {
-  return typeof v === "string" && v.trim() ? v.trim() : undefined;
-}
-
-function toBool(v) {
-  if (v === true || v === false) return v;
-  if (v === "true") return true;
-  if (v === "false") return false;
-  return undefined;
-}
-
-function tryParse(value) {
-  if (typeof value !== "string") return undefined;
-  const s = value.trim();
-  if (!s || (s[0] !== "{" && s[0] !== "[")) return undefined;
-  try {
-    const parsed = JSON.parse(s);
-    return isPlainObject(parsed) || Array.isArray(parsed) ? parsed : undefined;
-  } catch {
-    return undefined;
-  }
-}
-
-/**
- * Breadth-first walk over nested objects and JSON-encoded string fields.
- * Returns every plain object reachable from the root.
- */
-function walkObjects(root) {
-  const out = [];
-  const seenObjects = new Set();
-  const seenStrings = new Set();
-  const queue = [root];
-  while (queue.length > 0) {
-    const node = queue.shift();
-    if (isPlainObject(node)) {
-      if (seenObjects.has(node)) continue;
-      seenObjects.add(node);
-      out.push(node);
-      for (const key of NESTED_KEYS) {
-        const v = node[key];
-        if (isPlainObject(v) || Array.isArray(v)) {
-          queue.push(v);
-        } else if (typeof v === "string" && !seenStrings.has(v)) {
-          seenStrings.add(v);
-          const parsed = tryParse(v);
-          if (parsed) queue.push(parsed);
-        }
-      }
-    } else if (Array.isArray(node)) {
-      for (const item of node) {
-        if (isPlainObject(item) || Array.isArray(item)) queue.push(item);
-      }
-    }
-  }
-  return out;
-}
 
 /**
  * Parse a queue payload into a normalised descriptor.
@@ -115,51 +42,18 @@ function walkObjects(root) {
  * `code: "10605"` without the inner object still counts, because the code alone
  * is the signal the executor keys off.
  */
+// Rust port: rust/qoder-queue. The JS body is disabled; Rust errors propagate.
 export function parseQoderQueueInfo(input) {
-  const root = typeof input === "string" ? tryParse(input) : input;
-  if (!root) return null;
-
-  const objects = walkObjects(root);
-  const info = {
-    code: undefined,
-    subCode: undefined,
-    isQueued: undefined,
-    modelKey: undefined,
-    queueType: undefined,
-    queueCount: undefined,
-    serviceAvailable: undefined,
-    retryAfterSeconds: undefined,
-    waitTime: undefined,
-  };
-
-  for (const obj of objects) {
-    if (info.code === undefined) info.code = toString(obj.code);
-    if (info.subCode === undefined) info.subCode = toString(obj.subCode);
-    if (info.isQueued === undefined) info.isQueued = toBool(obj.isQueued);
-    if (info.modelKey === undefined) info.modelKey = toString(obj.modelKey);
-    if (info.queueType === undefined) info.queueType = toString(obj.queueType);
-    if (info.queueCount === undefined) info.queueCount = toNumber(obj.queueCount);
-    if (info.serviceAvailable === undefined) info.serviceAvailable = toBool(obj.serviceAvailable);
-    if (info.retryAfterSeconds === undefined) info.retryAfterSeconds = toNumber(obj.retryAfterSeconds);
-    if (info.waitTime === undefined) info.waitTime = toNumber(obj.waitTime);
-  }
-
-  const queued =
-    info.isQueued === true ||
-    info.serviceAvailable === false ||
-    info.subCode === "RESOURCE_LIMIT" ||
-    info.code === QODER_QUEUE_CODE;
-
-  if (!queued) return null;
-  return info;
+  return rustQoderQueue.parseQoderQueueInfo(input);
 }
 
 /**
  * True when a parsed response body carries the model-queue signal.
  * Accepts a raw string, a parsed object, or an SSE envelope body.
  */
+// Rust port: rust/qoder-queue. The JS body is disabled; Rust errors propagate.
 export function isQoderQueuedBody(input) {
-  return parseQoderQueueInfo(input) !== null;
+  return rustQoderQueue.isQoderQueuedBody(input);
 }
 
 /**
@@ -176,11 +70,9 @@ export function isQoderQueuedBody(input) {
  *
  * Both are clamped into MIN_RETRY_MS..MAX_RETRY_MS.
  */
-export function computeQoderQueueDelayMs(info, { fromStatus = false } = {}) {
-  const hint = toNumber(info?.retryAfterSeconds) ?? toNumber(info?.waitTime);
-  let ms = hint === undefined ? DEFAULT_RETRY_MS : hint * 1000;
-  if (fromStatus) ms = Math.max(ms, STATUS_HINT_FLOOR_MS);
-  return Math.min(MAX_RETRY_MS, Math.max(MIN_RETRY_MS, ms));
+// Rust port: rust/qoder-queue. The JS body is disabled; Rust errors propagate.
+export function computeQoderQueueDelayMs(info, options) {
+  return rustQoderQueue.computeQoderQueueDelayMs(info, options);
 }
 
 /** Total budget for holding a request open while its model is queued. */
@@ -207,18 +99,7 @@ export function qoderQueueStatusUrl(baseUrl, { requestSetId, modelKey, queueType
  * we expect, which the caller treats as "status endpoint unusable" and falls
  * back to timed replays.
  */
+// Rust port: rust/qoder-queue. The JS body is disabled; Rust errors propagate.
 export function parseQoderQueueStatus(input) {
-  const root = typeof input === "string" ? tryParse(input) : input;
-  if (!isPlainObject(root)) return null;
-  const isQueued = toBool(root.isQueued);
-  if (isQueued === undefined) return null;
-  return {
-    isQueued,
-    serviceAvailable: toBool(root.serviceAvailable),
-    modelKey: toString(root.modelKey),
-    queueType: toString(root.queueType),
-    queueCount: toNumber(root.queueCount),
-    retryAfterSeconds: toNumber(root.retryAfterSeconds),
-    waitTime: toNumber(root.waitTime),
-  };
+  return rustQoderQueue.parseQoderQueueStatus(input);
 }

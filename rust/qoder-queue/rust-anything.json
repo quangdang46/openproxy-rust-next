@@ -1,0 +1,103 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "open-sse/shared/qoder/queue.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "qoder-queue-rs",
+  "exports": [
+    {
+      "name": "parseQoderQueueInfo",
+      "file": "open-sse/shared/qoder/queue.js",
+      "line": 118,
+      "params": [
+        {
+          "name": "input",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isQoderQueuedBody",
+      "file": "open-sse/shared/qoder/queue.js",
+      "line": 161,
+      "params": [
+        {
+          "name": "input",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "computeQoderQueueDelayMs",
+      "file": "open-sse/shared/qoder/queue.js",
+      "line": 179,
+      "params": [
+        {
+          "name": "info",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "arg1",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseQoderQueueStatus",
+      "file": "open-sse/shared/qoder/queue.js",
+      "line": 210,
+      "params": [
+        {
+          "name": "input",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "qoderQueueMaxWaitMs",
+      "file": "open-sse/shared/qoder/queue.js",
+      "line": 187,
+      "reason": "reads process.env - no env access over the wire"
+    },
+    {
+      "name": "qoderQueueStatusUrl",
+      "file": "open-sse/shared/qoder/queue.js",
+      "line": 197,
+      "reason": "returns URLSearchParams-encoded string built via URLSearchParams - encoding semantics stay in JS"
+    }
+  ]
+}

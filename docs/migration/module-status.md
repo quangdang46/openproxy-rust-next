@@ -14,6 +14,7 @@ One row per migration PR. Update in the same PR that migrates a module.
 | `open-sse/shared/qoder/contextTier.js` (4 of 5 exports) | behavioral-spec — qoder area | local | yes | diff 239/239, gate pass | RUST_PASS |
 | `open-sse/shared/qoder/sse.js` (`canonicalizeQoderUsage`) | behavioral-spec — qoder area | local | yes | diff 12/12 + 37-case manual parity, gate pass | RUST_PASS |
 | `open-sse/shared/qoder/constants.js` (13 function exports) | behavioral-spec — qoder area | local | yes | diff 248/248 + 44-case manual parity, gate pass | RUST_PASS |
+| `open-sse/shared/qoder/queue.js` (4 of 6 exports) | behavioral-spec — qoder area | local | yes | diff 135/135 + 24-case manual parity, gate pass | RUST_PASS |
 
 Notes:
 
@@ -91,6 +92,14 @@ Notes:
   truthy non-string `accessToken` reaches `.startsWith`. Documented gap:
   `qoderRegionBases("constructor"|"toString"|…)` returns a JS function in
   the source — unrepresentable over JSON — approximated as `{}`.
+- `open-sse/shared/qoder/queue.js`: ported `parseQoderQueueInfo`,
+  `isQoderQueuedBody`, `computeQoderQueueDelayMs`, `parseQoderQueueStatus`
+  (BFS walk over nested objects + JSON-encoded string fields, `undefined`
+  markers preserved in the info object). `qoderQueueMaxWaitMs` stays JS
+  (`js_only` — reads `process.env`); `qoderQueueStatusUrl` stays JS
+  (`js_only` — URLSearchParams encoding). The options arg of
+  `computeQoderQueueDelayMs` uses `read_dyn` so `null` still throws the
+  destructure TypeError.
 - Workflow note: `rust-anything gate` verifies the JS source still matches
   the recorded hash, so gate must run BEFORE disabling the JS bodies.
   Integrate into JS only after gate passes.
