@@ -1,0 +1,402 @@
+{"fn":"stripCookieInputPrefix","args":[[]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"stripCookieInputPrefix","args":[null],"ok":""}
+{"fn":"stripCookieInputPrefix","args":[true],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"stripCookieInputPrefix","args":[{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"stripCookieInputPrefix","args":[{}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"stripCookieInputPrefix","args":["x"],"ok":"x"}
+{"fn":"stripCookieInputPrefix","args":[{"a":"b"}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"stripCookieInputPrefix","args":[["a",1]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"stripCookieInputPrefix","args":[0],"ok":""}
+{"fn":"stripCookieInputPrefix","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"stripCookieInputPrefix","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"stripCookieInputPrefix","args":[[3,1,2]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"parseJsonCookiesToHeader","args":[true],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"parseJsonCookiesToHeader","args":[null],"ok":null}
+{"fn":"parseJsonCookiesToHeader","args":[{}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"parseJsonCookiesToHeader","args":[[]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"parseJsonCookiesToHeader","args":["x"],"ok":null}
+{"fn":"parseJsonCookiesToHeader","args":[{"a":"b"}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"parseJsonCookiesToHeader","args":[0],"ok":null}
+{"fn":"parseJsonCookiesToHeader","args":[["a",1]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"parseJsonCookiesToHeader","args":[{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"parseJsonCookiesToHeader","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"parseJsonCookiesToHeader","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"parseJsonCookiesToHeader","args":[[3,1,2]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeCookieHeaderInput","args":[{}],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array"}
+{"fn":"normalizeCookieHeaderInput","args":["x"],"ok":"x"}
+{"fn":"normalizeCookieHeaderInput","args":[[]],"ok":""}
+{"fn":"normalizeCookieHeaderInput","args":[null],"ok":""}
+{"fn":"normalizeCookieHeaderInput","args":[["a",1]],"ok":"a,1"}
+{"fn":"normalizeCookieHeaderInput","args":[{"a":{"b":"c"}}],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array"}
+{"fn":"normalizeCookieHeaderInput","args":[0],"ok":"0"}
+{"fn":"normalizeCookieHeaderInput","args":[true],"ok":"true"}
+{"fn":"normalizeCookieHeaderInput","args":[{"a":"b"}],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array"}
+{"fn":"normalizeCookieHeaderInput","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array"}
+{"fn":"normalizeCookieHeaderInput","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array"}
+{"fn":"normalizeCookieHeaderInput","args":[[3,1,2]],"ok":"3,1,2"}
+{"fn":"normalizeSessionCookieHeader","args":[null,null],"ok":""}
+{"fn":"normalizeSessionCookieHeader","args":["x",{}],"ok":"[object Object]=x"}
+{"fn":"normalizeSessionCookieHeader","args":[{},true],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[["a",1],true],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[{},{}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[[],null],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":"b"},{"a":"b"}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":["x",{"a":{"b":"c"}}],"ok":"[object Object]=x"}
+{"fn":"normalizeSessionCookieHeader","args":[0,"x"],"ok":""}
+{"fn":"normalizeSessionCookieHeader","args":[[],["a",1]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":"b"},[]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[true,{"a":"b"}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[{},null],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[["a",1],["a",1]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[[],{}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[["a",1],[]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":["x",true],"ok":"true=x"}
+{"fn":"normalizeSessionCookieHeader","args":[0,{"a":{"b":"c"}}],"ok":""}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":"b"},["a",1]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":{"b":"c"}},["a",1]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[[],[]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[0,null],"ok":""}
+{"fn":"normalizeSessionCookieHeader","args":["x",null],"ok":"null=x"}
+{"fn":"normalizeSessionCookieHeader","args":[[],true],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[null,["a",1]],"ok":""}
+{"fn":"normalizeSessionCookieHeader","args":[true,["a",1]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[true,"x"],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[0,{}],"ok":""}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":{"b":"c"}},0],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[["a",1],null],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[true,null],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[true,{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[true,{}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":"b"},{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[null,{}],"ok":""}
+{"fn":"normalizeSessionCookieHeader","args":[null,{"a":{"b":"c"}}],"ok":""}
+{"fn":"normalizeSessionCookieHeader","args":[null,0],"ok":""}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":"b"},{}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[["a",1],{}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[0,{"a":"b"}],"ok":""}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":"b"},0],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":{"b":"c"}},{"a":"b"}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":["x",{"a":"b"}],"ok":"[object Object]=x"}
+{"fn":"normalizeSessionCookieHeader","args":[true,[]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[{},{"a":"b"}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":"b"},null],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":{"b":"c"}},{}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[{},[]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":["x",0],"ok":"0=x"}
+{"fn":"normalizeSessionCookieHeader","args":[0,[]],"ok":""}
+{"fn":"normalizeSessionCookieHeader","args":[{},"x"],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[[],"x"],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[true,true],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[{},["a",1]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[{},{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[null,[]],"ok":""}
+{"fn":"normalizeSessionCookieHeader","args":["x",["a",1]],"ok":"a,1=x"}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":{"b":"c"}},[]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[["a",1],"x"],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[["a",1],{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[null,{"a":"b"}],"ok":""}
+{"fn":"normalizeSessionCookieHeader","args":[{},0],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":"b"},true],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[[],{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[0,["a",1]],"ok":""}
+{"fn":"normalizeSessionCookieHeader","args":["x",[]],"ok":"=x"}
+{"fn":"normalizeSessionCookieHeader","args":[[],0],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[null,true],"ok":""}
+{"fn":"normalizeSessionCookieHeader","args":[[],{"a":"b"}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[["a",1],0],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[0,true],"ok":""}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":{"b":"c"}},null],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":{"b":"c"}},"x"],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[0,0],"ok":""}
+{"fn":"normalizeSessionCookieHeader","args":[["a",1],{"a":"b"}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":{"b":"c"}},true],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[null,"x"],"ok":""}
+{"fn":"normalizeSessionCookieHeader","args":[true,0],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":"b"},"x"],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":["x","x"],"ok":"x=x"}
+{"fn":"normalizeSessionCookieHeader","args":["X","x"],"ok":"x=X"}
+{"fn":"normalizeSessionCookieHeader","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},null],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},null],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[[3,1,2],null],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeader","args":[null,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":""}
+{"fn":"normalizeSessionCookieHeader","args":[null,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":""}
+{"fn":"normalizeSessionCookieHeader","args":[null,[3,1,2]],"ok":""}
+{"fn":"toPlaywrightCookies","args":[{"a":{"b":"c"}},[]],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[0,"x"],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{},["a",1]],"ok":[]}
+{"fn":"toPlaywrightCookies","args":["x",{"a":{"b":"c"}}],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[null,true],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[0,{"a":{"b":"c"}}],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{"a":{"b":"c"}},null],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[[],true],"ok":[]}
+{"fn":"toPlaywrightCookies","args":["x",[]],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[true,{"a":"b"}],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[["a",1],null],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[["a",1],{"a":{"b":"c"}}],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{},{}],"ok":[]}
+{"fn":"toPlaywrightCookies","args":["x",{"a":"b"}],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[["a",1],"x"],"ok":[]}
+{"fn":"toPlaywrightCookies","args":["x",0],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[[],"x"],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{},true],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{"a":"b"},"x"],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{"a":"b"},["a",1]],"ok":[]}
+{"fn":"toPlaywrightCookies","args":["x","x"],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[0,true],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[null,"x"],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{"a":{"b":"c"}},["a",1]],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{"a":"b"},true],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{},{"a":{"b":"c"}}],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[[],{}],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[true,null],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[null,{}],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[true,{"a":{"b":"c"}}],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{"a":{"b":"c"}},{}],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[[],{"a":"b"}],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{"a":{"b":"c"}},0],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[["a",1],["a",1]],"ok":[]}
+{"fn":"toPlaywrightCookies","args":["x",["a",1]],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{"a":"b"},{"a":"b"}],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[null,["a",1]],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{"a":{"b":"c"}},true],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[0,[]],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{},"x"],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[[],0],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[["a",1],true],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[[],{"a":{"b":"c"}}],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[["a",1],[]],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[null,0],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{},[]],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[true,{}],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[0,["a",1]],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[true,[]],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[["a",1],0],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[0,0],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{"a":{"b":"c"}},"x"],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[[],[]],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[true,true],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{"a":"b"},{}],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{},0],"ok":[]}
+{"fn":"toPlaywrightCookies","args":["x",{}],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{"a":"b"},[]],"ok":[]}
+{"fn":"toPlaywrightCookies","args":["x",true],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[true,"x"],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[null,[]],"ok":[]}
+{"fn":"toPlaywrightCookies","args":["x",null],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[0,{"a":"b"}],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{"a":"b"},null],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{},null],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[null,null],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[[],null],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[true,0],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[null,{"a":{"b":"c"}}],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[true,["a",1]],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[0,{}],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[0,null],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[["a",1],{"a":"b"}],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[null,{"a":"b"}],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[["a",1],{}],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{},{"a":"b"}],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{"a":"b"},0],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[[],["a",1]],"ok":[]}
+{"fn":"toPlaywrightCookies","args":["X","x"],"ok":[]}
+{"fn":"toPlaywrightCookies","args":["x","X"],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},[]],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},[]],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[[3,1,2],[]],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{"a":{"b":"c"}},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{"a":{"b":"c"}},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":[]}
+{"fn":"toPlaywrightCookies","args":[{"a":{"b":"c"}},[3,1,2]],"ok":[]}
+{"fn":"extractCookieValue","args":[{"a":"b"},null],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[{"a":"b"},[]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[["a",1],["a",1]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[0,true],"ok":""}
+{"fn":"extractCookieValue","args":[null,{"a":"b"}],"ok":""}
+{"fn":"extractCookieValue","args":[{},0],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[true,true],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":["x",null],"ok":"x"}
+{"fn":"extractCookieValue","args":["x","x"],"ok":"x"}
+{"fn":"extractCookieValue","args":[{"a":{"b":"c"}},[]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[true,{"a":"b"}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":["x",["a",1]],"ok":"x"}
+{"fn":"extractCookieValue","args":[["a",1],{"a":"b"}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[true,[]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[["a",1],[]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[{"a":"b"},0],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[null,null],"ok":""}
+{"fn":"extractCookieValue","args":[["a",1],0],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[{"a":{"b":"c"}},["a",1]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[{"a":{"b":"c"}},0],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":["x",{"a":"b"}],"ok":"x"}
+{"fn":"extractCookieValue","args":[[],["a",1]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[0,{}],"ok":""}
+{"fn":"extractCookieValue","args":["x",0],"ok":"x"}
+{"fn":"extractCookieValue","args":[["a",1],null],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[0,[]],"ok":""}
+{"fn":"extractCookieValue","args":[{"a":{"b":"c"}},"x"],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[{"a":"b"},["a",1]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[null,"x"],"ok":""}
+{"fn":"extractCookieValue","args":[true,{}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[{"a":"b"},{"a":"b"}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[{},{}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[0,"x"],"ok":""}
+{"fn":"extractCookieValue","args":[true,{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[null,0],"ok":""}
+{"fn":"extractCookieValue","args":["x",true],"ok":"x"}
+{"fn":"extractCookieValue","args":[null,["a",1]],"ok":""}
+{"fn":"extractCookieValue","args":[null,[]],"ok":""}
+{"fn":"extractCookieValue","args":[null,true],"ok":""}
+{"fn":"extractCookieValue","args":[true,0],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[["a",1],{}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[null,{"a":{"b":"c"}}],"ok":""}
+{"fn":"extractCookieValue","args":[[],{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[[],0],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[null,{}],"ok":""}
+{"fn":"extractCookieValue","args":["x",[]],"ok":"x"}
+{"fn":"extractCookieValue","args":[{"a":{"b":"c"}},true],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[[],true],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[[],{"a":"b"}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[[],[]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[{"a":{"b":"c"}},{}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[{},"x"],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[{},{"a":"b"}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[[],"x"],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[{"a":"b"},{}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[{"a":"b"},true],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[["a",1],"x"],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":["x",{}],"ok":"x"}
+{"fn":"extractCookieValue","args":[{"a":{"b":"c"}},{"a":"b"}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[["a",1],{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[{},true],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[{"a":"b"},"x"],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":["X","x"],"ok":"X"}
+{"fn":"extractCookieValue","args":[true,null],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[true,"x"],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[0,{"a":{"b":"c"}}],"ok":""}
+{"fn":"extractCookieValue","args":[{"a":"b"},{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[{},{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[{},null],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[["a",1],true],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":["x",{"a":{"b":"c"}}],"ok":"x"}
+{"fn":"extractCookieValue","args":[true,["a",1]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[[],null],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[{},["a",1]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[{"a":{"b":"c"}},null],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[0,null],"ok":""}
+{"fn":"extractCookieValue","args":[0,0],"ok":""}
+{"fn":"extractCookieValue","args":[0,["a",1]],"ok":""}
+{"fn":"extractCookieValue","args":[0,{"a":"b"}],"ok":""}
+{"fn":"extractCookieValue","args":[[],{}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[{},[]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},null],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},null],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[[3,1,2],null],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[{"a":"b"},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[{"a":"b"},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"extractCookieValue","args":[{"a":"b"},[3,1,2]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"buildGrokCookieHeader","args":[{}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"buildGrokCookieHeader","args":[["a",1]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"buildGrokCookieHeader","args":[null],"ok":""}
+{"fn":"buildGrokCookieHeader","args":[{"a":"b"}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"buildGrokCookieHeader","args":[{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"buildGrokCookieHeader","args":[true],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"buildGrokCookieHeader","args":[[]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"buildGrokCookieHeader","args":[0],"ok":""}
+{"fn":"buildGrokCookieHeader","args":["x"],"ok":"sso=x"}
+{"fn":"buildGrokCookieHeader","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"buildGrokCookieHeader","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"buildGrokCookieHeader","args":[[3,1,2]],"error":"(rawValue || \"\").trim is not a function"}
+{"fn":"normalizeSessionCookieHeaders","args":[[],[]],"ok":[]}
+{"fn":"normalizeSessionCookieHeaders","args":[{},[]],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[0,"x"],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[["a",1],{"a":{"b":"c"}}],"ok":["[object Object]=a"]}
+{"fn":"normalizeSessionCookieHeaders","args":["x",{"a":"b"}],"ok":["[object Object]=x"]}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":"b"},["a",1]],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":"b"},{"a":{"b":"c"}}],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[["a",1],{}],"ok":["[object Object]=a"]}
+{"fn":"normalizeSessionCookieHeaders","args":[[],true],"ok":[]}
+{"fn":"normalizeSessionCookieHeaders","args":[{},{}],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":["x",[]],"ok":["=x"]}
+{"fn":"normalizeSessionCookieHeaders","args":[true,[]],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[true,true],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":{"b":"c"}},["a",1]],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":["x",{"a":{"b":"c"}}],"ok":["[object Object]=x"]}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":{"b":"c"}},true],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":"b"},0],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[null,"x"],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[[],"x"],"ok":[]}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":{"b":"c"}},{"a":"b"}],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":["x",0],"ok":["0=x"]}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":{"b":"c"}},{}],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[{},true],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[["a",1],["a",1]],"ok":["a,1=a"]}
+{"fn":"normalizeSessionCookieHeaders","args":[null,{}],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[true,0],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[["a",1],[]],"ok":["=a"]}
+{"fn":"normalizeSessionCookieHeaders","args":[null,null],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[{},"x"],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[null,0],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[0,true],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[{},["a",1]],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[["a",1],null],"ok":["null=a"]}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":{"b":"c"}},"x"],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[["a",1],0],"ok":["0=a"]}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":"b"},{"a":"b"}],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[null,["a",1]],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":["x",["a",1]],"ok":["a,1=x"]}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":"b"},{}],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[null,{"a":"b"}],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[0,null],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[{},0],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[[],0],"ok":[]}
+{"fn":"normalizeSessionCookieHeaders","args":[{},null],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[true,["a",1]],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":"b"},"x"],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[[],{"a":"b"}],"ok":[]}
+{"fn":"normalizeSessionCookieHeaders","args":[null,[]],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":["x",{}],"ok":["[object Object]=x"]}
+{"fn":"normalizeSessionCookieHeaders","args":[true,{"a":"b"}],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[true,"x"],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":"b"},[]],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[0,{}],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[[],{}],"ok":[]}
+{"fn":"normalizeSessionCookieHeaders","args":[true,{}],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":"b"},null],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":"b"},true],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[["a",1],{"a":"b"}],"ok":["[object Object]=a"]}
+{"fn":"normalizeSessionCookieHeaders","args":[0,0],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":{"b":"c"}},0],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":["x",true],"ok":["true=x"]}
+{"fn":"normalizeSessionCookieHeaders","args":["x","x"],"ok":["x=x"]}
+{"fn":"normalizeSessionCookieHeaders","args":[0,{"a":{"b":"c"}}],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":{"b":"c"}},null],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":{"b":"c"}},[]],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[null,true],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[[],{"a":{"b":"c"}}],"ok":[]}
+{"fn":"normalizeSessionCookieHeaders","args":[true,null],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[["a",1],true],"ok":["true=a"]}
+{"fn":"normalizeSessionCookieHeaders","args":[0,["a",1]],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[{},{"a":"b"}],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":["x",null],"ok":["null=x"]}
+{"fn":"normalizeSessionCookieHeaders","args":[{},{"a":{"b":"c"}}],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[[],null],"ok":[]}
+{"fn":"normalizeSessionCookieHeaders","args":[true,{"a":{"b":"c"}}],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[0,{"a":"b"}],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[[],["a",1]],"ok":[]}
+{"fn":"normalizeSessionCookieHeaders","args":[0,[]],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[["a",1],"x"],"ok":["x=a"]}
+{"fn":"normalizeSessionCookieHeaders","args":[null,{"a":{"b":"c"}}],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":["X","x"],"ok":["x=X"]}
+{"fn":"normalizeSessionCookieHeaders","args":["x","X"],"ok":["X=x"]}
+{"fn":"normalizeSessionCookieHeaders","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},[]],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},[]],"error":"rawValues is not iterable"}
+{"fn":"normalizeSessionCookieHeaders","args":[[3,1,2],[]],"ok":[]}
+{"fn":"normalizeSessionCookieHeaders","args":[[],{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":[]}
+{"fn":"normalizeSessionCookieHeaders","args":[[],{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":[]}
+{"fn":"normalizeSessionCookieHeaders","args":[[],[3,1,2]],"ok":[]}
