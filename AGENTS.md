@@ -32,12 +32,32 @@ one-way migration managed via focused PRs.
 ## Migration workflow (per module)
 
 1. Audit JS source → write/update behavioral spec (`docs/behavioral-spec/`).
-2. Define contracts, dependencies, acceptance criteria.
-3. Implement Rust crate + N-API binding (napi-rs).
-4. Integrate into JS app; disable legacy JS logic for that module.
-5. Run Rust unit tests, JS↔Rust parity tests, integration, regression.
-6. Update `docs/migration/module-status.md` and roadmap.
-7. Open a focused PR using `.github/pull_request_template.md`.
+2. `rust-anything analyze` on the 9Router reference to rank/plan units.
+3. `rust-anything bridge` to scaffold the Rust crate + N-API bindings.
+4. `rust-anything record` to capture the JS original's behavior (the
+   machine-checkable oracle behind the spec).
+5. Port `src/port.rs` in Rust; `rust-anything build`.
+6. `rust-anything diff` until every recorded case matches; `rust-anything
+   shadow` for side-by-side runs; `rust-anything gate` for DoD.
+7. Integrate into JS app; disable legacy JS logic for that module.
+8. Run Rust unit tests, JS↔Rust parity tests, integration, regression.
+9. Update `docs/migration/module-status.md` and roadmap.
+10. Open a focused PR using `.github/pull_request_template.md`.
+
+## Tooling: rust-anything
+
+- CLI `rust-anything` v2.1.0 (npm global). Source pinned at
+  `reference/rust-anything` (see `docs/migration/reference-commits.md`).
+- Per-unit loop: `analyze → bridge → record → port → build → diff →
+  shadow → gate`. Whole-app recording: `app record` / `app replay`.
+- Repo skill copy: `.devin/skills/rust-anything/` (also installed globally
+  for Claude Code/Codex/Cursor via `rust-anything setup`).
+- CAUTION from the tool docs: `record`/`app record`/`diff`/`gate` execute
+  the original code once per generated case — run against a copy of the
+  project with test credentials only, never production data.
+- The behavioral spec remains the contract; rust-anything recordings are
+  the executable evidence. A `diff` pass does not replace spec
+  verification — it proves recorded cases match.
 
 ## What JavaScript may still contain during migration
 
