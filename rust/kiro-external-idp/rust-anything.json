@@ -1,0 +1,91 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "src/lib/oauth/kiroExternalIdp.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "kiroexternalidp-rs",
+  "exports": [
+    {
+      "name": "validateMicrosoftTokenEndpoint",
+      "file": "src/lib/oauth/kiroExternalIdp.js",
+      "line": 14,
+      "params": [
+        {
+          "name": "rawEndpoint",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "normalizeScope",
+      "file": "src/lib/oauth/kiroExternalIdp.js",
+      "line": 37,
+      "params": [
+        {
+          "name": "scopes",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "decodeJwtPayload",
+      "file": "src/lib/oauth/kiroExternalIdp.js",
+      "line": 44,
+      "params": [
+        {
+          "name": "jwt",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "normalizeKiroExternalIdpAuth",
+      "file": "src/lib/oauth/kiroExternalIdp.js",
+      "line": 77,
+      "params": [
+        {
+          "name": "rawAuth",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "buildExternalIdpRefreshParams",
+      "file": "src/lib/oauth/kiroExternalIdp.js",
+      "line": 130,
+      "reason": "returns URLSearchParams class instance, not JSON-serializable"
+    }
+  ]
+}

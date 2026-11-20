@@ -10,6 +10,7 @@ One row per migration PR. Update in the same PR that migrates a module.
 | `open-sse/providers/models/` (all 13 exports) | behavioral-spec/04-core-engine | local | yes | diff 156/156, gate pass | RUST_PASS |
 | `src/lib/oauth/providerHelpers.js` (5 of 6 exports) | behavioral-spec — oauth area | local | yes | diff 136/136, gate pass | RUST_PASS |
 | `open-sse/shared/qoder/encoding.js` (`qoderEncodeBody`) | behavioral-spec — qoder area | local | yes | diff 200/200, gate pass | RUST_PASS |
+| `src/lib/oauth/kiroExternalIdp.js` (4 of 5 exports) | behavioral-spec — oauth area | local | yes | diff 48/48 + manual parity, gate pass | RUST_PASS |
 
 Notes:
 
@@ -43,6 +44,15 @@ Notes:
   base64 rearrange+substitute. `Buffer.from(array)` element coercion
   replicates ToUint8 semantics ("a"→0, verified by diff case
   `["a",1]` → `$_T_`).
+- `src/lib/oauth/kiroExternalIdp.js`: ported `validateMicrosoftTokenEndpoint`,
+  `normalizeScope`, `decodeJwtPayload`, `normalizeKiroExternalIdpAuth`.
+  `buildExternalIdpRefreshParams` stays JS (`js_only` — returns a
+  `URLSearchParams` instance). `resolveExpiresAt` implements Date parsing
+  for numbers, booleans and ISO-8601 strings; V8's broader `Date.parse`
+  formats (e.g. "Nov 19 2026") are a documented gap — they fall through to
+  the expires_in/default path. Recorded fuzz cases never reached the
+  success path, so parity was additionally verified manually on valid
+  inputs (expires_in, JWT exp, error messages all identical).
 - Workflow note: `rust-anything gate` verifies the JS source still matches
   the recorded hash, so gate must run BEFORE disabling the JS bodies.
   Integrate into JS only after gate passes.
