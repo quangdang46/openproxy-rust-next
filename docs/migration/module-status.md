@@ -15,6 +15,7 @@ One row per migration PR. Update in the same PR that migrates a module.
 | `open-sse/shared/qoder/sse.js` (`canonicalizeQoderUsage`) | behavioral-spec — qoder area | local | yes | diff 12/12 + 37-case manual parity, gate pass | RUST_PASS |
 | `open-sse/shared/qoder/constants.js` (13 function exports) | behavioral-spec — qoder area | local | yes | diff 248/248 + 44-case manual parity, gate pass | RUST_PASS |
 | `open-sse/shared/qoder/queue.js` (4 of 6 exports) | behavioral-spec — qoder area | local | yes | diff 135/135 + 24-case manual parity, gate pass | RUST_PASS |
+| `src/lib/db/helpers/` (`parseJson`, `stringifyJson`, `stripNullBytes`) | behavioral-spec/05-data-behavior | local | yes | diff 127/127 + 60-case manual parity, gate pass | RUST_PASS |
 
 Notes:
 
@@ -100,6 +101,19 @@ Notes:
   (`js_only` — URLSearchParams encoding). The options arg of
   `computeQoderQueueDelayMs` uses `read_dyn` so `null` still throws the
   destructure TypeError.
+- `src/lib/db/helpers/`: ported `parseJson`, `stringifyJson`
+  (`jsonCol.js`) and `stripNullBytes` (`nullBytes.js`). `stringifyJson`
+  reimplements `JSON.stringify` over wire values — JS `Number::toString`
+  formatting (`1e+21`), `undefined` object-prop drop / array `null`,
+  `$num`/`$utf16` markers, non-finite → `null`. `parseJson` reproduces
+  `JSON.parse` accepting f64-overflow literals (`"1e999"` → `Infinity`)
+  that serde_json rejects. `makeKv`, `getMeta`, `setMeta`, `getMetaSync`,
+  `setMetaSync` stay JS (`js_only` — SQLite adapter I/O).
+- Wire fix in `rust/db-helpers/index.cjs`: object decode used `o[k] = v`,
+  which routes `"__proto__"` keys through the prototype setter and loses
+  the own property `JSON.parse` creates; now `Object.defineProperty`.
+  Note: `rust-anything refresh` regenerates this file — reapply if the
+  crate is refreshed. Other crates' `index.cjs` have the same latent bug.
 - Workflow note: `rust-anything gate` verifies the JS source still matches
   the recorded hash, so gate must run BEFORE disabling the JS bodies.
   Integrate into JS only after gate passes.

@@ -1,3 +1,8 @@
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const rustDbHelpers = require("../../../../../../rust/db-helpers/index.cjs");
+
 /**
  * SQLite binds TEXT as a NUL-terminated C string, so a bound string that
  * contains an embedded NUL cannot survive the round trip:
@@ -21,8 +26,7 @@
  * @param {unknown} value
  * @returns {unknown}
  */
+// Rust port: rust/db-helpers. The JS body is disabled; Rust errors propagate.
 export function stripNullBytes(value) {
-  if (typeof value !== "string") return value;
-  if (!value.includes("\0")) return value;
-  return value.replace(/\0/g, "");
+  return rustDbHelpers.stripNullBytes(value);
 }

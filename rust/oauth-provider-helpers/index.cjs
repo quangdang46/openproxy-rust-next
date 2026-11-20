@@ -173,7 +173,7 @@ const rDyn = () => {
     case 4: return rF64()
     case 5: return rUnits(false)
     case 6: { const n = rU32(); const a = new Array(n); for (let i = 0; i < n; i++) a[i] = rDyn(); return a }
-    case 7: { const n = rU32(); const o = {}; for (let i = 0; i < n; i++) { const k = rUnits(false); o[k] = rDyn() } return o }
+    case 7: { const n = rU32(); const o = {}; for (let i = 0; i < n; i++) { const k = rUnits(false); Object.defineProperty(o, k, { value: rDyn(), enumerable: true, writable: true, configurable: true }) } return o }
   }
 }
 
