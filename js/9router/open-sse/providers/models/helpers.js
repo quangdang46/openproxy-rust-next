@@ -1,51 +1,37 @@
 import { FORMATS } from "../../translator/formats.js";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const rustProviderModels = require("../../../../../rust/provider-models/index.cjs");
 
 // Codex auto-generates a "-review" variant for each llm model (review quota family)
 export const CODEX_REVIEW_SUFFIX = "-review";
 
+// Rust port: rust/provider-models (`open-sse/providers/models/` unit). The JS
+// body is disabled; Rust errors propagate.
 export function withCodexReviewModels(models) {
-  return models.flatMap((model) => {
-    if ((model.kind || model.type || "llm") !== "llm" || model.id.endsWith(CODEX_REVIEW_SUFFIX)) {
-      return [model];
-    }
-    return [
-      model,
-      {
-        ...model,
-        id: `${model.id}${CODEX_REVIEW_SUFFIX}`,
-        name: `${model.name} Review`,
-        upstreamModelId: model.upstreamModelId || model.id,
-        quotaFamily: "review"
-      }
-    ];
-  });
+  return rustProviderModels.withCodexReviewModels(models);
 }
 
+// Rust port: rust/provider-models. The JS body is disabled; Rust errors propagate.
 export function isMuseSparkModel(modelId) {
-  if (!modelId || typeof modelId !== "string") return false;
-  const clean = modelId.replace(/\([^()]+\)\s*$/, "").trim();
-  const base = clean.includes("/") ? clean.split("/").pop() : clean;
-  return /^muse[-_]?spark(?:$|[-_:.\s])/i.test(base);
+  return rustProviderModels.isMuseSparkModel(modelId);
 }
 
 // "model(level)" is a 9router thinking override; strip before matching.
 // Accepts both bare ids ("deepseek-v4-pro(max)") and provider-prefixed ones.
+// Rust port: rust/provider-models. The JS body is disabled; Rust errors propagate.
 export function isDeepSeekModel(modelId) {
-  if (!modelId || typeof modelId !== "string") return false;
-  const clean = modelId.replace(/\([^()]+\)\s*$/, "").trim();
-  const base = clean.includes("/") ? clean.split("/").pop() : clean;
-  return /^deepseek-/i.test(base);
+  return rustProviderModels.isDeepSeekModel(modelId);
 }
 
 // OpenCode Zen free-tier ids all carry the "-free" suffix (e.g.
 // "mimo-v2.6-flash-free", "muse-spark-1.3-contributor-free"). Upstream gates
 // these behind the attested free-tier identity even on the keyed lane, so the
 // executor must detect them to switch auth instead of hardcoding a model list.
+// Rust port: rust/provider-models. The JS body is disabled; Rust errors propagate.
 export function isOpencodeFreeTierModel(modelId) {
-  if (!modelId || typeof modelId !== "string") return false;
-  const clean = modelId.replace(/\([^()]+\)\s*$/, "").trim();
-  const base = clean.includes("/") ? clean.split("/").pop() : clean;
-  return /-free$/i.test(base);
+  return rustProviderModels.isOpencodeFreeTierModel(modelId);
 }
 
 // Endpoint families for OpenCode models outside the curated registry (modelsFetcher /
@@ -59,8 +45,7 @@ const OPENCODE_FAMILIES = [
   { match: /^claude-/i, supportedFormats: [FORMATS.CLAUDE] },
 ];
 
+// Rust port: rust/provider-models. The JS body is disabled; Rust errors propagate.
 export function opencodeFamilyFormats(modelId) {
-  if (!modelId || typeof modelId !== "string") return null;
-  const base = modelId.replace(/\([^()]+\)\s*$/, "").trim();
-  return OPENCODE_FAMILIES.find((f) => f.match.test(base)) || null;
+  return rustProviderModels.opencodeFamilyFormats(modelId);
 }

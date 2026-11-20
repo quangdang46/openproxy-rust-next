@@ -1,3 +1,8 @@
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const rustProviderModels = require("../../../../../rust/provider-models/index.cjs");
+
 // Derive a display name from a model id when the entry omits `name` (mirrors PATTERN_PRICING).
 // Provider entries that ship their own `name` always win; this is only a fallback for terse entries.
 
@@ -23,11 +28,7 @@ export const NAME_PATTERNS = [
 ];
 
 // id → display name (regex fallback → id verbatim)
+// Rust port: rust/provider-models. The JS body is disabled; Rust errors propagate.
 export function deriveModelName(id) {
-  if (typeof id !== "string") return id;
-  for (const [re, fn] of NAME_PATTERNS) {
-    const m = id.match(re);
-    if (m) return fn(m);
-  }
-  return id;
+  return rustProviderModels.deriveModelName(id);
 }

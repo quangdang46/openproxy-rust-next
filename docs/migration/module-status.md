@@ -7,6 +7,7 @@ One row per migration PR. Update in the same PR that migrates a module.
 | `src/lib/db/migrations/` (`latestVersion`) | behavioral-spec/05-data-behavior | local | yes | diff 1/1, gate pass | RUST_PASS |
 | `src/lib/modelCatalog/` (`build`) | behavioral-spec/04-core-engine (model-resolution area) | local | yes | diff 88/88, gate pass | RUST_PASS |
 | `src/sse/utils/` (`fmtThink`, `maskKey`) | behavioral-spec/04-core-engine | local | yes | diff 24/24, gate pass | RUST_PASS |
+| `open-sse/providers/models/` (all 13 exports) | behavioral-spec/04-core-engine | local | yes | diff 156/156, gate pass | RUST_PASS |
 
 Notes:
 
@@ -20,6 +21,19 @@ Notes:
   stateful tag allocators (`nextTag`, `tagForSession`) stay in TS —
   console side effects and module-level mutable cursor, marked `js_only`
   in `rust/sse-utils/rust-anything.json`.
+- `open-sse/providers/models/`: all 13 exported functions ported
+  (`withCodexReviewModels`, `isMuseSparkModel`, `isDeepSeekModel`,
+  `isOpencodeFreeTierModel`, `opencodeFamilyFormats`, `deriveModelName`,
+  `normalizeModelId`, `normalizeModel`, `modelKind`, `modelQuotaFamily`,
+  `modelStrip`, `modelTargetFormat`, `modelSupportedFormats`). Constants
+  (`NAME_PATTERNS`, `MODEL_DEFAULTS`, `OPENCODE_FAMILIES`,
+  `CODEX_REVIEW_SUFFIX`) remain JS data. `opencodeFamilyFormats` returns a
+  family descriptor whose `match` field is a JS RegExp; the Rust port emits
+  `{}` for it (RegExp has no JSON-serializable state) — verified consumers
+  only read `supportedFormats`/`targetFormat`.
+- Workflow note: `rust-anything gate` verifies the JS source still matches
+  the recorded hash, so gate must run BEFORE disabling the JS bodies.
+  Integrate into JS only after gate passes.
 - Next.js route handlers returning `Response` objects are NOT portable via
   the JSON-value bridge (recordings capture `{}`); they need a
   `{status, headers, body}` contract — see `docs/migration/decisions.md`.
