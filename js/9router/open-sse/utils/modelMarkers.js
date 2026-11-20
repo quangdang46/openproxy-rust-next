@@ -7,14 +7,14 @@
 // The capability itself travels in the `anthropic-beta: context-1m-2025-08-07`
 // header, which is forwarded untouched — stripping the marker is enough to let
 // the request route normally and still reach the upstream as a 1M request.
+//
+// Ported to Rust (rust/model-markers).
+import { createRequire } from "node:module";
 
-const CONTEXT_MARKER = /\[1m\]$/i;
+const require = createRequire(import.meta.url);
+const rustMarkers = require("../../../../rust/model-markers/index.cjs");
 
 // Returns { model, contextMarker } — contextMarker is null when there is none.
-export function stripModelContextMarker(modelStr) {
-  if (typeof modelStr !== "string") return { model: modelStr, contextMarker: null };
-  const trimmed = modelStr.trim();
-  const match = trimmed.match(CONTEXT_MARKER);
-  if (!match) return { model: modelStr, contextMarker: null };
-  return { model: trimmed.slice(0, -match[0].length), contextMarker: match[0].slice(1, -1).toLowerCase() };
+export function stripModelContextMarker(...args) {
+  return rustMarkers.stripModelContextMarker(...args);
 }
