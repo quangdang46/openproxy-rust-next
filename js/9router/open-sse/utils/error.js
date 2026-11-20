@@ -1,24 +1,20 @@
-import { ERROR_TYPES, DEFAULT_ERROR_MESSAGES } from "../config/errorConfig.js";
+import { DEFAULT_ERROR_MESSAGES } from "../config/errorConfig.js";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const rustError = require("../../../../rust/error-utils/index.cjs");
 
 /**
  * Build OpenAI-compatible error response body
  * @param {number} statusCode - HTTP status code
  * @param {string} message - Error message
  * @returns {object} Error response object
+ *
+ * Ported to Rust: rust/error-utils (ERROR_TYPES/DEFAULT_ERROR_MESSAGES tables
+ * with JS property-key coercion on statusCode and `||` fallback on message).
  */
-export function buildErrorBody(statusCode, message) {
-  const errorInfo = ERROR_TYPES[statusCode] || 
-    (statusCode >= 500 
-      ? { type: "server_error", code: "internal_server_error" }
-      : { type: "invalid_request_error", code: "" });
-
-  return {
-    error: {
-      message: message || DEFAULT_ERROR_MESSAGES[statusCode] || "An error occurred",
-      type: errorInfo.type,
-      code: errorInfo.code
-    }
-  };
+export function buildErrorBody(...args) {
+  return rustError.buildErrorBody(...args);
 }
 
 /**
