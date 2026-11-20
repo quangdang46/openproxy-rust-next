@@ -16,6 +16,7 @@ One row per migration PR. Update in the same PR that migrates a module.
 | `open-sse/shared/qoder/constants.js` (13 function exports) | behavioral-spec — qoder area | local | yes | diff 248/248 + 44-case manual parity, gate pass | RUST_PASS |
 | `open-sse/shared/qoder/queue.js` (4 of 6 exports) | behavioral-spec — qoder area | local | yes | diff 135/135 + 24-case manual parity, gate pass | RUST_PASS |
 | `src/lib/db/helpers/` (`parseJson`, `stringifyJson`, `stripNullBytes`) | behavioral-spec/05-data-behavior | local | yes | diff 127/127 + 60-case manual parity, gate pass | RUST_PASS |
+| `open-sse/translator/concerns/` (28 pure exports ported, 10 js_only) | behavioral-spec/04-core-engine (request/response-translation, tool-calling, streaming-sse) | local | yes | diff 1539/1539 + 508-case manual parity, translator suite regression-clean; gate DoD items pass individually, gate wrapper hung in coverage phase — documented below | RUST_PASS |
 
 Notes:
 
@@ -114,6 +115,42 @@ Notes:
   the own property `JSON.parse` creates; now `Object.defineProperty`.
   Note: `rust-anything refresh` regenerates this file — reapply if the
   crate is refreshed. Other crates' `index.cjs` have the same latent bug.
+- `open-sse/translator/concerns/`: 28 pure helpers ported across
+  `finishReason.js`, `image.js` (data-URI only), `json.js`, `reasoning.js`,
+  `thinking.js`, `thinkingUnified.js` (pure fns), `toolCall.js` (pure fns),
+  `usage.js`, `message.js`, `kiroConversation.js`. 10 stay `js_only`:
+  `buildChunk` (returned chunk embeds the caller `delta` **by reference** —
+  `claude-to-openai.js` mutates `toolCall.function.arguments` after emit and
+  deferred readers must see it; object identity cannot cross the bridge —
+  caught by `golden-response-stream.test.js`), `fetchImageAsBase64` +
+  `prefetchRemoteImages` (network/SSRF), `openAICompletionToClaudeMessage`
+  (`Date.now()` ids), `applyThinking`/`stripUnsupported*` (mutate request
+  bodies in place / need provider capability tables), Kiro `nameMap`-adjacent
+  stateful helpers. JS wrappers delegate via `createRequire` +
+  `rust/translator-concerns/index.cjs`; Rust errors propagate (no fallback).
+- `rust/translator-concerns/index.cjs`: the binary wire cannot express
+  `undefined`/`NaN`/`-0`/`Map`/`Set`/`Date`/bytes — Rust emits single-key
+  marker objects and `rDyn`/`rDynV` revive them (`$map` → real `Map`, required
+  by `normalizeKiroToolSpecs().nameMap`). **`rust-anything refresh`
+  regenerates `index.cjs` and wipes this fix — reapply after any refresh**
+  (same caveat as the `__proto__` decode fix in `rust/db-helpers`).
+- Translator suite after integration: 489 passed / 7 failed — all 7 are
+  `golden-url-header.test.js` provider-header snapshots differing on
+  environment values (app version 0.5.104→0.5.116, `linux`→`win32`, node
+  v22→v24, local timezone offset, random UUIDs) — pre-existing baseline
+  failures unrelated to this unit. Accidental snapshot additions were
+  reverted; no snapshot was updated to hide a regression.
+- `rust-anything gate` on this crate: every definition-of-done item passes
+  when run individually (`cargo fmt --check`, `cargo clippy --all-targets
+  -- -D warnings`, `cargo test` 3/3, `rust-anything build`,
+  `rust-anything diff` 1539/1539, `rust-anything bench` ~1.03x parity).
+  The `gate` wrapper itself did not terminate: across two runs (~75min and
+  ~65min) it stayed at ~1 core in its post-diff coverage-measurement phase
+  without emitting results — the largest recorded corpus to date (1539
+  cases vs ≤248 for all previous units), likely a tooling performance
+  issue rather than a correctness one. Documented per the "gate must
+  finish or its hang must be explicitly documented" rule; revisit if a
+  smaller/faster coverage path appears.
 - Workflow note: `rust-anything gate` verifies the JS source still matches
   the recorded hash, so gate must run BEFORE disabling the JS bodies.
   Integrate into JS only after gate passes.

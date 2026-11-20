@@ -1,6 +1,14 @@
 // Tool call helper functions for translator
+//
+// Ported to Rust (rust/translator-concerns): generateToolCallId,
+// getToolCallIds, hasToolResults, defaultClaudeToolType,
+// shouldDefaultClaudeToolType. The mutating/nondeterministic helpers below
+// (fallbackToolCallId, ensureToolCallIds, fixMissingToolResponses) stay in JS.
 
-import { FORMATS } from "../formats.js";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const rustConcerns = require("../../../../../rust/translator-concerns/index.cjs");
 
 // Anthropic tool_use.id must match: ^[a-zA-Z0-9_-]+$
 const TOOL_ID_PATTERN = /^[a-zA-Z0-9_-]+$/;
@@ -11,9 +19,8 @@ export function fallbackToolCallId(index) {
 }
 
 // Generate deterministic tool call ID from position + tool name (cache-friendly)
-export function generateToolCallId(msgIndex = 0, tcIndex = 0, toolName = "") {
-  const name = toolName ? `_${toolName.replace(/[^a-zA-Z0-9_-]/g, "")}` : "";
-  return `call_msg${msgIndex}_tc${tcIndex}${name}`;
+export function generateToolCallId(...args) {
+  return rustConcerns.generateToolCallId(...args);
 }
 
 // Sanitize ID to match Anthropic pattern: keep only alphanumeric, underscore, hyphen
@@ -74,49 +81,13 @@ export function ensureToolCallIds(body) {
 }
 
 // Get tool_call ids from assistant message (OpenAI format: tool_calls, Claude format: tool_use in content)
-export function getToolCallIds(msg) {
-  if (msg.role !== "assistant") return [];
-
-  const ids = [];
-
-  // OpenAI format: tool_calls array
-  if (msg.tool_calls && Array.isArray(msg.tool_calls)) {
-    for (const tc of msg.tool_calls) {
-      if (tc.id) ids.push(tc.id);
-    }
-  }
-
-  // Claude format: tool_use blocks in content
-  if (Array.isArray(msg.content)) {
-    for (const block of msg.content) {
-      if (block.type === "tool_use" && block.id) {
-        ids.push(block.id);
-      }
-    }
-  }
-
-  return ids;
+export function getToolCallIds(...args) {
+  return rustConcerns.getToolCallIds(...args);
 }
 
 // Check if user message has tool_result for given ids (OpenAI format: role=tool, Claude format: tool_result in content)
-export function hasToolResults(msg, toolCallIds) {
-  if (!msg || !toolCallIds.length) return false;
-
-  // OpenAI format: role = "tool" with tool_call_id
-  if (msg.role === "tool" && msg.tool_call_id) {
-    return toolCallIds.includes(msg.tool_call_id);
-  }
-
-  // Claude format: tool_result blocks in user message content
-  if (msg.role === "user" && Array.isArray(msg.content)) {
-    for (const block of msg.content) {
-      if (block.type === "tool_result" && toolCallIds.includes(block.tool_use_id)) {
-        return true;
-      }
-    }
-  }
-
-  return false;
+export function hasToolResults(...args) {
+  return rustConcerns.hasToolResults(...args);
 }
 
 // Fix missing tool responses - insert empty tool_result if assistant has tool_use but next message has no tool_result
@@ -162,9 +133,8 @@ export function fixMissingToolResponses(body) {
 // Spread order matters: `{ ...tool, type: "custom" }` (spread first, override last)
 // ensures that falsy `type` values (null, undefined, "") in the original tool don't
 // overwrite the default. `{ type: "custom", ...tool }` would let `type: null` survive.
-export function defaultClaudeToolType(tools) {
-  if (!Array.isArray(tools)) return tools;
-  return tools.map(tool => tool?.type ? tool : { ...tool, type: "custom" });
+export function defaultClaudeToolType(...args) {
+  return rustConcerns.defaultClaudeToolType(...args);
 }
 
 // Whether Claude-format tools need explicit `type` defaulting before dispatch.
@@ -172,11 +142,6 @@ export function defaultClaudeToolType(tools) {
 // tools. Applying the default globally breaks Claude-format endpoints that only accept the
 // legacy typeless tool shape — DeepSeek's Anthropic-compatible endpoint answers HTTP 400
 // "unknown variant `custom`" and every Claude Code request routed there fails (#3905).
-export function shouldDefaultClaudeToolType(provider, finalFormat, tools, PROVIDERS) {
-  return (
-    finalFormat === FORMATS.CLAUDE
-    && Array.isArray(tools)
-    && PROVIDERS?.[provider]?.quirks?.requireClaudeToolType === true
-  );
+export function shouldDefaultClaudeToolType(...args) {
+  return rustConcerns.shouldDefaultClaudeToolType(...args);
 }
-

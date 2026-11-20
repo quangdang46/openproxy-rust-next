@@ -1,8 +1,11 @@
-import { OPENAI_BLOCK } from "../schema/index.js";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const rustConcerns = require("../../../../../rust/translator-concerns/index.cjs");
 
 // Collapse an OpenAI content-part array: a lone text part becomes a plain string,
 // otherwise the array is returned as-is. Cache-aware targets retain marked blocks.
-export function collapseTextParts(parts, opts = {}) {
-  return parts.length === 1 && parts[0].type === OPENAI_BLOCK.TEXT
-    && !(opts.preserveCacheControl && parts[0].cache_control) ? parts[0].text : parts;
+// Ported to Rust (rust/translator-concerns).
+export function collapseTextParts(...args) {
+  return rustConcerns.collapseTextParts(...args);
 }
