@@ -20,6 +20,7 @@ One row per migration PR. Update in the same PR that migrates a module.
 | `open-sse/lib/deepseek-pow{,-hash}.js` (`findDeepSeekPowNonce`, `solveDeepSeekPow`; async worker stays js_only) | behavioral-spec/04-core-engine/deepseek-pow | local | yes | diff 431/431 + 60-case manual parity (real nonce vectors), cli-build-artifacts test pass | RUST_PASS |
 | `open-sse/rtk/filters/` (all 12 filter fns; regex consts + filterName stay JS) | behavioral-spec/04-core-engine/rtk-filters | local | yes | diff 414/414 + 34-case manual parity, rtk suites 104 pass / 0 fail | RUST_PASS |
 | `open-sse/shared/clineAuth.js` (`getClineAccessToken`, `getClineAuthorizationHeader`; buildClineHeaders stays js_only) | behavioral-spec/04-core-engine/cline-auth | local | yes | diff 24/24 + 34-case manual parity, cline-auth test 4/4 | RUST_PASS |
+| `open-sse/utils/claudeSignature.js` (both fns) | behavioral-spec/04-core-engine/claude-signature | local | yes | diff 24/24 + 44-case manual parity (real E/R-form sigs) | RUST_PASS |
 
 Notes:
 

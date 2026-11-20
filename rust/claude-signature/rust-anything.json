@@ -1,0 +1,48 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "open-sse/utils/claudeSignature.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "claudesignature-rs",
+  "exports": [
+    {
+      "name": "hasClaudeSignaturePrefix",
+      "file": "open-sse/utils/claudeSignature.js",
+      "line": 16,
+      "params": [
+        {
+          "name": "rawSignature",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isValidClaudeSignature",
+      "file": "open-sse/utils/claudeSignature.js",
+      "line": 22,
+      "params": [
+        {
+          "name": "rawSignature",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}
