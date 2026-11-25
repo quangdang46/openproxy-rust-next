@@ -10,9 +10,27 @@
  * disabled models are filtered out.
  */
 
+import { createRequire } from "node:module";
 import { proxyAwareFetch } from "../utils/proxyFetch.js";
 import { GITHUB_COPILOT } from "../config/appConstants.js";
 import { refreshCopilotToken } from "./tokenRefresh.js";
+
+// expandCatalog is ported to Rust (rust/copilot-models). The fetch/cache/
+// token-refresh orchestration in resolveCopilotModels stays JS-side.
+const require = createRequire(import.meta.url);
+const rustCM = require("../../../../rust/copilot-models/index.cjs");
+
+// The port reports V8-style "TypeError: …" reasons; restore the class.
+function callRust(fn, ...args) {
+  try {
+    return fn(...args);
+  } catch (e) {
+    if (typeof e?.message === "string" && e.message.startsWith("TypeError:")) {
+      throw new TypeError(e.message.slice("TypeError: ".length));
+    }
+    throw e;
+  }
+}
 
 const MODELS_URL = "https://api.githubcopilot.com/models";
 const FETCH_TIMEOUT_MS = 10_000;
@@ -63,19 +81,9 @@ async function fetchCatalogRaw(token, signal) {
 
 // Keep only chat models the account is allowed to use. The static registry
 // surfaced disabled/embedding entries inconsistently; here we trust upstream.
+// (Ported to rust/copilot-models — private in JS, called by the adapter.)
 function expandCatalog(raw) {
-  const seen = new Set();
-  const models = [];
-  for (const m of raw) {
-    if (!m || typeof m !== "object") continue;
-    if (m.capabilities?.type !== "chat") continue;
-    if (m.policy && m.policy.state !== "enabled") continue;
-    const id = m.id;
-    if (!id || seen.has(id)) continue;
-    seen.add(id);
-    models.push({ id, name: m.name || id });
-  }
-  return models;
+  return callRust(rustCM.expandCatalog, raw);
 }
 
 /**
