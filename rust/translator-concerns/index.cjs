@@ -83,6 +83,8 @@ const specs = {
   fixMissingToolResponsesEdits: [[1], 'json', false],
   stripUnsupportedModalities: [[1, 1, 1], 'json', false],
   stripUnsupportedModalitiesEdits: [[1, 1, 1], 'json', false],
+  stripUnsupportedParams: [[1, 1, 1], 'json', false],
+  stripUnsupportedParamsEdits: [[1, 1, 1, 1], 'json', false],
 }
 const classes = {
 

@@ -3181,7 +3181,7 @@ fn apply_edit(body: &mut Value, e: &Edit) {
     }
     match (&e.path[e.path.len() - 1], cur) {
         (PathElem::Prop(k), Value::Object(m)) => {
-            m.insert((*k).to_string(), e.value.clone());
+            js_set_prop(m, k, e.value.clone());
         }
         (PathElem::Index(i), Value::Array(a)) => a[*i] = e.value.clone(),
         _ => unreachable!(),
@@ -3679,12 +3679,10 @@ fn apply_mod_edit(body: &mut Value, e: &ModEdit) {
     }
     if let (PathElem::Prop(k), Value::Object(m)) = (&path[path.len() - 1], cur) {
         match items {
-            None => {
-                m.remove(*k);
-            }
+            None => js_delete_prop(m, k),
             Some(items) => {
                 let old = m.get(*k).cloned().unwrap_or(Value::Null);
-                m.insert((*k).to_string(), Value::Array(resolve_items(&old, items)));
+                js_set_prop(m, k, Value::Array(resolve_items(&old, items)));
             }
         }
     }
@@ -4002,4 +4000,528 @@ pub fn strip_unsupported_modalities_edits(
             "error": e,
         })),
     }
+}
+
+// ---------------------------------------------------------------------------
+// paramSupport.js — stripUnsupportedParams. Mutates `body` in place and
+// returns it; the JS adapter replays `edits` (`{"op":"delete"|"set"}`). The
+// capability-table dependency (`getCapabilitiesForModel().maxOutput`) is
+// supplied by the JS adapter as `model_max_output`; the plain diff export
+// treats it as unavailable (documented — recorded cases avoid the
+// modelCeiling<cap divergence window).
+// ---------------------------------------------------------------------------
+
+static RE_PARAM_CLAUDE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)claude").unwrap());
+static RE_PARAM_GPT54: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)gpt-5\.4").unwrap());
+static RE_PARAM_CLAUDE_46: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)claude.*(opus|sonnet).*4\.6").unwrap());
+static RE_PARAM_GLM5: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)glm-5").unwrap());
+static RE_PARAM_KIMI: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)kimi").unwrap());
+static RE_PARAM_DEEPSEEK: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^deepseek").unwrap());
+
+/// `typeof v === "number"` and finite — `$num` markers count as numbers.
+fn js_finite_number(v: &Value) -> Option<f64> {
+    let f = crate::js::as_number(v)?;
+    f.is_finite().then_some(f)
+}
+
+/// `body[key] = ceiling` number emission: integers stay integers.
+fn js_num_json(f: f64) -> Value {
+    if f.fract() == 0.0 && f.abs() < 9_007_199_254_740_992.0 {
+        json!(f as i64)
+    } else {
+        json!(f)
+    }
+}
+
+#[derive(Clone)]
+enum ParamEdit {
+    Delete(Vec<PathElem>),
+    Set { path: Vec<PathElem>, value: Value },
+}
+
+fn param_edits_to_json(edits: &[ParamEdit]) -> Value {
+    Value::Array(
+        edits
+            .iter()
+            .map(|e| match e {
+                ParamEdit::Delete(path) => json!({
+                    "op": "delete",
+                    "path": path.iter().map(path_elem_json).collect::<Vec<_>>(),
+                }),
+                ParamEdit::Set { path, value } => json!({
+                    "op": "set",
+                    "path": path.iter().map(path_elem_json).collect::<Vec<_>>(),
+                    "value": value,
+                }),
+            })
+            .collect(),
+    )
+}
+
+/// Value at a path inside `work` (read helper for the sequential simulation).
+fn val_at<'a>(v: &'a Value, path: &[PathElem]) -> Option<&'a Value> {
+    let mut cur = v;
+    for p in path {
+        cur = match p {
+            PathElem::Prop(k) => prop(cur, k)?,
+            PathElem::Index(i) => cur.as_array()?.get(*i)?,
+        };
+    }
+    Some(cur)
+}
+
+/// Apply one param edit onto the working clone (keeps later rule reads exact).
+fn apply_param_edit(work: &mut Value, e: &ParamEdit) {
+    let (path, value) = match e {
+        ParamEdit::Delete(path) => (path, None),
+        ParamEdit::Set { path, value } => (path, Some(value)),
+    };
+    let mut cur = work;
+    for p in &path[..path.len() - 1] {
+        cur = match p {
+            PathElem::Prop(k) => match cur {
+                Value::Object(m) => m.get_mut(*k).unwrap(),
+                _ => unreachable!(),
+            },
+            PathElem::Index(i) => match cur {
+                Value::Array(a) => &mut a[*i],
+                _ => unreachable!(),
+            },
+        };
+    }
+    if let (PathElem::Prop(k), Value::Object(m)) = (&path[path.len() - 1], cur) {
+        match value {
+            None => js_delete_prop(m, k),
+            Some(v) => js_set_prop(m, k, v.clone()),
+        }
+    }
+}
+
+/// JS `obj[key] = value`: an existing key keeps its position; `Map::insert`
+/// would move it to the end.
+fn js_set_prop(m: &mut Map<String, Value>, k: &str, v: Value) {
+    if m.contains_key(k) {
+        let mut nm = Map::with_capacity(m.len());
+        for (ek, ev) in m.iter() {
+            if ek == k {
+                nm.insert(ek.clone(), v.clone());
+            } else {
+                nm.insert(ek.clone(), ev.clone());
+            }
+        }
+        *m = nm;
+    } else {
+        m.insert(k.to_string(), v);
+    }
+}
+
+/// JS `delete obj[key]`: remaining keys keep their order; `Map::remove`
+/// swap-removes (last key fills the slot).
+fn js_delete_prop(m: &mut Map<String, Value>, k: &str) {
+    if m.contains_key(k) {
+        let old = std::mem::take(m);
+        for (ek, ev) in old {
+            if ek != k {
+                m.insert(ek, ev);
+            }
+        }
+    }
+}
+
+/// One STRIP_RULES entry. `provider: None` matches any provider.
+struct StripRule {
+    provider: Option<&'static str>,
+    /// Regex id or the github-claude predicate.
+    match_kind: u8,
+    drop_top: &'static [&'static str],
+    rename_params: &'static [(&'static str, &'static str)],
+    drop_msg: &'static [&'static str],
+    rename_msg: &'static [(&'static str, &'static str)],
+    flatten: bool,
+    clamp_model: bool,
+    max_cap: Option<f64>,
+}
+
+const M_ANY: u8 = 0;
+const M_CLAUDE: u8 = 1;
+const M_GPT54: u8 = 2;
+const M_GH_CLAUDE: u8 = 3;
+const M_GLM5: u8 = 4;
+const M_KIMI: u8 = 5;
+const M_DEEPSEEK: u8 = 6;
+
+const RULES: &[StripRule] = &[
+    StripRule {
+        provider: None,
+        match_kind: M_CLAUDE,
+        drop_top: &["temperature"],
+        rename_params: &[],
+        drop_msg: &[],
+        rename_msg: &[],
+        flatten: false,
+        clamp_model: false,
+        max_cap: None,
+    },
+    StripRule {
+        provider: Some("github"),
+        match_kind: M_GPT54,
+        drop_top: &["temperature"],
+        rename_params: &[],
+        drop_msg: &[],
+        rename_msg: &[],
+        flatten: false,
+        clamp_model: false,
+        max_cap: None,
+    },
+    StripRule {
+        provider: Some("github"),
+        match_kind: M_GH_CLAUDE,
+        drop_top: &["thinking", "reasoning_effort"],
+        rename_params: &[],
+        drop_msg: &[],
+        rename_msg: &[],
+        flatten: false,
+        clamp_model: false,
+        max_cap: None,
+    },
+    StripRule {
+        provider: Some("cloudflare-ai"),
+        match_kind: M_ANY,
+        drop_top: &[],
+        rename_params: &[],
+        drop_msg: &[],
+        rename_msg: &[],
+        flatten: true,
+        clamp_model: false,
+        max_cap: None,
+    },
+    StripRule {
+        provider: Some("volcengine-ark"),
+        match_kind: M_GLM5,
+        drop_top: &[],
+        rename_params: &[],
+        drop_msg: &[],
+        rename_msg: &[],
+        flatten: false,
+        clamp_model: true,
+        max_cap: None,
+    },
+    StripRule {
+        provider: Some("volcengine-ark"),
+        match_kind: M_KIMI,
+        drop_top: &[],
+        rename_params: &[],
+        drop_msg: &[],
+        rename_msg: &[],
+        flatten: false,
+        clamp_model: true,
+        max_cap: Some(32768.0),
+    },
+    StripRule {
+        provider: Some("groq"),
+        match_kind: M_ANY,
+        drop_top: &[],
+        rename_params: &[],
+        drop_msg: &["reasoning_content", "reasoning", "reasoning_details"],
+        rename_msg: &[],
+        flatten: false,
+        clamp_model: false,
+        max_cap: None,
+    },
+    StripRule {
+        provider: Some("mistral"),
+        match_kind: M_ANY,
+        drop_top: &[],
+        rename_params: &[],
+        drop_msg: &["reasoning_content", "reasoning", "reasoning_details"],
+        rename_msg: &[],
+        flatten: false,
+        clamp_model: false,
+        max_cap: None,
+    },
+    StripRule {
+        provider: Some("cerebras"),
+        match_kind: M_ANY,
+        drop_top: &[],
+        rename_params: &[],
+        drop_msg: &["reasoning_content", "reasoning", "reasoning_details"],
+        rename_msg: &[],
+        flatten: false,
+        clamp_model: false,
+        max_cap: None,
+    },
+    StripRule {
+        provider: Some("nvidia"),
+        match_kind: M_ANY,
+        drop_top: &[
+            "client_metadata",
+            "prompt_cache_key",
+            "service_tier",
+            "anthropic_beta",
+            "thinking_budget",
+            "user_id",
+            "custom_field",
+        ],
+        rename_params: &[],
+        drop_msg: &[],
+        rename_msg: &[("reasoning", "reasoning_content")],
+        flatten: false,
+        clamp_model: false,
+        max_cap: None,
+    },
+    StripRule {
+        provider: Some("opencode-go"),
+        match_kind: M_DEEPSEEK,
+        drop_top: &["response_format"],
+        rename_params: &[],
+        drop_msg: &[],
+        rename_msg: &[],
+        flatten: false,
+        clamp_model: false,
+        max_cap: None,
+    },
+    StripRule {
+        provider: Some("openai"),
+        match_kind: M_ANY,
+        drop_top: &[],
+        rename_params: &[("max_tokens", "max_completion_tokens")],
+        drop_msg: &[],
+        rename_msg: &[],
+        flatten: false,
+        clamp_model: false,
+        max_cap: None,
+    },
+];
+
+/// `matches(rule, model)` — regex `.test`/`predicate` over ToString(model).
+fn rule_matches(kind: u8, model_str: &str) -> bool {
+    match kind {
+        M_ANY => true,
+        M_CLAUDE => RE_PARAM_CLAUDE.is_match(model_str),
+        M_GPT54 => RE_PARAM_GPT54.is_match(model_str),
+        M_GH_CLAUDE => {
+            RE_PARAM_CLAUDE.is_match(model_str) && !RE_PARAM_CLAUDE_46.is_match(model_str)
+        }
+        M_GLM5 => RE_PARAM_GLM5.is_match(model_str),
+        M_KIMI => RE_PARAM_KIMI.is_match(model_str),
+        M_DEEPSEEK => RE_PARAM_DEEPSEEK.is_match(model_str),
+        _ => false,
+    }
+}
+
+/// `stripUnsupportedParams` core. `model_max_output` is the JS adapter's
+/// `getCapabilitiesForModel(provider, model).maxOutput` (None = unavailable,
+/// matching a non-finite ceiling). Mutations are applied to `work` as they
+/// are recorded so later rules read post-mutation state.
+fn collect_param_edits(
+    provider: &Value,
+    model: &Value,
+    body: &Value,
+    model_max_output: Option<f64>,
+    edits: &mut Vec<ParamEdit>,
+) -> Result<Value, String> {
+    // `if (!model || !body || typeof body !== "object") return body;`
+    if !js_truthy(model) || !js_truthy(body) {
+        return Ok(body.clone());
+    }
+    if !matches!(body, Value::Object(_) | Value::Array(_)) {
+        return Ok(body.clone());
+    }
+    let mut work = body.clone();
+    let model_str = to_string_coerce(model);
+    for rule in RULES {
+        if let Some(p) = rule.provider
+            && js_str(provider).as_deref() != Some(p)
+        {
+            continue;
+        }
+        if !rule_matches(rule.match_kind, &model_str) {
+            continue;
+        }
+        // renameParams: `body[from] === undefined` skips; target kept if set.
+        for &(from, to) in rule.rename_params {
+            if prop(&work, from).is_none() {
+                continue;
+            }
+            if prop(&work, to).is_none() {
+                let v = prop(&work, from).cloned().unwrap_or(Value::Null);
+                let e = ParamEdit::Set {
+                    path: vec![PathElem::Prop(to)],
+                    value: v,
+                };
+                apply_param_edit(&mut work, &e);
+                edits.push(e);
+            }
+            let e = ParamEdit::Delete(vec![PathElem::Prop(from)]);
+            apply_param_edit(&mut work, &e);
+            edits.push(e);
+        }
+        // drop: `body[key] !== undefined` → delete.
+        for &key in rule.drop_top {
+            if prop(&work, key).is_some() {
+                let e = ParamEdit::Delete(vec![PathElem::Prop(key)]);
+                apply_param_edit(&mut work, &e);
+                edits.push(e);
+            }
+        }
+        // Message-field rules, gated on `Array.isArray(body.messages)`.
+        if !(rule.rename_msg.is_empty() && rule.drop_msg.is_empty())
+            && let Some(msgs) = array_prop(&work, "messages")
+        {
+            let n = msgs.len();
+            for i in 0..n {
+                let base = vec![PathElem::Prop("messages"), PathElem::Index(i)];
+                // `!msg || msg.role !== "assistant"` → skip.
+                let msg = val_at(&work, &base).cloned().unwrap_or(Value::Null);
+                if !js_truthy(&msg) {
+                    continue;
+                }
+                if prop(&msg, "role").and_then(js_str).as_deref() != Some("assistant") {
+                    continue;
+                }
+                for &(from, to) in rule.rename_msg {
+                    let from_path = {
+                        let mut p = base.clone();
+                        p.push(PathElem::Prop(from));
+                        p
+                    };
+                    if val_at(&work, &from_path).is_none() {
+                        continue;
+                    }
+                    let to_path = {
+                        let mut p = base.clone();
+                        p.push(PathElem::Prop(to));
+                        p
+                    };
+                    let existing = val_at(&work, &to_path);
+                    let should_set = match existing {
+                        None => true,
+                        Some(Value::Null) => true,
+                        Some(v) => js_str(v).is_some_and(|s| js_trim(&s).is_empty()),
+                    };
+                    if should_set {
+                        let v = val_at(&work, &from_path).cloned().unwrap_or(Value::Null);
+                        let e = ParamEdit::Set {
+                            path: to_path.clone(),
+                            value: v,
+                        };
+                        apply_param_edit(&mut work, &e);
+                        edits.push(e);
+                    }
+                    let e = ParamEdit::Delete(from_path);
+                    apply_param_edit(&mut work, &e);
+                    edits.push(e);
+                }
+                for &key in rule.drop_msg {
+                    let mut p = base.clone();
+                    p.push(PathElem::Prop(key));
+                    if val_at(&work, &p).is_some() {
+                        let e = ParamEdit::Delete(p);
+                        apply_param_edit(&mut work, &e);
+                        edits.push(e);
+                    }
+                }
+            }
+        }
+        // flattenContent (cloudflare-ai): content array → joined text.
+        if rule.flatten
+            && let Some(msgs) = array_prop(&work, "messages")
+        {
+            let n = msgs.len();
+            for i in 0..n {
+                let base = vec![PathElem::Prop("messages"), PathElem::Index(i)];
+                let msg = val_at(&work, &base).cloned().unwrap_or(Value::Null);
+                if !js_truthy(&msg) {
+                    continue;
+                }
+                let Some(blocks) = array_prop(&msg, "content") else {
+                    continue;
+                };
+                let mut joined = String::new();
+                for b in blocks.iter() {
+                    let text = match (prop(b, "type").and_then(js_str), prop(b, "text")) {
+                        (Some(t), Some(txt)) if t == "text" => js_str(txt).unwrap_or_default(),
+                        _ => String::new(),
+                    };
+                    joined.push_str(&text);
+                }
+                let mut p = base;
+                p.push(PathElem::Prop("content"));
+                let e = ParamEdit::Set {
+                    path: p,
+                    value: json!(joined),
+                };
+                apply_param_edit(&mut work, &e);
+                edits.push(e);
+            }
+        }
+        // Output-token clamp.
+        if rule.clamp_model || rule.max_cap.is_some() {
+            let mut candidates: Vec<f64> = Vec::new();
+            if rule.clamp_model
+                && let Some(mc) = model_max_output
+                && mc.is_finite()
+                && mc > 0.0
+            {
+                candidates.push(mc);
+            }
+            if let Some(cap) = rule.max_cap
+                && cap.is_finite()
+                && cap > 0.0
+            {
+                candidates.push(cap);
+            }
+            if !candidates.is_empty() {
+                let ceiling = candidates.iter().copied().fold(f64::INFINITY, f64::min);
+                for key in ["max_tokens", "max_completion_tokens", "max_output_tokens"] {
+                    let Some(v) = prop(&work, key) else {
+                        continue;
+                    };
+                    let Some(f) = js_finite_number(v) else {
+                        continue;
+                    };
+                    if f > ceiling {
+                        let e = ParamEdit::Set {
+                            path: vec![PathElem::Prop(key)],
+                            value: js_num_json(ceiling),
+                        };
+                        apply_param_edit(&mut work, &e);
+                        edits.push(e);
+                    }
+                }
+            }
+        }
+    }
+    Ok(work)
+}
+
+/// Port of `stripUnsupportedParams` (diff path): returns the mutated body.
+/// `model_max_output` is unavailable here (see module note).
+pub fn strip_unsupported_params(
+    provider: Value,
+    model: Value,
+    body: Value,
+) -> Result<Value, String> {
+    let mut edits = Vec::new();
+    collect_param_edits(&provider, &model, &body, None, &mut edits)
+}
+
+/// Adapter export: `{ edits }` — the JS wrapper replays them onto `body`
+/// and returns `body` (the JS fn's return value). `model_max_output` is the
+/// adapter-computed `getCapabilitiesForModel(provider, model).maxOutput`
+/// (JSON number or null).
+pub fn strip_unsupported_params_edits(
+    provider: Value,
+    model: Value,
+    body: Value,
+    model_max_output: Value,
+) -> Result<Value, String> {
+    let ceiling = match &model_max_output {
+        Value::Null => None,
+        v => js_finite_number(v),
+    };
+    let mut edits = Vec::new();
+    collect_param_edits(&provider, &model, &body, ceiling, &mut edits)?;
+    Ok(json!({ "edits": param_edits_to_json(&edits) }))
 }

@@ -945,3 +945,41 @@ pub fn strip_unsupported_modalities_edits(
         crate::js::to_json(&out)
     })
 }
+
+/// `stripUnsupportedParams` (paramSupport.js) — mutating; diff path returns
+/// the mutated body. `model_max_output` (capability table) is unavailable on
+/// this path — see module note.
+#[napi(js_name = "stripUnsupportedParams")]
+pub fn strip_unsupported_params(
+    provider: String,
+    model: String,
+    body: String,
+) -> napi::Result<String> {
+    run(move || {
+        let provider = crate::js::from_json(&provider)?;
+        let model = crate::js::from_json(&model)?;
+        let body = crate::js::from_json(&body)?;
+        let out = port::strip_unsupported_params(provider, model, body)?;
+        crate::js::to_json(&out)
+    })
+}
+
+/// `stripUnsupportedParamsEdits` — adapter export returning `{ edits }`;
+/// `model_max_output` is the JS-computed
+/// `getCapabilitiesForModel(provider, model).maxOutput` (number or null).
+#[napi(js_name = "stripUnsupportedParamsEdits")]
+pub fn strip_unsupported_params_edits(
+    provider: String,
+    model: String,
+    body: String,
+    model_max_output: String,
+) -> napi::Result<String> {
+    run(move || {
+        let provider = crate::js::from_json(&provider)?;
+        let model = crate::js::from_json(&model)?;
+        let body = crate::js::from_json(&body)?;
+        let model_max_output = crate::js::from_json(&model_max_output)?;
+        let out = port::strip_unsupported_params_edits(provider, model, body, model_max_output)?;
+        crate::js::to_json(&out)
+    })
+}

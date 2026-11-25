@@ -701,6 +701,36 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false
+    },
+    {
+      "name": "stripUnsupportedParams",
+      "file": "open-sse/translator/concerns/paramSupport.js",
+      "line": 77,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
     }
   ],
   "classes": [],
@@ -710,12 +740,6 @@
       "file": "open-sse/translator/concerns/image.js",
       "line": 76,
       "reason": "live HTTPS fetch + DNS SSRF guard"
-    },
-    {
-      "name": "stripUnsupportedParams",
-      "file": "open-sse/translator/concerns/paramSupport.js",
-      "line": 77,
-      "reason": "mutates body in place (callers ignore return) and needs getCapabilitiesForModel tables"
     },
     {
       "name": "prefetchRemoteImages",
