@@ -8,12 +8,31 @@ import { getCapabilitiesForModel } from "../providers/capabilities.js";
 import { parseModel } from "./model.js";
 import { extractTextContent } from "../translator/formats/gemini.js";
 import { peekStreamForContent, reconstructStream, isNoRetryFinish } from "./emptyFailover.js";
+import { createRequire } from "node:module";
 import {
   getStickyComboModel,
   setStickyComboModel,
   clearStickyComboSession,
   orderModelsByChoice,
 } from "./systemoneRouter.js";
+
+// The three pure sync helpers are ported to Rust (rust/combo-utils).
+// reorderByCapabilities (needs getCapabilitiesForModel per model), the
+// rotation-state fns, and the chat/fusion orchestrators stay JS-side.
+const require = createRequire(import.meta.url);
+const rustCU = require("../../../../rust/combo-utils/index.cjs");
+
+// The port reports V8-style "TypeError: …" reasons; restore the class.
+function callRust(fn, ...args) {
+  try {
+    return fn(...args);
+  } catch (e) {
+    if (typeof e?.message === "string" && e.message.startsWith("TypeError:")) {
+      throw new TypeError(e.message.slice("TypeError: ".length));
+    }
+    throw e;
+  }
+}
 
 // Peek a 2xx combo response for real content. Returns null for non-SSE responses (leave
 // them untouched). For SSE, returns { outcome: "content"|"empty", finishReason, response }
@@ -110,100 +129,11 @@ export function reorderByCapabilities(models, required) {
  */
 const comboRotationState = new Map();
 
-// Trailing run of items after the last assistant/model turn = the current user
-// turn. It may span several messages (e.g. text + image split across blocks),
-// so we return all of them. History media (older turns) must not pin the combo
-// to a vision model — those get stripped + placeholdered downstream instead.
-function trailingUserItems(arr) {
-  if (!Array.isArray(arr) || arr.length === 0) return [];
-  const isAssistant = (r) => r === "assistant" || r === "model";
-  let i = arr.length - 1;
-  while (i >= 0 && !isAssistant(arr[i]?.role)) i--;
-  return arr.slice(i + 1);
-}
-
 // Detect which capabilities a request needs. Modalities (vision/pdf) are scanned
 // only on the current user turn; "search" is request-wide (lives in tools).
-// Returns a Set of: "vision" | "pdf" | "search".
+// Returns a Set of: "vision" | "pdf" | "search". Ported to Rust.
 export function detectRequiredCapabilities(body) {
-  const required = new Set();
-  if (!body || typeof body !== "object") return required;
-
-  const addByMime = (mime) => {
-    if (typeof mime !== "string") return;
-    if (mime.startsWith("image/")) required.add("vision");
-    else if (mime === "application/pdf") required.add("pdf");
-    else if (mime.startsWith("audio/")) required.add("audioInput");
-    else if (mime.startsWith("video/")) required.add("videoInput");
-  };
-
-  const scanBlock = (b) => {
-    if (!b || typeof b !== "object") return;
-    const t = b.type;
-    if (t === "image_url" || t === "image" || t === "input_image") required.add("vision");
-    if (t === "input_audio" || t === "audio_url" || t === "audio") required.add("audioInput");
-    if (t === "input_video" || t === "video_url" || t === "video") required.add("videoInput");
-    if (t === "file" || t === "document" || t === "input_file") {
-      // Infer modality from embedded mime when available; fall back to pdf for generic files.
-      let fmime = null;
-      if (b.input_audio?.format) fmime = `audio/${b.input_audio.format}`;
-      else if (b.file?.file_data) fmime = String(b.file.file_data).match(/^data:([^;,]+)/)?.[1];
-      else if (b.source?.media_type) fmime = b.source.media_type;
-      else if (b.source?.data) fmime = String(b.source.data).match(/^data:([^;,]+)/)?.[1];
-      if (fmime) addByMime(fmime);
-      else required.add("pdf");
-    }
-    // gemini parts: inlineData/fileData carry a mime
-    addByMime(b.inlineData?.mimeType || b.fileData?.mimeType);
-  };
-
-  const scanContent = (content) => {
-    if (Array.isArray(content)) for (const b of content) scanBlock(b);
-  };
-
-  const scanMessage = (m) => {
-    if (!m || typeof m !== "object") return;
-
-    // Ollama / Hermes images array (strings or objects)
-    if (Array.isArray(m.images) && m.images.length > 0) {
-      required.add("vision");
-    }
-
-    // Vercel AI SDK / Hermes attachments / experimental_attachments
-    const attachments = m.experimental_attachments || m.attachments;
-    if (Array.isArray(attachments)) {
-      for (const att of attachments) {
-        if (!att) continue;
-        const mime = att.contentType || att.mediaType || (typeof att.url === "string" && att.url.match(/^data:([^;,]+)/)?.[1]);
-        if (mime) addByMime(mime);
-        else if (att.url || att.data) required.add("vision");
-      }
-    }
-
-    // Direct message-level modality properties
-    if (m.image_url || m.image) required.add("vision");
-    if (m.audio_url || m.audio) required.add("audioInput");
-
-    // Scan array content blocks
-    scanContent(m.content);
-
-    // Scan string content for embedded data URIs
-    if (typeof m.content === "string") {
-      if (m.content.includes("data:image/")) required.add("vision");
-      else if (m.content.includes("data:audio/")) required.add("audioInput");
-      else if (m.content.includes("data:application/pdf")) required.add("pdf");
-    }
-  };
-
-  // Modalities: current user turn only (trailing user run across each known shape).
-  for (const m of trailingUserItems(body.messages)) scanMessage(m);              // openai / claude / hermes / ollama
-  for (const it of trailingUserItems(body.input)) scanContent(it.content);       // responses
-  const contents = body.contents || body.request?.contents;                      // gemini / antigravity
-  for (const c of trailingUserItems(contents)) scanContent(c.parts);
-
-  // search: temporarily disabled in auto-switch (feature not wired yet).
-
-  return required;
+  return callRust(rustCU.detectRequiredCapabilities, body);
 }
 
 function normalizeStickyLimit(stickyLimit) {
@@ -280,57 +210,16 @@ export function resetComboRotation(comboName) {
  * @returns {string[]|null} Array of models or null if not a combo
  */
 export function getComboModelsFromData(modelStr, combosData) {
-  // Don't check if it's in provider/model format
-  if (modelStr.includes("/")) return null;
-  
-  // Handle both array and object formats
-  const combos = Array.isArray(combosData) ? combosData : (combosData?.combos || []);
-  
-  const combo = combos.find(c => c.name === modelStr);
-  if (combo && combo.models && combo.models.length > 0) {
-    return combo.models;
-  }
-  return null;
+  return callRust(rustCU.getComboModelsFromData, modelStr, combosData);
 }
 
 /**
  * Detect whether a 2xx JSON response contains zero usable content
  * (e.g. empty assistant message with in_progress/incomplete)
- * so combo fallback can continue to the next model.
+ * so combo fallback can continue to the next model. Ported to Rust.
  */
 export function isZeroContentResponse(data) {
-  if (!data || typeof data !== "object") return false;
-
-  // OpenAI chat format
-  if (Array.isArray(data.choices)) {
-    if (data.choices.length === 0) return true;
-    const choice = data.choices[0];
-    if (!choice) return true;
-
-    const msg = choice.message || choice.delta;
-    const content = msg?.content;
-    const hasContent = typeof content === "string" ? content.trim().length > 0 : (Array.isArray(content) && content.length > 0);
-    const hasToolCalls = (Array.isArray(msg?.tool_calls) && msg.tool_calls.length > 0) || Boolean(msg?.function_call);
-    const hasReasoning = typeof msg?.reasoning_content === "string" ? msg.reasoning_content.trim().length > 0 : false;
-
-    const finish = choice.finish_reason;
-    const isNormalFinish = finish === "stop" || finish === "length" || finish === "tool_calls" || finish === "function_call";
-
-    if (!hasContent && !hasToolCalls && !hasReasoning && (!isNormalFinish || finish === "in_progress" || finish === "incomplete")) {
-      return true;
-    }
-  }
-
-  // Anthropic messages format
-  if (Array.isArray(data.content)) {
-    const hasContent = data.content.some((c) => (c.type === "text" && c.text?.trim().length > 0) || c.type === "tool_use");
-    const stopReason = data.stop_reason;
-    if (!hasContent && (!stopReason || stopReason === "in_progress" || stopReason === "incomplete")) {
-      return true;
-    }
-  }
-
-  return false;
+  return callRust(rustCU.isZeroContentResponse, data);
 }
 
 /**

@@ -1,0 +1,153 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "open-sse/services/combo.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "combo_utils_rs",
+  "exports": [
+    {
+      "name": "reorderByCapabilities",
+      "file": "open-sse/services/combo.js",
+      "line": 86,
+      "params": [
+        { "name": "models", "ts_type": "unknown", "optional": false, "rest": false },
+        { "name": "required", "ts_type": "unknown", "optional": false, "rest": false }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "detectRequiredCapabilities",
+      "file": "open-sse/services/combo.js",
+      "line": 128,
+      "params": [
+        { "name": "body", "ts_type": "unknown", "optional": false, "rest": false }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getRotatedModels",
+      "file": "open-sse/services/combo.js",
+      "line": 231,
+      "params": [
+        { "name": "models", "ts_type": "unknown", "optional": false, "rest": false },
+        { "name": "comboName", "ts_type": "unknown", "optional": false, "rest": false },
+        { "name": "strategy", "ts_type": "unknown", "optional": false, "rest": false },
+        { "name": "stickyLimit", "ts_type": "unknown", "optional": true, "rest": false }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "resetComboRotation",
+      "file": "open-sse/services/combo.js",
+      "line": 266,
+      "params": [
+        { "name": "comboName", "ts_type": "unknown", "optional": false, "rest": false }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getComboModelsFromData",
+      "file": "open-sse/services/combo.js",
+      "line": 282,
+      "params": [
+        { "name": "modelStr", "ts_type": "unknown", "optional": false, "rest": false },
+        { "name": "combosData", "ts_type": "unknown", "optional": false, "rest": false }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isZeroContentResponse",
+      "file": "open-sse/services/combo.js",
+      "line": 301,
+      "params": [
+        { "name": "data", "ts_type": "unknown", "optional": false, "rest": false }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "handleComboChat",
+      "file": "open-sse/services/combo.js",
+      "line": 354,
+      "params": [
+        { "name": "options", "ts_type": "unknown", "optional": false, "rest": false }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "handleFusionChat",
+      "file": "open-sse/services/combo.js",
+      "line": 820,
+      "params": [
+        { "name": "options", "ts_type": "unknown", "optional": false, "rest": false }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "reorderByCapabilities",
+      "file": "open-sse/services/combo.js",
+      "line": 86,
+      "reason": "consumes getCapabilitiesForModel per model — stays JS"
+    },
+    {
+      "name": "getRotatedModels",
+      "file": "open-sse/services/combo.js",
+      "line": 231,
+      "reason": "module-level rotation state (Map + Date.now) — stays JS"
+    },
+    {
+      "name": "resetComboRotation",
+      "file": "open-sse/services/combo.js",
+      "line": 266,
+      "reason": "module-level rotation state — stays JS"
+    },
+    {
+      "name": "handleComboChat",
+      "file": "open-sse/services/combo.js",
+      "line": 354,
+      "reason": "async orchestration: streams, callbacks, I/O — stays JS"
+    },
+    {
+      "name": "handleFusionChat",
+      "file": "open-sse/services/combo.js",
+      "line": 820,
+      "reason": "async orchestration: Response objects, judge model calls — stays JS"
+    }
+  ],
+  "notes": "3 pure sync exports ported: detectRequiredCapabilities (returns Set -> index.cjs rebuilds a real Set), getComboModelsFromData, isZeroContentResponse. detectRequiredCapabilities scans the trailing user turn across messages/input/contents keys with mime inference from block types, attachments, inlineData/fileData, and data URIs. Re-exported systemoneRouter helpers stay as re-exports. Wire limitations (Set identity, prototypes, custom toString) documented in parity-manual.mjs."
+}
