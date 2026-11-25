@@ -8,29 +8,30 @@
 
 import crypto from "crypto";
 import http2 from "http2";
+import { createRequire } from "node:module";
 import { PROVIDER_OAUTH } from "../providers/index.js";
 import { buildCursorHeaders } from "../utils/cursorChecksum.js";
-import { decodeMessage } from "../utils/cursorProtobuf.js";
+
+// The protobuf parse half is ported to Rust (rust/cursor-models, which
+// inlines decodeVarint/decodeField/decodeMessage). The fetch/cache/http2
+// half below stays JS-side.
+const require = createRequire(import.meta.url);
+const rustCM = require("../../../../rust/cursor-models/index.cjs");
+
+// The port reports V8-style "TypeError: …" reasons; restore the class.
+function callRust(fn, ...args) {
+  try {
+    return fn(...args);
+  } catch (e) {
+    if (typeof e?.message === "string" && e.message.startsWith("TypeError:")) {
+      throw new TypeError(e.message.slice("TypeError: ".length));
+    }
+    throw e;
+  }
+}
 
 const FETCH_TIMEOUT_MS = 10_000;
 const CACHE_TTL_MS = 5 * 60 * 1000;
-
-// agent.v1.ModelDetails protobuf field numbers.
-const MODEL_ID_FIELD = 1;
-const DISPLAY_MODEL_ID_FIELD = 3;
-const DISPLAY_NAME_FIELD = 4;
-const DISPLAY_NAME_SHORT_FIELD = 5;
-const RESPONSE_MODELS_FIELD = 1;
-
-// agent.v1.AvailableModels (response field 2) carries the model-picker flags
-// AgentService honours: agent support, chat-only, hidden, and the account's
-// default-on pick used to resolve the "Auto (Server Picks)" entry.
-const RESPONSE_AVAILABLE_MODELS_FIELD = 2;
-const AVAILABLE_MODEL_NAME_FIELD = 1;
-const AVAILABLE_MODEL_DEFAULT_ON_FIELD = 2;
-const AVAILABLE_MODEL_IS_CHAT_ONLY_FIELD = 4;
-const AVAILABLE_MODEL_SUPPORTS_AGENT_FIELD = 5;
-const AVAILABLE_MODEL_IS_HIDDEN_FIELD = 35;
 
 /** @type {Map<string, { expiresAt: number, models: { id: string, name: string }[] }>} */
 const catalogCache = new Map();
@@ -50,43 +51,12 @@ function cacheKey(credentials) {
   return crypto.createHash("sha256").update(`cursor:${seed}`).digest("hex");
 }
 
-function firstString(fields, fieldNumber) {
-  const value = fields.get(fieldNumber)?.[0]?.value;
-  if (!value || typeof value === "number") return "";
-  return Buffer.from(value).toString("utf8");
-}
-
-function firstBool(fields, fieldNumber) {
-  const value = fields.get(fieldNumber)?.[0]?.value;
-  return value === 1;
-}
-
 /**
  * Decode Cursor's `agent.v1.GetUsableModelsResponse` protobuf payload.
  * The response contains repeated `agent.v1.ModelDetails` messages in field 1.
  */
 export function parseCursorUsableModels(payload) {
-  const response = decodeMessage(payload);
-  const seen = new Set();
-  const models = [];
-
-  for (const entry of response.get(RESPONSE_MODELS_FIELD) || []) {
-    if (!entry?.value || typeof entry.value === "number") continue;
-    const detail = decodeMessage(entry.value);
-    const id = firstString(detail, MODEL_ID_FIELD).trim();
-    if (!id || seen.has(id)) continue;
-    seen.add(id);
-
-    const name = (
-      firstString(detail, DISPLAY_NAME_FIELD)
-      || firstString(detail, DISPLAY_NAME_SHORT_FIELD)
-      || firstString(detail, DISPLAY_MODEL_ID_FIELD)
-      || id
-    ).trim();
-    models.push({ id, name });
-  }
-
-  return models;
+  return callRust(rustCM.parseCursorUsableModels, payload);
 }
 
 /**
@@ -176,13 +146,7 @@ async function fetchCursorCatalog(credentials, signal) {
  * parsed shape backward compatible.
  */
 export function mergeCursorModelFlags(models, payload) {
-  const available = parseCursorAvailableModels(payload);
-  if (!available.length || !Array.isArray(models)) return models;
-  const flagsById = new Map(available.map((model) => [model.id, model]));
-  return models.map((model) => {
-    const flags = flagsById.get(model.id);
-    return flags ? { ...model, ...flags } : model;
-  });
+  return callRust(rustCM.mergeCursorModelFlags, models, payload);
 }
 
 /**
@@ -191,27 +155,7 @@ export function mergeCursorModelFlags(models, payload) {
  * picker flags needed to resolve "Auto (Server Picks)" to a real model.
  */
 export function parseCursorAvailableModels(payload) {
-  const response = decodeMessage(payload);
-  const seen = new Set();
-  const models = [];
-
-  for (const entry of response.get(RESPONSE_AVAILABLE_MODELS_FIELD) || []) {
-    if (!entry?.value || typeof entry.value === "number") continue;
-    const fields = decodeMessage(entry.value);
-    const id = firstString(fields, AVAILABLE_MODEL_NAME_FIELD).trim();
-    if (!id || seen.has(id)) continue;
-    seen.add(id);
-
-    models.push({
-      id,
-      defaultOn: firstBool(fields, AVAILABLE_MODEL_DEFAULT_ON_FIELD),
-      isChatOnly: firstBool(fields, AVAILABLE_MODEL_IS_CHAT_ONLY_FIELD),
-      supportsAgent: firstBool(fields, AVAILABLE_MODEL_SUPPORTS_AGENT_FIELD),
-      isHidden: firstBool(fields, AVAILABLE_MODEL_IS_HIDDEN_FIELD),
-    });
-  }
-
-  return models;
+  return callRust(rustCM.parseCursorAvailableModels, payload);
 }
 
 /**
@@ -221,14 +165,7 @@ export function parseCursorAvailableModels(payload) {
  * the picker's defaultOn model, then the first usable agent model.
  */
 export function resolveAutoModelSelection(models) {
-  if (!Array.isArray(models) || models.length === 0) return null;
-  const usable = models.filter((model) => model.supportsAgent && !model.isChatOnly && !model.isHidden);
-  if (usable.length === 0) return null;
-  const preferred = usable.find((model) => model.defaultOn) || usable[0];
-  return {
-    modelId: preferred.id,
-    matchedBy: "auto-default",
-  };
+  return callRust(rustCM.resolveAutoModelSelection, models);
 }
 
 /**

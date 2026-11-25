@@ -1,0 +1,103 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "open-sse/services/cursorModels.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "cursormodels-rs",
+  "exports": [
+    {
+      "name": "parseCursorUsableModels",
+      "file": "open-sse/services/cursorModels.js",
+      "line": 68,
+      "params": [
+        { "name": "payload", "ts_type": "unknown", "optional": false, "rest": false }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "mergeCursorModelFlags",
+      "file": "open-sse/services/cursorModels.js",
+      "line": 178,
+      "params": [
+        { "name": "models", "ts_type": "unknown", "optional": false, "rest": false },
+        { "name": "payload", "ts_type": "unknown", "optional": false, "rest": false }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseCursorAvailableModels",
+      "file": "open-sse/services/cursorModels.js",
+      "line": 193,
+      "params": [
+        { "name": "payload", "ts_type": "unknown", "optional": false, "rest": false }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "resolveAutoModelSelection",
+      "file": "open-sse/services/cursorModels.js",
+      "line": 223,
+      "params": [
+        { "name": "models", "ts_type": "unknown", "optional": false, "rest": false }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "resolveCursorModels",
+      "file": "open-sse/services/cursorModels.js",
+      "line": 238,
+      "params": [
+        { "name": "credentials", "ts_type": "unknown", "optional": false, "rest": false },
+        { "name": "options", "ts_type": "unknown", "optional": true, "rest": false }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "clearCursorModelCache",
+      "file": "open-sse/services/cursorModels.js",
+      "line": 262,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "resolveCursorModels",
+      "file": "open-sse/services/cursorModels.js",
+      "line": 238,
+      "reason": "async fetch + TTL cache + http2 — adapter keeps the orchestration and calls the ported parse/merge exports"
+    },
+    {
+      "name": "clearCursorModelCache",
+      "file": "open-sse/services/cursorModels.js",
+      "line": 262,
+      "reason": "clears the JS-side catalogCache that only the js_only fetch path populates"
+    }
+  ]
+}
