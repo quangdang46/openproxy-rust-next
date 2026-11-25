@@ -1,0 +1,124 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "open-sse/services/capacityAdapter.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "capacityadapter-rs",
+  "exports": [
+    {
+      "name": "getCapacityAdapterConfig",
+      "file": "open-sse/services/capacityAdapter.js",
+      "line": 38,
+      "params": [
+        { "name": "cap", "ts_type": "unknown", "optional": false, "rest": false },
+        { "name": "settings", "ts_type": "unknown", "optional": false, "rest": false }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getCapacityAdapterModels",
+      "file": "open-sse/services/capacityAdapter.js",
+      "line": 49,
+      "params": [
+        { "name": "settings", "ts_type": "unknown", "optional": false, "rest": false }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getCapacityAdapterStrategy",
+      "file": "open-sse/services/capacityAdapter.js",
+      "line": 60,
+      "params": [
+        { "name": "cap", "ts_type": "unknown", "optional": false, "rest": false },
+        { "name": "settings", "ts_type": "unknown", "optional": false, "rest": false }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getActiveAdapterStrategy",
+      "file": "open-sse/services/capacityAdapter.js",
+      "line": 69,
+      "params": [
+        { "name": "requiredCapabilities", "ts_type": "unknown", "optional": false, "rest": false },
+        { "name": "settings", "ts_type": "unknown", "optional": false, "rest": false }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "augmentModelsWithCapacityAdapter",
+      "file": "open-sse/services/capacityAdapter.js",
+      "line": 92,
+      "params": [
+        { "name": "models", "ts_type": "unknown", "optional": false, "rest": false },
+        { "name": "requiredCapabilities", "ts_type": "unknown", "optional": false, "rest": false },
+        { "name": "settings", "ts_type": "unknown", "optional": false, "rest": false }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "stripHistoryForContext",
+      "file": "open-sse/services/capacityAdapter.js",
+      "line": 124,
+      "params": [
+        { "name": "body", "ts_type": "unknown", "optional": false, "rest": false },
+        { "name": "contextWindow", "ts_type": "unknown", "optional": false, "rest": false }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "withCapacityAdapterStripping",
+      "file": "open-sse/services/capacityAdapter.js",
+      "line": 158,
+      "params": [
+        { "name": "handleSingleModel", "ts_type": "unknown", "optional": false, "rest": false },
+        { "name": "adapterModels", "ts_type": "unknown", "optional": false, "rest": false }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "augmentModelsWithCapacityAdapter",
+      "file": "open-sse/services/capacityAdapter.js",
+      "line": 92,
+      "reason": "calls getCapabilitiesForModel per model (888-line capabilities module) — stays JS"
+    },
+    {
+      "name": "withCapacityAdapterStripping",
+      "file": "open-sse/services/capacityAdapter.js",
+      "line": 158,
+      "reason": "wraps a callback + calls getCapabilitiesForModel per model — stays JS"
+    }
+  ],
+  "notes": "5 pure sync exports ported. stripHistoryForContext returns an indices plan {key,indices} (or null for the unchanged case) — the index.cjs wrapper rebuilds {...body,[key]:arr[indices]} preserving === body and shared element refs. Wire limitations (shared object identity for Set-dedup, prototypes/Object.create(null), custom toString) documented in parity-manual.mjs."
+}
