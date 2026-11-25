@@ -1,0 +1,49 @@
+{"fn":"toNumericSessionId","args":["123"],"ok":"123"}
+{"fn":"toNumericSessionId","args":["-45"],"ok":"-45"}
+{"fn":"toNumericSessionId","args":["007"],"ok":"007"}
+{"fn":"toNumericSessionId","args":["-0"],"ok":"-0"}
+{"fn":"toNumericSessionId","args":["0"],"ok":"0"}
+{"fn":"toNumericSessionId","args":["abc-def"],"ok":"-3163508801685933376"}
+{"fn":"toNumericSessionId","args":["-abc"],"ok":"-7250098295833878845"}
+{"fn":"toNumericSessionId","args":[""],"ok":null}
+{"fn":"toNumericSessionId","args":["   "],"ok":null}
+{"fn":"toNumericSessionId","args":["  padded  "],"ok":"-5186375701124408595"}
+{"fn":"toNumericSessionId","args":["  -12  "],"ok":"-12"}
+{"fn":"toNumericSessionId","args":["-"],"ok":"-4139898923029504249"}
+{"fn":"toNumericSessionId","args":["+5"],"ok":"-278873215304611275"}
+{"fn":"toNumericSessionId","args":["12a"],"ok":"-8533410032617495678"}
+{"fn":"toNumericSessionId","args":["１２３"],"ok":"-3490328078689564668"}
+{"fn":"toNumericSessionId","args":[null],"ok":null}
+{"fn":"toNumericSessionId","args":[5],"ok":null}
+{"fn":"toNumericSessionId","args":[{}],"ok":null}
+{"fn":"toNumericSessionId","args":["a very long session id that keeps going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going"],"ok":null}
+{"fn":"resolveSessionIdentity","args":[{"headers":{"x-session-id":"hdr-1"},"body":{},"connectionId":"c1"}],"ok":{"sessionId":"hdr-1","ephemeral":false}}
+{"fn":"resolveSessionIdentity","args":[{"headers":{"x-session-id":"  spaced  "},"body":{}}],"ok":{"sessionId":"spaced","ephemeral":false}}
+{"fn":"resolveSessionIdentity","args":[{"headers":{"x-amp-thread-id":"amp-9","x-session-id":"lower-priority"},"body":{}}],"ok":{"sessionId":"lower-priority","ephemeral":false}}
+{"fn":"resolveSessionIdentity","args":[{"headers":{"session_id":"under-score"},"body":{}}],"ok":{"sessionId":"under-score","ephemeral":false}}
+{"fn":"resolveSessionIdentity","args":[{"headers":{"x-client-request-id":"req-42"},"body":{}}],"ok":{"sessionId":"req-42","ephemeral":false}}
+{"fn":"resolveSessionIdentity","args":[{"headers":{},"body":{"metadata":{"user_id":"_session_123e4567-e89b-12d3-a456-426614174000"}}}],"ok":{"sessionId":"claude:123e4567-e89b-12d3-a456-426614174000","ephemeral":false}}
+{"fn":"resolveSessionIdentity","args":[{"headers":{"x-claude-code-session-id":"cl-hdr"},"body":{"metadata":{"user_id":"_session_aaa"}}}],"ok":{"sessionId":"claude:aaa","ephemeral":false}}
+{"fn":"resolveSessionIdentity","args":[{"headers":{},"body":{"metadata":{"user_id":"{\"session_id\":\"json-sid\"}"}}}],"ok":{"sessionId":"claude:json-sid","ephemeral":false}}
+{"fn":"resolveSessionIdentity","args":[{"headers":{},"body":{"metadata":{"user_id":"{\"session_id\":5}"}}}],"ok":{"sessionId":"{\"session_id\":5}","ephemeral":false}}
+{"fn":"resolveSessionIdentity","args":[{"headers":{},"body":{"request":{"sessionId":"ag-sid"}}}],"ok":{"sessionId":"antigravity:ag-sid","ephemeral":false}}
+{"fn":"resolveSessionIdentity","args":[{"headers":{},"body":{"request":{"sessionId":""},"requestId":"kiro/123e4567-e89b-12d3-a456-426614174000/extra"}}],"ok":{"sessionId":"antigravity:123e4567-e89b-12d3-a456-426614174000","ephemeral":false}}
+{"fn":"resolveSessionIdentity","args":[{"headers":{},"body":{"requestId":"KIRO/123e4567-e89b-12d3-a456-426614174000/x"}}],"ok":{"sessionId":"antigravity:123e4567-e89b-12d3-a456-426614174000","ephemeral":false}}
+{"fn":"resolveSessionIdentity","args":[{"headers":{},"body":{"requestId":"other/123e4567-e89b-12d3-a456-426614174000/x"}}],"ok":{"sessionId":"antigravity:123e4567-e89b-12d3-a456-426614174000","ephemeral":false}}
+{"fn":"resolveSessionIdentity","args":[{"headers":{"x-session-id":"hdr-wins"},"body":{"request":{"sessionId":"ag-wins"}}}],"ok":{"sessionId":"antigravity:ag-wins","ephemeral":false}}
+{"fn":"resolveSessionIdentity","args":[{"headers":{},"body":{"prompt_cache_key":"pck"}}],"ok":{"sessionId":"pck","ephemeral":false}}
+{"fn":"resolveSessionIdentity","args":[{"headers":{},"body":{"session_id":"bsid"}}],"ok":{"sessionId":"bsid","ephemeral":false}}
+{"fn":"resolveSessionIdentity","args":[{"headers":{},"body":{"conversation_id":"conv-1"}}],"ok":{"sessionId":"conv-1","ephemeral":false}}
+{"fn":"resolveSessionIdentity","args":[{"headers":{},"body":{"metadata":{"user_id":"raw-uid"}}}],"ok":{"sessionId":"raw-uid","ephemeral":false}}
+{"fn":"resolveSessionIdentity","args":[{"headers":{"x-session-id":"k-sid"},"body":{},"scope":"kiro"}],"ok":{"sessionId":"k-sid","ephemeral":false}}
+{"fn":"resolveSessionIdentity","args":[{"headers":{},"body":{},"workspaceId":"  ws-1  "}],"ok":{"sessionId":"ws-1","ephemeral":false}}
+{"fn":"resolveSessionIdentity","args":[{"headers":{},"body":{},"workspaceId":"ws","scope":"kiro"}],"ok":{"sessionId":"ws","ephemeral":false}}
+{"fn":"resolveSessionIdentity","args":[null],"error":"Cannot destructure property 'headers' of '(intermediate value)(intermediate value)(intermediate value)' as it is null."}
+{"fn":"resolveSessionId","args":[{"headers":{"x-session-id":"rs-1"},"body":{}}],"ok":"rs-1"}
+{"fn":"resolveSessionId","args":[{"headers":{},"body":{},"workspaceId":"ws-rs"}],"ok":"ws-rs"}
+{"fn":"resolveSessionId","args":[{"headers":{"x-session-id":"x"},"scope":"kiro"}],"ok":"x"}
+{"fn":"resolveSessionId","args":[null],"error":"Cannot destructure property 'headers' of '(intermediate value)(intermediate value)(intermediate value)' as it is null."}
+{"fn":"captureSessionId","args":[{"prompt_cache_key":"cap-1"},{"rawHeaders":{"x-session-id":"cap-hdr"}},"conn-1",""],"ok":"cap-hdr"}
+{"fn":"captureSessionId","args":[{},{"rawHeaders":{"session-id":"cap-2"}},"conn-2","kiro"],"ok":"cap-2"}
+{"fn":"captureSessionId","args":[{"x":1},{"rawHeaders":{"x-session-id":"cap-3"}},"conn-3"],"ok":"cap-3"}
+{"fn":"clearSessionStore","args":[],"ok":{"$undefined":true}}

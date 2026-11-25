@@ -1,0 +1,49 @@
+{"fn":"toNumericSessionId","args":["123"]}
+{"fn":"toNumericSessionId","args":["-45"]}
+{"fn":"toNumericSessionId","args":["007"]}
+{"fn":"toNumericSessionId","args":["-0"]}
+{"fn":"toNumericSessionId","args":["0"]}
+{"fn":"toNumericSessionId","args":["abc-def"]}
+{"fn":"toNumericSessionId","args":["-abc"]}
+{"fn":"toNumericSessionId","args":[""]}
+{"fn":"toNumericSessionId","args":["   "]}
+{"fn":"toNumericSessionId","args":["  padded  "]}
+{"fn":"toNumericSessionId","args":["  -12  "]}
+{"fn":"toNumericSessionId","args":["-"]}
+{"fn":"toNumericSessionId","args":["+5"]}
+{"fn":"toNumericSessionId","args":["12a"]}
+{"fn":"toNumericSessionId","args":["１２３"]}
+{"fn":"toNumericSessionId","args":[null]}
+{"fn":"toNumericSessionId","args":[5]}
+{"fn":"toNumericSessionId","args":[{}]}
+{"fn":"toNumericSessionId","args":["a very long session id that keeps going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going and going"]}
+{"fn":"resolveSessionIdentity","args":[{"headers":{"x-session-id":"hdr-1"},"body":{},"connectionId":"c1"}]}
+{"fn":"resolveSessionIdentity","args":[{"headers":{"x-session-id":"  spaced  "},"body":{}}]}
+{"fn":"resolveSessionIdentity","args":[{"headers":{"x-amp-thread-id":"amp-9","x-session-id":"lower-priority"},"body":{}}]}
+{"fn":"resolveSessionIdentity","args":[{"headers":{"session_id":"under-score"},"body":{}}]}
+{"fn":"resolveSessionIdentity","args":[{"headers":{"x-client-request-id":"req-42"},"body":{}}]}
+{"fn":"resolveSessionIdentity","args":[{"headers":{},"body":{"metadata":{"user_id":"_session_123e4567-e89b-12d3-a456-426614174000"}}}]}
+{"fn":"resolveSessionIdentity","args":[{"headers":{"x-claude-code-session-id":"cl-hdr"},"body":{"metadata":{"user_id":"_session_aaa"}}}]}
+{"fn":"resolveSessionIdentity","args":[{"headers":{},"body":{"metadata":{"user_id":"{\"session_id\":\"json-sid\"}"}}}]}
+{"fn":"resolveSessionIdentity","args":[{"headers":{},"body":{"metadata":{"user_id":"{\"session_id\":5}"}}}]}
+{"fn":"resolveSessionIdentity","args":[{"headers":{},"body":{"request":{"sessionId":"ag-sid"}}}]}
+{"fn":"resolveSessionIdentity","args":[{"headers":{},"body":{"request":{"sessionId":""},"requestId":"kiro/123e4567-e89b-12d3-a456-426614174000/extra"}}]}
+{"fn":"resolveSessionIdentity","args":[{"headers":{},"body":{"requestId":"KIRO/123e4567-e89b-12d3-a456-426614174000/x"}}]}
+{"fn":"resolveSessionIdentity","args":[{"headers":{},"body":{"requestId":"other/123e4567-e89b-12d3-a456-426614174000/x"}}]}
+{"fn":"resolveSessionIdentity","args":[{"headers":{"x-session-id":"hdr-wins"},"body":{"request":{"sessionId":"ag-wins"}}}]}
+{"fn":"resolveSessionIdentity","args":[{"headers":{},"body":{"prompt_cache_key":"pck"}}]}
+{"fn":"resolveSessionIdentity","args":[{"headers":{},"body":{"session_id":"bsid"}}]}
+{"fn":"resolveSessionIdentity","args":[{"headers":{},"body":{"conversation_id":"conv-1"}}]}
+{"fn":"resolveSessionIdentity","args":[{"headers":{},"body":{"metadata":{"user_id":"raw-uid"}}}]}
+{"fn":"resolveSessionIdentity","args":[{"headers":{"x-session-id":"k-sid"},"body":{},"scope":"kiro"}]}
+{"fn":"resolveSessionIdentity","args":[{"headers":{},"body":{},"workspaceId":"  ws-1  "}]}
+{"fn":"resolveSessionIdentity","args":[{"headers":{},"body":{},"workspaceId":"ws","scope":"kiro"}]}
+{"fn":"resolveSessionIdentity","args":[null]}
+{"fn":"resolveSessionId","args":[{"headers":{"x-session-id":"rs-1"},"body":{}}]}
+{"fn":"resolveSessionId","args":[{"headers":{},"body":{},"workspaceId":"ws-rs"}]}
+{"fn":"resolveSessionId","args":[{"headers":{"x-session-id":"x"},"scope":"kiro"}]}
+{"fn":"resolveSessionId","args":[null]}
+{"fn":"captureSessionId","args":[{"prompt_cache_key":"cap-1"},{"rawHeaders":{"x-session-id":"cap-hdr"}},"conn-1",""]}
+{"fn":"captureSessionId","args":[{},{"rawHeaders":{"session-id":"cap-2"}},"conn-2","kiro"]}
+{"fn":"captureSessionId","args":[{"x":1},{"rawHeaders":{"x-session-id":"cap-3"}},"conn-3"]}
+{"fn":"clearSessionStore","args":[]}
