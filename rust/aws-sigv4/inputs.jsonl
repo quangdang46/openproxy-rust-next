@@ -1,0 +1,37 @@
+{"fn":"escapeUri","args":["us.anthropic.claude-sonnet-4-20250514-v1:0"]}
+{"fn":"escapeUri","args":["a!b'c(d)e*f"]}
+{"fn":"escapeUri","args":["~._-AZaz09"]}
+{"fn":"escapeUri","args":["a b/c?d#e"]}
+{"fn":"escapeUri","args":["caf\u00e9 \u4e2d\u6587 \ud83d\ude00"]}
+{"fn":"escapeUri","args":[5]}
+{"fn":"escapeUri","args":[null]}
+{"fn":"escapeUri","args":[true]}
+{"fn":"escapeUri","args":[["a","b"]]}
+{"fn":"escapeUri","args":[{}]}
+{"fn":"escapeUri","args":[{"$utf16":[55296]}]}
+{"fn":"escapeUri","args":[{"$utf16":[97,98]}]}
+{"fn":"signAwsRequest","args":[{"method":"POST","url":"https://iam.amazonaws.com/","headers":{"Content-Type":"application/x-www-form-urlencoded; charset=utf-8","Content-Length":"46"},"body":"Action=ListUsers&Version=2010-05-08","region":"us-east-1","service":"iam","credentials":{"accessKeyId":"AKIDEXAMPLE","secretAccessKey":"wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY"},"date":{"$date":"2015-08-30T12:36:00.000Z"}}]}
+{"fn":"signAwsRequest","args":[{"method":"POST","url":"https://bedrock-runtime.us-east-1.amazonaws.com/model/us.anthropic.claude-sonnet-4-20250514-v1%3A0/invoke-with-response-stream","headers":{"Content-Type":"application/json"},"body":"{\"anthropic_version\":\"bedrock-2023-05-31\",\"messages\":[]}","region":"us-east-1","service":"bedrock","credentials":{"accessKeyId":"AKIDEXAMPLE","secretAccessKey":"wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY"},"date":{"$date":"2015-08-30T12:36:00.000Z"}}]}
+{"fn":"signAwsRequest","args":[{"method":"POST","url":"https://bedrock-runtime.us-east-1.amazonaws.com/model/us.anthropic.claude-sonnet-4-20250514-v1%3A0/invoke-with-response-stream","headers":{"Content-Type":"application/json"},"body":"{\"anthropic_version\":\"bedrock-2023-05-31\",\"messages\":[]}","region":"us-east-1","service":"bedrock","credentials":{"accessKeyId":"AKIDEXAMPLE","secretAccessKey":"wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY","sessionToken":"FwoGZXIvYXdzEExample"},"date":{"$date":"2015-08-30T12:36:00.000Z"}}]}
+{"fn":"signAwsRequest","args":[{"method":"POST","url":"https://bedrock-runtime.us-east-1.amazonaws.com/model/us.anthropic.claude-sonnet-4-20250514-v1%3A0/invoke-with-response-stream","headers":{"Content-Type":"application/json"},"body":"{}","region":"us-east-1","service":"bedrock","credentials":{"accessKeyId":"AKIDEXAMPLE","secretAccessKey":"wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY"},"doubleEncodePath":false,"date":{"$date":"2015-08-30T12:36:00.000Z"}}]}
+{"fn":"signAwsRequest","args":[{"method":"post","url":"https://iam.amazonaws.com/","headers":{"Content-Type":"application/x-www-form-urlencoded; charset=utf-8","Content-Length":"46"},"body":"Action=ListUsers&Version=2010-05-08","region":"us-east-1","service":"iam","credentials":{"accessKeyId":"AKIDEXAMPLE"},"date":{"$date":"2015-08-30T12:36:00.000Z"}}]}
+{"fn":"signAwsRequest","args":[{"method":"POST","url":"https://iam.amazonaws.com/?b=2&a=1","headers":{},"body":"","region":"us-east-1","service":"iam","credentials":{"accessKeyId":"AKIDEXAMPLE","secretAccessKey":"wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY"},"date":{"$date":"2015-08-30T12:36:00.000Z"}}]}
+{"fn":"signAwsRequest","args":[{"method":"POST","url":"https://iam.amazonaws.com/","headers":{"Content-Type":"application/x-www-form-urlencoded; charset=utf-8","Content-Length":"46"},"body":"Action=ListUsers&Version=2010-05-08","region":"us-east-1","service":"iam","credentials":{"accessKeyId":"AKIDEXAMPLE","secretAccessKey":"wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY"},"date":{"$date":"2015-08-30T12:36:00.000Z"}}]}
+{"fn":"signAwsRequest","args":[null]}
+{"fn":"signAwsRequest","args":[{"$undefined":true}]}
+{"fn":"signAwsRequest","args":[5]}
+{"fn":"signAwsRequest","args":[{"method":"POST","url":"not a url","region":"r","service":"s","credentials":{"accessKeyId":"a","secretAccessKey":"b"},"date":{"$date":"2015-08-30T12:36:00.000Z"}}]}
+{"fn":"signAwsRequest","args":[{"method":"POST","url":"https://h/p","region":"r","service":"s","credentials":{"accessKeyId":"a","secretAccessKey":"b"},"date":"2015-08-30"}]}
+{"fn":"signAwsRequest","args":[{"method":"POST","url":"https://h/p","region":"r","service":"s","credentials":{"accessKeyId":"a","secretAccessKey":"b"},"date":{"$date":"Invalid"}}]}
+{"fn":"signAwsRequest","args":[{"method":"POST","url":"https://h/p","region":"r","service":"s","credentials":{"accessKeyId":"a","secretAccessKey":"b"},"date":null}]}
+{"fn":"signAwsRequest","args":[{"url":"https://h/p","region":"r","service":"s","credentials":{"accessKeyId":"a","secretAccessKey":"b"},"date":{"$date":"2015-08-30T12:36:00.000Z"}}]}
+{"fn":"signAwsRequest","args":[{"method":null,"url":"https://h/p","region":"r","service":"s","credentials":{"accessKeyId":"a","secretAccessKey":"b"},"date":{"$date":"2015-08-30T12:36:00.000Z"}}]}
+{"fn":"signAwsRequest","args":[{"method":5,"url":"https://h/p","region":"r","service":"s","credentials":{"accessKeyId":"a","secretAccessKey":"b"},"date":{"$date":"2015-08-30T12:36:00.000Z"}}]}
+{"fn":"signAwsRequest","args":[{"method":"POST","url":"https://h/p","region":"r","service":"s","credentials":{"accessKeyId":"a","secretAccessKey":"b"},"body":5,"date":{"$date":"2015-08-30T12:36:00.000Z"}}]}
+{"fn":"signAwsRequest","args":[{"method":"POST","url":"https://h/p","region":"r","service":"s","credentials":{"accessKeyId":"a","secretAccessKey":"b"},"body":{},"date":{"$date":"2015-08-30T12:36:00.000Z"}}]}
+{"fn":"signAwsRequest","args":[{"method":"POST","url":"https://h/p","region":"r","service":"s","credentials":{"accessKeyId":"a","secretAccessKey":"b"},"body":{"$bytes":[65,66]},"date":{"$date":"2015-08-30T12:36:00.000Z"}}]}
+{"fn":"signAwsRequest","args":[{"method":"POST","url":"https://h/p","region":"r","service":"s","credentials":{"accessKeyId":"a","secretAccessKey":"b"},"headers":{"2":"b","1":"a","X-Custom":" v  w "},"date":{"$date":"2015-08-30T12:36:00.000Z"}}]}
+{"fn":"signAwsRequest","args":[{"method":"POST","url":"https://h/p","region":"r","service":"s","credentials":{"accessKeyId":"a","secretAccessKey":"b"},"headers":"ab","date":{"$date":"2015-08-30T12:36:00.000Z"}}]}
+{"fn":"signAwsRequest","args":[{"method":"POST","url":"https://h/p","region":"r","service":"s","credentials":{"accessKeyId":"a","secretAccessKey":"b"},"headers":{"X-Null":null,"X-Undef":{"$undefined":true},"X-Ok":"1"},"date":{"$date":"2015-08-30T12:36:00.000Z"}}]}
+{"fn":"signAwsRequest","args":[{"method":"POST","url":"https://h/a b/../c d","region":"r","service":"s","credentials":{"accessKeyId":"a","secretAccessKey":"b"},"date":{"$date":"2015-08-30T12:36:00.000Z"}}]}
+{"fn":"signAwsRequest","args":[{"method":"POST","url":"http://user:pw@EXAMPLE.com:8080/p#frag","region":"r","service":"s","credentials":{"accessKeyId":"a","secretAccessKey":"b"},"date":{"$date":"2015-08-30T12:36:00.000Z"}}]}
