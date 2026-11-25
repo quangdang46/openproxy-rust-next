@@ -664,7 +664,7 @@ pub fn resolve_session_identity(arg0: Value) -> Result<Value, String> {
 
 /// `deriveSessionId(connectionId)` for arbitrary JSON values (the dedicated
 /// export only accepts strings; internally any truthy value is a Map key).
-fn derive_session_id_value(connection_id: &Value) -> Result<String, String> {
+pub fn derive_session_id_value(connection_id: &Value) -> Result<String, String> {
     if !truthy(connection_id) {
         return Ok(binary_style_id());
     }

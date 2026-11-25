@@ -32,9 +32,15 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 
 /// `deriveSessionId`.
 #[napi(js_name = "deriveSessionId")]
-pub fn derive_session_id(connection_id: String) -> napi::Result<String> {
+pub fn derive_session_id(connection_id: Option<String>) -> napi::Result<String> {
     run(move || {
-        let out = port::derive_session_id(connection_id)?;
+        // `undefined`/`null` -> falsy -> generateBinaryStyleId (JS `!connectionId`).
+        // Non-string truthy ids remain unsupported over the String boundary.
+        let v = match connection_id {
+            Some(s) => serde_json::Value::String(s),
+            None => crate::js::undefined(),
+        };
+        let out = port::derive_session_id_value(&v)?;
         Ok(out)
     })
 }

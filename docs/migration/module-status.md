@@ -16,7 +16,7 @@ One row per migration PR. Update in the same PR that migrates a module.
 | `open-sse/shared/qoder/constants.js` (13 function exports) | behavioral-spec — qoder area | local | yes | diff 248/248 + 44-case manual parity, gate pass | RUST_PASS |
 | `open-sse/shared/qoder/queue.js` (4 of 6 exports) | behavioral-spec — qoder area | local | yes | diff 135/135 + 24-case manual parity, gate pass | RUST_PASS |
 | `src/lib/db/helpers/` (`parseJson`, `stringifyJson`, `stripNullBytes`) | behavioral-spec/05-data-behavior | local | yes | diff 127/127 + 60-case manual parity, gate pass | RUST_PASS |
-| `open-sse/translator/concerns/` (29 pure exports ported, 9 js_only) | behavioral-spec/04-core-engine (request/response-translation, tool-calling, streaming-sse) | local | yes | diff 1557/1557 + 508-case manual parity, translator suite regression-clean; gate DoD items pass individually, gate wrapper hung in coverage phase — documented below | RUST_PASS |
+| `open-sse/translator/concerns/` (32 pure exports ported, 6 js_only) | behavioral-spec/04-core-engine (request/response-translation, tool-calling, streaming-sse) | local | yes | diff 1644/1644 + 508-case manual parity, translator suite regression-clean; gate DoD items pass individually, gate wrapper hung in coverage phase — documented below | RUST_PASS |
 | `open-sse/lib/deepseek-pow{,-hash}.js` (`findDeepSeekPowNonce`, `solveDeepSeekPow`; async worker stays js_only) | behavioral-spec/04-core-engine/deepseek-pow | local | yes | diff 431/431 + 60-case manual parity (real nonce vectors), cli-build-artifacts test pass | RUST_PASS |
 | `open-sse/rtk/filters/` (all 12 filter fns; regex consts + filterName stay JS) | behavioral-spec/04-core-engine/rtk-filters | local | yes | diff 414/414 + 34-case manual parity, rtk suites 104 pass / 0 fail | RUST_PASS |
 | `open-sse/shared/clineAuth.js` (`getClineAccessToken`, `getClineAuthorizationHeader`; buildClineHeaders stays js_only) | behavioral-spec/04-core-engine/cline-auth | local | yes | diff 24/24 + 34-case manual parity, cline-auth test 4/4 | RUST_PASS |
@@ -125,20 +125,24 @@ Notes:
   the own property `JSON.parse` creates; now `Object.defineProperty`.
   Note: `rust-anything refresh` regenerates this file — reapply if the
   crate is refreshed. Other crates' `index.cjs` have the same latent bug.
-- `open-sse/translator/concerns/`: 29 pure helpers ported across
+- `open-sse/translator/concerns/`: 32 pure helpers ported across
   `finishReason.js`, `image.js` (data-URI only), `json.js`, `reasoning.js`,
-  `thinking.js`, `thinkingUnified.js` (pure fns), `toolCall.js` (pure fns),
-  `usage.js`, `message.js`, `kiroConversation.js`, `claudeMessage.js`
-  (`openAICompletionToClaudeMessage`; `Date.now()` fallback ids
-  `msg_<ts>`/`toolu_<ts>_<n>` are nondeterministic — deterministic surface
-  diffed, fallbacks smoke-verified). 9 stay `js_only`:
-  `buildChunk` (returned chunk embeds the caller `delta` **by reference** —
-  `claude-to-openai.js` mutates `toolCall.function.arguments` after emit and
-  deferred readers must see it; object identity cannot cross the bridge —
-  caught by `golden-response-stream.test.js`), `fetchImageAsBase64` +
-  `prefetchRemoteImages` (network/SSRF), `applyThinking`/`stripUnsupported*`
-  (mutate request bodies in place / need provider capability tables), Kiro
-  `nameMap`-adjacent stateful helpers. JS wrappers delegate via `createRequire` +
+  `thinking.js`, `thinkingUnified.js` (pure fns), `toolCall.js` (all but
+  `buildChunk`), `usage.js`, `message.js`, `kiroConversation.js`,
+  `claudeMessage.js` (`openAICompletionToClaudeMessage`;
+  `Date.now()` fallback ids `msg_<ts>`/`toolu_<ts>_<n>` are
+  nondeterministic — deterministic surface diffed, fallbacks
+  smoke-verified). `toolCall.js` mutators (`ensureToolCallIds`,
+  `fixMissingToolResponses`) use edits/`$ref`-items replay adapters;
+  `fallbackToolCallId` is `Date.now()`-nondeterministic (smoke-verified).
+  6 stay `js_only`: `buildChunk` (returned chunk embeds the caller
+  `delta` **by reference** — `claude-to-openai.js` mutates
+  `toolCall.function.arguments` after emit and deferred readers must see
+  it; object identity cannot cross the bridge — caught by
+  `golden-response-stream.test.js`), `fetchImageAsBase64` +
+  `prefetchRemoteImages` (network/SSRF), `applyThinking`/
+  `stripUnsupported*` (mutate request bodies in place / need provider
+  capability tables), Kiro `nameMap`-adjacent stateful helpers. JS wrappers delegate via `createRequire` +
   `rust/translator-concerns/index.cjs`; Rust errors propagate (no fallback).
 - `rust/translator-concerns/index.cjs`: the binary wire cannot express
   `undefined`/`NaN`/`-0`/`Map`/`Set`/`Date`/bytes — Rust emits single-key
@@ -177,6 +181,6 @@ Notes:
 | `open-sse/utils/awsSigv4.js` (`escapeUri`, `signAwsRequest`, whole module; SigV4 for Bedrock) | behavioral-spec/04-core-engine/aws-sigv4 | local | yes | diff 61/61 (aws4-pinned vectors) + repo test 8/8 | RUST_PASS |
 | `open-sse/utils/kiroSessionReplay.js` (`applyKiroSessionReplay`, `clearKiroSessionReplayStore`, whole module; msg0 freeze/replay store) | behavioral-spec/04-core-engine/kiro-session-replay | local | yes | diff 26/26 (2 throws) + repo test 14/14 | RUST_PASS |
 | `open-sse/utils/upstreamHeaders.js` (`upstreamResponseHeaders`, whole module; pairs-flattening adapter for Headers-like args) | behavioral-spec/04-core-engine/upstream-headers | local | yes | diff 25/25 (6 throws) + repo test 7/7 + Headers/Map smoke | RUST_PASS |
-| `open-sse/utils/sessionManager.js` (all 8 exports, whole module; session-id stores + extraction) | behavioral-spec/04-core-engine/session-manager | local | yes | diff 49/49 (2 throws, deterministic subset — nondet ids can't diff) + repo tests 36/36 + store smoke | RUST_PASS |
+| `open-sse/utils/sessionManager.js` (all 8 exports, whole module; session-id stores + extraction) | behavioral-spec/04-core-engine/session-manager | local | yes | diff 49/49 (2 throws, deterministic subset — nondet ids can't diff) + repo tests 36/36 + store smoke; post-fix: `deriveSessionId` accepts `undefined`/`null` (was napi `String` rejection — caught by `coverage-all-models` 'ag' case, now 127/127) | RUST_PASS |
 | `open-sse/utils/sse.js` (`sseChunk`, `chatChunkSse`, whole module; JSON.stringify reimplemented in Rust) | behavioral-spec/04-core-engine/sse | local | yes | diff 51/51 (4 throws) + JS smoke; gate size FAIL accepted (JSON.stringify engine vs 12-line JS) | RUST_PASS |
 | `open-sse/utils/streamHelpers.js` (all 6 exports; edits-replay adapter for chunk/seenIds mutation) | behavioral-spec/04-core-engine/stream-helpers | local | yes | diff 614/614 (73 throws) + repo tests 22/22 + edits replay verified; nondet Date.now ids smoke-only | RUST_PASS |
