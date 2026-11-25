@@ -1,0 +1,14 @@
+{"fn":"applyKiroSessionReplay","args":[{"conversationId":"c1","connectionId":"conn1","modelId":"m1","systemPrompt":"sys","history":[],"currentMessage":{"userInputMessage":{"content":"hello"}}}]}
+{"fn":"applyKiroSessionReplay","args":[{"conversationId":"c1","connectionId":"conn1","modelId":"m1","systemPrompt":"sys","history":[],"currentMessage":{"userInputMessage":{"content":"turn2"}}}]}
+{"fn":"applyKiroSessionReplay","args":[{"conversationId":"c1","connectionId":"conn1","modelId":"m1","systemPrompt":"CHANGED","history":[],"currentMessage":{"userInputMessage":{"content":"turn3"}}}]}
+{"fn":"applyKiroSessionReplay","args":[{"conversationId":"c2","connectionId":"conn1","modelId":"m2","contentPrefix":"PRE","currentContentPrefix":"CUR","history":[{"userInputMessage":{"content":"first"}},{"assistantResponseMessage":{"content":"a"}}],"currentMessage":{"userInputMessage":{"content":"now"}}}]}
+{"fn":"applyKiroSessionReplay","args":[{"conversationId":"c2","connectionId":"conn1","modelId":"m2","contentPrefix":"PRE","currentContentPrefix":"CUR","history":[{"userInputMessage":{"content":"first"}},{"assistantResponseMessage":{"content":"a"}}],"currentMessage":{"userInputMessage":{"content":"now2"}}}]}
+{"fn":"applyKiroSessionReplay","args":[{"conversationId":"c3","history":[{"assistantResponseMessage":{"content":"a"}},{"userInputMessage":{"content":"u","userInputMessageContext":{"toolResults":[{"x":1}]}}}],"currentMessage":{"userInputMessage":{"content":"q"}}}]}
+{"fn":"applyKiroSessionReplay","args":[{"conversationId":"c4","history":[{"assistantResponseMessage":{"content":"a"}}],"currentMessage":{"userInputMessage":{"content":"q"}}}]}
+{"fn":"applyKiroSessionReplay","args":[{"conversationId":"c5","history":"notarray","currentMessage":null}]}
+{"fn":"applyKiroSessionReplay","args":[{"connectionId":"connX","currentMessage":{"userInputMessage":{"content":"no conv id"}}}]}
+{"fn":"applyKiroSessionReplay","args":[{"conversationId":"c6","history":[{"foo":1},null,"x"],"currentMessage":{"other":true}}]}
+{"fn":"clearKiroSessionReplayStore","args":[]}
+{"fn":"applyKiroSessionReplay","args":[{"conversationId":"c1","connectionId":"conn1","modelId":"m1","systemPrompt":"sys","history":[],"currentMessage":{"userInputMessage":{"content":"after-clear"}}}]}
+{"fn":"applyKiroSessionReplay","args":[5]}
+{"fn":"applyKiroSessionReplay","args":[{"conversationId":"c7","modelId":{"nested":[1,2]},"systemPrompt":7,"contentPrefix":true,"history":[{"userInputMessage":{"content":9}}],"currentMessage":{"userInputMessage":{"content":"x","extra":{"a":null}}}}]}
