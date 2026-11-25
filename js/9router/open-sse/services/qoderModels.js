@@ -23,6 +23,7 @@
  */
 
 import { createHash } from "crypto";
+import { createRequire } from "node:module";
 
 import { proxyAwareFetch } from "../utils/proxyFetch.js";
 import { buildCosyHeaders } from "../shared/qoder/cosy.js";
@@ -36,6 +37,25 @@ import {
   QODER_STATIC_MODEL_CONFIGS,
 } from "../shared/qoder/constants.js";
 
+// isQoderPat + routableQoderModels are ported to Rust
+// (rust/qoder-models). The async credential/catalog fetches, the caches,
+// and QODER_STATIC_MODEL_CONFIGS stay JS-side (the port embeds the two
+// display_name entries it reads).
+const require = createRequire(import.meta.url);
+const rustQM = require("../../../../rust/qoder-models/index.cjs");
+
+// The port reports V8-style "TypeError: …" reasons; restore the class.
+function callRust(fn, ...args) {
+  try {
+    return fn(...args);
+  } catch (e) {
+    if (typeof e?.message === "string" && e.message.startsWith("TypeError:")) {
+      throw new TypeError(e.message.slice("TypeError: ".length));
+    }
+    throw e;
+  }
+}
+
 const FETCH_TIMEOUT_MS = 15_000;
 const CACHE_TTL_MS = 60 * 60 * 1000; // 1h, same as the Kiro catalog
 
@@ -47,7 +67,7 @@ const PAT_REFRESH_BUFFER_MS = 5 * 60 * 1000;
 const PAT_DEFAULT_TTL_MS = 24 * 60 * 60 * 1000;
 
 export function isQoderPat(token) {
-  return typeof token === "string" && token.startsWith(PAT_PREFIX);
+  return callRust(rustQM.isQoderPat, token);
 }
 
 /** @type {Map<string, { accessToken: string, userId: string, expiresAt: number }>} */
@@ -363,36 +383,7 @@ export async function resolveQoderModels(credentials, options = {}) {
  * what the router will actually route instead of collapsing to one or two keys.
  */
 export function routableQoderModels(catalog) {
-  if (!catalog) return [];
-  const out = [];
-  const seen = new Set();
-
-  // Static fallback keys first (Sonus `smodel` / Cantus `cmodel`). The live
-  // catalog often omits them, yet the executor still routes them through
-  // QODER_STATIC_MODEL_CONFIGS — so they must not vanish from /v1/models just
-  // because the live catalog replaced the static provider list. A catalog entry
-  // for the same key always wins.
-  const catalogKeys = new Set([
-    ...(catalog.models || []).map((m) => m?.id),
-    ...(catalog.rawConfigs ? [...catalog.rawConfigs.keys()] : []),
-  ]);
-  for (const [key, cfg] of Object.entries(QODER_STATIC_MODEL_CONFIGS)) {
-    if (!key || seen.has(key) || catalogKeys.has(key)) continue;
-    seen.add(key);
-    out.push({ id: key, name: cfg.display_name || key, hidden: false });
-  }
-
-  for (const m of catalog.models || []) {
-    if (!m?.id || seen.has(m.id)) continue;
-    seen.add(m.id);
-    out.push({ id: m.id, name: m.name || m.id, hidden: false });
-  }
-  for (const [key, cfg] of catalog.rawConfigs || []) {
-    if (!key || seen.has(key)) continue;
-    seen.add(key);
-    out.push({ id: key, name: cfg?.display_name || key, hidden: true });
-  }
-  return out;
+  return callRust(rustQM.routableQoderModels, catalog);
 }
 
 export function invalidateQoderCatalog(credentials) {
