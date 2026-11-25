@@ -3488,3 +3488,518 @@ pub fn fix_missing_tool_responses_edits(body: Value) -> Result<Value, String> {
         }).collect::<Vec<_>>(),
     }))
 }
+
+// ---------------------------------------------------------------------------
+// modality.js — stripUnsupportedModalities. Mutates the source-format body;
+// the JS adapter replays `edits` (`{"$ref": i}` items resolve against the
+// array being replaced, preserving block identity).
+// ---------------------------------------------------------------------------
+
+const PH_CURRENT_VISION: &str = "[image omitted: model has no vision support]";
+const PH_CURRENT_AUDIO: &str = "[audio omitted: model has no audio support]";
+const PH_CURRENT_PDF: &str = "[file omitted: model has no document support]";
+const PH_PREV_VISION: &str = "[Previous image omitted from context.]";
+const PH_PREV_AUDIO: &str = "[Previous audio omitted from context.]";
+const PH_PREV_PDF: &str = "[Previous file omitted from context.]";
+
+fn placeholder(cap: &str, is_last: bool) -> &'static str {
+    match (cap, is_last) {
+        ("vision", true) => PH_CURRENT_VISION,
+        ("audioInput", true) => PH_CURRENT_AUDIO,
+        ("pdf", true) => PH_CURRENT_PDF,
+        ("vision", false) => PH_PREV_VISION,
+        ("audioInput", false) => PH_PREV_AUDIO,
+        _ => PH_PREV_PDF,
+    }
+}
+
+/// `caps[cap] === false` (strict).
+fn cap_is_false(caps: &Value, cap: &str) -> bool {
+    matches!(prop(caps, cap), Some(Value::Bool(false)))
+}
+
+/// `capForMime`: string mime -> required capability.
+fn cap_for_mime(mime: &Value) -> Option<&'static str> {
+    let m = js_str(mime)?;
+    if m.starts_with("image/") {
+        Some("vision")
+    } else if m.starts_with("audio/") {
+        Some("audioInput")
+    } else if m == "application/pdf" {
+        Some("pdf")
+    } else {
+        None
+    }
+}
+
+/// `capForOpenAIBlock`: `block?.type` -> capability (null keeps the block).
+fn cap_for_openai_block(block: &Value) -> Option<&'static str> {
+    match prop(block, "type").and_then(js_str).as_deref() {
+        Some("image_url") | Some("image") => Some("vision"),
+        Some("input_audio") | Some("audio_url") => Some("audioInput"),
+        Some("file") => Some("pdf"),
+        _ => None,
+    }
+}
+
+/// `capForClaudeBlock`.
+fn cap_for_claude_block(block: &Value) -> Option<&'static str> {
+    match prop(block, "type").and_then(js_str).as_deref() {
+        Some("image") => Some("vision"),
+        Some("document") => Some("pdf"),
+        _ => None,
+    }
+}
+
+/// The attachments filter predicate: keep = `!(A || B)` where
+/// A = `a?.contentType?.startsWith("image/")`, B = url is a `data:image/` string.
+fn attachment_keep(a: &Value) -> Result<bool, String> {
+    let drop_a = match prop(a, "contentType") {
+        None => false,
+        Some(ct) if is_nullish(ct) => false,
+        Some(ct) => match js_str(ct) {
+            Some(s) => s.starts_with("image/"),
+            None => {
+                return Err("TypeError: a?.contentType?.startsWith is not a function".to_string());
+            }
+        },
+    };
+    let drop_b = prop(a, "url")
+        .and_then(js_str)
+        .is_some_and(|u| u.starts_with("data:image/"));
+    Ok(!(drop_a || drop_b))
+}
+
+/// `p?.inlineData?.mimeType || p?.fileData?.mimeType` — first truthy wins.
+fn gemini_part_mime(p: &Value) -> Option<Value> {
+    let inline = prop(p, "inlineData").and_then(|d| prop(d, "mimeType"));
+    let file = prop(p, "fileData").and_then(|d| prop(d, "mimeType"));
+    match (inline, file) {
+        (Some(a), Some(b)) => {
+            if js_truthy(a) {
+                Some(a.clone())
+            } else {
+                Some(b.clone())
+            }
+        }
+        (Some(a), None) => {
+            if js_truthy(a) {
+                Some(a.clone())
+            } else {
+                None
+            }
+        }
+        (None, Some(b)) => Some(b.clone()),
+        (None, None) => None,
+    }
+}
+
+/// Object property that is an array, or None.
+fn array_prop<'a>(v: &'a Value, key: &str) -> Option<&'a Vec<Value>> {
+    match prop(v, key) {
+        Some(Value::Array(a)) => Some(a),
+        _ => None,
+    }
+}
+
+/// Modality edits: whole-array replacements carry `items` (`{"$ref": i}` into
+/// the old array, or fresh placeholder objects); `Delete` removes a key.
+enum ModEdit {
+    Delete(Vec<PathElem>),
+    SetItems {
+        path: Vec<PathElem>,
+        items: Vec<Value>,
+    },
+}
+
+fn path_elem_json(p: &PathElem) -> Value {
+    match p {
+        PathElem::Prop(s) => json!(s),
+        PathElem::Index(i) => json!(i),
+    }
+}
+
+fn mod_edits_to_json(edits: &[ModEdit]) -> Value {
+    Value::Array(
+        edits
+            .iter()
+            .map(|e| match e {
+                ModEdit::Delete(path) => json!({
+                    "op": "delete",
+                    "path": path.iter().map(path_elem_json).collect::<Vec<_>>(),
+                }),
+                ModEdit::SetItems { path, items } => json!({
+                    "op": "set",
+                    "path": path.iter().map(path_elem_json).collect::<Vec<_>>(),
+                    "items": items,
+                }),
+            })
+            .collect(),
+    )
+}
+
+/// Resolve `items` against the old array at `path`'s parent key.
+fn resolve_items(old: &Value, items: &[Value]) -> Vec<Value> {
+    items
+        .iter()
+        .map(|it| {
+            if let Value::Object(o) = it
+                && o.len() == 1
+                && let Some(idx) = o.get("$ref").and_then(Value::as_u64)
+            {
+                return old
+                    .as_array()
+                    .and_then(|a| a.get(idx as usize))
+                    .cloned()
+                    .unwrap_or(Value::Null);
+            }
+            it.clone()
+        })
+        .collect()
+}
+
+/// Apply recorded modality edits onto the owned `body` (plain-export path).
+fn apply_mod_edit(body: &mut Value, e: &ModEdit) {
+    let (path, items) = match e {
+        ModEdit::Delete(path) => (path, None),
+        ModEdit::SetItems { path, items } => (path, Some(items)),
+    };
+    let mut cur = body;
+    for p in &path[..path.len() - 1] {
+        cur = match p {
+            PathElem::Prop(k) => match cur {
+                Value::Object(m) => m.get_mut(*k).unwrap(),
+                _ => unreachable!(),
+            },
+            PathElem::Index(i) => match cur {
+                Value::Array(a) => &mut a[*i],
+                _ => unreachable!(),
+            },
+        };
+    }
+    if let (PathElem::Prop(k), Value::Object(m)) = (&path[path.len() - 1], cur) {
+        match items {
+            None => {
+                m.remove(*k);
+            }
+            Some(items) => {
+                let old = m.get(*k).cloned().unwrap_or(Value::Null);
+                m.insert((*k).to_string(), Value::Array(resolve_items(&old, items)));
+            }
+        }
+    }
+}
+
+/// `filterBlocks` core: kept elements become `{"$ref": idx}` items, then one
+/// placeholder per removed capability (Set insertion order) is appended.
+fn filter_block_items(
+    blocks: &[Value],
+    cap_of: fn(&Value) -> Option<&'static str>,
+    caps: &Value,
+    is_last: bool,
+    block_type: &str,
+) -> Vec<Value> {
+    let mut items = Vec::new();
+    let mut removed: Vec<&'static str> = Vec::new();
+    for (idx, block) in blocks.iter().enumerate() {
+        let cap = cap_of(block);
+        if let Some(c) = cap
+            && cap_is_false(caps, c)
+        {
+            if !removed.contains(&c) {
+                removed.push(c);
+            }
+            continue;
+        }
+        items.push(json!({ "$ref": idx }));
+    }
+    for c in removed {
+        let mut o = Map::new();
+        o.insert("type".to_string(), json!(block_type));
+        o.insert("text".to_string(), json!(placeholder(c, is_last)));
+        items.push(Value::Object(o));
+    }
+    items
+}
+
+/// Shared gemini/antigravity parts filter; `prefix` is the edit path to
+/// `contents` (`["contents"]` or `["request","contents"]`).
+fn strip_parts_edits(
+    contents: Option<&Vec<Value>>,
+    caps: &Value,
+    prefix: &[PathElem],
+    edits: &mut Vec<ModEdit>,
+) -> Result<(), String> {
+    let Some(cs) = contents else {
+        return Ok(());
+    };
+    let last = cs.len() as isize - 1;
+    for (i, c) in cs.iter().enumerate() {
+        if is_nullish(c) {
+            let name = if is_undef(c) { "undefined" } else { "null" };
+            return Err(format!(
+                "TypeError: Cannot read properties of {name} (reading 'parts')"
+            ));
+        }
+        let Some(parts) = array_prop(c, "parts") else {
+            continue;
+        };
+        let mut out = Vec::new();
+        let mut removed: Vec<&'static str> = Vec::new();
+        for (idx, p) in parts.iter().enumerate() {
+            let cap = gemini_part_mime(p).as_ref().and_then(cap_for_mime);
+            if let Some(cn) = cap
+                && cap_is_false(caps, cn)
+            {
+                if !removed.contains(&cn) {
+                    removed.push(cn);
+                }
+                continue;
+            }
+            out.push(json!({ "$ref": idx }));
+        }
+        for cn in removed {
+            let mut o = Map::new();
+            o.insert(
+                "text".to_string(),
+                json!(placeholder(cn, i as isize == last)),
+            );
+            out.push(Value::Object(o));
+        }
+        let mut path = prefix.to_vec();
+        path.push(PathElem::Index(i));
+        path.push(PathElem::Prop("parts"));
+        edits.push(ModEdit::SetItems { path, items: out });
+    }
+    Ok(())
+}
+
+/// `stripOpenAI` (also the `default:` case).
+fn strip_openai_edits(body: &Value, caps: &Value, edits: &mut Vec<ModEdit>) -> Result<(), String> {
+    let Some(msgs) = array_prop(body, "messages") else {
+        return Ok(());
+    };
+    let last = msgs.len() as isize - 1;
+    for (i, msg) in msgs.iter().enumerate() {
+        let is_last = i as isize == last;
+        let base = vec![PathElem::Prop("messages"), PathElem::Index(i)];
+        // First property read is `msg.images` only when vision is stripped;
+        // otherwise it is `msg.content` — nullish msg errors differ.
+        if cap_is_false(caps, "vision") {
+            if is_nullish(msg) {
+                let name = if is_undef(msg) { "undefined" } else { "null" };
+                return Err(format!(
+                    "TypeError: Cannot read properties of {name} (reading 'images')"
+                ));
+            }
+            if matches!(prop(msg, "images"), Some(Value::Array(_))) {
+                let mut p = base.clone();
+                p.push(PathElem::Prop("images"));
+                edits.push(ModEdit::Delete(p));
+            }
+            for key in ["experimental_attachments", "attachments"] {
+                if let Some(old) = array_prop(msg, key) {
+                    let mut items = Vec::with_capacity(old.len());
+                    for (idx, a) in old.iter().enumerate() {
+                        if attachment_keep(a)? {
+                            items.push(json!({ "$ref": idx }));
+                        }
+                    }
+                    let mut p = base.clone();
+                    p.push(PathElem::Prop(key));
+                    edits.push(ModEdit::SetItems { path: p, items });
+                }
+            }
+        }
+        if is_nullish(msg) {
+            let name = if is_undef(msg) { "undefined" } else { "null" };
+            return Err(format!(
+                "TypeError: Cannot read properties of {name} (reading 'content')"
+            ));
+        }
+        let Some(blocks) = array_prop(msg, "content") else {
+            continue;
+        };
+        let items = filter_block_items(blocks, cap_for_openai_block, caps, is_last, "text");
+        let mut p = base;
+        p.push(PathElem::Prop("content"));
+        edits.push(ModEdit::SetItems { path: p, items });
+    }
+    Ok(())
+}
+
+/// `stripClaude`.
+fn strip_claude_edits(body: &Value, caps: &Value, edits: &mut Vec<ModEdit>) -> Result<(), String> {
+    let Some(msgs) = array_prop(body, "messages") else {
+        return Ok(());
+    };
+    let last = msgs.len() as isize - 1;
+    for (i, msg) in msgs.iter().enumerate() {
+        if is_nullish(msg) {
+            let name = if is_undef(msg) { "undefined" } else { "null" };
+            return Err(format!(
+                "TypeError: Cannot read properties of {name} (reading 'content')"
+            ));
+        }
+        let Some(blocks) = array_prop(msg, "content") else {
+            continue;
+        };
+        let items = filter_block_items(
+            blocks,
+            cap_for_claude_block,
+            caps,
+            i as isize == last,
+            "text",
+        );
+        edits.push(ModEdit::SetItems {
+            path: vec![
+                PathElem::Prop("messages"),
+                PathElem::Index(i),
+                PathElem::Prop("content"),
+            ],
+            items,
+        });
+    }
+    Ok(())
+}
+
+/// `stripResponses` — inline filter + `input_text` placeholders.
+fn strip_responses_edits(
+    body: &Value,
+    caps: &Value,
+    edits: &mut Vec<ModEdit>,
+) -> Result<(), String> {
+    let Some(items_arr) = array_prop(body, "input") else {
+        return Ok(());
+    };
+    let last = items_arr.len() as isize - 1;
+    for (i, item) in items_arr.iter().enumerate() {
+        if is_nullish(item) {
+            let name = if is_undef(item) { "undefined" } else { "null" };
+            return Err(format!(
+                "TypeError: Cannot read properties of {name} (reading 'content')"
+            ));
+        }
+        let Some(blocks) = array_prop(item, "content") else {
+            continue;
+        };
+        let mut out = Vec::new();
+        let mut removed: Vec<&'static str> = Vec::new();
+        for (idx, b) in blocks.iter().enumerate() {
+            let t = prop(b, "type").and_then(js_str);
+            let cap = match t.as_deref() {
+                Some("input_image") => Some("vision"),
+                Some("input_file") => Some("pdf"),
+                _ => None,
+            };
+            if let Some(c) = cap
+                && cap_is_false(caps, c)
+            {
+                if !removed.contains(&c) {
+                    removed.push(c);
+                }
+                continue;
+            }
+            out.push(json!({ "$ref": idx }));
+        }
+        for c in removed {
+            let mut o = Map::new();
+            o.insert("type".to_string(), json!("input_text"));
+            o.insert(
+                "text".to_string(),
+                json!(placeholder(c, i as isize == last)),
+            );
+            out.push(Value::Object(o));
+        }
+        edits.push(ModEdit::SetItems {
+            path: vec![
+                PathElem::Prop("input"),
+                PathElem::Index(i),
+                PathElem::Prop("content"),
+            ],
+            items: out,
+        });
+    }
+    Ok(())
+}
+
+/// `stripUnsupportedModalities` core: returns the JS boolean result; edits
+/// are recorded for the adapter (mutations happen progressively in JS, so on
+/// a throw the partial edits are kept next to the error).
+fn collect_modality_edits(
+    body: &Value,
+    source_format: &Value,
+    caps: &Value,
+    edits: &mut Vec<ModEdit>,
+) -> Result<bool, String> {
+    if !js_truthy(body) || !js_truthy(caps) {
+        return Ok(false);
+    }
+    // Fast exit: model supports everything we'd strip.
+    if !cap_is_false(caps, "vision")
+        && !cap_is_false(caps, "audioInput")
+        && !cap_is_false(caps, "pdf")
+    {
+        return Ok(false);
+    }
+    let fmt = js_str(source_format).unwrap_or_default();
+    match fmt.as_str() {
+        "claude" => strip_claude_edits(body, caps, edits)?,
+        "openai-responses" | "openai-response" | "codex" => {
+            strip_responses_edits(body, caps, edits)?
+        }
+        "gemini" | "gemini-cli" | "vertex" => strip_parts_edits(
+            array_prop(body, "contents"),
+            caps,
+            &[PathElem::Prop("contents")],
+            edits,
+        )?,
+        "antigravity" => {
+            let contents = prop(body, "request").and_then(|r| array_prop(r, "contents"));
+            strip_parts_edits(
+                contents,
+                caps,
+                &[PathElem::Prop("request"), PathElem::Prop("contents")],
+                edits,
+            )?;
+        }
+        _ => strip_openai_edits(body, caps, edits)?,
+    }
+    Ok(true)
+}
+
+/// Port of `stripUnsupportedModalities` (diff path): returns the boolean;
+/// edits are applied to the owned body and discarded.
+pub fn strip_unsupported_modalities(
+    body: Value,
+    source_format: Value,
+    caps: Value,
+) -> Result<Value, String> {
+    let mut edits = Vec::new();
+    let result = collect_modality_edits(&body, &source_format, &caps, &mut edits)?;
+    let mut body = body;
+    for e in &edits {
+        apply_mod_edit(&mut body, e);
+    }
+    Ok(json!(result))
+}
+
+/// Adapter export: `{ result, edits }` on success, `{ edits, error }` on a
+/// mid-mutation throw (partial edits replay first, like the JS source).
+pub fn strip_unsupported_modalities_edits(
+    body: Value,
+    source_format: Value,
+    caps: Value,
+) -> Result<Value, String> {
+    let mut edits = Vec::new();
+    match collect_modality_edits(&body, &source_format, &caps, &mut edits) {
+        Ok(result) => Ok(json!({
+            "result": result,
+            "edits": mod_edits_to_json(&edits),
+        })),
+        Err(e) => Ok(json!({
+            "edits": mod_edits_to_json(&edits),
+            "error": e,
+        })),
+    }
+}

@@ -668,6 +668,11 @@ and tool-name cloaking.
   IPv4-mapped), `redirect:"manual"`, `MAX_IMAGE_BYTES` cap while streaming,
   magic-byte mime verification (PNG/JPEG/GIF/WEBP/BMP signatures),
   `FETCH_TIMEOUT_MS` (`image.js:394-499`).
+- **Port status:** `stripUnsupportedModalities` ported to
+  `rust/translator-concerns` (33 exports); mutations cross the bridge as
+  replayable edits (`{"$ref":i}` items + `op:"delete"`/`op:"set"`),
+  `{edits,error}` preserves partial mutation on throws. `prefetchRemoteImages`
+  and `fetchImageAsBase64` remain `js_only` (network/SSRF).
 - **Verification status:** VERIFIED.
 - **OpenProxy comparison:** `src/core/translator/helpers/modality_helper.rs`,
   `image_helper.rs`; parity doc notes "SSRF checks on image prefetch" as an

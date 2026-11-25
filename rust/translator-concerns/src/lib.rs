@@ -910,3 +910,38 @@ pub fn fix_missing_tool_responses_edits(body: String) -> napi::Result<String> {
         crate::js::to_json(&out)
     })
 }
+
+/// `stripUnsupportedModalities` (modality.js) — mutating; diff path returns
+/// the boolean.
+#[napi(js_name = "stripUnsupportedModalities")]
+pub fn strip_unsupported_modalities(
+    body: String,
+    source_format: String,
+    caps: String,
+) -> napi::Result<String> {
+    run(move || {
+        let body = crate::js::from_json(&body)?;
+        let source_format = crate::js::from_json(&source_format)?;
+        let caps = crate::js::from_json(&caps)?;
+        let out = port::strip_unsupported_modalities(body, source_format, caps)?;
+        crate::js::to_json(&out)
+    })
+}
+
+/// `stripUnsupportedModalitiesEdits` — adapter export returning
+/// `{ result, edits }` (`{"$ref": i}` items resolve against the array being
+/// replaced) or `{ edits, error }` on a mid-mutation throw.
+#[napi(js_name = "stripUnsupportedModalitiesEdits")]
+pub fn strip_unsupported_modalities_edits(
+    body: String,
+    source_format: String,
+    caps: String,
+) -> napi::Result<String> {
+    run(move || {
+        let body = crate::js::from_json(&body)?;
+        let source_format = crate::js::from_json(&source_format)?;
+        let caps = crate::js::from_json(&caps)?;
+        let out = port::strip_unsupported_modalities_edits(body, source_format, caps)?;
+        crate::js::to_json(&out)
+    })
+}

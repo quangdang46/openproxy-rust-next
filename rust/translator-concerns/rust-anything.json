@@ -671,6 +671,36 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false
+    },
+    {
+      "name": "stripUnsupportedModalities",
+      "file": "open-sse/translator/concerns/modality.js",
+      "line": 135,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "sourceFormat",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "caps",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
     }
   ],
   "classes": [],
@@ -680,12 +710,6 @@
       "file": "open-sse/translator/concerns/image.js",
       "line": 76,
       "reason": "live HTTPS fetch + DNS SSRF guard"
-    },
-    {
-      "name": "stripUnsupportedModalities",
-      "file": "open-sse/translator/concerns/modality.js",
-      "line": 135,
-      "reason": "mutates body in place, returns boolean"
     },
     {
       "name": "stripUnsupportedParams",
