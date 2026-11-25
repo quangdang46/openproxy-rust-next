@@ -8,7 +8,26 @@
  * provider page and GET /v1/models resolve the catalog live.
  */
 
+import { createRequire } from "node:module";
 import commandcodeProvider from "../providers/registry/commandcode.js";
+
+// parseCommandCodeModels is ported to Rust (rust/commandcode-models). The
+// fetch half (resolveCommandCodeModels) and COMMANDCODE_MODELS_URL stay
+// JS-side.
+const require = createRequire(import.meta.url);
+const rustCCM = require("../../../../rust/commandcode-models/index.cjs");
+
+// The port reports V8-style "TypeError: …" reasons; restore the class.
+function callRust(fn, ...args) {
+  try {
+    return fn(...args);
+  } catch (e) {
+    if (typeof e?.message === "string" && e.message.startsWith("TypeError:")) {
+      throw new TypeError(e.message.slice("TypeError: ".length));
+    }
+    throw e;
+  }
+}
 
 export const COMMANDCODE_MODELS_URL = "https://api.commandcode.ai/provider/v1/models?view=client";
 
@@ -17,22 +36,7 @@ export const COMMANDCODE_MODELS_URL = "https://api.commandcode.ai/provider/v1/mo
  * the free/stealth aliases the vendor CLI keeps out of its own picker.
  */
 export function parseCommandCodeModels(data) {
-  const models = Array.isArray(data?.data) ? data.data : [];
-  return models
-    .filter((model) => model?.id && !model.hidden)
-    .map((model) => {
-      const modalities = Array.isArray(model.inputModalities) ? model.inputModalities : [];
-      const efforts = Array.isArray(model.reasoningEfforts) ? model.reasoningEfforts : [];
-      return {
-        id: model.id,
-        name: model.display?.label || model.name || model.id,
-        description: model.display?.description || null,
-        contextLength: model.context_length,
-        maxOutputTokens: model.maxOutputTokens ?? undefined,
-        isVL: modalities.includes("image"),
-        isReasoning: efforts.length > 0
-      };
-    });
+  return callRust(rustCCM.parseCommandCodeModels, data);
 }
 
 /**
