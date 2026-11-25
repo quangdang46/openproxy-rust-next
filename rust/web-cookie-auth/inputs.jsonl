@@ -1,0 +1,82 @@
+{"fn":"stripCookieInputPrefix","args":["Bearer   x=y"]}
+{"fn":"stripCookieInputPrefix","args":["bearerx=y"]}
+{"fn":"stripCookieInputPrefix","args":["BEARER\tcookie: v"]}
+{"fn":"stripCookieInputPrefix","args":["Cookie:a=b"]}
+{"fn":"stripCookieInputPrefix","args":["cookie : a=b"]}
+{"fn":"stripCookieInputPrefix","args":["\uFEFFx\uFEFF"]}
+{"fn":"stripCookieInputPrefix","args":["\u0085x\u0085"]}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"a\",\"value\":\"1\"}]}"]}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":{\"a\":1}}"]}
+{"fn":"parseJsonCookiesToHeader","args":["[null]"]}
+{"fn":"parseJsonCookiesToHeader","args":["[5]"]}
+{"fn":"parseJsonCookiesToHeader","args":["[\"s\"]"]}
+{"fn":"parseJsonCookiesToHeader","args":["[[1]]"]}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"\",\"value\":\"v\"}]"]}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"n\"}]"]}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"n\",\"value\":5}]"]}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"n\",\"value\":\"\"}]"]}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":5,\"value\":\"v\"}]"]}
+{"fn":"parseJsonCookiesToHeader","args":["[]"]}
+{"fn":"parseJsonCookiesToHeader","args":["[1,2]"]}
+{"fn":"parseJsonCookiesToHeader","args":["not json ["]}
+{"fn":"parseJsonCookiesToHeader","args":["  [ {\"name\":\"a\",\"value\":\"b\"} ]  "]}
+{"fn":"normalizeCookieHeaderInput","args":["{\"a\":1}"]}
+{"fn":"normalizeCookieHeaderInput","args":["[bad"]}
+{"fn":"normalizeCookieHeaderInput","args":["[]"]}
+{"fn":"normalizeCookieHeaderInput","args":["Cookie: [ {\"name\":\"a\",\"value\":\"b\"} ]"]}
+{"fn":"normalizeCookieHeaderInput","args":[5]}
+{"fn":"normalizeCookieHeaderInput","args":[null]}
+{"fn":"normalizeCookieHeaderInput","args":[false]}
+{"fn":"normalizeCookieHeaderInput","args":[[1,2]]}
+{"fn":"normalizeCookieHeaderInput","args":[{}]}
+{"fn":"normalizeSessionCookieHeader","args":["tok", "sess"]}
+{"fn":"normalizeSessionCookieHeader","args":["tok", null]}
+{"fn":"normalizeSessionCookieHeader","args":["tok", 5]}
+{"fn":"normalizeSessionCookieHeader","args":["tok", {}]}
+{"fn":"normalizeSessionCookieHeader","args":["a=b", "ignored"]}
+{"fn":"normalizeSessionCookieHeader","args":["Bearer tok", "sess"]}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"a\",\"value\":\"1\"}]", "sess"]}
+{"fn":"toPlaywrightCookies","args":["a=1; Path=/; Domain=x; __Host-h=v; Secure", ".ex.com"]}
+{"fn":"toPlaywrightCookies","args":["a=; b==c; =x; c", "d.com"]}
+{"fn":"toPlaywrightCookies","args":["MAX-AGE=1; a=b", null]}
+{"fn":"toPlaywrightCookies","args":["a=b", 5]}
+{"fn":"toPlaywrightCookies","args":["a=b", {}]}
+{"fn":"toPlaywrightCookies","args":["a=b", ["x"]]}
+{"fn":"toPlaywrightCookies","args":["__Host-x=1", "..double.dot"]}
+{"fn":"toPlaywrightCookies","args":["a=\u00e9; \u00e9=b", "d"]}
+{"fn":"extractCookieValue","args":["sso=abc", "sso"]}
+{"fn":"extractCookieValue","args":["foo=1; sso=abc; bar=2", "sso"]}
+{"fn":"extractCookieValue","args":["foo=1;sso=abc", "sso"]}
+{"fn":"extractCookieValue","args":["foo=1;  sso=abc  ;bar=2", "sso"]}
+{"fn":"extractCookieValue","args":["sso==x", "sso"]}
+{"fn":"extractCookieValue","args":["sso=", "sso"]}
+{"fn":"extractCookieValue","args":["a=sso=b", "sso"]}
+{"fn":"extractCookieValue","args":["xsso=v", "sso"]}
+{"fn":"extractCookieValue","args":["sso=a b", "sso"]}
+{"fn":"extractCookieValue","args":["sso=a\tb", "sso"]}
+{"fn":"extractCookieValue","args":["sso=a;b=c", "sso"]}
+{"fn":"extractCookieValue","args":["S.S.O=v", "s.o"]}
+{"fn":"extractCookieValue","args":["a.b=v", "a.b"]}
+{"fn":"extractCookieValue","args":["aXb=v", "a.b"]}
+{"fn":"extractCookieValue","args":["sso=v", "sso", "extra"]}
+{"fn":"extractCookieValue","args":["a;b", 5]}
+{"fn":"extractCookieValue","args":["a;b", null]}
+{"fn":"extractCookieValue","args":["a;b", {}]}
+{"fn":"extractCookieValue","args":["sso=v", {}]}
+{"fn":"extractCookieValue","args":["sso=v", ["x"]]}
+{"fn":"buildGrokCookieHeader","args":["sso=t; sso-rw=r; cf_clearance=c; __cf_bm=b; z=1"]}
+{"fn":"buildGrokCookieHeader","args":["sso=t"]}
+{"fn":"buildGrokCookieHeader","args":["other=sso-rw=x; sso=t"]}
+{"fn":"buildGrokCookieHeader","args":["sso=t;cf_clearance=c"]}
+{"fn":"buildGrokCookieHeader","args":["sso=t;sso-rw="]}
+{"fn":"buildGrokCookieHeader","args":[5]}
+{"fn":"buildGrokCookieHeader","args":[null]}
+{"fn":"normalizeSessionCookieHeaders","args":[["a","a","b","",5,null,"c"], "N"]}
+{"fn":"normalizeSessionCookieHeaders","args":["ab", "N"]}
+{"fn":"normalizeSessionCookieHeaders","args":[5, "N"]}
+{"fn":"normalizeSessionCookieHeaders","args":[null, "N"]}
+{"fn":"normalizeSessionCookieHeaders","args":[{"$set":["x","x","y"]}, "N"]}
+{"fn":"normalizeSessionCookieHeaders","args":[{"$bytes":[65,66]}, "N"]}
+{"fn":"normalizeSessionCookieHeaders","args":[{"$map":[["k","v"]]}, "N"]}
+{"fn":"normalizeSessionCookieHeaders","args":[{"$utf16":[97,98]}, "N"]}
+{"fn":"stripCookieInputPrefix","args":[{"$utf16":[97,61,98]}]}
