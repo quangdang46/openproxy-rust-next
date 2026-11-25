@@ -2887,7 +2887,7 @@ fn for_of_items(v: &Value) -> Result<Vec<Value>, String> {
 /// `Date.now()` fallbacks (`msg_`/`toolu_` ids) are nondeterministic.
 pub fn open_ai_completion_to_claude_message(response_body: Value) -> Result<Value, String> {
     // `!responseBody?.choices?.[0]` → return responseBody unchanged.
-    let choice = index_zero(prop(&response_body, "choices")).filter(|c| js_truthy(c));
+    let choice = index_zero(prop(&response_body, "choices")).filter(js_truthy);
     let Some(choice) = choice else {
         return Ok(response_body);
     };
@@ -2913,7 +2913,7 @@ pub fn open_ai_completion_to_claude_message(response_body: Value) -> Result<Valu
     ]
     .into_iter()
     .flatten()
-    .find(|v| js_truthy(v))
+    .find(js_truthy)
     .unwrap_or_else(|| Value::String(String::new()));
     if js_truthy(&reasoning) {
         content.push(json!({ "type": "thinking", "thinking": reasoning }));
@@ -2952,7 +2952,7 @@ pub fn open_ai_completion_to_claude_message(response_body: Value) -> Result<Valu
         let name = [prop(&fn_v, "name").cloned(), prop(tc, "name").cloned()]
             .into_iter()
             .flatten()
-            .find(|v| js_truthy(v))
+            .find(js_truthy)
             .unwrap_or_else(|| Value::String(String::new()));
         // `parseToolArguments(fn.arguments || toolCall.arguments)`
         let args = [
@@ -2961,7 +2961,7 @@ pub fn open_ai_completion_to_claude_message(response_body: Value) -> Result<Valu
         ]
         .into_iter()
         .flatten()
-        .find(|v| js_truthy(v));
+        .find(js_truthy);
         let input = match args {
             Some(a) => parse_tool_arguments(&a),
             None => parse_tool_arguments(&Value::Null),
@@ -3024,5 +3024,467 @@ pub fn open_ai_completion_to_claude_message(response_body: Value) -> Result<Valu
             "input_tokens": or0(["prompt_tokens", "input_tokens"]),
             "output_tokens": or0(["completion_tokens", "output_tokens"]),
         },
+    }))
+}
+
+// ---------------------------------------------------------------------------
+// toolCall.js mutating helpers — fallbackToolCallId, ensureToolCallIds,
+// fixMissingToolResponses. N-API cannot mutate the caller's body, so the JS
+// adapter replays `edits`/`items`; the plain exports return the mutated body
+// for diff parity.
+// ---------------------------------------------------------------------------
+
+/// JS `ToString` for template literals and `RegExp.test` coercion: strings
+/// (plain or `$utf16`) pass through, `$bigint` prints digits, `$bytes`/`$buffer`
+/// join like Uint8Array/Buffer `toString`, everything else uses `js_to_string`.
+fn to_string_coerce(v: &Value) -> String {
+    if let Some(s) = js_str(v) {
+        return s;
+    }
+    if let Value::Object(o) = v
+        && o.len() == 1
+    {
+        if let Some(b) = o.get("$bigint").and_then(Value::as_str) {
+            return b.to_string();
+        }
+        if let Some(data) = o.get("$bytes").or_else(|| o.get("$buffer"))
+            && let Some(a) = data.as_array()
+        {
+            return a.iter().map(js_to_string).collect::<Vec<_>>().join(",");
+        }
+    }
+    js_to_string(v)
+}
+
+/// `/^[a-zA-Z0-9_-]+$/.test(v)` — ToString then a full ASCII match.
+fn tool_id_pattern_ok(v: &Value) -> bool {
+    let s = to_string_coerce(v);
+    !s.is_empty()
+        && s.chars()
+            .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-')
+}
+
+/// `sanitizeToolId`: falsy or non-string -> None; else the id with every
+/// non `[a-zA-Z0-9_-]` UTF-16 unit removed; an empty result -> None.
+fn sanitize_tool_id_opt(id: &Value) -> Option<Value> {
+    if !js_truthy(id) {
+        return None;
+    }
+    let units = crate::js::string_units(id)?;
+    let kept: Vec<u16> = units
+        .into_iter()
+        .filter(|u| matches!(u, 0x30..=0x39 | 0x41..=0x5a | 0x61..=0x7a | 0x5f | 0x2d))
+        .collect();
+    if kept.is_empty() {
+        None
+    } else {
+        Some(crate::js::utf16_string(&kept))
+    }
+}
+
+/// `generateToolCallId(i, j, name)` for internal calls, with JS arg semantics:
+/// falsy name -> "", string name -> "_" + stripped, other truthy -> TypeError.
+fn gen_tool_call_id(i: usize, j: usize, name: Option<&Value>) -> Result<String, String> {
+    let suffix = match name {
+        Some(n) if js_truthy(n) => match js_str(n) {
+            Some(s) => format!("_{}", RE_NON_TOOL_NAME.replace_all(&s, "")),
+            None => {
+                return Err("TypeError: toolName.replace is not a function".to_string());
+            }
+        },
+        _ => String::new(),
+    };
+    Ok(format!(
+        "call_msg{}_tc{}{}",
+        crate::js::number_to_string(i as f64),
+        crate::js::number_to_string(j as f64),
+        suffix
+    ))
+}
+
+/// V8 strict-mode `Cannot create property '<p>' on <prim> '<shown>'`, raised
+/// when `tc.id = …`/`tc.type = …` targets a primitive.
+fn cannot_create_property(prop: &str, v: &Value) -> String {
+    let (ty, shown) = if let Some(s) = js_str(v) {
+        ("string", s)
+    } else if let Some(f) = crate::js::as_number(v) {
+        ("number", crate::js::number_to_string(f))
+    } else if let Value::Bool(b) = v {
+        ("boolean", b.to_string())
+    } else if let Some(b) = marker(v, "$bigint").and_then(Value::as_str) {
+        ("bigint", b.to_string())
+    } else {
+        ("undefined", String::new())
+    };
+    format!("TypeError: Cannot create property '{prop}' on {ty} '{shown}'")
+}
+
+/// `body.messages` when it is a (truthy) array; the `!body.messages ||
+/// !Array.isArray(...)` early-return guard shared by both mutators.
+fn body_messages(body: &Value) -> Option<&Vec<Value>> {
+    let m = prop(body, "messages")?;
+    if !js_truthy(m) {
+        return None;
+    }
+    match m {
+        Value::Array(a) => Some(a),
+        _ => None,
+    }
+}
+
+#[derive(Clone)]
+enum PathElem {
+    Prop(&'static str),
+    Index(usize),
+}
+
+struct Edit {
+    path: Vec<PathElem>,
+    value: Value,
+}
+
+fn push_edit(edits: &mut Vec<Edit>, path: Vec<PathElem>, value: Value) {
+    edits.push(Edit { path, value });
+}
+
+fn edits_to_json(edits: &[Edit]) -> Value {
+    Value::Array(
+        edits
+            .iter()
+            .map(|e| {
+                json!({
+                    "path": e.path.iter().map(|p| match p {
+                        PathElem::Prop(s) => json!(s),
+                        PathElem::Index(i) => json!(i),
+                    }).collect::<Vec<_>>(),
+                    "value": e.value,
+                })
+            })
+            .collect(),
+    )
+}
+
+/// Apply one recorded edit onto the owned `body` (plain-export path).
+fn apply_edit(body: &mut Value, e: &Edit) {
+    let mut cur = body;
+    for p in &e.path[..e.path.len() - 1] {
+        cur = match p {
+            PathElem::Prop(k) => match cur {
+                Value::Object(m) => m.get_mut(*k).unwrap(),
+                _ => unreachable!(),
+            },
+            PathElem::Index(i) => match cur {
+                Value::Array(a) => &mut a[*i],
+                _ => unreachable!(),
+            },
+        };
+    }
+    match (&e.path[e.path.len() - 1], cur) {
+        (PathElem::Prop(k), Value::Object(m)) => {
+            m.insert((*k).to_string(), e.value.clone());
+        }
+        (PathElem::Index(i), Value::Array(a)) => a[*i] = e.value.clone(),
+        _ => unreachable!(),
+    }
+}
+
+/// `ensureToolCallIds` core: walks `body.messages` and records every
+/// assignment the JS source performs, in order. On a throw the edits so far
+/// are kept (JS mutates progressively) alongside the error.
+fn collect_ensure_edits(body: &Value, edits: &mut Vec<Edit>) -> Result<(), String> {
+    if is_nullish(body) {
+        let name = if is_undef(body) { "undefined" } else { "null" };
+        return Err(format!(
+            "TypeError: Cannot read properties of {name} (reading 'messages')"
+        ));
+    }
+    let Some(msgs) = body_messages(body) else {
+        return Ok(());
+    };
+    for (i, msg) in msgs.iter().enumerate() {
+        if is_nullish(msg) {
+            let name = if is_undef(msg) { "undefined" } else { "null" };
+            return Err(format!(
+                "TypeError: Cannot read properties of {name} (reading 'role')"
+            ));
+        }
+        let role = prop(msg, "role").and_then(js_str);
+        if role.as_deref() == Some("assistant")
+            && let Some(tcs) = prop(msg, "tool_calls")
+            && js_truthy(tcs)
+            && let Value::Array(items) = tcs
+        {
+            for (j, tc) in items.iter().enumerate() {
+                ensure_tc_edits(i, j, tc, edits)?;
+            }
+        }
+        if role.as_deref() == Some("tool")
+            && let Some(tcid) = prop(msg, "tool_call_id")
+            && js_truthy(tcid)
+            && !tool_id_pattern_ok(tcid)
+        {
+            let new_id = match sanitize_tool_id_opt(tcid) {
+                Some(v) => v,
+                None => json!(gen_tool_call_id(i, 0, None)?),
+            };
+            push_edit(
+                edits,
+                vec![
+                    PathElem::Prop("messages"),
+                    PathElem::Index(i),
+                    PathElem::Prop("tool_call_id"),
+                ],
+                new_id,
+            );
+        }
+        if let Some(Value::Array(blocks)) = prop(msg, "content") {
+            for (k, block) in blocks.iter().enumerate() {
+                if is_nullish(block) {
+                    let name = if is_undef(block) { "undefined" } else { "null" };
+                    return Err(format!(
+                        "TypeError: Cannot read properties of {name} (reading 'type')"
+                    ));
+                }
+                let btype = prop(block, "type").and_then(js_str);
+                if btype.as_deref() == Some("tool_use")
+                    && let Some(idv) = prop(block, "id")
+                    && js_truthy(idv)
+                    && !tool_id_pattern_ok(idv)
+                {
+                    let new_id = match sanitize_tool_id_opt(idv) {
+                        Some(v) => v,
+                        None => json!(gen_tool_call_id(i, k, prop(block, "name"))?),
+                    };
+                    push_edit(
+                        edits,
+                        vec![
+                            PathElem::Prop("messages"),
+                            PathElem::Index(i),
+                            PathElem::Prop("content"),
+                            PathElem::Index(k),
+                            PathElem::Prop("id"),
+                        ],
+                        new_id,
+                    );
+                }
+                if btype.as_deref() == Some("tool_result")
+                    && let Some(tuid) = prop(block, "tool_use_id")
+                    && js_truthy(tuid)
+                    && !tool_id_pattern_ok(tuid)
+                {
+                    let new_id = match sanitize_tool_id_opt(tuid) {
+                        Some(v) => v,
+                        None => json!(gen_tool_call_id(i, k, None)?),
+                    };
+                    push_edit(
+                        edits,
+                        vec![
+                            PathElem::Prop("messages"),
+                            PathElem::Index(i),
+                            PathElem::Prop("content"),
+                            PathElem::Index(k),
+                            PathElem::Prop("tool_use_id"),
+                        ],
+                        new_id,
+                    );
+                }
+            }
+        }
+    }
+    Ok(())
+}
+
+/// One `tool_calls[j]` element of `ensureToolCallIds`.
+fn ensure_tc_edits(i: usize, j: usize, tc: &Value, edits: &mut Vec<Edit>) -> Result<(), String> {
+    if is_nullish(tc) {
+        let name = if is_undef(tc) { "undefined" } else { "null" };
+        return Err(format!(
+            "TypeError: Cannot read properties of {name} (reading 'id')"
+        ));
+    }
+    let idv = prop(tc, "id").cloned().unwrap_or_else(crate::js::undefined);
+    // `!tc.id || !TOOL_ID_PATTERN.test(tc.id)` — falsy ids are regenerated too.
+    if !js_truthy(&idv) || !tool_id_pattern_ok(&idv) {
+        let new_id = match sanitize_tool_id_opt(&idv) {
+            Some(v) => v,
+            None => {
+                let fn_name = prop(tc, "function").and_then(|f| prop(f, "name"));
+                json!(gen_tool_call_id(i, j, fn_name)?)
+            }
+        };
+        // `tc.id = …` throws on primitives (strict mode); RHS errors first.
+        if !matches!(tc, Value::Object(_) | Value::Array(_)) {
+            return Err(cannot_create_property("id", tc));
+        }
+        push_edit(
+            edits,
+            vec![
+                PathElem::Prop("messages"),
+                PathElem::Index(i),
+                PathElem::Prop("tool_calls"),
+                PathElem::Index(j),
+                PathElem::Prop("id"),
+            ],
+            new_id,
+        );
+    }
+    let typev = prop(tc, "type")
+        .cloned()
+        .unwrap_or_else(crate::js::undefined);
+    if !js_truthy(&typev) {
+        if !matches!(tc, Value::Object(_) | Value::Array(_)) {
+            return Err(cannot_create_property("type", tc));
+        }
+        push_edit(
+            edits,
+            vec![
+                PathElem::Prop("messages"),
+                PathElem::Index(i),
+                PathElem::Prop("tool_calls"),
+                PathElem::Index(j),
+                PathElem::Prop("type"),
+            ],
+            json!("function"),
+        );
+    }
+    // `tc.function?.arguments && typeof … !== "string"` → JSON.stringify assign.
+    if let Some(args) = prop(tc, "function").and_then(|f| prop(f, "arguments"))
+        && js_truthy(args)
+        && js_str(args).is_none()
+    {
+        let s = js_stringify_text(args)?;
+        push_edit(
+            edits,
+            vec![
+                PathElem::Prop("messages"),
+                PathElem::Index(i),
+                PathElem::Prop("tool_calls"),
+                PathElem::Index(j),
+                PathElem::Prop("function"),
+                PathElem::Prop("arguments"),
+            ],
+            json!(s),
+        );
+    }
+    Ok(())
+}
+
+/// Port of `ensureToolCallIds` (`toolCall.js`): returns `body` with the same
+/// mutations applied (diff path).
+pub fn ensure_tool_call_ids(body: Value) -> Result<Value, String> {
+    let mut edits = Vec::new();
+    collect_ensure_edits(&body, &mut edits)?;
+    let mut body = body;
+    for e in &edits {
+        apply_edit(&mut body, e);
+    }
+    Ok(body)
+}
+
+/// Adapter export: `{ edits }` on success, `{ edits, error }` when the JS
+/// source throws mid-mutation (partial edits must still be replayed).
+pub fn ensure_tool_call_ids_edits(body: Value) -> Result<Value, String> {
+    let mut edits = Vec::new();
+    match collect_ensure_edits(&body, &mut edits) {
+        Ok(()) => Ok(json!({ "edits": edits_to_json(&edits) })),
+        Err(e) => Ok(json!({ "edits": edits_to_json(&edits), "error": e })),
+    }
+}
+
+/// Port of `fallbackToolCallId` (`toolCall.js`): `call_<ts>` or
+/// `call_<index>_<ts>`; `Date.now()` makes it nondeterministic.
+pub fn fallback_tool_call_id(index: Value) -> Result<Value, String> {
+    let now = now_millis();
+    if is_undef(&index) {
+        Ok(json!(format!("call_{now}")))
+    } else {
+        Ok(json!(format!("call_{}_{}", to_string_coerce(&index), now)))
+    }
+}
+
+enum FixItem {
+    Ref(usize),
+    New(Value),
+}
+
+/// `fixMissingToolResponses` core: the new `messages` array as
+/// original-reference / fresh-object items, in JS push order.
+fn collect_fix_items(msgs: &[Value]) -> Result<Vec<FixItem>, String> {
+    let mut items = Vec::new();
+    for (i, msg) in msgs.iter().enumerate() {
+        items.push(FixItem::Ref(i));
+        let ids_v = get_tool_call_ids(msg.clone())?;
+        let Value::Array(ids) = &ids_v else {
+            continue;
+        };
+        if ids.is_empty() {
+            continue;
+        }
+        // `nextMsg &&` — past-the-end reads as undefined (falsy).
+        let Some(next) = msgs.get(i + 1) else {
+            continue;
+        };
+        if !js_truthy(next) {
+            continue;
+        }
+        let has = has_tool_results(next.clone(), ids_v.clone())?;
+        if !js_truthy(&has) {
+            for id in ids {
+                let mut o = Map::new();
+                o.insert("role".to_string(), json!("tool"));
+                o.insert("tool_call_id".to_string(), id.clone());
+                o.insert("content".to_string(), json!(""));
+                items.push(FixItem::New(Value::Object(o)));
+            }
+        }
+    }
+    Ok(items)
+}
+
+/// Port of `fixMissingToolResponses` (`toolCall.js`): returns `body` with
+/// `messages` replaced (diff path).
+pub fn fix_missing_tool_responses(body: Value) -> Result<Value, String> {
+    if is_nullish(&body) {
+        let name = if is_undef(&body) { "undefined" } else { "null" };
+        return Err(format!(
+            "TypeError: Cannot read properties of {name} (reading 'messages')"
+        ));
+    }
+    let Some(msgs) = body_messages(&body) else {
+        return Ok(body);
+    };
+    let items = collect_fix_items(msgs)?;
+    let arr: Vec<Value> = items
+        .iter()
+        .map(|it| match it {
+            FixItem::Ref(i) => msgs[*i].clone(),
+            FixItem::New(v) => v.clone(),
+        })
+        .collect();
+    let mut body = body;
+    if let Value::Object(m) = &mut body {
+        m.insert("messages".to_string(), Value::Array(arr));
+    }
+    Ok(body)
+}
+
+/// Adapter export: `{ items }` — kept messages as `{"$ref": i}` wrappers the
+/// JS adapter resolves against the original `body.messages` (identity).
+pub fn fix_missing_tool_responses_edits(body: Value) -> Result<Value, String> {
+    if is_nullish(&body) {
+        let name = if is_undef(&body) { "undefined" } else { "null" };
+        return Err(format!(
+            "TypeError: Cannot read properties of {name} (reading 'messages')"
+        ));
+    }
+    let Some(msgs) = body_messages(&body) else {
+        return Ok(json!({}));
+    };
+    let items = collect_fix_items(msgs)?;
+    Ok(json!({
+        "items": items.iter().map(|it| match it {
+            FixItem::Ref(i) => json!({ "$ref": i }),
+            FixItem::New(v) => v.clone(),
+        }).collect::<Vec<_>>(),
     }))
 }

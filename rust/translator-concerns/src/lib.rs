@@ -858,3 +858,55 @@ pub fn open_ai_completion_to_claude_message(response_body: String) -> napi::Resu
         crate::js::to_json(&out)
     })
 }
+
+/// `fallbackToolCallId` (toolCall.js) — `call_<ts>` ids; nondeterministic.
+#[napi(js_name = "fallbackToolCallId")]
+pub fn fallback_tool_call_id(index: String) -> napi::Result<String> {
+    run(move || {
+        let index = crate::js::from_json(&index)?;
+        let out = port::fallback_tool_call_id(index)?;
+        crate::js::to_json(&out)
+    })
+}
+
+/// `ensureToolCallIds` (toolCall.js) — mutating; diff path returns the body.
+#[napi(js_name = "ensureToolCallIds")]
+pub fn ensure_tool_call_ids(body: String) -> napi::Result<String> {
+    run(move || {
+        let body = crate::js::from_json(&body)?;
+        let out = port::ensure_tool_call_ids(body)?;
+        crate::js::to_json(&out)
+    })
+}
+
+/// `ensureToolCallIdsEdits` — adapter export returning `{ edits, error? }`;
+/// the JS wrapper replays the edits onto `body` (N-API cannot mutate).
+#[napi(js_name = "ensureToolCallIdsEdits")]
+pub fn ensure_tool_call_ids_edits(body: String) -> napi::Result<String> {
+    run(move || {
+        let body = crate::js::from_json(&body)?;
+        let out = port::ensure_tool_call_ids_edits(body)?;
+        crate::js::to_json(&out)
+    })
+}
+
+/// `fixMissingToolResponses` (toolCall.js) — mutating; diff path.
+#[napi(js_name = "fixMissingToolResponses")]
+pub fn fix_missing_tool_responses(body: String) -> napi::Result<String> {
+    run(move || {
+        let body = crate::js::from_json(&body)?;
+        let out = port::fix_missing_tool_responses(body)?;
+        crate::js::to_json(&out)
+    })
+}
+
+/// `fixMissingToolResponsesEdits` — adapter export returning `{ items }`;
+/// `{"$ref": i}` entries resolve against the original `body.messages`.
+#[napi(js_name = "fixMissingToolResponsesEdits")]
+pub fn fix_missing_tool_responses_edits(body: String) -> napi::Result<String> {
+    run(move || {
+        let body = crate::js::from_json(&body)?;
+        let out = port::fix_missing_tool_responses_edits(body)?;
+        crate::js::to_json(&out)
+    })
+}

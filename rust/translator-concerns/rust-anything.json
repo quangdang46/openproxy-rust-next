@@ -617,6 +617,60 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false
+    },
+    {
+      "name": "fallbackToolCallId",
+      "file": "open-sse/translator/concerns/toolCall.js",
+      "line": 17,
+      "params": [
+        {
+          "name": "a",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "ensureToolCallIds",
+      "file": "open-sse/translator/concerns/toolCall.js",
+      "line": 34,
+      "params": [
+        {
+          "name": "a",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "fixMissingToolResponses",
+      "file": "open-sse/translator/concerns/toolCall.js",
+      "line": 94,
+      "params": [
+        {
+          "name": "a",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
     }
   ],
   "classes": [],
@@ -650,24 +704,6 @@
       "file": "open-sse/translator/concerns/thinkingUnified.js",
       "line": 453,
       "reason": "mutates body in place, callers ignore return; needs PROVIDERS/capabilities data"
-    },
-    {
-      "name": "fallbackToolCallId",
-      "file": "open-sse/translator/concerns/toolCall.js",
-      "line": 9,
-      "reason": "Date.now() nondeterministic id"
-    },
-    {
-      "name": "ensureToolCallIds",
-      "file": "open-sse/translator/concerns/toolCall.js",
-      "line": 27,
-      "reason": "mutates body in place, callers ignore return"
-    },
-    {
-      "name": "fixMissingToolResponses",
-      "file": "open-sse/translator/concerns/toolCall.js",
-      "line": 123,
-      "reason": "mutates body in place, callers ignore return"
     },
     {
       "name": "buildChunk",

@@ -76,6 +76,11 @@ const specs = {
   validateKiroConversation: [[1, 1, 1], 'json', false],
   canonicalizeKiroConversation: [[1], 'json', false],
   openAICompletionToClaudeMessage: [[1], 'json', false],
+  fallbackToolCallId: [[1], 'json', false],
+  ensureToolCallIds: [[1], 'json', false],
+  ensureToolCallIdsEdits: [[1], 'json', false],
+  fixMissingToolResponses: [[1], 'json', false],
+  fixMissingToolResponsesEdits: [[1], 'json', false],
 }
 const classes = {
 

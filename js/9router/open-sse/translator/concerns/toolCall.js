@@ -2,20 +2,48 @@
 //
 // Ported to Rust (rust/translator-concerns): generateToolCallId,
 // getToolCallIds, hasToolResults, defaultClaudeToolType,
-// shouldDefaultClaudeToolType. The mutating/nondeterministic helpers below
-// (fallbackToolCallId, ensureToolCallIds, fixMissingToolResponses) stay in JS.
+// shouldDefaultClaudeToolType, fallbackToolCallId, ensureToolCallIds,
+// fixMissingToolResponses. The mutating helpers replay `edits`/`items`
+// returned by the port (N-API cannot mutate the caller's body).
 
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
 const rustConcerns = require("../../../../../rust/translator-concerns/index.cjs");
 
-// Anthropic tool_use.id must match: ^[a-zA-Z0-9_-]+$
-const TOOL_ID_PATTERN = /^[a-zA-Z0-9_-]+$/;
+const { ensureToolCallIdsEdits, fixMissingToolResponsesEdits } = rustConcerns;
+
+// The JSON-path exports surface Rust errors as `Error` with a "TypeError: …"
+// reason; restore the original exception type (same mapping as index.cjs).
+const JS_ERRORS = /^(TypeError|RangeError|SyntaxError|ReferenceError|URIError|EvalError): ([\s\S]*)$/;
+const ERROR_CTORS = { TypeError, RangeError, SyntaxError, ReferenceError, URIError, EvalError };
+function rustCall(fn, ...args) {
+  try {
+    return fn(...args);
+  } catch (e) {
+    const m = JS_ERRORS.exec(e?.message ?? "");
+    if (m) throw new ERROR_CTORS[m[1]](m[2]);
+    throw e;
+  }
+}
+// `ensureToolCallIdsEdits` reports mid-mutation throws as `{ edits, error }`
+// data (partial edits must be replayed first, like the JS source).
+function rustDataError(text) {
+  const m = JS_ERRORS.exec(text ?? "");
+  if (m) throw new ERROR_CTORS[m[1]](m[2]);
+  throw new Error(text);
+}
+function replayEdits(body, edits) {
+  for (const e of edits) {
+    let o = body;
+    for (let k = 0; k < e.path.length - 1; k++) o = o[e.path[k]];
+    o[e.path[e.path.length - 1]] = e.value;
+  }
+}
 
 // Fallback streaming tool_call id when provider omits one (index optional)
-export function fallbackToolCallId(index) {
-  return index === undefined ? `call_${Date.now()}` : `call_${index}_${Date.now()}`;
+export function fallbackToolCallId(...args) {
+  return rustConcerns.fallbackToolCallId(...args);
 }
 
 // Generate deterministic tool call ID from position + tool name (cache-friendly)
@@ -23,60 +51,11 @@ export function generateToolCallId(...args) {
   return rustConcerns.generateToolCallId(...args);
 }
 
-// Sanitize ID to match Anthropic pattern: keep only alphanumeric, underscore, hyphen
-function sanitizeToolId(id) {
-  if (!id || typeof id !== "string") return null;
-  const sanitized = id.replace(/[^a-zA-Z0-9_-]/g, "");
-  return sanitized.length > 0 ? sanitized : null;
-}
-
 // Ensure all tool_calls have valid id field and arguments is string (some providers require it)
 export function ensureToolCallIds(body) {
-  if (!body.messages || !Array.isArray(body.messages)) return body;
-
-  for (let i = 0; i < body.messages.length; i++) {
-    const msg = body.messages[i];
-    if (msg.role === "assistant" && msg.tool_calls && Array.isArray(msg.tool_calls)) {
-      for (let j = 0; j < msg.tool_calls.length; j++) {
-        const tc = msg.tool_calls[j];
-        // Validate or regenerate ID for Anthropic compatibility
-        if (!tc.id || !TOOL_ID_PATTERN.test(tc.id)) {
-          const sanitized = sanitizeToolId(tc.id);
-          tc.id = sanitized || generateToolCallId(i, j, tc.function?.name);
-        }
-        if (!tc.type) {
-          tc.type = "function";
-        }
-        // Ensure arguments is JSON string, not object
-        if (tc.function?.arguments && typeof tc.function.arguments !== "string") {
-          tc.function.arguments = JSON.stringify(tc.function.arguments);
-        }
-      }
-    }
-
-    // Validate tool_call_id in tool messages (role: "tool")
-    if (msg.role === "tool" && msg.tool_call_id && !TOOL_ID_PATTERN.test(msg.tool_call_id)) {
-      const sanitized = sanitizeToolId(msg.tool_call_id);
-      msg.tool_call_id = sanitized || generateToolCallId(i, 0);
-    }
-
-    // Also validate tool_use blocks in content (Claude format)
-    if (Array.isArray(msg.content)) {
-      for (let k = 0; k < msg.content.length; k++) {
-        const block = msg.content[k];
-        if (block.type === "tool_use" && block.id && !TOOL_ID_PATTERN.test(block.id)) {
-          const sanitized = sanitizeToolId(block.id);
-          block.id = sanitized || generateToolCallId(i, k, block.name);
-        }
-        // Validate tool_use_id in tool_result blocks
-        if (block.type === "tool_result" && block.tool_use_id && !TOOL_ID_PATTERN.test(block.tool_use_id)) {
-          const sanitized = sanitizeToolId(block.tool_use_id);
-          block.tool_use_id = sanitized || generateToolCallId(i, k);
-        }
-      }
-    }
-  }
-
+  const res = rustCall(ensureToolCallIdsEdits, body);
+  replayEdits(body, res.edits);
+  if (res.error) rustDataError(res.error);
   return body;
 }
 
@@ -92,35 +71,13 @@ export function hasToolResults(...args) {
 
 // Fix missing tool responses - insert empty tool_result if assistant has tool_use but next message has no tool_result
 export function fixMissingToolResponses(body) {
-  if (!body.messages || !Array.isArray(body.messages)) return body;
-
-  const newMessages = [];
-
-  for (let i = 0; i < body.messages.length; i++) {
-    const msg = body.messages[i];
-    const nextMsg = body.messages[i + 1];
-
-    newMessages.push(msg);
-
-    // Check if this is assistant with tool_calls/tool_use
-    const toolCallIds = getToolCallIds(msg);
-    if (toolCallIds.length === 0) continue;
-
-    // Check if next message has tool_result
-    if (nextMsg && !hasToolResults(nextMsg, toolCallIds)) {
-      // Insert tool responses for each tool_call
-      for (const id of toolCallIds) {
-        // OpenAI format: role = "tool"
-        newMessages.push({
-          role: "tool",
-          tool_call_id: id,
-          content: ""
-        });
-      }
-    }
+  const res = rustCall(fixMissingToolResponsesEdits, body);
+  if (Array.isArray(res.items)) {
+    const orig = body.messages;
+    body.messages = res.items.map((it) =>
+      it !== null && typeof it === "object" && "$ref" in it ? orig[it.$ref] : it
+    );
   }
-
-  body.messages = newMessages;
   return body;
 }
 
