@@ -599,16 +599,28 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false
-    }
-  ],
-  "classes": [],
-  "js_only": [
+    },
     {
       "name": "openAICompletionToClaudeMessage",
       "file": "open-sse/translator/concerns/claudeMessage.js",
       "line": 15,
-      "reason": "Date.now() fallback ids are nondeterministic"
-    },
+      "params": [
+        {
+          "name": "responseBody",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
     {
       "name": "fetchImageAsBase64",
       "file": "open-sse/translator/concerns/image.js",

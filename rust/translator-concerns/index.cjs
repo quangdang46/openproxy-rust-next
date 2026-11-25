@@ -75,6 +75,7 @@ const specs = {
   normalizeKiroToolSpecs: [[1], 'json', false],
   validateKiroConversation: [[1, 1, 1], 'json', false],
   canonicalizeKiroConversation: [[1], 'json', false],
+  openAICompletionToClaudeMessage: [[1], 'json', false],
 }
 const classes = {
 
@@ -196,7 +197,7 @@ const rDyn = () => {
     case 4: return rF64()
     case 5: return rUnits(false)
     case 6: { const n = rU32(); const a = new Array(n); for (let i = 0; i < n; i++) a[i] = rDynV(); return a }
-    case 7: { const n = rU32(); const o = {}; for (let i = 0; i < n; i++) { const k = rUnits(false); o[k] = rDynV() } return o }
+    case 7: { const n = rU32(); const o = {}; for (let i = 0; i < n; i++) { const k = rUnits(false); Object.defineProperty(o, k, { value: rDynV(), enumerable: true, writable: true, configurable: true }) } return o }
   }
 }
 // The binary wire cannot express undefined/NaN/-0/Map/Set/Date/bytes: Rust emits

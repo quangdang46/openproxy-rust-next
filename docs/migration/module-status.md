@@ -16,7 +16,7 @@ One row per migration PR. Update in the same PR that migrates a module.
 | `open-sse/shared/qoder/constants.js` (13 function exports) | behavioral-spec — qoder area | local | yes | diff 248/248 + 44-case manual parity, gate pass | RUST_PASS |
 | `open-sse/shared/qoder/queue.js` (4 of 6 exports) | behavioral-spec — qoder area | local | yes | diff 135/135 + 24-case manual parity, gate pass | RUST_PASS |
 | `src/lib/db/helpers/` (`parseJson`, `stringifyJson`, `stripNullBytes`) | behavioral-spec/05-data-behavior | local | yes | diff 127/127 + 60-case manual parity, gate pass | RUST_PASS |
-| `open-sse/translator/concerns/` (28 pure exports ported, 10 js_only) | behavioral-spec/04-core-engine (request/response-translation, tool-calling, streaming-sse) | local | yes | diff 1539/1539 + 508-case manual parity, translator suite regression-clean; gate DoD items pass individually, gate wrapper hung in coverage phase — documented below | RUST_PASS |
+| `open-sse/translator/concerns/` (29 pure exports ported, 9 js_only) | behavioral-spec/04-core-engine (request/response-translation, tool-calling, streaming-sse) | local | yes | diff 1557/1557 + 508-case manual parity, translator suite regression-clean; gate DoD items pass individually, gate wrapper hung in coverage phase — documented below | RUST_PASS |
 | `open-sse/lib/deepseek-pow{,-hash}.js` (`findDeepSeekPowNonce`, `solveDeepSeekPow`; async worker stays js_only) | behavioral-spec/04-core-engine/deepseek-pow | local | yes | diff 431/431 + 60-case manual parity (real nonce vectors), cli-build-artifacts test pass | RUST_PASS |
 | `open-sse/rtk/filters/` (all 12 filter fns; regex consts + filterName stay JS) | behavioral-spec/04-core-engine/rtk-filters | local | yes | diff 414/414 + 34-case manual parity, rtk suites 104 pass / 0 fail | RUST_PASS |
 | `open-sse/shared/clineAuth.js` (`getClineAccessToken`, `getClineAuthorizationHeader`; buildClineHeaders stays js_only) | behavioral-spec/04-core-engine/cline-auth | local | yes | diff 24/24 + 34-case manual parity, cline-auth test 4/4 | RUST_PASS |
@@ -125,18 +125,20 @@ Notes:
   the own property `JSON.parse` creates; now `Object.defineProperty`.
   Note: `rust-anything refresh` regenerates this file — reapply if the
   crate is refreshed. Other crates' `index.cjs` have the same latent bug.
-- `open-sse/translator/concerns/`: 28 pure helpers ported across
+- `open-sse/translator/concerns/`: 29 pure helpers ported across
   `finishReason.js`, `image.js` (data-URI only), `json.js`, `reasoning.js`,
   `thinking.js`, `thinkingUnified.js` (pure fns), `toolCall.js` (pure fns),
-  `usage.js`, `message.js`, `kiroConversation.js`. 10 stay `js_only`:
+  `usage.js`, `message.js`, `kiroConversation.js`, `claudeMessage.js`
+  (`openAICompletionToClaudeMessage`; `Date.now()` fallback ids
+  `msg_<ts>`/`toolu_<ts>_<n>` are nondeterministic — deterministic surface
+  diffed, fallbacks smoke-verified). 9 stay `js_only`:
   `buildChunk` (returned chunk embeds the caller `delta` **by reference** —
   `claude-to-openai.js` mutates `toolCall.function.arguments` after emit and
   deferred readers must see it; object identity cannot cross the bridge —
   caught by `golden-response-stream.test.js`), `fetchImageAsBase64` +
-  `prefetchRemoteImages` (network/SSRF), `openAICompletionToClaudeMessage`
-  (`Date.now()` ids), `applyThinking`/`stripUnsupported*` (mutate request
-  bodies in place / need provider capability tables), Kiro `nameMap`-adjacent
-  stateful helpers. JS wrappers delegate via `createRequire` +
+  `prefetchRemoteImages` (network/SSRF), `applyThinking`/`stripUnsupported*`
+  (mutate request bodies in place / need provider capability tables), Kiro
+  `nameMap`-adjacent stateful helpers. JS wrappers delegate via `createRequire` +
   `rust/translator-concerns/index.cjs`; Rust errors propagate (no fallback).
 - `rust/translator-concerns/index.cjs`: the binary wire cannot express
   `undefined`/`NaN`/`-0`/`Map`/`Set`/`Date`/bytes — Rust emits single-key

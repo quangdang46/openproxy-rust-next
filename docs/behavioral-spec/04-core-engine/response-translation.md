@@ -272,7 +272,8 @@ Two mechanisms exist:
     `status` = "completed" (or finish_reason passthrough in sseToJson
     variant `:75`).
   - `targetFormat==="openai" && sourceFormat==="claude"` →
-    `openAICompletionToClaudeMessage` (`concerns/claudeMessage.js`): builds
+    `openAICompletionToClaudeMessage` (`concerns/claudeMessage.js`; ported
+    to `rust/translator-concerns`, diff-verified): builds
     Anthropic `message` object — thinking block from
     `reasoning_content`/`provider_specific_fields.reasoning_content`/
     `reasoning` string, text block, tool_use blocks (args parsed, invalid→

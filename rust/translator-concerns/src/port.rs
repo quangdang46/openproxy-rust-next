@@ -2804,3 +2804,225 @@ fn validate_kiro_conversation_inner(
     let specs_v = Value::Array(tool_specs.to_vec());
     validate_kiro_conversation(history.clone(), current_message.clone(), specs_v)
 }
+
+// ---------------------------------------------------------------------------
+// openAICompletionToClaudeMessage (claudeMessage.js)
+// ---------------------------------------------------------------------------
+
+fn now_millis() -> u64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_millis() as u64)
+        .unwrap_or(0)
+}
+
+fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
+    let o = v.as_object()?;
+    (o.len() == 1).then(|| o.get(key)).flatten()
+}
+
+fn as_bytes(v: &Value) -> Option<Vec<u8>> {
+    marker(v, "$bytes")?.as_array().map(|a| {
+        a.iter()
+            .filter_map(|x| x.as_u64().map(|n| n as u8))
+            .collect()
+    })
+}
+
+/// `choices?.[0]` — property "0" on arrays, plain objects, and strings.
+fn index_zero(v: Option<&Value>) -> Option<Value> {
+    match v? {
+        Value::Array(a) => a.first().cloned(),
+        Value::Object(o) => o.get("0").cloned(),
+        Value::String(s) => s
+            .encode_utf16()
+            .next()
+            .map(|u| Value::String(String::from_utf16_lossy(&[u]))),
+        _ => None,
+    }
+}
+
+/// `parseToolArguments` (`claudeMessage.js:5`).
+fn parse_tool_arguments(value: &Value) -> Value {
+    if !js_truthy(value) {
+        return json!({});
+    }
+    // `typeof value === "object"` → returned as-is (arrays, Map, Uint8Array…)
+    if matches!(value, Value::Object(_) | Value::Array(_)) {
+        return value.clone();
+    }
+    // JSON.parse coerces its argument with ToString first.
+    let text = js_to_string(value);
+    match serde_json::from_str::<Value>(&text) {
+        Ok(v) => v,
+        Err(_) => json!({}),
+    }
+}
+
+/// Iterable kinds for `for…of` over a wire value.
+fn for_of_items(v: &Value) -> Result<Vec<Value>, String> {
+    match v {
+        Value::Array(a) => Ok(a.clone()),
+        Value::String(s) => Ok(s
+            .encode_utf16()
+            .map(|u| Value::String(String::from_utf16_lossy(&[u])))
+            .collect()),
+        Value::Object(o) if o.len() == 1 => {
+            if let Some(arr) = marker(v, "$set").and_then(|s| s.as_array()) {
+                return Ok(arr.clone());
+            }
+            if let Some(arr) = marker(v, "$map").and_then(|m| m.as_array()) {
+                return Ok(arr.clone());
+            }
+            if let Some(b) = as_bytes(v) {
+                return Ok(b.into_iter().map(Value::from).collect());
+            }
+            Err("TypeError: message.tool_calls is not iterable".into())
+        }
+        _ => Err("TypeError: message.tool_calls is not iterable".into()),
+    }
+}
+
+/// Port of `openAICompletionToClaudeMessage` (`claudeMessage.js:15`).
+/// `Date.now()` fallbacks (`msg_`/`toolu_` ids) are nondeterministic.
+pub fn open_ai_completion_to_claude_message(response_body: Value) -> Result<Value, String> {
+    // `!responseBody?.choices?.[0]` → return responseBody unchanged.
+    let choice = index_zero(prop(&response_body, "choices")).filter(|c| js_truthy(c));
+    let Some(choice) = choice else {
+        return Ok(response_body);
+    };
+
+    // `choice.message || {}`
+    let message = match prop(&choice, "message") {
+        Some(m) if js_truthy(m) => m.clone(),
+        _ => json!({}),
+    };
+    let mut content: Vec<Value> = Vec::new();
+
+    // reasoning: first truthy of reasoning_content / psf.reasoning_content /
+    // (string message.reasoning or "")
+    let psf_rc =
+        prop(&message, "provider_specific_fields").and_then(|p| prop(p, "reasoning_content"));
+    let reasoning = [
+        prop(&message, "reasoning_content").cloned(),
+        psf_rc.cloned(),
+        match js_str(prop(&message, "reasoning").unwrap_or(&Value::Null)) {
+            Some(_) => prop(&message, "reasoning").cloned(),
+            None => Some(Value::String(String::new())),
+        },
+    ]
+    .into_iter()
+    .flatten()
+    .find(|v| js_truthy(v))
+    .unwrap_or_else(|| Value::String(String::new()));
+    if js_truthy(&reasoning) {
+        content.push(json!({ "type": "thinking", "thinking": reasoning }));
+    }
+
+    // `typeof message.content === "string" && length > 0`
+    if let Some(c) = prop(&message, "content")
+        && let Some(s) = js_str(c)
+        && !s.is_empty()
+    {
+        // length>0 on utf16 units; non-empty decoded string ⇔ units non-empty
+        // except lone-surrogate edge (decoded U+FFFD still non-empty).
+        content.push(json!({ "type": "text", "text": s }));
+    }
+
+    // `for (const toolCall of message.tool_calls || [])`
+    let tool_calls = match prop(&message, "tool_calls") {
+        Some(t) if js_truthy(t) => for_of_items(t)?,
+        _ => Vec::new(),
+    };
+    for tc in &tool_calls {
+        // `toolCall.function` on null throws; primitives → undefined → {}
+        if matches!(tc, Value::Null) {
+            return Err("TypeError: Cannot read properties of null (reading 'function')".into());
+        }
+        let fn_v = match prop(tc, "function") {
+            Some(f) if js_truthy(f) => f.clone(),
+            _ => json!({}),
+        };
+        // `toolCall.id || `toolu_${Date.now()}_${content.length}``
+        let tc_id = match prop(tc, "id") {
+            Some(i) if js_truthy(i) => i.clone(),
+            _ => json!(format!("toolu_{}_{}", now_millis(), content.len())),
+        };
+        // `fn.name || toolCall.name || ""`
+        let name = [prop(&fn_v, "name").cloned(), prop(tc, "name").cloned()]
+            .into_iter()
+            .flatten()
+            .find(|v| js_truthy(v))
+            .unwrap_or_else(|| Value::String(String::new()));
+        // `parseToolArguments(fn.arguments || toolCall.arguments)`
+        let args = [
+            prop(&fn_v, "arguments").cloned(),
+            prop(tc, "arguments").cloned(),
+        ]
+        .into_iter()
+        .flatten()
+        .find(|v| js_truthy(v));
+        let input = match args {
+            Some(a) => parse_tool_arguments(&a),
+            None => parse_tool_arguments(&Value::Null),
+        };
+        content.push(json!({
+            "type": "tool_use",
+            "id": tc_id,
+            "name": name,
+            "input": input,
+        }));
+    }
+    if content.is_empty() {
+        content.push(json!({ "type": "text", "text": "" }));
+    }
+
+    // `responseBody.usage || {}` then `a || b || 0` chains (0 is falsy).
+    let usage = match prop(&response_body, "usage") {
+        Some(u) if js_truthy(u) => u.clone(),
+        _ => json!({}),
+    };
+    let or0 = |keys: [&str; 2]| -> Value {
+        for k in keys {
+            if let Some(v) = prop(&usage, k)
+                && js_truthy(v)
+            {
+                return v.clone();
+            }
+        }
+        json!(0)
+    };
+
+    // `String(responseBody.id || `msg_${Date.now()}`).replace(/^chatcmpl-/,"")`
+    let raw_id = match prop(&response_body, "id") {
+        Some(i) if js_truthy(i) => i.clone(),
+        _ => json!(format!("msg_{}", now_millis())),
+    };
+    let mut id_str = js_to_string(&raw_id);
+    if let Some(rest) = id_str.strip_prefix("chatcmpl-") {
+        id_str = rest.to_string();
+    }
+
+    let model = match prop(&response_body, "model") {
+        Some(m) if js_truthy(m) => m.clone(),
+        _ => json!("unknown"),
+    };
+    let finish = prop(&choice, "finish_reason")
+        .cloned()
+        .unwrap_or_else(crate::js::undefined);
+    let stop_reason = from_open_ai_finish(finish, json!("claude"))?;
+
+    Ok(json!({
+        "id": id_str,
+        "type": "message",
+        "role": "assistant",
+        "model": model,
+        "content": content,
+        "stop_reason": stop_reason,
+        "stop_sequence": Value::Null,
+        "usage": {
+            "input_tokens": or0(["prompt_tokens", "input_tokens"]),
+            "output_tokens": or0(["completion_tokens", "output_tokens"]),
+        },
+    }))
+}

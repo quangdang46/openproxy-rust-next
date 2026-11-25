@@ -847,3 +847,14 @@ pub fn canonicalize_kiro_conversation_wire() -> napi::Result<f64> {
         Ok(())
     })
 }
+
+/// `openAICompletionToClaudeMessage` (claudeMessage.js) — JSON path only;
+/// `Date.now()` id fallbacks are nondeterministic (smoke-verified).
+#[napi(js_name = "openAICompletionToClaudeMessage")]
+pub fn open_ai_completion_to_claude_message(response_body: String) -> napi::Result<String> {
+    run(move || {
+        let response_body = crate::js::from_json(&response_body)?;
+        let out = port::open_ai_completion_to_claude_message(response_body)?;
+        crate::js::to_json(&out)
+    })
+}
