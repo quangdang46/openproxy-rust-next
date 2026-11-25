@@ -1,5 +1,6 @@
+import { createRequire } from "node:module";
 import { PROVIDERS } from "../config/providers.js";
-import { OAUTH_ENDPOINTS, REFRESH_LEAD_MS } from "../config/appConstants.js";
+import { OAUTH_ENDPOINTS } from "../config/appConstants.js";
 import {
   refreshXaiToken,
   refreshAccessToken,
@@ -44,37 +45,36 @@ export {
   classifyOAuthRefreshError,
 };
 
+// The four pure sync exports are ported to Rust (rust/token-refresh). The
+// provider refresh dispatch, vertex token minting, and retry orchestration
+// stay JS-side.
+const require = createRequire(import.meta.url);
+const rustTR = require("../../../../rust/token-refresh/index.cjs");
+
+// The port reports V8-style "TypeError: …" reasons; restore the class.
+function callRust(fn, ...args) {
+  try {
+    return fn(...args);
+  } catch (e) {
+    if (typeof e?.message === "string" && e.message.startsWith("TypeError:")) {
+      throw new TypeError(e.message.slice("TypeError: ".length));
+    }
+    throw e;
+  }
+}
+
 export const TOKEN_EXPIRY_BUFFER_MS = 5 * 60 * 1000;
 
 export function isUnrecoverableRefreshError(result) {
-  return (
-    result &&
-    typeof result === "object" &&
-    (result.error === "unrecoverable_refresh_error" ||
-      result.error === "refresh_token_reused" ||
-      result.error === "invalid_request" ||
-      result.error === "invalid_grant")
-  );
+  return callRust(rustTR.isUnrecoverableRefreshError, result);
 }
 
 export function getRefreshLeadMs(provider) {
-  if (REFRESH_LEAD_MS[provider]) return REFRESH_LEAD_MS[provider];
-  // Legacy id after kimi-coding → kimi merge
-  if (provider === "kimi-coding" && REFRESH_LEAD_MS.kimi) return REFRESH_LEAD_MS.kimi;
-  return TOKEN_EXPIRY_BUFFER_MS;
+  return callRust(rustTR.getRefreshLeadMs, provider);
 }
 
 export function parseVertexSaJson(apiKey) {
-  if (typeof apiKey !== "string") return null;
-  try {
-    const parsed = JSON.parse(apiKey);
-    if (parsed.type === "service_account" && parsed.client_email && parsed.private_key && parsed.project_id) {
-      return parsed;
-    }
-    return null;
-  } catch {
-    return null;
-  }
+  return rustTR.parseVertexSaJson(apiKey);
 }
 
 // Cache Vertex tokens keyed by service account email { token, expiresAt }
@@ -195,52 +195,11 @@ export async function refreshTokenByProvider(provider, credentials, log) {
 }
 
 export function formatProviderCredentials(provider, credentials, log) {
-  const config = PROVIDERS[provider];
-  if (!config) {
+  const formatted = callRust(rustTR.formatProviderCredentials, provider, credentials);
+  if (formatted === null) {
     log?.warn?.("TOKEN_REFRESH", `No configuration found for provider: ${provider}`);
-    return null;
   }
-
-  switch (provider) {
-    case "gemini":
-      return {
-        apiKey: credentials.apiKey,
-        accessToken: credentials.accessToken,
-        projectId: credentials.projectId
-      };
-
-    case "claude":
-      return {
-        apiKey: credentials.apiKey,
-        accessToken: credentials.accessToken
-      };
-
-    case "codex":
-    case "iflow":
-    case "openai":
-    case "openrouter":
-    case "xai":
-    case "grok-cli":
-      return {
-        apiKey: credentials.apiKey,
-        accessToken: credentials.accessToken
-      };
-
-    case "antigravity":
-    case "gemini-cli":
-      return {
-        accessToken: credentials.accessToken,
-        refreshToken: credentials.refreshToken,
-        projectId: credentials.projectId
-      };
-
-    default:
-      return {
-        apiKey: credentials.apiKey,
-        accessToken: credentials.accessToken,
-        refreshToken: credentials.refreshToken
-      };
-  }
+  return formatted;
 }
 
 export async function getAllAccessTokens(userInfo, log) {

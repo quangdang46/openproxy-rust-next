@@ -1,0 +1,177 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "open-sse/services/tokenRefresh.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "tokenrefresh-rs",
+  "exports": [
+    {
+      "name": "isUnrecoverableRefreshError",
+      "file": "open-sse/services/tokenRefresh.js",
+      "line": 49,
+      "params": [
+        { "name": "result", "ts_type": "unknown", "optional": false, "rest": false }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getRefreshLeadMs",
+      "file": "open-sse/services/tokenRefresh.js",
+      "line": 60,
+      "params": [
+        { "name": "provider", "ts_type": "unknown", "optional": false, "rest": false }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseVertexSaJson",
+      "file": "open-sse/services/tokenRefresh.js",
+      "line": 67,
+      "params": [
+        { "name": "apiKey", "ts_type": "unknown", "optional": false, "rest": false }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "formatProviderCredentials",
+      "file": "open-sse/services/tokenRefresh.js",
+      "line": 197,
+      "params": [
+        { "name": "provider", "ts_type": "unknown", "optional": false, "rest": false },
+        { "name": "credentials", "ts_type": "unknown", "optional": false, "rest": false },
+        { "name": "log", "ts_type": "unknown", "optional": false, "rest": false }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getAccessToken",
+      "file": "open-sse/services/tokenRefresh.js",
+      "line": 171,
+      "params": [
+        { "name": "provider", "ts_type": "unknown", "optional": false, "rest": false },
+        { "name": "credentials", "ts_type": "unknown", "optional": false, "rest": false },
+        { "name": "log", "ts_type": "unknown", "optional": false, "rest": false }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "refreshTokenByProvider",
+      "file": "open-sse/services/tokenRefresh.js",
+      "line": 191,
+      "params": [
+        { "name": "provider", "ts_type": "unknown", "optional": false, "rest": false },
+        { "name": "credentials", "ts_type": "unknown", "optional": false, "rest": false },
+        { "name": "log", "ts_type": "unknown", "optional": false, "rest": false }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getAllAccessTokens",
+      "file": "open-sse/services/tokenRefresh.js",
+      "line": 246,
+      "params": [
+        { "name": "userInfo", "ts_type": "unknown", "optional": false, "rest": false },
+        { "name": "log", "ts_type": "unknown", "optional": false, "rest": false }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "refreshWithRetry",
+      "file": "open-sse/services/tokenRefresh.js",
+      "line": 266,
+      "params": [
+        { "name": "refreshFn", "ts_type": "unknown", "optional": false, "rest": false },
+        { "name": "maxRetries", "ts_type": "unknown", "optional": true, "rest": false },
+        { "name": "log", "ts_type": "unknown", "optional": true, "rest": false }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "refreshVertexToken",
+      "file": "open-sse/services/tokenRefresh.js",
+      "line": 83,
+      "params": [
+        { "name": "saJson", "ts_type": "unknown", "optional": false, "rest": false },
+        { "name": "log", "ts_type": "unknown", "optional": false, "rest": false }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "getAccessToken",
+      "file": "open-sse/services/tokenRefresh.js",
+      "line": 171,
+      "reason": "async dispatch to provider refresh fns (network) — stays JS"
+    },
+    {
+      "name": "refreshTokenByProvider",
+      "file": "open-sse/services/tokenRefresh.js",
+      "line": 191,
+      "reason": "async dispatch to provider refresh fns (network) — stays JS"
+    },
+    {
+      "name": "getAllAccessTokens",
+      "file": "open-sse/services/tokenRefresh.js",
+      "line": 246,
+      "reason": "async loop over getAccessToken (network) — stays JS"
+    },
+    {
+      "name": "refreshWithRetry",
+      "file": "open-sse/services/tokenRefresh.js",
+      "line": 266,
+      "reason": "async retry loop invoking a JS callback + setTimeout — stays JS"
+    },
+    {
+      "name": "refreshVertexToken",
+      "file": "open-sse/services/tokenRefresh.js",
+      "line": 83,
+      "reason": "jose JWT signing + fetch + vertexTokenCache Map + Date.now — stays JS"
+    },
+    {
+      "name": "(re-exports)",
+      "file": "open-sse/services/tokenRefresh.js",
+      "line": 26,
+      "reason": "re-exported provider refresh fns live in services/tokenRefresh/providers.js — separate unit"
+    }
+  ],
+  "notes": "4 pure sync exports ported. parseVertexSaJson splits: index.cjs does typeof guard + JSON.parse (exact V8 semantics), Rust validates the service-account shape. getRefreshLeadMs can return inherited Object.prototype members (constructor/toString/__proto__) — emitted as $aliasproto and revived by index.cjs. formatProviderCredentials' log?.warn?. side effect stays in the JS adapter (null return triggers it). Exotic objects with custom toString/valueOf cannot cross the wire for ToPropertyKey coercion — documented limitation; real callers pass provider-id strings."
+}
