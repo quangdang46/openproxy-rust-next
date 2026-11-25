@@ -4525,3 +4525,970 @@ pub fn strip_unsupported_params_edits(
     collect_param_edits(&provider, &model, &body, ceiling, &mut edits)?;
     Ok(json!({ "edits": param_edits_to_json(&edits) }))
 }
+
+// ---------------------------------------------------------------------------
+// thinkingUnified.js — applyThinking. Mutates `body` in place and returns it;
+// the JS adapter computes `getCapabilitiesForModel`/`getThinkingLevels`/
+// PROVIDERS lookups (capability tables stay in JS) and replays `edits`
+// (`{"op":"delete"|"set","path","value"}`). `deps` carries
+// { caps, supportedLevels, transportFmt, providerFmt }.
+// ---------------------------------------------------------------------------
+
+static RE_THINK_CLAUDE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)claude").unwrap());
+
+/// FORMAT_TO_NATIVE: wire format -> native thinking format.
+fn format_to_native(fmt: &str) -> Option<&'static str> {
+    Some(match fmt {
+        "openai" | "openai-responses" | "openai-response" | "codex" => "openai",
+        "claude" => "claude-budget",
+        "gemini" | "gemini-cli" | "vertex" | "antigravity" => "gemini-budget",
+        "kiro" => "kiro",
+        "commandcode" => "commandcode",
+        _ => return None,
+    })
+}
+
+const NATIVE_ONLY: &[&str] = &[
+    "gemini-level",
+    "gemini-budget",
+    "claude-budget",
+    "claude-adaptive",
+    "kiro",
+];
+
+/// `isOpenAICompatibleNode`: `String(provider || "").startsWith(...)`.
+fn is_openai_compatible_node(provider: &Value) -> bool {
+    let s = if js_truthy(provider) {
+        to_string_coerce(provider)
+    } else {
+        String::new()
+    };
+    s.starts_with("openai-compatible-")
+}
+
+/// `hasOwnProperty`-style check at a path (includes undefined-valued keys,
+/// which `delete` still removes).
+fn has_own_at(v: &Value, path: &[PathElem]) -> bool {
+    let mut cur = v;
+    for p in &path[..path.len() - 1] {
+        cur = match p {
+            PathElem::Prop(k) => match cur {
+                Value::Object(m) => match m.get(*k) {
+                    Some(x) => x,
+                    None => return false,
+                },
+                _ => return false,
+            },
+            PathElem::Index(i) => match cur {
+                Value::Array(a) => match a.get(*i) {
+                    Some(x) => x,
+                    None => return false,
+                },
+                _ => return false,
+            },
+        };
+    }
+    match (&path[path.len() - 1], cur) {
+        (PathElem::Prop(k), Value::Object(m)) => m.contains_key(*k),
+        (PathElem::Index(i), Value::Array(a)) => *i < a.len(),
+        _ => false,
+    }
+}
+
+fn push_think_delete(work: &mut Value, edits: &mut Vec<ParamEdit>, path: Vec<PathElem>) {
+    if has_own_at(work, &path) {
+        let e = ParamEdit::Delete(path);
+        apply_param_edit(work, &e);
+        edits.push(e);
+    }
+}
+
+fn push_think_set(work: &mut Value, edits: &mut Vec<ParamEdit>, path: Vec<PathElem>, value: Value) {
+    let e = ParamEdit::Set { path, value };
+    apply_param_edit(work, &e);
+    edits.push(e);
+}
+
+/// `supportedLevels?.includes(needle)` — Array -> strict match; String ->
+/// substring `includes`; anything else -> falsy.
+fn js_includes(haystack: &Value, needle: &Value) -> bool {
+    match haystack {
+        Value::Array(a) => a.iter().any(|v| js_strict_eq(v, needle)),
+        Value::String(s) => {
+            if let Some(n) = js_str(needle) {
+                s.contains(&n)
+            } else {
+                false
+            }
+        }
+        _ => false,
+    }
+}
+
+/// `toBudget(cfg, range)` -> Some(budget) or None (JS `undefined`).
+/// `Some(-1.0)` is the "auto" sentinel.
+fn think_to_budget(cfg: &Value, range: Option<&Value>) -> Option<f64> {
+    let mode = prop(cfg, "mode").and_then(js_str);
+    let budget: Option<f64> = match mode.as_deref() {
+        Some("budget") => prop(cfg, "budget").and_then(js_finite_number),
+        Some("level") => {
+            let lvl = prop(cfg, "level").cloned().unwrap_or(Value::Null);
+            effort_to_budget(lvl)
+                .ok()
+                .and_then(|v| js_finite_number(&v))
+        }
+        Some("auto") => return Some(-1.0),
+        _ => None,
+    };
+    let b = budget?;
+    if let Some(r) = range {
+        let mut b = b;
+        for (key, is_min) in [("min", true), ("max", false)] {
+            if let Some(bound) = prop(r, key).filter(|v| !is_nullish(v)) {
+                let bv = js_to_number(bound);
+                if (is_min && b < bv) || (!is_min && b > bv) {
+                    b = bv;
+                }
+            }
+        }
+        return Some(b);
+    }
+    Some(b)
+}
+
+/// `toLevel(cfg)` -> level Value (string / null / passthrough).
+fn think_to_level(cfg: &Value) -> Value {
+    let mode = prop(cfg, "mode").and_then(js_str);
+    match mode.as_deref() {
+        Some("level") => prop(cfg, "level").cloned().unwrap_or(Value::Null),
+        Some("budget") => {
+            let b = prop(cfg, "budget").cloned().unwrap_or(Value::Null);
+            match budget_to_level(b) {
+                Ok(v) if js_truthy(&v) => v,
+                _ => json!("medium"),
+            }
+        }
+        Some("auto") => json!("auto"),
+        _ => Value::Null,
+    }
+}
+
+/// `normalizeOpenAILevel(level, supportedLevels)`.
+fn normalize_openai_level(level: &Value, supported: &Value) -> Value {
+    let ls = js_str(level);
+    if ls.as_deref() != Some("max") && ls.as_deref() != Some("ultra") {
+        return level.clone();
+    }
+    if js_includes(supported, level) {
+        return level.clone();
+    }
+    if ls.as_deref() == Some("ultra") && js_includes(supported, &json!("max")) {
+        return json!("max");
+    }
+    json!("xhigh")
+}
+
+/// `toGeminiThinkingLevel(cfg)` -> level string.
+fn to_gemini_thinking_level(cfg: &Value) -> String {
+    let mode = prop(cfg, "mode").and_then(js_str);
+    // `(toLevel(cfg) || "high")` — truthy passthrough, effortToThinkingLevel
+    // coerces via ToString internally.
+    let raw = if mode.as_deref() == Some("auto") {
+        json!("high")
+    } else {
+        let l = think_to_level(cfg);
+        if js_truthy(&l) { l } else { json!("high") }
+    };
+    effort_to_thinking_level(raw)
+        .ok()
+        .and_then(|v| js_str(&v))
+        .unwrap_or_else(|| "high".to_string())
+}
+
+/// `toKimiReasoningEffort(cfg)` -> Option<String> (JS null -> None).
+fn to_kimi_reasoning_effort(cfg: &Value) -> Option<String> {
+    let level = think_to_level(cfg);
+    let ls = js_str(&level)?;
+    Some(match ls.as_str() {
+        "auto" => "high".to_string(),
+        "minimal" => "low".to_string(),
+        "xhigh" => "max".to_string(),
+        "low" | "medium" | "high" | "max" => ls,
+        _ => return None,
+    })
+}
+
+fn gemini_level_output_floor(level: &str) -> i64 {
+    match level {
+        "minimal" => 4096,
+        "low" => 8192,
+        "medium" => 16384,
+        _ => 65535,
+    }
+}
+
+/// `geminiBudgetOutputFloor(budget)` — budget is already `?? -1` resolved.
+fn gemini_budget_output_floor(budget: f64) -> i64 {
+    if budget == -1.0 || !budget.is_finite() {
+        return 32768;
+    }
+    if budget <= 1024.0 {
+        8192
+    } else if budget <= 8192.0 {
+        16384
+    } else if budget <= 24576.0 {
+        32768
+    } else {
+        65535
+    }
+}
+
+/// `getGeminiGenerationConfig(body)` — returns the gc base path, emitting the
+/// `{}` creation edit when the slot is missing/falsy/non-object.
+fn gemini_gc_base(work: &mut Value, edits: &mut Vec<ParamEdit>) -> Vec<PathElem> {
+    let use_req = prop(work, "request")
+        .is_some_and(|r| js_truthy(r) && matches!(r, Value::Object(_) | Value::Array(_)));
+    let base: Vec<PathElem> = if use_req {
+        vec![
+            PathElem::Prop("request"),
+            PathElem::Prop("generationConfig"),
+        ]
+    } else {
+        vec![PathElem::Prop("generationConfig")]
+    };
+    let needs_create = match val_at(work, &base) {
+        Some(v) => !(js_truthy(v) && matches!(v, Value::Object(_) | Value::Array(_))),
+        None => true,
+    };
+    if needs_create {
+        push_think_set(work, edits, base.clone(), json!({}));
+    }
+    base
+}
+
+/// `setGeminiThinking(body, tc)`.
+fn set_gemini_thinking(work: &mut Value, edits: &mut Vec<ParamEdit>, tc: Value) {
+    let base = gemini_gc_base(work, edits);
+    let mut p = base;
+    p.push(PathElem::Prop("thinkingConfig"));
+    push_think_set(work, edits, p, tc);
+}
+
+/// `ensureGeminiOutputFloor(body, floor, caps)`.
+fn ensure_gemini_output_floor(
+    work: &mut Value,
+    edits: &mut Vec<ParamEdit>,
+    floor: i64,
+    caps: &Value,
+) {
+    let cap = prop(caps, "maxOutput")
+        .and_then(js_finite_number)
+        .unwrap_or(floor as f64);
+    let target = (floor as f64).min(cap);
+    let base = gemini_gc_base(work, edits);
+    let mut p = base.clone();
+    p.push(PathElem::Prop("maxOutputTokens"));
+    let current = val_at(work, &p).map(js_to_number).unwrap_or(f64::NAN);
+    if !current.is_finite() || current < target {
+        let mut p2 = base;
+        p2.push(PathElem::Prop("maxOutputTokens"));
+        push_think_set(work, edits, p2, js_num_json(target));
+    }
+}
+
+/// `stripAll(body)` — unconditional JS `delete`s recorded only when the own
+/// key exists (delete of an absent key is a no-op).
+fn think_strip_all(work: &mut Value, edits: &mut Vec<ParamEdit>) {
+    for k in [
+        "thinking",
+        "reasoning_effort",
+        "reasoning",
+        "thinkingConfig",
+        "enable_thinking",
+        "thinking_budget",
+        "output_config",
+    ] {
+        push_think_delete(work, edits, vec![PathElem::Prop(k)]);
+    }
+    // `if (body.generationConfig) delete body.generationConfig.thinkingConfig`
+    if prop(work, "generationConfig").is_some_and(js_truthy) {
+        push_think_delete(
+            work,
+            edits,
+            vec![
+                PathElem::Prop("generationConfig"),
+                PathElem::Prop("thinkingConfig"),
+            ],
+        );
+    }
+    // `if (body.request?.generationConfig) delete ...thinkingConfig`
+    let req_gc = prop(work, "request")
+        .filter(|r| !is_nullish(r))
+        .and_then(|r| prop(r, "generationConfig"));
+    if req_gc.is_some_and(js_truthy) {
+        push_think_delete(
+            work,
+            edits,
+            vec![
+                PathElem::Prop("request"),
+                PathElem::Prop("generationConfig"),
+                PathElem::Prop("thinkingConfig"),
+            ],
+        );
+    }
+    // `if (body.params && typeof body.params === "object")`
+    if prop(work, "params")
+        .is_some_and(|p| js_truthy(p) && matches!(p, Value::Object(_) | Value::Array(_)))
+    {
+        for k in ["reasoning_effort", "thinking"] {
+            push_think_delete(
+                work,
+                edits,
+                vec![PathElem::Prop("params"), PathElem::Prop(k)],
+            );
+        }
+    }
+}
+
+/// `resolveFormat(targetFormat, model, provider)` — provider lookups arrive
+/// via `deps` (`transportFmt`, `providerFmt`); caps.thinkingFormat via `caps`.
+fn resolve_thinking_format(target_format: &Value, caps: &Value, deps: &Value) -> Value {
+    if js_str(target_format).as_deref() == Some("commandcode") {
+        return json!("commandcode");
+    }
+    for key in ["transportFmt", "providerFmt"] {
+        if let Some(v) = prop(deps, key)
+            && js_truthy(v)
+        {
+            return v.clone();
+        }
+    }
+    let is_openai_wire = matches!(
+        js_str(target_format).as_deref(),
+        Some("openai") | Some("openai-responses")
+    );
+    if let Some(cf) = prop(caps, "thinkingFormat")
+        && js_truthy(cf)
+    {
+        let native_only = js_str(cf).is_some_and(|s| NATIVE_ONLY.contains(&s.as_str()));
+        if !(is_openai_wire && native_only) {
+            return cf.clone();
+        }
+    }
+    match js_str(target_format).as_deref().and_then(format_to_native) {
+        Some(f) => json!(f),
+        None => json!("openai"),
+    }
+}
+
+/// Build `{ type: "enabled", budget_tokens: X, ...(display) }` with JS
+/// literal key order (type, then budget_tokens, then display).
+fn thinking_enabled_obj(budget_tokens: Option<f64>, display: &Value) -> Value {
+    let mut m = Map::new();
+    m.insert("type".to_string(), json!("enabled"));
+    if let Some(b) = budget_tokens {
+        m.insert("budget_tokens".to_string(), js_num_json(b));
+    }
+    if js_truthy(display) {
+        m.insert("display".to_string(), display.clone());
+    }
+    Value::Object(m)
+}
+
+/// `budget || 8192` — JS `||` on the toBudget result.
+fn budget_or_8192(budget: Option<f64>) -> f64 {
+    match budget {
+        Some(b) if b != 0.0 && !b.is_nan() => b,
+        _ => 8192.0,
+    }
+}
+
+/// `applyFormat(fmt, body, cfg, caps, supportedLevels, display, model,
+/// budgetPassthrough)` — records every assignment/deletion.
+#[allow(clippy::too_many_arguments)]
+fn apply_thinking_format(
+    fmt: &Value,
+    work: &mut Value,
+    cfg: &Value,
+    caps: &Value,
+    supported: &Value,
+    display: &Value,
+    model_str: &str,
+    budget_passthrough: bool,
+    edits: &mut Vec<ParamEdit>,
+) {
+    let none = prop(cfg, "mode").and_then(js_str).as_deref() == Some("none");
+    let can_disable =
+        !prop(caps, "thinkingCanDisable").is_some_and(|v| js_strict_eq(v, &json!(false)));
+    // `none && !canDisable` clamps to minimal effort.
+    let eff_storage;
+    let eff: &Value = if none && !can_disable {
+        eff_storage = json!({ "mode": "level", "level": "minimal" });
+        &eff_storage
+    } else {
+        cfg
+    };
+    match js_str(fmt).as_deref() {
+        Some("openai") => {
+            if none && can_disable {
+                push_think_set(
+                    work,
+                    edits,
+                    vec![PathElem::Prop("reasoning_effort")],
+                    json!("none"),
+                );
+            } else {
+                let level = think_to_level(eff);
+                if js_truthy(&level) {
+                    let v = normalize_openai_level(&level, supported);
+                    push_think_set(work, edits, vec![PathElem::Prop("reasoning_effort")], v);
+                }
+            }
+        }
+        Some("openai-responses") => {
+            if none && can_disable {
+                push_think_delete(work, edits, vec![PathElem::Prop("reasoning")]);
+            } else {
+                let level = think_to_level(eff);
+                if js_truthy(&level) {
+                    // `body.reasoning && typeof === "object" && !Array.isArray`
+                    let current = prop(work, "reasoning")
+                        .filter(|r| js_truthy(r) && matches!(r, Value::Object(_)));
+                    let mut newr = current.cloned().unwrap_or_else(|| json!({}));
+                    let effort = normalize_openai_level(&level, supported);
+                    if let Value::Object(m) = &mut newr {
+                        js_set_prop(m, "effort", effort);
+                    }
+                    push_think_set(work, edits, vec![PathElem::Prop("reasoning")], newr);
+                    // `if (!body.reasoning.summary) body.reasoning.summary = "auto"`
+                    let summary_falsy = val_at(
+                        work,
+                        &[PathElem::Prop("reasoning"), PathElem::Prop("summary")],
+                    )
+                    .is_none_or(|s| !js_truthy(s));
+                    if summary_falsy {
+                        push_think_set(
+                            work,
+                            edits,
+                            vec![PathElem::Prop("reasoning"), PathElem::Prop("summary")],
+                            json!("auto"),
+                        );
+                    }
+                }
+            }
+            push_think_delete(work, edits, vec![PathElem::Prop("reasoning_effort")]);
+        }
+        Some("claude-adaptive") => {
+            if none && can_disable {
+                let mut o = Map::new();
+                o.insert("type".to_string(), json!("disabled"));
+                push_think_set(
+                    work,
+                    edits,
+                    vec![PathElem::Prop("thinking")],
+                    Value::Object(o),
+                );
+            } else {
+                let level = think_to_level(eff);
+                let level_is_minimal = js_strict_eq(&level, &json!("minimal"));
+                if can_disable {
+                    let mut o = Map::new();
+                    o.insert("type".to_string(), json!("adaptive"));
+                    if js_truthy(display) {
+                        o.insert("display".to_string(), display.clone());
+                    }
+                    push_think_set(
+                        work,
+                        edits,
+                        vec![PathElem::Prop("thinking")],
+                        Value::Object(o),
+                    );
+                } else if js_truthy(display)
+                    && !level_is_minimal
+                    && RE_THINK_CLAUDE.is_match(model_str)
+                {
+                    let mut o = Map::new();
+                    o.insert("type".to_string(), json!("adaptive"));
+                    o.insert("display".to_string(), display.clone());
+                    push_think_set(
+                        work,
+                        edits,
+                        vec![PathElem::Prop("thinking")],
+                        Value::Object(o),
+                    );
+                } else {
+                    push_think_delete(work, edits, vec![PathElem::Prop("thinking")]);
+                }
+                // `body.output_config = { effort: ... }`
+                let effort_v = if js_strict_eq(&level, &json!("auto")) {
+                    json!("high")
+                } else if js_strict_eq(&level, &json!("minimal")) {
+                    json!("low")
+                } else if js_strict_eq(&level, &json!("xhigh"))
+                    && !js_includes(supported, &json!("xhigh"))
+                {
+                    json!("high")
+                } else {
+                    level
+                };
+                let mut o = Map::new();
+                o.insert("effort".to_string(), effort_v);
+                push_think_set(
+                    work,
+                    edits,
+                    vec![PathElem::Prop("output_config")],
+                    Value::Object(o),
+                );
+            }
+        }
+        Some("claude-budget") => {
+            if none && can_disable {
+                let mut o = Map::new();
+                o.insert("type".to_string(), json!("disabled"));
+                push_think_set(
+                    work,
+                    edits,
+                    vec![PathElem::Prop("thinking")],
+                    Value::Object(o),
+                );
+            } else {
+                let range = prop(caps, "thinkingRange");
+                let budget = think_to_budget(eff, range);
+                let obj = if budget == Some(-1.0) {
+                    let mut o = Map::new();
+                    o.insert("type".to_string(), json!("enabled"));
+                    if js_truthy(display) {
+                        o.insert("display".to_string(), display.clone());
+                    }
+                    Value::Object(o)
+                } else {
+                    thinking_enabled_obj(Some(budget_or_8192(budget)), display)
+                };
+                push_think_set(work, edits, vec![PathElem::Prop("thinking")], obj);
+            }
+        }
+        Some("gemini-level") => {
+            let mut level = if none {
+                "minimal".to_string()
+            } else {
+                to_gemini_thinking_level(eff)
+            };
+            // `supportedLevels?.find(l => l !== "none")` — first non-"none".
+            let lowest = match supported {
+                Value::Array(a) => a.iter().filter_map(js_str).find(|s| s != "none"),
+                _ => None,
+            };
+            let supported_len = match supported {
+                Value::Array(a) => a.len(),
+                _ => 0,
+            };
+            if supported_len > 0
+                && let Some(low) = &lowest
+                && !js_includes(supported, &json!(level))
+            {
+                level = low.clone();
+            }
+            let include_thoughts = level != "minimal";
+            let mut o = Map::new();
+            o.insert("thinkingLevel".to_string(), json!(level));
+            o.insert("includeThoughts".to_string(), json!(include_thoughts));
+            set_gemini_thinking(work, edits, Value::Object(o));
+            ensure_gemini_output_floor(work, edits, gemini_level_output_floor(&level), caps);
+        }
+        Some("gemini-budget") => {
+            if none && can_disable {
+                let mut o = Map::new();
+                o.insert("thinkingBudget".to_string(), json!(0));
+                o.insert("includeThoughts".to_string(), json!(false));
+                set_gemini_thinking(work, edits, Value::Object(o));
+            } else {
+                let range = prop(caps, "thinkingRange");
+                let budget = think_to_budget(eff, range);
+                let tb = budget.unwrap_or(-1.0);
+                let mut o = Map::new();
+                o.insert("thinkingBudget".to_string(), js_num_json(tb));
+                o.insert("includeThoughts".to_string(), json!(true));
+                set_gemini_thinking(work, edits, Value::Object(o));
+                ensure_gemini_output_floor(work, edits, gemini_budget_output_floor(tb), caps);
+            }
+        }
+        Some("zai") => {
+            if none && can_disable {
+                push_think_set(
+                    work,
+                    edits,
+                    vec![PathElem::Prop("enable_thinking")],
+                    json!(false),
+                );
+                push_think_delete(work, edits, vec![PathElem::Prop("thinking")]);
+            } else {
+                let mut o = Map::new();
+                o.insert("type".to_string(), json!("enabled"));
+                push_think_set(
+                    work,
+                    edits,
+                    vec![PathElem::Prop("thinking")],
+                    Value::Object(o),
+                );
+                if prop(caps, "thinkingEffortSupported").is_some_and(js_truthy) {
+                    let zai_lvl = think_to_level(eff);
+                    let zl = js_str(&zai_lvl).unwrap_or_default();
+                    let effort = if zl == "low" || zl == "minimal" {
+                        "low"
+                    } else if zl == "high" || zl == "medium" {
+                        "high"
+                    } else {
+                        "max"
+                    };
+                    push_think_set(
+                        work,
+                        edits,
+                        vec![PathElem::Prop("reasoning_effort")],
+                        json!(effort),
+                    );
+                }
+            }
+        }
+        Some("qwen") => {
+            if none && can_disable {
+                push_think_set(
+                    work,
+                    edits,
+                    vec![PathElem::Prop("enable_thinking")],
+                    json!(false),
+                );
+            } else {
+                push_think_set(
+                    work,
+                    edits,
+                    vec![PathElem::Prop("enable_thinking")],
+                    json!(true),
+                );
+                let range = prop(caps, "thinkingRange");
+                let budget = think_to_budget(eff, range);
+                if let Some(b) = budget
+                    && b.is_finite()
+                    && b > 0.0
+                {
+                    push_think_set(
+                        work,
+                        edits,
+                        vec![PathElem::Prop("thinking_budget")],
+                        js_num_json(b),
+                    );
+                }
+            }
+        }
+        Some("deepseek") => {
+            if none && can_disable {
+                let mut o = Map::new();
+                o.insert("type".to_string(), json!("disabled"));
+                push_think_set(
+                    work,
+                    edits,
+                    vec![PathElem::Prop("thinking")],
+                    Value::Object(o),
+                );
+            } else {
+                let cfg_budget = prop(cfg, "budget").cloned();
+                let cfg_mode = prop(cfg, "mode").and_then(js_str);
+                let passthrough = budget_passthrough
+                    && cfg_mode.as_deref() == Some("budget")
+                    && cfg_budget
+                        .as_ref()
+                        .and_then(js_finite_number)
+                        .is_some_and(|b| b > 0.0);
+                // `{ type: "enabled", budget_tokens?: cfg.budget }` — no
+                // display spread in the deepseek case; the passthrough budget
+                // is the raw cfg.budget value.
+                let mut o = Map::new();
+                o.insert("type".to_string(), json!("enabled"));
+                if passthrough {
+                    o.insert(
+                        "budget_tokens".to_string(),
+                        cfg_budget.unwrap_or(Value::Null),
+                    );
+                }
+                push_think_set(
+                    work,
+                    edits,
+                    vec![PathElem::Prop("thinking")],
+                    Value::Object(o),
+                );
+                let level = think_to_level(eff);
+                let ls = js_str(&level);
+                let want = if ls.as_deref() == Some("xhigh") || ls.as_deref() == Some("max") {
+                    "max"
+                } else if (ls.as_deref() == Some("low") || ls.as_deref() == Some("minimal"))
+                    && js_includes(supported, &json!("low"))
+                {
+                    "low"
+                } else {
+                    "high"
+                };
+                let final_effort = if want == "max"
+                    && js_truthy(supported)
+                    && !js_includes(supported, &json!("max"))
+                {
+                    "high"
+                } else {
+                    want
+                };
+                push_think_set(
+                    work,
+                    edits,
+                    vec![PathElem::Prop("reasoning_effort")],
+                    json!(final_effort),
+                );
+            }
+        }
+        Some("kimi") => {
+            if none && can_disable {
+                let mut o = Map::new();
+                o.insert("type".to_string(), json!("disabled"));
+                push_think_set(
+                    work,
+                    edits,
+                    vec![PathElem::Prop("thinking")],
+                    Value::Object(o),
+                );
+            } else if let Some(effort) = to_kimi_reasoning_effort(eff) {
+                push_think_set(
+                    work,
+                    edits,
+                    vec![PathElem::Prop("reasoning_effort")],
+                    json!(effort),
+                );
+            }
+        }
+        Some("minimax") => {
+            let ty = if none && can_disable {
+                "disabled"
+            } else {
+                "adaptive"
+            };
+            let mut o = Map::new();
+            o.insert("type".to_string(), json!(ty));
+            push_think_set(
+                work,
+                edits,
+                vec![PathElem::Prop("thinking")],
+                Value::Object(o),
+            );
+        }
+        Some("hunyuan") => {
+            if none && can_disable {
+                let mut o = Map::new();
+                o.insert("type".to_string(), json!("disabled"));
+                push_think_set(
+                    work,
+                    edits,
+                    vec![PathElem::Prop("thinking")],
+                    Value::Object(o),
+                );
+            } else {
+                let range = prop(caps, "thinkingRange");
+                let budget = think_to_budget(eff, range);
+                // `{ type: "enabled", budget_tokens: budget || 8192 }` — no
+                // display spread in the hunyuan case.
+                let obj = if budget == Some(-1.0) {
+                    let mut o = Map::new();
+                    o.insert("type".to_string(), json!("enabled"));
+                    Value::Object(o)
+                } else {
+                    let mut o = Map::new();
+                    o.insert("type".to_string(), json!("enabled"));
+                    o.insert(
+                        "budget_tokens".to_string(),
+                        js_num_json(budget_or_8192(budget)),
+                    );
+                    Value::Object(o)
+                };
+                push_think_set(work, edits, vec![PathElem::Prop("thinking")], obj);
+            }
+        }
+        Some("step") => {
+            if !(none && can_disable) {
+                let level = think_to_level(eff);
+                if js_truthy(&level) {
+                    let ls = js_str(&level);
+                    let v = if ls.as_deref() == Some("xhigh") || ls.as_deref() == Some("max") {
+                        json!("high")
+                    } else {
+                        level
+                    };
+                    push_think_set(work, edits, vec![PathElem::Prop("reasoning_effort")], v);
+                }
+            }
+        }
+        Some("nous") => {
+            if !(none && can_disable) {
+                let eff_mode = prop(eff, "mode").and_then(js_str);
+                let level = if eff_mode.as_deref() == Some("auto") {
+                    json!("medium")
+                } else {
+                    think_to_level(eff)
+                };
+                let mut o = Map::new();
+                o.insert("enabled".to_string(), json!(true));
+                if js_truthy(&level) {
+                    o.insert("effort".to_string(), level);
+                }
+                push_think_set(
+                    work,
+                    edits,
+                    vec![PathElem::Prop("reasoning")],
+                    Value::Object(o),
+                );
+            }
+        }
+        Some("tokenrouter") => {
+            let eff_mode = prop(eff, "mode").and_then(js_str);
+            if !(none || eff_mode.as_deref() == Some("auto")) {
+                let level = think_to_level(eff);
+                if js_truthy(&level) {
+                    push_think_set(work, edits, vec![PathElem::Prop("reasoning_effort")], level);
+                }
+            }
+        }
+        Some("commandcode") => {
+            // `if (!body.params || typeof body.params !== "object") body.params = {}`
+            let params_ok = prop(work, "params")
+                .is_some_and(|p| js_truthy(p) && matches!(p, Value::Object(_) | Value::Array(_)));
+            if !params_ok {
+                push_think_set(work, edits, vec![PathElem::Prop("params")], json!({}));
+            }
+            if none && can_disable {
+                push_think_delete(
+                    work,
+                    edits,
+                    vec![PathElem::Prop("params"), PathElem::Prop("reasoning_effort")],
+                );
+            } else {
+                let raw = think_to_level(eff);
+                let level = match js_str(&raw).as_deref() {
+                    Some("auto") => Some("high".to_string()),
+                    Some("minimal") => Some("low".to_string()),
+                    Some(s) => Some(s.to_string()),
+                    None => None,
+                };
+                if let Some(l) = level
+                    && ["off", "low", "medium", "high", "xhigh", "max"].contains(&l.as_str())
+                {
+                    push_think_set(
+                        work,
+                        edits,
+                        vec![PathElem::Prop("params"), PathElem::Prop("reasoning_effort")],
+                        json!(l),
+                    );
+                }
+            }
+        }
+        _ => {}
+    }
+}
+
+/// Shared `applyThinking` core: returns the mutated working clone plus the
+/// recorded edits. `deps` = `{ caps, supportedLevels, transportFmt,
+/// providerFmt }` computed JS-side from the capability/provider tables.
+fn collect_apply_thinking(
+    target_format: Value,
+    model: Value,
+    body: Value,
+    provider: Value,
+    intent: Value,
+    deps: Value,
+) -> Result<(Value, Vec<ParamEdit>), String> {
+    let mut edits: Vec<ParamEdit> = Vec::new();
+    // `if (!body || typeof body !== "object") return body;`
+    if !js_truthy(&body) || !matches!(body, Value::Object(_) | Value::Array(_)) {
+        return Ok((body, edits));
+    }
+    let mut work = body.clone();
+
+    // parseSuffix(model) -> { cleanModel, override }
+    let ps = parse_suffix(model)?;
+    let clean_model = prop(&ps, "cleanModel").cloned().unwrap_or(Value::Null);
+    let override_v = prop(&ps, "override").cloned().unwrap_or(Value::Null);
+
+    // `const cfg = override || intent || extractThinking(body)`
+    let cfg = if js_truthy(&override_v) {
+        override_v
+    } else if js_truthy(&intent) {
+        intent.clone()
+    } else {
+        extract_thinking(body.clone())?
+    };
+
+    let caps = prop(&deps, "caps").cloned().unwrap_or(Value::Null);
+
+    // `if (!caps.reasoning) { stripAll(body); return body; }`
+    if !prop(&caps, "reasoning").is_some_and(js_truthy) {
+        think_strip_all(&mut work, &mut edits);
+        return Ok((work, edits));
+    }
+    if !js_truthy(&cfg) {
+        return Ok((work, edits));
+    }
+
+    let fmt = resolve_thinking_format(&target_format, &caps, &deps);
+    let supported = prop(&deps, "supportedLevels")
+        .cloned()
+        .unwrap_or(Value::Null);
+
+    // `display`: string body.thinking.display else intent?.display.
+    let display = match prop(&work, "thinking")
+        .and_then(|t| prop(t, "display"))
+        .and_then(js_str)
+    {
+        Some(s) => json!(s),
+        None => prop(&intent, "display")
+            .cloned()
+            .unwrap_or_else(crate::js::undefined),
+    };
+
+    think_strip_all(&mut work, &mut edits);
+    let model_str = to_string_coerce(&clean_model);
+    let budget_passthrough = is_openai_compatible_node(&provider);
+    apply_thinking_format(
+        &fmt,
+        &mut work,
+        &cfg,
+        &caps,
+        &supported,
+        &display,
+        &model_str,
+        budget_passthrough,
+        &mut edits,
+    );
+    Ok((work, edits))
+}
+
+/// `applyThinking` diff path: returns the mutated body. `deps` is required
+/// (capability tables live in JS) — recorded cases pass it as a 6th arg the
+/// JS original ignores.
+pub fn apply_thinking(
+    target_format: Value,
+    model: Value,
+    body: Value,
+    provider: Value,
+    intent: Value,
+    deps: Value,
+) -> Result<Value, String> {
+    let (work, _) = collect_apply_thinking(target_format, model, body, provider, intent, deps)?;
+    Ok(work)
+}
+
+/// `applyThinkingEdits` — adapter export returning `{ edits }`; the JS
+/// wrapper replays them onto `body` and returns `body`.
+pub fn apply_thinking_edits(
+    target_format: Value,
+    model: Value,
+    body: Value,
+    provider: Value,
+    intent: Value,
+    deps: Value,
+) -> Result<Value, String> {
+    let (_, edits) = collect_apply_thinking(target_format, model, body, provider, intent, deps)?;
+    Ok(json!({ "edits": param_edits_to_json(&edits) }))
+}

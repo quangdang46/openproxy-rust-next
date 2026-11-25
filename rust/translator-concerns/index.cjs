@@ -85,6 +85,8 @@ const specs = {
   stripUnsupportedModalitiesEdits: [[1, 1, 1], 'json', false],
   stripUnsupportedParams: [[1, 1, 1], 'json', false],
   stripUnsupportedParamsEdits: [[1, 1, 1, 1], 'json', false],
+  applyThinking: [[1, 1, 1, 1, 1, 1], 'json', false],
+  applyThinkingEdits: [[1, 1, 1, 1, 1, 1], 'json', false],
 }
 const classes = {
 

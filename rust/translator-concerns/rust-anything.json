@@ -731,6 +731,48 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false
+    },
+    {
+      "name": "applyThinking",
+      "file": "open-sse/translator/concerns/thinkingUnified.js",
+      "line": 383,
+      "params": [
+        {
+          "name": "targetFormat",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "provider",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        },
+        {
+          "name": "intent",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
     }
   ],
   "classes": [],
@@ -746,12 +788,6 @@
       "file": "open-sse/translator/concerns/prefetch.js",
       "line": 80,
       "reason": "live HTTPS fetch of remote images"
-    },
-    {
-      "name": "applyThinking",
-      "file": "open-sse/translator/concerns/thinkingUnified.js",
-      "line": 453,
-      "reason": "mutates body in place, callers ignore return; needs PROVIDERS/capabilities data"
     },
     {
       "name": "buildChunk",

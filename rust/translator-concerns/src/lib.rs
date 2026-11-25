@@ -983,3 +983,52 @@ pub fn strip_unsupported_params_edits(
         crate::js::to_json(&out)
     })
 }
+
+/// `applyThinking` (thinkingUnified.js) — mutating; diff path returns the
+/// mutated body. `deps` (`{ caps, supportedLevels, transportFmt,
+/// providerFmt }`) is computed JS-side; recorded cases pass it as a 6th arg
+/// the JS original ignores.
+#[napi(js_name = "applyThinking")]
+pub fn apply_thinking(
+    target_format: String,
+    model: String,
+    body: String,
+    provider: String,
+    intent: String,
+    deps: String,
+) -> napi::Result<String> {
+    run(move || {
+        let target_format = crate::js::from_json(&target_format)?;
+        let model = crate::js::from_json(&model)?;
+        let body = crate::js::from_json(&body)?;
+        let provider = crate::js::from_json(&provider)?;
+        let intent = crate::js::from_json(&intent)?;
+        let deps = crate::js::from_json(&deps)?;
+        let out = port::apply_thinking(target_format, model, body, provider, intent, deps)?;
+        crate::js::to_json(&out)
+    })
+}
+
+/// `applyThinkingEdits` (thinkingUnified.js) — adapter export returning
+/// `{ edits }`; `deps` is `{ caps, supportedLevels, transportFmt,
+/// providerFmt }` computed JS-side from the capability/provider tables.
+#[napi(js_name = "applyThinkingEdits")]
+pub fn apply_thinking_edits(
+    target_format: String,
+    model: String,
+    body: String,
+    provider: String,
+    intent: String,
+    deps: String,
+) -> napi::Result<String> {
+    run(move || {
+        let target_format = crate::js::from_json(&target_format)?;
+        let model = crate::js::from_json(&model)?;
+        let body = crate::js::from_json(&body)?;
+        let provider = crate::js::from_json(&provider)?;
+        let intent = crate::js::from_json(&intent)?;
+        let deps = crate::js::from_json(&deps)?;
+        let out = port::apply_thinking_edits(target_format, model, body, provider, intent, deps)?;
+        crate::js::to_json(&out)
+    })
+}
