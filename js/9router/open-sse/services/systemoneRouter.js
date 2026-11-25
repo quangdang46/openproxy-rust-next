@@ -4,6 +4,25 @@
  * before generation begins, with session stickiness for prompt-cache retention.
  */
 
+import { createRequire } from "node:module";
+
+// The four pure sync exports are ported to Rust (rust/systemone-router). The
+// sticky-session store fns and the tuning consts stay JS-side.
+const require = createRequire(import.meta.url);
+const rustSOR = require("../../../../rust/systemone-router/index.cjs");
+
+// The port reports V8-style "TypeError: …" reasons; restore the class.
+function callRust(fn, ...args) {
+  try {
+    return fn(...args);
+  } catch (e) {
+    if (typeof e?.message === "string" && e.message.startsWith("TypeError:")) {
+      throw new TypeError(e.message.slice("TypeError: ".length));
+    }
+    throw e;
+  }
+}
+
 export const DEFAULT_SYSTEMONE_ROUTER_MODEL = "oc/jev-1.13-free";
 export const DEFAULT_SYSTEMONE_TIMEOUT_MS = 8000;
 export const MAX_STATE_CHARS = 2000;
@@ -25,54 +44,7 @@ const comboSessionModelStore = new Map();
  * @returns {string} Clean prompt state
  */
 export function extractPromptState(body, maxChars = MAX_STATE_CHARS) {
-  if (!body || typeof body !== "object") return "";
-
-  // Messages array (OpenAI / Claude / etc.) or input array (Codex)
-  const messages = Array.isArray(body.messages)
-    ? body.messages
-    : (Array.isArray(body.input) ? body.input : null);
-
-  if (messages && messages.length > 0) {
-    // Find the latest user message
-    for (let i = messages.length - 1; i >= 0; i--) {
-      const msg = messages[i];
-      if (msg?.role === "user" || msg?.type === "message" || (!msg?.role && msg?.content)) {
-        const text = extractTextFromContent(msg.content ?? msg.text);
-        if (text && text.trim().length > 0) {
-          return text.trim().slice(0, maxChars);
-        }
-      }
-    }
-    // Fallback: latest message of any role
-    const lastMsg = messages[messages.length - 1];
-    const text = extractTextFromContent(lastMsg?.content ?? lastMsg?.text);
-    if (text) return text.trim().slice(0, maxChars);
-  }
-
-  // String prompt / input
-  if (typeof body.prompt === "string" && body.prompt.trim()) {
-    return body.prompt.trim().slice(0, maxChars);
-  }
-  if (typeof body.input === "string" && body.input.trim()) {
-    return body.input.trim().slice(0, maxChars);
-  }
-
-  return "";
-}
-
-function extractTextFromContent(content) {
-  if (typeof content === "string") return content;
-  if (Array.isArray(content)) {
-    return content
-      .map((part) => {
-        if (typeof part === "string") return part;
-        if (part?.type === "text" && typeof part.text === "string") return part.text;
-        return "";
-      })
-      .filter(Boolean)
-      .join(" ");
-  }
-  return "";
+  return callRust(rustSOR.extractPromptState, body, maxChars);
 }
 
 /**
@@ -84,14 +56,7 @@ function extractTextFromContent(content) {
  * @returns {Record<string, null>} Criteria map
  */
 export function buildChoiceCriteria(models) {
-  const criteria = {};
-  if (!Array.isArray(models)) return criteria;
-  for (const m of models) {
-    if (typeof m === "string" && m.trim().length > 0) {
-      criteria[m.trim()] = null;
-    }
-  }
-  return criteria;
+  return callRust(rustSOR.buildChoiceCriteria, models);
 }
 
 /**
@@ -101,34 +66,7 @@ export function buildChoiceCriteria(models) {
  * @returns {{ choice: string, confidence: number|null, probabilities: Record<string, number>|null } | null}
  */
 export function parseSystemOneRouteAnswer(json) {
-  if (!json || typeof json !== "object") return null;
-
-  const route = json.answers?.route;
-  if (!route || typeof route !== "object") return null;
-
-  const rawChoice = typeof route.choice === "string" ? route.choice.trim() : "";
-  if (!rawChoice) return null;
-
-  const confidence = typeof route.confidence === "number" && Number.isFinite(route.confidence)
-    ? route.confidence
-    : null;
-
-  let probabilities = null;
-  if (route.probabilities && typeof route.probabilities === "object" && !Array.isArray(route.probabilities)) {
-    probabilities = {};
-    for (const [k, v] of Object.entries(route.probabilities)) {
-      const num = typeof v === "number" ? v : Number(v);
-      if (Number.isFinite(num)) {
-        probabilities[k] = num;
-      }
-    }
-  }
-
-  return {
-    choice: rawChoice,
-    confidence,
-    probabilities,
-  };
+  return callRust(rustSOR.parseSystemOneRouteAnswer, json);
 }
 
 /**
@@ -142,21 +80,7 @@ export function parseSystemOneRouteAnswer(json) {
  * @returns {string[]} Reordered models array
  */
 export function orderModelsByChoice(models, choiceResult) {
-  if (!Array.isArray(models) || models.length <= 1) return models || [];
-  if (!choiceResult?.choice || !models.includes(choiceResult.choice)) return [...models];
-
-  const { choice, probabilities } = choiceResult;
-  const others = models.filter((m) => m !== choice);
-
-  if (probabilities && typeof probabilities === "object") {
-    others.sort((a, b) => {
-      const pA = probabilities[a] ?? 0;
-      const pB = probabilities[b] ?? 0;
-      return pB - pA;
-    });
-  }
-
-  return [choice, ...others];
+  return callRust(rustSOR.orderModelsByChoice, models, choiceResult);
 }
 
 /**
