@@ -1,6 +1,26 @@
 import { createHash } from "crypto";
+import { createRequire } from "node:module";
 
 import { proxyAwareFetch } from "../utils/proxyFetch.js";
+
+// The pure normalize/URL half is ported to Rust (rust/kimchi-models).
+// The catalog cache, rememberModels/metadataByModelId store, readToken/
+// cacheKey (sha256), fetchKimchiCatalogRaw, resolveKimchiModels,
+// getCachedKimchiModelMetadata and clearKimchiCatalog stay JS-side.
+const require = createRequire(import.meta.url);
+const rustKM = require("../../../../rust/kimchi-models/index.cjs");
+
+// The port reports V8-style "TypeError: …" reasons; restore the class.
+function callRust(fn, ...args) {
+  try {
+    return fn(...args);
+  } catch (e) {
+    if (typeof e?.message === "string" && e.message.startsWith("TypeError:")) {
+      throw new TypeError(e.message.slice("TypeError: ".length));
+    }
+    throw e;
+  }
+}
 
 export const KIMCHI_API = "https://llm.kimchi.dev";
 export const KIMCHI_USER_AGENT = "kimchi/0.1.40";
@@ -20,7 +40,7 @@ function normalizeKimchiEndpoint(endpoint) {
 }
 
 export function buildKimchiModelsUrl(endpoint) {
-  return `${normalizeKimchiEndpoint(endpoint)}/v1/models/metadata?include_in_cli=true`;
+  return callRust(rustKM.buildKimchiModelsUrl, endpoint);
 }
 
 function readToken(credentials) {
@@ -40,53 +60,8 @@ function cacheKey(credentials, endpoint) {
     .digest("hex");
 }
 
-function toModelKind(inputModalities) {
-  return Array.isArray(inputModalities) && inputModalities.includes("image")
-    ? "imageToText"
-    : "llm";
-}
-
 export function normalizeKimchiModel(item) {
-  if (!item || typeof item !== "object") return null;
-  const id = item.slug || item.id || item.model || item.name;
-  if (typeof id !== "string" || id.trim() === "") return null;
-
-  const inputModalities = Array.isArray(item.input_modalities)
-    ? item.input_modalities.filter((value) => value === "text" || value === "image")
-    : [];
-  const limits = item.limits && typeof item.limits === "object" ? item.limits : {};
-  const contextLength = Number(limits.context_window || item.contextLength || item.context_length) || undefined;
-  const maxOutputTokens = Number(limits.max_output_tokens || item.maxOutputTokens || item.max_output_tokens) || undefined;
-  const upstreamProvider = typeof item.provider === "string" ? item.provider : "";
-  const reasoning = item.reasoning === true;
-  const kind = toModelKind(inputModalities);
-
-  const model = {
-    ...item,
-    id: id.trim(),
-    name: String(item.display_name || item.displayName || item.name || id).trim(),
-    provider: upstreamProvider,
-    upstreamProvider,
-    reasoning,
-    inputModalities,
-    kind,
-    type: kind,
-    capabilities: {
-      vision: inputModalities.includes("image"),
-      reasoning,
-      ...(contextLength ? { contextWindow: contextLength } : {}),
-      ...(maxOutputTokens ? { maxOutput: maxOutputTokens } : {}),
-      ...(upstreamProvider ? { upstreamProvider } : {}),
-    },
-    ...(contextLength ? { contextLength } : {}),
-    ...(maxOutputTokens ? { maxOutputTokens } : {}),
-  };
-
-  if (upstreamProvider === "anthropic") {
-    model.compat = { supportsReasoningEffort: false, cacheControlFormat: "anthropic" };
-  }
-
-  return model;
+  return callRust(rustKM.normalizeKimchiModel, item);
 }
 
 function rememberModels(models) {
