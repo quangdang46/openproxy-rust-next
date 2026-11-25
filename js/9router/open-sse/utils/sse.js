@@ -1,14 +1,11 @@
-export function sseChunk(data) {
-  return `data: ${JSON.stringify(data)}\n\n`;
-}
+import sseRust from "../../../../rust/sse/index.cjs";
 
-// Build OpenAI chat.completion.chunk SSE frame. Key order: id, object, created, model, choices.
-export function chatChunkSse({ id, created, model, delta, finishReason = null }) {
-  return sseChunk({
-    id,
-    object: "chat.completion.chunk",
-    created,
-    model,
-    choices: [{ index: 0, delta, finish_reason: finishReason }],
-  });
-}
+/**
+ * SSE frame builders. Rust port: `rust/sse`.
+ *
+ * `sseChunk` returns `` `data: ${JSON.stringify(data)}\n\n` `` and
+ * `chatChunkSse` builds the OpenAI `chat.completion.chunk` object with key
+ * order id, object, created, model, choices — both now run in Rust.
+ */
+export const sseChunk = sseRust.sseChunk;
+export const chatChunkSse = sseRust.chatChunkSse;
