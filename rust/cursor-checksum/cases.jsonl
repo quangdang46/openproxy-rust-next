@@ -1,0 +1,444 @@
+{"fn":"generateHashed64Hex","args":["﻿bomstraße","日本語のテキスト"],"ok":"d6e61bb29328c0247a8dc37a034a0fea602787a533d21e7672d101796b19f378"}
+{"fn":"generateHashed64Hex","args":["on","./x/**/*.json"],"ok":"cda49289ce273e0bfabb0a233800cb40333dcabea2b0d5d7efe23a347d8d0dd2"}
+{"fn":"generateHashed64Hex","args":["src/a/b.tshello","straße"],"ok":"e4c39d6d03c6d27007d92512634774a60231a18923a323d83dedf187ea453181"}
+{"fn":"generateHashed64Hex","args":[":",":"],"ok":"71546855d6279ef70d20909b292c42c2dcb02cd06bde01485da52d13e304ebf4"}
+{"fn":"generateHashed64Hex","args":["  padded  İstanbul","😀"],"ok":"0031695901f26b541d2a30635cb2730946f2a3f6bd964ec24d6e48122ce2b747"}
+{"fn":"generateHashed64Hex","args":["src/a/b.ts"],"ok":"eb7041468cb32feadbbbcf82b6cf05326b26c717d315fc2a4cef3eaa16b0aaed"}
+{"fn":"generateHashed64Hex","args":["a😀b😀c","src/a/b.ts"],"ok":"8bf872c35b56ea0eb4c04122758e3563553626b855c7dbeeb53e728b0a411061"}
+{"fn":"generateHashed64Hex","args":["ns:key.path",{"$undefined":true}],"ok":"090ed4bc851381c01fc77d9df176dfe517adb082c4601d1e6241d0492bf78d83"}
+{"fn":"generateHashed64Hex","args":["emoji 👍🏽 mix","hello world"],"ok":"25926874147d7d51d8f89876c5ba96d4c71726c5009ae0581f606f5acf0d07e5"}
+{"fn":"generateHashed64Hex","args":["abcab"],"ok":"38b2f9343de308bc2bd7be4ddda3e8b44e55f0c7848996ea10694b758cbb4967"}
+{"fn":"generateHashed64Hex","args":["hello world","a"],"ok":"add9dadebffcdde94611ea10ccda0331bf4c3712bd2ce842e81d6de1a50366ac"}
+{"fn":"generateHashed64Hex","args":["İstanbul","ünïcödé"],"ok":"e183ad71cc183c2ab3c26afe435fbb7fcef1aacecb14e0c0459f624d40cea6db"}
+{"fn":"generateHashed64Hex","args":["{name} has {count} items",{"$undefined":true}],"ok":"42ff2ad309da81ff6c5bab2538b35b5e9561d56f9ee93b7e9a5af1d03b28c40a"}
+{"fn":"generateHashed64Hex","args":["src/a/b.ts","hello world"],"ok":"0386dac1c086a6c9863b40988274f324715c085421c7a99078630f216ca36c76"}
+{"fn":"generateHashed64Hex","args":["a😀b😀c","straße"],"ok":"0e11caa966cd51ef08dd1e1d8684bf5684b7e5ad2aea99d7e03079f1d49ffdc2"}
+{"fn":"generateHashed64Hex","args":["src/a/b.ts",":Hello World"],"ok":"fdae707befe7a9dcbdd36a5361eaa652aa049efd7b7881b5a45b24ccd5fedd10"}
+{"fn":"generateHashed64Hex","args":["./x/**/*.json{name} has {count} items","é"],"ok":"5fdc951e9d956106cbcb2ece6d222b269679cbb3c833700f86d60d402627712c"}
+{"fn":"generateHashed64Hex","args":["a😀b😀c","😀"],"ok":"2dce5c030f9a52f075c551322df668bcdb9a50ab503818728a8d5d44838aafd9"}
+{"fn":"generateHashed64Hex","args":["İstanbul"],"ok":"24ec8f72b5eac4594cf4401235af1639159192194e025495d4a1055ab0f6dc9b"}
+{"fn":"generateHashed64Hex","args":["line1\nline2","ne1\nlin"],"ok":"a6f5b37c1c1ca56b7bf21a0bdca58e32ff205e78f4b3d1583b6599fad6ab7db3"}
+{"fn":"generateHashed64Hex","args":["a😀b😀c","hello"],"ok":"f1da0bb92d4c426d32c0af80bdad837a37f008b2ca388034c4e9845a856614ce"}
+{"fn":"generateHashed64Hex","args":["./x/**/*.json.leading","trailing.HELLO"],"ok":"9e8bf1510c43b4df0d6e4d7a78efe48146c56dd1ac436ad7291a6f1efe1fb64b"}
+{"fn":"generateHashed64Hex","args":["ello ","hello world"],"ok":"eea05516406a623d47f798f17eb38d30f14fdedba25e3d30cb346b1f44b80f15"}
+{"fn":"generateHashed64Hex","args":["straße",{"$undefined":true}],"ok":"787f4770613d3824cbc89b6d5da90a123e41b07b90b45ea3738c216b14616140"}
+{"fn":"generateHashed64Hex","args":["日本語のテキスト"],"ok":"d4192d3b01dfa9f5b08388f13e5c7492e3cfdc5611bf8c77784dc97523f03efb"}
+{"fn":"generateHashed64Hex","args":["  padded  ","trailing."],"ok":"22803e6256f54df83556800f2caef304ec80790a871badb1e9cc3b0480658e65"}
+{"fn":"generateHashed64Hex","args":["trailing.","ing"],"ok":"2c16ec3bda1b2a8d3537dd7c929358d7ba5801e51a0a82de4b5c9ab29200ccb2"}
+{"fn":"generateHashed64Hex","args":["src/a/b.ts","HELLO"],"ok":"4cf2244ea2096e703bb528e87d544563ba31d8d6ad5d80868a7bf94e4c102e8c"}
+{"fn":"generateHashed64Hex","args":["hello world","é"],"ok":"7c8517ba5dcff9b8913f343ace60168a62d42b4f8741b36f1ceaac748919657b"}
+{"fn":"generateHashed64Hex","args":["straße","ß"],"ok":"8d7e83327f189b90cf02b9d656cfdbac2c9e6bf8f0f1f7167413f4a986fa5e97"}
+{"fn":"generateHashed64Hex","args":["hello world"],"ok":"b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9"}
+{"fn":"generateHashed64Hex","args":[".leading",":"],"ok":"e9ac6dfcbbb512ee22f674e9370863d7b9fc43aef8b85c87530e428ae3dad87f"}
+{"fn":"generateHashed64Hex","args":["Hello World"],"ok":"a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e"}
+{"fn":"generateHashed64Hex","args":["ΣΊΣΥΦΟΣa",":"],"ok":"e3b692584d02f433847d6a6cf5aacc27d607bc34e9b99855cb72951af54d2b0b"}
+{"fn":"generateHashed64Hex","args":["o","aHello World"],"ok":"180f7bb651371f8134e593b4d1ebd9429c2d4f543f911875ee1e21ece562c57f"}
+{"fn":"generateHashed64Hex","args":["","😀key_name-1"],"ok":"2243dc5b50e8f3738bc8e67726192de7365dec03387c983f19b31897b5eabf0f"}
+{"fn":"generateHashed64Hex","args":["tab\tseparated"],"ok":"737304a727e038b1b7006995771a6087621516d1337a62877c80a7406b1d4b1c"}
+{"fn":"generateHashed64Hex","args":["tab\tseparated","E"],"ok":"b513e757a158dfb45f748ba1b07ebd207adb75b7fdb7bc7b26fa0b5a54ac9103"}
+{"fn":"generateHashed64Hex","args":["İstanbul","a.b.c.leading"],"ok":"b53196de843a0ebef23c3ebfc92b3bbb9c0f08b136d904f5595756d5e815a1df"}
+{"fn":"generateHashed64Hex","args":["ünïcödé","ïc"],"ok":"a15b04b5ef1993045b123d177b38cb1e466622288ace7371bc8c1138e97c4a40"}
+{"fn":"generateHashed64Hex","args":["  padded  ","trailing.:"],"ok":"ceedce612b1deb11cdcf305831af3bff97df5bcf16048895a9d7ad0728cdfae5"}
+{"fn":"generateHashed64Hex","args":["hello"],"ok":"2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"}
+{"fn":"generateHashed64Hex","args":["trailing.","src/a/b.ts"],"ok":"e9c94830ff8712529f89c38d0b6bdb513d90c14f40c88e7c0e72e3ad966f8044"}
+{"fn":"generateHashed64Hex","args":["{name} has {count} items","line1\nline2"],"ok":"35ac109953362d9b5af0e0146308befc7898f587037d41b83efbdec293ae098c"}
+{"fn":"generateHashed64Hex","args":["a😀b😀c日本語のテキスト","tab\tseparated"],"ok":"df1ac6ec71bf490c1e7c19b9554995194a0c578f20b21cb7128af7c9ddf36496"}
+{"fn":"generateHashed64Hex","args":["İstanbul","a😀b😀c"],"ok":"44d5db9bfdc44bee7e7a7071eede8dd9aefd3d86c31e323bc1e99d303b3eb62e"}
+{"fn":"generateHashed64Hex","args":["key_name-1","😀"],"ok":"bf221b3c0f334166f64f5fe647cb44f126f325fe5bc06f312bc813bf12759e07"}
+{"fn":"generateHashed64Hex","args":["hello","abca:b:c"],"ok":"a48cb879251da7a7f4704ef1ddbd4709fcd1a77fa2de9706a3e854a443c6af3a"}
+{"fn":"generateHashed64Hex","args":["Hello World","a😀b😀c"],"ok":"df00a2ae68d4dd87f8d29d63833ad3fcd4860f15c67635f270b169e0fa896d7a"}
+{"fn":"generateHashed64Hex","args":["a..ba:b:c"],"ok":"70c86e297e493ca2658e89597704a0caa658934cb8d89593cc04fcc76a011857"}
+{"fn":"generateHashed64Hex","args":["ns:key.path",":"],"ok":"cf89858f99f130473d442ea523dbeaf7267f4204db6a27ab7af790582d15555c"}
+{"fn":"generateHashed64Hex","args":["m","{name} has {count} items"],"ok":"935a2c2be408f4b905432f6dca9df2f42c6fd747e7e3d546c6bc577d5cbf931a"}
+{"fn":"generateHashed64Hex","args":[".leading"],"ok":"9c74491a21e8fc7a9b48d53d4432be058b3ae9771f0d6ce92881805dc8947feb"}
+{"fn":"generateHashed64Hex","args":["",{"$undefined":true}],"ok":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+{"fn":"generateHashed64Hex","args":["ΣΊΣΥΦΟΣé","tab\tseparated"],"ok":"93165de65c6df501fbd187dd6e789b24f81413f70ae14f32c9cda3eaac44a8fb"}
+{"fn":"generateHashed64Hex","args":["﻿bom","ab"],"ok":"599947262f4cad0d6864ede9e4af0536bf68823461fbaed093843008533a1ad9"}
+{"fn":"generateHashed64Hex","args":["  padded  line1\nline2","ns:key.pathİstanbul"],"ok":"a596390442fb7595b1defe6f93faab9a5502d7ecf96bba3e232254a711ac8f57"}
+{"fn":"generateHashed64Hex","args":["abchello","HELLOΣΊΣΥΦΟΣ"],"ok":"3e7e843524c913d568abb6d925593f89664984214d8141b945fd3f6fbd25c585"}
+{"fn":"generateHashed64Hex","args":["a.b.c","  padded  "],"ok":"daf6d1bb4352e64eca2caa1fbd2139c6fef0804537a38d1cf53508a29b428d64"}
+{"fn":"generateHashed64Hex","args":["adi",".leading"],"ok":"b10a17fc02319e0159a6e862a3904faf4018e0d018378ac179993c88eb77c018"}
+{"fn":"generateHashed64Hex","args":["tab\tseparated",{"$undefined":true}],"ok":"737304a727e038b1b7006995771a6087621516d1337a62877c80a7406b1d4b1c"}
+{"fn":"generateHashed64Hex","args":["abc","ns:key.path"],"ok":"3020dea77a7ff1fae344c0eb5dbf69ec897c9ac1d48993ace07f8e9cbe3195f7"}
+{"fn":"generateHashed64Hex","args":["﻿bom"],"ok":"2623148f0d047ef6feae63422c0d60741888ae7f45fd979ba232e1c975c14702"}
+{"fn":"generateHashed64Hex","args":["﻿bomemoji 👍🏽 mix","😀"],"ok":"1aa79dbd1995af688807889e9c7558e2180a7b7ac13cc228b8c7b34775cad996"}
+{"fn":"generateHashed64Hex","args":["","ünïcödé"],"ok":"b09ad3e278dfb341468394a32f732467e2245b4b2876c3e15e0aaf1aa5ac242a"}
+{"fn":"generateHashed64Hex","args":[" W","Hello World"],"ok":"6c9bd12158cc5b3b178839d32c978751c30d111bbf91e02d71e7d2501063beca"}
+{"fn":"generateHashed64Hex","args":["Hello World","  padded  "],"ok":"c709eb06e1cdf92a01c8c7e72063b65e15e6a9cd0a1618bf02dfe9ff3dc45b9f"}
+{"fn":"generateHashed64Hex","args":["﻿bom","a..b"],"ok":"8bb35bb7afa9b1d21f83f25b215ecee053c02a4ac6e55f0e15e1d6446b3645e6"}
+{"fn":"generateHashed64Hex","args":["İstanbul",{"$undefined":true}],"ok":"24ec8f72b5eac4594cf4401235af1639159192194e025495d4a1055ab0f6dc9b"}
+{"fn":"generateHashed64Hex","args":["a","ns:key.path"],"ok":"b00e51e382c1567ae1480e50af9f7a162f79d33fa1513647a84da41b689903d8"}
+{"fn":"generateHashed64Hex","args":["é","src/a/b.ts"],"ok":"5b78a74d4124b976b4d5c770448bc91a388370b8fb78f95fe4bcb1ace78b68d0"}
+{"fn":"generateHashed64Hex","args":["hello world.leading"],"ok":"9206754c15eca9be0bb05869e48a0221fd79bed43a72b1f08e3cde2fae696ec5"}
+{"fn":"generateHashed64Hex","args":["HELLO"],"ok":"3733cd977ff8eb18b987357e22ced99f46097f31ecb239e878ae63760e83e4d5"}
+{"fn":"generateHashed64Hex","args":["ΣΊΣΥΦΟΣ",{"$undefined":true}],"ok":"5b04c6021d490c76e976b01f599560293d202f4aecb24178b2d793f3b08a8745"}
+{"fn":"generateHashed64Hex","args":["a:b:c",{"$undefined":true}],"ok":"b0ee04f880c4ff4261479e2e7822b7410aee4c7159f4185ad5b0d88a312b495e"}
+{"fn":"generateHashed64Hex","args":["a","  padded  ns:key.path"],"ok":"71493b856501a85eb683a32c84f4b3a21939a9ce48774037b02f245807ec0d09"}
+{"fn":"generateHashed64Hex","args":["a😀b😀ca.b.c"],"ok":"3f6bdc5a4daf8f240cfa9a969c820867173d7a9dce05444fc1f0bca4b1669e5f"}
+{"fn":"generateHashed64Hex","args":["tab\tseparated","é"],"ok":"0855ece38dd254be50f01e3f5a7282b516081e2c9c20a595bee0402aa066af05"}
+{"fn":"generateHashed64Hex","args":["trailing.",":"],"ok":"51cfa791b863fef7b76bee34218a6fa1c01217f65d508077a853ed16c9fc85be"}
+{"fn":"generateHashed64Hex","args":["a:b:cline1\nline2","src/a/b.tsé"],"ok":"5fbb72e72174d28d0db5baeec8c707097789e6cbd7a5c180fb929e2dfbbfeb83"}
+{"fn":"generateHashed64Hex","args":["abc",{"$undefined":true}],"ok":"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"}
+{"fn":"generateHashed64Hex","args":["ns:key.path","a:b:c"],"ok":"46a59bba5989c49962f2b5e843eb9e22e23c4e9f34528d9af42d35d54ef22992"}
+{"fn":"generateHashed64Hex","args":["ab","trailing.  padded  "],"ok":"1f82c62d8c0b203688585012188db0ca5b93fcdf978235bd064fb4aa7681e0ae"}
+{"fn":"generateHashed64Hex","args":["g",".leading"],"ok":"9c377cf0ce99f2f4c9a6917e9954fa7dcde8fdb55ea17a72cc58bb68d40e7d45"}
+{"fn":"generateHashed64Hex","args":["o","hello"],"ok":"9028cf5555a156ca88740f47a7f8bc794ee0d189d00a3ce7ee0c40142ce405e1"}
+{"fn":"generateHashed64Hex","args":["hell","hello"],"ok":"6c9640b42490477fe10ea5ffbd24c63d1e270f3dd1fabb431ba20bc80702f142"}
+{"fn":"generateHashed64Hex","args":["rc/a/b.ts","src/a/b.ts"],"ok":"af1c5a7f992dc31aca322d2b242806aa1fdada9240710f0fa2c6256fbb02b9d7"}
+{"fn":"generateHashed64Hex","args":["tab\tseparated","./x/**/*.json"],"ok":"7c322d8252601b49665fa6c7da174d053efac081983b0a646885fe70dda55814"}
+{"fn":"generateHashed64Hex","args":["  padded  hello world","src/a/b.tskey_name-1"],"ok":"9ab8d2fcefe5476cb111196ed6334401172e865794feb11e7fe1c7b7a22fbf30"}
+{"fn":"generateHashed64Hex","args":["src/a/b.ts.leading","a😀b😀c日本語のテキスト"],"ok":"66cfa0d1f85f2a6998e04186fa99ae6e68028b21c3103ce6f94fa545625402a1"}
+{"fn":"generateHashed64Hex","args":["key_name-1😀","İstanbul"],"ok":"85bb33bff0aa35e6860d549198acb42806cf2336b25913f46ddc64120d4b422b"}
+{"fn":"generateHashed64Hex","args":[":",{"$undefined":true}],"ok":"e7ac0786668e0ff0f02b62bd04f45ff636fd82db63b1104601c975dc005f3a67"}
+{"fn":"generateHashed64Hex","args":["a.b.c","😀key_name-1"],"ok":"dd3f2e0e3d30964f0416515842af3d3d1e2892489dc91db082bce20b0ed5216c"}
+{"fn":"generateHashed64Hex","args":["a😀b😀c","  padded  "],"ok":"2c5851979a6be9870d4b8c8321494ad3cd42d31bfd5a76242a69e3545f4c97aa"}
+{"fn":"generateHashed64Hex","args":["﻿bom","İstanbul"],"ok":"6ba9edab16b3bc453e90bc68e8f120865c43bfb31abf16ff14c4dc1b3fe4521d"}
+{"fn":"generateHashed64Hex","args":["﻿bom","hello"],"ok":"70cbbea389d929ede586355800bb32a9fbaa0a92a0830419150e1a922ab9c694"}
+{"fn":"generateHashed64Hex","args":["emoji 👍🏽 mix"],"ok":"7839fd7a65ab6e7d304ce23023e26614284e9c745c139718a7d4ac50e9db5330"}
+{"fn":"generateHashed64Hex","args":["","emoji 👍🏽 mix"],"ok":"7839fd7a65ab6e7d304ce23023e26614284e9c745c139718a7d4ac50e9db5330"}
+{"fn":"generateHashed64Hex","args":["  padded  ",{"$undefined":true}],"ok":"3d4a55719d2ebc89e0e90d5c6ca663ba4871cb0aa98603cf716bf343db149465"}
+{"fn":"generateHashed64Hex","args":["{name} has {count} items",".leading"],"ok":"5a0c739b8b8f5b3cbd4896766f98bdaf4d25effb132bfe2c799b9548d4908bd5"}
+{"fn":"generateHashed64Hex","args":["😀src/a/b.ts","a.b.c"],"ok":"5d96ebd096fb0f09a6381546773efb9f32b23661fc1400f9d9181bd868b0c953"}
+{"fn":"generateHashed64Hex","args":["日本語のテキスト","a:b:c"],"ok":"c0b68a5276c471c6a9d7f690922dbafe10641cc2dd0d9de53a7bb45d7aec67e7"}
+{"fn":"generateHashed64Hex","args":["a..b","Hello World"],"ok":"5bc4c17c8e551a8aae9a82b18d83237ab4e6e04d035aa5908e9247b69ffed731"}
+{"fn":"generateHashed64Hex","args":["ab","a"],"ok":"e124adcce1fb2f88e1ea799c3d0820845ed343e6c739e54131fcb3a56e4bc1bd"}
+{"fn":"generateHashed64Hex","args":["Hello World","😀"],"ok":"d71dbe2f67be37cdc3f8ff7a4d721a526d0c74d920d2f7b11c11c167287110c6"}
+{"fn":"generateHashed64Hex","args":["日本語のテキスト","tab\tseparated"],"ok":"398fb66995d69c6bfdb1312037b95bfb7051237384ccb64cca7e3c0aa0fbb047"}
+{"fn":"generateHashed64Hex","args":["İstanbul","abctrailing."],"ok":"b3356fb60d8dbff3fb2b0f64bce241031b2400fb0b546eff5194ab561cd3f7b7"}
+{"fn":"generateHashed64Hex","args":["ünïcödé","éa:b:c"],"ok":"0196626164f41902ee2cab3de7804bbc97b5160d5bc825c5f71a50e342cd0e20"}
+{"fn":"generateHashed64Hex","args":["a..bkey_name-1","tab\tseparatedé"],"ok":"b2d1ffebd028bedddf7e7431985b41b7bd3d02dedfb6e8a9817d88eb6400a0c1"}
+{"fn":"generateHashed64Hex","args":["ab","line1\nline2"],"ok":"ea38ae9863c5bb4d8c38075a47375053b29e2142de9e05f9b61b60d0cb30ae6f"}
+{"fn":"generateHashed64Hex","args":["hello:","tab\tseparated"],"ok":"03f4263f2f5fe1ed0e1e535f9626f241242e0e42233ddfad7364a284306b67f8"}
+{"fn":"generateHashed64Hex","args":["emoji 👍🏽 mix","İstanbul"],"ok":"af78b4e48da28027c4513c583d45e5e4b9977111fb63b030610dfd51528dd5df"}
+{"fn":"generateHashed64Hex","args":["tab\tseparated","İstanbulabc"],"ok":"ac68cb347498ddc36b28a369acf11f6383df2114336a34f22ae75d29fbd53e76"}
+{"fn":"generateHashed64Hex","args":["ΣΊΣΥΦΟΣ","日本語のテキスト"],"ok":"615d2611ed830151d0e1a90e5f6b53a5cea0f536be2a57cafe104f28d2deb904"}
+{"fn":"generateHashed64Hex","args":["line1\nline2",{"$undefined":true}],"ok":"683376e290829b482c2655745caffa7a1dccfa10afaa62dac2b42dd6c68d0f83"}
+{"fn":"generateHashed64Hex","args":["./x/**/*.json","/**/*"],"ok":"16e5b214b0a4c38a8c9f8ff6920bd8e6b9ad47e157c8cc157e6434ba4b349c21"}
+{"fn":"generateHashed64Hex","args":["ding",".leading"],"ok":"d22c8c91f1402cd72c5d2af86170a495416febbe66f1dd9325504727445a85ff"}
+{"fn":"generateHashed64Hex","args":["hello","﻿bom"],"ok":"7cdb48c57588915f2035473f2abdb6a5da79a378c500cab217f3c4d2bc39018e"}
+{"fn":"generateHashed64Hex","args":["é","trailing.a😀b😀c"],"ok":"175dd488fbc159071a7a1e7fe6a67de6cc2dce700af20f7e4c9c177be8cb77c3"}
+{"fn":"generateHashed64Hex","args":["Hello World","é"],"ok":"391e153c160535dfa890f24219e11665ac5783f0fd1d51588b573d1ba811a230"}
+{"fn":"generateHashed64Hex","args":["ünïcödé",{"$undefined":true}],"ok":"b09ad3e278dfb341468394a32f732467e2245b4b2876c3e15e0aaf1aa5ac242a"}
+{"fn":"generateHashed64Hex","args":["","hello world"],"ok":"b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9"}
+{"fn":"generateHashed64Hex","args":["i","emoji 👍🏽 mix"],"ok":"5431084cd716e8c105aa2767b4150aedee31c8bbf6d1638c56988c1443d3d854"}
+{"fn":"generateHashed64Hex","args":["ünïcödé","a:b:c"],"ok":"50700e5001254a5ed363471f353a4fa0f1517866ac65c977d319b0f94b562721"}
+{"fn":"generateHashed64Hex","args":["é","́"],"ok":"c56215ab45831b1e28b5c0207ec835e36e1511fa2acf7f03d18c7540fcef52e6"}
+{"fn":"generateHashed64Hex","args":["日本語のテキスト","本語"],"ok":"d100e4b925f45e5472875719bed18cfbfc027f92411543dc044c62736b3cd8b7"}
+{"fn":"generateHashed64Hex","args":["ΣΊΣΥΦΟΣ"],"ok":"5b04c6021d490c76e976b01f599560293d202f4aecb24178b2d793f3b08a8745"}
+{"fn":"generateHashed64Hex","args":["a.b.ca:b:c",{"$undefined":true}],"ok":"85da5be25e326a0d4798900179ffacfd124f1cb02141f883970a78235fb7f294"}
+{"fn":"generateHashed64Hex","args":["A","abc"],"ok":"bd1dfaf32c12fd5cdd1e97f1318f0fbce582ad494caf62bc440cc64a2b92a781"}
+{"fn":"generateHashed64Hex","args":["helloHELLO"],"ok":"e658ab82c025b91acde0c84d189a7b3fc6ce7326b839f661d085dd6c5c068416"}
+{"fn":"generateHashed64Hex","args":["İstanbul","a"],"ok":"4a8c18274d10060b59015d3ca20a2339e71577e3e64f9382ee96fa9decbc6036"}
+{"fn":"generateHashed64Hex","args":["  padded  ","  p"],"ok":"986f1251e420a80d9b24abcaf288ee3b173e9a482e8d8ee08b0efd398db9d7f7"}
+{"fn":"generateHashed64Hex","args":["line1\nline2","😀"],"ok":"bcfa7dc8dce5c0b911ba93e021acae5076006f8912163331c3fe06e5e230c0fd"}
+{"fn":"generateHashed64Hex","args":["HELLO","a:b:c"],"ok":"175bba7174bd858b04206ba7c73c8034379eafe7ef453ee72bb70cf1d40d9b2e"}
+{"fn":"generateHashed64Hex","args":["  padded  ","ΣΊΣΥΦΟΣ"],"ok":"3141e9c1bd664ecd5c4aea780d604ea36324bc2aa515b0815acd06f5e9cadbc0"}
+{"fn":"generateHashed64Hex","args":["İstanbul","ab"],"ok":"1013f08db2ff68a5173e3a43d33b2f44c34af3eb6fcd7a80728dc662bb3ee454"}
+{"fn":"generateHashed64Hex","args":["ünïcödé","a:b:ca:b:c"],"ok":"d281b942058ccb60f22e2cb77cacedbbbbfbbaf019f4bcc494105a0787a0c484"}
+{"fn":"generateHashed64Hex","args":["😀","😀"],"ok":"91ad485bf369a67f134962f4726eac8fc299a51f1504fc6835210fb32c4890f1"}
+{"fn":"generateHashed64Hex","args":[":"],"ok":"e7ac0786668e0ff0f02b62bd04f45ff636fd82db63b1104601c975dc005f3a67"}
+{"fn":"generateHashed64Hex","args":["HELLO","tab\tseparated"],"ok":"9de435255448fc872097581d6012b19d309702bdfc310248baf80fee26287da4"}
+{"fn":"generateHashed64Hex","args":["src/a/b.ts","HELLOabc"],"ok":"b962072c0f3b460e71c565b2ee9a8d7371c8dd268c776604d15d26a8b5747199"}
+{"fn":"generateHashed64Hex","args":["./x/**/*.jsonHELLO","é"],"ok":"647a446d78c5e7e761f3d032bca3a3408f82a74cbee0135f665f78cd2009634d"}
+{"fn":"generateHashed64Hex","args":["{name} has {count} itemshello","İstanbul"],"ok":"1c45c6ff9a6b62315b97270b9b0bcb5e12917170dee8abe95bb4a8beb6314ea7"}
+{"fn":"generateHashed64Hex","args":["abc","é"],"ok":"1ee9f43fe41b412ddf502a1403707848b3e4d08fe5590508e168c732f72ce31b"}
+{"fn":"generateHashed64Hex","args":[":ab","key_name-1"],"ok":"01e37d4e9b5cb674f97ab0eb6ac1fb2dd84bd969d5c540676fad766b194419fc"}
+{"fn":"generateHashed64Hex","args":["trailing.a😀b😀c","ab"],"ok":"a76cc1026d172db7d96f4c8bc75aecad2879b0b89718f4f457a5ba171aefe6d6"}
+{"fn":"generateHashed64Hex","args":["İstanbul","日本語のテキスト"],"ok":"2be69304801b5892ccde2ba1c07c354c08a3594b9707f3f915936ad981b2b9a4"}
+{"fn":"generateHashed64Hex","args":["line1\nline2İstanbul","Hello World"],"ok":"3efa5ee89145301eeb33dc56aa70955c9b9ff8c973953d04f69c7aeb401121f0"}
+{"fn":"generateHashed64Hex","args":["a","a..b"],"ok":"7e2992a5b93cdc78fcda5aa45834ae8a3276b517b897ab20e945a11bb37693b0"}
+{"fn":"generateHashed64Hex","args":["straße","trailing."],"ok":"702b953dc05a198947d489c1da9d06d2b0f3da4787a7402dd78bd44290ad60d5"}
+{"fn":"generateHashed64Hex","args":["a..b","b"],"ok":"65c27886fb2d740e6ad3b4518733d55f3ceff83ac4b55b4849a17da9413cec01"}
+{"fn":"generateHashed64Hex","args":["d","tab\tseparated"],"ok":"1a841e20b9c1d34138d8e8e46da8a280492716fef95a4f328362690090165c24"}
+{"fn":"generateHashed64Hex","args":["trailing.","a😀b😀c"],"ok":"983edbaca7f6ca6fa94233a4985466b77fa84ecfdf8932bf1fee9ce93304be31"}
+{"fn":"generateHashed64Hex","args":["hello world","o"],"ok":"97b18c1f37cdebc8589374e067c34f4bbab5746a4599996bafceb8607a39e9aa"}
+{"fn":"generateHashed64Hex","args":["İstanbul","src/a/b.ts"],"ok":"072789b918da01ef2e925b1ec638061ebe8dd676c48ff8d6d36f18a7f3dbbc9f"}
+{"fn":"generateHashed64Hex","args":["a😀b😀c","./x/**/*.json"],"ok":"6d2f1585b11e78159f885a222a44ab3bcf08e69e4700cece21a38177a50c04f2"}
+{"fn":"generateHashed64Hex","args":["  padded  ","a"],"ok":"bc142009f564531f6a16aef1a88d33a037d40bdd9cfb2beb73bed5574ab07b8a"}
+{"fn":"generateHashed64Hex","args":["a..b","abc"],"ok":"802792af23317946b2f2bbc2540ea102d1ec8b8c224ebff4c898f37e7001408f"}
+{"fn":"generateHashed64Hex","args":["é","ünïcödé"],"ok":"5acca5db7c49734084855be22660291e9a211b89ae5cad2155bd8d50234c69c6"}
+{"fn":"generateHashed64Hex","args":["é","tab\tseparated"],"ok":"04026c4c1aae8ffbf31862b29274d7cdc2bb60d1db93d1d302205396c46f1d6a"}
+{"fn":"generateHashed64Hex","args":["HELLO","hello world"],"ok":"ee76fe84df05beccfc93aade53ca16f432dc6e4ffed0ec475cb5666935220306"}
+{"fn":"generateHashed64Hex","args":["ΣΊΣΥΦΟΣ",":"],"ok":"ace444646a39ed1faffed6ca288a6f927a92739fe15c2035e980c3e044b57387"}
+{"fn":"generateHashed64Hex","args":["😀"],"ok":"f0443a342c5ef54783a111b51ba56c938e474c32324d90c3a60c9c8e3a37e2d9"}
+{"fn":"generateHashed64Hex","args":["abc.leading",{"$undefined":true}],"ok":"44b29710406d6a1569ed2a07d6403913c6a0d769f189a19b88c436f28bc6a5ff"}
+{"fn":"generateHashed64Hex","args":["ns:key.path","helloemoji 👍🏽 mix"],"ok":"1e8aedfb70f1708110c1c01f7368983dad168c117501403443ad844249735ef6"}
+{"fn":"generateHashed64Hex","args":["日本語のテキスト",{"$undefined":true}],"ok":"d4192d3b01dfa9f5b08388f13e5c7492e3cfdc5611bf8c77784dc97523f03efb"}
+{"fn":"generateHashed64Hex","args":["a.b.c","ab"],"ok":"5ffa1c4544d7c8f01ef54dacc9a69d921c69281431622d9a135a3c7c55f04968"}
+{"fn":"generateHashed64Hex","args":["g.emo","trailing.emoji 👍🏽 mix"],"ok":"49acf6cb119545ba249f8bf073921986f8f6ef5c7bcc6897881b51b2aa42cc87"}
+{"fn":"generateHashed64Hex","args":["ns:key.patha",":"],"ok":"5e0213c5f0291027778b0adea5e6c124a1fee580b1e96f67ab184fde731b9ab7"}
+{"fn":"generateHashed64Hex","args":["trailing.","HELLO"],"ok":"60b00f6110b16c3e250f2d1025750fcb78cab56fa29717d43f23ee3849a2fdb8"}
+{"fn":"generateHashed64Hex","args":["﻿bom","﻿bom"],"ok":"e98b41e95038e1afa677ea89c5b1212e730b424d5ca218d897dc34af208c54e5"}
+{"fn":"generateHashed64Hex","args":["a.b.c","日本語のテキストhello"],"ok":"d1becd8011f2b9e3e0297deebeeba470db2b34d0ecce5d14e0956a75546bce34"}
+{"fn":"generateHashed64Hex","args":["hello world","h"],"ok":"0a6b8c8daf1da22da46e5355c399535e172a384d244db82473159dd232f662af"}
+{"fn":"generateHashed64Hex","args":["MHE","﻿bomHELLO"],"ok":"4b858a30c35b868fbe5d726b555c2c96a1c6f39c47f3b6f19d0734ced2c1c2dc"}
+{"fn":"generateHashed64Hex","args":["m","key_name-1"],"ok":"e4bdbf3d74a6e8731c8d663289150aed93314f1c39aa801b6f97e383102dd952"}
+{"fn":"generateHashed64Hex","args":["a.b.c"],"ok":"845e30448809e2bc8958eb025bfc795235d13b077a53d0c3abbd2385170dc9b8"}
+{"fn":"generateHashed64Hex","args":["aİstanbul"],"ok":"7c729aef6ce0ce167e90b32a07d51b0eb6c324936fcd6c63eb775872c877319b"}
+{"fn":"generateHashed64Hex","args":["straße","a..b"],"ok":"bb753c6a98a39deef7a82c794fe05c3b0ed03e9c42f4d192a39855ca55074e0d"}
+{"fn":"generateHashed64Hex","args":["﻿bom","a😀b😀c"],"ok":"908e927cc15244a439933cdb52a0254eaf6024f9246365855fcbfdbcb5c8eadc"}
+{"fn":"generateHashed64Hex","args":["./x/**/*.jsonHello World","a"],"ok":"1fd16e0ef1a77abfb99ae29442511fa1d9bcc3856e56ed2eff04b7769fe2c065"}
+{"fn":"generateHashed64Hex","args":["  padded  ","straße"],"ok":"ab6a20d3bb95cace5fbe070e6858770c4432b932a3d5cacde5dcf823cfbf1626"}
+{"fn":"generateHashed64Hex","args":[".leading",":﻿bom"],"ok":"5adb6eababe004adff4cf55801e15905397410586fd9fad4b4479f758567545c"}
+{"fn":"generateHashed64Hex","args":["﻿bom","bo"],"ok":"86a4c31404a3cd40124acfb37d8b3c1762896682f6af5c91a5a5786026c5eefd"}
+{"fn":"generateHashed64Hex","args":["","a"],"ok":"ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"}
+{"fn":"generateHashed64Hex","args":["ey_name-","key_name-1ab"],"ok":"ea1d9d9056ac3fd8fccaf7e02d0da7f99c82de9f7dc84f85c61389edf35fe32c"}
+{"fn":"generateHashed64Hex","args":["İstanbul","{name} has {count} items"],"ok":"148efa761b6bf65cf5e857f755f24b6b956fd946543ee6f904eed5846be7ae91"}
+{"fn":"generateHashed64Hex","args":["trailing.","./x/**/*.json"],"ok":"b3bd64eb8530c5d125dc89d43c70dca2971fcc16d936d41c63e8301fcd92e2b6"}
+{"fn":"generateHashed64Hex","args":["./x/**/*.json",":"],"ok":"771747cf844f563857af096f1c94bd9e3ab04575c2df7db0e6bad87aec516557"}
+{"fn":"generateHashed64Hex","args":["hello","HELL"],"ok":"49637159199d31f3a937dce1a243d59215cba8e7320660b7fbf9ba4ad5eaab72"}
+{"fn":"generateHashed64Hex","args":["﻿bom","a"],"ok":"f73b3fc0fd9098764256236c0047a6f064d571e76a710196e7311ec404d133e2"}
+{"fn":"generateHashed64Hex","args":["ab","AB"],"ok":"50246ab794ff01c6b564cc97aad1b8be7a4bcbe0242651829de5c46c3c50a4a1"}
+{"fn":"generateHashed64Hex","args":["a😀b😀c",":"],"ok":"a3d19283be6bfabed650036ae6a44b5eca64f354bbceff9f36cbaa11f573ade4"}
+{"fn":"generateHashed64Hex","args":["line1\nline2","a😀b😀c"],"ok":"b37ce1a0d7eae2e726b52ced7b94984d189ef1403f1a0fc9300019c544c41d33"}
+{"fn":"generateHashed64Hex","args":["ul","İstanbul"],"ok":"dff457fe136dafb93aaa9c023fddb4b4662084ab35d2e1cf03c6f2d59f4c6bc5"}
+{"fn":"generateHashed64Hex","args":[".leading","line1\nline2"],"ok":"8986111cf28ba64394be85f2b2dd21b4dbaca879e2c18700d30f33d668d594bf"}
+{"fn":"generateHashed64Hex","args":["﻿bom",":"],"ok":"ccea20a097309e63ba25fb3539a1a67670f168ac8b02abb2423a9edfedbf7505"}
+{"fn":"generateHashed64Hex","args":["tab\tseparated","ns:key.path"],"ok":"1d3e61e0374767ec67d86efb17076342a102f8d23f2ed2a478399a7b530113e2"}
+{"fn":"generateHashed64Hex","args":["","ΣΊΣΥΦΟΣ./x/**/*.json"],"ok":"e39e2fd09790d5547c32b28e3ea87fe5dcbe02be011dacc3ba00447d9c63e287"}
+{"fn":"generateHashed64Hex","args":["HELLO😀","{name} has {count} itemstrailing."],"ok":"5010685625381d017207ffc0dfede407b240181586201c6be6d3fa1f679196b2"}
+{"fn":"generateHashed64Hex","args":["ünïcödésrc/a/b.ts","a.b.c"],"ok":"63db59f0c5cde4801bccc1df6f36e691a8ed92148db934c238d3b38d50e0cfbf"}
+{"fn":"generateHashed64Hex","args":["héllo wörld","日本語のテキスト"],"ok":"065ec9d49566765aae75808951a52f7561442dc9336e1b0db1cdbf34ff66b2a9"}
+{"fn":"generateHashed64Hex","args":["👍🏽 thumbs","日本語のテキスト"],"ok":"68140765e31d82442f65bde1328a85a08e9fbdbe0a98d0e9bf9f855980041581"}
+{"fn":"generateHashed64Hex","args":["日本語","日本語のテキスト"],"ok":"40f077cf98ee163df17a6014d3e90498357d37fe88f5bd1cb07a314eda44d6c2"}
+{"fn":"generateHashed64Hex","args":["","日本語のテキスト"],"ok":"d4192d3b01dfa9f5b08388f13e5c7492e3cfdc5611bf8c77784dc97523f03efb"}
+{"fn":"generateHashed64Hex","args":["é","日本語のテキスト"],"ok":"d7401ac441ebecda29ff8d964eac7fad7cfbb99c0ff2df9217f4b014c5191b39"}
+{"fn":"generateHashed64Hex","args":["straße","日本語のテキスト"],"ok":"0239862a1e4861c4ce8f198d11c2e12a69de5a261dcc7044334c98f9654b5ed6"}
+{"fn":"generateHashed64Hex","args":["ılık ırmak","日本語のテキスト"],"ok":"7603e0eb56f19ba09c7fbb004d31f60b3f1a15d3d167558437f159280f980407"}
+{"fn":"generateHashed64Hex","args":["👨‍👩‍👧 family","日本語のテキスト"],"ok":"94b8f08d8bac301c9908a852d8242b5e0c9fe165e7cbe55dcb534d55d1d24003"}
+{"fn":"generateHashed64Hex","args":["a b","日本語のテキスト"],"ok":"bb619b7388a699aac86744e6ff922850b46ab13a6223ba3db5bbe3f24b681fb4"}
+{"fn":"generateHashed64Hex","args":["a😀b","日本語のテキスト"],"ok":"247e2c5416a7b1d24aba16dc217fd4f2192ef8860ff4ee13417819625f88f227"}
+{"fn":"generateHashed64Hex","args":["﻿bom","日本語のテキスト"],"ok":"e2e80bc18347729ff9a29f92567bbe29aed241c2b0a6f1ef8401d4a22f3aaf27"}
+{"fn":"generateHashed64Hex","args":["a²b x½ y①","日本語のテキスト"],"ok":"f5b101de13f51a89c0f30797229438b338e36c4aabd4a1625364726fa2fcd673"}
+{"fn":"generateHashed64Hex","args":["aⅠb Ⅻ","日本語のテキスト"],"ok":"330696eb15e5737fcabc2d07654598b02784c22ddb00c33c2c5ac57bbfccceaf"}
+{"fn":"generateHashed64Hex","args":["a𐐀b 𝐀bc","日本語のテキスト"],"ok":"b84c4b52e8719e2ecbcad8cba27aa3e43f6aa7f23704ebce9a5def9d8e28e6b3"}
+{"fn":"generateHashed64Hex","args":["कि ٣٤","日本語のテキスト"],"ok":"b7dc2ad62307996b707f92a9dcfb3f39c083a632c0bfa203486ea9756591e199"}
+{"fn":"generateHashed64Hex","args":["﻿bomstraße",{"$undefined":true}],"ok":"0b41019efb79354ae6bf27168763732d3d62cecff24c80df9468e337e36e2beb"}
+{"fn":"generateHashed64Hex","args":["﻿bomstraße","héllo wörld"],"ok":"aec82242c3326a5035c06afede51ba8212f88c46d794f0ed7e56e0e9e0ac7f2b"}
+{"fn":"generateHashed64Hex","args":["﻿bomstraße","👍🏽 thumbs"],"ok":"29071aed12b8f4021569c72304bb34e1cbaed6cba87b89e2a17a9a99d1153bc5"}
+{"fn":"generateHashed64Hex","args":["﻿bomstraße","日本語"],"ok":"70d58bcb60275640cdb49210e2d2ede5014994792056bad2e0d63520e7141d99"}
+{"fn":"generateHashed64Hex","args":["﻿bomstraße",""],"ok":"0b41019efb79354ae6bf27168763732d3d62cecff24c80df9468e337e36e2beb"}
+{"fn":"generateHashed64Hex","args":["﻿bomstraße","é"],"ok":"f84f7dc9c091fbc07797df64a98d0d4639d13e03e8c1834e4bebb5a4e90e7d8b"}
+{"fn":"generateHashed64Hex","args":["﻿bomstraße","İstanbul"],"ok":"1c44fc8a11303d89c33b45cb95457af61ec35220f6896b9972845c92741fcb30"}
+{"fn":"generateHashed64Hex","args":["﻿bomstraße","straße"],"ok":"229aa103c364168d391654adb733514857084b8af0a77d0a3631242a397ddf48"}
+{"fn":"generateHashed64Hex","args":["﻿bomstraße","ılık ırmak"],"ok":"e1309b35d8533cbffa5b09593ebdcd136c0b80d2a67774aa6719ec7ad27aaff5"}
+{"fn":"generateHashed64Hex","args":["﻿bomstraße","👨‍👩‍👧 family"],"ok":"b2d29ac8c760c78dcc07f9adb09571574c960c81110219790c77667a7fa7bef0"}
+{"fn":"generateHashed64Hex","args":["﻿bomstraße","a b"],"ok":"8eb8afa68c9661f105174b1f8253b1a28eaa46e08773acec8d023931b578f50e"}
+{"fn":"generateHashed64Hex","args":["﻿bomstraße","ΣΊΣΥΦΟΣ"],"ok":"5936c2b5cfb170959252c025bfc97d7f427523f0e4dbbf0d6445a58c52cf7cfc"}
+{"fn":"generateHashed64Hex","args":["﻿bomstraße","a😀b"],"ok":"7010115c3bc5c87588780740a6a3a6367315fc3865c7b2be78c81ccc5662733b"}
+{"fn":"generateHashed64Hex","args":["﻿bomstraße","﻿bom"],"ok":"73b88a7c9a0e45b89d8584337fc2b6c4a57cb7528df891b10304b2d1df9b74ef"}
+{"fn":"generateHashed64Hex","args":["﻿bomstraße","a²b x½ y①"],"ok":"97269905e37ea043c9f1e95888c0f17b019fda4e02174b7047102bc684e1b87c"}
+{"fn":"generateHashed64Hex","args":["﻿bomstraße","aⅠb Ⅻ"],"ok":"b5a60f55cd1a65a1bbf48953f3b5bc96342a38234b1208fe49795677cb6bc330"}
+{"fn":"generateHashed64Hex","args":["﻿bomstraße","a𐐀b 𝐀bc"],"ok":"a1212d2be44d78283b84849c063f0a98ed57de403f51bef5c9dd6bbb4e1656bc"}
+{"fn":"generateHashed64Hex","args":["﻿bomstraße","कि ٣٤"],"ok":"899265171db89f0e96d8528a36d5e551c26871bb72f689063a8565c17470cf0d"}
+{"fn":"generateSessionId","args":["aünïcödé"],"ok":"bf510f66-811b-59f3-9ce8-1903d38ad8ef"}
+{"fn":"generateSessionId","args":["./x/**/*.json"],"ok":"34990a65-9146-5d8d-9b26-d14ea376781a"}
+{"fn":"generateSessionId","args":["abc"],"ok":"6cb8e707-0fc5-5f55-88d4-d4fed43e64a8"}
+{"fn":"generateSessionId","args":["straße"],"ok":"5bd56136-bd60-54ea-996b-0f6a8d197c40"}
+{"fn":"generateSessionId","args":["﻿boma.b.c"],"ok":"4a893076-cbcc-543c-9ba2-3a054692adf7"}
+{"fn":"generateSessionId","args":["tab\tseparated"],"ok":"5227ee15-58a1-5cf4-b609-0cf6617e71f3"}
+{"fn":"generateSessionId","args":["line1\nline2ΣΊΣΥΦΟΣ"],"ok":"cc79c8e6-57de-5d18-b309-f52e1a63c13e"}
+{"fn":"generateSessionId","args":["a😀b😀c"],"ok":"4fea31a0-14a8-5c1e-960b-34b22503687d"}
+{"fn":"generateSessionId","args":["key_name-1"],"ok":"d82f1800-fae8-5c11-a36d-f11a95cf8297"}
+{"fn":"generateSessionId","args":["tab\tseparatedHELLO"],"ok":"ac8d0030-e6f5-5c35-94cf-bc361f26fccd"}
+{"fn":"generateSessionId","args":["line1\nline2:"],"ok":"68a34a45-b414-5e19-bf6f-975589ced5c4"}
+{"fn":"generateSessionId","args":["trailing.日本語のテキスト"],"ok":"5e58ce99-2688-56f5-bc42-5d3287fe9eb7"}
+{"fn":"generateSessionId","args":["﻿bom"],"ok":"2f3b5566-7201-5808-81d4-da0a81cc51e2"}
+{"fn":"generateSessionId","args":["ünïcödé😀"],"ok":"5f247588-432a-55e5-874d-f608cd768c0b"}
+{"fn":"generateSessionId","args":["a"],"ok":"4f3f2898-69e3-5a0d-820a-c4e87987dbce"}
+{"fn":"generateSessionId","args":["é"],"ok":"39004b7f-2a0b-588c-88f7-aa24552a7636"}
+{"fn":"generateSessionId","args":["line1\nline2"],"ok":"ae0ec9f0-a362-56cf-9a66-51ea61b3d154"}
+{"fn":"generateSessionId","args":["emoji 👍🏽 mix"],"ok":"af4cc772-303c-5720-9348-bed4ca766de8"}
+{"fn":"generateSessionId","args":["İstanbul"],"ok":"5de26741-44a3-54d9-80d1-43458d82dc6c"}
+{"fn":"generateSessionId","args":["a..b"],"ok":"90bbcb9c-0f8c-5610-9c23-a4728da57cee"}
+{"fn":"generateSessionId","args":["日本語のテキスト"],"ok":"ba0c8127-b786-5291-aebd-9a4aa1421427"}
+{"fn":"generateSessionId","args":["ab"],"ok":"710a586f-e1aa-54ec-93a9-85a85aa0b725"}
+{"fn":"generateSessionId","args":[""],"ok":"4ebd0208-8328-5d69-8c44-ec50939c0967"}
+{"fn":"generateSessionId","args":["  padded  a"],"ok":"9b454d45-c3d4-54cf-bd8b-2c610f7da76e"}
+{"fn":"generateSessionId","args":["ns:key.path"],"ok":"d5d1b19b-1d69-5026-aaa4-fcf25331f816"}
+{"fn":"generateSessionId","args":["src/a/b.ts"],"ok":"ad869ed6-eea9-5398-a996-91ca8f84b663"}
+{"fn":"generateSessionId","args":["a😀b😀c:"],"ok":"a82e0668-f500-5715-b7da-4656ea8b8345"}
+{"fn":"generateSessionId","args":[".leading{name} has {count} items"],"ok":"49e07a4d-00c5-539a-8a7e-e6ee62e7b06a"}
+{"fn":"generateSessionId","args":["{name} has {count} itemsİstanbul"],"ok":"ea5efb71-b781-59c5-b88b-c799067e7d0c"}
+{"fn":"generateSessionId","args":["  padded  "],"ok":"3e0114f0-b5fc-569f-99ad-f6cd0575a2da"}
+{"fn":"generateSessionId","args":["a.b.c"],"ok":"abd68eda-4ee5-5151-8902-0256ee1baee2"}
+{"fn":"generateSessionId","args":["😀"],"ok":"52096f1e-2b44-5520-929f-9e587f0f4899"}
+{"fn":"generateSessionId","args":["tab\tseparated:"],"ok":"fcf01b7d-a2ee-5eae-b122-301581702331"}
+{"fn":"generateSessionId","args":["trailing."],"ok":"4156a24a-20c2-5617-979c-1b99ab0a6099"}
+{"fn":"generateSessionId","args":["src/a/b.tsa😀b😀c"],"ok":"2eda9755-2a66-550b-bb97-7ffcd84805db"}
+{"fn":"generateSessionId","args":[":"],"ok":"828ea3ab-90ec-5a87-b209-7a1208b05a7a"}
+{"fn":"generateSessionId","args":["a:b:c"],"ok":"0358b88b-2f41-5b6a-b2ad-6254b7c0ea5f"}
+{"fn":"generateSessionId","args":["a:b:cHello World"],"ok":"e3e0d53d-c112-55f0-8b39-5535a46c84dd"}
+{"fn":"generateSessionId","args":["hello"],"ok":"9342d47a-1bab-5709-9869-c840b2eac501"}
+{"fn":"generateSessionId","args":["Hello World"],"ok":"278c2a25-8446-5049-a239-c74419102559"}
+{"fn":"generateSessionId","args":["HELLO"],"ok":"73b2140d-4023-50a9-8038-7fa5dd551b96"}
+{"fn":"generateSessionId","args":["ΣΊΣΥΦΟΣ"],"ok":"52f679b1-f207-5767-8503-fd1d254dc68d"}
+{"fn":"generateSessionId","args":["hello world.leading"],"ok":"c31ba03d-e09f-5d93-af0c-a11df1a79439"}
+{"fn":"generateSessionId","args":["{name} has {count} items"],"ok":"d182af79-580f-5f15-99d8-e56e55ede517"}
+{"fn":"generateSessionId","args":["trailing.ünïcödé"],"ok":"98046fbb-370b-5720-8b1e-48f87ed3b1d2"}
+{"fn":"generateSessionId","args":["line1\nline2abc"],"ok":"3b36227f-b701-5f94-9a0a-2694dfc52479"}
+{"fn":"generateSessionId","args":["src/a/b.tsab"],"ok":"92569b2e-7020-57b4-9ddf-1420bf2ecdbf"}
+{"fn":"generateSessionId","args":["ünïcödé"],"ok":"54bce63e-1e81-5b86-b99b-1b8b77e69bdf"}
+{"fn":"generateSessionId","args":["hello worlda:b:c"],"ok":"e300c01b-7034-566b-bed9-4b43b5bc8fff"}
+{"fn":"generateSessionId","args":["Hello Worldtrailing."],"ok":"1c61a70c-b248-531f-b1f3-8688b55fbceb"}
+{"fn":"generateSessionId","args":[".leading"],"ok":"993eb585-49d7-521f-89d6-5967c1e27844"}
+{"fn":"generateSessionId","args":["ns:key.pathabc"],"ok":"ffa33183-c435-55c6-9360-73fc42a880cd"}
+{"fn":"generateSessionId","args":["line1\nline2./x/**/*.json"],"ok":"28ea030c-d67a-5cea-afc1-ec7d9c0c1135"}
+{"fn":"generateSessionId","args":["a.b.ca"],"ok":"c7d89173-5e27-5b4b-89dc-ad5b3d00fec1"}
+{"fn":"generateSessionId","args":["abc  padded  "],"ok":"0d827c0f-a21a-52fa-ac2a-71c36da40042"}
+{"fn":"generateSessionId","args":["hello world"],"ok":"823a2f73-a936-56c3-b8b4-03641bd74f35"}
+{"fn":"generateSessionId","args":["abab"],"ok":"41ac44ff-2b2f-5b9e-b047-34e682fbefca"}
+{"fn":"generateSessionId","args":["a😀b😀cé"],"ok":"b2db028f-6259-5d37-bf6e-75273aba8012"}
+{"fn":"generateSessionId","args":["a😀b😀c  padded  "],"ok":"4c730498-7408-5cb2-a105-ee40ebec331e"}
+{"fn":"generateSessionId","args":["key_name-1a😀b😀c"],"ok":"5ca62c39-90d4-52eb-bc5d-c326fd4323bd"}
+{"fn":"generateSessionId","args":["  padded  emoji 👍🏽 mix"],"ok":"4a2c4047-c250-5369-a5a4-81a6ab72c3f8"}
+{"fn":"generateSessionId","args":["trailing.emoji 👍🏽 mix"],"ok":"98908c94-e493-5156-a230-47ab94e2e425"}
+{"fn":"generateSessionId","args":["abcabc"],"ok":"263064de-f8ef-55ef-ad3e-675730032307"}
+{"fn":"generateSessionId","args":[":line1\nline2"],"ok":"ec4d9e41-32bc-5913-9255-aa7e12b8df4b"}
+{"fn":"generateSessionId","args":["Hello Worlda..b"],"ok":"efe96c39-44ce-5617-95f5-f9cef8f94399"}
+{"fn":"generateSessionId","args":[".leadingns:key.path"],"ok":"3b09a229-84eb-5102-98df-916ddf4319c4"}
+{"fn":"generateSessionId","args":["emoji 👍🏽 mixhello"],"ok":"6ef02ce2-6dca-5df3-b89c-37aea9f9077e"}
+{"fn":"generateSessionId","args":["./x/**/*.jsonsrc/a/b.ts"],"ok":"7d36cd5e-ae02-56f8-b77a-905055fd5efe"}
+{"fn":"generateSessionId","args":["ünïcödé日本語のテキスト"],"ok":"c72bb5d5-3b4f-5246-85be-f5b7a1dc2b7b"}
+{"fn":"generateSessionId","args":["straße  padded  "],"ok":"fb687613-6158-51e1-bc6f-5f1579f8f4e0"}
+{"fn":"generateSessionId","args":["日本語のテキスト日本語のテキスト"],"ok":"f9cb3959-c12d-51b2-bf2a-30a54774f62f"}
+{"fn":"generateSessionId","args":["  padded  ./x/**/*.json"],"ok":"88243562-3939-558b-8e28-e695050f15e2"}
+{"fn":"generateSessionId","args":["😀ünïcödé"],"ok":"3782c4da-fa36-5b31-9027-201267c475ad"}
+{"fn":"generateSessionId","args":["emoji 👍🏽 mixemoji 👍🏽 mix"],"ok":"b8287328-5662-56d0-80df-2da1b5330d21"}
+{"fn":"generateSessionId","args":["a:b:ckey_name-1"],"ok":"9bb47087-a121-56aa-a4cb-75653b5a019f"}
+{"fn":"generateSessionId","args":["key_name-1﻿bom"],"ok":"1294138f-165b-517b-9dd2-041d460e3748"}
+{"fn":"generateSessionId","args":["src/a/b.ts  padded  "],"ok":"f473ceb1-e483-52dd-901d-d8a9e8fb7512"}
+{"fn":"generateSessionId","args":["emoji 👍🏽 mixİstanbul"],"ok":"70ed15f1-678b-51d6-ada4-1df68f340d56"}
+{"fn":"generateSessionId","args":["hellotab\tseparated"],"ok":"a674ab98-8a6e-5144-bc6b-add11070247d"}
+{"fn":"generateSessionId","args":["a😀b😀c.leading"],"ok":"071e6810-9185-584c-b944-2fb45fdb0334"}
+{"fn":"generateSessionId","args":["src/a/b.tsHELLO"],"ok":"cf186740-c60e-54b0-8f69-779c131116bc"}
+{"fn":"generateSessionId","args":["./x/**/*.json  padded  "],"ok":"1a32e6f8-01a0-5e7a-909c-809a5a296390"}
+{"fn":"generateSessionId","args":["  padded  ns:key.path"],"ok":"ba341437-2cf4-5dc5-aae2-18a073651814"}
+{"fn":"generateSessionId","args":["  padded  é"],"ok":"1ddd3ae7-00de-55fb-b0a5-d5104b6f0a8a"}
+{"fn":"generateSessionId","args":["a..bemoji 👍🏽 mix"],"ok":"c07ac97c-0938-5e91-a771-751a2ac2cb89"}
+{"fn":"generateSessionId","args":["Hello Worldline1\nline2"],"ok":"4e09c4ef-5ba7-5d50-b8bd-f209bba211a0"}
+{"fn":"generateSessionId","args":["﻿bomabc"],"ok":"692b2aa9-dbfc-51e0-9715-fe4c1474e8c0"}
+{"fn":"generateSessionId","args":["﻿boma"],"ok":"91717c6f-0685-5c2e-a63d-dd3e343d03d5"}
+{"fn":"generateSessionId","args":["straße{name} has {count} items"],"ok":"2e9a421e-a706-5037-9c76-79b057f824c5"}
+{"fn":"generateSessionId","args":["key_name-1tab\tseparated"],"ok":"a7517330-fe1e-537a-8cdf-1dbfbd0c87ea"}
+{"fn":"generateSessionId","args":["key_name-1src/a/b.ts"],"ok":"4733e13c-a858-5f4c-8e79-6c3f920ca69c"}
+{"fn":"generateSessionId","args":["ΣΊΣΥΦΟΣünïcödé"],"ok":"f6dd9a20-869d-5d12-8fab-eb02fe1f5f53"}
+{"fn":"generateSessionId","args":["İstanbul./x/**/*.json"],"ok":"e0c3e520-40ce-50b4-b50c-1ecbfb739f3a"}
+{"fn":"generateSessionId","args":["aemoji 👍🏽 mix"],"ok":"f67d082e-4b5b-5b0e-abba-f82aa105ea8f"}
+{"fn":"generateSessionId","args":["line1\nline2.leading"],"ok":"83c7e410-75bd-50b6-91f1-25f00eb0cc44"}
+{"fn":"generateSessionId","args":[":a:b:c"],"ok":"eb299bcd-2e18-5dcf-b645-795586bace6b"}
+{"fn":"generateSessionId","args":["﻿bomsrc/a/b.ts"],"ok":"33dce64c-e94d-56fd-b33d-5c42218d98ff"}
+{"fn":"generateSessionId","args":["hello worldHELLO"],"ok":"d556a4e8-0484-552c-a15f-59111defdbc5"}
+{"fn":"generateSessionId","args":["ünïcödé  padded  "],"ok":"744cc870-0fb6-5c7d-978f-ed156d8ddef4"}
+{"fn":"generateSessionId","args":[":  padded  "],"ok":"a485b436-e423-5ea2-a43f-299605afb772"}
+{"fn":"generateSessionId","args":["  padded  abc"],"ok":"0f9de72f-5f10-5f10-b18a-eceeeb3eebd8"}
+{"fn":"generateSessionId","args":["a.b.ca😀b😀c"],"ok":"7ce4123d-cb06-5d31-a215-3a8cd2ba10ac"}
+{"fn":"generateSessionId","args":[".leadinga:b:c"],"ok":"316b6a7f-13c0-52e4-bdc3-7f10b679e2bd"}
+{"fn":"generateSessionId","args":[".leading  padded  "],"ok":"96995a82-93c5-5357-b672-a245f51b26c1"}
+{"fn":"generateSessionId","args":["a..bhello world"],"ok":"41d3fc72-93d7-5ad7-98b3-ad09c44c39f8"}
+{"fn":"generateSessionId","args":["İstanbul.leading"],"ok":"5c6862be-91fe-534b-bb4b-b1fad15dee43"}
+{"fn":"generateSessionId","args":["Hello Worldkey_name-1"],"ok":"a2fcad41-ef6d-574e-8a87-16b28c2460fe"}
+{"fn":"generateSessionId","args":["line1\nline2a"],"ok":"1a1dc15e-0cfe-5e2f-8229-1c363ad376db"}
+{"fn":"generateSessionId","args":["😀Hello World"],"ok":"f5cb1858-2fe3-56db-8730-c3ec43b01ca2"}
+{"fn":"generateSessionId","args":["﻿bomab"],"ok":"609db66a-cd20-53af-bb13-73504f415fa5"}
+{"fn":"generateSessionId","args":["key_name-1./x/**/*.json"],"ok":"9203d7cb-8e34-5eed-8e49-084991ac8908"}
+{"fn":"generateSessionId","args":["Hello WorldHELLO"],"ok":"b09c7eb5-dba7-590f-9fdd-5cc1e8b037d2"}
+{"fn":"generateSessionId","args":["ns:key.pathtrailing."],"ok":"969c9ef4-02c2-5ecf-a4e4-d46efbd37a18"}
+{"fn":"generateSessionId","args":["Hello Worldemoji 👍🏽 mix"],"ok":"e5810752-4c24-58be-acf9-859fc5bd08fd"}
+{"fn":"generateSessionId","args":["ΣΊΣΥΦΟΣİstanbul"],"ok":"a153df12-0585-5dfc-9b41-00c9ad3e3805"}
+{"fn":"generateSessionId","args":["ns:key.pathé"],"ok":"d5a862e8-bf08-5259-8c53-4e82162380dc"}
+{"fn":"generateSessionId","args":["😀src/a/b.ts"],"ok":"567bed0a-3458-5a5e-892b-49bb46539330"}
+{"fn":"generateSessionId","args":["tab\tseparatedünïcödé"],"ok":"e8412868-60c3-570b-8984-a833989d1712"}
+{"fn":"generateSessionId","args":["Hello World:"],"ok":"41e60036-a66f-5d73-aad3-9ef56c3f844a"}
+{"fn":"generateSessionId","args":["abca"],"ok":"ce4264aa-f607-57cc-b497-fef78aed66d9"}
+{"fn":"generateSessionId","args":["a:b:cemoji 👍🏽 mix"],"ok":"4e302dc0-2f3b-5049-ae50-10f3afa430d2"}
+{"fn":"generateSessionId","args":["straße.leading"],"ok":"a8f60e60-45e2-5d22-9a03-ede689d9eb72"}
+{"fn":"generateSessionId","args":["a😀b😀cİstanbul"],"ok":"e10386a9-fce6-5294-96ce-bfcac99649c7"}
+{"fn":"generateSessionId","args":["a{name} has {count} items"],"ok":"415bcd0c-20ad-5cfe-b4b9-651fae14e0e0"}
+{"fn":"generateSessionId","args":["﻿bom{name} has {count} items"],"ok":"c1d4af9b-3ecf-5185-928e-3924882b4695"}
+{"fn":"generateSessionId","args":["ababc"],"ok":"d63df7c5-7bbf-5e3d-b24b-d27bce015fb9"}
+{"fn":"generateSessionId","args":["﻿bom:"],"ok":"809f446f-edcd-5817-be94-c35fad7d277d"}
+{"fn":"generateSessionId","args":["src/a/b.tsünïcödé"],"ok":"186b928c-53e4-5d7a-8612-5cdbeb34de78"}
+{"fn":"generateSessionId","args":["straßeemoji 👍🏽 mix"],"ok":"8c637a90-91e9-555f-9597-65cd1e5735d9"}
+{"fn":"generateSessionId","args":["a😀b😀ca"],"ok":"61425559-3986-5c22-9d40-8ae629c3d007"}
+{"fn":"generateSessionId","args":["aab"],"ok":"a43906c3-1873-53a3-a928-03c85bfff1b4"}
+{"fn":"generateSessionId","args":["./x/**/*.json{name} has {count} items"],"ok":"fbd4fc82-baf9-5f6a-867a-3db57a7d6cd5"}
+{"fn":"generateSessionId","args":["日本語のテキスト  padded  "],"ok":"299b55ef-ef0f-59ac-a0a3-fafaec87e57f"}
+{"fn":"generateSessionId","args":["a.leading"],"ok":"8a8b6f8d-2a02-576e-adc7-9bbb2abf8cd4"}
+{"fn":"generateSessionId","args":["ns:key.pathsrc/a/b.ts"],"ok":"66fe6d0e-1f2e-5793-9223-3ce5ffe347e1"}
+{"fn":"generateSessionId","args":["tab\tseparatedtab\tseparated"],"ok":"ae1f99ab-e5a4-55a2-a6b3-1d2b655c0be0"}
+{"fn":"generateSessionId","args":["Hello Worldab"],"ok":"b8804a4f-af46-53cb-81d5-cf92d82b3bd3"}
+{"fn":"generateSessionId","args":["tab\tseparatedline1\nline2"],"ok":"8e4349b1-ff42-5408-a557-228d28a06967"}
+{"fn":"generateSessionId","args":["src/a/b.tsns:key.path"],"ok":"c40e81c5-f21c-5cfa-b623-942a27074b6b"}
+{"fn":"generateSessionId","args":[".leadingemoji 👍🏽 mix"],"ok":"3904ae42-4dcb-5666-8054-eb81e4537517"}
+{"fn":"generateSessionId","args":["a😀b😀ca:b:c"],"ok":"79025fbf-cfea-538e-b81e-156a535c21ca"}
+{"fn":"generateSessionId","args":["éΣΊΣΥΦΟΣ"],"ok":"3707f41f-123e-5654-8a4a-3567dd72a559"}
+{"fn":"generateSessionId","args":["日本語のテキストa😀b😀c"],"ok":"d922de48-4719-59e5-8c41-55880a07b79e"}
+{"fn":"generateSessionId","args":["src/a/b.tsline1\nline2"],"ok":"08758acd-d0d7-5678-a260-d3f46bc8edb1"}
+{"fn":"generateSessionId","args":["  padded  ΣΊΣΥΦΟΣ"],"ok":"cb806f87-6757-50b3-ad82-426a936e6af6"}
+{"fn":"generateSessionId","args":[":日本語のテキスト"],"ok":"f8fc6e48-db4a-57e5-baee-5cdd2badc9eb"}
+{"fn":"generateSessionId","args":["HELLOstraße"],"ok":"27e3adec-965a-5ad0-b14e-f4025cf34ff3"}
+{"fn":"generateSessionId","args":["./x/**/*.json😀"],"ok":"6fe73d48-f730-5e90-87c7-c9fe39ad7530"}
+{"fn":"generateSessionId","args":["trailing.tab\tseparated"],"ok":"bb3d7720-1be0-590c-be09-3aaf7b952b4a"}
+{"fn":"generateSessionId","args":["trailing.line1\nline2"],"ok":"04ac98f3-5ba4-5333-831f-a9fa285ba5fe"}
+{"fn":"generateSessionId","args":["İstanbul😀"],"ok":"45df0436-4e03-5571-b7f9-24583b8d5f29"}
+{"fn":"generateSessionId","args":["tab\tseparateda.b.c"],"ok":"29659dc2-dd71-53d0-b53e-62edec6811d2"}
+{"fn":"generateSessionId","args":["a.b.csrc/a/b.ts"],"ok":"fe9fa791-61c0-5e33-ae3e-6fd358ba2e65"}
+{"fn":"generateSessionId","args":["tab\tseparatedİstanbul"],"ok":"c2df56ef-f592-5764-83b7-6af46f11cc4a"}
+{"fn":"generateSessionId","args":["a:b:cünïcödé"],"ok":"054223f5-f297-5a44-a0f0-50d2e0849b2c"}
+{"fn":"generateSessionId","args":["HELLOtrailing."],"ok":"8b26134a-53e5-5138-962f-d3c13b2bbc30"}
+{"fn":"generateSessionId","args":["tab\tseparatedé"],"ok":"08242694-8902-5fc4-9aee-b9e07b2dec4a"}
+{"fn":"generateSessionId","args":["hello worlda"],"ok":"0edb578b-7743-586b-a7a3-b688c62bf081"}
+{"fn":"generateSessionId","args":["{name} has {count} itemsabc"],"ok":"eee70e7d-6111-551a-810d-8aa322c11467"}
+{"fn":"generateSessionId","args":["tab\tseparateda..b"],"ok":"fe74e355-ff54-5a34-a50e-6137c81c3407"}
+{"fn":"generateSessionId","args":["{name} has {count} itemssrc/a/b.ts"],"ok":"b4586b06-4c1c-5edd-9733-9e3671db4bea"}
+{"fn":"generateSessionId","args":["ΣΊΣΥΦΟΣ:"],"ok":"a30582b7-81eb-555b-b2a3-894f1a1f822f"}
+{"fn":"generateSessionId","args":["a.b.chello"],"ok":"7518d4e7-dcc5-5e55-9a59-4d24d50da386"}
+{"fn":"generateSessionId","args":["ns:key.pathstraße"],"ok":"15d7911a-f39e-5cb3-b014-e80add82a318"}
+{"fn":"generateSessionId","args":["hello world:"],"ok":"c00c33d7-2967-50e7-bc09-851c2783d4c8"}
+{"fn":"generateSessionId","args":["﻿bomé"],"ok":"d0082417-f9db-5405-9a22-e770a161511a"}
+{"fn":"generateSessionId","args":["abc./x/**/*.json"],"ok":"729cd3f1-df46-5290-97a3-f9a77c419b83"}
+{"fn":"generateSessionId","args":["astraße"],"ok":"00b3f442-3bb4-56fc-932d-348f4edcf63d"}
+{"fn":"generateSessionId","args":["straßeİstanbul"],"ok":"432ec4cc-8a2e-55b1-88fb-0a17e6851ad9"}
+{"fn":"generateSessionId","args":["a..ba"],"ok":"76914bfb-6cce-5f90-9ff2-67671f0e3c0e"}
+{"fn":"generateSessionId","args":["hello worldünïcödé"],"ok":"6131dc59-1499-5fbb-9049-133248a7076d"}
+{"fn":"generateSessionId","args":["aba:b:c"],"ok":"202d64e7-e68e-5db9-9ebf-296c3b13c5fa"}
+{"fn":"generateSessionId","args":["trailing.abc"],"ok":"60f26965-c4aa-5905-9f56-5b592efa1bd5"}
+{"fn":"generateSessionId","args":["éab"],"ok":"a9b9b56f-2242-5d54-b2e9-6ae79cc8210e"}
+{"fn":"generateSessionId","args":["Hello World日本語のテキスト"],"ok":"c68aabcf-19b0-512d-8e9b-6907b336617e"}
+{"fn":"generateSessionId","args":["aa..b"],"ok":"7c366160-03e0-50e7-aa48-f30951b96865"}
+{"fn":"generateSessionId","args":["İstanbul:"],"ok":"3f7d2a54-4d6d-5b2a-b995-dd4c7aaf7249"}
+{"fn":"generateSessionId","args":["ΣΊΣΥΦΟΣ.leading"],"ok":"c0a9bd34-46d9-57e2-ac3c-e6212e672e74"}
+{"fn":"generateSessionId","args":["./x/**/*.jsonemoji 👍🏽 mix"],"ok":"c51b7e09-dcbc-52e0-89ca-625cc3c84c96"}
+{"fn":"generateSessionId","args":["./x/**/*.jsona.b.c"],"ok":"30959bd6-523e-56e7-b987-f5eb0ae62224"}
+{"fn":"generateSessionId","args":["日本語のテキストHello World"],"ok":"b6fc56bf-2cf3-5d56-ad77-12f859d4b203"}
+{"fn":"generateSessionId","args":["a.b.c😀"],"ok":"81dffddb-6cee-5637-9e2c-da8fc4f68f25"}
+{"fn":"generateSessionId","args":["straßeé"],"ok":"1fea7f95-cfbe-51c1-afe3-84c86e7692c6"}
+{"fn":"generateSessionId","args":["a😀b😀c😀"],"ok":"d65202b0-d485-5ee5-9f64-721556395c1e"}
+{"fn":"generateSessionId","args":["aHello World"],"ok":"bdf20750-11e6-533f-b1b1-8794b461645a"}
+{"fn":"generateSessionId","args":["straßehello world"],"ok":"56ae4359-eb37-53be-b4f1-7667b1e51340"}
+{"fn":"generateSessionId","args":["日本語のテキスト﻿bom"],"ok":"0492cff7-93fe-5583-8d12-3a16799f1848"}
+{"fn":"generateSessionId","args":["😀hello world"],"ok":"44428621-1db6-55a9-97a6-b48a03c3f8f0"}
+{"fn":"generateSessionId","args":["ünïcödéemoji 👍🏽 mix"],"ok":"aeb11401-6b5a-571d-8368-5bfebe6ad787"}
+{"fn":"generateSessionId","args":["﻿bomline1\nline2"],"ok":"14ecefca-717e-5cdc-80a7-5eef8ca2755e"}
+{"fn":"generateSessionId","args":["a😀b😀chello world"],"ok":"ab131596-9dec-5a2c-9f0f-504686506ae8"}
+{"fn":"generateSessionId","args":["{name} has {count} itemsns:key.path"],"ok":"a572cbc9-e6a0-52c0-88ba-383ecc2679a2"}
+{"fn":"generateSessionId","args":["a:b:cΣΊΣΥΦΟΣ"],"ok":"a8123948-996f-5ddc-b909-ce5553e5f941"}
+{"fn":"generateSessionId","args":["ab{name} has {count} items"],"ok":"5bd5e165-01ca-5225-b6f9-546915898b46"}
+{"fn":"generateSessionId","args":[".leadingkey_name-1"],"ok":"4257ad87-54d1-530d-8122-0936ce9ece25"}
+{"fn":"generateSessionId","args":["a.b.c.leading"],"ok":"1c67d7af-a4ca-5158-a7ba-cae23b19720d"}
+{"fn":"generateSessionId","args":["é  padded  "],"ok":"7534d79b-8b57-5c83-9705-b1e1b6053e85"}
+{"fn":"generateSessionId","args":["helloa"],"ok":"9c3fc15f-4a69-5927-8849-42ef9c69cfaf"}
+{"fn":"generateSessionId","args":["Hello WorldΣΊΣΥΦΟΣ"],"ok":"c7ea87c1-b046-5fe1-bfa8-6b0a5b950602"}
+{"fn":"generateSessionId","args":["ünïcödéns:key.path"],"ok":"7c3bf52b-2b73-537d-87d3-73ae31bf3bb3"}
+{"fn":"generateSessionId","args":["héllo wörld"],"ok":"d24fabfc-fb83-5476-8201-39e27376a62b"}
+{"fn":"generateSessionId","args":["👍🏽 thumbs"],"ok":"95ef863d-8438-567d-af13-8e15988c043b"}
+{"fn":"generateSessionId","args":["日本語"],"ok":"9786f370-913c-51ea-845e-7f3469bc5966"}
+{"fn":"generateSessionId","args":["ılık ırmak"],"ok":"7ee9e221-4817-5de0-baa6-abefedd150d4"}
+{"fn":"generateSessionId","args":["👨‍👩‍👧 family"],"ok":"ab66283e-bd97-54af-8682-68fe07f71846"}
+{"fn":"generateSessionId","args":["a b"],"ok":"96684269-5114-5cbd-ade1-7ece359b5a87"}
+{"fn":"generateSessionId","args":["a😀b"],"ok":"ff50600e-5250-50b2-9c49-d1fee015a8a9"}
+{"fn":"generateSessionId","args":["a²b x½ y①"],"ok":"80d5fa64-68d4-5f14-9605-52d961c31833"}
+{"fn":"generateSessionId","args":["aⅠb Ⅻ"],"ok":"d28c9ad5-e815-59e1-8596-d46a59f6b14a"}
+{"fn":"generateSessionId","args":["a𐐀b 𝐀bc"],"ok":"1bfd9fd5-b3fe-5e05-81aa-c2b115eb6b25"}
+{"fn":"generateSessionId","args":["कि ٣٤"],"ok":"01cd0147-ca82-538d-ac23-6d9169985bdf"}

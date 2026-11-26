@@ -1,12 +1,34 @@
-/**
- * Cursor Checksum Utility (Jyh Cipher)
- *
- * Generates the x-cursor-checksum header required for Cursor API authentication.
- * Based on the JavaScript implementation from Cursor IDE.
- */
+// Cursor Checksum Utility (Jyh Cipher)
+//
+// Generates the x-cursor-checksum header required for Cursor API authentication.
+// Based on the JavaScript implementation from Cursor IDE.
+//
+// Pure slice ported to Rust: rust/cursor-checksum (generateHashed64Hex,
+// generateSessionId, generateCursorChecksum). buildCursorHeaders stays JS-side
+// (crypto.randomUUID, Intl timezone, process.platform/arch).
 
 import crypto from "crypto";
-import { v5 as uuidv5 } from "uuid";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const rustChecksum = require("../../../../rust/cursor-checksum/index.cjs");
+
+function callRust(fn, ...args) {
+  try {
+    return fn(...args);
+  } catch (e) {
+    if (e instanceof Error && typeof e.message === "string") {
+      for (const [prefix, Ctor] of [["TypeError: ", TypeError], ["RangeError: ", RangeError], ["URIError: ", URIError]]) {
+        if (e.message.startsWith(prefix)) {
+          const t = new Ctor(e.message.slice(prefix.length));
+          t.stack = e.stack;
+          throw t;
+        }
+      }
+    }
+    throw e;
+  }
+}
 
 /**
  * Generate SHA-256 hash like generateHashed64Hex
@@ -15,7 +37,7 @@ import { v5 as uuidv5 } from "uuid";
  * @returns {string} - 64-character hex string
  */
 export function generateHashed64Hex(input, salt = "") {
-  return crypto.createHash("sha256").update(input + salt).digest("hex");
+  return callRust(rustChecksum.generateHashed64Hex, input, salt);
 }
 
 /**
@@ -24,7 +46,7 @@ export function generateHashed64Hex(input, salt = "") {
  * @returns {string} - UUID string
  */
 export function generateSessionId(authToken) {
-  return uuidv5(authToken, uuidv5.DNS);
+  return callRust(rustChecksum.generateSessionId, authToken);
 }
 
 /**
@@ -41,47 +63,7 @@ export function generateSessionId(authToken) {
  * @returns {string} - Checksum string
  */
 export function generateCursorChecksum(machineId) {
-  // Math.floor(Date.now() / 1e6) - same as Python implementation
-  const timestamp = Math.floor(Date.now() / 1000000);
-
-  // Create byte array from timestamp (6 bytes, big-endian)
-  const byteArray = new Uint8Array([
-    (timestamp >> 40) & 0xFF,
-    (timestamp >> 32) & 0xFF,
-    (timestamp >> 24) & 0xFF,
-    (timestamp >> 16) & 0xFF,
-    (timestamp >> 8) & 0xFF,
-    timestamp & 0xFF
-  ]);
-
-  // Jyh cipher obfuscation
-  let t = 165;
-  for (let i = 0; i < byteArray.length; i++) {
-    byteArray[i] = ((byteArray[i] ^ t) + (i % 256)) & 0xFF;
-    t = byteArray[i];
-  }
-
-  // URL-safe base64 encode (without padding)
-  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
-  let encoded = "";
-
-  for (let i = 0; i < byteArray.length; i += 3) {
-    const a = byteArray[i];
-    const b = i + 1 < byteArray.length ? byteArray[i + 1] : 0;
-    const c = i + 2 < byteArray.length ? byteArray[i + 2] : 0;
-
-    encoded += alphabet[a >> 2];
-    encoded += alphabet[((a & 3) << 4) | (b >> 4)];
-
-    if (i + 1 < byteArray.length) {
-      encoded += alphabet[((b & 15) << 2) | (c >> 6)];
-    }
-    if (i + 2 < byteArray.length) {
-      encoded += alphabet[c & 63];
-    }
-  }
-
-  return `${encoded}${machineId}`;
+  return callRust(rustChecksum.generateCursorChecksum, machineId, Date.now());
 }
 
 /**
