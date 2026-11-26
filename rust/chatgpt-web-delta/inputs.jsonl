@@ -1,0 +1,39 @@
+{"fn":"parseChatGptWebEncodedItem","args":[""]}
+{"fn":"parseChatGptWebEncodedItem","args":["\n"]}
+{"fn":"parseChatGptWebEncodedItem","args":["data: hello\n\n"]}
+{"fn":"parseChatGptWebEncodedItem","args":["data: {\"a\":1}\n\n"]}
+{"fn":"parseChatGptWebEncodedItem","args":["event: delta\ndata: {\"p\":\"/x\",\"o\":\"add\",\"v\":1}\n\n"]}
+{"fn":"parseChatGptWebEncodedItem","args":["event: delta_encoding\ndata: \"v1\"\n\n"]}
+{"fn":"parseChatGptWebEncodedItem","args":["event: delta\ndata: line1\ndata: line2\n\n"]}
+{"fn":"parseChatGptWebEncodedItem","args":[": comment\ndata: x\n\n"]}
+{"fn":"parseChatGptWebEncodedItem","args":["data:x\n\ndata:y\n\n"]}
+{"fn":"parseChatGptWebEncodedItem","args":["data:  x\n\n"]}
+{"fn":"parseChatGptWebEncodedItem","args":["event:\ndata: x\n\n"]}
+{"fn":"parseChatGptWebEncodedItem","args":["data: [DONE]\n\n"]}
+{"fn":"parseChatGptWebEncodedItem","args":["data: not-json\n\n"]}
+{"fn":"parseChatGptWebEncodedItem","args":["data: {\"a\":}\n\n"]}
+{"fn":"parseChatGptWebEncodedItem","args":["data: {\"a\":1}\r\n\r\n"]}
+{"fn":"parseChatGptWebEncodedItem","args":["data: {\"a\":1}\r\r"]}
+{"fn":"parseChatGptWebEncodedItem","args":["event: a\ndata: 1\nunknown: field\ndata: 2\n\n"]}
+{"fn":"parseChatGptWebEncodedItem","args":["data: \"\\uD800\"\n\n"]}
+{"fn":"parseChatGptWebEncodedItem","args":["data: {\"k\\uD800y\":1}\n\n"]}
+{"fn":"parseChatGptWebEncodedItem","args":["data: 123\n\n"]}
+{"fn":"parseChatGptWebEncodedItem","args":["data: null\n\n"]}
+{"fn":"parseChatGptWebEncodedItem","args":["data: true\n\n"]}
+{"fn":"parseChatGptWebEncodedItem","args":["event: delta_encoding\ndata: v1\n\n"]}
+{"fn":"parseChatGptWebEncodedItem","args":["data: {\"big\":1e999}\n\n"]}
+{"fn":"parseChatGptWebEncodedItem","args":["no-colon-line\n\ndata: x\n\n"]}
+{"fn":"parseChatGptWebEncodedItem","args":["data:\n\n"]}
+{"fn":"parseChatGptWebEncodedItem","args":["data: \n\n"]}
+{"fn":"parseChatGptWebEncodedItem","args":["data:a\ndata:b\n\n"]}
+{"fn":"parseChatGptWebEncodedItem","args":["  data: x\n\n"]}
+{"fn":"parseChatGptWebEncodedItem","args":["data : x\n\n"]}
+{"fn":"parseChatGptWebEncodedItem","args":["event:delta\ndata:{\"p\":\"\",\"o\":\"patch\",\"v\":[{\"p\":\"/a\",\"o\":\"add\",\"v\":1}]}\n\n"]}
+{"fn":"parseChatGptWebEncodedItem","args":[null]}
+{"fn":"parseChatGptWebEncodedItem","args":[{"$undefined":true}]}
+{"fn":"parseChatGptWebEncodedItem","args":[5]}
+{"fn":"parseChatGptWebEncodedItem","args":[{}]}
+{"fn":"parseChatGptWebEncodedItem","args":[[]]}
+{"fn":"parseChatGptWebEncodedItem","args":[true]}
+{"fn":"parseChatGptWebEncodedItem","args":[[1,2]]}
+{"fn":"parseChatGptWebEncodedItem","args":[{"length":3}]}

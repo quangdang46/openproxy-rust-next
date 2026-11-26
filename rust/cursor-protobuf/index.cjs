@@ -36,7 +36,7 @@ const revive = v => Array.isArray(v) ? v.map(revive)
       : single(v, '$buffer') ? Buffer.from(v.$buffer)
       : single(v, '$map') ? new Map(v.$map.map(([k, x]) => [revive(k), revive(x)]))
       : single(v, '$set') ? new Set(v.$set.map(revive))
-      : single(v, '$utf16obj') ? Object.fromEntries(v.$utf16obj.map(([u, x]) => [fromUnits(u), revive(x)]))
+      : single(v, '$utf16obj') ? Object.fromEntries(v.$utf16obj.map(([u, x]) => [fromUnits(single(u, '$utf16') ? u.$utf16 : u), revive(x)]))
       : single(v, '$aliasproto') ? (v.$aliasproto === '__proto__' ? Object.prototype : Object.prototype[v.$aliasproto])
       : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, revive(x)])))
     : v
