@@ -1,0 +1,109 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "open-sse/executors/grok-web-tools.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "grok-web-tools-rs",
+  "classes": [],
+  "exports": [
+    {
+      "name": "buildToolRegistry",
+      "file": "open-sse/executors/grok-web-tools.js",
+      "line": 154,
+      "params": [
+        { "name": "body", "ts_type": "any", "optional": false, "rest": false }
+      ],
+      "returns": "object",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "buildClientToolManifest",
+      "file": "open-sse/executors/grok-web-tools.js",
+      "line": 206,
+      "params": [
+        { "name": "registry", "ts_type": "any", "optional": false, "rest": false },
+        { "name": "toolChoice", "ts_type": "any", "optional": false, "rest": false }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "buildGrokMessage",
+      "file": "open-sse/executors/grok-web-tools.js",
+      "line": 226,
+      "params": [
+        { "name": "messages", "ts_type": "any", "optional": false, "rest": false },
+        { "name": "registry", "ts_type": "any", "optional": false, "rest": false },
+        { "name": "toolChoice", "ts_type": "any", "optional": false, "rest": false }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "mapNativeToolCard",
+      "file": "open-sse/executors/grok-web-tools.js",
+      "line": 376,
+      "params": [
+        { "name": "card", "ts_type": "any", "optional": false, "rest": false },
+        { "name": "cardId", "ts_type": "any", "optional": false, "rest": false },
+        { "name": "registry", "ts_type": "any", "optional": false, "rest": false }
+      ],
+      "returns": "object | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseClientToolCallMarkup",
+      "file": "open-sse/executors/grok-web-tools.js",
+      "line": 433,
+      "params": [
+        { "name": "text", "ts_type": "any", "optional": false, "rest": false },
+        { "name": "registry", "ts_type": "any", "optional": false, "rest": false }
+      ],
+      "returns": "object[] | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "hasOpenToolCallMarkup",
+      "file": "open-sse/executors/grok-web-tools.js",
+      "line": 454,
+      "params": [
+        { "name": "text", "ts_type": "any", "optional": false, "rest": false }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "stripClientToolManifest",
+      "file": "open-sse/executors/grok-web-tools.js",
+      "line": 460,
+      "params": [
+        { "name": "text", "ts_type": "any", "optional": false, "rest": false }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "js_only": []
+}
