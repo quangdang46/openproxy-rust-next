@@ -1,0 +1,48 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "open-sse/executors/chatgpt-web/imageSniff.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "image-sniff-rs",
+  "classes": [],
+  "exports": [
+    {
+      "name": "sniffImageFormat",
+      "file": "open-sse/executors/chatgpt-web/imageSniff.js",
+      "line": 62,
+      "params": [
+        {
+          "name": "bytes",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "sniffImageDimensions",
+      "file": "open-sse/executors/chatgpt-web/imageSniff.js",
+      "line": 76,
+      "params": [
+        {
+          "name": "bytes",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "object | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "js_only": []
+}
