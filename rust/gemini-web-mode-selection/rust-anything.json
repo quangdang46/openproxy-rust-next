@@ -1,0 +1,157 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "open-sse/executors/gemini-web/modeSelection.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "gemini-web-mode-selection-rs",
+  "classes": [],
+  "exports": [
+    {
+      "name": "resolveGeminiModelMode",
+      "file": "open-sse/executors/gemini-web/modeSelection.js",
+      "line": 106,
+      "params": [
+        {
+          "name": "modelId",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "object | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "describeModeSelectionFailure",
+      "file": "open-sse/executors/gemini-web/modeSelection.js",
+      "line": 133,
+      "params": [
+        {
+          "name": "controlLabel",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "reason",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "selectGeminiUiMode",
+      "file": "open-sse/executors/gemini-web/modeSelection.js",
+      "line": 78,
+      "params": [
+        {
+          "name": "page",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "descriptor",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "timeoutMs",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "object",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "selectGeminiModel",
+      "file": "open-sse/executors/gemini-web/modeSelection.js",
+      "line": 111,
+      "params": [
+        {
+          "name": "page",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "modelId",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "timeoutMs",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "object",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "selectGeminiExtendedThinking",
+      "file": "open-sse/executors/gemini-web/modeSelection.js",
+      "line": 118,
+      "params": [
+        {
+          "name": "page",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "timeoutMs",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "object",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "js_only": [
+    {
+      "name": "selectGeminiUiMode",
+      "file": "open-sse/executors/gemini-web/modeSelection.js",
+      "line": 78,
+      "reason": "page.waitForSelector/click + readIndicatorText \u2014 Playwright page-bound"
+    },
+    {
+      "name": "selectGeminiModel",
+      "file": "open-sse/executors/gemini-web/modeSelection.js",
+      "line": 111,
+      "reason": "orchestrates selectGeminiUiMode on a live page"
+    },
+    {
+      "name": "selectGeminiExtendedThinking",
+      "file": "open-sse/executors/gemini-web/modeSelection.js",
+      "line": 118,
+      "reason": "orchestrates selectGeminiUiMode on a live page"
+    }
+  ]
+}

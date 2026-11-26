@@ -20,6 +20,11 @@
 // sync: an advertised model with no entry here fails closed as `unknown_model`,
 // which is the intended, honest behavior for a model this module cannot yet
 // select.
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+const { resolveGeminiModelMode, describeModeSelectionFailure } =
+  require("../../../../../rust/gemini-web-mode-selection/index.cjs");
+
 export const GEMINI_WEB_MODEL_MODES = {
   "gemini-3.1-pro": { id: "gemini-3.1-pro", isDefault: true },
   "gemini-3.7-flash": {
@@ -103,9 +108,7 @@ export async function selectGeminiUiMode(page, descriptor, timeoutMs = 5000) {
   return { confirmed: true, descriptor };
 }
 
-export function resolveGeminiModelMode(modelId) {
-  return GEMINI_WEB_MODEL_MODES[modelId] ?? null;
-}
+export { resolveGeminiModelMode };
 
 /** Select + verify the requested advertised model's Gemini UI mode. */
 export async function selectGeminiModel(page, modelId, timeoutMs) {
@@ -114,27 +117,10 @@ export async function selectGeminiModel(page, modelId, timeoutMs) {
   return selectGeminiUiMode(page, descriptor, timeoutMs);
 }
 
+export { describeModeSelectionFailure };
+
 /** Select + verify the Extended Thinking control. */
 export async function selectGeminiExtendedThinking(page, timeoutMs) {
   return selectGeminiUiMode(page, GEMINI_WEB_EXTENDED_THINKING_MODE, timeoutMs);
 }
 
-const REASON_DETAIL = {
-  unknown_model: "it is not one of the advertised, selectable gweb models",
-  control_not_found: "the Gemini UI control used to switch modes was not found",
-  indicator_not_found: "the active-mode indicator used to confirm the switch was not found",
-  indicator_mismatch: "the active-mode indicator did not confirm the switch after attempting it",
-};
-
-/**
- * Client-facing explanation for a failed-closed selection, safe to put
- * directly in a response body (no selector text, no stack trace).
- */
-export function describeModeSelectionFailure(controlLabel, reason) {
-  const detail = (reason && REASON_DETAIL[reason]) || "the switch could not be verified";
-  return (
-    `Model provider "gemini-web" could not verify that "${controlLabel}" is actually active in ` +
-    `the Gemini web UI (${detail}). Rather than silently answering under a model/mode label that ` +
-    'may not be accurate, the request was rejected with "unsupported_control_for_provider".'
-  );
-}
