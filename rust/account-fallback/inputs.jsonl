@@ -1,0 +1,1430 @@
+{"fn":"getQuotaCooldown","args":[{"$undefined":true}]}
+{"fn":"getQuotaCooldown","args":[null]}
+{"fn":"getQuotaCooldown","args":[0]}
+{"fn":"getQuotaCooldown","args":[1]}
+{"fn":"getQuotaCooldown","args":[2]}
+{"fn":"getQuotaCooldown","args":[3]}
+{"fn":"getQuotaCooldown","args":[10]}
+{"fn":"getQuotaCooldown","args":[15]}
+{"fn":"getQuotaCooldown","args":[16]}
+{"fn":"getQuotaCooldown","args":[20]}
+{"fn":"getQuotaCooldown","args":[-1]}
+{"fn":"getQuotaCooldown","args":[-5]}
+{"fn":"getQuotaCooldown","args":[0.5]}
+{"fn":"getQuotaCooldown","args":[2.7]}
+{"fn":"getQuotaCooldown","args":[{"$num":"NaN"}]}
+{"fn":"getQuotaCooldown","args":[{"$num":"Infinity"}]}
+{"fn":"getQuotaCooldown","args":[{"$num":"-Infinity"}]}
+{"fn":"getQuotaCooldown","args":["3"]}
+{"fn":"getQuotaCooldown","args":["abc"]}
+{"fn":"getQuotaCooldown","args":[""]}
+{"fn":"getQuotaCooldown","args":[" 5 "]}
+{"fn":"getQuotaCooldown","args":["0x10"]}
+{"fn":"getQuotaCooldown","args":["Infinity"]}
+{"fn":"getQuotaCooldown","args":["-2"]}
+{"fn":"getQuotaCooldown","args":[true]}
+{"fn":"getQuotaCooldown","args":[false]}
+{"fn":"getQuotaCooldown","args":[{}]}
+{"fn":"getQuotaCooldown","args":[[]]}
+{"fn":"getQuotaCooldown","args":[[2]]}
+{"fn":"getQuotaCooldown","args":[1e+21]}
+{"fn":"getQuotaCooldown","args":[-1e+21]}
+{"fn":"getQuotaCooldown","args":[{"$bigint":"2"}]}
+{"fn":"getQuotaCooldown","args":[{"$bigint":"-2"}]}
+{"fn":"getQuotaCooldown","args":[{"$bigint":"0"}]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},null]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},""]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},"hello"]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},"RATE LIMIT exceeded"]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},"rate limit"]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},"Too Many Requests"]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},"QUOTA exceeded"]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},"insufficient credit"]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},"credit balance is too low"]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},"capacity"]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},"overloaded"]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},"no credentials"]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},"request not allowed"]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},"improperly formed request"]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},"model is not supported when using codex with a chatgpt account"]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},"request illegal"]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},"conversation id missing"]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},"degraded"]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},"context length exceeded"]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},"invalid request"]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},"Unauthorized"]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},"payment required"]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},"model not found"]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},"internal error"]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},"service unavailable"]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},429]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},0]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},true]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},{}]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},[]]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},["rate limit"]]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},{"message":"rate limit"}]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},"Rate Limit"]}
+{"fn":"checkFallbackError","args":[{"$undefined":true},"capacity issues"]}
+{"fn":"checkFallbackError","args":[null,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[null,null]}
+{"fn":"checkFallbackError","args":[null,""]}
+{"fn":"checkFallbackError","args":[null,"hello"]}
+{"fn":"checkFallbackError","args":[null,"RATE LIMIT exceeded"]}
+{"fn":"checkFallbackError","args":[null,"rate limit"]}
+{"fn":"checkFallbackError","args":[null,"Too Many Requests"]}
+{"fn":"checkFallbackError","args":[null,"QUOTA exceeded"]}
+{"fn":"checkFallbackError","args":[null,"insufficient credit"]}
+{"fn":"checkFallbackError","args":[null,"credit balance is too low"]}
+{"fn":"checkFallbackError","args":[null,"capacity"]}
+{"fn":"checkFallbackError","args":[null,"overloaded"]}
+{"fn":"checkFallbackError","args":[null,"no credentials"]}
+{"fn":"checkFallbackError","args":[null,"request not allowed"]}
+{"fn":"checkFallbackError","args":[null,"improperly formed request"]}
+{"fn":"checkFallbackError","args":[null,"model is not supported when using codex with a chatgpt account"]}
+{"fn":"checkFallbackError","args":[null,"request illegal"]}
+{"fn":"checkFallbackError","args":[null,"conversation id missing"]}
+{"fn":"checkFallbackError","args":[null,"degraded"]}
+{"fn":"checkFallbackError","args":[null,"context length exceeded"]}
+{"fn":"checkFallbackError","args":[null,"invalid request"]}
+{"fn":"checkFallbackError","args":[null,"Unauthorized"]}
+{"fn":"checkFallbackError","args":[null,"payment required"]}
+{"fn":"checkFallbackError","args":[null,"model not found"]}
+{"fn":"checkFallbackError","args":[null,"internal error"]}
+{"fn":"checkFallbackError","args":[null,"service unavailable"]}
+{"fn":"checkFallbackError","args":[null,429]}
+{"fn":"checkFallbackError","args":[null,0]}
+{"fn":"checkFallbackError","args":[null,true]}
+{"fn":"checkFallbackError","args":[null,{}]}
+{"fn":"checkFallbackError","args":[null,[]]}
+{"fn":"checkFallbackError","args":[null,["rate limit"]]}
+{"fn":"checkFallbackError","args":[null,{"message":"rate limit"}]}
+{"fn":"checkFallbackError","args":[null,"Rate Limit"]}
+{"fn":"checkFallbackError","args":[null,"capacity issues"]}
+{"fn":"checkFallbackError","args":[0,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[0,null]}
+{"fn":"checkFallbackError","args":[0,""]}
+{"fn":"checkFallbackError","args":[0,"hello"]}
+{"fn":"checkFallbackError","args":[0,"RATE LIMIT exceeded"]}
+{"fn":"checkFallbackError","args":[0,"rate limit"]}
+{"fn":"checkFallbackError","args":[0,"Too Many Requests"]}
+{"fn":"checkFallbackError","args":[0,"QUOTA exceeded"]}
+{"fn":"checkFallbackError","args":[0,"insufficient credit"]}
+{"fn":"checkFallbackError","args":[0,"credit balance is too low"]}
+{"fn":"checkFallbackError","args":[0,"capacity"]}
+{"fn":"checkFallbackError","args":[0,"overloaded"]}
+{"fn":"checkFallbackError","args":[0,"no credentials"]}
+{"fn":"checkFallbackError","args":[0,"request not allowed"]}
+{"fn":"checkFallbackError","args":[0,"improperly formed request"]}
+{"fn":"checkFallbackError","args":[0,"model is not supported when using codex with a chatgpt account"]}
+{"fn":"checkFallbackError","args":[0,"request illegal"]}
+{"fn":"checkFallbackError","args":[0,"conversation id missing"]}
+{"fn":"checkFallbackError","args":[0,"degraded"]}
+{"fn":"checkFallbackError","args":[0,"context length exceeded"]}
+{"fn":"checkFallbackError","args":[0,"invalid request"]}
+{"fn":"checkFallbackError","args":[0,"Unauthorized"]}
+{"fn":"checkFallbackError","args":[0,"payment required"]}
+{"fn":"checkFallbackError","args":[0,"model not found"]}
+{"fn":"checkFallbackError","args":[0,"internal error"]}
+{"fn":"checkFallbackError","args":[0,"service unavailable"]}
+{"fn":"checkFallbackError","args":[0,429]}
+{"fn":"checkFallbackError","args":[0,0]}
+{"fn":"checkFallbackError","args":[0,true]}
+{"fn":"checkFallbackError","args":[0,{}]}
+{"fn":"checkFallbackError","args":[0,[]]}
+{"fn":"checkFallbackError","args":[0,["rate limit"]]}
+{"fn":"checkFallbackError","args":[0,{"message":"rate limit"}]}
+{"fn":"checkFallbackError","args":[0,"Rate Limit"]}
+{"fn":"checkFallbackError","args":[0,"capacity issues"]}
+{"fn":"checkFallbackError","args":[200,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[200,null]}
+{"fn":"checkFallbackError","args":[200,""]}
+{"fn":"checkFallbackError","args":[200,"hello"]}
+{"fn":"checkFallbackError","args":[200,"RATE LIMIT exceeded"]}
+{"fn":"checkFallbackError","args":[200,"rate limit"]}
+{"fn":"checkFallbackError","args":[200,"Too Many Requests"]}
+{"fn":"checkFallbackError","args":[200,"QUOTA exceeded"]}
+{"fn":"checkFallbackError","args":[200,"insufficient credit"]}
+{"fn":"checkFallbackError","args":[200,"credit balance is too low"]}
+{"fn":"checkFallbackError","args":[200,"capacity"]}
+{"fn":"checkFallbackError","args":[200,"overloaded"]}
+{"fn":"checkFallbackError","args":[200,"no credentials"]}
+{"fn":"checkFallbackError","args":[200,"request not allowed"]}
+{"fn":"checkFallbackError","args":[200,"improperly formed request"]}
+{"fn":"checkFallbackError","args":[200,"model is not supported when using codex with a chatgpt account"]}
+{"fn":"checkFallbackError","args":[200,"request illegal"]}
+{"fn":"checkFallbackError","args":[200,"conversation id missing"]}
+{"fn":"checkFallbackError","args":[200,"degraded"]}
+{"fn":"checkFallbackError","args":[200,"context length exceeded"]}
+{"fn":"checkFallbackError","args":[200,"invalid request"]}
+{"fn":"checkFallbackError","args":[200,"Unauthorized"]}
+{"fn":"checkFallbackError","args":[200,"payment required"]}
+{"fn":"checkFallbackError","args":[200,"model not found"]}
+{"fn":"checkFallbackError","args":[200,"internal error"]}
+{"fn":"checkFallbackError","args":[200,"service unavailable"]}
+{"fn":"checkFallbackError","args":[200,429]}
+{"fn":"checkFallbackError","args":[200,0]}
+{"fn":"checkFallbackError","args":[200,true]}
+{"fn":"checkFallbackError","args":[200,{}]}
+{"fn":"checkFallbackError","args":[200,[]]}
+{"fn":"checkFallbackError","args":[200,["rate limit"]]}
+{"fn":"checkFallbackError","args":[200,{"message":"rate limit"}]}
+{"fn":"checkFallbackError","args":[200,"Rate Limit"]}
+{"fn":"checkFallbackError","args":[200,"capacity issues"]}
+{"fn":"checkFallbackError","args":[400,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[400,null]}
+{"fn":"checkFallbackError","args":[400,""]}
+{"fn":"checkFallbackError","args":[400,"hello"]}
+{"fn":"checkFallbackError","args":[400,"RATE LIMIT exceeded"]}
+{"fn":"checkFallbackError","args":[400,"rate limit"]}
+{"fn":"checkFallbackError","args":[400,"Too Many Requests"]}
+{"fn":"checkFallbackError","args":[400,"QUOTA exceeded"]}
+{"fn":"checkFallbackError","args":[400,"insufficient credit"]}
+{"fn":"checkFallbackError","args":[400,"credit balance is too low"]}
+{"fn":"checkFallbackError","args":[400,"capacity"]}
+{"fn":"checkFallbackError","args":[400,"overloaded"]}
+{"fn":"checkFallbackError","args":[400,"no credentials"]}
+{"fn":"checkFallbackError","args":[400,"request not allowed"]}
+{"fn":"checkFallbackError","args":[400,"improperly formed request"]}
+{"fn":"checkFallbackError","args":[400,"model is not supported when using codex with a chatgpt account"]}
+{"fn":"checkFallbackError","args":[400,"request illegal"]}
+{"fn":"checkFallbackError","args":[400,"conversation id missing"]}
+{"fn":"checkFallbackError","args":[400,"degraded"]}
+{"fn":"checkFallbackError","args":[400,"context length exceeded"]}
+{"fn":"checkFallbackError","args":[400,"invalid request"]}
+{"fn":"checkFallbackError","args":[400,"Unauthorized"]}
+{"fn":"checkFallbackError","args":[400,"payment required"]}
+{"fn":"checkFallbackError","args":[400,"model not found"]}
+{"fn":"checkFallbackError","args":[400,"internal error"]}
+{"fn":"checkFallbackError","args":[400,"service unavailable"]}
+{"fn":"checkFallbackError","args":[400,429]}
+{"fn":"checkFallbackError","args":[400,0]}
+{"fn":"checkFallbackError","args":[400,true]}
+{"fn":"checkFallbackError","args":[400,{}]}
+{"fn":"checkFallbackError","args":[400,[]]}
+{"fn":"checkFallbackError","args":[400,["rate limit"]]}
+{"fn":"checkFallbackError","args":[400,{"message":"rate limit"}]}
+{"fn":"checkFallbackError","args":[400,"Rate Limit"]}
+{"fn":"checkFallbackError","args":[400,"capacity issues"]}
+{"fn":"checkFallbackError","args":[401,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[401,null]}
+{"fn":"checkFallbackError","args":[401,""]}
+{"fn":"checkFallbackError","args":[401,"hello"]}
+{"fn":"checkFallbackError","args":[401,"RATE LIMIT exceeded"]}
+{"fn":"checkFallbackError","args":[401,"rate limit"]}
+{"fn":"checkFallbackError","args":[401,"Too Many Requests"]}
+{"fn":"checkFallbackError","args":[401,"QUOTA exceeded"]}
+{"fn":"checkFallbackError","args":[401,"insufficient credit"]}
+{"fn":"checkFallbackError","args":[401,"credit balance is too low"]}
+{"fn":"checkFallbackError","args":[401,"capacity"]}
+{"fn":"checkFallbackError","args":[401,"overloaded"]}
+{"fn":"checkFallbackError","args":[401,"no credentials"]}
+{"fn":"checkFallbackError","args":[401,"request not allowed"]}
+{"fn":"checkFallbackError","args":[401,"improperly formed request"]}
+{"fn":"checkFallbackError","args":[401,"model is not supported when using codex with a chatgpt account"]}
+{"fn":"checkFallbackError","args":[401,"request illegal"]}
+{"fn":"checkFallbackError","args":[401,"conversation id missing"]}
+{"fn":"checkFallbackError","args":[401,"degraded"]}
+{"fn":"checkFallbackError","args":[401,"context length exceeded"]}
+{"fn":"checkFallbackError","args":[401,"invalid request"]}
+{"fn":"checkFallbackError","args":[401,"Unauthorized"]}
+{"fn":"checkFallbackError","args":[401,"payment required"]}
+{"fn":"checkFallbackError","args":[401,"model not found"]}
+{"fn":"checkFallbackError","args":[401,"internal error"]}
+{"fn":"checkFallbackError","args":[401,"service unavailable"]}
+{"fn":"checkFallbackError","args":[401,429]}
+{"fn":"checkFallbackError","args":[401,0]}
+{"fn":"checkFallbackError","args":[401,true]}
+{"fn":"checkFallbackError","args":[401,{}]}
+{"fn":"checkFallbackError","args":[401,[]]}
+{"fn":"checkFallbackError","args":[401,["rate limit"]]}
+{"fn":"checkFallbackError","args":[401,{"message":"rate limit"}]}
+{"fn":"checkFallbackError","args":[401,"Rate Limit"]}
+{"fn":"checkFallbackError","args":[401,"capacity issues"]}
+{"fn":"checkFallbackError","args":[402,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[402,null]}
+{"fn":"checkFallbackError","args":[402,""]}
+{"fn":"checkFallbackError","args":[402,"hello"]}
+{"fn":"checkFallbackError","args":[402,"RATE LIMIT exceeded"]}
+{"fn":"checkFallbackError","args":[402,"rate limit"]}
+{"fn":"checkFallbackError","args":[402,"Too Many Requests"]}
+{"fn":"checkFallbackError","args":[402,"QUOTA exceeded"]}
+{"fn":"checkFallbackError","args":[402,"insufficient credit"]}
+{"fn":"checkFallbackError","args":[402,"credit balance is too low"]}
+{"fn":"checkFallbackError","args":[402,"capacity"]}
+{"fn":"checkFallbackError","args":[402,"overloaded"]}
+{"fn":"checkFallbackError","args":[402,"no credentials"]}
+{"fn":"checkFallbackError","args":[402,"request not allowed"]}
+{"fn":"checkFallbackError","args":[402,"improperly formed request"]}
+{"fn":"checkFallbackError","args":[402,"model is not supported when using codex with a chatgpt account"]}
+{"fn":"checkFallbackError","args":[402,"request illegal"]}
+{"fn":"checkFallbackError","args":[402,"conversation id missing"]}
+{"fn":"checkFallbackError","args":[402,"degraded"]}
+{"fn":"checkFallbackError","args":[402,"context length exceeded"]}
+{"fn":"checkFallbackError","args":[402,"invalid request"]}
+{"fn":"checkFallbackError","args":[402,"Unauthorized"]}
+{"fn":"checkFallbackError","args":[402,"payment required"]}
+{"fn":"checkFallbackError","args":[402,"model not found"]}
+{"fn":"checkFallbackError","args":[402,"internal error"]}
+{"fn":"checkFallbackError","args":[402,"service unavailable"]}
+{"fn":"checkFallbackError","args":[402,429]}
+{"fn":"checkFallbackError","args":[402,0]}
+{"fn":"checkFallbackError","args":[402,true]}
+{"fn":"checkFallbackError","args":[402,{}]}
+{"fn":"checkFallbackError","args":[402,[]]}
+{"fn":"checkFallbackError","args":[402,["rate limit"]]}
+{"fn":"checkFallbackError","args":[402,{"message":"rate limit"}]}
+{"fn":"checkFallbackError","args":[402,"Rate Limit"]}
+{"fn":"checkFallbackError","args":[402,"capacity issues"]}
+{"fn":"checkFallbackError","args":[403,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[403,null]}
+{"fn":"checkFallbackError","args":[403,""]}
+{"fn":"checkFallbackError","args":[403,"hello"]}
+{"fn":"checkFallbackError","args":[403,"RATE LIMIT exceeded"]}
+{"fn":"checkFallbackError","args":[403,"rate limit"]}
+{"fn":"checkFallbackError","args":[403,"Too Many Requests"]}
+{"fn":"checkFallbackError","args":[403,"QUOTA exceeded"]}
+{"fn":"checkFallbackError","args":[403,"insufficient credit"]}
+{"fn":"checkFallbackError","args":[403,"credit balance is too low"]}
+{"fn":"checkFallbackError","args":[403,"capacity"]}
+{"fn":"checkFallbackError","args":[403,"overloaded"]}
+{"fn":"checkFallbackError","args":[403,"no credentials"]}
+{"fn":"checkFallbackError","args":[403,"request not allowed"]}
+{"fn":"checkFallbackError","args":[403,"improperly formed request"]}
+{"fn":"checkFallbackError","args":[403,"model is not supported when using codex with a chatgpt account"]}
+{"fn":"checkFallbackError","args":[403,"request illegal"]}
+{"fn":"checkFallbackError","args":[403,"conversation id missing"]}
+{"fn":"checkFallbackError","args":[403,"degraded"]}
+{"fn":"checkFallbackError","args":[403,"context length exceeded"]}
+{"fn":"checkFallbackError","args":[403,"invalid request"]}
+{"fn":"checkFallbackError","args":[403,"Unauthorized"]}
+{"fn":"checkFallbackError","args":[403,"payment required"]}
+{"fn":"checkFallbackError","args":[403,"model not found"]}
+{"fn":"checkFallbackError","args":[403,"internal error"]}
+{"fn":"checkFallbackError","args":[403,"service unavailable"]}
+{"fn":"checkFallbackError","args":[403,429]}
+{"fn":"checkFallbackError","args":[403,0]}
+{"fn":"checkFallbackError","args":[403,true]}
+{"fn":"checkFallbackError","args":[403,{}]}
+{"fn":"checkFallbackError","args":[403,[]]}
+{"fn":"checkFallbackError","args":[403,["rate limit"]]}
+{"fn":"checkFallbackError","args":[403,{"message":"rate limit"}]}
+{"fn":"checkFallbackError","args":[403,"Rate Limit"]}
+{"fn":"checkFallbackError","args":[403,"capacity issues"]}
+{"fn":"checkFallbackError","args":[404,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[404,null]}
+{"fn":"checkFallbackError","args":[404,""]}
+{"fn":"checkFallbackError","args":[404,"hello"]}
+{"fn":"checkFallbackError","args":[404,"RATE LIMIT exceeded"]}
+{"fn":"checkFallbackError","args":[404,"rate limit"]}
+{"fn":"checkFallbackError","args":[404,"Too Many Requests"]}
+{"fn":"checkFallbackError","args":[404,"QUOTA exceeded"]}
+{"fn":"checkFallbackError","args":[404,"insufficient credit"]}
+{"fn":"checkFallbackError","args":[404,"credit balance is too low"]}
+{"fn":"checkFallbackError","args":[404,"capacity"]}
+{"fn":"checkFallbackError","args":[404,"overloaded"]}
+{"fn":"checkFallbackError","args":[404,"no credentials"]}
+{"fn":"checkFallbackError","args":[404,"request not allowed"]}
+{"fn":"checkFallbackError","args":[404,"improperly formed request"]}
+{"fn":"checkFallbackError","args":[404,"model is not supported when using codex with a chatgpt account"]}
+{"fn":"checkFallbackError","args":[404,"request illegal"]}
+{"fn":"checkFallbackError","args":[404,"conversation id missing"]}
+{"fn":"checkFallbackError","args":[404,"degraded"]}
+{"fn":"checkFallbackError","args":[404,"context length exceeded"]}
+{"fn":"checkFallbackError","args":[404,"invalid request"]}
+{"fn":"checkFallbackError","args":[404,"Unauthorized"]}
+{"fn":"checkFallbackError","args":[404,"payment required"]}
+{"fn":"checkFallbackError","args":[404,"model not found"]}
+{"fn":"checkFallbackError","args":[404,"internal error"]}
+{"fn":"checkFallbackError","args":[404,"service unavailable"]}
+{"fn":"checkFallbackError","args":[404,429]}
+{"fn":"checkFallbackError","args":[404,0]}
+{"fn":"checkFallbackError","args":[404,true]}
+{"fn":"checkFallbackError","args":[404,{}]}
+{"fn":"checkFallbackError","args":[404,[]]}
+{"fn":"checkFallbackError","args":[404,["rate limit"]]}
+{"fn":"checkFallbackError","args":[404,{"message":"rate limit"}]}
+{"fn":"checkFallbackError","args":[404,"Rate Limit"]}
+{"fn":"checkFallbackError","args":[404,"capacity issues"]}
+{"fn":"checkFallbackError","args":[405,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[405,null]}
+{"fn":"checkFallbackError","args":[405,""]}
+{"fn":"checkFallbackError","args":[405,"hello"]}
+{"fn":"checkFallbackError","args":[405,"RATE LIMIT exceeded"]}
+{"fn":"checkFallbackError","args":[405,"rate limit"]}
+{"fn":"checkFallbackError","args":[405,"Too Many Requests"]}
+{"fn":"checkFallbackError","args":[405,"QUOTA exceeded"]}
+{"fn":"checkFallbackError","args":[405,"insufficient credit"]}
+{"fn":"checkFallbackError","args":[405,"credit balance is too low"]}
+{"fn":"checkFallbackError","args":[405,"capacity"]}
+{"fn":"checkFallbackError","args":[405,"overloaded"]}
+{"fn":"checkFallbackError","args":[405,"no credentials"]}
+{"fn":"checkFallbackError","args":[405,"request not allowed"]}
+{"fn":"checkFallbackError","args":[405,"improperly formed request"]}
+{"fn":"checkFallbackError","args":[405,"model is not supported when using codex with a chatgpt account"]}
+{"fn":"checkFallbackError","args":[405,"request illegal"]}
+{"fn":"checkFallbackError","args":[405,"conversation id missing"]}
+{"fn":"checkFallbackError","args":[405,"degraded"]}
+{"fn":"checkFallbackError","args":[405,"context length exceeded"]}
+{"fn":"checkFallbackError","args":[405,"invalid request"]}
+{"fn":"checkFallbackError","args":[405,"Unauthorized"]}
+{"fn":"checkFallbackError","args":[405,"payment required"]}
+{"fn":"checkFallbackError","args":[405,"model not found"]}
+{"fn":"checkFallbackError","args":[405,"internal error"]}
+{"fn":"checkFallbackError","args":[405,"service unavailable"]}
+{"fn":"checkFallbackError","args":[405,429]}
+{"fn":"checkFallbackError","args":[405,0]}
+{"fn":"checkFallbackError","args":[405,true]}
+{"fn":"checkFallbackError","args":[405,{}]}
+{"fn":"checkFallbackError","args":[405,[]]}
+{"fn":"checkFallbackError","args":[405,["rate limit"]]}
+{"fn":"checkFallbackError","args":[405,{"message":"rate limit"}]}
+{"fn":"checkFallbackError","args":[405,"Rate Limit"]}
+{"fn":"checkFallbackError","args":[405,"capacity issues"]}
+{"fn":"checkFallbackError","args":[418,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[418,null]}
+{"fn":"checkFallbackError","args":[418,""]}
+{"fn":"checkFallbackError","args":[418,"hello"]}
+{"fn":"checkFallbackError","args":[418,"RATE LIMIT exceeded"]}
+{"fn":"checkFallbackError","args":[418,"rate limit"]}
+{"fn":"checkFallbackError","args":[418,"Too Many Requests"]}
+{"fn":"checkFallbackError","args":[418,"QUOTA exceeded"]}
+{"fn":"checkFallbackError","args":[418,"insufficient credit"]}
+{"fn":"checkFallbackError","args":[418,"credit balance is too low"]}
+{"fn":"checkFallbackError","args":[418,"capacity"]}
+{"fn":"checkFallbackError","args":[418,"overloaded"]}
+{"fn":"checkFallbackError","args":[418,"no credentials"]}
+{"fn":"checkFallbackError","args":[418,"request not allowed"]}
+{"fn":"checkFallbackError","args":[418,"improperly formed request"]}
+{"fn":"checkFallbackError","args":[418,"model is not supported when using codex with a chatgpt account"]}
+{"fn":"checkFallbackError","args":[418,"request illegal"]}
+{"fn":"checkFallbackError","args":[418,"conversation id missing"]}
+{"fn":"checkFallbackError","args":[418,"degraded"]}
+{"fn":"checkFallbackError","args":[418,"context length exceeded"]}
+{"fn":"checkFallbackError","args":[418,"invalid request"]}
+{"fn":"checkFallbackError","args":[418,"Unauthorized"]}
+{"fn":"checkFallbackError","args":[418,"payment required"]}
+{"fn":"checkFallbackError","args":[418,"model not found"]}
+{"fn":"checkFallbackError","args":[418,"internal error"]}
+{"fn":"checkFallbackError","args":[418,"service unavailable"]}
+{"fn":"checkFallbackError","args":[418,429]}
+{"fn":"checkFallbackError","args":[418,0]}
+{"fn":"checkFallbackError","args":[418,true]}
+{"fn":"checkFallbackError","args":[418,{}]}
+{"fn":"checkFallbackError","args":[418,[]]}
+{"fn":"checkFallbackError","args":[418,["rate limit"]]}
+{"fn":"checkFallbackError","args":[418,{"message":"rate limit"}]}
+{"fn":"checkFallbackError","args":[418,"Rate Limit"]}
+{"fn":"checkFallbackError","args":[418,"capacity issues"]}
+{"fn":"checkFallbackError","args":[429,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[429,null]}
+{"fn":"checkFallbackError","args":[429,""]}
+{"fn":"checkFallbackError","args":[429,"hello"]}
+{"fn":"checkFallbackError","args":[429,"RATE LIMIT exceeded"]}
+{"fn":"checkFallbackError","args":[429,"rate limit"]}
+{"fn":"checkFallbackError","args":[429,"Too Many Requests"]}
+{"fn":"checkFallbackError","args":[429,"QUOTA exceeded"]}
+{"fn":"checkFallbackError","args":[429,"insufficient credit"]}
+{"fn":"checkFallbackError","args":[429,"credit balance is too low"]}
+{"fn":"checkFallbackError","args":[429,"capacity"]}
+{"fn":"checkFallbackError","args":[429,"overloaded"]}
+{"fn":"checkFallbackError","args":[429,"no credentials"]}
+{"fn":"checkFallbackError","args":[429,"request not allowed"]}
+{"fn":"checkFallbackError","args":[429,"improperly formed request"]}
+{"fn":"checkFallbackError","args":[429,"model is not supported when using codex with a chatgpt account"]}
+{"fn":"checkFallbackError","args":[429,"request illegal"]}
+{"fn":"checkFallbackError","args":[429,"conversation id missing"]}
+{"fn":"checkFallbackError","args":[429,"degraded"]}
+{"fn":"checkFallbackError","args":[429,"context length exceeded"]}
+{"fn":"checkFallbackError","args":[429,"invalid request"]}
+{"fn":"checkFallbackError","args":[429,"Unauthorized"]}
+{"fn":"checkFallbackError","args":[429,"payment required"]}
+{"fn":"checkFallbackError","args":[429,"model not found"]}
+{"fn":"checkFallbackError","args":[429,"internal error"]}
+{"fn":"checkFallbackError","args":[429,"service unavailable"]}
+{"fn":"checkFallbackError","args":[429,429]}
+{"fn":"checkFallbackError","args":[429,0]}
+{"fn":"checkFallbackError","args":[429,true]}
+{"fn":"checkFallbackError","args":[429,{}]}
+{"fn":"checkFallbackError","args":[429,[]]}
+{"fn":"checkFallbackError","args":[429,["rate limit"]]}
+{"fn":"checkFallbackError","args":[429,{"message":"rate limit"}]}
+{"fn":"checkFallbackError","args":[429,"Rate Limit"]}
+{"fn":"checkFallbackError","args":[429,"capacity issues"]}
+{"fn":"checkFallbackError","args":[430,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[430,null]}
+{"fn":"checkFallbackError","args":[430,""]}
+{"fn":"checkFallbackError","args":[430,"hello"]}
+{"fn":"checkFallbackError","args":[430,"RATE LIMIT exceeded"]}
+{"fn":"checkFallbackError","args":[430,"rate limit"]}
+{"fn":"checkFallbackError","args":[430,"Too Many Requests"]}
+{"fn":"checkFallbackError","args":[430,"QUOTA exceeded"]}
+{"fn":"checkFallbackError","args":[430,"insufficient credit"]}
+{"fn":"checkFallbackError","args":[430,"credit balance is too low"]}
+{"fn":"checkFallbackError","args":[430,"capacity"]}
+{"fn":"checkFallbackError","args":[430,"overloaded"]}
+{"fn":"checkFallbackError","args":[430,"no credentials"]}
+{"fn":"checkFallbackError","args":[430,"request not allowed"]}
+{"fn":"checkFallbackError","args":[430,"improperly formed request"]}
+{"fn":"checkFallbackError","args":[430,"model is not supported when using codex with a chatgpt account"]}
+{"fn":"checkFallbackError","args":[430,"request illegal"]}
+{"fn":"checkFallbackError","args":[430,"conversation id missing"]}
+{"fn":"checkFallbackError","args":[430,"degraded"]}
+{"fn":"checkFallbackError","args":[430,"context length exceeded"]}
+{"fn":"checkFallbackError","args":[430,"invalid request"]}
+{"fn":"checkFallbackError","args":[430,"Unauthorized"]}
+{"fn":"checkFallbackError","args":[430,"payment required"]}
+{"fn":"checkFallbackError","args":[430,"model not found"]}
+{"fn":"checkFallbackError","args":[430,"internal error"]}
+{"fn":"checkFallbackError","args":[430,"service unavailable"]}
+{"fn":"checkFallbackError","args":[430,429]}
+{"fn":"checkFallbackError","args":[430,0]}
+{"fn":"checkFallbackError","args":[430,true]}
+{"fn":"checkFallbackError","args":[430,{}]}
+{"fn":"checkFallbackError","args":[430,[]]}
+{"fn":"checkFallbackError","args":[430,["rate limit"]]}
+{"fn":"checkFallbackError","args":[430,{"message":"rate limit"}]}
+{"fn":"checkFallbackError","args":[430,"Rate Limit"]}
+{"fn":"checkFallbackError","args":[430,"capacity issues"]}
+{"fn":"checkFallbackError","args":[499,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[499,null]}
+{"fn":"checkFallbackError","args":[499,""]}
+{"fn":"checkFallbackError","args":[499,"hello"]}
+{"fn":"checkFallbackError","args":[499,"RATE LIMIT exceeded"]}
+{"fn":"checkFallbackError","args":[499,"rate limit"]}
+{"fn":"checkFallbackError","args":[499,"Too Many Requests"]}
+{"fn":"checkFallbackError","args":[499,"QUOTA exceeded"]}
+{"fn":"checkFallbackError","args":[499,"insufficient credit"]}
+{"fn":"checkFallbackError","args":[499,"credit balance is too low"]}
+{"fn":"checkFallbackError","args":[499,"capacity"]}
+{"fn":"checkFallbackError","args":[499,"overloaded"]}
+{"fn":"checkFallbackError","args":[499,"no credentials"]}
+{"fn":"checkFallbackError","args":[499,"request not allowed"]}
+{"fn":"checkFallbackError","args":[499,"improperly formed request"]}
+{"fn":"checkFallbackError","args":[499,"model is not supported when using codex with a chatgpt account"]}
+{"fn":"checkFallbackError","args":[499,"request illegal"]}
+{"fn":"checkFallbackError","args":[499,"conversation id missing"]}
+{"fn":"checkFallbackError","args":[499,"degraded"]}
+{"fn":"checkFallbackError","args":[499,"context length exceeded"]}
+{"fn":"checkFallbackError","args":[499,"invalid request"]}
+{"fn":"checkFallbackError","args":[499,"Unauthorized"]}
+{"fn":"checkFallbackError","args":[499,"payment required"]}
+{"fn":"checkFallbackError","args":[499,"model not found"]}
+{"fn":"checkFallbackError","args":[499,"internal error"]}
+{"fn":"checkFallbackError","args":[499,"service unavailable"]}
+{"fn":"checkFallbackError","args":[499,429]}
+{"fn":"checkFallbackError","args":[499,0]}
+{"fn":"checkFallbackError","args":[499,true]}
+{"fn":"checkFallbackError","args":[499,{}]}
+{"fn":"checkFallbackError","args":[499,[]]}
+{"fn":"checkFallbackError","args":[499,["rate limit"]]}
+{"fn":"checkFallbackError","args":[499,{"message":"rate limit"}]}
+{"fn":"checkFallbackError","args":[499,"Rate Limit"]}
+{"fn":"checkFallbackError","args":[499,"capacity issues"]}
+{"fn":"checkFallbackError","args":[500,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[500,null]}
+{"fn":"checkFallbackError","args":[500,""]}
+{"fn":"checkFallbackError","args":[500,"hello"]}
+{"fn":"checkFallbackError","args":[500,"RATE LIMIT exceeded"]}
+{"fn":"checkFallbackError","args":[500,"rate limit"]}
+{"fn":"checkFallbackError","args":[500,"Too Many Requests"]}
+{"fn":"checkFallbackError","args":[500,"QUOTA exceeded"]}
+{"fn":"checkFallbackError","args":[500,"insufficient credit"]}
+{"fn":"checkFallbackError","args":[500,"credit balance is too low"]}
+{"fn":"checkFallbackError","args":[500,"capacity"]}
+{"fn":"checkFallbackError","args":[500,"overloaded"]}
+{"fn":"checkFallbackError","args":[500,"no credentials"]}
+{"fn":"checkFallbackError","args":[500,"request not allowed"]}
+{"fn":"checkFallbackError","args":[500,"improperly formed request"]}
+{"fn":"checkFallbackError","args":[500,"model is not supported when using codex with a chatgpt account"]}
+{"fn":"checkFallbackError","args":[500,"request illegal"]}
+{"fn":"checkFallbackError","args":[500,"conversation id missing"]}
+{"fn":"checkFallbackError","args":[500,"degraded"]}
+{"fn":"checkFallbackError","args":[500,"context length exceeded"]}
+{"fn":"checkFallbackError","args":[500,"invalid request"]}
+{"fn":"checkFallbackError","args":[500,"Unauthorized"]}
+{"fn":"checkFallbackError","args":[500,"payment required"]}
+{"fn":"checkFallbackError","args":[500,"model not found"]}
+{"fn":"checkFallbackError","args":[500,"internal error"]}
+{"fn":"checkFallbackError","args":[500,"service unavailable"]}
+{"fn":"checkFallbackError","args":[500,429]}
+{"fn":"checkFallbackError","args":[500,0]}
+{"fn":"checkFallbackError","args":[500,true]}
+{"fn":"checkFallbackError","args":[500,{}]}
+{"fn":"checkFallbackError","args":[500,[]]}
+{"fn":"checkFallbackError","args":[500,["rate limit"]]}
+{"fn":"checkFallbackError","args":[500,{"message":"rate limit"}]}
+{"fn":"checkFallbackError","args":[500,"Rate Limit"]}
+{"fn":"checkFallbackError","args":[500,"capacity issues"]}
+{"fn":"checkFallbackError","args":[503,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[503,null]}
+{"fn":"checkFallbackError","args":[503,""]}
+{"fn":"checkFallbackError","args":[503,"hello"]}
+{"fn":"checkFallbackError","args":[503,"RATE LIMIT exceeded"]}
+{"fn":"checkFallbackError","args":[503,"rate limit"]}
+{"fn":"checkFallbackError","args":[503,"Too Many Requests"]}
+{"fn":"checkFallbackError","args":[503,"QUOTA exceeded"]}
+{"fn":"checkFallbackError","args":[503,"insufficient credit"]}
+{"fn":"checkFallbackError","args":[503,"credit balance is too low"]}
+{"fn":"checkFallbackError","args":[503,"capacity"]}
+{"fn":"checkFallbackError","args":[503,"overloaded"]}
+{"fn":"checkFallbackError","args":[503,"no credentials"]}
+{"fn":"checkFallbackError","args":[503,"request not allowed"]}
+{"fn":"checkFallbackError","args":[503,"improperly formed request"]}
+{"fn":"checkFallbackError","args":[503,"model is not supported when using codex with a chatgpt account"]}
+{"fn":"checkFallbackError","args":[503,"request illegal"]}
+{"fn":"checkFallbackError","args":[503,"conversation id missing"]}
+{"fn":"checkFallbackError","args":[503,"degraded"]}
+{"fn":"checkFallbackError","args":[503,"context length exceeded"]}
+{"fn":"checkFallbackError","args":[503,"invalid request"]}
+{"fn":"checkFallbackError","args":[503,"Unauthorized"]}
+{"fn":"checkFallbackError","args":[503,"payment required"]}
+{"fn":"checkFallbackError","args":[503,"model not found"]}
+{"fn":"checkFallbackError","args":[503,"internal error"]}
+{"fn":"checkFallbackError","args":[503,"service unavailable"]}
+{"fn":"checkFallbackError","args":[503,429]}
+{"fn":"checkFallbackError","args":[503,0]}
+{"fn":"checkFallbackError","args":[503,true]}
+{"fn":"checkFallbackError","args":[503,{}]}
+{"fn":"checkFallbackError","args":[503,[]]}
+{"fn":"checkFallbackError","args":[503,["rate limit"]]}
+{"fn":"checkFallbackError","args":[503,{"message":"rate limit"}]}
+{"fn":"checkFallbackError","args":[503,"Rate Limit"]}
+{"fn":"checkFallbackError","args":[503,"capacity issues"]}
+{"fn":"checkFallbackError","args":["400",{"$undefined":true}]}
+{"fn":"checkFallbackError","args":["400",null]}
+{"fn":"checkFallbackError","args":["400",""]}
+{"fn":"checkFallbackError","args":["400","hello"]}
+{"fn":"checkFallbackError","args":["400","RATE LIMIT exceeded"]}
+{"fn":"checkFallbackError","args":["400","rate limit"]}
+{"fn":"checkFallbackError","args":["400","Too Many Requests"]}
+{"fn":"checkFallbackError","args":["400","QUOTA exceeded"]}
+{"fn":"checkFallbackError","args":["400","insufficient credit"]}
+{"fn":"checkFallbackError","args":["400","credit balance is too low"]}
+{"fn":"checkFallbackError","args":["400","capacity"]}
+{"fn":"checkFallbackError","args":["400","overloaded"]}
+{"fn":"checkFallbackError","args":["400","no credentials"]}
+{"fn":"checkFallbackError","args":["400","request not allowed"]}
+{"fn":"checkFallbackError","args":["400","improperly formed request"]}
+{"fn":"checkFallbackError","args":["400","model is not supported when using codex with a chatgpt account"]}
+{"fn":"checkFallbackError","args":["400","request illegal"]}
+{"fn":"checkFallbackError","args":["400","conversation id missing"]}
+{"fn":"checkFallbackError","args":["400","degraded"]}
+{"fn":"checkFallbackError","args":["400","context length exceeded"]}
+{"fn":"checkFallbackError","args":["400","invalid request"]}
+{"fn":"checkFallbackError","args":["400","Unauthorized"]}
+{"fn":"checkFallbackError","args":["400","payment required"]}
+{"fn":"checkFallbackError","args":["400","model not found"]}
+{"fn":"checkFallbackError","args":["400","internal error"]}
+{"fn":"checkFallbackError","args":["400","service unavailable"]}
+{"fn":"checkFallbackError","args":["400",429]}
+{"fn":"checkFallbackError","args":["400",0]}
+{"fn":"checkFallbackError","args":["400",true]}
+{"fn":"checkFallbackError","args":["400",{}]}
+{"fn":"checkFallbackError","args":["400",[]]}
+{"fn":"checkFallbackError","args":["400",["rate limit"]]}
+{"fn":"checkFallbackError","args":["400",{"message":"rate limit"}]}
+{"fn":"checkFallbackError","args":["400","Rate Limit"]}
+{"fn":"checkFallbackError","args":["400","capacity issues"]}
+{"fn":"checkFallbackError","args":["429",{"$undefined":true}]}
+{"fn":"checkFallbackError","args":["429",null]}
+{"fn":"checkFallbackError","args":["429",""]}
+{"fn":"checkFallbackError","args":["429","hello"]}
+{"fn":"checkFallbackError","args":["429","RATE LIMIT exceeded"]}
+{"fn":"checkFallbackError","args":["429","rate limit"]}
+{"fn":"checkFallbackError","args":["429","Too Many Requests"]}
+{"fn":"checkFallbackError","args":["429","QUOTA exceeded"]}
+{"fn":"checkFallbackError","args":["429","insufficient credit"]}
+{"fn":"checkFallbackError","args":["429","credit balance is too low"]}
+{"fn":"checkFallbackError","args":["429","capacity"]}
+{"fn":"checkFallbackError","args":["429","overloaded"]}
+{"fn":"checkFallbackError","args":["429","no credentials"]}
+{"fn":"checkFallbackError","args":["429","request not allowed"]}
+{"fn":"checkFallbackError","args":["429","improperly formed request"]}
+{"fn":"checkFallbackError","args":["429","model is not supported when using codex with a chatgpt account"]}
+{"fn":"checkFallbackError","args":["429","request illegal"]}
+{"fn":"checkFallbackError","args":["429","conversation id missing"]}
+{"fn":"checkFallbackError","args":["429","degraded"]}
+{"fn":"checkFallbackError","args":["429","context length exceeded"]}
+{"fn":"checkFallbackError","args":["429","invalid request"]}
+{"fn":"checkFallbackError","args":["429","Unauthorized"]}
+{"fn":"checkFallbackError","args":["429","payment required"]}
+{"fn":"checkFallbackError","args":["429","model not found"]}
+{"fn":"checkFallbackError","args":["429","internal error"]}
+{"fn":"checkFallbackError","args":["429","service unavailable"]}
+{"fn":"checkFallbackError","args":["429",429]}
+{"fn":"checkFallbackError","args":["429",0]}
+{"fn":"checkFallbackError","args":["429",true]}
+{"fn":"checkFallbackError","args":["429",{}]}
+{"fn":"checkFallbackError","args":["429",[]]}
+{"fn":"checkFallbackError","args":["429",["rate limit"]]}
+{"fn":"checkFallbackError","args":["429",{"message":"rate limit"}]}
+{"fn":"checkFallbackError","args":["429","Rate Limit"]}
+{"fn":"checkFallbackError","args":["429","capacity issues"]}
+{"fn":"checkFallbackError","args":["abc",{"$undefined":true}]}
+{"fn":"checkFallbackError","args":["abc",null]}
+{"fn":"checkFallbackError","args":["abc",""]}
+{"fn":"checkFallbackError","args":["abc","hello"]}
+{"fn":"checkFallbackError","args":["abc","RATE LIMIT exceeded"]}
+{"fn":"checkFallbackError","args":["abc","rate limit"]}
+{"fn":"checkFallbackError","args":["abc","Too Many Requests"]}
+{"fn":"checkFallbackError","args":["abc","QUOTA exceeded"]}
+{"fn":"checkFallbackError","args":["abc","insufficient credit"]}
+{"fn":"checkFallbackError","args":["abc","credit balance is too low"]}
+{"fn":"checkFallbackError","args":["abc","capacity"]}
+{"fn":"checkFallbackError","args":["abc","overloaded"]}
+{"fn":"checkFallbackError","args":["abc","no credentials"]}
+{"fn":"checkFallbackError","args":["abc","request not allowed"]}
+{"fn":"checkFallbackError","args":["abc","improperly formed request"]}
+{"fn":"checkFallbackError","args":["abc","model is not supported when using codex with a chatgpt account"]}
+{"fn":"checkFallbackError","args":["abc","request illegal"]}
+{"fn":"checkFallbackError","args":["abc","conversation id missing"]}
+{"fn":"checkFallbackError","args":["abc","degraded"]}
+{"fn":"checkFallbackError","args":["abc","context length exceeded"]}
+{"fn":"checkFallbackError","args":["abc","invalid request"]}
+{"fn":"checkFallbackError","args":["abc","Unauthorized"]}
+{"fn":"checkFallbackError","args":["abc","payment required"]}
+{"fn":"checkFallbackError","args":["abc","model not found"]}
+{"fn":"checkFallbackError","args":["abc","internal error"]}
+{"fn":"checkFallbackError","args":["abc","service unavailable"]}
+{"fn":"checkFallbackError","args":["abc",429]}
+{"fn":"checkFallbackError","args":["abc",0]}
+{"fn":"checkFallbackError","args":["abc",true]}
+{"fn":"checkFallbackError","args":["abc",{}]}
+{"fn":"checkFallbackError","args":["abc",[]]}
+{"fn":"checkFallbackError","args":["abc",["rate limit"]]}
+{"fn":"checkFallbackError","args":["abc",{"message":"rate limit"}]}
+{"fn":"checkFallbackError","args":["abc","Rate Limit"]}
+{"fn":"checkFallbackError","args":["abc","capacity issues"]}
+{"fn":"checkFallbackError","args":["",{"$undefined":true}]}
+{"fn":"checkFallbackError","args":["",null]}
+{"fn":"checkFallbackError","args":["",""]}
+{"fn":"checkFallbackError","args":["","hello"]}
+{"fn":"checkFallbackError","args":["","RATE LIMIT exceeded"]}
+{"fn":"checkFallbackError","args":["","rate limit"]}
+{"fn":"checkFallbackError","args":["","Too Many Requests"]}
+{"fn":"checkFallbackError","args":["","QUOTA exceeded"]}
+{"fn":"checkFallbackError","args":["","insufficient credit"]}
+{"fn":"checkFallbackError","args":["","credit balance is too low"]}
+{"fn":"checkFallbackError","args":["","capacity"]}
+{"fn":"checkFallbackError","args":["","overloaded"]}
+{"fn":"checkFallbackError","args":["","no credentials"]}
+{"fn":"checkFallbackError","args":["","request not allowed"]}
+{"fn":"checkFallbackError","args":["","improperly formed request"]}
+{"fn":"checkFallbackError","args":["","model is not supported when using codex with a chatgpt account"]}
+{"fn":"checkFallbackError","args":["","request illegal"]}
+{"fn":"checkFallbackError","args":["","conversation id missing"]}
+{"fn":"checkFallbackError","args":["","degraded"]}
+{"fn":"checkFallbackError","args":["","context length exceeded"]}
+{"fn":"checkFallbackError","args":["","invalid request"]}
+{"fn":"checkFallbackError","args":["","Unauthorized"]}
+{"fn":"checkFallbackError","args":["","payment required"]}
+{"fn":"checkFallbackError","args":["","model not found"]}
+{"fn":"checkFallbackError","args":["","internal error"]}
+{"fn":"checkFallbackError","args":["","service unavailable"]}
+{"fn":"checkFallbackError","args":["",429]}
+{"fn":"checkFallbackError","args":["",0]}
+{"fn":"checkFallbackError","args":["",true]}
+{"fn":"checkFallbackError","args":["",{}]}
+{"fn":"checkFallbackError","args":["",[]]}
+{"fn":"checkFallbackError","args":["",["rate limit"]]}
+{"fn":"checkFallbackError","args":["",{"message":"rate limit"}]}
+{"fn":"checkFallbackError","args":["","Rate Limit"]}
+{"fn":"checkFallbackError","args":["","capacity issues"]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},null]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},""]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},"hello"]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},"RATE LIMIT exceeded"]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},"rate limit"]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},"Too Many Requests"]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},"QUOTA exceeded"]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},"insufficient credit"]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},"credit balance is too low"]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},"capacity"]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},"overloaded"]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},"no credentials"]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},"request not allowed"]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},"improperly formed request"]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},"model is not supported when using codex with a chatgpt account"]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},"request illegal"]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},"conversation id missing"]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},"degraded"]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},"context length exceeded"]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},"invalid request"]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},"Unauthorized"]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},"payment required"]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},"model not found"]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},"internal error"]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},"service unavailable"]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},429]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},0]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},true]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},{}]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},[]]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},["rate limit"]]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},{"message":"rate limit"}]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},"Rate Limit"]}
+{"fn":"checkFallbackError","args":[{"$num":"NaN"},"capacity issues"]}
+{"fn":"checkFallbackError","args":[true,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[true,null]}
+{"fn":"checkFallbackError","args":[true,""]}
+{"fn":"checkFallbackError","args":[true,"hello"]}
+{"fn":"checkFallbackError","args":[true,"RATE LIMIT exceeded"]}
+{"fn":"checkFallbackError","args":[true,"rate limit"]}
+{"fn":"checkFallbackError","args":[true,"Too Many Requests"]}
+{"fn":"checkFallbackError","args":[true,"QUOTA exceeded"]}
+{"fn":"checkFallbackError","args":[true,"insufficient credit"]}
+{"fn":"checkFallbackError","args":[true,"credit balance is too low"]}
+{"fn":"checkFallbackError","args":[true,"capacity"]}
+{"fn":"checkFallbackError","args":[true,"overloaded"]}
+{"fn":"checkFallbackError","args":[true,"no credentials"]}
+{"fn":"checkFallbackError","args":[true,"request not allowed"]}
+{"fn":"checkFallbackError","args":[true,"improperly formed request"]}
+{"fn":"checkFallbackError","args":[true,"model is not supported when using codex with a chatgpt account"]}
+{"fn":"checkFallbackError","args":[true,"request illegal"]}
+{"fn":"checkFallbackError","args":[true,"conversation id missing"]}
+{"fn":"checkFallbackError","args":[true,"degraded"]}
+{"fn":"checkFallbackError","args":[true,"context length exceeded"]}
+{"fn":"checkFallbackError","args":[true,"invalid request"]}
+{"fn":"checkFallbackError","args":[true,"Unauthorized"]}
+{"fn":"checkFallbackError","args":[true,"payment required"]}
+{"fn":"checkFallbackError","args":[true,"model not found"]}
+{"fn":"checkFallbackError","args":[true,"internal error"]}
+{"fn":"checkFallbackError","args":[true,"service unavailable"]}
+{"fn":"checkFallbackError","args":[true,429]}
+{"fn":"checkFallbackError","args":[true,0]}
+{"fn":"checkFallbackError","args":[true,true]}
+{"fn":"checkFallbackError","args":[true,{}]}
+{"fn":"checkFallbackError","args":[true,[]]}
+{"fn":"checkFallbackError","args":[true,["rate limit"]]}
+{"fn":"checkFallbackError","args":[true,{"message":"rate limit"}]}
+{"fn":"checkFallbackError","args":[true,"Rate Limit"]}
+{"fn":"checkFallbackError","args":[true,"capacity issues"]}
+{"fn":"checkFallbackError","args":[false,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[false,null]}
+{"fn":"checkFallbackError","args":[false,""]}
+{"fn":"checkFallbackError","args":[false,"hello"]}
+{"fn":"checkFallbackError","args":[false,"RATE LIMIT exceeded"]}
+{"fn":"checkFallbackError","args":[false,"rate limit"]}
+{"fn":"checkFallbackError","args":[false,"Too Many Requests"]}
+{"fn":"checkFallbackError","args":[false,"QUOTA exceeded"]}
+{"fn":"checkFallbackError","args":[false,"insufficient credit"]}
+{"fn":"checkFallbackError","args":[false,"credit balance is too low"]}
+{"fn":"checkFallbackError","args":[false,"capacity"]}
+{"fn":"checkFallbackError","args":[false,"overloaded"]}
+{"fn":"checkFallbackError","args":[false,"no credentials"]}
+{"fn":"checkFallbackError","args":[false,"request not allowed"]}
+{"fn":"checkFallbackError","args":[false,"improperly formed request"]}
+{"fn":"checkFallbackError","args":[false,"model is not supported when using codex with a chatgpt account"]}
+{"fn":"checkFallbackError","args":[false,"request illegal"]}
+{"fn":"checkFallbackError","args":[false,"conversation id missing"]}
+{"fn":"checkFallbackError","args":[false,"degraded"]}
+{"fn":"checkFallbackError","args":[false,"context length exceeded"]}
+{"fn":"checkFallbackError","args":[false,"invalid request"]}
+{"fn":"checkFallbackError","args":[false,"Unauthorized"]}
+{"fn":"checkFallbackError","args":[false,"payment required"]}
+{"fn":"checkFallbackError","args":[false,"model not found"]}
+{"fn":"checkFallbackError","args":[false,"internal error"]}
+{"fn":"checkFallbackError","args":[false,"service unavailable"]}
+{"fn":"checkFallbackError","args":[false,429]}
+{"fn":"checkFallbackError","args":[false,0]}
+{"fn":"checkFallbackError","args":[false,true]}
+{"fn":"checkFallbackError","args":[false,{}]}
+{"fn":"checkFallbackError","args":[false,[]]}
+{"fn":"checkFallbackError","args":[false,["rate limit"]]}
+{"fn":"checkFallbackError","args":[false,{"message":"rate limit"}]}
+{"fn":"checkFallbackError","args":[false,"Rate Limit"]}
+{"fn":"checkFallbackError","args":[false,"capacity issues"]}
+{"fn":"checkFallbackError","args":[{},{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[{},null]}
+{"fn":"checkFallbackError","args":[{},""]}
+{"fn":"checkFallbackError","args":[{},"hello"]}
+{"fn":"checkFallbackError","args":[{},"RATE LIMIT exceeded"]}
+{"fn":"checkFallbackError","args":[{},"rate limit"]}
+{"fn":"checkFallbackError","args":[{},"Too Many Requests"]}
+{"fn":"checkFallbackError","args":[{},"QUOTA exceeded"]}
+{"fn":"checkFallbackError","args":[{},"insufficient credit"]}
+{"fn":"checkFallbackError","args":[{},"credit balance is too low"]}
+{"fn":"checkFallbackError","args":[{},"capacity"]}
+{"fn":"checkFallbackError","args":[{},"overloaded"]}
+{"fn":"checkFallbackError","args":[{},"no credentials"]}
+{"fn":"checkFallbackError","args":[{},"request not allowed"]}
+{"fn":"checkFallbackError","args":[{},"improperly formed request"]}
+{"fn":"checkFallbackError","args":[{},"model is not supported when using codex with a chatgpt account"]}
+{"fn":"checkFallbackError","args":[{},"request illegal"]}
+{"fn":"checkFallbackError","args":[{},"conversation id missing"]}
+{"fn":"checkFallbackError","args":[{},"degraded"]}
+{"fn":"checkFallbackError","args":[{},"context length exceeded"]}
+{"fn":"checkFallbackError","args":[{},"invalid request"]}
+{"fn":"checkFallbackError","args":[{},"Unauthorized"]}
+{"fn":"checkFallbackError","args":[{},"payment required"]}
+{"fn":"checkFallbackError","args":[{},"model not found"]}
+{"fn":"checkFallbackError","args":[{},"internal error"]}
+{"fn":"checkFallbackError","args":[{},"service unavailable"]}
+{"fn":"checkFallbackError","args":[{},429]}
+{"fn":"checkFallbackError","args":[{},0]}
+{"fn":"checkFallbackError","args":[{},true]}
+{"fn":"checkFallbackError","args":[{},{}]}
+{"fn":"checkFallbackError","args":[{},[]]}
+{"fn":"checkFallbackError","args":[{},["rate limit"]]}
+{"fn":"checkFallbackError","args":[{},{"message":"rate limit"}]}
+{"fn":"checkFallbackError","args":[{},"Rate Limit"]}
+{"fn":"checkFallbackError","args":[{},"capacity issues"]}
+{"fn":"checkFallbackError","args":[[],{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[[],null]}
+{"fn":"checkFallbackError","args":[[],""]}
+{"fn":"checkFallbackError","args":[[],"hello"]}
+{"fn":"checkFallbackError","args":[[],"RATE LIMIT exceeded"]}
+{"fn":"checkFallbackError","args":[[],"rate limit"]}
+{"fn":"checkFallbackError","args":[[],"Too Many Requests"]}
+{"fn":"checkFallbackError","args":[[],"QUOTA exceeded"]}
+{"fn":"checkFallbackError","args":[[],"insufficient credit"]}
+{"fn":"checkFallbackError","args":[[],"credit balance is too low"]}
+{"fn":"checkFallbackError","args":[[],"capacity"]}
+{"fn":"checkFallbackError","args":[[],"overloaded"]}
+{"fn":"checkFallbackError","args":[[],"no credentials"]}
+{"fn":"checkFallbackError","args":[[],"request not allowed"]}
+{"fn":"checkFallbackError","args":[[],"improperly formed request"]}
+{"fn":"checkFallbackError","args":[[],"model is not supported when using codex with a chatgpt account"]}
+{"fn":"checkFallbackError","args":[[],"request illegal"]}
+{"fn":"checkFallbackError","args":[[],"conversation id missing"]}
+{"fn":"checkFallbackError","args":[[],"degraded"]}
+{"fn":"checkFallbackError","args":[[],"context length exceeded"]}
+{"fn":"checkFallbackError","args":[[],"invalid request"]}
+{"fn":"checkFallbackError","args":[[],"Unauthorized"]}
+{"fn":"checkFallbackError","args":[[],"payment required"]}
+{"fn":"checkFallbackError","args":[[],"model not found"]}
+{"fn":"checkFallbackError","args":[[],"internal error"]}
+{"fn":"checkFallbackError","args":[[],"service unavailable"]}
+{"fn":"checkFallbackError","args":[[],429]}
+{"fn":"checkFallbackError","args":[[],0]}
+{"fn":"checkFallbackError","args":[[],true]}
+{"fn":"checkFallbackError","args":[[],{}]}
+{"fn":"checkFallbackError","args":[[],[]]}
+{"fn":"checkFallbackError","args":[[],["rate limit"]]}
+{"fn":"checkFallbackError","args":[[],{"message":"rate limit"}]}
+{"fn":"checkFallbackError","args":[[],"Rate Limit"]}
+{"fn":"checkFallbackError","args":[[],"capacity issues"]}
+{"fn":"checkFallbackError","args":[[429],{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[[429],null]}
+{"fn":"checkFallbackError","args":[[429],""]}
+{"fn":"checkFallbackError","args":[[429],"hello"]}
+{"fn":"checkFallbackError","args":[[429],"RATE LIMIT exceeded"]}
+{"fn":"checkFallbackError","args":[[429],"rate limit"]}
+{"fn":"checkFallbackError","args":[[429],"Too Many Requests"]}
+{"fn":"checkFallbackError","args":[[429],"QUOTA exceeded"]}
+{"fn":"checkFallbackError","args":[[429],"insufficient credit"]}
+{"fn":"checkFallbackError","args":[[429],"credit balance is too low"]}
+{"fn":"checkFallbackError","args":[[429],"capacity"]}
+{"fn":"checkFallbackError","args":[[429],"overloaded"]}
+{"fn":"checkFallbackError","args":[[429],"no credentials"]}
+{"fn":"checkFallbackError","args":[[429],"request not allowed"]}
+{"fn":"checkFallbackError","args":[[429],"improperly formed request"]}
+{"fn":"checkFallbackError","args":[[429],"model is not supported when using codex with a chatgpt account"]}
+{"fn":"checkFallbackError","args":[[429],"request illegal"]}
+{"fn":"checkFallbackError","args":[[429],"conversation id missing"]}
+{"fn":"checkFallbackError","args":[[429],"degraded"]}
+{"fn":"checkFallbackError","args":[[429],"context length exceeded"]}
+{"fn":"checkFallbackError","args":[[429],"invalid request"]}
+{"fn":"checkFallbackError","args":[[429],"Unauthorized"]}
+{"fn":"checkFallbackError","args":[[429],"payment required"]}
+{"fn":"checkFallbackError","args":[[429],"model not found"]}
+{"fn":"checkFallbackError","args":[[429],"internal error"]}
+{"fn":"checkFallbackError","args":[[429],"service unavailable"]}
+{"fn":"checkFallbackError","args":[[429],429]}
+{"fn":"checkFallbackError","args":[[429],0]}
+{"fn":"checkFallbackError","args":[[429],true]}
+{"fn":"checkFallbackError","args":[[429],{}]}
+{"fn":"checkFallbackError","args":[[429],[]]}
+{"fn":"checkFallbackError","args":[[429],["rate limit"]]}
+{"fn":"checkFallbackError","args":[[429],{"message":"rate limit"}]}
+{"fn":"checkFallbackError","args":[[429],"Rate Limit"]}
+{"fn":"checkFallbackError","args":[[429],"capacity issues"]}
+{"fn":"checkFallbackError","args":[429.5,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[429.5,null]}
+{"fn":"checkFallbackError","args":[429.5,""]}
+{"fn":"checkFallbackError","args":[429.5,"hello"]}
+{"fn":"checkFallbackError","args":[429.5,"RATE LIMIT exceeded"]}
+{"fn":"checkFallbackError","args":[429.5,"rate limit"]}
+{"fn":"checkFallbackError","args":[429.5,"Too Many Requests"]}
+{"fn":"checkFallbackError","args":[429.5,"QUOTA exceeded"]}
+{"fn":"checkFallbackError","args":[429.5,"insufficient credit"]}
+{"fn":"checkFallbackError","args":[429.5,"credit balance is too low"]}
+{"fn":"checkFallbackError","args":[429.5,"capacity"]}
+{"fn":"checkFallbackError","args":[429.5,"overloaded"]}
+{"fn":"checkFallbackError","args":[429.5,"no credentials"]}
+{"fn":"checkFallbackError","args":[429.5,"request not allowed"]}
+{"fn":"checkFallbackError","args":[429.5,"improperly formed request"]}
+{"fn":"checkFallbackError","args":[429.5,"model is not supported when using codex with a chatgpt account"]}
+{"fn":"checkFallbackError","args":[429.5,"request illegal"]}
+{"fn":"checkFallbackError","args":[429.5,"conversation id missing"]}
+{"fn":"checkFallbackError","args":[429.5,"degraded"]}
+{"fn":"checkFallbackError","args":[429.5,"context length exceeded"]}
+{"fn":"checkFallbackError","args":[429.5,"invalid request"]}
+{"fn":"checkFallbackError","args":[429.5,"Unauthorized"]}
+{"fn":"checkFallbackError","args":[429.5,"payment required"]}
+{"fn":"checkFallbackError","args":[429.5,"model not found"]}
+{"fn":"checkFallbackError","args":[429.5,"internal error"]}
+{"fn":"checkFallbackError","args":[429.5,"service unavailable"]}
+{"fn":"checkFallbackError","args":[429.5,429]}
+{"fn":"checkFallbackError","args":[429.5,0]}
+{"fn":"checkFallbackError","args":[429.5,true]}
+{"fn":"checkFallbackError","args":[429.5,{}]}
+{"fn":"checkFallbackError","args":[429.5,[]]}
+{"fn":"checkFallbackError","args":[429.5,["rate limit"]]}
+{"fn":"checkFallbackError","args":[429.5,{"message":"rate limit"}]}
+{"fn":"checkFallbackError","args":[429.5,"Rate Limit"]}
+{"fn":"checkFallbackError","args":[429.5,"capacity issues"]}
+{"fn":"checkFallbackError","args":[500,"degraded",0,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[429,"degraded",3,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[500,"request illegal",0,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[429,"request illegal",3,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[500,"conversation id missing",0,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[429,"conversation id missing",3,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[500,"model is not supported when using codex with a chatgpt account",0,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[429,"model is not supported when using codex with a chatgpt account",3,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[500,"rate limit",0,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[429,"rate limit",3,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[500,"",0,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[429,"",3,{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[500,"degraded",0,null]}
+{"fn":"checkFallbackError","args":[429,"degraded",3,null]}
+{"fn":"checkFallbackError","args":[500,"request illegal",0,null]}
+{"fn":"checkFallbackError","args":[429,"request illegal",3,null]}
+{"fn":"checkFallbackError","args":[500,"conversation id missing",0,null]}
+{"fn":"checkFallbackError","args":[429,"conversation id missing",3,null]}
+{"fn":"checkFallbackError","args":[500,"model is not supported when using codex with a chatgpt account",0,null]}
+{"fn":"checkFallbackError","args":[429,"model is not supported when using codex with a chatgpt account",3,null]}
+{"fn":"checkFallbackError","args":[500,"rate limit",0,null]}
+{"fn":"checkFallbackError","args":[429,"rate limit",3,null]}
+{"fn":"checkFallbackError","args":[500,"",0,null]}
+{"fn":"checkFallbackError","args":[429,"",3,null]}
+{"fn":"checkFallbackError","args":[500,"degraded",0,""]}
+{"fn":"checkFallbackError","args":[429,"degraded",3,""]}
+{"fn":"checkFallbackError","args":[500,"request illegal",0,""]}
+{"fn":"checkFallbackError","args":[429,"request illegal",3,""]}
+{"fn":"checkFallbackError","args":[500,"conversation id missing",0,""]}
+{"fn":"checkFallbackError","args":[429,"conversation id missing",3,""]}
+{"fn":"checkFallbackError","args":[500,"model is not supported when using codex with a chatgpt account",0,""]}
+{"fn":"checkFallbackError","args":[429,"model is not supported when using codex with a chatgpt account",3,""]}
+{"fn":"checkFallbackError","args":[500,"rate limit",0,""]}
+{"fn":"checkFallbackError","args":[429,"rate limit",3,""]}
+{"fn":"checkFallbackError","args":[500,"",0,""]}
+{"fn":"checkFallbackError","args":[429,"",3,""]}
+{"fn":"checkFallbackError","args":[500,"degraded",0,"openai"]}
+{"fn":"checkFallbackError","args":[429,"degraded",3,"openai"]}
+{"fn":"checkFallbackError","args":[500,"request illegal",0,"openai"]}
+{"fn":"checkFallbackError","args":[429,"request illegal",3,"openai"]}
+{"fn":"checkFallbackError","args":[500,"conversation id missing",0,"openai"]}
+{"fn":"checkFallbackError","args":[429,"conversation id missing",3,"openai"]}
+{"fn":"checkFallbackError","args":[500,"model is not supported when using codex with a chatgpt account",0,"openai"]}
+{"fn":"checkFallbackError","args":[429,"model is not supported when using codex with a chatgpt account",3,"openai"]}
+{"fn":"checkFallbackError","args":[500,"rate limit",0,"openai"]}
+{"fn":"checkFallbackError","args":[429,"rate limit",3,"openai"]}
+{"fn":"checkFallbackError","args":[500,"",0,"openai"]}
+{"fn":"checkFallbackError","args":[429,"",3,"openai"]}
+{"fn":"checkFallbackError","args":[500,"degraded",0,"codex"]}
+{"fn":"checkFallbackError","args":[429,"degraded",3,"codex"]}
+{"fn":"checkFallbackError","args":[500,"request illegal",0,"codex"]}
+{"fn":"checkFallbackError","args":[429,"request illegal",3,"codex"]}
+{"fn":"checkFallbackError","args":[500,"conversation id missing",0,"codex"]}
+{"fn":"checkFallbackError","args":[429,"conversation id missing",3,"codex"]}
+{"fn":"checkFallbackError","args":[500,"model is not supported when using codex with a chatgpt account",0,"codex"]}
+{"fn":"checkFallbackError","args":[429,"model is not supported when using codex with a chatgpt account",3,"codex"]}
+{"fn":"checkFallbackError","args":[500,"rate limit",0,"codex"]}
+{"fn":"checkFallbackError","args":[429,"rate limit",3,"codex"]}
+{"fn":"checkFallbackError","args":[500,"",0,"codex"]}
+{"fn":"checkFallbackError","args":[429,"",3,"codex"]}
+{"fn":"checkFallbackError","args":[500,"degraded",0,"codebuddy-intl"]}
+{"fn":"checkFallbackError","args":[429,"degraded",3,"codebuddy-intl"]}
+{"fn":"checkFallbackError","args":[500,"request illegal",0,"codebuddy-intl"]}
+{"fn":"checkFallbackError","args":[429,"request illegal",3,"codebuddy-intl"]}
+{"fn":"checkFallbackError","args":[500,"conversation id missing",0,"codebuddy-intl"]}
+{"fn":"checkFallbackError","args":[429,"conversation id missing",3,"codebuddy-intl"]}
+{"fn":"checkFallbackError","args":[500,"model is not supported when using codex with a chatgpt account",0,"codebuddy-intl"]}
+{"fn":"checkFallbackError","args":[429,"model is not supported when using codex with a chatgpt account",3,"codebuddy-intl"]}
+{"fn":"checkFallbackError","args":[500,"rate limit",0,"codebuddy-intl"]}
+{"fn":"checkFallbackError","args":[429,"rate limit",3,"codebuddy-intl"]}
+{"fn":"checkFallbackError","args":[500,"",0,"codebuddy-intl"]}
+{"fn":"checkFallbackError","args":[429,"",3,"codebuddy-intl"]}
+{"fn":"checkFallbackError","args":[500,"degraded",0,"nvidia"]}
+{"fn":"checkFallbackError","args":[429,"degraded",3,"nvidia"]}
+{"fn":"checkFallbackError","args":[500,"request illegal",0,"nvidia"]}
+{"fn":"checkFallbackError","args":[429,"request illegal",3,"nvidia"]}
+{"fn":"checkFallbackError","args":[500,"conversation id missing",0,"nvidia"]}
+{"fn":"checkFallbackError","args":[429,"conversation id missing",3,"nvidia"]}
+{"fn":"checkFallbackError","args":[500,"model is not supported when using codex with a chatgpt account",0,"nvidia"]}
+{"fn":"checkFallbackError","args":[429,"model is not supported when using codex with a chatgpt account",3,"nvidia"]}
+{"fn":"checkFallbackError","args":[500,"rate limit",0,"nvidia"]}
+{"fn":"checkFallbackError","args":[429,"rate limit",3,"nvidia"]}
+{"fn":"checkFallbackError","args":[500,"",0,"nvidia"]}
+{"fn":"checkFallbackError","args":[429,"",3,"nvidia"]}
+{"fn":"checkFallbackError","args":[500,"degraded",0,"CODEX"]}
+{"fn":"checkFallbackError","args":[429,"degraded",3,"CODEX"]}
+{"fn":"checkFallbackError","args":[500,"request illegal",0,"CODEX"]}
+{"fn":"checkFallbackError","args":[429,"request illegal",3,"CODEX"]}
+{"fn":"checkFallbackError","args":[500,"conversation id missing",0,"CODEX"]}
+{"fn":"checkFallbackError","args":[429,"conversation id missing",3,"CODEX"]}
+{"fn":"checkFallbackError","args":[500,"model is not supported when using codex with a chatgpt account",0,"CODEX"]}
+{"fn":"checkFallbackError","args":[429,"model is not supported when using codex with a chatgpt account",3,"CODEX"]}
+{"fn":"checkFallbackError","args":[500,"rate limit",0,"CODEX"]}
+{"fn":"checkFallbackError","args":[429,"rate limit",3,"CODEX"]}
+{"fn":"checkFallbackError","args":[500,"",0,"CODEX"]}
+{"fn":"checkFallbackError","args":[429,"",3,"CODEX"]}
+{"fn":"checkFallbackError","args":[500,"degraded",0,5]}
+{"fn":"checkFallbackError","args":[429,"degraded",3,5]}
+{"fn":"checkFallbackError","args":[500,"request illegal",0,5]}
+{"fn":"checkFallbackError","args":[429,"request illegal",3,5]}
+{"fn":"checkFallbackError","args":[500,"conversation id missing",0,5]}
+{"fn":"checkFallbackError","args":[429,"conversation id missing",3,5]}
+{"fn":"checkFallbackError","args":[500,"model is not supported when using codex with a chatgpt account",0,5]}
+{"fn":"checkFallbackError","args":[429,"model is not supported when using codex with a chatgpt account",3,5]}
+{"fn":"checkFallbackError","args":[500,"rate limit",0,5]}
+{"fn":"checkFallbackError","args":[429,"rate limit",3,5]}
+{"fn":"checkFallbackError","args":[500,"",0,5]}
+{"fn":"checkFallbackError","args":[429,"",3,5]}
+{"fn":"checkFallbackError","args":[500,"degraded",0,{}]}
+{"fn":"checkFallbackError","args":[429,"degraded",3,{}]}
+{"fn":"checkFallbackError","args":[500,"request illegal",0,{}]}
+{"fn":"checkFallbackError","args":[429,"request illegal",3,{}]}
+{"fn":"checkFallbackError","args":[500,"conversation id missing",0,{}]}
+{"fn":"checkFallbackError","args":[429,"conversation id missing",3,{}]}
+{"fn":"checkFallbackError","args":[500,"model is not supported when using codex with a chatgpt account",0,{}]}
+{"fn":"checkFallbackError","args":[429,"model is not supported when using codex with a chatgpt account",3,{}]}
+{"fn":"checkFallbackError","args":[500,"rate limit",0,{}]}
+{"fn":"checkFallbackError","args":[429,"rate limit",3,{}]}
+{"fn":"checkFallbackError","args":[500,"",0,{}]}
+{"fn":"checkFallbackError","args":[429,"",3,{}]}
+{"fn":"checkFallbackError","args":[429,"rate limit",{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[429,"unrelated",{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[401,"unrelated",{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[400,"context length",{"$undefined":true}]}
+{"fn":"checkFallbackError","args":[429,"rate limit",null]}
+{"fn":"checkFallbackError","args":[429,"unrelated",null]}
+{"fn":"checkFallbackError","args":[401,"unrelated",null]}
+{"fn":"checkFallbackError","args":[400,"context length",null]}
+{"fn":"checkFallbackError","args":[429,"rate limit",0]}
+{"fn":"checkFallbackError","args":[429,"unrelated",0]}
+{"fn":"checkFallbackError","args":[401,"unrelated",0]}
+{"fn":"checkFallbackError","args":[400,"context length",0]}
+{"fn":"checkFallbackError","args":[429,"rate limit",1]}
+{"fn":"checkFallbackError","args":[429,"unrelated",1]}
+{"fn":"checkFallbackError","args":[401,"unrelated",1]}
+{"fn":"checkFallbackError","args":[400,"context length",1]}
+{"fn":"checkFallbackError","args":[429,"rate limit",5]}
+{"fn":"checkFallbackError","args":[429,"unrelated",5]}
+{"fn":"checkFallbackError","args":[401,"unrelated",5]}
+{"fn":"checkFallbackError","args":[400,"context length",5]}
+{"fn":"checkFallbackError","args":[429,"rate limit",14]}
+{"fn":"checkFallbackError","args":[429,"unrelated",14]}
+{"fn":"checkFallbackError","args":[401,"unrelated",14]}
+{"fn":"checkFallbackError","args":[400,"context length",14]}
+{"fn":"checkFallbackError","args":[429,"rate limit",15]}
+{"fn":"checkFallbackError","args":[429,"unrelated",15]}
+{"fn":"checkFallbackError","args":[401,"unrelated",15]}
+{"fn":"checkFallbackError","args":[400,"context length",15]}
+{"fn":"checkFallbackError","args":[429,"rate limit",16]}
+{"fn":"checkFallbackError","args":[429,"unrelated",16]}
+{"fn":"checkFallbackError","args":[401,"unrelated",16]}
+{"fn":"checkFallbackError","args":[400,"context length",16]}
+{"fn":"checkFallbackError","args":[429,"rate limit",-1]}
+{"fn":"checkFallbackError","args":[429,"unrelated",-1]}
+{"fn":"checkFallbackError","args":[401,"unrelated",-1]}
+{"fn":"checkFallbackError","args":[400,"context length",-1]}
+{"fn":"checkFallbackError","args":[429,"rate limit",0.5]}
+{"fn":"checkFallbackError","args":[429,"unrelated",0.5]}
+{"fn":"checkFallbackError","args":[401,"unrelated",0.5]}
+{"fn":"checkFallbackError","args":[400,"context length",0.5]}
+{"fn":"checkFallbackError","args":[429,"rate limit","2"]}
+{"fn":"checkFallbackError","args":[429,"unrelated","2"]}
+{"fn":"checkFallbackError","args":[401,"unrelated","2"]}
+{"fn":"checkFallbackError","args":[400,"context length","2"]}
+{"fn":"checkFallbackError","args":[429,"rate limit","x"]}
+{"fn":"checkFallbackError","args":[429,"unrelated","x"]}
+{"fn":"checkFallbackError","args":[401,"unrelated","x"]}
+{"fn":"checkFallbackError","args":[400,"context length","x"]}
+{"fn":"checkFallbackError","args":[429,"rate limit",{"$num":"NaN"}]}
+{"fn":"checkFallbackError","args":[429,"unrelated",{"$num":"NaN"}]}
+{"fn":"checkFallbackError","args":[401,"unrelated",{"$num":"NaN"}]}
+{"fn":"checkFallbackError","args":[400,"context length",{"$num":"NaN"}]}
+{"fn":"checkFallbackError","args":[429,"rate limit",{}]}
+{"fn":"checkFallbackError","args":[429,"unrelated",{}]}
+{"fn":"checkFallbackError","args":[401,"unrelated",{}]}
+{"fn":"checkFallbackError","args":[400,"context length",{}]}
+{"fn":"checkFallbackError","args":[429,"rate limit",[]]}
+{"fn":"checkFallbackError","args":[429,"unrelated",[]]}
+{"fn":"checkFallbackError","args":[401,"unrelated",[]]}
+{"fn":"checkFallbackError","args":[400,"context length",[]]}
+{"fn":"checkFallbackError","args":[429,"rate limit",true]}
+{"fn":"checkFallbackError","args":[429,"unrelated",true]}
+{"fn":"checkFallbackError","args":[401,"unrelated",true]}
+{"fn":"checkFallbackError","args":[400,"context length",true]}
+{"fn":"checkFallbackError","args":[429,"rate limit",{"$bigint":"2"}]}
+{"fn":"checkFallbackError","args":[429,"unrelated",{"$bigint":"2"}]}
+{"fn":"checkFallbackError","args":[401,"unrelated",{"$bigint":"2"}]}
+{"fn":"checkFallbackError","args":[400,"context length",{"$bigint":"2"}]}
+{"fn":"isAccountUnavailable","args":[{"$undefined":true}]}
+{"fn":"isAccountUnavailable","args":[null]}
+{"fn":"isAccountUnavailable","args":[0]}
+{"fn":"isAccountUnavailable","args":[""]}
+{"fn":"isAccountUnavailable","args":[false]}
+{"fn":"isAccountUnavailable","args":[true]}
+{"fn":"isAccountUnavailable","args":[{"$num":"NaN"}]}
+{"fn":"isAccountUnavailable","args":["x"]}
+{"fn":"isAccountUnavailable","args":["2020-01-01T00:00:00.000Z"]}
+{"fn":"isAccountUnavailable","args":["2099-01-01T00:00:00.000Z"]}
+{"fn":"isAccountUnavailable","args":["01/02/2020"]}
+{"fn":"isAccountUnavailable","args":["Jan 2 2020"]}
+{"fn":"isAccountUnavailable","args":["2 Jan 2020"]}
+{"fn":"isAccountUnavailable","args":["Jan 2, 2020"]}
+{"fn":"isAccountUnavailable","args":["January 2 2020"]}
+{"fn":"isAccountUnavailable","args":["Sept 2 2020"]}
+{"fn":"isAccountUnavailable","args":["jan 2 2020"]}
+{"fn":"isAccountUnavailable","args":["Jan. 2. 2020"]}
+{"fn":"isAccountUnavailable","args":["2. Jan 2020"]}
+{"fn":"isAccountUnavailable","args":["Jan2 2020"]}
+{"fn":"isAccountUnavailable","args":["Jan-2-2020"]}
+{"fn":"isAccountUnavailable","args":["Mon, 02 Jan 2020"]}
+{"fn":"isAccountUnavailable","args":["Monday, Jan 2 2020"]}
+{"fn":"isAccountUnavailable","args":["2020 Jan 2"]}
+{"fn":"isAccountUnavailable","args":["2020/01/02"]}
+{"fn":"isAccountUnavailable","args":["01.02.2020"]}
+{"fn":"isAccountUnavailable","args":["1-2-2020"]}
+{"fn":"isAccountUnavailable","args":["02/03/04"]}
+{"fn":"isAccountUnavailable","args":["12/31/99"]}
+{"fn":"isAccountUnavailable","args":["1/2/50"]}
+{"fn":"isAccountUnavailable","args":["Feb 15"]}
+{"fn":"isAccountUnavailable","args":["Jan 2"]}
+{"fn":"isAccountUnavailable","args":["Jan 2020"]}
+{"fn":"isAccountUnavailable","args":["Jan 32"]}
+{"fn":"isAccountUnavailable","args":["20 Jan 2"]}
+{"fn":"isAccountUnavailable","args":["XYZ Jan 2 2020"]}
+{"fn":"isAccountUnavailable","args":["Jan 2 2020 GMT"]}
+{"fn":"isAccountUnavailable","args":["Jan 2 2020 EST"]}
+{"fn":"isAccountUnavailable","args":["1/2/2020 15:04 EST"]}
+{"fn":"isAccountUnavailable","args":["Sep 2 2020 GMT"]}
+{"fn":"isAccountUnavailable","args":["Jan 2 2020 3:04 PM"]}
+{"fn":"isAccountUnavailable","args":["1/2/2020 3:04:05 PM GMT"]}
+{"fn":"isAccountUnavailable","args":["2020-1-2"]}
+{"fn":"isAccountUnavailable","args":["13/02/2020"]}
+{"fn":"isAccountUnavailable","args":["Jan 2 2020 foo"]}
+{"fn":"isAccountUnavailable","args":["3:04 PM"]}
+{"fn":"isAccountUnavailable","args":["15:04"]}
+{"fn":"isAccountUnavailable","args":["1/2/2020 25:00"]}
+{"fn":"isAccountUnavailable","args":["32/1/2020"]}
+{"fn":"isAccountUnavailable","args":["Jan 0 2020"]}
+{"fn":"isAccountUnavailable","args":["Jan 2 2020 3:04PM"]}
+{"fn":"isAccountUnavailable","args":["20/01/02"]}
+{"fn":"isAccountUnavailable","args":["0/1/2020"]}
+{"fn":"isAccountUnavailable","args":["2020-13-45"]}
+{"fn":"isAccountUnavailable","args":["not a date"]}
+{"fn":"isAccountUnavailable","args":[0.5]}
+{"fn":"isAccountUnavailable","args":[-1]}
+{"fn":"isAccountUnavailable","args":[100000000000000000000]}
+{"fn":"isAccountUnavailable","args":[8640000000000000]}
+{"fn":"isAccountUnavailable","args":[8640000000000001]}
+{"fn":"isAccountUnavailable","args":[-8640000000000000]}
+{"fn":"isAccountUnavailable","args":[{}]}
+{"fn":"isAccountUnavailable","args":[[]]}
+{"fn":"isAccountUnavailable","args":[["2020-01-01T00:00:00.000Z"]]}
+{"fn":"isAccountUnavailable","args":[{"$date":"1970-01-01T00:00:00.000Z"}]}
+{"fn":"isAccountUnavailable","args":[{"$date":"Invalid"}]}
+{"fn":"isAccountUnavailable","args":["2020-01-01"]}
+{"fn":"isAccountUnavailable","args":["2099-12-31"]}
+{"fn":"isAccountUnavailable","args":["01/02/2020"]}
+{"fn":"isAccountUnavailable","args":["Jan 2 2020"]}
+{"fn":"getEarliestRateLimitedUntil","args":[{"$undefined":true}]}
+{"fn":"getEarliestRateLimitedUntil","args":[null]}
+{"fn":"getEarliestRateLimitedUntil","args":[0]}
+{"fn":"getEarliestRateLimitedUntil","args":[""]}
+{"fn":"getEarliestRateLimitedUntil","args":["abc"]}
+{"fn":"getEarliestRateLimitedUntil","args":[{}]}
+{"fn":"getEarliestRateLimitedUntil","args":[[]]}
+{"fn":"getEarliestRateLimitedUntil","args":[[null]]}
+{"fn":"getEarliestRateLimitedUntil","args":[[{"$undefined":true}]]}
+{"fn":"getEarliestRateLimitedUntil","args":[[5]]}
+{"fn":"getEarliestRateLimitedUntil","args":[["x"]]}
+{"fn":"getEarliestRateLimitedUntil","args":[[{"id":"a"}]]}
+{"fn":"getEarliestRateLimitedUntil","args":[[{"id":"a","rateLimitedUntil":null}]]}
+{"fn":"getEarliestRateLimitedUntil","args":[[{"id":"a","rateLimitedUntil":""}]]}
+{"fn":"getEarliestRateLimitedUntil","args":[[{"id":"a","rateLimitedUntil":0}]]}
+{"fn":"getEarliestRateLimitedUntil","args":[[{"id":"a","rateLimitedUntil":false}]]}
+{"fn":"getEarliestRateLimitedUntil","args":[[{"id":"a","rateLimitedUntil":"2020-01-01T00:00:00.000Z"}]]}
+{"fn":"getEarliestRateLimitedUntil","args":[[{"id":"a","rateLimitedUntil":"bad"},{"id":"a","rateLimitedUntil":"2020-01-01T00:00:00.000Z"}]]}
+{"fn":"getEarliestRateLimitedUntil","args":[[{"id":"a","rateLimitedUntil":{"$num":"NaN"}},{"id":"a","rateLimitedUntil":"2020-01-01T00:00:00.000Z"}]]}
+{"fn":"getEarliestRateLimitedUntil","args":[[{"id":"a","rateLimitedUntil":{}},{"id":"a","rateLimitedUntil":"2020-01-01T00:00:00.000Z"}]]}
+{"fn":"getEarliestRateLimitedUntil","args":[[{"id":"a","rateLimitedUntil":["2020-01-01T00:00:00.000Z"]},{"id":"a","rateLimitedUntil":"2020-01-01T00:00:00.000Z"}]]}
+{"fn":"getEarliestRateLimitedUntil","args":[[{"id":"a","rateLimitedUntil":{"$date":"Invalid"}}]]}
+{"fn":"getEarliestRateLimitedUntil","args":["ab"]}
+{"fn":"getEarliestRateLimitedUntil","args":[{"$set":[{"id":"a","rateLimitedUntil":"2020-01-01T00:00:00.000Z"}]}]}
+{"fn":"getEarliestRateLimitedUntil","args":[{"$map":[[1,{"id":"a","rateLimitedUntil":"2020-01-01T00:00:00.000Z"}]]}]}
+{"fn":"getEarliestRateLimitedUntil","args":[{"$bytes":[65]}]}
+{"fn":"formatRetryAfter","args":[{"$undefined":true}]}
+{"fn":"formatRetryAfter","args":[null]}
+{"fn":"formatRetryAfter","args":[""]}
+{"fn":"formatRetryAfter","args":[0]}
+{"fn":"formatRetryAfter","args":[false]}
+{"fn":"formatRetryAfter","args":[{"$num":"NaN"}]}
+{"fn":"formatRetryAfter","args":["x"]}
+{"fn":"formatRetryAfter","args":["bad date"]}
+{"fn":"formatRetryAfter","args":["2020-01-01T00:00:00.000Z"]}
+{"fn":"formatRetryAfter","args":["01/02/2020"]}
+{"fn":"formatRetryAfter","args":["Jan 2 2020"]}
+{"fn":"formatRetryAfter","args":["2 Jan 2020"]}
+{"fn":"formatRetryAfter","args":["Jan 2, 2020"]}
+{"fn":"formatRetryAfter","args":["January 2 2020"]}
+{"fn":"formatRetryAfter","args":["Sept 2 2020"]}
+{"fn":"formatRetryAfter","args":["jan 2 2020"]}
+{"fn":"formatRetryAfter","args":["Jan. 2. 2020"]}
+{"fn":"formatRetryAfter","args":["2. Jan 2020"]}
+{"fn":"formatRetryAfter","args":["Jan2 2020"]}
+{"fn":"formatRetryAfter","args":["Jan-2-2020"]}
+{"fn":"formatRetryAfter","args":["Mon, 02 Jan 2020"]}
+{"fn":"formatRetryAfter","args":["Monday, Jan 2 2020"]}
+{"fn":"formatRetryAfter","args":["2020 Jan 2"]}
+{"fn":"formatRetryAfter","args":["2020/01/02"]}
+{"fn":"formatRetryAfter","args":["01.02.2020"]}
+{"fn":"formatRetryAfter","args":["1-2-2020"]}
+{"fn":"formatRetryAfter","args":["02/03/04"]}
+{"fn":"formatRetryAfter","args":["12/31/99"]}
+{"fn":"formatRetryAfter","args":["1/2/50"]}
+{"fn":"formatRetryAfter","args":["Feb 15"]}
+{"fn":"formatRetryAfter","args":["Jan 2"]}
+{"fn":"formatRetryAfter","args":["Jan 2020"]}
+{"fn":"formatRetryAfter","args":["20 Jan 2"]}
+{"fn":"formatRetryAfter","args":["XYZ Jan 2 2020"]}
+{"fn":"formatRetryAfter","args":["Jan 2 2020 GMT"]}
+{"fn":"formatRetryAfter","args":["Jan 2 2020 EST"]}
+{"fn":"formatRetryAfter","args":["1/2/2020 15:04 EST"]}
+{"fn":"formatRetryAfter","args":["Sep 2 2020 GMT"]}
+{"fn":"formatRetryAfter","args":["Jan 2 2020 3:04 PM"]}
+{"fn":"formatRetryAfter","args":["1/2/2020 3:04:05 PM GMT"]}
+{"fn":"formatRetryAfter","args":["2020-1-2"]}
+{"fn":"formatRetryAfter","args":["13/02/2020"]}
+{"fn":"formatRetryAfter","args":["Jan 2 2020 foo"]}
+{"fn":"formatRetryAfter","args":["3:04 PM"]}
+{"fn":"formatRetryAfter","args":["15:04"]}
+{"fn":"formatRetryAfter","args":["1/2/2020 25:00"]}
+{"fn":"formatRetryAfter","args":["32/1/2020"]}
+{"fn":"formatRetryAfter","args":["Jan 0 2020"]}
+{"fn":"formatRetryAfter","args":["Jan 2 2020 3:04PM"]}
+{"fn":"formatRetryAfter","args":["20/01/02"]}
+{"fn":"formatRetryAfter","args":["0/1/2020"]}
+{"fn":"formatRetryAfter","args":["2020-13-45"]}
+{"fn":"formatRetryAfter","args":["not a date"]}
+{"fn":"formatRetryAfter","args":[0.5]}
+{"fn":"formatRetryAfter","args":[-1]}
+{"fn":"formatRetryAfter","args":[{}]}
+{"fn":"formatRetryAfter","args":[[]]}
+{"fn":"formatRetryAfter","args":[["2020-01-01T00:00:00.000Z"]]}
+{"fn":"formatRetryAfter","args":[{"$date":"Invalid"}]}
+{"fn":"formatRetryAfter","args":["2020-01-01"]}
+{"fn":"formatRetryAfter","args":["01/02/2020"]}
+{"fn":"formatRetryAfter","args":["Jan 2 2020"]}
+{"fn":"formatRetryAfter","args":["Infinity"]}
+{"fn":"formatRetryAfter","args":["-Infinity"]}
+{"fn":"getModelLockKey","args":[{"$undefined":true}]}
+{"fn":"getModelLockKey","args":[null]}
+{"fn":"getModelLockKey","args":[""]}
+{"fn":"getModelLockKey","args":[0]}
+{"fn":"getModelLockKey","args":[false]}
+{"fn":"getModelLockKey","args":["gpt-4"]}
+{"fn":"getModelLockKey","args":["model with space"]}
+{"fn":"getModelLockKey","args":["line\nbreak"]}
+{"fn":"getModelLockKey","args":["tab\there"]}
+{"fn":"getModelLockKey","args":[5]}
+{"fn":"getModelLockKey","args":[true]}
+{"fn":"getModelLockKey","args":[{}]}
+{"fn":"getModelLockKey","args":[[]]}
+{"fn":"getModelLockKey","args":[[1]]}
+{"fn":"getModelLockKey","args":["modelLock_x"]}
+{"fn":"getModelLockKey","args":["__proto__"]}
+{"fn":"getModelLockKey","args":["constructor"]}
+{"fn":"getModelLockKey","args":[{"$num":"NaN"}]}
+{"fn":"getModelLockKey","args":["Infinity"]}
+{"fn":"getModelLockKey","args":[{"$num":"-0"}]}
+{"fn":"isModelLockActive","args":[{"$undefined":true},"x"]}
+{"fn":"isModelLockActive","args":[null,"x"]}
+{"fn":"isModelLockActive","args":[5,"x"]}
+{"fn":"isModelLockActive","args":["str","x"]}
+{"fn":"isModelLockActive","args":[[],"x"]}
+{"fn":"isModelLockActive","args":[{},"x"]}
+{"fn":"isModelLockActive","args":[{},null]}
+{"fn":"isModelLockActive","args":[{},{"$undefined":true}]}
+{"fn":"isModelLockActive","args":[{},""]}
+{"fn":"isModelLockActive","args":[{"modelLock_x":"2099-01-01T00:00:00.000Z"},"x"]}
+{"fn":"isModelLockActive","args":[{"modelLock_x":"2020-01-01T00:00:00.000Z"},"x"]}
+{"fn":"isModelLockActive","args":[{"modelLock___all":"2099-01-01T00:00:00.000Z"},"x"]}
+{"fn":"isModelLockActive","args":[{"modelLock___all":"2020-01-01T00:00:00.000Z"},null]}
+{"fn":"isModelLockActive","args":[{"modelLock_x":"2099-01-01T00:00:00.000Z","modelLock___all":"2020-01-01T00:00:00.000Z"},"x"]}
+{"fn":"isModelLockActive","args":[{"modelLock_x":"2020-01-01T00:00:00.000Z","modelLock___all":"2099-01-01T00:00:00.000Z"},"x"]}
+{"fn":"isModelLockActive","args":[{"modelLock_x":"bad","modelLock___all":"2099-01-01T00:00:00.000Z"},"x"]}
+{"fn":"isModelLockActive","args":[{"modelLock_x":0,"modelLock___all":"2099-01-01T00:00:00.000Z"},"x"]}
+{"fn":"isModelLockActive","args":[{"modelLock_x":"2099-01-01T00:00:00.000Z"},""]}
+{"fn":"isModelLockActive","args":[{"modelLock_x":"2099-01-01T00:00:00.000Z"},5]}
+{"fn":"isModelLockActive","args":[{"modelLock_x":{"$date":"1970-01-01T00:00:00.000Z"}},"x"]}
+{"fn":"isModelLockActive","args":[{"other":"2099-01-01T00:00:00.000Z"},"x"]}
+{"fn":"getEarliestModelLockUntil","args":[{"$undefined":true}]}
+{"fn":"getEarliestModelLockUntil","args":[null]}
+{"fn":"getEarliestModelLockUntil","args":[0]}
+{"fn":"getEarliestModelLockUntil","args":[""]}
+{"fn":"getEarliestModelLockUntil","args":[false]}
+{"fn":"getEarliestModelLockUntil","args":[{}]}
+{"fn":"getEarliestModelLockUntil","args":[[]]}
+{"fn":"getEarliestModelLockUntil","args":["str"]}
+{"fn":"getEarliestModelLockUntil","args":[5]}
+{"fn":"getEarliestModelLockUntil","args":[{}]}
+{"fn":"getEarliestModelLockUntil","args":[{"modelLock_a":"2020-01-01T00:00:00.000Z"}]}
+{"fn":"getEarliestModelLockUntil","args":[{"modelLock_a":"bad","modelLock_b":"2020-01-01T00:00:00.000Z"}]}
+{"fn":"getEarliestModelLockUntil","args":[{"modelLock_a":0,"other":"2099-01-01T00:00:00.000Z","modelLock_":"2020-01-01T00:00:00.000Z"}]}
+{"fn":"getEarliestModelLockUntil","args":[{"ModelLock_x":"2099-01-01T00:00:00.000Z"}]}
+{"fn":"buildClearModelLocksUpdate","args":[{"$undefined":true}]}
+{"fn":"buildClearModelLocksUpdate","args":[null]}
+{"fn":"buildClearModelLocksUpdate","args":[{}]}
+{"fn":"buildClearModelLocksUpdate","args":[[]]}
+{"fn":"buildClearModelLocksUpdate","args":["str"]}
+{"fn":"buildClearModelLocksUpdate","args":[5]}
+{"fn":"buildClearModelLocksUpdate","args":[true]}
+{"fn":"buildClearModelLocksUpdate","args":[{"modelLock_a":1,"modelLock_b":2,"other":3}]}
+{"fn":"buildClearModelLocksUpdate","args":[{"modelLock_":1,"modelLockx":2}]}
+{"fn":"buildClearModelLocksUpdate","args":[{"x":1}]}
+{"fn":"filterAvailableAccounts","args":[{"$undefined":true},null]}
+{"fn":"filterAvailableAccounts","args":[null,null]}
+{"fn":"filterAvailableAccounts","args":[5,null]}
+{"fn":"filterAvailableAccounts","args":["str",null]}
+{"fn":"filterAvailableAccounts","args":[{},null]}
+{"fn":"filterAvailableAccounts","args":[[],null]}
+{"fn":"filterAvailableAccounts","args":[[{"id":"a"}],null]}
+{"fn":"filterAvailableAccounts","args":[[{"id":"a"},{"id":"b","rateLimitedUntil":"2099-01-01T00:00:00.000Z"},{"id":"c","rateLimitedUntil":"2020-01-01T00:00:00.000Z"}],null]}
+{"fn":"filterAvailableAccounts","args":[[{"id":"a"},{"id":"b","rateLimitedUntil":"2099-01-01T00:00:00.000Z"},{"id":"c","rateLimitedUntil":"2020-01-01T00:00:00.000Z"}],"b"]}
+{"fn":"filterAvailableAccounts","args":[[{"id":"a"},{"id":"b","rateLimitedUntil":"2099-01-01T00:00:00.000Z"}],"a"]}
+{"fn":"filterAvailableAccounts","args":[[{"id":"a"},{"id":"a","rateLimitedUntil":"2099-01-01T00:00:00.000Z"}],"a"]}
+{"fn":"filterAvailableAccounts","args":[[{"rateLimitedUntil":"2099-01-01T00:00:00.000Z"},{"rateLimitedUntil":"2020-01-01T00:00:00.000Z"}],null]}
+{"fn":"filterAvailableAccounts","args":[[{"id":"a","rateLimitedUntil":"bad"},{"id":"b","rateLimitedUntil":"2099-01-01T00:00:00.000Z"}],null]}
+{"fn":"filterAvailableAccounts","args":[[{"id":"a","rateLimitedUntil":{"$num":"NaN"}},{"id":"b","rateLimitedUntil":"2099-01-01T00:00:00.000Z"}],null]}
+{"fn":"filterAvailableAccounts","args":[[{"id":"a","rateLimitedUntil":{"$date":"1970-01-01T00:00:00.000Z"}}],null]}
+{"fn":"filterAvailableAccounts","args":[[5,"x",null,{"id":"a","rateLimitedUntil":"2099-01-01T00:00:00.000Z"}],null]}
+{"fn":"filterAvailableAccounts","args":[[{"id":"a"},{"id":"b"}],5]}
+{"fn":"filterAvailableAccounts","args":[[{"id":"a"},{"id":"b"}],"a"]}
+{"fn":"filterAvailableAccounts","args":[[{"id":5},{"id":"b"}],5]}
+{"fn":"filterAvailableAccounts","args":[[{"id":5},{"id":"b"}],"5"]}
+{"fn":"resetAccountState","args":[{"$undefined":true}]}
+{"fn":"resetAccountState","args":[null]}
+{"fn":"resetAccountState","args":[0]}
+{"fn":"resetAccountState","args":[""]}
+{"fn":"resetAccountState","args":[false]}
+{"fn":"resetAccountState","args":["str"]}
+{"fn":"resetAccountState","args":[5]}
+{"fn":"resetAccountState","args":[[]]}
+{"fn":"resetAccountState","args":[{}]}
+{"fn":"resetAccountState","args":[{"id":"a"}]}
+{"fn":"resetAccountState","args":[{"rateLimitedUntil":"2099-01-01T00:00:00.000Z","backoffLevel":3,"lastError":{"x":1},"status":"error","extra":1}]}
+{"fn":"resetAccountState","args":[{"backoffLevel":0}]}
+{"fn":"resetAccountState","args":[{"rateLimitedUntil":null}]}
+{"fn":"applyErrorState","args":[{"$undefined":true},500,"x"]}
+{"fn":"applyErrorState","args":[null,500,"x"]}
+{"fn":"applyErrorState","args":[0,500,"x"]}
+{"fn":"applyErrorState","args":["",500,"x"]}
+{"fn":"applyErrorState","args":[false,500,"x"]}
