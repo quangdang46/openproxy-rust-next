@@ -1,35 +1,26 @@
 // Pure DeepSeek stream content/citation formatting.
+// Ported to the `deepseek-stream-format-rs` native crate.
+
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+const native = require("../../../../../rust/deepseek-stream-format/index.cjs");
 
 export function isThinkingModel(model) {
-  const m = model.toLowerCase();
-  return m.includes("think") || m.includes("r1") || m.includes("reason");
+  return native.isThinkingModel(model);
 }
 
 export function isSearchModel(model) {
-  const m = model.toLowerCase();
-  return m.includes("search") || m.includes("fold");
+  return native.isSearchModel(model);
 }
 
 export function cleanDeepSeekToken(text) {
-  return text.replace(/FINISHED/g, "").replace(/^(SEARCH|WEB_SEARCH|SEARCHING)\s*/i, "");
+  return native.cleanDeepSeekToken(text);
 }
 
 export function formatStreamContent(raw, model) {
-  let text = cleanDeepSeekToken(raw);
-  if (!isSearchModel(model)) return text;
-  if (model.toLowerCase().includes("search-silent")) {
-    return text.replace(/\[citation:(\d+)\]/g, "");
-  }
-  return text.replace(/\[citation:(\d+)\]/g, "[$1]");
+  return native.formatStreamContent(raw, model);
 }
 
 export function appendSearchCitations(searchResults, model) {
-  if (searchResults.length === 0 || model.toLowerCase().includes("search-silent")) {
-    return "";
-  }
-  return searchResults
-    .filter((r) => r.cite_index)
-    .sort((a, b) => (a.cite_index || 0) - (b.cite_index || 0))
-    .map((r) => `[${r.cite_index}]: [${r.title}](${r.url})`)
-    .join("\n");
+  return native.appendSearchCitations(searchResults, model);
 }

@@ -1,0 +1,1387 @@
+{"fn":"isThinkingModel","args":["deepseek-chat"],"ok":false}
+{"fn":"isSearchModel","args":["deepseek-chat"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["deepseek-chat"],"ok":"deepseek-chat"}
+{"fn":"isThinkingModel","args":["deepseek-reasoner"],"ok":true}
+{"fn":"isSearchModel","args":["deepseek-reasoner"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["deepseek-reasoner"],"ok":"deepseek-reasoner"}
+{"fn":"isThinkingModel","args":["deepseek-r1"],"ok":true}
+{"fn":"isSearchModel","args":["deepseek-r1"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["deepseek-r1"],"ok":"deepseek-r1"}
+{"fn":"isThinkingModel","args":["R1-FAST"],"ok":true}
+{"fn":"isSearchModel","args":["R1-FAST"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["R1-FAST"],"ok":"R1-FAST"}
+{"fn":"isThinkingModel","args":["ThinkModel"],"ok":true}
+{"fn":"isSearchModel","args":["ThinkModel"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["ThinkModel"],"ok":"ThinkModel"}
+{"fn":"isThinkingModel","args":["my-think-x"],"ok":true}
+{"fn":"isSearchModel","args":["my-think-x"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["my-think-x"],"ok":"my-think-x"}
+{"fn":"isThinkingModel","args":["reasoning-pro"],"ok":true}
+{"fn":"isSearchModel","args":["reasoning-pro"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["reasoning-pro"],"ok":"reasoning-pro"}
+{"fn":"isThinkingModel","args":["REASON"],"ok":true}
+{"fn":"isSearchModel","args":["REASON"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["REASON"],"ok":"REASON"}
+{"fn":"isThinkingModel","args":["search"],"ok":false}
+{"fn":"isSearchModel","args":["search"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["search"],"ok":""}
+{"fn":"isThinkingModel","args":["web-search"],"ok":false}
+{"fn":"isSearchModel","args":["web-search"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["web-search"],"ok":"web-search"}
+{"fn":"isThinkingModel","args":["SEARCH-silent"],"ok":false}
+{"fn":"isSearchModel","args":["SEARCH-silent"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["SEARCH-silent"],"ok":"-silent"}
+{"fn":"isThinkingModel","args":["search-silent"],"ok":false}
+{"fn":"isSearchModel","args":["search-silent"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["search-silent"],"ok":"-silent"}
+{"fn":"isThinkingModel","args":["Search-Silent"],"ok":false}
+{"fn":"isSearchModel","args":["Search-Silent"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["Search-Silent"],"ok":"-Silent"}
+{"fn":"isThinkingModel","args":["fold"],"ok":false}
+{"fn":"isSearchModel","args":["fold"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["fold"],"ok":"fold"}
+{"fn":"isThinkingModel","args":["unfold"],"ok":false}
+{"fn":"isSearchModel","args":["unfold"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["unfold"],"ok":"unfold"}
+{"fn":"isThinkingModel","args":["folder"],"ok":false}
+{"fn":"isSearchModel","args":["folder"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["folder"],"ok":"folder"}
+{"fn":"isThinkingModel","args":["searchfold"],"ok":false}
+{"fn":"isSearchModel","args":["searchfold"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["searchfold"],"ok":"fold"}
+{"fn":"isThinkingModel","args":[""],"ok":false}
+{"fn":"isSearchModel","args":[""],"ok":false}
+{"fn":"cleanDeepSeekToken","args":[""],"ok":""}
+{"fn":"isThinkingModel","args":["x"],"ok":false}
+{"fn":"isSearchModel","args":["x"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["x"],"ok":"x"}
+{"fn":"isThinkingModel","args":["r"],"ok":false}
+{"fn":"isSearchModel","args":["r"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["r"],"ok":"r"}
+{"fn":"isThinkingModel","args":["r10"],"ok":true}
+{"fn":"isSearchModel","args":["r10"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["r10"],"ok":"r10"}
+{"fn":"isThinkingModel","args":["1r"],"ok":false}
+{"fn":"isSearchModel","args":["1r"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["1r"],"ok":"1r"}
+{"fn":"isThinkingModel","args":["thi"],"ok":false}
+{"fn":"isSearchModel","args":["thi"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["thi"],"ok":"thi"}
+{"fn":"isThinkingModel","args":["rea"],"ok":false}
+{"fn":"isSearchModel","args":["rea"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["rea"],"ok":"rea"}
+{"fn":"isThinkingModel","args":["sea"],"ok":false}
+{"fn":"isSearchModel","args":["sea"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["sea"],"ok":"sea"}
+{"fn":"isThinkingModel","args":["folded"],"ok":false}
+{"fn":"isSearchModel","args":["folded"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["folded"],"ok":"folded"}
+{"fn":"isThinkingModel","args":["FOLD"],"ok":false}
+{"fn":"isSearchModel","args":["FOLD"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["FOLD"],"ok":"FOLD"}
+{"fn":"isThinkingModel","args":["THINK"],"ok":true}
+{"fn":"isSearchModel","args":["THINK"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["THINK"],"ok":"THINK"}
+{"fn":"isThinkingModel","args":["Reason"],"ok":true}
+{"fn":"isSearchModel","args":["Reason"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["Reason"],"ok":"Reason"}
+{"fn":"isThinkingModel","args":["SEARCH"],"ok":false}
+{"fn":"isSearchModel","args":["SEARCH"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["SEARCH"],"ok":""}
+{"fn":"isThinkingModel","args":["silent-search"],"ok":false}
+{"fn":"isSearchModel","args":["silent-search"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["silent-search"],"ok":"silent-search"}
+{"fn":"isThinkingModel","args":["research"],"ok":false}
+{"fn":"isSearchModel","args":["research"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["research"],"ok":"research"}
+{"fn":"isThinkingModel","args":["folding"],"ok":false}
+{"fn":"isSearchModel","args":["folding"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["folding"],"ok":"folding"}
+{"fn":"isThinkingModel","args":[{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"isSearchModel","args":[{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"cleanDeepSeekToken","args":[{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'replace')"}
+{"fn":"isThinkingModel","args":[null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"isSearchModel","args":[null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"cleanDeepSeekToken","args":[null],"error":"Cannot read properties of null (reading 'replace')"}
+{"fn":"isThinkingModel","args":[true],"error":"model.toLowerCase is not a function"}
+{"fn":"isSearchModel","args":[true],"error":"model.toLowerCase is not a function"}
+{"fn":"cleanDeepSeekToken","args":[true],"error":"text.replace is not a function"}
+{"fn":"isThinkingModel","args":[false],"error":"model.toLowerCase is not a function"}
+{"fn":"isSearchModel","args":[false],"error":"model.toLowerCase is not a function"}
+{"fn":"cleanDeepSeekToken","args":[false],"error":"text.replace is not a function"}
+{"fn":"isThinkingModel","args":[0],"error":"model.toLowerCase is not a function"}
+{"fn":"isSearchModel","args":[0],"error":"model.toLowerCase is not a function"}
+{"fn":"cleanDeepSeekToken","args":[0],"error":"text.replace is not a function"}
+{"fn":"isThinkingModel","args":[1.5],"error":"model.toLowerCase is not a function"}
+{"fn":"isSearchModel","args":[1.5],"error":"model.toLowerCase is not a function"}
+{"fn":"cleanDeepSeekToken","args":[1.5],"error":"text.replace is not a function"}
+{"fn":"isThinkingModel","args":[{}],"error":"model.toLowerCase is not a function"}
+{"fn":"isSearchModel","args":[{}],"error":"model.toLowerCase is not a function"}
+{"fn":"cleanDeepSeekToken","args":[{}],"error":"text.replace is not a function"}
+{"fn":"isThinkingModel","args":[[]],"error":"model.toLowerCase is not a function"}
+{"fn":"isSearchModel","args":[[]],"error":"model.toLowerCase is not a function"}
+{"fn":"cleanDeepSeekToken","args":[[]],"error":"text.replace is not a function"}
+{"fn":"isThinkingModel","args":[[1]],"error":"model.toLowerCase is not a function"}
+{"fn":"isSearchModel","args":[[1]],"error":"model.toLowerCase is not a function"}
+{"fn":"cleanDeepSeekToken","args":[[1]],"error":"text.replace is not a function"}
+{"fn":"isThinkingModel","args":[{"toLowerCase":{"$undefined":true}}],"error":"model.toLowerCase is not a function"}
+{"fn":"isSearchModel","args":[{"toLowerCase":{"$undefined":true}}],"error":"model.toLowerCase is not a function"}
+{"fn":"cleanDeepSeekToken","args":[{"toLowerCase":{"$undefined":true}}],"error":"text.replace is not a function"}
+{"fn":"isThinkingModel","args":["thinké"],"ok":true}
+{"fn":"isSearchModel","args":["thinké"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["thinké"],"ok":"thinké"}
+{"fn":"isThinkingModel","args":["ré1"],"ok":false}
+{"fn":"isSearchModel","args":["ré1"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["ré1"],"ok":"ré1"}
+{"fn":"isThinkingModel","args":["SEARCH "],"ok":false}
+{"fn":"isSearchModel","args":["SEARCH "],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["SEARCH "],"ok":""}
+{"fn":"isThinkingModel","args":[" search "],"ok":false}
+{"fn":"isSearchModel","args":[" search "],"ok":true}
+{"fn":"cleanDeepSeekToken","args":[" search "],"ok":" search "}
+{"fn":"isThinkingModel","args":["SEARCHING"],"ok":false}
+{"fn":"isSearchModel","args":["SEARCHING"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["SEARCHING"],"ok":"ING"}
+{"fn":"isThinkingModel","args":["web_search"],"ok":false}
+{"fn":"isSearchModel","args":["web_search"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["web_search"],"ok":""}
+{"fn":"isThinkingModel","args":["SEARCHINGING"],"ok":false}
+{"fn":"isSearchModel","args":["SEARCHINGING"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["SEARCHINGING"],"ok":"INGING"}
+{"fn":"isThinkingModel","args":["websearch"],"ok":false}
+{"fn":"isSearchModel","args":["websearch"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["websearch"],"ok":"websearch"}
+{"fn":"isThinkingModel","args":["researchfold"],"ok":false}
+{"fn":"isSearchModel","args":["researchfold"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["researchfold"],"ok":"researchfold"}
+{"fn":"isThinkingModel","args":[""],"ok":false}
+{"fn":"isSearchModel","args":[""],"ok":false}
+{"fn":"cleanDeepSeekToken","args":[""],"ok":""}
+{"fn":"isThinkingModel","args":["hello"],"ok":false}
+{"fn":"isSearchModel","args":["hello"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["hello"],"ok":"hello"}
+{"fn":"isThinkingModel","args":["FINISHED"],"ok":false}
+{"fn":"isSearchModel","args":["FINISHED"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["FINISHED"],"ok":""}
+{"fn":"isThinkingModel","args":["FINISHEDFINISHED"],"ok":false}
+{"fn":"isSearchModel","args":["FINISHEDFINISHED"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["FINISHEDFINISHED"],"ok":""}
+{"fn":"isThinkingModel","args":["xFINISHEDy"],"ok":false}
+{"fn":"isSearchModel","args":["xFINISHEDy"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["xFINISHEDy"],"ok":"xy"}
+{"fn":"isThinkingModel","args":["finished"],"ok":false}
+{"fn":"isSearchModel","args":["finished"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["finished"],"ok":"finished"}
+{"fn":"isThinkingModel","args":["Finished"],"ok":false}
+{"fn":"isSearchModel","args":["Finished"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["Finished"],"ok":"Finished"}
+{"fn":"isThinkingModel","args":["SEARCH results"],"ok":false}
+{"fn":"isSearchModel","args":["SEARCH results"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["SEARCH results"],"ok":"results"}
+{"fn":"isThinkingModel","args":["searching now"],"ok":false}
+{"fn":"isSearchModel","args":["searching now"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["searching now"],"ok":"ing now"}
+{"fn":"isThinkingModel","args":["WEB_SEARCH x"],"ok":false}
+{"fn":"isSearchModel","args":["WEB_SEARCH x"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["WEB_SEARCH x"],"ok":"x"}
+{"fn":"isThinkingModel","args":["web_search y"],"ok":false}
+{"fn":"isSearchModel","args":["web_search y"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["web_search y"],"ok":"y"}
+{"fn":"isThinkingModel","args":["SEARCHING z"],"ok":false}
+{"fn":"isSearchModel","args":["SEARCHING z"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["SEARCHING z"],"ok":"ING z"}
+{"fn":"isThinkingModel","args":["SEARCHING"],"ok":false}
+{"fn":"isSearchModel","args":["SEARCHING"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["SEARCHING"],"ok":"ING"}
+{"fn":"isThinkingModel","args":["search"],"ok":false}
+{"fn":"isSearchModel","args":["search"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["search"],"ok":""}
+{"fn":"isThinkingModel","args":["SEARCH"],"ok":false}
+{"fn":"isSearchModel","args":["SEARCH"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["SEARCH"],"ok":""}
+{"fn":"isThinkingModel","args":[" SeArCh foo"],"ok":false}
+{"fn":"isSearchModel","args":[" SeArCh foo"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":[" SeArCh foo"],"ok":" SeArCh foo"}
+{"fn":"isThinkingModel","args":["WEB_SEARCHING"],"ok":false}
+{"fn":"isSearchModel","args":["WEB_SEARCHING"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["WEB_SEARCHING"],"ok":"ING"}
+{"fn":"isThinkingModel","args":["prefix SEARCH mid"],"ok":false}
+{"fn":"isSearchModel","args":["prefix SEARCH mid"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["prefix SEARCH mid"],"ok":"prefix SEARCH mid"}
+{"fn":"isThinkingModel","args":["FINISHED SEARCH done"],"ok":false}
+{"fn":"isSearchModel","args":["FINISHED SEARCH done"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["FINISHED SEARCH done"],"ok":" SEARCH done"}
+{"fn":"isThinkingModel","args":["SEARCH FINISHED"],"ok":false}
+{"fn":"isSearchModel","args":["SEARCH FINISHED"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["SEARCH FINISHED"],"ok":""}
+{"fn":"isThinkingModel","args":["FINISHEDWEB_SEARCH x"],"ok":false}
+{"fn":"isSearchModel","args":["FINISHEDWEB_SEARCH x"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["FINISHEDWEB_SEARCH x"],"ok":"x"}
+{"fn":"isThinkingModel","args":["a [citation:1] b"],"ok":false}
+{"fn":"isSearchModel","args":["a [citation:1] b"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["a [citation:1] b"],"ok":"a [citation:1] b"}
+{"fn":"isThinkingModel","args":["[citation:12]"],"ok":false}
+{"fn":"isSearchModel","args":["[citation:12]"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["[citation:12]"],"ok":"[citation:12]"}
+{"fn":"isThinkingModel","args":["[citation:0]"],"ok":false}
+{"fn":"isSearchModel","args":["[citation:0]"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["[citation:0]"],"ok":"[citation:0]"}
+{"fn":"isThinkingModel","args":["[citation:999]"],"ok":false}
+{"fn":"isSearchModel","args":["[citation:999]"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["[citation:999]"],"ok":"[citation:999]"}
+{"fn":"isThinkingModel","args":["x[citation:3]y[citation:4]z"],"ok":false}
+{"fn":"isSearchModel","args":["x[citation:3]y[citation:4]z"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["x[citation:3]y[citation:4]z"],"ok":"x[citation:3]y[citation:4]z"}
+{"fn":"isThinkingModel","args":["[citation:]"],"ok":false}
+{"fn":"isSearchModel","args":["[citation:]"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["[citation:]"],"ok":"[citation:]"}
+{"fn":"isThinkingModel","args":["[citation:abc]"],"ok":false}
+{"fn":"isSearchModel","args":["[citation:abc]"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["[citation:abc]"],"ok":"[citation:abc]"}
+{"fn":"isThinkingModel","args":["[citation:1"],"ok":false}
+{"fn":"isSearchModel","args":["[citation:1"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["[citation:1"],"ok":"[citation:1"}
+{"fn":"isThinkingModel","args":["[CITATION:1]"],"ok":false}
+{"fn":"isSearchModel","args":["[CITATION:1]"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["[CITATION:1]"],"ok":"[CITATION:1]"}
+{"fn":"isThinkingModel","args":["[citation:١٢]"],"ok":false}
+{"fn":"isSearchModel","args":["[citation:١٢]"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["[citation:١٢]"],"ok":"[citation:١٢]"}
+{"fn":"isThinkingModel","args":["pre [citation:007] post"],"ok":false}
+{"fn":"isSearchModel","args":["pre [citation:007] post"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["pre [citation:007] post"],"ok":"pre [citation:007] post"}
+{"fn":"isThinkingModel","args":["FINISHED [citation:5] tail"],"ok":false}
+{"fn":"isSearchModel","args":["FINISHED [citation:5] tail"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["FINISHED [citation:5] tail"],"ok":" [citation:5] tail"}
+{"fn":"isThinkingModel","args":["SEARCH [citation:2] answer"],"ok":false}
+{"fn":"isSearchModel","args":["SEARCH [citation:2] answer"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["SEARCH [citation:2] answer"],"ok":"[citation:2] answer"}
+{"fn":"isThinkingModel","args":["line1\nFINISHED\nline2"],"ok":false}
+{"fn":"isSearchModel","args":["line1\nFINISHED\nline2"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["line1\nFINISHED\nline2"],"ok":"line1\n\nline2"}
+{"fn":"isThinkingModel","args":["\tSEARCH\there"],"ok":false}
+{"fn":"isSearchModel","args":["\tSEARCH\there"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["\tSEARCH\there"],"ok":"\tSEARCH\there"}
+{"fn":"isThinkingModel","args":["  WEB_SEARCH  spaced  "],"ok":false}
+{"fn":"isSearchModel","args":["  WEB_SEARCH  spaced  "],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["  WEB_SEARCH  spaced  "],"ok":"  WEB_SEARCH  spaced  "}
+{"fn":"isThinkingModel","args":[{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"isSearchModel","args":[{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"cleanDeepSeekToken","args":[{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'replace')"}
+{"fn":"isThinkingModel","args":[null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"isSearchModel","args":[null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"cleanDeepSeekToken","args":[null],"error":"Cannot read properties of null (reading 'replace')"}
+{"fn":"isThinkingModel","args":[true],"error":"model.toLowerCase is not a function"}
+{"fn":"isSearchModel","args":[true],"error":"model.toLowerCase is not a function"}
+{"fn":"cleanDeepSeekToken","args":[true],"error":"text.replace is not a function"}
+{"fn":"isThinkingModel","args":[5],"error":"model.toLowerCase is not a function"}
+{"fn":"isSearchModel","args":[5],"error":"model.toLowerCase is not a function"}
+{"fn":"cleanDeepSeekToken","args":[5],"error":"text.replace is not a function"}
+{"fn":"isThinkingModel","args":[{}],"error":"model.toLowerCase is not a function"}
+{"fn":"isSearchModel","args":[{}],"error":"model.toLowerCase is not a function"}
+{"fn":"cleanDeepSeekToken","args":[{}],"error":"text.replace is not a function"}
+{"fn":"isThinkingModel","args":[[]],"error":"model.toLowerCase is not a function"}
+{"fn":"isSearchModel","args":[[]],"error":"model.toLowerCase is not a function"}
+{"fn":"cleanDeepSeekToken","args":[[]],"error":"text.replace is not a function"}
+{"fn":"isThinkingModel","args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],"ok":false}
+{"fn":"isSearchModel","args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],"ok":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+{"fn":"isThinkingModel","args":["FINISHEDSEARCH"],"ok":false}
+{"fn":"isSearchModel","args":["FINISHEDSEARCH"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["FINISHEDSEARCH"],"ok":""}
+{"fn":"isThinkingModel","args":["FINISHED SEARCHING x"],"ok":false}
+{"fn":"isSearchModel","args":["FINISHED SEARCHING x"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["FINISHED SEARCHING x"],"ok":" SEARCHING x"}
+{"fn":"isThinkingModel","args":["SEARCHSEARCH y"],"ok":false}
+{"fn":"isSearchModel","args":["SEARCHSEARCH y"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["SEARCHSEARCH y"],"ok":"SEARCH y"}
+{"fn":"formatStreamContent","args":["","search"],"ok":""}
+{"fn":"formatStreamContent","args":["","search-silent"],"ok":""}
+{"fn":"formatStreamContent","args":["","SEARCH-SILENT"],"ok":""}
+{"fn":"formatStreamContent","args":["","deepseek-chat"],"ok":""}
+{"fn":"formatStreamContent","args":["","foldx"],"ok":""}
+{"fn":"formatStreamContent","args":["","m"],"ok":""}
+{"fn":"formatStreamContent","args":["",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["",""],"ok":""}
+{"fn":"formatStreamContent","args":["hello","search"],"ok":"hello"}
+{"fn":"formatStreamContent","args":["hello","search-silent"],"ok":"hello"}
+{"fn":"formatStreamContent","args":["hello","SEARCH-SILENT"],"ok":"hello"}
+{"fn":"formatStreamContent","args":["hello","deepseek-chat"],"ok":"hello"}
+{"fn":"formatStreamContent","args":["hello","foldx"],"ok":"hello"}
+{"fn":"formatStreamContent","args":["hello","m"],"ok":"hello"}
+{"fn":"formatStreamContent","args":["hello",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["hello",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["hello",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["hello",""],"ok":"hello"}
+{"fn":"formatStreamContent","args":["FINISHED","search"],"ok":""}
+{"fn":"formatStreamContent","args":["FINISHED","search-silent"],"ok":""}
+{"fn":"formatStreamContent","args":["FINISHED","SEARCH-SILENT"],"ok":""}
+{"fn":"formatStreamContent","args":["FINISHED","deepseek-chat"],"ok":""}
+{"fn":"formatStreamContent","args":["FINISHED","foldx"],"ok":""}
+{"fn":"formatStreamContent","args":["FINISHED","m"],"ok":""}
+{"fn":"formatStreamContent","args":["FINISHED",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["FINISHED",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["FINISHED",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["FINISHED",""],"ok":""}
+{"fn":"formatStreamContent","args":["FINISHEDFINISHED","search"],"ok":""}
+{"fn":"formatStreamContent","args":["FINISHEDFINISHED","search-silent"],"ok":""}
+{"fn":"formatStreamContent","args":["FINISHEDFINISHED","SEARCH-SILENT"],"ok":""}
+{"fn":"formatStreamContent","args":["FINISHEDFINISHED","deepseek-chat"],"ok":""}
+{"fn":"formatStreamContent","args":["FINISHEDFINISHED","foldx"],"ok":""}
+{"fn":"formatStreamContent","args":["FINISHEDFINISHED","m"],"ok":""}
+{"fn":"formatStreamContent","args":["FINISHEDFINISHED",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["FINISHEDFINISHED",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["FINISHEDFINISHED",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["FINISHEDFINISHED",""],"ok":""}
+{"fn":"formatStreamContent","args":["xFINISHEDy","search"],"ok":"xy"}
+{"fn":"formatStreamContent","args":["xFINISHEDy","search-silent"],"ok":"xy"}
+{"fn":"formatStreamContent","args":["xFINISHEDy","SEARCH-SILENT"],"ok":"xy"}
+{"fn":"formatStreamContent","args":["xFINISHEDy","deepseek-chat"],"ok":"xy"}
+{"fn":"formatStreamContent","args":["xFINISHEDy","foldx"],"ok":"xy"}
+{"fn":"formatStreamContent","args":["xFINISHEDy","m"],"ok":"xy"}
+{"fn":"formatStreamContent","args":["xFINISHEDy",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["xFINISHEDy",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["xFINISHEDy",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["xFINISHEDy",""],"ok":"xy"}
+{"fn":"formatStreamContent","args":["finished","search"],"ok":"finished"}
+{"fn":"formatStreamContent","args":["finished","search-silent"],"ok":"finished"}
+{"fn":"formatStreamContent","args":["finished","SEARCH-SILENT"],"ok":"finished"}
+{"fn":"formatStreamContent","args":["finished","deepseek-chat"],"ok":"finished"}
+{"fn":"formatStreamContent","args":["finished","foldx"],"ok":"finished"}
+{"fn":"formatStreamContent","args":["finished","m"],"ok":"finished"}
+{"fn":"formatStreamContent","args":["finished",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["finished",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["finished",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["finished",""],"ok":"finished"}
+{"fn":"formatStreamContent","args":["Finished","search"],"ok":"Finished"}
+{"fn":"formatStreamContent","args":["Finished","search-silent"],"ok":"Finished"}
+{"fn":"formatStreamContent","args":["Finished","SEARCH-SILENT"],"ok":"Finished"}
+{"fn":"formatStreamContent","args":["Finished","deepseek-chat"],"ok":"Finished"}
+{"fn":"formatStreamContent","args":["Finished","foldx"],"ok":"Finished"}
+{"fn":"formatStreamContent","args":["Finished","m"],"ok":"Finished"}
+{"fn":"formatStreamContent","args":["Finished",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["Finished",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["Finished",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["Finished",""],"ok":"Finished"}
+{"fn":"formatStreamContent","args":["SEARCH results","search"],"ok":"results"}
+{"fn":"formatStreamContent","args":["SEARCH results","search-silent"],"ok":"results"}
+{"fn":"formatStreamContent","args":["SEARCH results","SEARCH-SILENT"],"ok":"results"}
+{"fn":"formatStreamContent","args":["SEARCH results","deepseek-chat"],"ok":"results"}
+{"fn":"formatStreamContent","args":["SEARCH results","foldx"],"ok":"results"}
+{"fn":"formatStreamContent","args":["SEARCH results","m"],"ok":"results"}
+{"fn":"formatStreamContent","args":["SEARCH results",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["SEARCH results",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["SEARCH results",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["SEARCH results",""],"ok":"results"}
+{"fn":"formatStreamContent","args":["searching now","search"],"ok":"ing now"}
+{"fn":"formatStreamContent","args":["searching now","search-silent"],"ok":"ing now"}
+{"fn":"formatStreamContent","args":["searching now","SEARCH-SILENT"],"ok":"ing now"}
+{"fn":"formatStreamContent","args":["searching now","deepseek-chat"],"ok":"ing now"}
+{"fn":"formatStreamContent","args":["searching now","foldx"],"ok":"ing now"}
+{"fn":"formatStreamContent","args":["searching now","m"],"ok":"ing now"}
+{"fn":"formatStreamContent","args":["searching now",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["searching now",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["searching now",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["searching now",""],"ok":"ing now"}
+{"fn":"formatStreamContent","args":["WEB_SEARCH x","search"],"ok":"x"}
+{"fn":"formatStreamContent","args":["WEB_SEARCH x","search-silent"],"ok":"x"}
+{"fn":"formatStreamContent","args":["WEB_SEARCH x","SEARCH-SILENT"],"ok":"x"}
+{"fn":"formatStreamContent","args":["WEB_SEARCH x","deepseek-chat"],"ok":"x"}
+{"fn":"formatStreamContent","args":["WEB_SEARCH x","foldx"],"ok":"x"}
+{"fn":"formatStreamContent","args":["WEB_SEARCH x","m"],"ok":"x"}
+{"fn":"formatStreamContent","args":["WEB_SEARCH x",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["WEB_SEARCH x",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["WEB_SEARCH x",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["WEB_SEARCH x",""],"ok":"x"}
+{"fn":"formatStreamContent","args":["web_search y","search"],"ok":"y"}
+{"fn":"formatStreamContent","args":["web_search y","search-silent"],"ok":"y"}
+{"fn":"formatStreamContent","args":["web_search y","SEARCH-SILENT"],"ok":"y"}
+{"fn":"formatStreamContent","args":["web_search y","deepseek-chat"],"ok":"y"}
+{"fn":"formatStreamContent","args":["web_search y","foldx"],"ok":"y"}
+{"fn":"formatStreamContent","args":["web_search y","m"],"ok":"y"}
+{"fn":"formatStreamContent","args":["web_search y",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["web_search y",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["web_search y",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["web_search y",""],"ok":"y"}
+{"fn":"formatStreamContent","args":["SEARCHING z","search"],"ok":"ING z"}
+{"fn":"formatStreamContent","args":["SEARCHING z","search-silent"],"ok":"ING z"}
+{"fn":"formatStreamContent","args":["SEARCHING z","SEARCH-SILENT"],"ok":"ING z"}
+{"fn":"formatStreamContent","args":["SEARCHING z","deepseek-chat"],"ok":"ING z"}
+{"fn":"formatStreamContent","args":["SEARCHING z","foldx"],"ok":"ING z"}
+{"fn":"formatStreamContent","args":["SEARCHING z","m"],"ok":"ING z"}
+{"fn":"formatStreamContent","args":["SEARCHING z",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["SEARCHING z",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["SEARCHING z",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["SEARCHING z",""],"ok":"ING z"}
+{"fn":"formatStreamContent","args":["SEARCHING","search"],"ok":"ING"}
+{"fn":"formatStreamContent","args":["SEARCHING","search-silent"],"ok":"ING"}
+{"fn":"formatStreamContent","args":["SEARCHING","SEARCH-SILENT"],"ok":"ING"}
+{"fn":"formatStreamContent","args":["SEARCHING","deepseek-chat"],"ok":"ING"}
+{"fn":"formatStreamContent","args":["SEARCHING","foldx"],"ok":"ING"}
+{"fn":"formatStreamContent","args":["SEARCHING","m"],"ok":"ING"}
+{"fn":"formatStreamContent","args":["SEARCHING",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["SEARCHING",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["SEARCHING",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["SEARCHING",""],"ok":"ING"}
+{"fn":"formatStreamContent","args":["search","search"],"ok":""}
+{"fn":"formatStreamContent","args":["search","search-silent"],"ok":""}
+{"fn":"formatStreamContent","args":["search","SEARCH-SILENT"],"ok":""}
+{"fn":"formatStreamContent","args":["search","deepseek-chat"],"ok":""}
+{"fn":"formatStreamContent","args":["search","foldx"],"ok":""}
+{"fn":"formatStreamContent","args":["search","m"],"ok":""}
+{"fn":"formatStreamContent","args":["search",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["search",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["search",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["search",""],"ok":""}
+{"fn":"formatStreamContent","args":["SEARCH","search"],"ok":""}
+{"fn":"formatStreamContent","args":["SEARCH","search-silent"],"ok":""}
+{"fn":"formatStreamContent","args":["SEARCH","SEARCH-SILENT"],"ok":""}
+{"fn":"formatStreamContent","args":["SEARCH","deepseek-chat"],"ok":""}
+{"fn":"formatStreamContent","args":["SEARCH","foldx"],"ok":""}
+{"fn":"formatStreamContent","args":["SEARCH","m"],"ok":""}
+{"fn":"formatStreamContent","args":["SEARCH",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["SEARCH",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["SEARCH",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["SEARCH",""],"ok":""}
+{"fn":"formatStreamContent","args":[" SeArCh foo","search"],"ok":" SeArCh foo"}
+{"fn":"formatStreamContent","args":[" SeArCh foo","search-silent"],"ok":" SeArCh foo"}
+{"fn":"formatStreamContent","args":[" SeArCh foo","SEARCH-SILENT"],"ok":" SeArCh foo"}
+{"fn":"formatStreamContent","args":[" SeArCh foo","deepseek-chat"],"ok":" SeArCh foo"}
+{"fn":"formatStreamContent","args":[" SeArCh foo","foldx"],"ok":" SeArCh foo"}
+{"fn":"formatStreamContent","args":[" SeArCh foo","m"],"ok":" SeArCh foo"}
+{"fn":"formatStreamContent","args":[" SeArCh foo",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":[" SeArCh foo",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":[" SeArCh foo",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":[" SeArCh foo",""],"ok":" SeArCh foo"}
+{"fn":"formatStreamContent","args":["WEB_SEARCHING","search"],"ok":"ING"}
+{"fn":"formatStreamContent","args":["WEB_SEARCHING","search-silent"],"ok":"ING"}
+{"fn":"formatStreamContent","args":["WEB_SEARCHING","SEARCH-SILENT"],"ok":"ING"}
+{"fn":"formatStreamContent","args":["WEB_SEARCHING","deepseek-chat"],"ok":"ING"}
+{"fn":"formatStreamContent","args":["WEB_SEARCHING","foldx"],"ok":"ING"}
+{"fn":"formatStreamContent","args":["WEB_SEARCHING","m"],"ok":"ING"}
+{"fn":"formatStreamContent","args":["WEB_SEARCHING",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["WEB_SEARCHING",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["WEB_SEARCHING",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["WEB_SEARCHING",""],"ok":"ING"}
+{"fn":"formatStreamContent","args":["prefix SEARCH mid","search"],"ok":"prefix SEARCH mid"}
+{"fn":"formatStreamContent","args":["prefix SEARCH mid","search-silent"],"ok":"prefix SEARCH mid"}
+{"fn":"formatStreamContent","args":["prefix SEARCH mid","SEARCH-SILENT"],"ok":"prefix SEARCH mid"}
+{"fn":"formatStreamContent","args":["prefix SEARCH mid","deepseek-chat"],"ok":"prefix SEARCH mid"}
+{"fn":"formatStreamContent","args":["prefix SEARCH mid","foldx"],"ok":"prefix SEARCH mid"}
+{"fn":"formatStreamContent","args":["prefix SEARCH mid","m"],"ok":"prefix SEARCH mid"}
+{"fn":"formatStreamContent","args":["prefix SEARCH mid",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["prefix SEARCH mid",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["prefix SEARCH mid",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["prefix SEARCH mid",""],"ok":"prefix SEARCH mid"}
+{"fn":"formatStreamContent","args":["FINISHED SEARCH done","search"],"ok":" SEARCH done"}
+{"fn":"formatStreamContent","args":["FINISHED SEARCH done","search-silent"],"ok":" SEARCH done"}
+{"fn":"formatStreamContent","args":["FINISHED SEARCH done","SEARCH-SILENT"],"ok":" SEARCH done"}
+{"fn":"formatStreamContent","args":["FINISHED SEARCH done","deepseek-chat"],"ok":" SEARCH done"}
+{"fn":"formatStreamContent","args":["FINISHED SEARCH done","foldx"],"ok":" SEARCH done"}
+{"fn":"formatStreamContent","args":["FINISHED SEARCH done","m"],"ok":" SEARCH done"}
+{"fn":"formatStreamContent","args":["FINISHED SEARCH done",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["FINISHED SEARCH done",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["FINISHED SEARCH done",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["FINISHED SEARCH done",""],"ok":" SEARCH done"}
+{"fn":"formatStreamContent","args":["SEARCH FINISHED","search"],"ok":""}
+{"fn":"formatStreamContent","args":["SEARCH FINISHED","search-silent"],"ok":""}
+{"fn":"formatStreamContent","args":["SEARCH FINISHED","SEARCH-SILENT"],"ok":""}
+{"fn":"formatStreamContent","args":["SEARCH FINISHED","deepseek-chat"],"ok":""}
+{"fn":"formatStreamContent","args":["SEARCH FINISHED","foldx"],"ok":""}
+{"fn":"formatStreamContent","args":["SEARCH FINISHED","m"],"ok":""}
+{"fn":"formatStreamContent","args":["SEARCH FINISHED",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["SEARCH FINISHED",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["SEARCH FINISHED",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["SEARCH FINISHED",""],"ok":""}
+{"fn":"formatStreamContent","args":["FINISHEDWEB_SEARCH x","search"],"ok":"x"}
+{"fn":"formatStreamContent","args":["FINISHEDWEB_SEARCH x","search-silent"],"ok":"x"}
+{"fn":"formatStreamContent","args":["FINISHEDWEB_SEARCH x","SEARCH-SILENT"],"ok":"x"}
+{"fn":"formatStreamContent","args":["FINISHEDWEB_SEARCH x","deepseek-chat"],"ok":"x"}
+{"fn":"formatStreamContent","args":["FINISHEDWEB_SEARCH x","foldx"],"ok":"x"}
+{"fn":"formatStreamContent","args":["FINISHEDWEB_SEARCH x","m"],"ok":"x"}
+{"fn":"formatStreamContent","args":["FINISHEDWEB_SEARCH x",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["FINISHEDWEB_SEARCH x",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["FINISHEDWEB_SEARCH x",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["FINISHEDWEB_SEARCH x",""],"ok":"x"}
+{"fn":"formatStreamContent","args":["a [citation:1] b","search"],"ok":"a [1] b"}
+{"fn":"formatStreamContent","args":["a [citation:1] b","search-silent"],"ok":"a  b"}
+{"fn":"formatStreamContent","args":["a [citation:1] b","SEARCH-SILENT"],"ok":"a  b"}
+{"fn":"formatStreamContent","args":["a [citation:1] b","deepseek-chat"],"ok":"a [citation:1] b"}
+{"fn":"formatStreamContent","args":["a [citation:1] b","foldx"],"ok":"a [1] b"}
+{"fn":"formatStreamContent","args":["a [citation:1] b","m"],"ok":"a [citation:1] b"}
+{"fn":"formatStreamContent","args":["a [citation:1] b",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["a [citation:1] b",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["a [citation:1] b",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["a [citation:1] b",""],"ok":"a [citation:1] b"}
+{"fn":"formatStreamContent","args":["[citation:12]","search"],"ok":"[12]"}
+{"fn":"formatStreamContent","args":["[citation:12]","search-silent"],"ok":""}
+{"fn":"formatStreamContent","args":["[citation:12]","SEARCH-SILENT"],"ok":""}
+{"fn":"formatStreamContent","args":["[citation:12]","deepseek-chat"],"ok":"[citation:12]"}
+{"fn":"formatStreamContent","args":["[citation:12]","foldx"],"ok":"[12]"}
+{"fn":"formatStreamContent","args":["[citation:12]","m"],"ok":"[citation:12]"}
+{"fn":"formatStreamContent","args":["[citation:12]",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["[citation:12]",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["[citation:12]",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["[citation:12]",""],"ok":"[citation:12]"}
+{"fn":"formatStreamContent","args":["[citation:0]","search"],"ok":"[0]"}
+{"fn":"formatStreamContent","args":["[citation:0]","search-silent"],"ok":""}
+{"fn":"formatStreamContent","args":["[citation:0]","SEARCH-SILENT"],"ok":""}
+{"fn":"formatStreamContent","args":["[citation:0]","deepseek-chat"],"ok":"[citation:0]"}
+{"fn":"formatStreamContent","args":["[citation:0]","foldx"],"ok":"[0]"}
+{"fn":"formatStreamContent","args":["[citation:0]","m"],"ok":"[citation:0]"}
+{"fn":"formatStreamContent","args":["[citation:0]",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["[citation:0]",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["[citation:0]",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["[citation:0]",""],"ok":"[citation:0]"}
+{"fn":"formatStreamContent","args":["[citation:999]","search"],"ok":"[999]"}
+{"fn":"formatStreamContent","args":["[citation:999]","search-silent"],"ok":""}
+{"fn":"formatStreamContent","args":["[citation:999]","SEARCH-SILENT"],"ok":""}
+{"fn":"formatStreamContent","args":["[citation:999]","deepseek-chat"],"ok":"[citation:999]"}
+{"fn":"formatStreamContent","args":["[citation:999]","foldx"],"ok":"[999]"}
+{"fn":"formatStreamContent","args":["[citation:999]","m"],"ok":"[citation:999]"}
+{"fn":"formatStreamContent","args":["[citation:999]",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["[citation:999]",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["[citation:999]",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["[citation:999]",""],"ok":"[citation:999]"}
+{"fn":"formatStreamContent","args":["x[citation:3]y[citation:4]z","search"],"ok":"x[3]y[4]z"}
+{"fn":"formatStreamContent","args":["x[citation:3]y[citation:4]z","search-silent"],"ok":"xyz"}
+{"fn":"formatStreamContent","args":["x[citation:3]y[citation:4]z","SEARCH-SILENT"],"ok":"xyz"}
+{"fn":"formatStreamContent","args":["x[citation:3]y[citation:4]z","deepseek-chat"],"ok":"x[citation:3]y[citation:4]z"}
+{"fn":"formatStreamContent","args":["x[citation:3]y[citation:4]z","foldx"],"ok":"x[3]y[4]z"}
+{"fn":"formatStreamContent","args":["x[citation:3]y[citation:4]z","m"],"ok":"x[citation:3]y[citation:4]z"}
+{"fn":"formatStreamContent","args":["x[citation:3]y[citation:4]z",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["x[citation:3]y[citation:4]z",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["x[citation:3]y[citation:4]z",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["x[citation:3]y[citation:4]z",""],"ok":"x[citation:3]y[citation:4]z"}
+{"fn":"formatStreamContent","args":["[citation:]","search"],"ok":"[citation:]"}
+{"fn":"formatStreamContent","args":["[citation:]","search-silent"],"ok":"[citation:]"}
+{"fn":"formatStreamContent","args":["[citation:]","SEARCH-SILENT"],"ok":"[citation:]"}
+{"fn":"formatStreamContent","args":["[citation:]","deepseek-chat"],"ok":"[citation:]"}
+{"fn":"formatStreamContent","args":["[citation:]","foldx"],"ok":"[citation:]"}
+{"fn":"formatStreamContent","args":["[citation:]","m"],"ok":"[citation:]"}
+{"fn":"formatStreamContent","args":["[citation:]",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["[citation:]",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["[citation:]",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["[citation:]",""],"ok":"[citation:]"}
+{"fn":"formatStreamContent","args":["[citation:abc]","search"],"ok":"[citation:abc]"}
+{"fn":"formatStreamContent","args":["[citation:abc]","search-silent"],"ok":"[citation:abc]"}
+{"fn":"formatStreamContent","args":["[citation:abc]","SEARCH-SILENT"],"ok":"[citation:abc]"}
+{"fn":"formatStreamContent","args":["[citation:abc]","deepseek-chat"],"ok":"[citation:abc]"}
+{"fn":"formatStreamContent","args":["[citation:abc]","foldx"],"ok":"[citation:abc]"}
+{"fn":"formatStreamContent","args":["[citation:abc]","m"],"ok":"[citation:abc]"}
+{"fn":"formatStreamContent","args":["[citation:abc]",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["[citation:abc]",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["[citation:abc]",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["[citation:abc]",""],"ok":"[citation:abc]"}
+{"fn":"formatStreamContent","args":["[citation:1","search"],"ok":"[citation:1"}
+{"fn":"formatStreamContent","args":["[citation:1","search-silent"],"ok":"[citation:1"}
+{"fn":"formatStreamContent","args":["[citation:1","SEARCH-SILENT"],"ok":"[citation:1"}
+{"fn":"formatStreamContent","args":["[citation:1","deepseek-chat"],"ok":"[citation:1"}
+{"fn":"formatStreamContent","args":["[citation:1","foldx"],"ok":"[citation:1"}
+{"fn":"formatStreamContent","args":["[citation:1","m"],"ok":"[citation:1"}
+{"fn":"formatStreamContent","args":["[citation:1",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["[citation:1",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["[citation:1",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["[citation:1",""],"ok":"[citation:1"}
+{"fn":"formatStreamContent","args":["[CITATION:1]","search"],"ok":"[CITATION:1]"}
+{"fn":"formatStreamContent","args":["[CITATION:1]","search-silent"],"ok":"[CITATION:1]"}
+{"fn":"formatStreamContent","args":["[CITATION:1]","SEARCH-SILENT"],"ok":"[CITATION:1]"}
+{"fn":"formatStreamContent","args":["[CITATION:1]","deepseek-chat"],"ok":"[CITATION:1]"}
+{"fn":"formatStreamContent","args":["[CITATION:1]","foldx"],"ok":"[CITATION:1]"}
+{"fn":"formatStreamContent","args":["[CITATION:1]","m"],"ok":"[CITATION:1]"}
+{"fn":"formatStreamContent","args":["[CITATION:1]",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["[CITATION:1]",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["[CITATION:1]",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["[CITATION:1]",""],"ok":"[CITATION:1]"}
+{"fn":"formatStreamContent","args":["[citation:١٢]","search"],"ok":"[citation:١٢]"}
+{"fn":"formatStreamContent","args":["[citation:١٢]","search-silent"],"ok":"[citation:١٢]"}
+{"fn":"formatStreamContent","args":["[citation:١٢]","SEARCH-SILENT"],"ok":"[citation:١٢]"}
+{"fn":"formatStreamContent","args":["[citation:١٢]","deepseek-chat"],"ok":"[citation:١٢]"}
+{"fn":"formatStreamContent","args":["[citation:١٢]","foldx"],"ok":"[citation:١٢]"}
+{"fn":"formatStreamContent","args":["[citation:١٢]","m"],"ok":"[citation:١٢]"}
+{"fn":"formatStreamContent","args":["[citation:١٢]",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["[citation:١٢]",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["[citation:١٢]",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["[citation:١٢]",""],"ok":"[citation:١٢]"}
+{"fn":"formatStreamContent","args":["pre [citation:007] post","search"],"ok":"pre [007] post"}
+{"fn":"formatStreamContent","args":["pre [citation:007] post","search-silent"],"ok":"pre  post"}
+{"fn":"formatStreamContent","args":["pre [citation:007] post","SEARCH-SILENT"],"ok":"pre  post"}
+{"fn":"formatStreamContent","args":["pre [citation:007] post","deepseek-chat"],"ok":"pre [citation:007] post"}
+{"fn":"formatStreamContent","args":["pre [citation:007] post","foldx"],"ok":"pre [007] post"}
+{"fn":"formatStreamContent","args":["pre [citation:007] post","m"],"ok":"pre [citation:007] post"}
+{"fn":"formatStreamContent","args":["pre [citation:007] post",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["pre [citation:007] post",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["pre [citation:007] post",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["pre [citation:007] post",""],"ok":"pre [citation:007] post"}
+{"fn":"formatStreamContent","args":["FINISHED [citation:5] tail","search"],"ok":" [5] tail"}
+{"fn":"formatStreamContent","args":["FINISHED [citation:5] tail","search-silent"],"ok":"  tail"}
+{"fn":"formatStreamContent","args":["FINISHED [citation:5] tail","SEARCH-SILENT"],"ok":"  tail"}
+{"fn":"formatStreamContent","args":["FINISHED [citation:5] tail","deepseek-chat"],"ok":" [citation:5] tail"}
+{"fn":"formatStreamContent","args":["FINISHED [citation:5] tail","foldx"],"ok":" [5] tail"}
+{"fn":"formatStreamContent","args":["FINISHED [citation:5] tail","m"],"ok":" [citation:5] tail"}
+{"fn":"formatStreamContent","args":["FINISHED [citation:5] tail",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["FINISHED [citation:5] tail",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["FINISHED [citation:5] tail",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["FINISHED [citation:5] tail",""],"ok":" [citation:5] tail"}
+{"fn":"formatStreamContent","args":["SEARCH [citation:2] answer","search"],"ok":"[2] answer"}
+{"fn":"formatStreamContent","args":["SEARCH [citation:2] answer","search-silent"],"ok":" answer"}
+{"fn":"formatStreamContent","args":["SEARCH [citation:2] answer","SEARCH-SILENT"],"ok":" answer"}
+{"fn":"formatStreamContent","args":["SEARCH [citation:2] answer","deepseek-chat"],"ok":"[citation:2] answer"}
+{"fn":"formatStreamContent","args":["SEARCH [citation:2] answer","foldx"],"ok":"[2] answer"}
+{"fn":"formatStreamContent","args":["SEARCH [citation:2] answer","m"],"ok":"[citation:2] answer"}
+{"fn":"formatStreamContent","args":["SEARCH [citation:2] answer",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["SEARCH [citation:2] answer",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["SEARCH [citation:2] answer",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["SEARCH [citation:2] answer",""],"ok":"[citation:2] answer"}
+{"fn":"formatStreamContent","args":["line1\nFINISHED\nline2","search"],"ok":"line1\n\nline2"}
+{"fn":"formatStreamContent","args":["line1\nFINISHED\nline2","search-silent"],"ok":"line1\n\nline2"}
+{"fn":"formatStreamContent","args":["line1\nFINISHED\nline2","SEARCH-SILENT"],"ok":"line1\n\nline2"}
+{"fn":"formatStreamContent","args":["line1\nFINISHED\nline2","deepseek-chat"],"ok":"line1\n\nline2"}
+{"fn":"formatStreamContent","args":["line1\nFINISHED\nline2","foldx"],"ok":"line1\n\nline2"}
+{"fn":"formatStreamContent","args":["line1\nFINISHED\nline2","m"],"ok":"line1\n\nline2"}
+{"fn":"formatStreamContent","args":["line1\nFINISHED\nline2",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["line1\nFINISHED\nline2",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["line1\nFINISHED\nline2",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["line1\nFINISHED\nline2",""],"ok":"line1\n\nline2"}
+{"fn":"formatStreamContent","args":["\tSEARCH\there","search"],"ok":"\tSEARCH\there"}
+{"fn":"formatStreamContent","args":["\tSEARCH\there","search-silent"],"ok":"\tSEARCH\there"}
+{"fn":"formatStreamContent","args":["\tSEARCH\there","SEARCH-SILENT"],"ok":"\tSEARCH\there"}
+{"fn":"formatStreamContent","args":["\tSEARCH\there","deepseek-chat"],"ok":"\tSEARCH\there"}
+{"fn":"formatStreamContent","args":["\tSEARCH\there","foldx"],"ok":"\tSEARCH\there"}
+{"fn":"formatStreamContent","args":["\tSEARCH\there","m"],"ok":"\tSEARCH\there"}
+{"fn":"formatStreamContent","args":["\tSEARCH\there",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["\tSEARCH\there",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["\tSEARCH\there",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["\tSEARCH\there",""],"ok":"\tSEARCH\there"}
+{"fn":"formatStreamContent","args":["  WEB_SEARCH  spaced  ","search"],"ok":"  WEB_SEARCH  spaced  "}
+{"fn":"formatStreamContent","args":["  WEB_SEARCH  spaced  ","search-silent"],"ok":"  WEB_SEARCH  spaced  "}
+{"fn":"formatStreamContent","args":["  WEB_SEARCH  spaced  ","SEARCH-SILENT"],"ok":"  WEB_SEARCH  spaced  "}
+{"fn":"formatStreamContent","args":["  WEB_SEARCH  spaced  ","deepseek-chat"],"ok":"  WEB_SEARCH  spaced  "}
+{"fn":"formatStreamContent","args":["  WEB_SEARCH  spaced  ","foldx"],"ok":"  WEB_SEARCH  spaced  "}
+{"fn":"formatStreamContent","args":["  WEB_SEARCH  spaced  ","m"],"ok":"  WEB_SEARCH  spaced  "}
+{"fn":"formatStreamContent","args":["  WEB_SEARCH  spaced  ",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["  WEB_SEARCH  spaced  ",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["  WEB_SEARCH  spaced  ",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["  WEB_SEARCH  spaced  ",""],"ok":"  WEB_SEARCH  spaced  "}
+{"fn":"formatStreamContent","args":[{"$undefined":true},"search"],"error":"Cannot read properties of undefined (reading 'replace')"}
+{"fn":"formatStreamContent","args":[{"$undefined":true},"search-silent"],"error":"Cannot read properties of undefined (reading 'replace')"}
+{"fn":"formatStreamContent","args":[{"$undefined":true},"SEARCH-SILENT"],"error":"Cannot read properties of undefined (reading 'replace')"}
+{"fn":"formatStreamContent","args":[{"$undefined":true},"deepseek-chat"],"error":"Cannot read properties of undefined (reading 'replace')"}
+{"fn":"formatStreamContent","args":[{"$undefined":true},"foldx"],"error":"Cannot read properties of undefined (reading 'replace')"}
+{"fn":"formatStreamContent","args":[{"$undefined":true},"m"],"error":"Cannot read properties of undefined (reading 'replace')"}
+{"fn":"formatStreamContent","args":[{"$undefined":true},{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'replace')"}
+{"fn":"formatStreamContent","args":[{"$undefined":true},null],"error":"Cannot read properties of undefined (reading 'replace')"}
+{"fn":"formatStreamContent","args":[{"$undefined":true},5],"error":"Cannot read properties of undefined (reading 'replace')"}
+{"fn":"formatStreamContent","args":[{"$undefined":true},""],"error":"Cannot read properties of undefined (reading 'replace')"}
+{"fn":"formatStreamContent","args":[null,"search"],"error":"Cannot read properties of null (reading 'replace')"}
+{"fn":"formatStreamContent","args":[null,"search-silent"],"error":"Cannot read properties of null (reading 'replace')"}
+{"fn":"formatStreamContent","args":[null,"SEARCH-SILENT"],"error":"Cannot read properties of null (reading 'replace')"}
+{"fn":"formatStreamContent","args":[null,"deepseek-chat"],"error":"Cannot read properties of null (reading 'replace')"}
+{"fn":"formatStreamContent","args":[null,"foldx"],"error":"Cannot read properties of null (reading 'replace')"}
+{"fn":"formatStreamContent","args":[null,"m"],"error":"Cannot read properties of null (reading 'replace')"}
+{"fn":"formatStreamContent","args":[null,{"$undefined":true}],"error":"Cannot read properties of null (reading 'replace')"}
+{"fn":"formatStreamContent","args":[null,null],"error":"Cannot read properties of null (reading 'replace')"}
+{"fn":"formatStreamContent","args":[null,5],"error":"Cannot read properties of null (reading 'replace')"}
+{"fn":"formatStreamContent","args":[null,""],"error":"Cannot read properties of null (reading 'replace')"}
+{"fn":"formatStreamContent","args":[true,"search"],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[true,"search-silent"],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[true,"SEARCH-SILENT"],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[true,"deepseek-chat"],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[true,"foldx"],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[true,"m"],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[true,{"$undefined":true}],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[true,null],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[true,5],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[true,""],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[5,"search"],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[5,"search-silent"],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[5,"SEARCH-SILENT"],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[5,"deepseek-chat"],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[5,"foldx"],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[5,"m"],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[5,{"$undefined":true}],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[5,null],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[5,5],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[5,""],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[{},"search"],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[{},"search-silent"],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[{},"SEARCH-SILENT"],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[{},"deepseek-chat"],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[{},"foldx"],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[{},"m"],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[{},{"$undefined":true}],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[{},null],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[{},5],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[{},""],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[[],"search"],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[[],"search-silent"],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[[],"SEARCH-SILENT"],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[[],"deepseek-chat"],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[[],"foldx"],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[[],"m"],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[[],{"$undefined":true}],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[[],null],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[[],5],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":[[],""],"error":"text.replace is not a function"}
+{"fn":"formatStreamContent","args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","search"],"ok":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+{"fn":"formatStreamContent","args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","search-silent"],"ok":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+{"fn":"formatStreamContent","args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","SEARCH-SILENT"],"ok":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+{"fn":"formatStreamContent","args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","deepseek-chat"],"ok":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+{"fn":"formatStreamContent","args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","foldx"],"ok":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+{"fn":"formatStreamContent","args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","m"],"ok":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+{"fn":"formatStreamContent","args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",""],"ok":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+{"fn":"formatStreamContent","args":["FINISHEDSEARCH","search"],"ok":""}
+{"fn":"formatStreamContent","args":["FINISHEDSEARCH","search-silent"],"ok":""}
+{"fn":"formatStreamContent","args":["FINISHEDSEARCH","SEARCH-SILENT"],"ok":""}
+{"fn":"formatStreamContent","args":["FINISHEDSEARCH","deepseek-chat"],"ok":""}
+{"fn":"formatStreamContent","args":["FINISHEDSEARCH","foldx"],"ok":""}
+{"fn":"formatStreamContent","args":["FINISHEDSEARCH","m"],"ok":""}
+{"fn":"formatStreamContent","args":["FINISHEDSEARCH",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["FINISHEDSEARCH",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["FINISHEDSEARCH",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["FINISHEDSEARCH",""],"ok":""}
+{"fn":"formatStreamContent","args":["FINISHED SEARCHING x","search"],"ok":" SEARCHING x"}
+{"fn":"formatStreamContent","args":["FINISHED SEARCHING x","search-silent"],"ok":" SEARCHING x"}
+{"fn":"formatStreamContent","args":["FINISHED SEARCHING x","SEARCH-SILENT"],"ok":" SEARCHING x"}
+{"fn":"formatStreamContent","args":["FINISHED SEARCHING x","deepseek-chat"],"ok":" SEARCHING x"}
+{"fn":"formatStreamContent","args":["FINISHED SEARCHING x","foldx"],"ok":" SEARCHING x"}
+{"fn":"formatStreamContent","args":["FINISHED SEARCHING x","m"],"ok":" SEARCHING x"}
+{"fn":"formatStreamContent","args":["FINISHED SEARCHING x",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["FINISHED SEARCHING x",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["FINISHED SEARCHING x",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["FINISHED SEARCHING x",""],"ok":" SEARCHING x"}
+{"fn":"formatStreamContent","args":["SEARCHSEARCH y","search"],"ok":"SEARCH y"}
+{"fn":"formatStreamContent","args":["SEARCHSEARCH y","search-silent"],"ok":"SEARCH y"}
+{"fn":"formatStreamContent","args":["SEARCHSEARCH y","SEARCH-SILENT"],"ok":"SEARCH y"}
+{"fn":"formatStreamContent","args":["SEARCHSEARCH y","deepseek-chat"],"ok":"SEARCH y"}
+{"fn":"formatStreamContent","args":["SEARCHSEARCH y","foldx"],"ok":"SEARCH y"}
+{"fn":"formatStreamContent","args":["SEARCHSEARCH y","m"],"ok":"SEARCH y"}
+{"fn":"formatStreamContent","args":["SEARCHSEARCH y",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["SEARCHSEARCH y",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["SEARCHSEARCH y",5],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["SEARCHSEARCH y",""],"ok":"SEARCH y"}
+{"fn":"appendSearchCitations","args":[[],"search"],"ok":""}
+{"fn":"appendSearchCitations","args":[[],"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[[],"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[[],"deepseek-chat"],"ok":""}
+{"fn":"appendSearchCitations","args":[[],"foldx"],"ok":""}
+{"fn":"appendSearchCitations","args":[[],"m"],"ok":""}
+{"fn":"appendSearchCitations","args":[[],{"$undefined":true}],"ok":""}
+{"fn":"appendSearchCitations","args":[[],null],"ok":""}
+{"fn":"appendSearchCitations","args":[[],5],"ok":""}
+{"fn":"appendSearchCitations","args":[[],""],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"T","url":"U"}],"search"],"ok":"[1]: [T](U)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"T","url":"U"}],"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"T","url":"U"}],"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"T","url":"U"}],"deepseek-chat"],"ok":"[1]: [T](U)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"T","url":"U"}],"foldx"],"ok":"[1]: [T](U)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"T","url":"U"}],"m"],"ok":"[1]: [T](U)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"T","url":"U"}],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"T","url":"U"}],null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"T","url":"U"}],5],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"T","url":"U"}],""],"ok":"[1]: [T](U)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":2,"title":"B","url":"b"},{"cite_index":1,"title":"A","url":"a"}],"search"],"ok":"[1]: [A](a)\n[2]: [B](b)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":2,"title":"B","url":"b"},{"cite_index":1,"title":"A","url":"a"}],"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":2,"title":"B","url":"b"},{"cite_index":1,"title":"A","url":"a"}],"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":2,"title":"B","url":"b"},{"cite_index":1,"title":"A","url":"a"}],"deepseek-chat"],"ok":"[1]: [A](a)\n[2]: [B](b)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":2,"title":"B","url":"b"},{"cite_index":1,"title":"A","url":"a"}],"foldx"],"ok":"[1]: [A](a)\n[2]: [B](b)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":2,"title":"B","url":"b"},{"cite_index":1,"title":"A","url":"a"}],"m"],"ok":"[1]: [A](a)\n[2]: [B](b)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":2,"title":"B","url":"b"},{"cite_index":1,"title":"A","url":"a"}],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":2,"title":"B","url":"b"},{"cite_index":1,"title":"A","url":"a"}],null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":2,"title":"B","url":"b"},{"cite_index":1,"title":"A","url":"a"}],5],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":2,"title":"B","url":"b"},{"cite_index":1,"title":"A","url":"a"}],""],"ok":"[1]: [A](a)\n[2]: [B](b)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":0,"title":"z","url":"z"}],"search"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":0,"title":"z","url":"z"}],"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":0,"title":"z","url":"z"}],"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":0,"title":"z","url":"z"}],"deepseek-chat"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":0,"title":"z","url":"z"}],"foldx"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":0,"title":"z","url":"z"}],"m"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":0,"title":"z","url":"z"}],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":0,"title":"z","url":"z"}],null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":0,"title":"z","url":"z"}],5],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":0,"title":"z","url":"z"}],""],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"3","title":"s","url":"s"}],"search"],"ok":"[3]: [s](s)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"3","title":"s","url":"s"}],"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"3","title":"s","url":"s"}],"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"3","title":"s","url":"s"}],"deepseek-chat"],"ok":"[3]: [s](s)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"3","title":"s","url":"s"}],"foldx"],"ok":"[3]: [s](s)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"3","title":"s","url":"s"}],"m"],"ok":"[3]: [s](s)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"3","title":"s","url":"s"}],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"3","title":"s","url":"s"}],null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"3","title":"s","url":"s"}],5],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"3","title":"s","url":"s"}],""],"ok":"[3]: [s](s)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1.5,"title":"f","url":"f"}],"search"],"ok":"[1.5]: [f](f)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1.5,"title":"f","url":"f"}],"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1.5,"title":"f","url":"f"}],"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1.5,"title":"f","url":"f"}],"deepseek-chat"],"ok":"[1.5]: [f](f)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1.5,"title":"f","url":"f"}],"foldx"],"ok":"[1.5]: [f](f)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1.5,"title":"f","url":"f"}],"m"],"ok":"[1.5]: [f](f)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1.5,"title":"f","url":"f"}],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1.5,"title":"f","url":"f"}],null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1.5,"title":"f","url":"f"}],5],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1.5,"title":"f","url":"f"}],""],"ok":"[1.5]: [f](f)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":-1,"title":"n","url":"n"}],"search"],"ok":"[-1]: [n](n)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":-1,"title":"n","url":"n"}],"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":-1,"title":"n","url":"n"}],"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":-1,"title":"n","url":"n"}],"deepseek-chat"],"ok":"[-1]: [n](n)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":-1,"title":"n","url":"n"}],"foldx"],"ok":"[-1]: [n](n)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":-1,"title":"n","url":"n"}],"m"],"ok":"[-1]: [n](n)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":-1,"title":"n","url":"n"}],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":-1,"title":"n","url":"n"}],null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":-1,"title":"n","url":"n"}],5],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":-1,"title":"n","url":"n"}],""],"ok":"[-1]: [n](n)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":null,"title":"n","url":"n"}],"search"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":null,"title":"n","url":"n"}],"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":null,"title":"n","url":"n"}],"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":null,"title":"n","url":"n"}],"deepseek-chat"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":null,"title":"n","url":"n"}],"foldx"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":null,"title":"n","url":"n"}],"m"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":null,"title":"n","url":"n"}],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":null,"title":"n","url":"n"}],null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":null,"title":"n","url":"n"}],5],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":null,"title":"n","url":"n"}],""],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":false,"title":"f","url":"f"}],"search"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":false,"title":"f","url":"f"}],"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":false,"title":"f","url":"f"}],"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":false,"title":"f","url":"f"}],"deepseek-chat"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":false,"title":"f","url":"f"}],"foldx"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":false,"title":"f","url":"f"}],"m"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":false,"title":"f","url":"f"}],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":false,"title":"f","url":"f"}],null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":false,"title":"f","url":"f"}],5],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":false,"title":"f","url":"f"}],""],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":{"$num":"NaN"},"title":"nan","url":"nan"}],"search"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":{"$num":"NaN"},"title":"nan","url":"nan"}],"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":{"$num":"NaN"},"title":"nan","url":"nan"}],"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":{"$num":"NaN"},"title":"nan","url":"nan"}],"deepseek-chat"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":{"$num":"NaN"},"title":"nan","url":"nan"}],"foldx"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":{"$num":"NaN"},"title":"nan","url":"nan"}],"m"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":{"$num":"NaN"},"title":"nan","url":"nan"}],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":{"$num":"NaN"},"title":"nan","url":"nan"}],null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":{"$num":"NaN"},"title":"nan","url":"nan"}],5],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":{"$num":"NaN"},"title":"nan","url":"nan"}],""],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1}],"search"],"ok":"[1]: [undefined](undefined)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1}],"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1}],"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1}],"deepseek-chat"],"ok":"[1]: [undefined](undefined)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1}],"foldx"],"ok":"[1]: [undefined](undefined)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1}],"m"],"ok":"[1]: [undefined](undefined)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1}],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1}],null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1}],5],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1}],""],"ok":"[1]: [undefined](undefined)"}
+{"fn":"appendSearchCitations","args":[[{"title":"no-ci","url":"u"}],"search"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"title":"no-ci","url":"u"}],"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"title":"no-ci","url":"u"}],"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"title":"no-ci","url":"u"}],"deepseek-chat"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"title":"no-ci","url":"u"}],"foldx"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"title":"no-ci","url":"u"}],"m"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"title":"no-ci","url":"u"}],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"title":"no-ci","url":"u"}],null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"title":"no-ci","url":"u"}],5],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[[{"title":"no-ci","url":"u"}],""],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":2,"title":null,"url":{"$undefined":true}}],"search"],"ok":"[2]: [null](undefined)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":2,"title":null,"url":{"$undefined":true}}],"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":2,"title":null,"url":{"$undefined":true}}],"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":2,"title":null,"url":{"$undefined":true}}],"deepseek-chat"],"ok":"[2]: [null](undefined)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":2,"title":null,"url":{"$undefined":true}}],"foldx"],"ok":"[2]: [null](undefined)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":2,"title":null,"url":{"$undefined":true}}],"m"],"ok":"[2]: [null](undefined)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":2,"title":null,"url":{"$undefined":true}}],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":2,"title":null,"url":{"$undefined":true}}],null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":2,"title":null,"url":{"$undefined":true}}],5],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":2,"title":null,"url":{"$undefined":true}}],""],"ok":"[2]: [null](undefined)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":{"a":1},"url":[1,2]}],"search"],"ok":"[1]: [[object Object]](1,2)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":{"a":1},"url":[1,2]}],"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":{"a":1},"url":[1,2]}],"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":{"a":1},"url":[1,2]}],"deepseek-chat"],"ok":"[1]: [[object Object]](1,2)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":{"a":1},"url":[1,2]}],"foldx"],"ok":"[1]: [[object Object]](1,2)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":{"a":1},"url":[1,2]}],"m"],"ok":"[1]: [[object Object]](1,2)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":{"a":1},"url":[1,2]}],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":{"a":1},"url":[1,2]}],null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":{"a":1},"url":[1,2]}],5],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":{"a":1},"url":[1,2]}],""],"ok":"[1]: [[object Object]](1,2)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"x","url":"u"},null],"search"],"error":"Cannot read properties of null (reading 'cite_index')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"x","url":"u"},null],"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"x","url":"u"},null],"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"x","url":"u"},null],"deepseek-chat"],"error":"Cannot read properties of null (reading 'cite_index')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"x","url":"u"},null],"foldx"],"error":"Cannot read properties of null (reading 'cite_index')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"x","url":"u"},null],"m"],"error":"Cannot read properties of null (reading 'cite_index')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"x","url":"u"},null],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"x","url":"u"},null],null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"x","url":"u"},null],5],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"x","url":"u"},null],""],"error":"Cannot read properties of null (reading 'cite_index')"}
+{"fn":"appendSearchCitations","args":[[null],"search"],"error":"Cannot read properties of null (reading 'cite_index')"}
+{"fn":"appendSearchCitations","args":[[null],"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[[null],"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[[null],"deepseek-chat"],"error":"Cannot read properties of null (reading 'cite_index')"}
+{"fn":"appendSearchCitations","args":[[null],"foldx"],"error":"Cannot read properties of null (reading 'cite_index')"}
+{"fn":"appendSearchCitations","args":[[null],"m"],"error":"Cannot read properties of null (reading 'cite_index')"}
+{"fn":"appendSearchCitations","args":[[null],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[null],null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[null],5],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[[null],""],"error":"Cannot read properties of null (reading 'cite_index')"}
+{"fn":"appendSearchCitations","args":[[{"$undefined":true}],"search"],"error":"Cannot read properties of undefined (reading 'cite_index')"}
+{"fn":"appendSearchCitations","args":[[{"$undefined":true}],"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"$undefined":true}],"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"$undefined":true}],"deepseek-chat"],"error":"Cannot read properties of undefined (reading 'cite_index')"}
+{"fn":"appendSearchCitations","args":[[{"$undefined":true}],"foldx"],"error":"Cannot read properties of undefined (reading 'cite_index')"}
+{"fn":"appendSearchCitations","args":[[{"$undefined":true}],"m"],"error":"Cannot read properties of undefined (reading 'cite_index')"}
+{"fn":"appendSearchCitations","args":[[{"$undefined":true}],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"$undefined":true}],null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"$undefined":true}],5],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[[{"$undefined":true}],""],"error":"Cannot read properties of undefined (reading 'cite_index')"}
+{"fn":"appendSearchCitations","args":[[5],"search"],"ok":""}
+{"fn":"appendSearchCitations","args":[[5],"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[[5],"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[[5],"deepseek-chat"],"ok":""}
+{"fn":"appendSearchCitations","args":[[5],"foldx"],"ok":""}
+{"fn":"appendSearchCitations","args":[[5],"m"],"ok":""}
+{"fn":"appendSearchCitations","args":[[5],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[5],null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[5],5],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[[5],""],"ok":""}
+{"fn":"appendSearchCitations","args":[["str"],"search"],"ok":""}
+{"fn":"appendSearchCitations","args":[["str"],"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[["str"],"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[["str"],"deepseek-chat"],"ok":""}
+{"fn":"appendSearchCitations","args":[["str"],"foldx"],"ok":""}
+{"fn":"appendSearchCitations","args":[["str"],"m"],"ok":""}
+{"fn":"appendSearchCitations","args":[["str"],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[["str"],null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[["str"],5],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[["str"],""],"ok":""}
+{"fn":"appendSearchCitations","args":[[true],"search"],"ok":""}
+{"fn":"appendSearchCitations","args":[[true],"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[[true],"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[[true],"deepseek-chat"],"ok":""}
+{"fn":"appendSearchCitations","args":[[true],"foldx"],"ok":""}
+{"fn":"appendSearchCitations","args":[[true],"m"],"ok":""}
+{"fn":"appendSearchCitations","args":[[true],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[true],null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[true],5],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[[true],""],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"t","url":"u"},{"cite_index":1,"title":"t2","url":"u2"}],"search"],"ok":"[1]: [t](u)\n[1]: [t2](u2)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"t","url":"u"},{"cite_index":1,"title":"t2","url":"u2"}],"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"t","url":"u"},{"cite_index":1,"title":"t2","url":"u2"}],"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"t","url":"u"},{"cite_index":1,"title":"t2","url":"u2"}],"deepseek-chat"],"ok":"[1]: [t](u)\n[1]: [t2](u2)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"t","url":"u"},{"cite_index":1,"title":"t2","url":"u2"}],"foldx"],"ok":"[1]: [t](u)\n[1]: [t2](u2)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"t","url":"u"},{"cite_index":1,"title":"t2","url":"u2"}],"m"],"ok":"[1]: [t](u)\n[1]: [t2](u2)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"t","url":"u"},{"cite_index":1,"title":"t2","url":"u2"}],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"t","url":"u"},{"cite_index":1,"title":"t2","url":"u2"}],null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"t","url":"u"},{"cite_index":1,"title":"t2","url":"u2"}],5],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"t","url":"u"},{"cite_index":1,"title":"t2","url":"u2"}],""],"ok":"[1]: [t](u)\n[1]: [t2](u2)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":10},{"cite_index":2},{"cite_index":1}],"search"],"ok":"[1]: [undefined](undefined)\n[2]: [undefined](undefined)\n[10]: [undefined](undefined)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":10},{"cite_index":2},{"cite_index":1}],"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":10},{"cite_index":2},{"cite_index":1}],"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":10},{"cite_index":2},{"cite_index":1}],"deepseek-chat"],"ok":"[1]: [undefined](undefined)\n[2]: [undefined](undefined)\n[10]: [undefined](undefined)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":10},{"cite_index":2},{"cite_index":1}],"foldx"],"ok":"[1]: [undefined](undefined)\n[2]: [undefined](undefined)\n[10]: [undefined](undefined)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":10},{"cite_index":2},{"cite_index":1}],"m"],"ok":"[1]: [undefined](undefined)\n[2]: [undefined](undefined)\n[10]: [undefined](undefined)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":10},{"cite_index":2},{"cite_index":1}],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":10},{"cite_index":2},{"cite_index":1}],null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":10},{"cite_index":2},{"cite_index":1}],5],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":10},{"cite_index":2},{"cite_index":1}],""],"ok":"[1]: [undefined](undefined)\n[2]: [undefined](undefined)\n[10]: [undefined](undefined)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":3,"title":{"$buffer":[66]},"url":{"$bytes":[1,2]}}],"search"],"ok":"[3]: [B](1,2)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":3,"title":{"$buffer":[66]},"url":{"$bytes":[1,2]}}],"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":3,"title":{"$buffer":[66]},"url":{"$bytes":[1,2]}}],"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":3,"title":{"$buffer":[66]},"url":{"$bytes":[1,2]}}],"deepseek-chat"],"ok":"[3]: [B](1,2)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":3,"title":{"$buffer":[66]},"url":{"$bytes":[1,2]}}],"foldx"],"ok":"[3]: [B](1,2)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":3,"title":{"$buffer":[66]},"url":{"$bytes":[1,2]}}],"m"],"ok":"[3]: [B](1,2)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":3,"title":{"$buffer":[66]},"url":{"$bytes":[1,2]}}],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":3,"title":{"$buffer":[66]},"url":{"$bytes":[1,2]}}],null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":3,"title":{"$buffer":[66]},"url":{"$bytes":[1,2]}}],5],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":3,"title":{"$buffer":[66]},"url":{"$bytes":[1,2]}}],""],"ok":"[3]: [B](1,2)"}
+{"fn":"appendSearchCitations","args":[{"$bytes":[1,2,3]},"search"],"ok":""}
+{"fn":"appendSearchCitations","args":[{"$bytes":[1,2,3]},"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[{"$bytes":[1,2,3]},"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[{"$bytes":[1,2,3]},"deepseek-chat"],"ok":""}
+{"fn":"appendSearchCitations","args":[{"$bytes":[1,2,3]},"foldx"],"ok":""}
+{"fn":"appendSearchCitations","args":[{"$bytes":[1,2,3]},"m"],"ok":""}
+{"fn":"appendSearchCitations","args":[{"$bytes":[1,2,3]},{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[{"$bytes":[1,2,3]},null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[{"$bytes":[1,2,3]},5],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[{"$bytes":[1,2,3]},""],"ok":""}
+{"fn":"appendSearchCitations","args":[{"$buffer":[65,66]},"search"],"ok":""}
+{"fn":"appendSearchCitations","args":[{"$buffer":[65,66]},"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[{"$buffer":[65,66]},"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[{"$buffer":[65,66]},"deepseek-chat"],"ok":""}
+{"fn":"appendSearchCitations","args":[{"$buffer":[65,66]},"foldx"],"ok":""}
+{"fn":"appendSearchCitations","args":[{"$buffer":[65,66]},"m"],"ok":""}
+{"fn":"appendSearchCitations","args":[{"$buffer":[65,66]},{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[{"$buffer":[65,66]},null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[{"$buffer":[65,66]},5],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[{"$buffer":[65,66]},""],"ok":""}
+{"fn":"appendSearchCitations","args":["abc","search"],"error":"searchResults.filter is not a function"}
+{"fn":"appendSearchCitations","args":["abc","search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":["abc","SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":["abc","deepseek-chat"],"error":"searchResults.filter is not a function"}
+{"fn":"appendSearchCitations","args":["abc","foldx"],"error":"searchResults.filter is not a function"}
+{"fn":"appendSearchCitations","args":["abc","m"],"error":"searchResults.filter is not a function"}
+{"fn":"appendSearchCitations","args":["abc",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":["abc",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":["abc",5],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":["abc",""],"error":"searchResults.filter is not a function"}
+{"fn":"appendSearchCitations","args":[{},"search"],"error":"searchResults.filter is not a function"}
+{"fn":"appendSearchCitations","args":[{},"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[{},"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[{},"deepseek-chat"],"error":"searchResults.filter is not a function"}
+{"fn":"appendSearchCitations","args":[{},"foldx"],"error":"searchResults.filter is not a function"}
+{"fn":"appendSearchCitations","args":[{},"m"],"error":"searchResults.filter is not a function"}
+{"fn":"appendSearchCitations","args":[{},{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[{},null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[{},5],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[{},""],"error":"searchResults.filter is not a function"}
+{"fn":"appendSearchCitations","args":[{"length":0},"search"],"ok":""}
+{"fn":"appendSearchCitations","args":[{"length":0},"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[{"length":0},"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[{"length":0},"deepseek-chat"],"ok":""}
+{"fn":"appendSearchCitations","args":[{"length":0},"foldx"],"ok":""}
+{"fn":"appendSearchCitations","args":[{"length":0},"m"],"ok":""}
+{"fn":"appendSearchCitations","args":[{"length":0},{"$undefined":true}],"ok":""}
+{"fn":"appendSearchCitations","args":[{"length":0},null],"ok":""}
+{"fn":"appendSearchCitations","args":[{"length":0},5],"ok":""}
+{"fn":"appendSearchCitations","args":[{"length":0},""],"ok":""}
+{"fn":"appendSearchCitations","args":[{"length":2},"search"],"error":"searchResults.filter is not a function"}
+{"fn":"appendSearchCitations","args":[{"length":2},"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[{"length":2},"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[{"length":2},"deepseek-chat"],"error":"searchResults.filter is not a function"}
+{"fn":"appendSearchCitations","args":[{"length":2},"foldx"],"error":"searchResults.filter is not a function"}
+{"fn":"appendSearchCitations","args":[{"length":2},"m"],"error":"searchResults.filter is not a function"}
+{"fn":"appendSearchCitations","args":[{"length":2},{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[{"length":2},null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[{"length":2},5],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[{"length":2},""],"error":"searchResults.filter is not a function"}
+{"fn":"appendSearchCitations","args":[{"$undefined":true},"search"],"error":"Cannot read properties of undefined (reading 'length')"}
+{"fn":"appendSearchCitations","args":[{"$undefined":true},"search-silent"],"error":"Cannot read properties of undefined (reading 'length')"}
+{"fn":"appendSearchCitations","args":[{"$undefined":true},"SEARCH-SILENT"],"error":"Cannot read properties of undefined (reading 'length')"}
+{"fn":"appendSearchCitations","args":[{"$undefined":true},"deepseek-chat"],"error":"Cannot read properties of undefined (reading 'length')"}
+{"fn":"appendSearchCitations","args":[{"$undefined":true},"foldx"],"error":"Cannot read properties of undefined (reading 'length')"}
+{"fn":"appendSearchCitations","args":[{"$undefined":true},"m"],"error":"Cannot read properties of undefined (reading 'length')"}
+{"fn":"appendSearchCitations","args":[{"$undefined":true},{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'length')"}
+{"fn":"appendSearchCitations","args":[{"$undefined":true},null],"error":"Cannot read properties of undefined (reading 'length')"}
+{"fn":"appendSearchCitations","args":[{"$undefined":true},5],"error":"Cannot read properties of undefined (reading 'length')"}
+{"fn":"appendSearchCitations","args":[{"$undefined":true},""],"error":"Cannot read properties of undefined (reading 'length')"}
+{"fn":"appendSearchCitations","args":[null,"search"],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"appendSearchCitations","args":[null,"search-silent"],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"appendSearchCitations","args":[null,"SEARCH-SILENT"],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"appendSearchCitations","args":[null,"deepseek-chat"],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"appendSearchCitations","args":[null,"foldx"],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"appendSearchCitations","args":[null,"m"],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"appendSearchCitations","args":[null,{"$undefined":true}],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"appendSearchCitations","args":[null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"appendSearchCitations","args":[null,5],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"appendSearchCitations","args":[null,""],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"appendSearchCitations","args":[5,"search"],"error":"searchResults.filter is not a function"}
+{"fn":"appendSearchCitations","args":[5,"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[5,"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[5,"deepseek-chat"],"error":"searchResults.filter is not a function"}
+{"fn":"appendSearchCitations","args":[5,"foldx"],"error":"searchResults.filter is not a function"}
+{"fn":"appendSearchCitations","args":[5,"m"],"error":"searchResults.filter is not a function"}
+{"fn":"appendSearchCitations","args":[5,{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[5,null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[5,5],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[5,""],"error":"searchResults.filter is not a function"}
+{"fn":"appendSearchCitations","args":[[],"deepseek-chat"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":11,"title":"thinké[c","url":"FINISHED"},{"cite_index":9,"title":"12search","url":"searchp0"}],"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":3,"title":"12r112","url":"YthinkSE"},{"cite_index":0,"title":"ſ","url":"é007y]re"},{"cite_index":2,"title":"1r1","url":"V.aER"}],"search"],"ok":"[2]: [1r1](V.aER)\n[3]: [12r112](YthinkSE)"}
+{"fn":"cleanDeepSeekToken","args":["L ,-"],"ok":"L ,-"}
+{"fn":"isThinkingModel","args":[""],"ok":false}
+{"fn":"appendSearchCitations","args":[[{"cite_index":-4,"title":"]7silent","url":" +eSEARC"},{"cite_index":"#aésea","title":"7r1&[cit","url":"ſ0073WEB"},{"cite_index":"[citat","title":"search-s","url":"silent"}],"m"],"ok":"[-4]: []7silent]( +eSEARC)\n[#aésea]: [7r1&[cit](ſ0073WEB)\n[[citat]: [search-s](silent)"}
+{"fn":"isSearchModel","args":["V,ereason]007p"],"ok":false}
+{"fn":"appendSearchCitations","args":[[],""],"ok":""}
+{"fn":"appendSearchCitations","args":[[],"m"],"ok":""}
+{"fn":"cleanDeepSeekToken","args":[""],"ok":""}
+{"fn":"isSearchModel","args":["Nr1search"],"ok":true}
+{"fn":"appendSearchCitations","args":[[{"cite_index":0,"title":"é8ſ","url":""}],"search-silent"],"ok":""}
+{"fn":"isThinkingModel","args":["]"],"ok":false}
+{"fn":"isSearchModel","args":["WEB_SEARCHSEARCHINGa"],"ok":true}
+{"fn":"appendSearchCitations","args":[[{"cite_index":4,"title":"","url":"think"},{"cite_index":3,"title":"]91WEB_S","url":"12"},{"cite_index":7,"title":"[silentG","url":"vSEARCHI"}],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"1silen","title":"[silent","url":"é12112a"},{"cite_index":";Z$r1s","title":"","url":"007osear"}],"search-silent"],"ok":""}
+{"fn":"formatStreamContent","args":["foldé",false],"error":"model.toLowerCase is not a function"}
+{"fn":"isSearchModel","args":["asearch-silent007] by"],"ok":true}
+{"fn":"formatStreamContent","args":["3Ea","SEARCH-silent"],"ok":"3Ea"}
+{"fn":"isThinkingModel","args":["ſr1éWEB_SEARCHFINISHED"],"ok":true}
+{"fn":"isSearchModel","args":["1Ea]Oér1"],"ok":false}
+{"fn":"formatStreamContent","args":[" 007","thi"],"ok":" 007"}
+{"fn":"isThinkingModel","args":["29éC1X"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["HSEARCHING12"],"ok":"HSEARCHING12"}
+{"fn":"isThinkingModel","args":["silenté007"],"ok":false}
+{"fn":"isThinkingModel","args":["r11o007W"],"ok":true}
+{"fn":"isThinkingModel","args":["~]think"],"ok":true}
+{"fn":"formatStreamContent","args":["007WEB_SEARCH","THINK"],"ok":"007WEB_SEARCH"}
+{"fn":"formatStreamContent","args":["thinksC007",true],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[[],"search"],"ok":""}
+{"fn":"cleanDeepSeekToken","args":["NSEARCHING"],"ok":"NSEARCHING"}
+{"fn":"isSearchModel","args":["r1reason1"],"ok":false}
+{"fn":"appendSearchCitations","args":[[{"cite_index":5,"title":"G","url":""}],"deepseek-chat"],"ok":"[5]: [G]()"}
+{"fn":"appendSearchCitations","args":[[],{"$undefined":true}],"ok":""}
+{"fn":"appendSearchCitations","args":[[],"foldx"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"12[cit","title":"WEB_SEAR","url":"wL"},{"cite_index":6,"title":"SEARCHO[","url":"FINISHED"}],"search-silent"],"ok":""}
+{"fn":"cleanDeepSeekToken","args":["think^ WEB_SEARCHsilent"],"ok":"think^ WEB_SEARCHsilent"}
+{"fn":"formatStreamContent","args":["lSEARCH","REASON"],"ok":"lSEARCH"}
+{"fn":"appendSearchCitations","args":[[],"search-silent"],"ok":""}
+{"fn":"formatStreamContent","args":["ſ$IM","SEARCH "],"ok":"ſ$IM"}
+{"fn":"isSearchModel","args":["]YFINISHEDKh8q"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["[citation:bSEARCHfold"],"ok":"[citation:bSEARCHfold"}
+{"fn":"formatStreamContent","args":["SEARCH) WEB_SEARCH^]","research"],"ok":") WEB_SEARCH^]"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":6,"title":"SEARCHIN","url":""},{"cite_index":4,"title":"SEARCHIN","url":"silentse"},{"cite_index":"M","title":"ar1searc","url":"WEB_SEAR"}],"foldx"],"ok":"[4]: [SEARCHIN](silentse)\n[6]: [SEARCHIN]()\n[M]: [ar1searc](WEB_SEAR)"}
+{"fn":"appendSearchCitations","args":[[],"search"],"ok":""}
+{"fn":"formatStreamContent","args":["K","folded"],"ok":"K"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":10,"title":"","url":"think]"}],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["[citation:a1112","Search-Silent"],"ok":"[citation:a1112"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"think1","title":"reasonnA","url":"SEARCH"},{"cite_index":5,"title":"]search-","url":"reason"},{"cite_index":"ésearc","title":"","url":"7afold[c"}],"search"],"ok":"[think1]: [reasonnA](SEARCH)\n[5]: []search-](reason)\n[ésearc]: [](7afold[c)"}
+{"fn":"formatStreamContent","args":["search","SEARCH "],"ok":""}
+{"fn":"isThinkingModel","args":["ſ"],"ok":false}
+{"fn":"isThinkingModel","args":["12Nsearch-silent/"],"ok":false}
+{"fn":"appendSearchCitations","args":[[{"cite_index":13,"title":"FINISHED","url":"007ſ"}],"search-silent"],"ok":""}
+{"fn":"formatStreamContent","args":["*]","Reason"],"ok":"*]"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":7,"title":"SEARCHID","url":"search-s"},{"cite_index":10,"title":"zé","url":"}othinké"}],null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"isSearchModel","args":["007)é"],"ok":false}
+{"fn":"isSearchModel","args":["r1WEB_SEARCHſp"],"ok":true}
+{"fn":"appendSearchCitations","args":[[],"foldx"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"lSEARC","title":"6]oPWEB_","url":"zr1SEARC"},{"cite_index":1,"title":"SEARCHCs","url":"SEARCHIN"},{"cite_index":4,"title":"FINISHED","url":"r1a12"}],""],"ok":"[lSEARC]: [6]oPWEB_](zr1SEARC)\n[1]: [SEARCHCs](SEARCHIN)\n[4]: [FINISHED](r1a12)"}
+{"fn":"isSearchModel","args":[""],"ok":false}
+{"fn":"appendSearchCitations","args":[[{"cite_index":10,"title":"search é","url":"reason47"},{"cite_index":-1,"title":"]","url":"silent]f"}],""],"ok":"[-1]: []](silent]f)\n[10]: [search é](reason47)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"think","url":"reasonfo"}],"foldx"],"ok":"[1]: [think](reasonfo)"}
+{"fn":"formatStreamContent","args":["fold'1SEARCHING","ThinkModel"],"ok":"fold'1SEARCHING"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":12,"title":"","url":"*fold&th"}],null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":6,"title":"qWEB_SEA","url":"b"},{"cite_index":"thinkW","title":"Msilent1","url":"10SEARCH"},{"cite_index":8,"title":"n","url":"?SEARCHa"}],"search-silent"],"ok":""}
+{"fn":"formatStreamContent","args":["ſ[citation:SEARCHING",[]],"error":"model.toLowerCase is not a function"}
+{"fn":"isSearchModel","args":["ſ é12"],"ok":false}
+{"fn":"appendSearchCitations","args":[[{"cite_index":0,"title":"|search-","url":"a"}],"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":-5,"title":"","url":"r11212th"}],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[],{"$undefined":true}],"ok":""}
+{"fn":"isSearchModel","args":["search-silent"],"ok":true}
+{"fn":"formatStreamContent","args":["a9~12","R1-FAST"],"ok":"a9~12"}
+{"fn":"isSearchModel","args":["think/1SEARCHSEARCH5"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["foldthinkaſ12b007"],"ok":"foldthinkaſ12b007"}
+{"fn":"isSearchModel","args":["1SEARCHFINISHED"],"ok":true}
+{"fn":"formatStreamContent","args":["silent","thinké"],"ok":"silent"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":6,"title":"1silent ","url":"fold(  m"}],"search"],"ok":"[6]: [1silent ](fold(  m)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"+éYr15","title":"search-s","url":"SEARCHIN"},{"cite_index":"W","title":"FINISHED","url":"search-s"}],"deepseek-chat"],"ok":"[+éYr15]: [search-s](SEARCHIN)\n[W]: [FINISHED](search-s)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":8,"title":"ſHWEB_SE","url":"_search"},{"cite_index":2,"title":":SEARCHI","url":".ve"},{"cite_index":12,"title":"search-s","url":"search@S"}],"m"],"ok":"[2]: [:SEARCHI](.ve)\n[8]: [ſHWEB_SE](_search)\n[12]: [search-s](search@S)"}
+{"fn":"formatStreamContent","args":["aSureasonSEARCHINGHſ","websearch"],"ok":"aSureasonSEARCHINGHſ"}
+{"fn":"formatStreamContent","args":["search-silent","reasoning-pro"],"ok":"-silent"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":6,"title":"r1fold1t","url":""},{"cite_index":10,"title":"]","url":"WEB_SEAR"},{"cite_index":3,"title":"silentse","url":"]007thin"}],"m"],"ok":"[3]: [silentse](]007thin)\n[6]: [r1fold1t]()\n[10]: []](WEB_SEAR)"}
+{"fn":"cleanDeepSeekToken","args":["WEB_SEARCHſ"],"ok":"ſ"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":-1,"title":"\\a","url":"think se"},{"cite_index":"Rſſ","title":"ſaMsearc","url":"ſ silent"},{"cite_index":2,"title":"","url":""}],"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":7,"title":"[U007","url":""},{"cite_index":"SEARCH","title":"thinksil","url":"aG[citat"}],""],"ok":"[7]: [[U007]()\n[SEARCH]: [thinksil](aG[citat)"}
+{"fn":"isThinkingModel","args":[""],"ok":false}
+{"fn":"formatStreamContent","args":["@reasonWEB_SEARCHWEB_SEARCHsilent",[1]],"error":"model.toLowerCase is not a function"}
+{"fn":"isSearchModel","args":["searchreasonaſ"],"ok":true}
+{"fn":"formatStreamContent","args":["SEARCHreasonſ",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":13,"title":"fold]é9a","url":"SEARCHIN"},{"cite_index":-3,"title":"a12","url":"1WEB_SEA"}],"m"],"ok":"[-3]: [a12](1WEB_SEA)\n[13]: [fold]é9a](SEARCHIN)"}
+{"fn":"formatStreamContent","args":["thinkaſ[citation:1a","SEARCHINGING"],"ok":"thinkaſ[citation:1a"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"=ér1","title":"SEARCHIN","url":"lreason"}],5],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[[],"search"],"ok":""}
+{"fn":"cleanDeepSeekToken","args":["125think"],"ok":"125think"}
+{"fn":"cleanDeepSeekToken","args":["foldSEARCH1 thinkreason]"],"ok":"foldSEARCH1 thinkreason]"}
+{"fn":"isSearchModel","args":["]"],"ok":false}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"a{","title":"a1FINISH","url":"HNe[cita"},{"cite_index":14,"title":"think1FI","url":"silent"},{"cite_index":"r1[cit","title":"thinkSEA","url":"SEARCHIN"}],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"cleanDeepSeekToken","args":["silent12SEARCHING007searchsearch-silentfold"],"ok":"silent12SEARCHING007searchsearch-silentfold"}
+{"fn":"isSearchModel","args":[""],"ok":false}
+{"fn":"appendSearchCitations","args":[[],"search-silent"],"ok":""}
+{"fn":"isSearchModel","args":["gFINISHED"],"ok":false}
+{"fn":"appendSearchCitations","args":[[],5],"ok":""}
+{"fn":"cleanDeepSeekToken","args":["<1"],"ok":"<1"}
+{"fn":"formatStreamContent","args":["C","search"],"ok":"C"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":12,"title":"p]fold1","url":""}],"foldx"],"ok":"[12]: [p]fold1]()"}
+{"fn":"isSearchModel","args":["fold]"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["[citation:WEB_SEARCH -foldSEARCHING"],"ok":"[citation:WEB_SEARCH -foldSEARCHING"}
+{"fn":"formatStreamContent","args":["","my-think-x"],"ok":""}
+{"fn":"formatStreamContent","args":["0071r1A|","websearch"],"ok":"0071r1A|"}
+{"fn":"cleanDeepSeekToken","args":["Vsilent]DOSEARCH1"],"ok":"Vsilent]DOSEARCH1"}
+{"fn":"formatStreamContent","args":["r1Qreasonsearch-silent8 ","researchfold"],"ok":"r1Qreasonsearch-silent8 "}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"s007","title":"r1FINISH","url":"007<sear"},{"cite_index":6,"title":"Tfoldr1W","url":"1"}],""],"ok":"[s007]: [r1FINISH](007<sear)\n[6]: [Tfoldr1W](1)"}
+{"fn":"isThinkingModel","args":["] "],"ok":false}
+{"fn":"isThinkingModel","args":["aasilent"],"ok":false}
+{"fn":"formatStreamContent","args":["]é[citation:#FINISHED","web_search"],"ok":"]é[citation:#"}
+{"fn":"isSearchModel","args":["[citation:,"],"ok":false}
+{"fn":"isSearchModel","args":[""],"ok":false}
+{"fn":"appendSearchCitations","args":[[{"cite_index":-5,"title":"silent[c","url":"SEARCH"},{"cite_index":"","title":"!WEB_SEA","url":"search-s"}],"m"],"ok":"[-5]: [silent[c](SEARCH)"}
+{"fn":"formatStreamContent","args":["007o&FINISHED@a",""],"ok":"007o&@a"}
+{"fn":"cleanDeepSeekToken","args":[""],"ok":""}
+{"fn":"formatStreamContent","args":["007éfoldSEARCHING",null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["007ſ","ré1"],"ok":"007ſ"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"112oSE","title":"]ſr1","url":""}],"search-silent"],"ok":""}
+{"fn":"formatStreamContent","args":["Psilentwsilent]Tr1","deepseek-r1"],"ok":"Psilentwsilent]Tr1"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":6,"title":"0psearch","url":"RſRWEB_S"},{"cite_index":14,"title":"]r1think","url":"007FINIS"}],"search"],"ok":"[6]: [0psearch](RſRWEB_S)\n[14]: []r1think](007FINIS)"}
+{"fn":"formatStreamContent","args":["[citation:",[1]],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"[$i","title":"é[citati","url":"a[citati"}],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"appendSearchCitations","args":[[],"search-silent"],"ok":""}
+{"fn":"isThinkingModel","args":["ſOz"],"ok":false}
+{"fn":"formatStreamContent","args":["aSEARCHWEB_SEARCHHr1SEARCH",""],"ok":"aSEARCHWEB_SEARCHHr1SEARCH"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"aſ]","title":"SEARCH","url":""},{"cite_index":9,"title":"search;ſ","url":"007 0SEA"}],"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[[],""],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"ſ$SEAR","title":"search-s","url":"OSEARCHI"}],""],"ok":"[ſ$SEAR]: [search-s](OSEARCHI)"}
+{"fn":"appendSearchCitations","args":[[],null],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":-2,"title":"KFINISHE","url":"think"}],"deepseek-chat"],"ok":"[-2]: [KFINISHE](think)"}
+{"fn":"appendSearchCitations","args":[[],{"$undefined":true}],"ok":""}
+{"fn":"cleanDeepSeekToken","args":["search-silentfold{reason12M"],"ok":"-silentfold{reason12M"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":10,"title":"Ueé]","url":"a]SEARCH"}],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"cleanDeepSeekToken","args":["éV]"],"ok":"éV]"}
+{"fn":"formatStreamContent","args":["[citation:1007SEARCHING[citation:search","SEARCHINGING"],"ok":"[citation:1007SEARCHING[citation:search"}
+{"fn":"isSearchModel","args":["é"],"ok":false}
+{"fn":"isThinkingModel","args":["312a121"],"ok":false}
+{"fn":"formatStreamContent","args":["","deepseek-reasoner"],"ok":""}
+{"fn":"appendSearchCitations","args":[[],""],"ok":""}
+{"fn":"isSearchModel","args":["r1search-silent[citation:<foldFINISHED12"],"ok":true}
+{"fn":"isThinkingModel","args":["searchs foldj"],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["= ſw@|"],"ok":"= ſw@|"}
+{"fn":"isSearchModel","args":["FINISHEDfoldfold"],"ok":true}
+{"fn":"formatStreamContent","args":["","web_search"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":12,"title":"007r13 1","url":"SEARCH?"},{"cite_index":"","title":"mR","url":"+]"}],"m"],"ok":"[12]: [007r13 1](SEARCH?)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"search","title":"searchWé","url":"<SEARCHI"},{"cite_index":3,"title":"WEB_SEAR","url":"think"},{"cite_index":"007","title":"J0071WEB","url":"zé"}],"search"],"ok":"[search]: [searchWé](<SEARCHI)\n[3]: [WEB_SEAR](think)\n[007]: [J0071WEB](zé)"}
+{"fn":"appendSearchCitations","args":[[],5],"ok":""}
+{"fn":"isThinkingModel","args":[""],"ok":false}
+{"fn":"isThinkingModel","args":["]SEARCHINGfold="],"ok":false}
+{"fn":"cleanDeepSeekToken","args":["r1;fold1A"],"ok":"r1;fold1A"}
+{"fn":"formatStreamContent","args":["ſn007(> [citation:","web-search"],"ok":"ſn007(> [citation:"}
+{"fn":"formatStreamContent","args":["1silentfold reason",[]],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["","SEARCHING"],"ok":""}
+{"fn":"isSearchModel","args":["WEB_SEARCH"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["think1007]asearch"],"ok":"think1007]asearch"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":8,"title":"5r007","url":"é"}],"search"],"ok":"[8]: [5r007](é)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":-5,"title":"reason]F","url":"ſéSEARCH"},{"cite_index":4,"title":"12SEARCH","url":"search[c"}],"deepseek-chat"],"ok":"[-5]: [reason]F](ſéSEARCH)\n[4]: [12SEARCH](search[c)"}
+{"fn":"formatStreamContent","args":["11 [citation:search-silent[citation:/",true],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"Ja7scB","title":"lSEARCHI","url":"SEARCH"},{"cite_index":"]o [ci","title":"reason","url":"FINISHED"},{"cite_index":"","title":"silentre","url":"SEARCHht"}],"m"],"ok":"[Ja7scB]: [lSEARCHI](SEARCH)\n[]o [ci]: [reason](FINISHED)"}
+{"fn":"cleanDeepSeekToken","args":["FINISHED]WEB_SEARCH"],"ok":"]WEB_SEARCH"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":-5,"title":"","url":"reasonre"},{"cite_index":10,"title":"SEARCH","url":"éſMFINIS"}],"search-silent"],"ok":""}
+{"fn":"isSearchModel","args":["é}"],"ok":false}
+{"fn":"appendSearchCitations","args":[[{"cite_index":7,"title":"0\"6searc","url":"SEARCHre"},{"cite_index":0,"title":"","url":""},{"cite_index":12,"title":"aksearch","url":"a3"}],""],"ok":"[7]: [0\"6searc](SEARCHre)\n[12]: [aksearch](a3)"}
+{"fn":"formatStreamContent","args":["[citation: search-silent3r1",{}],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["FINISHEDsearch-silent[ ","THINK"],"ok":"-silent[ "}
+{"fn":"isSearchModel","args":["foldr1SEARCHING007ac"],"ok":true}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"ſ 1r1r","title":"[007sile","url":"7FINISHE"},{"cite_index":13,"title":"(r1","url":"ér1g"}],"deepseek-chat"],"ok":"[ſ 1r1r]: [[007sile](7FINISHE)\n[13]: [(r1](ér1g)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":-5,"title":"4ſa2WEB_","url":"k"}],"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":14,"title":"","url":"]search "}],"search-silent"],"ok":""}
+{"fn":"formatStreamContent","args":["yA(thinkE","1r"],"ok":"yA(thinkE"}
+{"fn":"appendSearchCitations","args":[[],"m"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":-5,"title":"wCſ1[cit","url":"<9"},{"cite_index":0,"title":"r112SEAR","url":"V silent"},{"cite_index":13,"title":"5FSEARCH","url":"*r1007SE"}],"m"],"ok":"[-5]: [wCſ1[cit](<9)\n[13]: [5FSEARCH](*r1007SE)"}
+{"fn":"isSearchModel","args":["qsearch"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["éthink6n"],"ok":"éthink6n"}
+{"fn":"formatStreamContent","args":["{Qr1]","folder"],"ok":"{Qr1]"}
+{"fn":"isThinkingModel","args":["7searchi"],"ok":false}
+{"fn":"formatStreamContent","args":["think1",{}],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":7,"title":"r1","url":""},{"cite_index":13,"title":"FINISHED","url":"#search<"},{"cite_index":8,"title":"i007WEB_","url":"é[citati"}],"m"],"ok":"[7]: [r1]()\n[8]: [i007WEB_](é[citati)\n[13]: [FINISHED](#search<)"}
+{"fn":"appendSearchCitations","args":[[],"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":-5,"title":"lKsearch","url":"NSEARCH"},{"cite_index":"","title":"think WE","url":"\\ "},{"cite_index":3,"title":"FNfoldWE","url":"q"}],"SEARCH-SILENT"],"ok":""}
+{"fn":"formatStreamContent","args":["007","research"],"ok":"007"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"*","title":"r1","url":""},{"cite_index":0,"title":"ſWEB_SEA","url":"[citatio"},{"cite_index":14,"title":"searchB","url":"fold]1re"}],"foldx"],"ok":"[*]: [r1]()\n[14]: [searchB](fold]1re)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":8,"title":"search-s","url":"SEARCHIN"},{"cite_index":"IéWEB_","title":"|1[citat","url":""},{"cite_index":13,"title":"searchse","url":"aéW 12é "}],"search"],"ok":"[8]: [search-s](SEARCHIN)\n[IéWEB_]: [|1[citat]()\n[13]: [searchse](aéW 12é )"}
+{"fn":"formatStreamContent","args":["WEB_SEARCHSEARCH007[citation:search-silentwS","SEARCH "],"ok":"SEARCH007[citation:search-silentwS"}
+{"fn":"formatStreamContent","args":["search-silent[citation:007Lsearch","1r"],"ok":"-silent[citation:007Lsearch"}
+{"fn":"formatStreamContent","args":["thinksearch-silent]fold","researchfold"],"ok":"thinksearch-silent]fold"}
+{"fn":"formatStreamContent","args":["Gthinkfoldthinksearch-silent","SEARCHING"],"ok":"Gthinkfoldthinksearch-silent"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"1]r1SE","title":"]","url":""}],""],"ok":"[1]r1SE]: []]()"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"","title":"SEARCHIN","url":"QNHFINIS"},{"cite_index":2,"title":"12?searc","url":"SEARCHIN"},{"cite_index":7,"title":"fold>12J","url":"reasonse"}],"search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":-4,"title":"ſsearch-","url":"KthinkC"},{"cite_index":"","title":"[citatio","url":"~ſ"}],5],"error":"model.toLowerCase is not a function"}
+{"fn":"isThinkingModel","args":["fold1a +]search-silent"],"ok":false}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"foldY","url":"KSEARCH"},{"cite_index":7,"title":"search-s","url":"searchWE"},{"cite_index":11,"title":"11 ","url":"<[citati"}],"foldx"],"ok":"[1]: [foldY](KSEARCH)\n[7]: [search-s](searchWE)\n[11]: [11 ](<[citati)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":12,"title":"&h]","url":""},{"cite_index":4,"title":"007a~{re","url":""}],"m"],"ok":"[4]: [007a~{re]()\n[12]: [&h]]()"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":8,"title":"t","url":""},{"cite_index":2,"title":"qv ","url":" "},{"cite_index":-4,"title":"","url":" "}],"foldx"],"ok":"[-4]: []( )\n[2]: [qv ]( )\n[8]: [t]()"}
+{"fn":"cleanDeepSeekToken","args":["U]silentP"],"ok":"U]silentP"}
+{"fn":"formatStreamContent","args":["[citation:silent","SEARCH-silent"],"ok":"[citation:silent"}
+{"fn":"formatStreamContent","args":["1 WEB_SEARCH/SEARCHINGr","ThinkModel"],"ok":"1 WEB_SEARCH/SEARCHINGr"}
+{"fn":"cleanDeepSeekToken","args":["search-silent"],"ok":"-silent"}
+{"fn":"cleanDeepSeekToken","args":["j"],"ok":"j"}
+{"fn":"formatStreamContent","args":["silent_J[citation:think","research"],"ok":"silent_J[citation:think"}
+{"fn":"formatStreamContent","args":["0]ſ","SEARCH-silent"],"ok":"0]ſ"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":3,"title":"7:","url":"007é"},{"cite_index":1,"title":"WEB_SEAR","url":"@thinkse"}],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'toLowerCase')"}
+{"fn":"cleanDeepSeekToken","args":["wSbsilent[citation:ſ"],"ok":"wSbsilent[citation:ſ"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"psilentA","url":"12x1`z"}],"deepseek-chat"],"ok":"[1]: [psilentA](12x1`z)"}
+{"fn":"formatStreamContent","args":[" f","ThinkModel"],"ok":" f"}
+{"fn":"formatStreamContent","args":["nreasonwy reason]","Reason"],"ok":"nreasonwy reason]"}
+{"fn":"isSearchModel","args":["searchsilent2"],"ok":true}
+{"fn":"isSearchModel","args":["l]r1"],"ok":false}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"WEB_SE","title":"?.fold)[","url":"007m Oj"},{"cite_index":"[citat","title":"{@ſSEARC","url":"$r1SEARC"},{"cite_index":11,"title":"","url":"WEB_SEAR"}],"m"],"ok":"[WEB_SE]: [?.fold)[](007m Oj)\n[[citat]: [{@ſSEARC]($r1SEARC)\n[11]: [](WEB_SEAR)"}
+{"fn":"formatStreamContent","args":["FINISHED007`1]P ","ThinkModel"],"ok":"007`1]P "}
+{"fn":"formatStreamContent","args":["[citation:~) ","r"],"ok":"[citation:~) "}
+{"fn":"isThinkingModel","args":["@"],"ok":false}
+{"fn":"formatStreamContent","args":["xQ_","SEARCH-silent"],"ok":"xQ_"}
+{"fn":"formatStreamContent","args":["12]searchSEARCHINGa12",0],"error":"model.toLowerCase is not a function"}
+{"fn":"isSearchModel","args":[""],"ok":false}
+{"fn":"formatStreamContent","args":["silent007|fold","ré1"],"ok":"silent007|fold"}
+{"fn":"isSearchModel","args":["]"],"ok":false}
+{"fn":"formatStreamContent","args":["e1]H[citation:silent]","deepseek-r1"],"ok":"e1]H[citation:silent]"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":8,"title":"a5SEARCH","url":"3]WEB_SE"}],""],"ok":"[8]: [a5SEARCH](3]WEB_SE)"}
+{"fn":"isSearchModel","args":["[citation: "],"ok":false}
+{"fn":"formatStreamContent","args":["X SEARCHINGsilent$  ","ThinkModel"],"ok":"X SEARCHINGsilent$  "}
+{"fn":"isThinkingModel","args":["a"],"ok":false}
+{"fn":"formatStreamContent","args":["ssearch[citation:12silentfold",[]],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":-3,"title":"search-s","url":" "}],5],"error":"model.toLowerCase is not a function"}
+{"fn":"isSearchModel","args":["]searchsilentWEB_SEARCHSEARCHING1 "],"ok":true}
+{"fn":"formatStreamContent","args":["FINISHED cm","rea"],"ok":" cm"}
+{"fn":"appendSearchCitations","args":[[],"SEARCH-SILENT"],"ok":""}
+{"fn":"isSearchModel","args":["1"],"ok":false}
+{"fn":"appendSearchCitations","args":[[{"cite_index":11,"title":"WEB_SEAR","url":"SEARCHFI"},{"cite_index":"9a+sea","title":"","url":"searchth"}],"m"],"ok":"[11]: [WEB_SEAR](SEARCHFI)\n[9a+sea]: [](searchth)"}
+{"fn":"formatStreamContent","args":["","search"],"ok":""}
+{"fn":"isSearchModel","args":["ſ.think12searchreasonSEARCHING"],"ok":true}
+{"fn":"formatStreamContent","args":["éa1",false],"error":"model.toLowerCase is not a function"}
+{"fn":"isSearchModel","args":["search-silenté"],"ok":true}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"fold","url":"y"},{"cite_index":13,"title":"WEB_SEAR","url":"search-s"},{"cite_index":"SEARCH","title":"u )12","url":"SEARCHe]"}],"search"],"ok":"[1]: [fold](y)\n[13]: [WEB_SEAR](search-s)\n[SEARCH]: [u )12](SEARCHe])"}
+{"fn":"isThinkingModel","args":["lSEARCHt[citation:SEARCH"],"ok":false}
+{"fn":"formatStreamContent","args":["00712",""],"ok":"00712"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":10,"title":"é[citati","url":"0071tére"},{"cite_index":6,"title":"search ","url":" [SEARCH"},{"cite_index":10,"title":"","url":"r1fold[c"}],"search"],"ok":"[6]: [search ]( [SEARCH)\n[10]: [é[citati](0071tére)\n[10]: [](r1fold[c)"}
+{"fn":"formatStreamContent","args":["[citation:thinksilentsearch-silentsearch[citation:1","web_search"],"ok":"[citation:thinksilentsearch-silentsearch[citation:1"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":5,"title":"SEARCHIN","url":")12'"},{"cite_index":4,"title":"","url":""},{"cite_index":"WEB_SE","title":"`a,r1\\!","url":"r1"}],"foldx"],"ok":"[4]: []()\n[5]: [SEARCHIN]()12')\n[WEB_SE]: [`a,r1\\!](r1)"}
+{"fn":"formatStreamContent","args":["[citation:","SEARCH"],"ok":"[citation:"}
+{"fn":"isThinkingModel","args":["ſWEB_SEARCH"],"ok":false}
+{"fn":"formatStreamContent","args":["reasonSEARCHINGSEARCHING12r1search1","R1-FAST"],"ok":"reasonSEARCHINGSEARCHING12r1search1"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":10,"title":"JWEB_SEA","url":"[citatio"},{"cite_index":12,"title":"9","url":""}],"search-silent"],"ok":""}
+{"fn":"isThinkingModel","args":["thinkO"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["think007FINISHED3"],"ok":"think0073"}
+{"fn":"isSearchModel","args":["r1search-silentWEB_SEARCH"],"ok":true}
+{"fn":"formatStreamContent","args":["","research"],"ok":""}
+{"fn":"isThinkingModel","args":["rvc "],"ok":false}
+{"fn":"appendSearchCitations","args":[[{"cite_index":1,"title":"","url":"5Tsilent"},{"cite_index":"search","title":"silentWE","url":"]"},{"cite_index":9,"title":"007FINIS","url":"C  ]WEB_"}],""],"ok":"[1]: [](5Tsilent)\n[search]: [silentWE](])\n[9]: [007FINIS](C  ]WEB_)"}
+{"fn":"isSearchModel","args":[""],"ok":false}
+{"fn":"cleanDeepSeekToken","args":[" silentreasonsearch-silent"],"ok":" silentreasonsearch-silent"}
+{"fn":"appendSearchCitations","args":[[],"foldx"],"ok":""}
+{"fn":"appendSearchCitations","args":[[],"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":10,"title":"[citatio","url":"h` 2é1"},{"cite_index":11,"title":"007","url":"9reasonh"}],"foldx"],"ok":"[10]: [[citatio](h` 2é1)\n[11]: [007](9reasonh)"}
+{"fn":"isThinkingModel","args":[")16m*."],"ok":false}
+{"fn":"formatStreamContent","args":["thinkj","reasoning-pro"],"ok":"thinkj"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"`","title":"ébTh","url":"12SEARCH"}],"SEARCH-SILENT"],"ok":""}
+{"fn":"formatStreamContent","args":["FINISHEDawthinkB","folder"],"ok":"awthinkB"}
+{"fn":"appendSearchCitations","args":[[],"SEARCH-SILENT"],"ok":""}
+{"fn":"formatStreamContent","args":["search]a[",{"toLowerCase":{"$undefined":true}}],"error":"model.toLowerCase is not a function"}
+{"fn":"cleanDeepSeekToken","args":["Ir1E"],"ok":"Ir1E"}
+{"fn":"isSearchModel","args":["Q"],"ok":false}
+{"fn":"formatStreamContent","args":["ſaFINISHED","SEARCHING"],"ok":"ſa"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":-3,"title":"[citatio","url":"reasonSE"}],"search"],"ok":"[-3]: [[citatio](reasonSE)"}
+{"fn":"formatStreamContent","args":["search-silentMm","SEARCH "],"ok":"-silentMm"}
+{"fn":"formatStreamContent","args":["reasonat,SEARCHINGsearch-silentM","research"],"ok":"reasonat,SEARCHINGsearch-silentM"}
+{"fn":"formatStreamContent","args":["",[1]],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["reasonfoldSEARCHfold","1r"],"ok":"reasonfoldSEARCHfold"}
+{"fn":"isThinkingModel","args":["007FINISHEDSEARCH"],"ok":false}
+{"fn":"isSearchModel","args":["WEB_SEARCHa%Vsearch-silentthink"],"ok":true}
+{"fn":"appendSearchCitations","args":[[],"SEARCH-SILENT"],"ok":""}
+{"fn":"appendSearchCitations","args":[[{"cite_index":7,"title":"searchWE","url":"BSEARCHs"}],"search-silent"],"ok":""}
+{"fn":"formatStreamContent","args":["silent}","research"],"ok":"silent}"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":-4,"title":"reasonoa","url":""},{"cite_index":"]","title":"@#007","url":"silent"}],null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"isSearchModel","args":["ſ0WEB_SEARCHTsearch-silent|"],"ok":true}
+{"fn":"cleanDeepSeekToken","args":["1%éreasonſaSEARCHING"],"ok":"1%éreasonſaSEARCHING"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":8,"title":"FINISHED","url":"silenté "},{"cite_index":13,"title":"searchSE","url":"foldthin"},{"cite_index":"s1sear","title":"(search","url":"r1 r1"}],null],"error":"Cannot read properties of null (reading 'toLowerCase')"}
+{"fn":"formatStreamContent","args":["SEARCHING5+FINISHEDéthink1","REASON"],"ok":"ING5+éthink1"}
+{"fn":"isSearchModel","args":["r1searchaSEARCHING"],"ok":true}
+{"fn":"isThinkingModel","args":["12éfold;0search-silent[citation:"],"ok":false}
+{"fn":"isSearchModel","args":["reason_"],"ok":false}
+{"fn":"appendSearchCitations","args":[[{"cite_index":2,"title":"","url":"search-s"},{"cite_index":-1,"title":"thinkfol","url":" SEARCHW"}],"SEARCH-SILENT"],"ok":""}
+{"fn":"cleanDeepSeekToken","args":["search-silentthinksearch-silent1aéFINISHED"],"ok":"-silentthinksearch-silent1aé"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":5,"title":"search-s","url":""},{"cite_index":14,"title":" ","url":""}],"deepseek-chat"],"ok":"[5]: [search-s]()\n[14]: [ ]()"}
+{"fn":"formatStreamContent","args":["","search-silent"],"ok":""}
+{"fn":"appendSearchCitations","args":[[],"foldx"],"ok":""}
+{"fn":"formatStreamContent","args":["search007reasonr1","1r"],"ok":"007reasonr1"}
+{"fn":"cleanDeepSeekToken","args":["silentsilent^search-silent"],"ok":"silentsilent^search-silent"}
+{"fn":"formatStreamContent","args":["]=foldK) ",true],"error":"model.toLowerCase is not a function"}
+{"fn":"formatStreamContent","args":["silent",0],"error":"model.toLowerCase is not a function"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":14,"title":"ESEARCHI","url":"SEARCHIN"}],""],"ok":"[14]: [ESEARCHI](SEARCHIN)"}
+{"fn":"appendSearchCitations","args":[[{"cite_index":"1SEARC","title":"aFINISHE","url":"reason|é"},{"cite_index":13,"title":"silent\"","url":"o fold]s"},{"cite_index":11,"title":"Kw","url":"searchre"}],"m"],"ok":"[1SEARC]: [aFINISHE](reason|é)\n[11]: [Kw](searchre)\n[13]: [silent\"](o fold]s)"}
+{"fn":"appendSearchCitations","args":[[],{"$undefined":true}],"ok":""}
+{"fn":"formatStreamContent","args":["é","Reason"],"ok":"é"}
+{"fn":"isSearchModel","args":["6123FINISHED1"],"ok":false}
