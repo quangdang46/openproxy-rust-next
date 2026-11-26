@@ -5,12 +5,18 @@
 
 import { v4 as uuidv4 } from "uuid";
 import zlib from "zlib";
+import { createRequire } from "node:module";
+
+
+// Pure codec slice ported to Rust: rust/cursor-protobuf (22 exports).
+// js_only: encodeRequest/buildChatRequest/generateCursorBody/generateToolResultBody
+// (uuidv4), wrapConnectRPCFrame/parseConnectRPCFrame (zlib), encodeMetadata (env/date).
+const require = createRequire(import.meta.url);
+const rustCPB = require("../../../../rust/cursor-protobuf/index.cjs");
 
 const DEBUG = process.env.CURSOR_PROTOBUF_DEBUG === "1";
 const log = (tag, ...args) => DEBUG && console.log(`[PROTOBUF:${tag}]`, ...args);
-const textDecoder = new TextDecoder();
 
-const PROTOBUF_SCHEMA_VERSION = "1.1.3";
 
 // ==================== SCHEMAS ====================
 
@@ -173,59 +179,6 @@ const FIELD = {
   THINKING_TEXT: 1
 };
 
-// Known response field numbers — used to detect unknown fields from protocol updates
-const KNOWN_RESPONSE_FIELDS = new Set([
-  FIELD.TOOL_CALL,
-  FIELD.RESPONSE,
-  FIELD.TOOL_ID,
-  FIELD.TOOL_NAME,
-  FIELD.TOOL_RAW_ARGS,
-  FIELD.TOOL_IS_LAST,
-  FIELD.TOOL_MCP_PARAMS,
-  FIELD.RESPONSE_TEXT,
-  FIELD.THINKING
-]);
-
-// ==================== PRIMITIVE ENCODING ====================
-
-export function encodeVarint(value) {
-  const bytes = [];
-  while (value >= 0x80) {
-    bytes.push((value & 0x7F) | 0x80);
-    value >>>= 7;
-  }
-  bytes.push(value & 0x7F);
-  return new Uint8Array(bytes);
-}
-
-export function encodeField(fieldNum, wireType, value) {
-  const tag = (fieldNum << 3) | wireType;
-  const tagBytes = encodeVarint(tag);
-
-  if (wireType === WIRE_TYPE.VARINT) {
-    const valueBytes = encodeVarint(value);
-    return concatArrays(tagBytes, valueBytes);
-  }
-
-  if (wireType === WIRE_TYPE.LEN) {
-    const dataBytes = typeof value === "string" 
-      ? new TextEncoder().encode(value)
-      : value instanceof Uint8Array ? value
-      : Buffer.isBuffer(value) ? new Uint8Array(value)
-      : new Uint8Array(0);
-    
-    const lengthBytes = encodeVarint(dataBytes.length);
-    return concatArrays(tagBytes, lengthBytes, dataBytes);
-  }
-
-  if (wireType === WIRE_TYPE.FIXED64) {
-    const buf = Buffer.alloc(8);
-    buf.writeDoubleLE(Number(value));
-    return concatArrays(tagBytes, buf);
-  }
-
-  return new Uint8Array(0);
-}
 
 function concatArrays(...arrays) {
   const totalLength = arrays.reduce((sum, arr) => sum + arr.length, 0);
@@ -238,187 +191,36 @@ function concatArrays(...arrays) {
   return result;
 }
 
-// ==================== MESSAGE ENCODING ====================
-
-/**
- * Format tool name: "toolName" → "mcp_custom_toolName"
- * Also handles: "mcp__server__tool" → "mcp_server_tool"
- */
-function formatToolName(name) {
-  const base = typeof name === "string" && name.length > 0 ? name : "tool";
-
-  if (base.startsWith("mcp__")) {
-    const rest = base.slice("mcp__".length);
-    const splitIdx = rest.indexOf("__");
-    if (splitIdx >= 0) {
-      const server = rest.slice(0, splitIdx) || "custom";
-      const toolName = rest.slice(splitIdx + 2) || "tool";
-      return `mcp_${server}_${toolName}`;
-    }
-    return `mcp_custom_${rest || "tool"}`;
-  }
-
-  if (base.startsWith("mcp_")) return base;
-  return `mcp_custom_${base}`;
-}
-
-/**
- * Parse formatted tool name: "mcp_server_tool" → { serverName, selectedTool }
- */
-function parseToolName(formattedName) {
-  if (typeof formattedName !== "string" || !formattedName.startsWith("mcp_")) {
-    return { serverName: "custom", selectedTool: formattedName || "tool" };
-  }
-
-  const tail = formattedName.slice("mcp_".length);
-  const splitIdx = tail.indexOf("_");
-  if (splitIdx < 0) {
-    return { serverName: "custom", selectedTool: tail || "tool" };
-  }
-
-  return {
-    serverName: tail.slice(0, splitIdx) || "custom",
-    selectedTool: tail.slice(splitIdx + 1) || "tool"
-  };
-}
-
-/**
- * Parse tool_call_id into { toolCallId, modelCallId }
- * Cursor uses "\nmc_" delimiter for model_call_id
- */
-function parseToolId(id) {
-  const delimiter = "\nmc_";
-  const idx = id.indexOf(delimiter);
-  if (idx >= 0) {
-    return { toolCallId: id.slice(0, idx), modelCallId: id.slice(idx + delimiter.length) };
-  }
-  return { toolCallId: id, modelCallId: null };
-}
-
-/**
- * Encode MCPResult proto: { selected_tool, result }
- */
-function encodeMcpResult(selectedTool, resultContent) {
-  return concatArrays(
-    encodeField(FIELD.MCPR_SELECTED_TOOL, WIRE_TYPE.LEN, selectedTool),
-    encodeField(FIELD.MCPR_RESULT, WIRE_TYPE.LEN, resultContent)
-  );
-}
-
-/**
- * Encode ClientSideToolV2Result proto: { tool, mcp_result, call_id, model_call_id, tool_index }
- * Represents the result of executing a tool
- */
-function encodeClientSideToolV2Result(toolCallId, modelCallId, selectedTool, resultContent, toolIndex = 1) {
-  return concatArrays(
-    encodeField(FIELD.CV2R_TOOL, WIRE_TYPE.VARINT, CLIENT_SIDE_TOOL_V2_MCP),
-    encodeField(FIELD.CV2R_MCP_RESULT, WIRE_TYPE.LEN, encodeMcpResult(selectedTool, resultContent)),
-    encodeField(FIELD.CV2R_CALL_ID, WIRE_TYPE.LEN, toolCallId),
-    ...(modelCallId ? [encodeField(FIELD.CV2R_MODEL_CALL_ID, WIRE_TYPE.LEN, modelCallId)] : []),
-    encodeField(FIELD.CV2R_TOOL_INDEX, WIRE_TYPE.VARINT, toolIndex > 0 ? toolIndex : 1)
-  );
-}
-
-/**
- * Encode MCPParams.Tool nested inside ClientSideToolV2Call
- */
-function encodeMcpParamsForCall(toolName, rawArgs, serverName) {
-  const tool = concatArrays(
-    encodeField(FIELD.MCP_TOOL_NAME, WIRE_TYPE.LEN, toolName),
-    encodeField(FIELD.MCP_TOOL_PARAMS, WIRE_TYPE.LEN, rawArgs),
-    encodeField(FIELD.MCP_TOOL_SERVER, WIRE_TYPE.LEN, serverName)
-  );
-  return encodeField(FIELD.MCP_TOOLS_LIST, WIRE_TYPE.LEN, tool);
-}
-
-/**
- * Encode ClientSideToolV2Call proto: { tool, mcp_params, call_id, name, raw_args, tool_index, model_call_id }
- * Represents a tool call definition
- */
-function encodeClientSideToolV2Call(toolCallId, toolName, selectedTool, serverName, rawArgs, modelCallId, toolIndex = 1) {
-  return concatArrays(
-    encodeField(FIELD.CV2C_TOOL, WIRE_TYPE.VARINT, CLIENT_SIDE_TOOL_V2_MCP),
-    encodeField(FIELD.CV2C_MCP_PARAMS, WIRE_TYPE.LEN, encodeMcpParamsForCall(selectedTool, rawArgs, serverName)),
-    encodeField(FIELD.CV2C_CALL_ID, WIRE_TYPE.LEN, toolCallId),
-    encodeField(FIELD.CV2C_NAME, WIRE_TYPE.LEN, toolName),
-    encodeField(FIELD.CV2C_RAW_ARGS, WIRE_TYPE.LEN, rawArgs),
-    encodeField(FIELD.CV2C_TOOL_INDEX, WIRE_TYPE.VARINT, toolIndex > 0 ? toolIndex : 1),
-    ...(modelCallId ? [encodeField(FIELD.CV2C_MODEL_CALL_ID, WIRE_TYPE.LEN, modelCallId)] : [])
-  );
-}
-
-/**
- * Encode ConversationMessage.ToolResult with full structure
- * Matches Cursor proto: tool_call_id, tool_name, tool_index, raw_args, result, tool_call
- */
-export function encodeToolResult(toolResult) {
-  const originalName = toolResult.tool_name || toolResult.name || "";
-  const toolName = formatToolName(originalName);
-  const rawArgs = toolResult.raw_args || "{}";
-  const resultContent = toolResult.result_content || toolResult.result || "";
-  const { toolCallId, modelCallId } = parseToolId(toolResult.tool_call_id || "");
-  const toolIndex = toolResult.tool_index || toolResult.index || 1;
-
-  // Parse tool name to extract server and selected tool
-  const { serverName, selectedTool } = parseToolName(toolName);
-
-  return concatArrays(
-    encodeField(FIELD.TOOL_RESULT_CALL_ID, WIRE_TYPE.LEN, toolCallId),
-    encodeField(FIELD.TOOL_RESULT_NAME, WIRE_TYPE.LEN, toolName),
-    encodeField(FIELD.TOOL_RESULT_INDEX, WIRE_TYPE.VARINT, toolIndex > 0 ? toolIndex : 1),
-    ...(modelCallId ? [encodeField(FIELD.TOOL_RESULT_MODEL_CALL_ID, WIRE_TYPE.LEN, modelCallId)] : []),
-    encodeField(FIELD.TOOL_RESULT_RAW_ARGS, WIRE_TYPE.LEN, rawArgs),
-    encodeField(FIELD.TOOL_RESULT_RESULT, WIRE_TYPE.LEN,
-      encodeClientSideToolV2Result(toolCallId, modelCallId, selectedTool, resultContent, toolIndex)
-    ),
-    encodeField(FIELD.TOOL_RESULT_TOOL_CALL, WIRE_TYPE.LEN,
-      encodeClientSideToolV2Call(toolCallId, toolName, selectedTool, serverName, rawArgs, modelCallId, toolIndex)
-    )
-  );
-}
-
+// ---- Rust-backed exports (rust/cursor-protobuf) ----
+export function encodeVarint(value) { return rustCPB.encodeVarint(value); }
+export function encodeField(fieldNum, wireType, value) { return rustCPB.encodeField(fieldNum, wireType, value); }
+export function decodeVarint(buffer, offset) { return rustCPB.decodeVarint(buffer, offset); }
+export function decodeField(buffer, offset) { return rustCPB.decodeField(buffer, offset); }
+export function decodeMessage(data) { return rustCPB.decodeMessage(data); }
 export function encodeMessage(content, role, messageId, chatModeEnum = null, isLast = false, hasTools = false, toolResults = [], serverBubbleId = null) {
-  const hasToolResults = toolResults.length > 0;
-  return concatArrays(
-    encodeField(FIELD.MSG_CONTENT, WIRE_TYPE.LEN, content),
-    encodeField(FIELD.MSG_ROLE, WIRE_TYPE.VARINT, role),
-    encodeField(FIELD.MSG_ID, WIRE_TYPE.LEN, messageId),
-    // Only include server_bubble_id if explicitly provided (last assistant message only)
-    ...(serverBubbleId ? [encodeField(FIELD.MSG_SERVER_BUBBLE_ID, WIRE_TYPE.LEN, serverBubbleId)] : []),
-    ...(hasToolResults ? toolResults.map(tr =>
-      encodeField(FIELD.MSG_TOOL_RESULTS, WIRE_TYPE.LEN, encodeToolResult(tr))
-    ) : []),
-    encodeField(FIELD.MSG_IS_AGENTIC, WIRE_TYPE.VARINT, hasTools ? 1 : 0),
-    encodeField(FIELD.MSG_UNIFIED_MODE, WIRE_TYPE.VARINT, hasTools ? UNIFIED_MODE.AGENT : UNIFIED_MODE.CHAT),
-    ...(isLast && hasTools ? [encodeField(FIELD.MSG_SUPPORTED_TOOLS, WIRE_TYPE.LEN, encodeVarint(1))] : [])
-  );
+  return rustCPB.encodeMessage(content, role, messageId, chatModeEnum, isLast, hasTools, toolResults, serverBubbleId);
 }
-
-export function encodeInstruction(text) {
-  return text ? encodeField(FIELD.INSTRUCTION_TEXT, WIRE_TYPE.LEN, text) : new Uint8Array(0);
+export function encodeInstruction(text) { return rustCPB.encodeInstruction(text); }
+export function encodeModel(modelName) { return rustCPB.encodeModel(modelName); }
+export function encodeCursorSetting() { return rustCPB.encodeCursorSetting(); }
+export function encodeMessageId(messageId, role, summaryId = null) { return rustCPB.encodeMessageId(messageId, role, summaryId); }
+export function encodeMcpTool(tool) { return rustCPB.encodeMcpTool(tool); }
+export function encodeToolResult(toolResult) { return rustCPB.encodeToolResult(toolResult); }
+export function buildToolResultRequest(toolResult) { return rustCPB.buildToolResultRequest(toolResult); }
+export function extractTextFromResponse(payload) { return rustCPB.extractTextFromResponse(payload); }
+export function encodeAgentValue(value) { return rustCPB.encodeAgentValue(value); }
+export function decodeAgentValue(bytes) { return rustCPB.decodeAgentValue(bytes); }
+export function encodeMcpToolDefinition(tool) { return rustCPB.encodeMcpToolDefinition(tool); }
+export function encodeMcpTools(tools = []) { return rustCPB.encodeMcpTools(tools); }
+export function decodeMcpArgs(bytes) { return rustCPB.decodeMcpArgs(bytes); }
+export function encodeMcpResultSuccess({ textItems = [], imageItems = [], isError = false } = {}) {
+  return rustCPB.encodeMcpResultSuccess({ textItems, imageItems, isError });
 }
+export function encodeMcpResultError(message) { return rustCPB.encodeMcpResultError(message); }
+export function encodeMcpResultToolNotFound(name) { return rustCPB.encodeMcpResultToolNotFound(name); }
 
-export function encodeModel(modelName) {
-  return concatArrays(
-    encodeField(FIELD.MODEL_NAME, WIRE_TYPE.LEN, modelName),
-    encodeField(FIELD.MODEL_EMPTY, WIRE_TYPE.LEN, new Uint8Array(0))
-  );
-}
 
-export function encodeCursorSetting() {
-  const unknown6 = concatArrays(
-    encodeField(FIELD.SETTING6_FIELD_1, WIRE_TYPE.LEN, new Uint8Array(0)),
-    encodeField(FIELD.SETTING6_FIELD_2, WIRE_TYPE.LEN, new Uint8Array(0))
-  );
-
-  return concatArrays(
-    encodeField(FIELD.SETTING_PATH, WIRE_TYPE.LEN, "cursor\\aisettings"),
-    encodeField(FIELD.SETTING_UNKNOWN_3, WIRE_TYPE.LEN, new Uint8Array(0)),
-    encodeField(FIELD.SETTING_UNKNOWN_6, WIRE_TYPE.LEN, unknown6),
-    encodeField(FIELD.SETTING_UNKNOWN_8, WIRE_TYPE.VARINT, 1),
-    encodeField(FIELD.SETTING_UNKNOWN_9, WIRE_TYPE.VARINT, 1)
-  );
-}
+// ==================== JS-ONLY (uuid/env/zlib-bound) ====================
 
 export function encodeMetadata() {
   return concatArrays(
@@ -429,29 +231,6 @@ export function encodeMetadata() {
     encodeField(FIELD.META_TIMESTAMP, WIRE_TYPE.LEN, new Date().toISOString())
   );
 }
-
-export function encodeMessageId(messageId, role, summaryId = null) {
-  return concatArrays(
-    encodeField(FIELD.MSGID_ID, WIRE_TYPE.LEN, messageId),
-    ...(summaryId ? [encodeField(FIELD.MSGID_SUMMARY, WIRE_TYPE.LEN, summaryId)] : []),
-    encodeField(FIELD.MSGID_ROLE, WIRE_TYPE.VARINT, role)
-  );
-}
-
-export function encodeMcpTool(tool) {
-  const toolName = tool.function?.name || tool.name || "";
-  const toolDesc = tool.function?.description || tool.description || "";
-  const inputSchema = tool.function?.parameters || tool.input_schema || {};
-
-  return concatArrays(
-    ...(toolName ? [encodeField(FIELD.MCP_TOOL_NAME, WIRE_TYPE.LEN, toolName)] : []),
-    ...(toolDesc ? [encodeField(FIELD.MCP_TOOL_DESC, WIRE_TYPE.LEN, toolDesc)] : []),
-    ...(Object.keys(inputSchema).length > 0 ? [encodeField(FIELD.MCP_TOOL_PARAMS, WIRE_TYPE.LEN, JSON.stringify(inputSchema))] : []),
-    encodeField(FIELD.MCP_TOOL_SERVER, WIRE_TYPE.LEN, "custom")
-  );
-}
-
-// ==================== REQUEST BUILDING ====================
 
 export function encodeRequest(messages, modelName, tools = [], reasoningEffort = null, forceAgentMode = false) {
   const hasTools = tools?.length > 0;
@@ -593,45 +372,6 @@ export function buildChatRequest(messages, modelName, tools = [], reasoningEffor
   return encodeField(FIELD.REQUEST, WIRE_TYPE.LEN, encodeRequest(messages, modelName, tools, reasoningEffort, forceAgentMode));
 }
 
-/**
- * Encode a tool result as ClientSideToolV2Result (field 2 of StreamUnifiedChatRequestWithTools)
- * This is sent as a SEPARATE request frame, not inside conversation messages.
- * Proto: StreamUnifiedChatRequestWithTools.client_side_tool_v2_result = 2
- */
-export function buildToolResultRequest(toolResult) {
-  const { toolCallId, modelCallId } = parseToolId(toolResult.tool_call_id || "");
-  const rawName = toolResult.tool_name || "";
-  const resultContent = toolResult.result_content || "";
-
-  // selected_tool = raw tool name (e.g. "Write", "Read") per cursor-api Rust source:
-  // McpResult { selected_tool: tool_name, result } where tool_name is the mcpParams.tools[0].name
-  // which is the name AFTER server prefix stripping (e.g. "custom_Write" -> name = "Write")
-  // Actually cursor-api uses: name = tool_name.slice_unchecked(d+1..) → raw name without "custom_"
-  // So selected_tool = raw tool name without any prefix
-  const selectedTool = rawName.startsWith("mcp_custom_")
-    ? rawName.slice("mcp_custom_".length)
-    : rawName.startsWith("mcp_")
-    ? rawName.slice(4)
-    : rawName;
-
-  // ClientSideToolV2Result per proto:
-  //   field 1 (tool): varint = 19 (MCP)
-  //   field 28 (mcp_result): LEN { field 1: selected_tool, field 2: result }
-  //   field 35 (tool_call_id): string
-  //   field 48 (model_call_id): string (optional)
-  //   NO tool_index (None in Rust source: encode_tool_result sets tool_index: None)
-  const cv2Result = concatArrays(
-    encodeField(FIELD.CV2R_TOOL, WIRE_TYPE.VARINT, CLIENT_SIDE_TOOL_V2_MCP),
-    encodeField(FIELD.CV2R_MCP_RESULT, WIRE_TYPE.LEN, encodeMcpResult(selectedTool, resultContent)),
-    encodeField(FIELD.CV2R_CALL_ID, WIRE_TYPE.LEN, toolCallId),
-    ...(modelCallId ? [encodeField(FIELD.CV2R_MODEL_CALL_ID, WIRE_TYPE.LEN, modelCallId)] : [])
-    // tool_index intentionally omitted (None per Rust source)
-  );
-
-  // StreamUnifiedChatRequestWithTools: field 2 = client_side_tool_v2_result
-  return encodeField(2, WIRE_TYPE.LEN, cv2Result);
-}
-
 export function wrapConnectRPCFrame(payload, compress = false) {
   let finalPayload = payload;
   let flags = 0x00;
@@ -666,75 +406,11 @@ export function generateCursorBody(messages, modelName, tools = [], reasoningEff
  * Generate a framed tool result body to send as a separate request frame.
  * Uses field 2 (client_side_tool_v2_result) of StreamUnifiedChatRequestWithTools.
  */
+
 export function generateToolResultBody(toolResult) {
   const protobuf = buildToolResultRequest(toolResult);
   return wrapConnectRPCFrame(protobuf, false);
 }
-
-// ==================== PRIMITIVE DECODING ====================
-
-export function decodeVarint(buffer, offset) {
-  let result = 0;
-  let shift = 0;
-  let pos = offset;
-
-  while (pos < buffer.length) {
-    const b = buffer[pos];
-    result |= (b & 0x7F) << shift;
-    pos++;
-    if (!(b & 0x80)) break;
-    shift += 7;
-  }
-
-  return [result, pos];
-}
-
-export function decodeField(buffer, offset) {
-  if (offset >= buffer.length) return [null, null, null, offset];
-
-  const [tag, pos1] = decodeVarint(buffer, offset);
-  const fieldNum = tag >> 3;
-  const wireType = tag & 0x07;
-
-  let value;
-  let pos = pos1;
-
-  if (wireType === WIRE_TYPE.VARINT) {
-    [value, pos] = decodeVarint(buffer, pos);
-  } else if (wireType === WIRE_TYPE.LEN) {
-    const [length, pos2] = decodeVarint(buffer, pos);
-    value = buffer.slice(pos2, pos2 + length);
-    pos = pos2 + length;
-  } else if (wireType === WIRE_TYPE.FIXED64) {
-    value = buffer.slice(pos, pos + 8);
-    pos += 8;
-  } else if (wireType === WIRE_TYPE.FIXED32) {
-    value = buffer.slice(pos, pos + 4);
-    pos += 4;
-  } else {
-    value = null;
-  }
-
-  return [fieldNum, wireType, value, pos];
-}
-
-export function decodeMessage(data) {
-  const fields = new Map();
-  let pos = 0;
-
-  while (pos < data.length) {
-    const [fieldNum, wireType, value, newPos] = decodeField(data, pos);
-    if (fieldNum === null) break;
-
-    if (!fields.has(fieldNum)) fields.set(fieldNum, []);
-    fields.get(fieldNum).push({ wireType, value });
-    pos = newPos;
-  }
-
-  return fields;
-}
-
-// ==================== RESPONSE PARSING ====================
 
 export function parseConnectRPCFrame(buffer) {
   if (buffer.length < 5) return null;
@@ -757,348 +433,6 @@ export function parseConnectRPCFrame(buffer) {
 
   return { flags, length, payload, consumed: 5 + length };
 }
-
-function extractToolCall(toolCallData) {
-  const toolCall = decodeMessage(toolCallData);
-  let toolCallId = "";
-  let toolName = "";
-  let rawArgs = "";
-  let isLast = false;
-
-  // Extract tool call ID
-  if (toolCall.has(FIELD.TOOL_ID)) {
-    const fullId = new TextDecoder().decode(toolCall.get(FIELD.TOOL_ID)[0].value);
-    toolCallId = fullId.split("\n")[0]; // Cursor returns multi-line ID, take first line
-  }
-
-  // Extract tool name
-  if (toolCall.has(FIELD.TOOL_NAME)) {
-    toolName = new TextDecoder().decode(toolCall.get(FIELD.TOOL_NAME)[0].value);
-  }
-
-  // Extract is_last flag
-  if (toolCall.has(FIELD.TOOL_IS_LAST)) {
-    isLast = toolCall.get(FIELD.TOOL_IS_LAST)[0].value !== 0;
-  }
-
-  // Extract MCP params - nested real tool info
-  if (toolCall.has(FIELD.TOOL_MCP_PARAMS)) {
-    try {
-      const mcpParams = decodeMessage(toolCall.get(FIELD.TOOL_MCP_PARAMS)[0].value);
-      
-      if (mcpParams.has(FIELD.MCP_TOOLS_LIST)) {
-        const tool = decodeMessage(mcpParams.get(FIELD.MCP_TOOLS_LIST)[0].value);
-        
-        if (tool.has(FIELD.MCP_NESTED_NAME)) {
-          toolName = new TextDecoder().decode(tool.get(FIELD.MCP_NESTED_NAME)[0].value);
-        }
-        
-        if (tool.has(FIELD.MCP_NESTED_PARAMS)) {
-          rawArgs = new TextDecoder().decode(tool.get(FIELD.MCP_NESTED_PARAMS)[0].value);
-        }
-      }
-    } catch (err) {
-      log("EXTRACT", `MCP parse error: ${err.message}`);
-    }
-  }
-
-  // Fallback to raw_args
-  if (!rawArgs && toolCall.has(FIELD.TOOL_RAW_ARGS)) {
-    rawArgs = new TextDecoder().decode(toolCall.get(FIELD.TOOL_RAW_ARGS)[0].value);
-  }
-
-  if (toolCallId && toolName) {
-    return {
-      id: toolCallId,
-      type: "function",
-      function: {
-        name: toolName,
-        arguments: rawArgs || "{}"
-      },
-      isLast
-    };
-  }
-
-  return null;
-}
-
-function extractTextAndThinking(responseData) {
-  const nested = decodeMessage(responseData);
-  let text = null;
-  let thinking = null;
-
-  // Extract text
-  if (nested.has(FIELD.RESPONSE_TEXT)) {
-    text = new TextDecoder().decode(nested.get(FIELD.RESPONSE_TEXT)[0].value);
-  }
-
-  // Extract thinking
-  if (nested.has(FIELD.THINKING)) {
-    try {
-      const thinkingMsg = decodeMessage(nested.get(FIELD.THINKING)[0].value);
-      if (thinkingMsg.has(FIELD.THINKING_TEXT)) {
-        thinking = new TextDecoder().decode(thinkingMsg.get(FIELD.THINKING_TEXT)[0].value);
-      }
-    } catch (err) {
-      log("EXTRACT", `Thinking parse error: ${err.message}`);
-    }
-  }
-
-  return { text, thinking };
-}
-
-export function extractTextFromResponse(payload) {
-  try {
-    const fields = decodeMessage(payload);
-
-    // Warn about unknown field numbers — may indicate a Cursor protocol update
-    for (const fieldNum of fields.keys()) {
-      if (!KNOWN_RESPONSE_FIELDS.has(fieldNum)) {
-        log(
-          "SCHEMA",
-          `Unknown response field #${fieldNum} detected. Schema v${PROTOBUF_SCHEMA_VERSION} may be outdated.`
-        );
-      }
-    }
-
-    // Field 1: ClientSideToolV2Call
-    if (fields.has(FIELD.TOOL_CALL)) {
-      const toolCall = extractToolCall(fields.get(FIELD.TOOL_CALL)[0].value);
-      if (toolCall) {
-        log("EXTRACT", `Tool call: ${toolCall.function.name}`);
-        return { text: null, error: null, toolCall, thinking: null };
-      }
-    }
-
-    // Field 2: StreamUnifiedChatResponse
-    if (fields.has(FIELD.RESPONSE)) {
-      const { text, thinking } = extractTextAndThinking(fields.get(FIELD.RESPONSE)[0].value);
-
-      if (text || thinking) {
-        return { text, error: null, toolCall: null, thinking };
-      }
-    }
-
-    return { text: null, error: null, toolCall: null, thinking: null };
-  } catch (err) {
-    log("EXTRACT", `Decode failed (schema v${PROTOBUF_SCHEMA_VERSION}): ${err.message}`);
-    return {
-      text: null,
-      error: null,
-      toolCall: null,
-      thinking: null,
-      raw: Buffer.from(payload).toString("base64"),
-      decodeError: err.message
-    };
-  }
-}
-
-// ==================== AGENT SERVICE (google.protobuf.Value + MCP) ====================
-
-const PB_VALUE = { NULL: 1, NUMBER: 2, STRING: 3, BOOL: 4, STRUCT: 5, LIST: 6 };
-const PB_STRUCT_FIELDS = 1;
-const PB_MAP_KEY = 1;
-const PB_MAP_VALUE = 2;
-const PB_LIST_VALUES = 1;
-
-const MTD_NAME = 1;
-const MTD_DESCRIPTION = 2;
-const MTD_INPUT_SCHEMA = 3;
-const MTD_PROVIDER = 4;
-const MTD_TOOL_NAME = 5;
-
-const MCP_TOOLS_TOOL = 1;
-
-const MCP_ARGS_NAME = 1;
-const MCP_ARGS_ENTRY = 2;
-const MCP_ARGS_CALL_ID = 3;
-const MCP_ARGS_TOOL_NAME = 5;
-
-const MCR_SUCCESS = 1;
-const MCR_ERROR = 2;
-const MCR_TOOL_NOT_FOUND = 5;
-const MCS_CONTENT = 1;
-const MCS_IS_ERROR = 2;
-const MCC_TEXT = 1;
-const MCC_IMAGE = 2;
-const MTC_TEXT = 1;
-const MIC_DATA = 1;
-const MIC_MIME = 2;
-const MER_MESSAGE = 1;
-const TNF_NAME = 1;
-
-function asBytes(value) {
-  if (!value) return Buffer.alloc(0);
-  return Buffer.isBuffer(value) ? value : Buffer.from(value);
-}
-
-/**
- * Encode a JS value as google.protobuf.Value (oneof body, no outer tag).
- */
-export function encodeAgentValue(value) {
-  if (value === null || value === undefined) {
-    return encodeField(PB_VALUE.NULL, WIRE_TYPE.VARINT, 0);
-  }
-  if (typeof value === "boolean") {
-    return encodeField(PB_VALUE.BOOL, WIRE_TYPE.VARINT, value ? 1 : 0);
-  }
-  if (typeof value === "number") {
-    return encodeField(PB_VALUE.NUMBER, WIRE_TYPE.FIXED64, value);
-  }
-  if (typeof value === "string") {
-    return encodeField(PB_VALUE.STRING, WIRE_TYPE.LEN, value);
-  }
-  if (Array.isArray(value)) {
-    const items = value.map((item) => encodeField(PB_LIST_VALUES, WIRE_TYPE.LEN, encodeAgentValue(item)));
-    return encodeField(PB_VALUE.LIST, WIRE_TYPE.LEN, concatArrays(...items));
-  }
-  if (typeof value === "object") {
-    const entries = Object.entries(value).map(([key, val]) => encodeField(
-      PB_STRUCT_FIELDS,
-      WIRE_TYPE.LEN,
-      concatArrays(
-        encodeField(PB_MAP_KEY, WIRE_TYPE.LEN, key),
-        encodeField(PB_MAP_VALUE, WIRE_TYPE.LEN, encodeAgentValue(val)),
-      ),
-    ));
-    return encodeField(PB_VALUE.STRUCT, WIRE_TYPE.LEN, concatArrays(...entries));
-  }
-  return encodeField(PB_VALUE.STRING, WIRE_TYPE.LEN, String(value));
-}
-
-/**
- * Decode google.protobuf.Value bytes back to a JS value.
- */
-export function decodeAgentValue(bytes) {
-  const fields = decodeMessage(asBytes(bytes));
-  if (fields.has(PB_VALUE.NULL)) return null;
-  if (fields.has(PB_VALUE.BOOL)) return fields.get(PB_VALUE.BOOL)[0].value !== 0;
-  if (fields.has(PB_VALUE.NUMBER)) {
-    return asBytes(fields.get(PB_VALUE.NUMBER)[0].value).readDoubleLE(0);
-  }
-  if (fields.has(PB_VALUE.STRING)) {
-    return asBytes(fields.get(PB_VALUE.STRING)[0].value).toString("utf8");
-  }
-  if (fields.has(PB_VALUE.STRUCT)) {
-    const result = {};
-    for (const entry of decodeMessage(asBytes(fields.get(PB_VALUE.STRUCT)[0].value)).get(PB_STRUCT_FIELDS) || []) {
-      const pair = decodeMessage(asBytes(entry.value));
-      const key = asBytes(pair.get(PB_MAP_KEY)?.[0]?.value).toString("utf8");
-      if (key) result[key] = decodeAgentValue(pair.get(PB_MAP_VALUE)?.[0]?.value);
-    }
-    return result;
-  }
-  if (fields.has(PB_VALUE.LIST)) {
-    return (decodeMessage(asBytes(fields.get(PB_VALUE.LIST)[0].value)).get(PB_LIST_VALUES) || [])
-      .map((item) => decodeAgentValue(item.value));
-  }
-  return null;
-}
-
-function toolNameAndSchema(tool) {
-  const fn = tool?.function || tool || {};
-  return {
-    name: fn.name || tool?.name || "",
-    description: fn.description || tool?.description || "",
-    schema: fn.parameters || tool?.parameters || tool?.inputSchema || tool?.input_schema || {},
-  };
-}
-
-/**
- * Encode agent.v1.McpToolDefinition body (name, description, Value schema, provider, tool_name).
- */
-export function encodeMcpToolDefinition(tool) {
-  const { name, description, schema } = toolNameAndSchema(tool);
-  return concatArrays(
-    encodeField(MTD_NAME, WIRE_TYPE.LEN, name),
-    encodeField(MTD_DESCRIPTION, WIRE_TYPE.LEN, description),
-    encodeField(MTD_INPUT_SCHEMA, WIRE_TYPE.LEN, encodeAgentValue(schema)),
-    encodeField(MTD_PROVIDER, WIRE_TYPE.LEN, "9router"),
-    encodeField(MTD_TOOL_NAME, WIRE_TYPE.LEN, name),
-  );
-}
-
-/**
- * Encode AgentRunRequest.mcp_tools: repeated McpToolDefinition under field 1.
- */
-export function encodeMcpTools(tools = []) {
-  if (!tools?.length) return new Uint8Array();
-  return concatArrays(
-    ...tools.map((tool) => encodeField(MCP_TOOLS_TOOL, WIRE_TYPE.LEN, encodeMcpToolDefinition(tool))),
-  );
-}
-
-/**
- * Decode agent.v1.McpArgs (name, typed args map, toolCallId, toolName).
- */
-export function decodeMcpArgs(bytes) {
-  const msg = decodeMessage(asBytes(bytes));
-  const args = {};
-  for (const entry of msg.get(MCP_ARGS_ENTRY) || []) {
-    const pair = decodeMessage(asBytes(entry.value));
-    const key = asBytes(pair.get(PB_MAP_KEY)?.[0]?.value).toString("utf8");
-    if (key) args[key] = decodeAgentValue(pair.get(PB_MAP_VALUE)?.[0]?.value);
-  }
-  const read = (field) => asBytes(msg.get(field)?.[0]?.value).toString("utf8");
-  return {
-    name: read(MCP_ARGS_NAME),
-    toolCallId: read(MCP_ARGS_CALL_ID),
-    toolName: read(MCP_ARGS_TOOL_NAME),
-    args,
-  };
-}
-
-function encodeMcpTextItem(text) {
-  return encodeField(
-    MCS_CONTENT,
-    WIRE_TYPE.LEN,
-    encodeField(MCC_TEXT, WIRE_TYPE.LEN, encodeField(MTC_TEXT, WIRE_TYPE.LEN, text)),
-  );
-}
-
-function encodeMcpImageItem(image) {
-  const data = image?.data || image || new Uint8Array();
-  const mimeType = image?.mimeType || "application/octet-stream";
-  return encodeField(
-    MCS_CONTENT,
-    WIRE_TYPE.LEN,
-    encodeField(
-      MCC_IMAGE,
-      WIRE_TYPE.LEN,
-      concatArrays(
-        encodeField(MIC_DATA, WIRE_TYPE.LEN, data),
-        encodeField(MIC_MIME, WIRE_TYPE.LEN, mimeType),
-      ),
-    ),
-  );
-}
-
-export function encodeMcpResultSuccess({ textItems = [], imageItems = [], isError = false } = {}) {
-  const success = concatArrays(
-    ...textItems.map(encodeMcpTextItem),
-    ...imageItems.map(encodeMcpImageItem),
-    encodeField(MCS_IS_ERROR, WIRE_TYPE.VARINT, isError ? 1 : 0),
-  );
-  return encodeField(MCR_SUCCESS, WIRE_TYPE.LEN, success);
-}
-
-export function encodeMcpResultError(message) {
-  return encodeField(
-    MCR_ERROR,
-    WIRE_TYPE.LEN,
-    encodeField(MER_MESSAGE, WIRE_TYPE.LEN, String(message || "")),
-  );
-}
-
-export function encodeMcpResultToolNotFound(name) {
-  return encodeField(
-    MCR_TOOL_NOT_FOUND,
-    WIRE_TYPE.LEN,
-    encodeField(TNF_NAME, WIRE_TYPE.LEN, String(name || "")),
-  );
-}
-
-// ==================== EXPORTS ====================
 
 export default {
   encodeVarint,

@@ -1,0 +1,1688 @@
+{"fn":"encodeVarint","args":[{"a":{"b":"c"}}],"ok":{"$bytes":[0]}}
+{"fn":"encodeVarint","args":[null],"ok":{"$bytes":[0]}}
+{"fn":"encodeVarint","args":[0],"ok":{"$bytes":[0]}}
+{"fn":"encodeVarint","args":["x"],"ok":{"$bytes":[0]}}
+{"fn":"encodeVarint","args":[{"a":"b"}],"ok":{"$bytes":[0]}}
+{"fn":"encodeVarint","args":[{}],"ok":{"$bytes":[0]}}
+{"fn":"encodeVarint","args":[true],"ok":{"$bytes":[1]}}
+{"fn":"encodeVarint","args":[["a",1]],"ok":{"$bytes":[0]}}
+{"fn":"encodeVarint","args":[[]],"ok":{"$bytes":[0]}}
+{"fn":"encodeVarint","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$bytes":[0]}}
+{"fn":"encodeVarint","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$bytes":[0]}}
+{"fn":"encodeVarint","args":[[3,1,2]],"ok":{"$bytes":[0]}}
+{"fn":"encodeField","args":[10,{"$num":"NaN"},0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"Infinity"},{"$num":"Infinity"},{"a":{"b":"c"}}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1000,42,{"a":{"b":"c"}}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1000000,-1,["a",1]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"Infinity"},{"$num":"NaN"},{"a":{"b":"c"}}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[42,2,0],"ok":{"$bytes":[210,2,0]}}
+{"fn":"encodeField","args":[{"$num":"-0"},-2.5,["a",1]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"Infinity"},1,"x"],"ok":{"$bytes":[1,0,0,0,0,0,0,248,127]}}
+{"fn":"encodeField","args":[3,-1,{"a":{"b":"c"}}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"-Infinity"},100,{"a":{"b":"c"}}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[-2.5,{"$num":"-0"},true],"ok":{"$bytes":[112,1]}}
+{"fn":"encodeField","args":[-2.5,{"$num":"Infinity"},["a",1]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[2,42,null],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"Infinity"},42,{}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"-0"},9007199254740992,{"a":"b"}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[2,100,null],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1000000,-1,0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1,2147483648,["a",1]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[2,-2.5,{"a":{"b":"c"}}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1000000,42,[]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[10,100,{}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,3,["a",1]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1000000,42,0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[10,10,["a",1]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,-1,{"a":"b"}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[-2.5,42,{"a":{"b":"c"}}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[2,3,{"a":"b"}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"Infinity"},100,null],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[2,10,"x"],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[100,-1,{}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1000,10,[]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"Infinity"},3,[]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1000000,{"$num":"-Infinity"},"x"],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[-1,-2.5,["a",1]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1000,0.5,"x"],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"-Infinity"},{"$num":"-Infinity"},{}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[0,0.5,{"a":"b"}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[-1,9007199254740992,["a",1]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[0,2147483648,["a",1]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[0.5,1,["a",1]],"ok":{"$bytes":[1,0,0,0,0,0,0,248,127]}}
+{"fn":"encodeField","args":[10,2147483648,{"a":{"b":"c"}}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1000,0.5,true],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[9007199254740992,{"$num":"-0"},"x"],"ok":{"$bytes":[0,0]}}
+{"fn":"encodeField","args":[0.5,2,{}],"ok":{"$bytes":[2,0]}}
+{"fn":"encodeField","args":[2147483648,{"$num":"Infinity"},{}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[100,1,"x"],"ok":{"$bytes":[161,6,0,0,0,0,0,0,248,127]}}
+{"fn":"encodeField","args":[1000,0.5,[]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[9007199254740992,100,{"a":"b"}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[9007199254740992,{"$num":"NaN"},{"a":"b"}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1000,0,"x"],"ok":{"$bytes":[192,62,0]}}
+{"fn":"encodeField","args":[1000,9007199254740992,{}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[0.5,{"$num":"NaN"},{"a":"b"}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1000000,1,"x"],"ok":{"$bytes":[129,164,232,3,0,0,0,0,0,0,248,127]}}
+{"fn":"encodeField","args":[-1,{"$num":"-0"},{}],"ok":{"$bytes":[120,0]}}
+{"fn":"encodeField","args":[{"$num":"-Infinity"},10,"x"],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"-Infinity"},{"$num":"-Infinity"},"x"],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[100,-1,"x"],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[42,{"$num":"NaN"},0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[10,0.5,null],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[-1,2,{}],"ok":{"$bytes":[122,0]}}
+{"fn":"encodeField","args":[2,0.5,0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"-0"},1,true],"ok":{"$bytes":[1,0,0,0,0,0,0,240,63]}}
+{"fn":"encodeField","args":[{"$num":"-Infinity"},0,true],"ok":{"$bytes":[0,1]}}
+{"fn":"encodeField","args":[1000,-2.5,null],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[-2.5,{"$num":"Infinity"},0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[10,42,{"a":"b"}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[0.5,100,null],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[42,2147483648,0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"Infinity"},{"$num":"-0"},["a",1]],"ok":{"$bytes":[0,0]}}
+{"fn":"encodeField","args":[2,9007199254740992,true],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"NaN"},{"$num":"-0"},["a",1]],"ok":{"$bytes":[0,0]}}
+{"fn":"encodeField","args":[1000000,2,true],"ok":{"$bytes":[130,164,232,3,0]}}
+{"fn":"encodeField","args":[{"$num":"NaN"},2147483648,0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[2147483648,1000,["a",1]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"Infinity"},9007199254740992,{"a":{"b":"c"}}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"-0"},3,{"a":"b"}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[2,100,{"a":{"b":"c"}}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[0,{"$num":"Infinity"},{}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1000000,0.5,"x"],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[9007199254740992,{"$num":"Infinity"},{"a":{"b":"c"}}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[100,3,{"a":"b"}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1,1000,null],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[10,-2.5,{"a":"b"}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"-Infinity"},3,0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"NaN"},-2.5,["a",1]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[2147483648,2147483648,{}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,3,"x"],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[0,{"$num":"Infinity"},{"a":{"b":"c"}}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1000000,1,{"a":"b"}],"ok":{"$bytes":[129,164,232,3,0,0,0,0,0,0,248,127]}}
+{"fn":"encodeField","args":[{"$num":"-Infinity"},100,["a",1]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"NaN"},{"$num":"NaN"},["a",1]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[0.5,42,{"a":"b"}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[100,{"$num":"-0"},[]],"ok":{"$bytes":[160,6,0]}}
+{"fn":"encodeField","args":[2147483648,2,null],"ok":{"$bytes":[2,0]}}
+{"fn":"encodeField","args":[3,{"$num":"Infinity"},"x"],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[-2.5,1,{"a":"b"}],"ok":{"$bytes":[113,0,0,0,0,0,0,248,127]}}
+{"fn":"encodeField","args":[2147483648,2147483648,true],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"-0"},2147483648,["a",1]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,0,null],"ok":{"$bytes":[24,0]}}
+{"fn":"encodeField","args":[3,2,["a",1]],"ok":{"$bytes":[26,0]}}
+{"fn":"encodeField","args":[-1,9007199254740992,{"a":"b"}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[0,100,[]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[-1,{"$num":"Infinity"},{"a":{"b":"c"}}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[-1,10,["a",1]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[100,9007199254740992,"x"],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[100,-2.5,{}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[10,100,{"a":{"b":"c"}}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1,{"$num":"-0"},{}],"ok":{"$bytes":[8,0]}}
+{"fn":"encodeField","args":[-2.5,0.5,{}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[-2.5,-1,[]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[-2.5,0.5,[]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1000000,42,null],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[100,3,true],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[-1,{"$num":"NaN"},{"a":"b"}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[2,0,"x"],"ok":{"$bytes":[16,0]}}
+{"fn":"encodeField","args":[{"$num":"NaN"},-1,0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,0.5,{"a":"b"}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[9007199254740992,1,0],"ok":{"$bytes":[1,0,0,0,0,0,0,0,0]}}
+{"fn":"encodeField","args":[2147483648,{"$num":"-Infinity"},0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,{"$num":"Infinity"},[]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"-0"},1000,{"a":{"b":"c"}}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[0,42,0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,1,{"a":"b"}],"ok":{"$bytes":[25,0,0,0,0,0,0,248,127]}}
+{"fn":"encodeField","args":[-2.5,{"$num":"-Infinity"},["a",1]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"-Infinity"},-1,true],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1000000,9007199254740992,null],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[9007199254740992,100,{}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1,-1,{}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"Infinity"},2147483648,{"a":"b"}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[10,10,{"a":{"b":"c"}}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[-2.5,{"$num":"NaN"},{}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1,{"$num":"-0"},0],"ok":{"$bytes":[8,0]}}
+{"fn":"encodeField","args":[1,3,{"a":"b"}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[42,10,[]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1000,1000000,"x"],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"Infinity"},42,0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"Infinity"},42,{"a":{"b":"c"}}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,0.5,["a",1]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[0,1000000,[]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[42,{"$num":"NaN"},{"a":"b"}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[0,-1,true],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[0.5,{"$num":"-0"},"x"],"ok":{"$bytes":[0,0]}}
+{"fn":"encodeField","args":[0.5,10,null],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[-1,1000,[]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1,10,["a",1]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[100,1,{}],"ok":{"$bytes":[161,6,0,0,0,0,0,0,248,127]}}
+{"fn":"encodeField","args":[2,{"$num":"NaN"},{}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[2147483648,3,[]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"-0"},1,"x"],"ok":{"$bytes":[1,0,0,0,0,0,0,248,127]}}
+{"fn":"encodeField","args":[{"$num":"-0"},{"$num":"Infinity"},{"a":"b"}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1000,-2.5,["a",1]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[42,0,null],"ok":{"$bytes":[208,2,0]}}
+{"fn":"encodeField","args":[100,{"$num":"-0"},{"a":"b"}],"ok":{"$bytes":[160,6,0]}}
+{"fn":"encodeField","args":[42,3,["a",1]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"NaN"},{"$num":"Infinity"},{}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[0,{"$num":"NaN"},0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[42,{"$num":"-Infinity"},{}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1000000,0.5,["a",1]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[42,9007199254740992,[]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1000000,0,{"a":"b"}],"ok":{"$bytes":[128,164,232,3,0]}}
+{"fn":"encodeField","args":[1000,2147483648,{"a":"b"}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[-2.5,2,{}],"ok":{"$bytes":[114,0]}}
+{"fn":"encodeField","args":[1,10,"x"],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[-2.5,-2.5,{}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"-0"},{"$num":"Infinity"},[]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"NaN"},3,{"a":{"b":"c"}}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[100,0,0],"ok":{"$bytes":[160,6,0]}}
+{"fn":"encodeField","args":[-1,2,{"a":"b"}],"ok":{"$bytes":[122,0]}}
+{"fn":"encodeField","args":[0.5,-1,true],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[2147483648,0,"x"],"ok":{"$bytes":[0,0]}}
+{"fn":"encodeField","args":[42,-1,null],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[0.5,10,true],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[100,9007199254740992,0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[2147483648,0.5,[]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"NaN"},0,["a",1]],"ok":{"$bytes":[0,0]}}
+{"fn":"encodeField","args":[42,{"$num":"-0"},{"a":{"b":"c"}}],"ok":{"$bytes":[208,2,0]}}
+{"fn":"encodeField","args":[1,{"$num":"-Infinity"},{}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[0,100,{"a":"b"}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1000,9007199254740992,true],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"NaN"},9007199254740992,["a",1]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"NaN"},1000,{"a":{"b":"c"}}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"-0"},-2.5,"x"],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1000000,{"$num":"-Infinity"},{}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[2,-1,{"a":"b"}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,1,null],"ok":{"$bytes":[25,0,0,0,0,0,0,0,0]}}
+{"fn":"encodeField","args":[0,2,true],"ok":{"$bytes":[2,0]}}
+{"fn":"encodeField","args":[-1,1,{"a":"b"}],"ok":{"$bytes":[121,0,0,0,0,0,0,248,127]}}
+{"fn":"encodeField","args":[9007199254740992,{"$num":"-Infinity"},["a",1]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[-1,1,0],"ok":{"$bytes":[121,0,0,0,0,0,0,0,0]}}
+{"fn":"encodeField","args":[0.5,{"$num":"Infinity"},{"a":{"b":"c"}}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[42,1,[]],"ok":{"$bytes":[209,2,0,0,0,0,0,0,0,0]}}
+{"fn":"encodeField","args":[-1,0.5,{}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[2147483648,3,0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"-Infinity"},42,0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[100,{"$num":"-Infinity"},true],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"-0"},3,{"a":{"b":"c"}}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,100,[]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"Infinity"},-2.5,{}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,{"$num":"-0"},{}],"ok":{"$bytes":[24,0]}}
+{"fn":"encodeField","args":[{"$num":"Infinity"},1,0],"ok":{"$bytes":[1,0,0,0,0,0,0,0,0]}}
+{"fn":"encodeField","args":[-7.5,{"$num":"NaN"},0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[0.1,{"$num":"NaN"},0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[0.30000000000000004,{"$num":"NaN"},0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1e+21,{"$num":"NaN"},0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1e-7,{"$num":"NaN"},0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[5e-324,{"$num":"NaN"},0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[1.7976931348623157e+308,{"$num":"NaN"},0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[9007199254740992,{"$num":"NaN"},0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[{"$num":"-0"},{"$num":"NaN"},0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[10,-7.5,0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[10,0.1,0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[10,0.30000000000000004,0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[10,1e+21,0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[10,1e-7,0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[10,5e-324,0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[10,1.7976931348623157e+308,0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[10,9007199254740992,0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[10,{"$num":"-0"},0],"ok":{"$bytes":[80,0]}}
+{"fn":"encodeField","args":[10,{"$num":"NaN"},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[10,{"$num":"NaN"},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[10,{"$num":"NaN"},[3,1,2]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[10,{"$num":"NaN"},{}],"ok":{"$bytes":[]}}
+{"fn":"encodeToolResult","args":[[]],"ok":{"$bytes":[10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1]}}
+{"fn":"encodeToolResult","args":[null],"error":"Cannot read properties of null (reading 'tool_name')"}
+{"fn":"encodeToolResult","args":[{}],"ok":{"$bytes":[10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1]}}
+{"fn":"encodeToolResult","args":["x"],"ok":{"$bytes":[10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1]}}
+{"fn":"encodeToolResult","args":[0],"ok":{"$bytes":[10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1]}}
+{"fn":"encodeToolResult","args":[{"a":"b"}],"ok":{"$bytes":[10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1]}}
+{"fn":"encodeToolResult","args":[{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1]}}
+{"fn":"encodeToolResult","args":[true],"ok":{"$bytes":[10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1]}}
+{"fn":"encodeToolResult","args":[["a",1]],"ok":{"$bytes":[10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1]}}
+{"fn":"encodeToolResult","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$bytes":[10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1]}}
+{"fn":"encodeToolResult","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$bytes":[10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1]}}
+{"fn":"encodeToolResult","args":[[3,1,2]],"ok":{"$bytes":[10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1]}}
+{"fn":"encodeMessage","args":[[],"Hello World",0,{},{"$undefined":true},false,null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[null,"日本語のテキスト",{"a":"b"},[],false,false,"x"],"error":"toolResults.map is not a function"}
+{"fn":"encodeMessage","args":[["a",1],"aa.b.c",null,{"$undefined":true},false,true,{},["a",1]],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[{"a":{"b":"c"}},"",true,{"$undefined":true},{"$undefined":true},false,{"$undefined":true},["a",1]],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[[],"./x/**/*.json",{"a":"b"},{"a":{"b":"c"}},true,{"$undefined":true},null,{"a":"b"}],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[true,"trailing.",true,0,{"$undefined":true},{"$undefined":true},0,{"$undefined":true}],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":["x","emoji 👍🏽 mix","x",{},{"$undefined":true},true,{"$undefined":true},{"a":{"b":"c"}}],"ok":{"$bytes":[10,1,120,16,0,106,1,120,130,2,0,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[null,"a..b",true,0,false,false,true,{"a":"b"}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[["a",1],"ns:key.path",{"a":"b"},"x",true,true,[],{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,1,248,2,2,154,3,1,1]}}
+{"fn":"encodeMessage","args":[null,"a..b",{},true,{"$undefined":true},{"$undefined":true},null,0],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[true,"line1\nline2",["a",1],[],{"$undefined":true},false,{"$undefined":true},["a",1]],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[null,"ünïcödé","x",null,{"$undefined":true},true,null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[["a",1],"emoji 👍🏽 mix","x",{"a":"b"},true,true,{"a":"b"}],"ok":{"$bytes":[10,0,16,0,106,1,120,232,1,1,248,2,2,154,3,1,1]}}
+{"fn":"encodeMessage","args":[["a",1],"key_name-1trailing.",true,["a",1],false,false,null,0],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[{"a":"b"},"key_name-1",null,{"a":{"b":"c"}},true,false,null,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[{"a":"b"},"emoji 👍🏽 mix",{"a":{"b":"c"}},{"$undefined":true},false,false,["a",1],{}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[[],"HELLO",{"a":{"b":"c"}},{"$undefined":true},true,false,[],["a",1]],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{"a":"b"},".leading",true,{"a":"b"},false,{"$undefined":true},0,"x"],"ok":{"$bytes":[10,0,16,0,106,0,130,2,1,120,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{"a":{"b":"c"}},"é  padded  ",true,"x",false,true,{"a":"b"},{}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[["a",1],"ns:key.path",true,{"$undefined":true},false,false,0,{"$undefined":true}],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{},"a.b.c",0,["a",1],false,false,"x",{}],"error":"toolResults.map is not a function"}
+{"fn":"encodeMessage","args":[null,"ns:key.path",{"a":"b"},true,false,false,"x",[]],"error":"toolResults.map is not a function"}
+{"fn":"encodeMessage","args":[true,"x",{"a":{"b":"c"}},null,{"$undefined":true},true,null,"x"],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[true,"hello",0,"x",false,false,{"a":"b"},0],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[[],"é",[],true,false,true,["a",1]],"ok":{"$bytes":[10,0,16,0,106,0,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[0,"  padded  ","x",{"$undefined":true},true,true,{"$undefined":true}],"ok":{"$bytes":[10,0,16,0,106,1,120,232,1,1,248,2,2,154,3,1,1]}}
+{"fn":"encodeMessage","args":[["a",1],"straße",true,{"a":{"b":"c"}},true,{"$undefined":true},null,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[0,"key_name-1",[],["a",1],{"$undefined":true},false,{"a":"b"},{"$undefined":true}],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[["a",1],"a.b.c","x","x",{"$undefined":true},true,".B.",{"$undefined":true}],"error":"toolResults.map is not a function"}
+{"fn":"encodeMessage","args":[[],"a😀b😀c",null,null,false,true,{"a":"b"}],"ok":{"$bytes":[10,0,16,0,106,0,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[null,"src/a/b.ts",0,{"$undefined":true},false,{"$undefined":true},{"a":{"b":"c"}},null],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[true,"a:b:c",true,0,false,false,{},true],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{},"ΣΊΣΥΦΟΣ",null,{"$undefined":true},false,false,{"$undefined":true},{"a":"b"}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":["x","hello",[],[],true,true,null,[]],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[{"a":{"b":"c"}},":","x",{"$undefined":true},{"$undefined":true},{"$undefined":true},[],{}],"ok":{"$bytes":[10,0,16,0,106,1,120,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{"a":"b"},"./x/**/*.json",{"a":{"b":"c"}},{"$undefined":true},false,false,{"$undefined":true},{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[["a",1],"emoji 👍🏽 mix",0,"x",true,false,{"a":"b"},null],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[[],"key_name-1",{"a":{"b":"c"}},0,{"$undefined":true},false,[],{"a":"b"}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{},"./x/**/*.json",true,{"$undefined":true},{"$undefined":true},{"$undefined":true},{"$undefined":true},{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[0,"emoji 👍🏽 mix",0,["a",1],true,true,{"a":{"b":"c"}},null],"ok":{"$bytes":[10,0,16,0,106,0,232,1,1,248,2,2,154,3,1,1]}}
+{"fn":"encodeMessage","args":[{},"a.b.c",[],{"$undefined":true},false,true,["a",1],{"a":"b"}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[true,"hello",{"a":{"b":"c"}},{"a":"b"},{"$undefined":true},false,{"$undefined":true},null],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[0,"é",{"a":{"b":"c"}},true,false,false,{"$undefined":true},{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{"a":{"b":"c"}},"trailing.",{"a":"b"},0,true,false,[],{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[0,"😀ab",[],null,true,true,{"$undefined":true},{"a":"b"}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,1,248,2,2,154,3,1,1]}}
+{"fn":"encodeMessage","args":[true,"./x/**/*.json",true,{"a":"b"},{"$undefined":true},{"$undefined":true},0,"/*.jso"],"ok":{"$bytes":[10,0,16,0,106,0,130,2,6,47,42,46,106,115,111,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[true,"a.b.c",[],0,false,false,{"$undefined":true},null],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{"a":"b"},"a..b",{},{},true,true,{"a":{"b":"c"}},{"a":"b"}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,1,248,2,2,154,3,1,1]}}
+{"fn":"encodeMessage","args":[{},"abc",{"a":"b"},{},true,true,{"a":"b"},0],"ok":{"$bytes":[10,0,16,0,106,0,232,1,1,248,2,2,154,3,1,1]}}
+{"fn":"encodeMessage","args":[["a",1],"ΣΊΣΥΦΟΣ",{"a":{"b":"c"}},true,true,{"$undefined":true},null,{"$undefined":true}],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":["x","x","x",true,true,{"$undefined":true},"x"],"error":"toolResults.map is not a function"}
+{"fn":"encodeMessage","args":[{"a":"b"},"a:b:c",{"a":"b"},{"a":{"b":"c"}},{"$undefined":true},true,{"a":"b"},["a",1]],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[{},"İstanbul","an",[],true,{"$undefined":true},{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,16,0,106,2,97,110,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{},"hello",[],"x",{"$undefined":true},true,{"a":"b"},{"$undefined":true}],"ok":{"$bytes":[10,0,16,0,106,0,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[{"a":{"b":"c"}},"straße",null,"S",true,{"$undefined":true},0],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[["a",1],"hello world",{"a":{"b":"c"}},["a",1],true,true,{"$undefined":true},"x"],"ok":{"$bytes":[10,0,16,0,106,0,130,2,1,120,232,1,1,248,2,2,154,3,1,1]}}
+{"fn":"encodeMessage","args":[{"a":{"b":"c"}},"a😀",{"a":{"b":"c"}},{},false,true,{"a":"b"},0],"ok":{"$bytes":[10,0,16,0,106,0,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[{"a":"b"},"a.b.ctab\tseparated",{},{"a":"b"},false,{"$undefined":true},{"a":{"b":"c"}},{"a":"b"}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[null,"a..b﻿bom",true,true,{"$undefined":true},true,true,"BO"],"ok":{"$bytes":[10,0,16,0,106,0,130,2,2,66,79,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[0,"hello world",{"a":"b"},{"$undefined":true},true,false,[],0],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[[],"😀",[],{"$undefined":true},true,true,null,[]],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[true,"ns:key.path",["a",1],{},{"$undefined":true},false,{},{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[0,"日本語のテキスト",{"a":{"b":"c"}},0,false,false,[]],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{"a":"b"},"straße",{"a":{"b":"c"}},{},true,false,{"a":{"b":"c"}},[]],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{},"a",true,{"a":"b"},false,{"$undefined":true},"A",true],"error":"toolResults.map is not a function"}
+{"fn":"encodeMessage","args":[["a",1],"hello","x",{},false,{"$undefined":true},null,["a",1]],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[{"a":{"b":"c"}},"İstanbul",null,"x",true,false,[]],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{"a":"b"},"é",0,{"$undefined":true},false,false,"x",{"a":"b"}],"error":"toolResults.map is not a function"}
+{"fn":"encodeMessage","args":[0,"a:b:c",{"a":{"b":"c"}},[],true,true,"x",0],"error":"toolResults.map is not a function"}
+{"fn":"encodeMessage","args":[true,"./x/**/*.json","x",true,true,false,{"a":"b"}],"ok":{"$bytes":[10,0,16,0,106,1,120,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[["a",1],"{name} has {count} itemstab\tseparated",null,{"a":{"b":"c"}},true,true,{},"x"],"ok":{"$bytes":[10,0,16,0,106,0,130,2,1,120,232,1,1,248,2,2,154,3,1,1]}}
+{"fn":"encodeMessage","args":[["a",1],"abc",{"a":"b"},{},true,true,{"$undefined":true},0],"ok":{"$bytes":[10,0,16,0,106,0,232,1,1,248,2,2,154,3,1,1]}}
+{"fn":"encodeMessage","args":[["a",1],"line1\nline2",0,true,false,false,{"$undefined":true},{"a":"b"}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":["x","Hello World",{},[],{"$undefined":true},{"$undefined":true},{"$undefined":true},true],"ok":{"$bytes":[10,1,120,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[[],"hello",["a",1],{"$undefined":true},{"$undefined":true},false,[],{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[null,"ünïcödé",["a",1],{"a":{"b":"c"}},{"$undefined":true},true,null,true],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[true,":é",{"a":"b"},{"a":"b"},false,false,{"a":"b"},{"$undefined":true}],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[0,":",0,{"a":{"b":"c"}},false,true,{},{"a":"b"}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[["a",1],"Hello World",[],true,false,{"$undefined":true},[],[]],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[0,"😀",0,true,false,true,true,{"a":"b"}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[{"a":"b"},"ünïcödé",["a",1],null,{"$undefined":true},false,true,"x"],"ok":{"$bytes":[10,0,16,0,106,0,130,2,1,120,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{},"a😀b😀c",null,{"a":{"b":"c"}},false,{"$undefined":true},{"a":"b"},null],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[0,"a:b:c",[],{"a":{"b":"c"}},true,{"$undefined":true},{"$undefined":true},{}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[true,"abünïcödé",null,null,{"$undefined":true},true,{"a":{"b":"c"}},[]],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[["a",1],"a😀b😀c","x",0,false,{"$undefined":true},true,{"a":"b"}],"ok":{"$bytes":[10,0,16,0,106,1,120,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[[],"日本語のテキスト",{"a":"b"},{},false,true,{"$undefined":true},null],"ok":{"$bytes":[10,0,16,0,106,0,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[{"a":{"b":"c"}},"./x/**/*.json","x",["a",1],{"$undefined":true},true,[],{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,16,0,106,1,120,130,2,0,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[{"a":{"b":"c"}},"hello",{"a":"b"},true,true,false,["a",1],["a",1]],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[0,"hello worldHELLO",{},{"a":"b"},true,true,"x",{"$undefined":true}],"error":"toolResults.map is not a function"}
+{"fn":"encodeMessage","args":[[],"x","x",0,false,true,{"$undefined":true},null],"ok":{"$bytes":[10,0,16,0,106,1,120,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[{},"Hello World",true,null,true,true,{"$undefined":true},[]],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,1,248,2,2,154,3,1,1]}}
+{"fn":"encodeMessage","args":[{"a":{"b":"c"}},".leadingHELLO",[],"x",{"$undefined":true},false,{"a":{"b":"c"}},true],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[true,"ΣΊΣΥΦΟΣ",{"a":{"b":"c"}},["a",1],{"$undefined":true},{"$undefined":true},{},["a",1]],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[0,"trailing.a",true,{"a":{"b":"c"}},true,true,{"a":{"b":"c"}},[]],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,1,248,2,2,154,3,1,1]}}
+{"fn":"encodeMessage","args":[[],"./x/**/*.json",true,{"$undefined":true},false,{"$undefined":true},["a",1],["a",1]],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":["x","line1\nline2a:b:c",{},"x",true,{"$undefined":true},["a",1],"x"],"ok":{"$bytes":[10,1,120,16,0,106,0,130,2,1,120,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{"a":{"b":"c"}},"éHELLO",0,null,{"$undefined":true},{"$undefined":true},{"$undefined":true},{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{},"HELLO",{"a":"b"},null,true,true,{"a":"b"},{"$undefined":true}],"ok":{"$bytes":[10,0,16,0,106,0,232,1,1,248,2,2,154,3,1,1]}}
+{"fn":"encodeMessage","args":[null,"ab",["a",1],["a",1],true,false,["a",1],"x"],"ok":{"$bytes":[10,0,16,0,106,0,130,2,1,120,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[true,":",true,{"$undefined":true},true,{"$undefined":true},null,0],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[[],"straße",null,null,true,true,{"a":"b"},{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,1,248,2,2,154,3,1,1]}}
+{"fn":"encodeMessage","args":[{"a":{"b":"c"}},"a😀b😀c","x",{"$undefined":true},true,{"$undefined":true},{"$undefined":true},[]],"ok":{"$bytes":[10,0,16,0,106,1,120,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[["a",1],"line1\nline2",{},0,false,false,"x",{}],"error":"toolResults.map is not a function"}
+{"fn":"encodeMessage","args":[null,"HELLO",{"a":{"b":"c"}},"x",false,{"$undefined":true},"x",true],"error":"toolResults.map is not a function"}
+{"fn":"encodeMessage","args":[0,".leading",{"a":{"b":"c"}},{},true,{"$undefined":true},["a",1],{"$undefined":true}],"ok":{"$bytes":[10,0,16,0,106,0,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[0,"İstanbul",null,{},true,true,[],null],"ok":{"$bytes":[10,0,16,0,106,0,232,1,1,248,2,2,154,3,1,1]}}
+{"fn":"encodeMessage","args":[{"a":"b"},"hello",{"a":{"b":"c"}},"x",false,false,{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{"a":"b"},"key_name-1",true,[],true,{"$undefined":true},{"a":"b"},true],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[0,"a..b",[],{"$undefined":true},false,false],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[null,"日本語のテキスト","x",{"a":{"b":"c"}},false,{"$undefined":true},{"$undefined":true},[]],"ok":{"$bytes":[10,0,16,0,106,1,120,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":["x","x",true,null,true,{"$undefined":true},[],"x"],"ok":{"$bytes":[10,1,120,16,0,106,0,130,2,1,120,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[true,"abc",null,true,false,false,true,0],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{"a":{"b":"c"}},"Hello World",[],[],false,false,{"a":"b"}],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{},"hello",0,{"a":{"b":"c"}},{"$undefined":true},{"$undefined":true},0,true],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{"a":"b"},"éünïcödé",true,true,false,{"$undefined":true},0,{}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[null,"a..b:",{},["a",1],false,{"$undefined":true},0,true],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[0,"a.b.c","x",[],{"$undefined":true},false,{"a":"b"},0],"ok":{"$bytes":[10,0,16,0,106,1,120,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":["x","{name} has {count} items",0,"x",true,false,null,true],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[null,"./x/**/*.json",null,{},true,true,{"$undefined":true},["a",1]],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,1,248,2,2,154,3,1,1]}}
+{"fn":"encodeMessage","args":[[],"./x/**/*.json",{"a":{"b":"c"}},{"$undefined":true},true,{"$undefined":true},[]],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[[],"src/a/b.tsline1\nline2","x",{"$undefined":true},{"$undefined":true},{"$undefined":true},null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[["a",1],"﻿bom./x/**/*.json",{"a":"b"},{"$undefined":true},{"$undefined":true},true,{"a":"b"},null],"ok":{"$bytes":[10,0,16,0,106,0,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[null,"line1\nline2日本語のテキスト",null,{"a":"b"},{"$undefined":true},{"$undefined":true},"x",{}],"error":"toolResults.map is not a function"}
+{"fn":"encodeMessage","args":[true,"./x/**/*.json",{},{"$undefined":true},false,false,{},"x"],"ok":{"$bytes":[10,0,16,0,106,0,130,2,1,120,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{"a":"b"},"a",{},{"$undefined":true},true,false,["a",1],{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[["a",1],"src/a/b.ts",null,{"a":"b"},{"$undefined":true},true,null,["a",1]],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[{},"a😀b😀c",0,{},false,false,{"a":"b"},true],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{},"key_name-1{name} has {count} items",{"a":{"b":"c"}},0,{"$undefined":true},true,null,["a",1]],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[true,"İstanbul",{"a":{"b":"c"}},null,{"$undefined":true},true,["a",1],{"a":"b"}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":["x","./x/**/*.json",[],{},{"$undefined":true},false,null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[null,"a",{"a":"b"},{"a":{"b":"c"}},{"$undefined":true},false,true,true],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{"a":"b"},"","x",{"a":{"b":"c"}},true,false,{},{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,16,0,106,1,120,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{},"key_name-1",{"a":"b"},[],false,{"$undefined":true},null,true],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[{"a":{"b":"c"}},"  padded  a.b.c",true,true,{"$undefined":true},{"$undefined":true},{},{"$undefined":true}],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{},"hello",{},{"$undefined":true},true,true,[],["a",1]],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,1,248,2,2,154,3,1,1]}}
+{"fn":"encodeMessage","args":[{"a":"b"},"hello",["a",1],{"$undefined":true},false,{"$undefined":true},0,0],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[true,"  padded  ",{"a":{"b":"c"}},0,false,true,0,"dd"],"ok":{"$bytes":[10,0,16,0,106,0,130,2,2,100,100,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[{"a":"b"},"ΣΊΣΥΦΟΣhello",null,null,false,{"$undefined":true},{},{}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[[],"emoji 👍🏽 mix",0,{},{"$undefined":true},{"$undefined":true},{},["a",1]],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[["a",1],"😀",[],{"$undefined":true},false,true,["a",1],0],"ok":{"$bytes":[10,0,16,0,106,0,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[null,"emoji 👍🏽 mix","x",{"a":{"b":"c"}},true,true,{"$undefined":true}],"ok":{"$bytes":[10,0,16,0,106,1,120,232,1,1,248,2,2,154,3,1,1]}}
+{"fn":"encodeMessage","args":[[],"  padded  ",{"a":{"b":"c"}},{"$undefined":true},true,false,0,{"$undefined":true}],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[["a",1],"é","x",[],true,true,{},null],"ok":{"$bytes":[10,0,16,0,106,1,120,232,1,1,248,2,2,154,3,1,1]}}
+{"fn":"encodeMessage","args":[null,"éemoji 👍🏽 mix",null,[],true,false,{},{}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[[],"trailing.",{"a":"b"},{"$undefined":true},false,false,[],{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{"a":"b"},"line1\nline2",null,{},true,true,{},{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,1,248,2,2,154,3,1,1]}}
+{"fn":"encodeMessage","args":[[],"emoji 👍🏽 mix","x",true,false,true,"x","x"],"error":"toolResults.map is not a function"}
+{"fn":"encodeMessage","args":[{"a":"b"},"ünïcödé",["a",1],{"a":{"b":"c"}},false,true,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[{"a":{"b":"c"}},"line1\nline2",[],{"a":{"b":"c"}},false,{"$undefined":true},{"a":"b"},["a",1]],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":["x","a😀b😀c",{"a":{"b":"c"}},0,{"$undefined":true},true,null,["a",1]],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[null,"ns:key.path",{"a":{"b":"c"}},0,true,{"$undefined":true},{"a":"b"},"x"],"ok":{"$bytes":[10,0,16,0,106,0,130,2,1,120,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[0,"src/a/b.ts",["a",1],null,{"$undefined":true},false,true,0],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{"a":"b"},"ab😀",[],true,true,false,[],[]],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[[],".leading",null,"x",{"$undefined":true},{"$undefined":true},null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[{"a":{"b":"c"}},"  padded  ",{"a":{"b":"c"}},true,{"$undefined":true},false,["a",1],null],"ok":{"$bytes":[10,0,16,0,106,0,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[0,"./x/**/*.json",{"a":{"b":"c"}},"x",false,false,["a",1],0],"ok":{"$bytes":[10,0,16,0,106,0,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[null,"abc",{"a":{"b":"c"}},0,true,false,{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{"a":"b"},"Hello Worldsrc/a/b.ts",{},{"$undefined":true},true,false,{"$undefined":true},{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[["a",1],"trailing.a.b.c",0,[],true,false,0,0],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[null,":trailing.",true,{},true,{"$undefined":true},true,0],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[null,"a:b:c",[],["a",1],false,{"$undefined":true},[],{"a":"b"}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[null,"hello world",["a",1],{"$undefined":true},true,true,{"a":"b"},"x"],"ok":{"$bytes":[10,0,16,0,106,0,130,2,1,120,232,1,1,248,2,2,154,3,1,1]}}
+{"fn":"encodeMessage","args":[["a",1],"hello world",["a",1],"x",{"$undefined":true},false,{},{}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[[],"﻿bom",{},{"$undefined":true},false,{"$undefined":true},{"a":"b"},["a",1]],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":["x","tab\tseparated",{},0,{"$undefined":true},true,{},null],"ok":{"$bytes":[10,1,120,16,0,106,0,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[{"a":{"b":"c"}},"日本語のテキスト",true,{"$undefined":true},{"$undefined":true},true,{},null],"ok":{"$bytes":[10,0,16,0,106,0,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[{"a":"b"},"{name} has {count} items",["a",1],true,true,false,true,{"$undefined":true}],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[[],"ΣΊΣΥΦΟΣ",{"a":"b"},{},false,true,["a",1],{}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[{"a":"b"},"😀",true,{"a":{"b":"c"}},false,true,true,{"$undefined":true}],"ok":{"$bytes":[10,0,16,0,106,0,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[true,"{name} has {count} itemshello world",{},{"a":"b"},{"$undefined":true},true,{"$undefined":true},null],"ok":{"$bytes":[10,0,16,0,106,0,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[{"a":"b"},"ΣΊΣΥΦΟΣ",0,{},true,false,{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[null,"HELLO:",{},{},true,false,null,[]],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[{"a":{"b":"c"}},":ns:key.path",true,["a",1],{"$undefined":true},false,["a",1],{"$undefined":true}],"ok":{"$bytes":[10,0,16,0,106,0,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[0,":",[],{"$undefined":true},false,{"$undefined":true},["a",1]],"ok":{"$bytes":[10,0,16,0,106,0,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[0,"HELLO",{"a":{"b":"c"}},["a",1],false,{"$undefined":true},"x",{"a":"b"}],"error":"toolResults.map is not a function"}
+{"fn":"encodeMessage","args":[true,"Hello World",null,[],true,false,{},[]],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":["x","ünïcödé",{"a":"b"},{"a":{"b":"c"}},{"$undefined":true},false,null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[0,"./x/**/*.json",{"a":"b"},0,true,true,"x",true],"error":"toolResults.map is not a function"}
+{"fn":"encodeMessage","args":[[],"abc",true,{},false,{"$undefined":true},null,["a",1]],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[0,"key_name-1a..b",{"a":{"b":"c"}},["a",1],{"$undefined":true},{"$undefined":true},{"a":"b"}],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[["a",1],"trailing.",{"a":"b"},{"a":{"b":"c"}},true,{"$undefined":true},null,0],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[0,"src/a/b.ts",true,{"$undefined":true},true,{"$undefined":true},{},"x"],"ok":{"$bytes":[10,0,16,0,106,0,130,2,1,120,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[[],"a😀b😀c",{},"x",true,true,{},{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,1,248,2,2,154,3,1,1]}}
+{"fn":"encodeMessage","args":["x","  padded  ",{"a":{"b":"c"}},{"$undefined":true},{"$undefined":true},{"$undefined":true},true,true],"ok":{"$bytes":[10,1,120,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{"a":"b"},"a😀b😀c",true,0,true,{"$undefined":true},{},"x"],"ok":{"$bytes":[10,0,16,0,106,0,130,2,1,120,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[[],"a.b.c","x",[],{"$undefined":true},true,0],"ok":{"$bytes":[10,0,16,0,106,1,120,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[{},"  padded  ",{},{},{"$undefined":true},true,["a",1]],"ok":{"$bytes":[10,0,16,0,106,0,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[["a",1],"a.b.c",{"a":{"b":"c"}},{"a":{"b":"c"}},false,false,{"a":"b"},null],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{},"ab",0,true,true,true,"x",{"a":"b"}],"error":"toolResults.map is not a function"}
+{"fn":"encodeMessage","args":[{},"{name} has {count} items",null,true,{"$undefined":true},{"$undefined":true},{"$undefined":true},null],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[null,"abc",{},{"$undefined":true},false,true,0,{}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[null,"line1\nline2Hello World",0,["a",1],true,{"$undefined":true},{"$undefined":true},{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[null,"X","x",{"$undefined":true},{"$undefined":true},false,"x",0],"error":"toolResults.map is not a function"}
+{"fn":"encodeMessage","args":[["a",1],"x",[],"x",{"$undefined":true},false,{"a":{"b":"c"}},null],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[["a",1],"日本語のテキストemoji 👍🏽 mix",{"a":{"b":"c"}},{"$undefined":true},{"$undefined":true},false,{"$undefined":true},{"$undefined":true}],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[null,"abc",{},{"a":{"b":"c"}},{"$undefined":true},true,{"$undefined":true},["a",1]],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[{},"ünïcödé",0,0,true,false,["a",1]],"ok":{"$bytes":[10,0,16,0,106,0,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,146,1,99,10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{"a":{"b":"c"}},"😀","x",{"a":{"b":"c"}},{"$undefined":true},true,{"$undefined":true},{"a":"b"}],"ok":{"$bytes":[10,0,16,0,106,1,120,130,2,0,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[{"a":"b"},"{name} has {count} items",{},null,false,true,{"a":{"b":"c"}},0],"ok":{"$bytes":[10,0,16,0,106,0,232,1,1,248,2,2]}}
+{"fn":"encodeMessage","args":[{},"hello",null,true,{"$undefined":true},{"$undefined":true},{"a":"b"},["a",1]],"ok":{"$bytes":[10,0,16,0,106,0,130,2,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},"Hello World",0,{},{"$undefined":true},false,null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},"Hello World",0,{},{"$undefined":true},false,null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[[3,1,2],"Hello World",0,{},{"$undefined":true},false,null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[{},"Hello World",0,{},{"$undefined":true},false,null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[[],"héllo wörld",0,{},{"$undefined":true},false,null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[[],"👍🏽 thumbs",0,{},{"$undefined":true},false,null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[[],"日本語",0,{},{"$undefined":true},false,null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[[],"",0,{},{"$undefined":true},false,null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[[],"é",0,{},{"$undefined":true},false,null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[[],"İstanbul",0,{},{"$undefined":true},false,null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[[],"straße",0,{},{"$undefined":true},false,null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[[],"ılık ırmak",0,{},{"$undefined":true},false,null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[[],"👨‍👩‍👧 family",0,{},{"$undefined":true},false,null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[[],"a b",0,{},{"$undefined":true},false,null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[[],"ΣΊΣΥΦΟΣ",0,{},{"$undefined":true},false,null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[[],"a😀b",0,{},{"$undefined":true},false,null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[[],"﻿bom",0,{},{"$undefined":true},false,null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[[],"a²b x½ y①",0,{},{"$undefined":true},false,null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[[],"aⅠb Ⅻ",0,{},{"$undefined":true},false,null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[[],"a𐐀b 𝐀bc",0,{},{"$undefined":true},false,null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[[],"कि ٣٤",0,{},{"$undefined":true},false,null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[[],"Hello World",{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{},{"$undefined":true},false,null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[[],"Hello World",{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{},{"$undefined":true},false,null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[[],"Hello World",[3,1,2],{},{"$undefined":true},false,null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[[],"Hello World",{},{},{"$undefined":true},false,null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeMessage","args":[[],"Hello World",0,{},{"$undefined":true},{"$undefined":true},null,null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"encodeInstruction","args":[{"a":{"b":"c"}}],"ok":{"$bytes":[10,0]}}
+{"fn":"encodeInstruction","args":[{"a":"b"}],"ok":{"$bytes":[10,0]}}
+{"fn":"encodeInstruction","args":[{}],"ok":{"$bytes":[10,0]}}
+{"fn":"encodeInstruction","args":[[]],"ok":{"$bytes":[10,0]}}
+{"fn":"encodeInstruction","args":[["a",1]],"ok":{"$bytes":[10,0]}}
+{"fn":"encodeInstruction","args":[null],"ok":{"$bytes":[]}}
+{"fn":"encodeInstruction","args":[true],"ok":{"$bytes":[10,0]}}
+{"fn":"encodeInstruction","args":[0],"ok":{"$bytes":[]}}
+{"fn":"encodeInstruction","args":["x"],"ok":{"$bytes":[10,1,120]}}
+{"fn":"encodeInstruction","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$bytes":[10,0]}}
+{"fn":"encodeInstruction","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$bytes":[10,0]}}
+{"fn":"encodeInstruction","args":[[3,1,2]],"ok":{"$bytes":[10,0]}}
+{"fn":"encodeModel","args":[{}],"ok":{"$bytes":[10,0,34,0]}}
+{"fn":"encodeModel","args":[[]],"ok":{"$bytes":[10,0,34,0]}}
+{"fn":"encodeModel","args":[{"a":"b"}],"ok":{"$bytes":[10,0,34,0]}}
+{"fn":"encodeModel","args":["x"],"ok":{"$bytes":[10,1,120,34,0]}}
+{"fn":"encodeModel","args":[{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,34,0]}}
+{"fn":"encodeModel","args":[null],"ok":{"$bytes":[10,0,34,0]}}
+{"fn":"encodeModel","args":[0],"ok":{"$bytes":[10,0,34,0]}}
+{"fn":"encodeModel","args":[["a",1]],"ok":{"$bytes":[10,0,34,0]}}
+{"fn":"encodeModel","args":[true],"ok":{"$bytes":[10,0,34,0]}}
+{"fn":"encodeModel","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$bytes":[10,0,34,0]}}
+{"fn":"encodeModel","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$bytes":[10,0,34,0]}}
+{"fn":"encodeModel","args":[[3,1,2]],"ok":{"$bytes":[10,0,34,0]}}
+{"fn":"encodeCursorSetting","args":[],"ok":{"$bytes":[10,17,99,117,114,115,111,114,92,97,105,115,101,116,116,105,110,103,115,26,0,50,4,10,0,18,0,64,1,72,1]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"a.b.c",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,"emoji 👍🏽 mixünïcödé",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":["emo","emoji 👍🏽 mixHELLO",{"a":"b"}],"ok":{"$bytes":[10,3,101,109,111,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[["a",1],":",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{},"tab\tseparated",true],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"日本語のテキストhello world"],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{},"abc",null],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[true,"","x"],"ok":{"$bytes":[10,0,18,1,120,24,0]}}
+{"fn":"encodeMessageId","args":[{},"{name} has {count} items",{"a":"b"}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{},"key_name-1emoji 👍🏽 mix",[]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[true,"ab"],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[0,"./x/**/*.jsonHello World",["a",1]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{},"hello",true],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{},"abc","x"],"ok":{"$bytes":[10,0,18,1,120,24,0]}}
+{"fn":"encodeMessageId","args":[[],"😀",true],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[["a",1],"Hello Worlda.b.c",{"a":"b"}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":["x","éΣΊΣΥΦΟΣ",true],"ok":{"$bytes":[10,1,120,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[0,":",true],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[true,"HELLO"],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[[],"a..babc",[]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":{"b":"c"}},"line1\nline2a:b:c"],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[[],"HELLO",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":{"b":"c"}},"abc",null],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"é","x"],"ok":{"$bytes":[10,0,18,1,120,24,0]}}
+{"fn":"encodeMessageId","args":[["a",1],"ns:key.path",null],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{},"İstanbul",{"a":"b"}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,"key_name-1",{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[[],"Hello Worldtab\tseparated",true],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{},"key_name-1./x/**/*.json",{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":{"b":"c"}},"abc",{}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{},"HELLO",["a",1]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":{"b":"c"}},"﻿bomabc"],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[[],"{name} has {count} items",{}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[[],"hello"],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":{"b":"c"}},"a..b",{}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"trailing.emoji 👍🏽 mix",{"$undefined":true}],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[0,"key_name-1",{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{},"trailing."],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{},"ab",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"abc","x"],"ok":{"$bytes":[10,0,18,1,120,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":{"b":"c"}},"  padded  ",true],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"  padded  ",true],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,"",{}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,"tab\tseparatedHELLO",{"a":"b"}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[[],"./x/**/*.json",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,"ΣΊΣΥΦΟΣHello World",true],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,"日本語のテキスト",{"$undefined":true}],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[true,".leadingHELLO",{}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[[],"straße","STRASSE"],"ok":{"$bytes":[10,0,18,7,83,84,82,65,83,83,69,24,0]}}
+{"fn":"encodeMessageId","args":["x","straßestraße",0],"ok":{"$bytes":[10,1,120,24,0]}}
+{"fn":"encodeMessageId","args":[null,"é",[]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,"X","x"],"ok":{"$bytes":[10,0,18,1,120,24,0]}}
+{"fn":"encodeMessageId","args":[["a",1],"a😀b😀c","😀"],"ok":{"$bytes":[10,0,18,4,240,159,152,128,24,0]}}
+{"fn":"encodeMessageId","args":[0,"😀",null],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,"{name} has {count} items","x"],"ok":{"$bytes":[10,0,18,1,120,24,0]}}
+{"fn":"encodeMessageId","args":[[],".leading",[]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[0,"a./x/**/*.json",{}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[0,"hello","x"],"ok":{"$bytes":[10,0,18,1,120,24,0]}}
+{"fn":"encodeMessageId","args":[{},"./x/**/*.jsonHELLO",{}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[["a",1],"  padded  日本語のテキスト",{"a":"b"}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{},"./x/**/*.jsonünïcödé",{"a":"b"}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[["a",1],"ünïcödéa😀b😀c",[]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{},"😀"],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{},"",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,"ünïcödé",{}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":{"b":"c"}},"a😀b😀c",{}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[[],"Hello World",{}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[0,"a",{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{},"{name} has {count} items",[]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,"ab",["a",1]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{},":",null],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,"{name} has {count} items",{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[true,"é",["a",1]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[["a",1],"a..b",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{},"./x/**/*.json",{}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"src/a/b.ts",{"a":"b"}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[[],"tab\tseparated",["a",1]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,"HELLO",{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[true,":",true],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[0,"ns:key.path","x"],"ok":{"$bytes":[10,0,18,1,120,24,0]}}
+{"fn":"encodeMessageId","args":[true,"ΣΊΣΥΦΟΣ",{}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"  padded  "],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":["x","ΣΊΣΥΦΟΣİstanbul",["a",1]],"ok":{"$bytes":[10,1,120,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,"ns:key.path","x"],"ok":{"$bytes":[10,0,18,1,120,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"hello world",{}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,"ünïcödé",{"a":"b"}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"a.b.c",{"a":"b"}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[0,"straße",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[[],"ns:key.path",{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[[],"",{"a":"b"}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[["a",1],"./x/**/*.json",{"$undefined":true}],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"ab",true],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,"  padded  ",{}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[0,"İstanbulhello",{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[["a",1],"key_name-1İstanbul",{"a":"b"}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[["a",1],":",{"a":"b"}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[[],"ab",[]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":{"b":"c"}},"é",[]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":{"b":"c"}},"é",{"a":"b"}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":{"b":"c"}},"ΣΊΣΥΦΟΣ",{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"./x/**/*.json",{}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"日本語のテキスト",[]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[["a",1],"İstanbul",{"$undefined":true}],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,"ns:key.path",["a",1]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{},"{name} has {count} items",{"$undefined":true}],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[true,"a:b:c",[]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[["a",1],"trailing.",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[0,"ΣΊΣΥΦΟΣ",{"a":"b"}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":{"b":"c"}},"abc",true],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,"a.b.c",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[["a",1],"trailing.",["a",1]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[0,"HELLO",true],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,"abc./x/**/*.json",["a",1]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":["x","hello world",{}],"ok":{"$bytes":[10,1,120,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[["a",1],"ab",{"$undefined":true}],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"",{"a":"b"}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[["a",1],"a.b.c",["a",1]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"a:b:c",null],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,"trailing.",null],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"key_name-1",[]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{},"a.b.cHello World",true],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[0,"ns:key.patha:b:c","x"],"ok":{"$bytes":[10,0,18,1,120,24,0]}}
+{"fn":"encodeMessageId","args":["x","x",true],"ok":{"$bytes":[10,1,120,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[true,"a",null],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[0,"İstanbula😀b😀c",null],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":["b","a😀b😀c",{}],"ok":{"$bytes":[10,1,98,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[true,".leading",{"a":"b"}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[["a",1],"hello",null],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[0,"  padded  ",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,"a😀b😀c",{"$undefined":true}],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":["x","{name} has {count} items",{}],"ok":{"$bytes":[10,1,120,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"  padded  trailing.","x"],"ok":{"$bytes":[10,0,18,1,120,24,0]}}
+{"fn":"encodeMessageId","args":["x","abc",[]],"ok":{"$bytes":[10,1,120,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[true,"a.b.c",[]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"  padded  ab",{"$undefined":true}],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":["X","a..b","x"],"ok":{"$bytes":[10,1,88,18,1,120,24,0]}}
+{"fn":"encodeMessageId","args":[["a",1],":ab",true],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":["x","日本語のテキスト",null],"ok":{"$bytes":[10,1,120,24,0]}}
+{"fn":"encodeMessageId","args":[true,"trailing.",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[true,"日本語のテキスト","x"],"ok":{"$bytes":[10,0,18,1,120,24,0]}}
+{"fn":"encodeMessageId","args":["x","trailing.",{"$undefined":true}],"ok":{"$bytes":[10,1,120,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":{"b":"c"}},"ab"],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":["x","",{}],"ok":{"$bytes":[10,1,120,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[["a",1],"😀",[]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":{"b":"c"}},"emoji 👍🏽 mix:"],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[[],"emoji 👍🏽 mix",{"a":"b"}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,"hello worldsrc/a/b.ts",[]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,".leading","le"],"ok":{"$bytes":[10,0,18,2,108,101,24,0]}}
+{"fn":"encodeMessageId","args":[true,"Hello Worldab",[]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[0,"hello",{"$undefined":true}],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[0,"日本語のテキスト",["a",1]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[0,"a:b:cabc",{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[0,"HELLOHello World",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,":",["a",1]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,"ab",{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,"a😀b😀c","x"],"ok":{"$bytes":[10,0,18,1,120,24,0]}}
+{"fn":"encodeMessageId","args":[["a",1],"hello",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":{"b":"c"}},"a..b",{"$undefined":true}],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":{"b":"c"}},"./x/**/*.json","x"],"ok":{"$bytes":[10,0,18,1,120,24,0]}}
+{"fn":"encodeMessageId","args":["x","HELLO",{"$undefined":true}],"ok":{"$bytes":[10,1,120,24,0]}}
+{"fn":"encodeMessageId","args":[null,"  padded  ",{"$undefined":true}],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[["a",1],"{name} has {count} items",{}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[[],"a.b.c",{}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":["x","a.b.c",["a",1]],"ok":{"$bytes":[10,1,120,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[true,"😀a.b.c",[]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{},"trailing.",{"a":"b"}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":{"b":"c"}},"ΣΊΣΥΦΟΣ","x"],"ok":{"$bytes":[10,0,18,1,120,24,0]}}
+{"fn":"encodeMessageId","args":[[],"ünïcödé",{"a":"b"}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,"straße",{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[[],"Hello WorldHELLO",true],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"a",null],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{},"  padded  "],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[true,"tab\tseparated",true],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[[],"src/a/b.ts",{"$undefined":true}],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[0,"helloİstanbul",{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[true,"a..b"],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[true,"HELLO",["a",1]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[0,"ans:key.path",{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"a..b",{"a":"b"}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[[],"a",null],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":{"b":"c"}},"日本語のテキスト",null],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":["x",":",{"$undefined":true}],"ok":{"$bytes":[10,1,120,24,0]}}
+{"fn":"encodeMessageId","args":[0,"a..b",{"$undefined":true}],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,"日本語のテキスト",{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[["a",1],"a:b:c",{}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":["x",".leading",[]],"ok":{"$bytes":[10,1,120,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,"",["a",1]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[0,"a..b",{"a":"b"}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[true,"hello",{"a":"b"}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[["a",1],"aabc",true],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":["x","line1\nline2",{}],"ok":{"$bytes":[10,1,120,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[true,"",{"$undefined":true}],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[["a",1],"./x/**/*.json"],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[[],""],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,"hello﻿bom",["a",1]],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[0,"X","x"],"ok":{"$bytes":[10,0,18,1,120,24,0]}}
+{"fn":"encodeMessageId","args":["x","",{"$undefined":true}],"ok":{"$bytes":[10,1,120,24,0]}}
+{"fn":"encodeMessageId","args":[["a",1],"helloa:b:c",{}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":["x","straße",{"a":{"b":"c"}}],"ok":{"$bytes":[10,1,120,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[[],"日本語のテキスト",{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,18,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},"a.b.c",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},"a.b.c",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[[3,1,2],"a.b.c",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{},"a.b.c",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"héllo wörld",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"👍🏽 thumbs",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"日本語",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"é",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"İstanbul",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"straße",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"ılık ırmak",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"👨‍👩‍👧 family",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"a b",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"ΣΊΣΥΦΟΣ",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"a😀b",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"﻿bom",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"a²b x½ y①",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"aⅠb Ⅻ",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"a𐐀b 𝐀bc",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[{"a":"b"},"कि ٣٤",0],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMcpTool","args":[[]],"ok":{"$bytes":[34,6,99,117,115,116,111,109]}}
+{"fn":"encodeMcpTool","args":[{}],"ok":{"$bytes":[34,6,99,117,115,116,111,109]}}
+{"fn":"encodeMcpTool","args":[["a",1]],"ok":{"$bytes":[34,6,99,117,115,116,111,109]}}
+{"fn":"encodeMcpTool","args":[null],"error":"Cannot read properties of null (reading 'function')"}
+{"fn":"encodeMcpTool","args":[0],"ok":{"$bytes":[34,6,99,117,115,116,111,109]}}
+{"fn":"encodeMcpTool","args":[{"a":{"b":"c"}}],"ok":{"$bytes":[34,6,99,117,115,116,111,109]}}
+{"fn":"encodeMcpTool","args":["x"],"ok":{"$bytes":[34,6,99,117,115,116,111,109]}}
+{"fn":"encodeMcpTool","args":[true],"ok":{"$bytes":[34,6,99,117,115,116,111,109]}}
+{"fn":"encodeMcpTool","args":[{"a":"b"}],"ok":{"$bytes":[34,6,99,117,115,116,111,109]}}
+{"fn":"encodeMcpTool","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$bytes":[34,6,99,117,115,116,111,109]}}
+{"fn":"encodeMcpTool","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$bytes":[34,6,99,117,115,116,111,109]}}
+{"fn":"encodeMcpTool","args":[[3,1,2]],"ok":{"$bytes":[34,6,99,117,115,116,111,109]}}
+{"fn":"buildToolResultRequest","args":[{}],"ok":{"$bytes":[18,12,8,19,226,1,4,10,0,18,0,154,2,0]}}
+{"fn":"buildToolResultRequest","args":[true],"ok":{"$bytes":[18,12,8,19,226,1,4,10,0,18,0,154,2,0]}}
+{"fn":"buildToolResultRequest","args":[{"a":"b"}],"ok":{"$bytes":[18,12,8,19,226,1,4,10,0,18,0,154,2,0]}}
+{"fn":"buildToolResultRequest","args":["x"],"ok":{"$bytes":[18,12,8,19,226,1,4,10,0,18,0,154,2,0]}}
+{"fn":"buildToolResultRequest","args":[{"a":{"b":"c"}}],"ok":{"$bytes":[18,12,8,19,226,1,4,10,0,18,0,154,2,0]}}
+{"fn":"buildToolResultRequest","args":[null],"error":"Cannot read properties of null (reading 'tool_call_id')"}
+{"fn":"buildToolResultRequest","args":[0],"ok":{"$bytes":[18,12,8,19,226,1,4,10,0,18,0,154,2,0]}}
+{"fn":"buildToolResultRequest","args":[[]],"ok":{"$bytes":[18,12,8,19,226,1,4,10,0,18,0,154,2,0]}}
+{"fn":"buildToolResultRequest","args":[["a",1]],"ok":{"$bytes":[18,12,8,19,226,1,4,10,0,18,0,154,2,0]}}
+{"fn":"buildToolResultRequest","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$bytes":[18,12,8,19,226,1,4,10,0,18,0,154,2,0]}}
+{"fn":"buildToolResultRequest","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$bytes":[18,12,8,19,226,1,4,10,0,18,0,154,2,0]}}
+{"fn":"buildToolResultRequest","args":[[3,1,2]],"ok":{"$bytes":[18,12,8,19,226,1,4,10,0,18,0,154,2,0]}}
+{"fn":"decodeVarint","args":[{"a":"b"},{"$num":"-0"}],"ok":[0,{"$num":"-0"}]}
+{"fn":"decodeVarint","args":[0,3],"ok":[0,3]}
+{"fn":"decodeVarint","args":[null,0.5],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeVarint","args":["x",-2.5],"ok":[0,-1.5]}
+{"fn":"decodeVarint","args":[null,0],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeVarint","args":["x",{"$num":"Infinity"}],"ok":[0,{"$num":"Infinity"}]}
+{"fn":"decodeVarint","args":[["a",1],1],"ok":[1,2]}
+{"fn":"decodeVarint","args":[{},1],"ok":[0,1]}
+{"fn":"decodeVarint","args":["x",9007199254740992],"ok":[0,9007199254740992]}
+{"fn":"decodeVarint","args":[{},1000000],"ok":[0,1000000]}
+{"fn":"decodeVarint","args":[{"a":{"b":"c"}},{"$num":"NaN"}],"ok":[0,{"$num":"NaN"}]}
+{"fn":"decodeVarint","args":[{"a":{"b":"c"}},1000],"ok":[0,1000]}
+{"fn":"decodeVarint","args":[null,{"$num":"Infinity"}],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeVarint","args":[null,1000],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeVarint","args":[["a",1],10],"ok":[0,10]}
+{"fn":"decodeVarint","args":[["a",1],0],"ok":[0,1]}
+{"fn":"decodeVarint","args":[{"a":{"b":"c"}},9007199254740992],"ok":[0,9007199254740992]}
+{"fn":"decodeVarint","args":[{"a":"b"},10],"ok":[0,10]}
+{"fn":"decodeVarint","args":[null,2147483648],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeVarint","args":[true,0],"ok":[0,0]}
+{"fn":"decodeVarint","args":["x",100],"ok":[0,100]}
+{"fn":"decodeVarint","args":[true,1],"ok":[0,1]}
+{"fn":"decodeVarint","args":[true,9007199254740992],"ok":[0,9007199254740992]}
+{"fn":"decodeVarint","args":["x",0],"ok":[0,1]}
+{"fn":"decodeVarint","args":[{"a":{"b":"c"}},-2.5],"ok":[0,-2.5]}
+{"fn":"decodeVarint","args":[["a",1],{"$num":"-0"}],"ok":[0,1]}
+{"fn":"decodeVarint","args":[null,9007199254740992],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeVarint","args":[{"a":{"b":"c"}},2],"ok":[0,2]}
+{"fn":"decodeVarint","args":[{},9007199254740992],"ok":[0,9007199254740992]}
+{"fn":"decodeVarint","args":[["a",1],-2.5],"ok":[0,-1.5]}
+{"fn":"decodeVarint","args":[{"a":{"b":"c"}},2147483648],"ok":[0,2147483648]}
+{"fn":"decodeVarint","args":["x",{"$num":"-Infinity"}],"ok":[0,{"$num":"-Infinity"}]}
+{"fn":"decodeVarint","args":[{},2147483648],"ok":[0,2147483648]}
+{"fn":"decodeVarint","args":[["a",1],{"$num":"Infinity"}],"ok":[0,{"$num":"Infinity"}]}
+{"fn":"decodeVarint","args":[{"a":"b"},2147483648],"ok":[0,2147483648]}
+{"fn":"decodeVarint","args":["x",1],"ok":[0,1]}
+{"fn":"decodeVarint","args":[null,-2.5],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeVarint","args":[0,10],"ok":[0,10]}
+{"fn":"decodeVarint","args":[["a",1],0.5],"ok":[0,1.5]}
+{"fn":"decodeVarint","args":[["a",1],{"$num":"-Infinity"}],"ok":[0,{"$num":"-Infinity"}]}
+{"fn":"decodeVarint","args":[true,1000000],"ok":[0,1000000]}
+{"fn":"decodeVarint","args":[[],{"$num":"-0"}],"ok":[0,{"$num":"-0"}]}
+{"fn":"decodeVarint","args":[true,{"$num":"Infinity"}],"ok":[0,{"$num":"Infinity"}]}
+{"fn":"decodeVarint","args":[null,100],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeVarint","args":[{},42],"ok":[0,42]}
+{"fn":"decodeVarint","args":[{"a":"b"},100],"ok":[0,100]}
+{"fn":"decodeVarint","args":[true,{"$num":"NaN"}],"ok":[0,{"$num":"NaN"}]}
+{"fn":"decodeVarint","args":[[],-1],"ok":[0,0]}
+{"fn":"decodeVarint","args":[null,1],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeVarint","args":[{},1000],"ok":[0,1000]}
+{"fn":"decodeVarint","args":[[],42],"ok":[0,42]}
+{"fn":"decodeVarint","args":[{"a":"b"},1000000],"ok":[0,1000000]}
+{"fn":"decodeVarint","args":["x",3],"ok":[0,3]}
+{"fn":"decodeVarint","args":[{"a":"b"},0],"ok":[0,0]}
+{"fn":"decodeVarint","args":[null,2],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeVarint","args":[{"a":"b"},2],"ok":[0,2]}
+{"fn":"decodeVarint","args":[["a",1],1000],"ok":[0,1000]}
+{"fn":"decodeVarint","args":[{"a":"b"},{"$num":"-Infinity"}],"ok":[0,{"$num":"-Infinity"}]}
+{"fn":"decodeVarint","args":[0,0.5],"ok":[0,0.5]}
+{"fn":"decodeVarint","args":["x",42],"ok":[0,42]}
+{"fn":"decodeVarint","args":[true,0.5],"ok":[0,0.5]}
+{"fn":"decodeVarint","args":[{"a":{"b":"c"}},-1],"ok":[0,-1]}
+{"fn":"decodeVarint","args":[{"a":{"b":"c"}},100],"ok":[0,100]}
+{"fn":"decodeVarint","args":[{"a":"b"},1],"ok":[0,1]}
+{"fn":"decodeVarint","args":[{},0],"ok":[0,0]}
+{"fn":"decodeVarint","args":[[],{"$num":"Infinity"}],"ok":[0,{"$num":"Infinity"}]}
+{"fn":"decodeVarint","args":[0,2],"ok":[0,2]}
+{"fn":"decodeVarint","args":[{},-2.5],"ok":[0,-2.5]}
+{"fn":"decodeVarint","args":[[],2],"ok":[0,2]}
+{"fn":"decodeVarint","args":[{"a":{"b":"c"}},{"$num":"Infinity"}],"ok":[0,{"$num":"Infinity"}]}
+{"fn":"decodeVarint","args":[{"a":{"b":"c"}},42],"ok":[0,42]}
+{"fn":"decodeVarint","args":[true,-1],"ok":[0,-1]}
+{"fn":"decodeVarint","args":["x",-1],"ok":[0,0]}
+{"fn":"decodeVarint","args":[{"a":"b"},9007199254740992],"ok":[0,9007199254740992]}
+{"fn":"decodeVarint","args":[0,0],"ok":[0,0]}
+{"fn":"decodeVarint","args":["x",{"$num":"NaN"}],"ok":[0,{"$num":"NaN"}]}
+{"fn":"decodeVarint","args":[0,{"$num":"-0"}],"ok":[0,{"$num":"-0"}]}
+{"fn":"decodeVarint","args":[{},-1],"ok":[0,-1]}
+{"fn":"decodeVarint","args":[["a",1],9007199254740992],"ok":[0,9007199254740992]}
+{"fn":"decodeVarint","args":[{"a":"b"},{"$num":"NaN"}],"ok":[0,{"$num":"NaN"}]}
+{"fn":"decodeVarint","args":[{"a":"b"},-1],"ok":[0,-1]}
+{"fn":"decodeVarint","args":["x",1000],"ok":[0,1000]}
+{"fn":"decodeVarint","args":[null,-1],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeVarint","args":[null,10],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeVarint","args":[0,-1],"ok":[0,-1]}
+{"fn":"decodeVarint","args":[[],9007199254740992],"ok":[0,9007199254740992]}
+{"fn":"decodeVarint","args":[[],{"$num":"-Infinity"}],"ok":[0,{"$num":"-Infinity"}]}
+{"fn":"decodeVarint","args":[null,{"$num":"-Infinity"}],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeVarint","args":[{"a":{"b":"c"}},{"$num":"-0"}],"ok":[0,{"$num":"-0"}]}
+{"fn":"decodeVarint","args":[{"a":{"b":"c"}},3],"ok":[0,3]}
+{"fn":"decodeVarint","args":[[],-2.5],"ok":[0,-1.5]}
+{"fn":"decodeVarint","args":[0,{"$num":"NaN"}],"ok":[0,{"$num":"NaN"}]}
+{"fn":"decodeVarint","args":[{},10],"ok":[0,10]}
+{"fn":"decodeVarint","args":[true,{"$num":"-Infinity"}],"ok":[0,{"$num":"-Infinity"}]}
+{"fn":"decodeVarint","args":[null,{"$num":"-0"}],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeVarint","args":[true,2],"ok":[0,2]}
+{"fn":"decodeVarint","args":[true,42],"ok":[0,42]}
+{"fn":"decodeVarint","args":[["a",1],2],"ok":[0,2]}
+{"fn":"decodeVarint","args":[0,{"$num":"-Infinity"}],"ok":[0,{"$num":"-Infinity"}]}
+{"fn":"decodeVarint","args":[{"a":"b"},3],"ok":[0,3]}
+{"fn":"decodeVarint","args":[{"a":"b"},-2.5],"ok":[0,-2.5]}
+{"fn":"decodeVarint","args":[{"a":"b"},42],"ok":[0,42]}
+{"fn":"decodeVarint","args":[true,{"$num":"-0"}],"ok":[0,{"$num":"-0"}]}
+{"fn":"decodeVarint","args":[{},{"$num":"Infinity"}],"ok":[0,{"$num":"Infinity"}]}
+{"fn":"decodeVarint","args":["x",2147483648],"ok":[0,2147483648]}
+{"fn":"decodeVarint","args":[0,42],"ok":[0,42]}
+{"fn":"decodeVarint","args":[true,3],"ok":[0,3]}
+{"fn":"decodeVarint","args":[null,1000000],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeVarint","args":[["a",1],42],"ok":[0,42]}
+{"fn":"decodeVarint","args":[{},2],"ok":[0,2]}
+{"fn":"decodeVarint","args":["x",{"$num":"-0"}],"ok":[0,1]}
+{"fn":"decodeVarint","args":[true,10],"ok":[0,10]}
+{"fn":"decodeVarint","args":[[],0.5],"ok":[0,0.5]}
+{"fn":"decodeVarint","args":[[],{"$num":"NaN"}],"ok":[0,{"$num":"NaN"}]}
+{"fn":"decodeVarint","args":["x",10],"ok":[0,10]}
+{"fn":"decodeVarint","args":[null,{"$num":"NaN"}],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeVarint","args":[["a",1],-1],"ok":[0,0]}
+{"fn":"decodeVarint","args":[{},0.5],"ok":[0,0.5]}
+{"fn":"decodeVarint","args":[{"a":{"b":"c"}},1000000],"ok":[0,1000000]}
+{"fn":"decodeVarint","args":[["a",1],100],"ok":[0,100]}
+{"fn":"decodeVarint","args":[null,3],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeVarint","args":["x",2],"ok":[0,2]}
+{"fn":"decodeVarint","args":[{"a":{"b":"c"}},0.5],"ok":[0,0.5]}
+{"fn":"decodeVarint","args":[{"a":{"b":"c"}},1],"ok":[0,1]}
+{"fn":"decodeVarint","args":[["a",1],{"$num":"NaN"}],"ok":[0,{"$num":"NaN"}]}
+{"fn":"decodeVarint","args":["x",1000000],"ok":[0,1000000]}
+{"fn":"decodeVarint","args":[0,1000],"ok":[0,1000]}
+{"fn":"decodeVarint","args":[0,2147483648],"ok":[0,2147483648]}
+{"fn":"decodeVarint","args":[0,-2.5],"ok":[0,-2.5]}
+{"fn":"decodeVarint","args":[["a",1],2147483648],"ok":[0,2147483648]}
+{"fn":"decodeVarint","args":[0,100],"ok":[0,100]}
+{"fn":"decodeVarint","args":[0,1],"ok":[0,1]}
+{"fn":"decodeVarint","args":[[],2147483648],"ok":[0,2147483648]}
+{"fn":"decodeVarint","args":[true,100],"ok":[0,100]}
+{"fn":"decodeVarint","args":[0,{"$num":"Infinity"}],"ok":[0,{"$num":"Infinity"}]}
+{"fn":"decodeVarint","args":[[],3],"ok":[0,3]}
+{"fn":"decodeVarint","args":[0,9007199254740992],"ok":[0,9007199254740992]}
+{"fn":"decodeVarint","args":[{},{"$num":"NaN"}],"ok":[0,{"$num":"NaN"}]}
+{"fn":"decodeVarint","args":[["a",1],1000000],"ok":[0,1000000]}
+{"fn":"decodeVarint","args":[null,42],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeVarint","args":[{},{"$num":"-0"}],"ok":[0,{"$num":"-0"}]}
+{"fn":"decodeVarint","args":[[],100],"ok":[0,100]}
+{"fn":"decodeVarint","args":[["a",1],3],"ok":[0,3]}
+{"fn":"decodeVarint","args":[{"a":"b"},1000],"ok":[0,1000]}
+{"fn":"decodeVarint","args":[{"a":{"b":"c"}},0],"ok":[0,0]}
+{"fn":"decodeVarint","args":[[],0],"ok":[0,0]}
+{"fn":"decodeVarint","args":[{},{"$num":"-Infinity"}],"ok":[0,{"$num":"-Infinity"}]}
+{"fn":"decodeVarint","args":[{"a":"b"},0.5],"ok":[0,0.5]}
+{"fn":"decodeVarint","args":[{},100],"ok":[0,100]}
+{"fn":"decodeVarint","args":[{"a":{"b":"c"}},{"$num":"-Infinity"}],"ok":[0,{"$num":"-Infinity"}]}
+{"fn":"decodeVarint","args":[0,1000000],"ok":[0,1000000]}
+{"fn":"decodeVarint","args":[true,-2.5],"ok":[0,-2.5]}
+{"fn":"decodeVarint","args":[true,2147483648],"ok":[0,2147483648]}
+{"fn":"decodeVarint","args":[[],10],"ok":[0,10]}
+{"fn":"decodeVarint","args":[{"a":"b"},{"$num":"Infinity"}],"ok":[0,{"$num":"Infinity"}]}
+{"fn":"decodeVarint","args":["x",0.5],"ok":[0,1.5]}
+{"fn":"decodeVarint","args":[[],1000],"ok":[0,1000]}
+{"fn":"decodeVarint","args":[{"a":{"b":"c"}},10],"ok":[0,10]}
+{"fn":"decodeVarint","args":[[],1],"ok":[0,1]}
+{"fn":"decodeVarint","args":[true,1000],"ok":[0,1000]}
+{"fn":"decodeVarint","args":[{},3],"ok":[0,3]}
+{"fn":"decodeVarint","args":[[],1000000],"ok":[0,1000000]}
+{"fn":"decodeVarint","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"$num":"-0"}],"ok":[0,{"$num":"-0"}]}
+{"fn":"decodeVarint","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"$num":"-0"}],"ok":[0,{"$num":"-0"}]}
+{"fn":"decodeVarint","args":[[3,1,2],{"$num":"-0"}],"ok":[3,1]}
+{"fn":"decodeVarint","args":[{"a":"b"},-7.5],"ok":[0,-7.5]}
+{"fn":"decodeVarint","args":[{"a":"b"},0.1],"ok":[0,0.1]}
+{"fn":"decodeVarint","args":[{"a":"b"},0.30000000000000004],"ok":[0,0.30000000000000004]}
+{"fn":"decodeVarint","args":[{"a":"b"},1e+21],"ok":[0,1e+21]}
+{"fn":"decodeVarint","args":[{"a":"b"},1e-7],"ok":[0,1e-7]}
+{"fn":"decodeVarint","args":[{"a":"b"},5e-324],"ok":[0,5e-324]}
+{"fn":"decodeVarint","args":[{"a":"b"},1.7976931348623157e+308],"ok":[0,1.7976931348623157e+308]}
+{"fn":"decodeField","args":["x",{"$num":"NaN"}],"ok":[0,0,0,{"$num":"NaN"}]}
+{"fn":"decodeField","args":[0,1],"ok":[0,0,0,1]}
+{"fn":"decodeField","args":[true,1000],"ok":[0,0,0,1000]}
+{"fn":"decodeField","args":[{"a":{"b":"c"}},{"$num":"NaN"}],"ok":[0,0,0,{"$num":"NaN"}]}
+{"fn":"decodeField","args":[{"a":{"b":"c"}},10],"ok":[0,0,0,10]}
+{"fn":"decodeField","args":[{},{"$num":"NaN"}],"ok":[0,0,0,{"$num":"NaN"}]}
+{"fn":"decodeField","args":[[],2147483648],"ok":[null,null,null,2147483648]}
+{"fn":"decodeField","args":[{"a":{"b":"c"}},2],"ok":[0,0,0,2]}
+{"fn":"decodeField","args":[null,-2.5],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeField","args":[{},100],"ok":[0,0,0,100]}
+{"fn":"decodeField","args":[null,0],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeField","args":[{"a":{"b":"c"}},{"$num":"-Infinity"}],"ok":[0,0,0,{"$num":"-Infinity"}]}
+{"fn":"decodeField","args":[true,10],"ok":[0,0,0,10]}
+{"fn":"decodeField","args":[{"a":"b"},1000],"ok":[0,0,0,1000]}
+{"fn":"decodeField","args":[true,{"$num":"Infinity"}],"ok":[0,0,0,{"$num":"Infinity"}]}
+{"fn":"decodeField","args":[[],1000],"ok":[null,null,null,1000]}
+{"fn":"decodeField","args":[{},{"$num":"-0"}],"ok":[0,0,0,{"$num":"-0"}]}
+{"fn":"decodeField","args":[[],100],"ok":[null,null,null,100]}
+{"fn":"decodeField","args":["x",1000000],"ok":[null,null,null,1000000]}
+{"fn":"decodeField","args":[{"a":"b"},-2.5],"ok":[0,0,0,-2.5]}
+{"fn":"decodeField","args":["x",2],"ok":[null,null,null,2]}
+{"fn":"decodeField","args":[{},9007199254740992],"ok":[0,0,0,9007199254740992]}
+{"fn":"decodeField","args":[["a",1],1000000],"ok":[null,null,null,1000000]}
+{"fn":"decodeField","args":[0,3],"ok":[0,0,0,3]}
+{"fn":"decodeField","args":[{"a":{"b":"c"}},{"$num":"-0"}],"ok":[0,0,0,{"$num":"-0"}]}
+{"fn":"decodeField","args":["x",1],"ok":[null,null,null,1]}
+{"fn":"decodeField","args":[{},42],"ok":[0,0,0,42]}
+{"fn":"decodeField","args":[0,9007199254740992],"ok":[0,0,0,9007199254740992]}
+{"fn":"decodeField","args":[true,42],"ok":[0,0,0,42]}
+{"fn":"decodeField","args":[["a",1],9007199254740992],"ok":[null,null,null,9007199254740992]}
+{"fn":"decodeField","args":[true,0.5],"ok":[0,0,0,0.5]}
+{"fn":"decodeField","args":[{"a":{"b":"c"}},0],"ok":[0,0,0,0]}
+{"fn":"decodeField","args":[0,42],"ok":[0,0,0,42]}
+{"fn":"decodeField","args":["x",{"$num":"Infinity"}],"ok":[null,null,null,{"$num":"Infinity"}]}
+{"fn":"decodeField","args":[{"a":"b"},{"$num":"Infinity"}],"ok":[0,0,0,{"$num":"Infinity"}]}
+{"fn":"decodeField","args":[null,100],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeField","args":[{"a":"b"},1000000],"ok":[0,0,0,1000000]}
+{"fn":"decodeField","args":[["a",1],{"$num":"-Infinity"}],"ok":[0,0,0,{"$num":"-Infinity"}]}
+{"fn":"decodeField","args":[true,3],"ok":[0,0,0,3]}
+{"fn":"decodeField","args":[{"a":"b"},2],"ok":[0,0,0,2]}
+{"fn":"decodeField","args":[true,2147483648],"ok":[0,0,0,2147483648]}
+{"fn":"decodeField","args":[true,1],"ok":[0,0,0,1]}
+{"fn":"decodeField","args":["x",-1],"ok":[0,0,0,1]}
+{"fn":"decodeField","args":[{"a":{"b":"c"}},2147483648],"ok":[0,0,0,2147483648]}
+{"fn":"decodeField","args":[[],-2.5],"ok":[0,0,0,-0.5]}
+{"fn":"decodeField","args":[[],1],"ok":[null,null,null,1]}
+{"fn":"decodeField","args":[null,2147483648],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeField","args":[0,1000],"ok":[0,0,0,1000]}
+{"fn":"decodeField","args":[null,42],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeField","args":[["a",1],42],"ok":[null,null,null,42]}
+{"fn":"decodeField","args":[{"a":"b"},3],"ok":[0,0,0,3]}
+{"fn":"decodeField","args":[{},-2.5],"ok":[0,0,0,-2.5]}
+{"fn":"decodeField","args":[{"a":{"b":"c"}},1000000],"ok":[0,0,0,1000000]}
+{"fn":"decodeField","args":[true,-1],"ok":[0,0,0,-1]}
+{"fn":"decodeField","args":[0,{"$num":"NaN"}],"ok":[0,0,0,{"$num":"NaN"}]}
+{"fn":"decodeField","args":[null,{"$num":"-Infinity"}],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeField","args":[[],10],"ok":[null,null,null,10]}
+{"fn":"decodeField","args":[null,1000],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeField","args":[[],{"$num":"NaN"}],"ok":[0,0,0,{"$num":"NaN"}]}
+{"fn":"decodeField","args":[{},3],"ok":[0,0,0,3]}
+{"fn":"decodeField","args":[["a",1],{"$num":"-0"}],"ok":[0,0,1,2]}
+{"fn":"decodeField","args":[{"a":"b"},0.5],"ok":[0,0,0,0.5]}
+{"fn":"decodeField","args":[true,100],"ok":[0,0,0,100]}
+{"fn":"decodeField","args":[null,1],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeField","args":[{"a":"b"},9007199254740992],"ok":[0,0,0,9007199254740992]}
+{"fn":"decodeField","args":[{"a":"b"},{"$num":"NaN"}],"ok":[0,0,0,{"$num":"NaN"}]}
+{"fn":"decodeField","args":["x",42],"ok":[null,null,null,42]}
+{"fn":"decodeField","args":[null,2],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeField","args":[0,1000000],"ok":[0,0,0,1000000]}
+{"fn":"decodeField","args":["x",1000],"ok":[null,null,null,1000]}
+{"fn":"decodeField","args":[{},0],"ok":[0,0,0,0]}
+{"fn":"decodeField","args":[0,0],"ok":[0,0,0,0]}
+{"fn":"decodeField","args":[{"a":{"b":"c"}},42],"ok":[0,0,0,42]}
+{"fn":"decodeField","args":[[],2],"ok":[null,null,null,2]}
+{"fn":"decodeField","args":[["a",1],1],"ok":[0,1,[],10]}
+{"fn":"decodeField","args":[true,9007199254740992],"ok":[0,0,0,9007199254740992]}
+{"fn":"decodeField","args":[[],3],"ok":[null,null,null,3]}
+{"fn":"decodeField","args":[null,{"$num":"-0"}],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeField","args":[["a",1],10],"ok":[null,null,null,10]}
+{"fn":"decodeField","args":["x",0],"ok":[0,0,0,1]}
+{"fn":"decodeField","args":[{"a":{"b":"c"}},9007199254740992],"ok":[0,0,0,9007199254740992]}
+{"fn":"decodeField","args":[null,0.5],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeField","args":[0,2147483648],"ok":[0,0,0,2147483648]}
+{"fn":"decodeField","args":[["a",1],{"$num":"NaN"}],"ok":[0,0,0,{"$num":"NaN"}]}
+{"fn":"decodeField","args":[{},-1],"ok":[0,0,0,-1]}
+{"fn":"decodeField","args":["x",100],"ok":[null,null,null,100]}
+{"fn":"decodeField","args":[{"a":{"b":"c"}},3],"ok":[0,0,0,3]}
+{"fn":"decodeField","args":[0,-2.5],"ok":[0,0,0,-2.5]}
+{"fn":"decodeField","args":[["a",1],1000],"ok":[null,null,null,1000]}
+{"fn":"decodeField","args":[{},2],"ok":[0,0,0,2]}
+{"fn":"decodeField","args":[0,{"$num":"-0"}],"ok":[0,0,0,{"$num":"-0"}]}
+{"fn":"decodeField","args":[{"a":{"b":"c"}},-2.5],"ok":[0,0,0,-2.5]}
+{"fn":"decodeField","args":[[],42],"ok":[null,null,null,42]}
+{"fn":"decodeField","args":[null,3],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeField","args":["x",2147483648],"ok":[null,null,null,2147483648]}
+{"fn":"decodeField","args":[{"a":{"b":"c"}},{"$num":"Infinity"}],"ok":[0,0,0,{"$num":"Infinity"}]}
+{"fn":"decodeField","args":[true,1000000],"ok":[0,0,0,1000000]}
+{"fn":"decodeField","args":[{"a":"b"},{"$num":"-0"}],"ok":[0,0,0,{"$num":"-0"}]}
+{"fn":"decodeField","args":["x",10],"ok":[null,null,null,10]}
+{"fn":"decodeField","args":[[],{"$num":"-Infinity"}],"ok":[0,0,0,{"$num":"-Infinity"}]}
+{"fn":"decodeField","args":[{},2147483648],"ok":[0,0,0,2147483648]}
+{"fn":"decodeField","args":[0,{"$num":"Infinity"}],"ok":[0,0,0,{"$num":"Infinity"}]}
+{"fn":"decodeField","args":[{"a":{"b":"c"}},1000],"ok":[0,0,0,1000]}
+{"fn":"decodeField","args":[[],-1],"ok":[0,0,0,0]}
+{"fn":"decodeField","args":[["a",1],0],"ok":[0,0,1,2]}
+{"fn":"decodeField","args":[{"a":"b"},42],"ok":[0,0,0,42]}
+{"fn":"decodeField","args":[["a",1],-2.5],"ok":[0,0,0,-0.5]}
+{"fn":"decodeField","args":[[],{"$num":"-0"}],"ok":[null,null,null,{"$num":"-0"}]}
+{"fn":"decodeField","args":[{"a":"b"},-1],"ok":[0,0,0,-1]}
+{"fn":"decodeField","args":[["a",1],3],"ok":[null,null,null,3]}
+{"fn":"decodeField","args":[null,9007199254740992],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeField","args":[0,10],"ok":[0,0,0,10]}
+{"fn":"decodeField","args":[{"a":"b"},0],"ok":[0,0,0,0]}
+{"fn":"decodeField","args":[true,2],"ok":[0,0,0,2]}
+{"fn":"decodeField","args":[{"a":{"b":"c"}},-1],"ok":[0,0,0,-1]}
+{"fn":"decodeField","args":[["a",1],100],"ok":[null,null,null,100]}
+{"fn":"decodeField","args":[{"a":{"b":"c"}},100],"ok":[0,0,0,100]}
+{"fn":"decodeField","args":[["a",1],-1],"ok":[0,0,0,1]}
+{"fn":"decodeField","args":[null,{"$num":"NaN"}],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeField","args":[{},1],"ok":[0,0,0,1]}
+{"fn":"decodeField","args":[{},10],"ok":[0,0,0,10]}
+{"fn":"decodeField","args":[{"a":"b"},100],"ok":[0,0,0,100]}
+{"fn":"decodeField","args":[{},{"$num":"Infinity"}],"ok":[0,0,0,{"$num":"Infinity"}]}
+{"fn":"decodeField","args":[[],0.5],"ok":[null,null,null,0.5]}
+{"fn":"decodeField","args":[[],1000000],"ok":[null,null,null,1000000]}
+{"fn":"decodeField","args":[0,100],"ok":[0,0,0,100]}
+{"fn":"decodeField","args":[{},1000],"ok":[0,0,0,1000]}
+{"fn":"decodeField","args":[[],0],"ok":[null,null,null,0]}
+{"fn":"decodeField","args":[true,{"$num":"-0"}],"ok":[0,0,0,{"$num":"-0"}]}
+{"fn":"decodeField","args":["x",9007199254740992],"ok":[null,null,null,9007199254740992]}
+{"fn":"decodeField","args":["x",3],"ok":[null,null,null,3]}
+{"fn":"decodeField","args":["x",{"$num":"-0"}],"ok":[0,0,0,1]}
+{"fn":"decodeField","args":[["a",1],2],"ok":[null,null,null,2]}
+{"fn":"decodeField","args":[true,{"$num":"NaN"}],"ok":[0,0,0,{"$num":"NaN"}]}
+{"fn":"decodeField","args":["x",{"$num":"-Infinity"}],"ok":[0,0,0,{"$num":"-Infinity"}]}
+{"fn":"decodeField","args":["x",0.5],"ok":[0,0,0,1.5]}
+{"fn":"decodeField","args":[true,{"$num":"-Infinity"}],"ok":[0,0,0,{"$num":"-Infinity"}]}
+{"fn":"decodeField","args":[["a",1],2147483648],"ok":[null,null,null,2147483648]}
+{"fn":"decodeField","args":[0,2],"ok":[0,0,0,2]}
+{"fn":"decodeField","args":[null,{"$num":"Infinity"}],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeField","args":[{"a":{"b":"c"}},0.5],"ok":[0,0,0,0.5]}
+{"fn":"decodeField","args":[null,1000000],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeField","args":[0,-1],"ok":[0,0,0,-1]}
+{"fn":"decodeField","args":[{"a":"b"},10],"ok":[0,0,0,10]}
+{"fn":"decodeField","args":[{},1000000],"ok":[0,0,0,1000000]}
+{"fn":"decodeField","args":[{"a":{"b":"c"}},1],"ok":[0,0,0,1]}
+{"fn":"decodeField","args":[[],9007199254740992],"ok":[null,null,null,9007199254740992]}
+{"fn":"decodeField","args":[{},{"$num":"-Infinity"}],"ok":[0,0,0,{"$num":"-Infinity"}]}
+{"fn":"decodeField","args":[{"a":"b"},2147483648],"ok":[0,0,0,2147483648]}
+{"fn":"decodeField","args":["x",-2.5],"ok":[0,0,0,-0.5]}
+{"fn":"decodeField","args":[true,-2.5],"ok":[0,0,0,-2.5]}
+{"fn":"decodeField","args":[{"a":"b"},{"$num":"-Infinity"}],"ok":[0,0,0,{"$num":"-Infinity"}]}
+{"fn":"decodeField","args":[{"a":"b"},1],"ok":[0,0,0,1]}
+{"fn":"decodeField","args":[0,{"$num":"-Infinity"}],"ok":[0,0,0,{"$num":"-Infinity"}]}
+{"fn":"decodeField","args":[{},0.5],"ok":[0,0,0,0.5]}
+{"fn":"decodeField","args":[null,-1],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeField","args":[true,0],"ok":[0,0,0,0]}
+{"fn":"decodeField","args":[0,0.5],"ok":[0,0,0,0.5]}
+{"fn":"decodeField","args":[["a",1],0.5],"ok":[0,0,0,2.5]}
+{"fn":"decodeField","args":[["a",1],{"$num":"Infinity"}],"ok":[null,null,null,{"$num":"Infinity"}]}
+{"fn":"decodeField","args":[[],{"$num":"Infinity"}],"ok":[null,null,null,{"$num":"Infinity"}]}
+{"fn":"decodeField","args":[null,10],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeField","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"$num":"NaN"}],"ok":[0,0,0,{"$num":"NaN"}]}
+{"fn":"decodeField","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"$num":"NaN"}],"ok":[0,0,0,{"$num":"NaN"}]}
+{"fn":"decodeField","args":[[3,1,2],{"$num":"NaN"}],"ok":[0,0,0,{"$num":"NaN"}]}
+{"fn":"decodeField","args":["x",-7.5],"ok":[0,0,0,-5.5]}
+{"fn":"decodeField","args":["x",0.1],"ok":[0,0,0,1.1]}
+{"fn":"decodeField","args":["x",0.30000000000000004],"ok":[0,0,0,1.3]}
+{"fn":"decodeField","args":["x",1e+21],"ok":[null,null,null,1e+21]}
+{"fn":"decodeField","args":["x",1e-7],"ok":[0,0,0,1.0000001]}
+{"fn":"decodeField","args":["x",5e-324],"ok":[0,0,0,1]}
+{"fn":"decodeField","args":["x",1.7976931348623157e+308],"ok":[null,null,null,1.7976931348623157e+308]}
+{"fn":"decodeMessage","args":["x"],"ok":{"$map":[[0,[{"wireType":0,"value":0}]]]}}
+{"fn":"decodeMessage","args":[{}],"ok":{"$map":[]}}
+{"fn":"decodeMessage","args":[{"a":"b"}],"ok":{"$map":[]}}
+{"fn":"decodeMessage","args":[null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeMessage","args":[{"a":{"b":"c"}}],"ok":{"$map":[]}}
+{"fn":"decodeMessage","args":[[]],"ok":{"$map":[]}}
+{"fn":"decodeMessage","args":[["a",1]],"ok":{"$map":[[0,[{"wireType":0,"value":1}]]]}}
+{"fn":"decodeMessage","args":[true],"ok":{"$map":[]}}
+{"fn":"decodeMessage","args":[0],"ok":{"$map":[]}}
+{"fn":"decodeMessage","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$map":[]}}
+{"fn":"decodeMessage","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$map":[]}}
+{"fn":"decodeMessage","args":[[3,1,2]],"ok":{"$map":[[0,[{"wireType":3,"value":null},{"wireType":1,"value":[2]}]]]}}
+{"fn":"extractTextFromResponse","args":[{"a":"b"}],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null}}
+{"fn":"extractTextFromResponse","args":[true],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null}}
+{"fn":"extractTextFromResponse","args":[{"a":{"b":"c"}}],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null}}
+{"fn":"extractTextFromResponse","args":[null],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received null"}
+{"fn":"extractTextFromResponse","args":[0],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null}}
+{"fn":"extractTextFromResponse","args":["x"],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null}}
+{"fn":"extractTextFromResponse","args":[["a",1]],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null}}
+{"fn":"extractTextFromResponse","args":[[]],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null}}
+{"fn":"extractTextFromResponse","args":[{}],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null}}
+{"fn":"extractTextFromResponse","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null}}
+{"fn":"extractTextFromResponse","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null}}
+{"fn":"extractTextFromResponse","args":[[3,1,2]],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null}}
+{"fn":"encodeAgentValue","args":[null],"ok":{"$bytes":[8,0]}}
+{"fn":"encodeAgentValue","args":[{"a":"b"}],"ok":{"$bytes":[42,10,10,8,10,1,97,18,3,26,1,98]}}
+{"fn":"encodeAgentValue","args":[0],"ok":{"$bytes":[17,0,0,0,0,0,0,0,0]}}
+{"fn":"encodeAgentValue","args":[[]],"ok":{"$bytes":[50,0]}}
+{"fn":"encodeAgentValue","args":["x"],"ok":{"$bytes":[26,1,120]}}
+{"fn":"encodeAgentValue","args":[{}],"ok":{"$bytes":[42,0]}}
+{"fn":"encodeAgentValue","args":[true],"ok":{"$bytes":[32,1]}}
+{"fn":"encodeAgentValue","args":[["a",1]],"ok":{"$bytes":[50,16,10,3,26,1,97,10,9,17,0,0,0,0,0,0,240,63]}}
+{"fn":"encodeAgentValue","args":[{"a":{"b":"c"}}],"ok":{"$bytes":[42,19,10,17,10,1,97,18,12,42,10,10,8,10,1,98,18,3,26,1,99]}}
+{"fn":"encodeAgentValue","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$bytes":[42,110,10,14,10,1,50,18,9,17,0,0,0,0,0,0,16,64,10,15,10,2,49,48,18,9,17,0,0,0,0,0,0,8,64,10,18,10,5,122,101,98,114,97,18,9,17,0,0,0,0,0,0,240,63,10,18,10,5,97,112,112,108,101,18,9,17,0,0,0,0,0,0,0,64,10,15,10,2,195,169,18,9,17,0,0,0,0,0,0,20,64,10,18,10,5,65,112,112,108,101,18,9,17,0,0,0,0,0,0,24,64]}}
+{"fn":"encodeAgentValue","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$bytes":[42,66,10,14,10,1,110,18,9,17,0,0,0,0,0,0,64,67,10,14,10,1,102,18,9,17,80,239,226,214,228,26,75,68,10,14,10,1,116,18,9,17,154,153,153,153,153,153,185,63,10,16,10,3,110,101,103,18,9,17,0,0,0,0,0,0,28,192]}}
+{"fn":"encodeAgentValue","args":[[3,1,2]],"ok":{"$bytes":[50,33,10,9,17,0,0,0,0,0,0,8,64,10,9,17,0,0,0,0,0,0,240,63,10,9,17,0,0,0,0,0,0,0,64]}}
+{"fn":"decodeAgentValue","args":[{"a":{"b":"c"}}],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received an instance of Object"}
+{"fn":"decodeAgentValue","args":[null],"ok":null}
+{"fn":"decodeAgentValue","args":[{"a":"b"}],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received an instance of Object"}
+{"fn":"decodeAgentValue","args":["x"],"ok":null}
+{"fn":"decodeAgentValue","args":[{}],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received an instance of Object"}
+{"fn":"decodeAgentValue","args":[true],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received type boolean (true)"}
+{"fn":"decodeAgentValue","args":[["a",1]],"ok":null}
+{"fn":"decodeAgentValue","args":[0],"ok":null}
+{"fn":"decodeAgentValue","args":[[]],"ok":null}
+{"fn":"decodeAgentValue","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received an instance of Object"}
+{"fn":"decodeAgentValue","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received an instance of Object"}
+{"fn":"decodeAgentValue","args":[[3,1,2]],"ok":null}
+{"fn":"encodeMcpToolDefinition","args":[0],"ok":{"$bytes":[10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0]}}
+{"fn":"encodeMcpToolDefinition","args":[null],"ok":{"$bytes":[10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0]}}
+{"fn":"encodeMcpToolDefinition","args":[["a",1]],"ok":{"$bytes":[10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0]}}
+{"fn":"encodeMcpToolDefinition","args":[[]],"ok":{"$bytes":[10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0]}}
+{"fn":"encodeMcpToolDefinition","args":[{}],"ok":{"$bytes":[10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0]}}
+{"fn":"encodeMcpToolDefinition","args":["x"],"ok":{"$bytes":[10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0]}}
+{"fn":"encodeMcpToolDefinition","args":[{"a":{"b":"c"}}],"ok":{"$bytes":[10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0]}}
+{"fn":"encodeMcpToolDefinition","args":[true],"ok":{"$bytes":[10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0]}}
+{"fn":"encodeMcpToolDefinition","args":[{"a":"b"}],"ok":{"$bytes":[10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0]}}
+{"fn":"encodeMcpToolDefinition","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$bytes":[10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0]}}
+{"fn":"encodeMcpToolDefinition","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$bytes":[10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0]}}
+{"fn":"encodeMcpToolDefinition","args":[[3,1,2]],"ok":{"$bytes":[10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0]}}
+{"fn":"encodeMcpTools","args":[true],"ok":{"$bytes":[]}}
+{"fn":"encodeMcpTools","args":[{"$undefined":true}],"ok":{"$bytes":[]}}
+{"fn":"encodeMcpTools","args":[null],"ok":{"$bytes":[]}}
+{"fn":"encodeMcpTools","args":[],"ok":{"$bytes":[]}}
+{"fn":"encodeMcpTools","args":[["a",1]],"ok":{"$bytes":[10,19,10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0,10,19,10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0]}}
+{"fn":"encodeMcpTools","args":["x"],"error":"tools.map is not a function"}
+{"fn":"encodeMcpTools","args":[0],"ok":{"$bytes":[]}}
+{"fn":"encodeMcpTools","args":[{}],"ok":{"$bytes":[]}}
+{"fn":"encodeMcpTools","args":[{"a":"b"}],"ok":{"$bytes":[]}}
+{"fn":"encodeMcpTools","args":[{"a":{"b":"c"}}],"ok":{"$bytes":[]}}
+{"fn":"encodeMcpTools","args":[[]],"ok":{"$bytes":[]}}
+{"fn":"decodeMcpArgs","args":[{"a":"b"}],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received an instance of Object"}
+{"fn":"decodeMcpArgs","args":[null],"ok":{"name":"","toolCallId":"","toolName":"","args":{}}}
+{"fn":"decodeMcpArgs","args":[[]],"ok":{"name":"","toolCallId":"","toolName":"","args":{}}}
+{"fn":"decodeMcpArgs","args":[{}],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received an instance of Object"}
+{"fn":"decodeMcpArgs","args":["x"],"ok":{"name":"","toolCallId":"","toolName":"","args":{}}}
+{"fn":"decodeMcpArgs","args":[{"a":{"b":"c"}}],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received an instance of Object"}
+{"fn":"decodeMcpArgs","args":[true],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received type boolean (true)"}
+{"fn":"decodeMcpArgs","args":[0],"ok":{"name":"","toolCallId":"","toolName":"","args":{}}}
+{"fn":"decodeMcpArgs","args":[["a",1]],"ok":{"name":"","toolCallId":"","toolName":"","args":{}}}
+{"fn":"decodeMcpArgs","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received an instance of Object"}
+{"fn":"decodeMcpArgs","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received an instance of Object"}
+{"fn":"decodeMcpArgs","args":[[3,1,2]],"ok":{"name":"","toolCallId":"","toolName":"","args":{}}}
+{"fn":"encodeMcpResultSuccess","args":[{"a":{"b":"c"}}],"ok":{"$bytes":[10,2,16,0]}}
+{"fn":"encodeMcpResultSuccess","args":[{"a":"b"}],"ok":{"$bytes":[10,2,16,0]}}
+{"fn":"encodeMcpResultSuccess","args":[{"$undefined":true}],"ok":{"$bytes":[10,2,16,0]}}
+{"fn":"encodeMcpResultSuccess","args":[],"ok":{"$bytes":[10,2,16,0]}}
+{"fn":"encodeMcpResultSuccess","args":[{}],"ok":{"$bytes":[10,2,16,0]}}
+{"fn":"encodeMcpResultSuccess","args":[["a",1]],"ok":{"$bytes":[10,2,16,0]}}
+{"fn":"encodeMcpResultSuccess","args":["x"],"ok":{"$bytes":[10,2,16,0]}}
+{"fn":"encodeMcpResultSuccess","args":[true],"ok":{"$bytes":[10,2,16,0]}}
+{"fn":"encodeMcpResultSuccess","args":[[]],"ok":{"$bytes":[10,2,16,0]}}
+{"fn":"encodeMcpResultSuccess","args":[0],"ok":{"$bytes":[10,2,16,0]}}
+{"fn":"encodeMcpResultSuccess","args":[null],"error":"Cannot read properties of null (reading 'textItems')"}
+{"fn":"encodeMcpResultError","args":["x"],"ok":{"$bytes":[18,3,10,1,120]}}
+{"fn":"encodeMcpResultError","args":[[]],"ok":{"$bytes":[18,2,10,0]}}
+{"fn":"encodeMcpResultError","args":[{}],"ok":{"$bytes":[18,17,10,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93]}}
+{"fn":"encodeMcpResultError","args":[0],"ok":{"$bytes":[18,2,10,0]}}
+{"fn":"encodeMcpResultError","args":[null],"ok":{"$bytes":[18,2,10,0]}}
+{"fn":"encodeMcpResultError","args":[{"a":{"b":"c"}}],"ok":{"$bytes":[18,17,10,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93]}}
+{"fn":"encodeMcpResultError","args":[["a",1]],"ok":{"$bytes":[18,5,10,3,97,44,49]}}
+{"fn":"encodeMcpResultError","args":[true],"ok":{"$bytes":[18,6,10,4,116,114,117,101]}}
+{"fn":"encodeMcpResultError","args":[{"a":"b"}],"ok":{"$bytes":[18,17,10,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93]}}
+{"fn":"encodeMcpResultError","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$bytes":[18,17,10,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93]}}
+{"fn":"encodeMcpResultError","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$bytes":[18,17,10,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93]}}
+{"fn":"encodeMcpResultError","args":[[3,1,2]],"ok":{"$bytes":[18,7,10,5,51,44,49,44,50]}}
+{"fn":"encodeMcpResultToolNotFound","args":[null],"ok":{"$bytes":[42,2,10,0]}}
+{"fn":"encodeMcpResultToolNotFound","args":[[]],"ok":{"$bytes":[42,2,10,0]}}
+{"fn":"encodeMcpResultToolNotFound","args":[{"a":"b"}],"ok":{"$bytes":[42,17,10,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93]}}
+{"fn":"encodeMcpResultToolNotFound","args":[true],"ok":{"$bytes":[42,6,10,4,116,114,117,101]}}
+{"fn":"encodeMcpResultToolNotFound","args":["x"],"ok":{"$bytes":[42,3,10,1,120]}}
+{"fn":"encodeMcpResultToolNotFound","args":[["a",1]],"ok":{"$bytes":[42,5,10,3,97,44,49]}}
+{"fn":"encodeMcpResultToolNotFound","args":[0],"ok":{"$bytes":[42,2,10,0]}}
+{"fn":"encodeMcpResultToolNotFound","args":[{}],"ok":{"$bytes":[42,17,10,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93]}}
+{"fn":"encodeMcpResultToolNotFound","args":[{"a":{"b":"c"}}],"ok":{"$bytes":[42,17,10,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93]}}
+{"fn":"encodeMcpResultToolNotFound","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$bytes":[42,17,10,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93]}}
+{"fn":"encodeMcpResultToolNotFound","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$bytes":[42,17,10,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93]}}
+{"fn":"encodeMcpResultToolNotFound","args":[[3,1,2]],"ok":{"$bytes":[42,7,10,5,51,44,49,44,50]}}
+{"fn":"encodeVarint","args":[0],"ok":{"$bytes":[0]}}
+{"fn":"encodeVarint","args":[1],"ok":{"$bytes":[1]}}
+{"fn":"encodeVarint","args":[5],"ok":{"$bytes":[5]}}
+{"fn":"encodeVarint","args":[127],"ok":{"$bytes":[127]}}
+{"fn":"encodeVarint","args":[128],"ok":{"$bytes":[128,1]}}
+{"fn":"encodeVarint","args":[129],"ok":{"$bytes":[129,1]}}
+{"fn":"encodeVarint","args":[300],"ok":{"$bytes":[172,2]}}
+{"fn":"encodeVarint","args":[16384],"ok":{"$bytes":[128,128,1]}}
+{"fn":"encodeVarint","args":[2097151],"ok":{"$bytes":[255,255,127]}}
+{"fn":"encodeVarint","args":[2097152],"ok":{"$bytes":[128,128,128,1]}}
+{"fn":"encodeVarint","args":[268435456],"ok":{"$bytes":[128,128,128,128,1]}}
+{"fn":"encodeVarint","args":[2147483647],"ok":{"$bytes":[255,255,255,255,7]}}
+{"fn":"encodeVarint","args":[2147483648],"ok":{"$bytes":[128,128,128,128,8]}}
+{"fn":"encodeVarint","args":[4294967295],"ok":{"$bytes":[255,255,255,255,15]}}
+{"fn":"encodeVarint","args":[4294967296],"ok":{"$bytes":[128,0]}}
+{"fn":"encodeVarint","args":[1099511627776],"ok":{"$bytes":[128,0]}}
+{"fn":"encodeVarint","args":[-1],"ok":{"$bytes":[127]}}
+{"fn":"encodeVarint","args":[-128],"ok":{"$bytes":[0]}}
+{"fn":"encodeVarint","args":[1.5],"ok":{"$bytes":[1]}}
+{"fn":"encodeVarint","args":[127.9],"ok":{"$bytes":[127]}}
+{"fn":"encodeVarint","args":[{"$num":"NaN"}],"ok":{"$bytes":[0]}}
+{"fn":"encodeVarint","args":[{"$num":"Infinity"}],"ok":{"$bytes":[128,0]}}
+{"fn":"encodeVarint","args":[{"$num":"-Infinity"}],"ok":{"$bytes":[0]}}
+{"fn":"encodeVarint","args":["5"],"ok":{"$bytes":[5]}}
+{"fn":"encodeVarint","args":["abc"],"ok":{"$bytes":[0]}}
+{"fn":"encodeVarint","args":[""],"ok":{"$bytes":[0]}}
+{"fn":"encodeVarint","args":[null],"ok":{"$bytes":[0]}}
+{"fn":"encodeVarint","args":[{"$undefined":true}],"ok":{"$bytes":[0]}}
+{"fn":"encodeVarint","args":[true],"ok":{"$bytes":[1]}}
+{"fn":"encodeVarint","args":[[300]],"ok":{"$bytes":[172,2]}}
+{"fn":"encodeVarint","args":[[1,2]],"ok":{"$bytes":[0]}}
+{"fn":"encodeVarint","args":[[]],"ok":{"$bytes":[0]}}
+{"fn":"encodeField","args":[3,0,0],"ok":{"$bytes":[24,0]}}
+{"fn":"encodeField","args":[3,0,1],"ok":{"$bytes":[24,1]}}
+{"fn":"encodeField","args":[3,0,300],"ok":{"$bytes":[24,172,2]}}
+{"fn":"encodeField","args":[3,0,"x"],"ok":{"$bytes":[24,0]}}
+{"fn":"encodeField","args":[3,0,"hello"],"ok":{"$bytes":[24,0]}}
+{"fn":"encodeField","args":[3,0,""],"ok":{"$bytes":[24,0]}}
+{"fn":"encodeField","args":[3,0,null],"ok":{"$bytes":[24,0]}}
+{"fn":"encodeField","args":[3,0,{"$undefined":true}],"ok":{"$bytes":[24,0]}}
+{"fn":"encodeField","args":[3,0,true],"ok":{"$bytes":[24,1]}}
+{"fn":"encodeField","args":[3,0,[1,2]],"ok":{"$bytes":[24,0]}}
+{"fn":"encodeField","args":[3,0,{"a":1}],"ok":{"$bytes":[24,0]}}
+{"fn":"encodeField","args":[3,0,{"$bytes":[1,2,3]}],"ok":{"$bytes":[24,0]}}
+{"fn":"encodeField","args":[3,0,{"$buffer":[9,8]}],"ok":{"$bytes":[24,0]}}
+{"fn":"encodeField","args":[3,1,0],"ok":{"$bytes":[25,0,0,0,0,0,0,0,0]}}
+{"fn":"encodeField","args":[3,1,1],"ok":{"$bytes":[25,0,0,0,0,0,0,240,63]}}
+{"fn":"encodeField","args":[3,1,300],"ok":{"$bytes":[25,0,0,0,0,0,192,114,64]}}
+{"fn":"encodeField","args":[3,1,"x"],"ok":{"$bytes":[25,0,0,0,0,0,0,248,127]}}
+{"fn":"encodeField","args":[3,1,"hello"],"ok":{"$bytes":[25,0,0,0,0,0,0,248,127]}}
+{"fn":"encodeField","args":[3,1,""],"ok":{"$bytes":[25,0,0,0,0,0,0,0,0]}}
+{"fn":"encodeField","args":[3,1,null],"ok":{"$bytes":[25,0,0,0,0,0,0,0,0]}}
+{"fn":"encodeField","args":[3,1,{"$undefined":true}],"ok":{"$bytes":[25,0,0,0,0,0,0,248,127]}}
+{"fn":"encodeField","args":[3,1,true],"ok":{"$bytes":[25,0,0,0,0,0,0,240,63]}}
+{"fn":"encodeField","args":[3,1,[1,2]],"ok":{"$bytes":[25,0,0,0,0,0,0,248,127]}}
+{"fn":"encodeField","args":[3,1,{"a":1}],"ok":{"$bytes":[25,0,0,0,0,0,0,248,127]}}
+{"fn":"encodeField","args":[3,1,{"$bytes":[1,2,3]}],"ok":{"$bytes":[25,0,0,0,0,0,0,248,127]}}
+{"fn":"encodeField","args":[3,1,{"$buffer":[9,8]}],"ok":{"$bytes":[25,0,0,0,0,0,0,248,127]}}
+{"fn":"encodeField","args":[3,2,0],"ok":{"$bytes":[26,0]}}
+{"fn":"encodeField","args":[3,2,1],"ok":{"$bytes":[26,0]}}
+{"fn":"encodeField","args":[3,2,300],"ok":{"$bytes":[26,0]}}
+{"fn":"encodeField","args":[3,2,"x"],"ok":{"$bytes":[26,1,120]}}
+{"fn":"encodeField","args":[3,2,"hello"],"ok":{"$bytes":[26,5,104,101,108,108,111]}}
+{"fn":"encodeField","args":[3,2,""],"ok":{"$bytes":[26,0]}}
+{"fn":"encodeField","args":[3,2,null],"ok":{"$bytes":[26,0]}}
+{"fn":"encodeField","args":[3,2,{"$undefined":true}],"ok":{"$bytes":[26,0]}}
+{"fn":"encodeField","args":[3,2,true],"ok":{"$bytes":[26,0]}}
+{"fn":"encodeField","args":[3,2,[1,2]],"ok":{"$bytes":[26,0]}}
+{"fn":"encodeField","args":[3,2,{"a":1}],"ok":{"$bytes":[26,0]}}
+{"fn":"encodeField","args":[3,2,{"$bytes":[1,2,3]}],"ok":{"$bytes":[26,3,1,2,3]}}
+{"fn":"encodeField","args":[3,2,{"$buffer":[9,8]}],"ok":{"$bytes":[26,2,9,8]}}
+{"fn":"encodeField","args":[3,5,0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,5,1],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,5,300],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,5,"x"],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,5,"hello"],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,5,""],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,5,null],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,5,{"$undefined":true}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,5,true],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,5,[1,2]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,5,{"a":1}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,5,{"$bytes":[1,2,3]}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,5,{"$buffer":[9,8]}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,3,0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,3,1],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,3,300],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,3,"x"],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,3,"hello"],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,3,""],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,3,null],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,3,{"$undefined":true}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,3,true],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,3,[1,2]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,3,{"a":1}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,3,{"$bytes":[1,2,3]}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,3,{"$buffer":[9,8]}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,"0",0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,"0",1],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,"0",300],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,"0","x"],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,"0","hello"],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,"0",""],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,"0",null],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,"0",{"$undefined":true}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,"0",true],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,"0",[1,2]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,"0",{"a":1}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,"0",{"$bytes":[1,2,3]}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,"0",{"$buffer":[9,8]}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,"2",0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,"2",1],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,"2",300],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,"2","x"],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,"2","hello"],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,"2",""],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,"2",null],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,"2",{"$undefined":true}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,"2",true],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,"2",[1,2]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,"2",{"a":1}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,"2",{"$bytes":[1,2,3]}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,"2",{"$buffer":[9,8]}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,null,0],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,null,1],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,null,300],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,null,"x"],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,null,"hello"],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,null,""],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,null,null],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,null,{"$undefined":true}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,null,true],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,null,[1,2]],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,null,{"a":1}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,null,{"$bytes":[1,2,3]}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[3,null,{"$buffer":[9,8]}],"ok":{"$bytes":[]}}
+{"fn":"encodeField","args":[-1,0,5],"ok":{"$bytes":[120,5]}}
+{"fn":"encodeField","args":[1.5,2,"x"],"ok":{"$bytes":[10,1,120]}}
+{"fn":"encodeToolResult","args":[{"tool_name":"Write","tool_call_id":"c1","result_content":"done"}],"ok":{"$bytes":[10,2,99,49,18,16,109,99,112,95,99,117,115,116,111,109,95,87,114,105,116,101,24,1,42,2,123,125,66,26,8,19,226,1,13,10,5,87,114,105,116,101,18,4,100,111,110,101,154,2,2,99,49,136,3,1,90,55,8,19,218,1,21,10,19,10,5,87,114,105,116,101,26,2,123,125,34,6,99,117,115,116,111,109,26,2,99,49,74,16,109,99,112,95,99,117,115,116,111,109,95,87,114,105,116,101,82,2,123,125,128,3,1]}}
+{"fn":"buildToolResultRequest","args":[{"tool_name":"Write","tool_call_id":"c1","result_content":"done"}],"ok":{"$bytes":[18,23,8,19,226,1,13,10,5,87,114,105,116,101,18,4,100,111,110,101,154,2,2,99,49]}}
+{"fn":"encodeToolResult","args":[{"tool_name":"mcp__srv__tool","tool_call_id":"id\nmc_m","raw_args":"{\"a\":1}","result":"r","tool_index":0,"index":1}],"ok":{"$bytes":[10,2,105,100,18,12,109,99,112,95,115,114,118,95,116,111,111,108,24,1,98,1,109,42,7,123,34,97,34,58,49,125,66,26,8,19,226,1,9,10,4,116,111,111,108,18,1,114,154,2,2,105,100,130,3,1,109,136,3,1,90,61,8,19,218,1,22,10,20,10,4,116,111,111,108,26,7,123,34,97,34,58,49,125,34,3,115,114,118,26,2,105,100,74,12,109,99,112,95,115,114,118,95,116,111,111,108,82,7,123,34,97,34,58,49,125,128,3,1,138,3,1,109]}}
+{"fn":"buildToolResultRequest","args":[{"tool_name":"mcp__srv__tool","tool_call_id":"id\nmc_m","raw_args":"{\"a\":1}","result":"r","tool_index":0,"index":1}],"ok":{"$bytes":[18,28,8,19,226,1,14,10,10,95,115,114,118,95,95,116,111,111,108,18,0,154,2,2,105,100,130,3,1,109]}}
+{"fn":"encodeToolResult","args":[{"tool_name":"mcp_custom_Read","tool_call_id":"x\nmc_","result_content":"","result":""}],"ok":{"$bytes":[10,1,120,18,15,109,99,112,95,99,117,115,116,111,109,95,82,101,97,100,24,1,42,2,123,125,66,20,8,19,226,1,8,10,4,82,101,97,100,18,0,154,2,1,120,136,3,1,90,52,8,19,218,1,20,10,18,10,4,82,101,97,100,26,2,123,125,34,6,99,117,115,116,111,109,26,1,120,74,15,109,99,112,95,99,117,115,116,111,109,95,82,101,97,100,82,2,123,125,128,3,1]}}
+{"fn":"buildToolResultRequest","args":[{"tool_name":"mcp_custom_Read","tool_call_id":"x\nmc_","result_content":"","result":""}],"ok":{"$bytes":[18,17,8,19,226,1,8,10,4,82,101,97,100,18,0,154,2,1,120]}}
+{"fn":"encodeToolResult","args":[{"tool_name":"","tool_call_id":"","result_content":"res"}],"ok":{"$bytes":[10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,22,8,19,226,1,11,10,4,116,111,111,108,18,3,114,101,115,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1]}}
+{"fn":"buildToolResultRequest","args":[{"tool_name":"","tool_call_id":"","result_content":"res"}],"ok":{"$bytes":[18,15,8,19,226,1,7,10,0,18,3,114,101,115,154,2,0]}}
+{"fn":"encodeToolResult","args":[{"tool_name":"plain","tool_call_id":"only"}],"ok":{"$bytes":[10,4,111,110,108,121,18,16,109,99,112,95,99,117,115,116,111,109,95,112,108,97,105,110,24,1,42,2,123,125,66,24,8,19,226,1,9,10,5,112,108,97,105,110,18,0,154,2,4,111,110,108,121,136,3,1,90,57,8,19,218,1,21,10,19,10,5,112,108,97,105,110,26,2,123,125,34,6,99,117,115,116,111,109,26,4,111,110,108,121,74,16,109,99,112,95,99,117,115,116,111,109,95,112,108,97,105,110,82,2,123,125,128,3,1]}}
+{"fn":"buildToolResultRequest","args":[{"tool_name":"plain","tool_call_id":"only"}],"ok":{"$bytes":[18,21,8,19,226,1,9,10,5,112,108,97,105,110,18,0,154,2,4,111,110,108,121]}}
+{"fn":"encodeToolResult","args":[{"tool_name":5,"tool_call_id":null,"result_content":7}],"ok":{"$bytes":[10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1]}}
+{"fn":"buildToolResultRequest","args":[{"tool_name":5,"tool_call_id":null,"result_content":7}],"error":"rawName.startsWith is not a function"}
+{"fn":"encodeToolResult","args":[{}],"ok":{"$bytes":[10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1]}}
+{"fn":"buildToolResultRequest","args":[{}],"ok":{"$bytes":[18,12,8,19,226,1,4,10,0,18,0,154,2,0]}}
+{"fn":"encodeToolResult","args":[null],"error":"Cannot read properties of null (reading 'tool_name')"}
+{"fn":"buildToolResultRequest","args":[null],"error":"Cannot read properties of null (reading 'tool_call_id')"}
+{"fn":"encodeToolResult","args":[5],"ok":{"$bytes":[10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1]}}
+{"fn":"buildToolResultRequest","args":[5],"ok":{"$bytes":[18,12,8,19,226,1,4,10,0,18,0,154,2,0]}}
+{"fn":"encodeToolResult","args":["str"],"ok":{"$bytes":[10,0,18,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,24,1,42,2,123,125,66,19,8,19,226,1,8,10,4,116,111,111,108,18,0,154,2,0,136,3,1,90,51,8,19,218,1,20,10,18,10,4,116,111,111,108,26,2,123,125,34,6,99,117,115,116,111,109,26,0,74,15,109,99,112,95,99,117,115,116,111,109,95,116,111,111,108,82,2,123,125,128,3,1]}}
+{"fn":"buildToolResultRequest","args":["str"],"ok":{"$bytes":[18,12,8,19,226,1,4,10,0,18,0,154,2,0]}}
+{"fn":"encodeMessage","args":["hi","user","mid",null,false,false,[],null],"ok":{"$bytes":[10,2,104,105,16,0,106,3,109,105,100,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":["hi","assistant","mid",null,false,false,[],null],"ok":{"$bytes":[10,2,104,105,16,0,106,3,109,105,100,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":["hi","system","mid",null,false,false,[],null],"ok":{"$bytes":[10,2,104,105,16,0,106,3,109,105,100,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":["hi","","mid",null,false,false,[],null],"ok":{"$bytes":[10,2,104,105,16,0,106,3,109,105,100,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":["","user","mid",null,false,false,[],null],"ok":{"$bytes":[10,0,16,0,106,3,109,105,100,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":["","assistant","mid",null,false,false,[],null],"ok":{"$bytes":[10,0,16,0,106,3,109,105,100,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":["","system","mid",null,false,false,[],null],"ok":{"$bytes":[10,0,16,0,106,3,109,105,100,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":["","","mid",null,false,false,[],null],"ok":{"$bytes":[10,0,16,0,106,3,109,105,100,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[5,"user","mid",null,false,false,[],null],"ok":{"$bytes":[10,0,16,0,106,3,109,105,100,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[5,"assistant","mid",null,false,false,[],null],"ok":{"$bytes":[10,0,16,0,106,3,109,105,100,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[5,"system","mid",null,false,false,[],null],"ok":{"$bytes":[10,0,16,0,106,3,109,105,100,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[5,"","mid",null,false,false,[],null],"ok":{"$bytes":[10,0,16,0,106,3,109,105,100,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[null,"user","mid",null,false,false,[],null],"ok":{"$bytes":[10,0,16,0,106,3,109,105,100,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[null,"assistant","mid",null,false,false,[],null],"ok":{"$bytes":[10,0,16,0,106,3,109,105,100,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[null,"system","mid",null,false,false,[],null],"ok":{"$bytes":[10,0,16,0,106,3,109,105,100,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[null,"","mid",null,false,false,[],null],"ok":{"$bytes":[10,0,16,0,106,3,109,105,100,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{"$undefined":true},"user","mid",null,false,false,[],null],"ok":{"$bytes":[10,0,16,0,106,3,109,105,100,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{"$undefined":true},"assistant","mid",null,false,false,[],null],"ok":{"$bytes":[10,0,16,0,106,3,109,105,100,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{"$undefined":true},"system","mid",null,false,false,[],null],"ok":{"$bytes":[10,0,16,0,106,3,109,105,100,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[{"$undefined":true},"","mid",null,false,false,[],null],"ok":{"$bytes":[10,0,16,0,106,3,109,105,100,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":["hi","user","mid",2,true,true,[{"tool_name":"Write","tool_call_id":"c1","result_content":"done"}],"bubble"],"ok":{"$bytes":[10,2,104,105,16,0,106,3,109,105,100,130,2,6,98,117,98,98,108,101,146,1,113,10,2,99,49,18,16,109,99,112,95,99,117,115,116,111,109,95,87,114,105,116,101,24,1,42,2,123,125,66,26,8,19,226,1,13,10,5,87,114,105,116,101,18,4,100,111,110,101,154,2,2,99,49,136,3,1,90,55,8,19,218,1,21,10,19,10,5,87,114,105,116,101,26,2,123,125,34,6,99,117,115,116,111,109,26,2,99,49,74,16,109,99,112,95,99,117,115,116,111,109,95,87,114,105,116,101,82,2,123,125,128,3,1,232,1,1,248,2,2,154,3,1,1]}}
+{"fn":"encodeMessage","args":["hi","user","mid","chatMode",false,true,[{},null,5],null],"error":"Cannot read properties of null (reading 'tool_name')"}
+{"fn":"encodeMessage","args":[null,"user"],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeMessage","args":[],"ok":{"$bytes":[10,0,16,0,106,0,232,1,0,248,2,1]}}
+{"fn":"encodeInstruction","args":["do x"],"ok":{"$bytes":[10,4,100,111,32,120]}}
+{"fn":"encodeInstruction","args":[""],"ok":{"$bytes":[]}}
+{"fn":"encodeInstruction","args":["line1\nline2"],"ok":{"$bytes":[10,11,108,105,110,101,49,10,108,105,110,101,50]}}
+{"fn":"encodeInstruction","args":[5],"ok":{"$bytes":[10,0]}}
+{"fn":"encodeInstruction","args":[null],"ok":{"$bytes":[]}}
+{"fn":"encodeInstruction","args":[{"$undefined":true}],"ok":{"$bytes":[]}}
+{"fn":"encodeModel","args":["gpt-5"],"ok":{"$bytes":[10,5,103,112,116,45,53,34,0]}}
+{"fn":"encodeModel","args":["claude-x"],"ok":{"$bytes":[10,8,99,108,97,117,100,101,45,120,34,0]}}
+{"fn":"encodeModel","args":[""],"ok":{"$bytes":[10,0,34,0]}}
+{"fn":"encodeModel","args":[5],"ok":{"$bytes":[10,0,34,0]}}
+{"fn":"encodeModel","args":[null],"ok":{"$bytes":[10,0,34,0]}}
+{"fn":"encodeModel","args":[{"$undefined":true}],"ok":{"$bytes":[10,0,34,0]}}
+{"fn":"encodeModel","args":["mcp_custom_Y"],"ok":{"$bytes":[10,12,109,99,112,95,99,117,115,116,111,109,95,89,34,0]}}
+{"fn":"encodeCursorSetting","args":[],"ok":{"$bytes":[10,17,99,117,114,115,111,114,92,97,105,115,101,116,116,105,110,103,115,26,0,50,4,10,0,18,0,64,1,72,1]}}
+{"fn":"encodeMessageId","args":["m1","user",null],"ok":{"$bytes":[10,2,109,49,24,0]}}
+{"fn":"encodeMessageId","args":["m2","assistant","s1"],"ok":{"$bytes":[10,2,109,50,18,2,115,49,24,0]}}
+{"fn":"encodeMessageId","args":[5,"user",null],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":[null,"user",{"$undefined":true}],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":["m","",{"$undefined":true}],"ok":{"$bytes":[10,1,109,24,0]}}
+{"fn":"encodeMessageId","args":["","user",""],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMessageId","args":["m","user"],"ok":{"$bytes":[10,1,109,24,0]}}
+{"fn":"encodeMessageId","args":[],"ok":{"$bytes":[10,0,24,0]}}
+{"fn":"encodeMcpTool","args":[{"function":{"name":"fn","description":"d","parameters":{"type":"object"}}}],"ok":{"$bytes":[10,2,102,110,18,1,100,26,17,123,34,116,121,112,101,34,58,34,111,98,106,101,99,116,34,125,34,6,99,117,115,116,111,109]}}
+{"fn":"encodeMcpToolDefinition","args":[{"function":{"name":"fn","description":"d","parameters":{"type":"object"}}}],"ok":{"$bytes":[10,2,102,110,18,1,100,26,20,42,18,10,16,10,4,116,121,112,101,18,8,26,6,111,98,106,101,99,116,34,7,57,114,111,117,116,101,114,42,2,102,110]}}
+{"fn":"encodeMcpTool","args":[{"name":"top","description":"td","input_schema":{"type":"object"}}],"ok":{"$bytes":[10,3,116,111,112,18,2,116,100,26,17,123,34,116,121,112,101,34,58,34,111,98,106,101,99,116,34,125,34,6,99,117,115,116,111,109]}}
+{"fn":"encodeMcpToolDefinition","args":[{"name":"top","description":"td","input_schema":{"type":"object"}}],"ok":{"$bytes":[10,3,116,111,112,18,2,116,100,26,20,42,18,10,16,10,4,116,121,112,101,18,8,26,6,111,98,106,101,99,116,34,7,57,114,111,117,116,101,114,42,3,116,111,112]}}
+{"fn":"encodeMcpTool","args":[{"function":{"name":"f2"},"name":"nm","parameters":{"a":1},"inputSchema":{"b":2}}],"ok":{"$bytes":[10,2,102,50,34,6,99,117,115,116,111,109]}}
+{"fn":"encodeMcpToolDefinition","args":[{"function":{"name":"f2"},"name":"nm","parameters":{"a":1},"inputSchema":{"b":2}}],"ok":{"$bytes":[10,2,102,50,18,0,26,18,42,16,10,14,10,1,97,18,9,17,0,0,0,0,0,0,240,63,34,7,57,114,111,117,116,101,114,42,2,102,50]}}
+{"fn":"encodeMcpTool","args":[{"function":null}],"ok":{"$bytes":[34,6,99,117,115,116,111,109]}}
+{"fn":"encodeMcpToolDefinition","args":[{"function":null}],"ok":{"$bytes":[10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0]}}
+{"fn":"encodeMcpTool","args":[{"function":{"name":""}}],"ok":{"$bytes":[34,6,99,117,115,116,111,109]}}
+{"fn":"encodeMcpToolDefinition","args":[{"function":{"name":""}}],"ok":{"$bytes":[10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0]}}
+{"fn":"encodeMcpTool","args":[{}],"ok":{"$bytes":[34,6,99,117,115,116,111,109]}}
+{"fn":"encodeMcpToolDefinition","args":[{}],"ok":{"$bytes":[10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0]}}
+{"fn":"encodeMcpTool","args":[null],"error":"Cannot read properties of null (reading 'function')"}
+{"fn":"encodeMcpToolDefinition","args":[null],"ok":{"$bytes":[10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0]}}
+{"fn":"encodeMcpTool","args":[5],"ok":{"$bytes":[34,6,99,117,115,116,111,109]}}
+{"fn":"encodeMcpToolDefinition","args":[5],"ok":{"$bytes":[10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0]}}
+{"fn":"encodeMcpTool","args":["str"],"ok":{"$bytes":[34,6,99,117,115,116,111,109]}}
+{"fn":"encodeMcpToolDefinition","args":["str"],"ok":{"$bytes":[10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0]}}
+{"fn":"encodeMcpTools","args":[[]],"ok":{"$bytes":[]}}
+{"fn":"encodeMcpTools","args":[[{"function":{"name":"fn","description":"d","parameters":{"type":"object"}}}]],"ok":{"$bytes":[10,42,10,2,102,110,18,1,100,26,20,42,18,10,16,10,4,116,121,112,101,18,8,26,6,111,98,106,101,99,116,34,7,57,114,111,117,116,101,114,42,2,102,110]}}
+{"fn":"encodeMcpTools","args":[[{"function":{"name":"fn","description":"d","parameters":{"type":"object"}}},{"name":"top","description":"td","input_schema":{"type":"object"}},{"function":{"name":"f2"},"name":"nm","parameters":{"a":1},"inputSchema":{"b":2}}]],"ok":{"$bytes":[10,42,10,2,102,110,18,1,100,26,20,42,18,10,16,10,4,116,121,112,101,18,8,26,6,111,98,106,101,99,116,34,7,57,114,111,117,116,101,114,42,2,102,110,10,45,10,3,116,111,112,18,2,116,100,26,20,42,18,10,16,10,4,116,121,112,101,18,8,26,6,111,98,106,101,99,116,34,7,57,114,111,117,116,101,114,42,3,116,111,112,10,39,10,2,102,50,18,0,26,18,42,16,10,14,10,1,97,18,9,17,0,0,0,0,0,0,240,63,34,7,57,114,111,117,116,101,114,42,2,102,50]}}
+{"fn":"encodeMcpTools","args":[[null]],"ok":{"$bytes":[10,19,10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0]}}
+{"fn":"encodeMcpTools","args":[[{"function":{"name":"fn","description":"d","parameters":{"type":"object"}}},null,{"name":"top","description":"td","input_schema":{"type":"object"}}]],"ok":{"$bytes":[10,42,10,2,102,110,18,1,100,26,20,42,18,10,16,10,4,116,121,112,101,18,8,26,6,111,98,106,101,99,116,34,7,57,114,111,117,116,101,114,42,2,102,110,10,19,10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0,10,45,10,3,116,111,112,18,2,116,100,26,20,42,18,10,16,10,4,116,121,112,101,18,8,26,6,111,98,106,101,99,116,34,7,57,114,111,117,116,101,114,42,3,116,111,112]}}
+{"fn":"encodeMcpTools","args":["ab"],"error":"tools.map is not a function"}
+{"fn":"encodeMcpTools","args":[{}],"ok":{"$bytes":[]}}
+{"fn":"encodeMcpTools","args":[5],"ok":{"$bytes":[]}}
+{"fn":"encodeMcpTools","args":[null],"ok":{"$bytes":[]}}
+{"fn":"encodeMcpTools","args":[],"ok":{"$bytes":[]}}
+{"fn":"decodeVarint","args":[{"$bytes":[]},0],"ok":[0,0]}
+{"fn":"decodeVarint","args":[{"$bytes":[]},1],"ok":[0,1]}
+{"fn":"decodeVarint","args":[{"$bytes":[]},-1],"ok":[0,0]}
+{"fn":"decodeVarint","args":[{"$bytes":[]},1.5],"ok":[0,1.5]}
+{"fn":"decodeField","args":[{"$bytes":[]},0],"ok":[null,null,null,0]}
+{"fn":"decodeField","args":[{"$bytes":[]},2],"ok":[null,null,null,2]}
+{"fn":"decodeMessage","args":[{"$bytes":[]}],"ok":{"$map":[]}}
+{"fn":"decodeVarint","args":[{"$bytes":[0]},0],"ok":[0,1]}
+{"fn":"decodeVarint","args":[{"$bytes":[0]},1],"ok":[0,1]}
+{"fn":"decodeVarint","args":[{"$bytes":[0]},-1],"ok":[0,0]}
+{"fn":"decodeVarint","args":[{"$bytes":[0]},1.5],"ok":[0,1.5]}
+{"fn":"decodeField","args":[{"$bytes":[0]},0],"ok":[0,0,0,1]}
+{"fn":"decodeField","args":[{"$bytes":[0]},2],"ok":[null,null,null,2]}
+{"fn":"decodeMessage","args":[{"$bytes":[0]}],"ok":{"$map":[[0,[{"wireType":0,"value":0}]]]}}
+{"fn":"decodeVarint","args":[{"$bytes":[8]},0],"ok":[8,1]}
+{"fn":"decodeVarint","args":[{"$bytes":[8]},1],"ok":[0,1]}
+{"fn":"decodeVarint","args":[{"$bytes":[8]},-1],"ok":[0,0]}
+{"fn":"decodeVarint","args":[{"$bytes":[8]},1.5],"ok":[0,1.5]}
+{"fn":"decodeField","args":[{"$bytes":[8]},0],"ok":[1,0,0,1]}
+{"fn":"decodeField","args":[{"$bytes":[8]},2],"ok":[null,null,null,2]}
+{"fn":"decodeMessage","args":[{"$bytes":[8]}],"ok":{"$map":[[1,[{"wireType":0,"value":0}]]]}}
+{"fn":"decodeVarint","args":[{"$bytes":[8,150,1]},0],"ok":[8,1]}
+{"fn":"decodeVarint","args":[{"$bytes":[8,150,1]},1],"ok":[150,3]}
+{"fn":"decodeVarint","args":[{"$bytes":[8,150,1]},-1],"ok":[0,0]}
+{"fn":"decodeVarint","args":[{"$bytes":[8,150,1]},1.5],"ok":[0,2.5]}
+{"fn":"decodeField","args":[{"$bytes":[8,150,1]},0],"ok":[1,0,150,3]}
+{"fn":"decodeField","args":[{"$bytes":[8,150,1]},2],"ok":[0,1,{"$bytes":[]},11]}
+{"fn":"decodeMessage","args":[{"$bytes":[8,150,1]}],"ok":{"$map":[[1,[{"wireType":0,"value":150}]]]}}
+{"fn":"decodeVarint","args":[{"$bytes":[10,3,97,98,99]},0],"ok":[10,1]}
+{"fn":"decodeVarint","args":[{"$bytes":[10,3,97,98,99]},1],"ok":[3,2]}
+{"fn":"decodeVarint","args":[{"$bytes":[10,3,97,98,99]},-1],"ok":[0,0]}
+{"fn":"decodeVarint","args":[{"$bytes":[10,3,97,98,99]},1.5],"ok":[0,2.5]}
+{"fn":"decodeField","args":[{"$bytes":[10,3,97,98,99]},0],"ok":[1,2,{"$bytes":[97,98,99]},5]}
+{"fn":"decodeField","args":[{"$bytes":[10,3,97,98,99]},2],"ok":[12,1,{"$bytes":[98,99]},11]}
+{"fn":"decodeMessage","args":[{"$bytes":[10,3,97,98,99]}],"ok":{"$map":[[1,[{"wireType":2,"value":{"$bytes":[97,98,99]}}]]]}}
+{"fn":"decodeVarint","args":[{"$bytes":[255,255,255,255,15]},0],"ok":[-1,5]}
+{"fn":"decodeVarint","args":[{"$bytes":[255,255,255,255,15]},1],"ok":[33554431,5]}
+{"fn":"decodeVarint","args":[{"$bytes":[255,255,255,255,15]},-1],"ok":[0,0]}
+{"fn":"decodeVarint","args":[{"$bytes":[255,255,255,255,15]},1.5],"ok":[0,2.5]}
+{"fn":"decodeField","args":[{"$bytes":[255,255,255,255,15]},0],"ok":[-1,7,null,5]}
+{"fn":"decodeField","args":[{"$bytes":[255,255,255,255,15]},2],"ok":[32767,7,null,5]}
+{"fn":"decodeMessage","args":[{"$bytes":[255,255,255,255,15]}],"ok":{"$map":[[-1,[{"wireType":7,"value":null}]]]}}
+{"fn":"decodeVarint","args":[{"$bytes":[128]},0],"ok":[0,1]}
+{"fn":"decodeVarint","args":[{"$bytes":[128]},1],"ok":[0,1]}
+{"fn":"decodeVarint","args":[{"$bytes":[128]},-1],"ok":[0,0]}
+{"fn":"decodeVarint","args":[{"$bytes":[128]},1.5],"ok":[0,1.5]}
+{"fn":"decodeField","args":[{"$bytes":[128]},0],"ok":[0,0,0,1]}
+{"fn":"decodeField","args":[{"$bytes":[128]},2],"ok":[null,null,null,2]}
+{"fn":"decodeMessage","args":[{"$bytes":[128]}],"ok":{"$map":[[0,[{"wireType":0,"value":0}]]]}}
+{"fn":"decodeVarint","args":[{"$bytes":[128,128,128,128,128,1]},0],"ok":[8,6]}
+{"fn":"decodeVarint","args":[{"$bytes":[128,128,128,128,128,1]},1],"ok":[268435456,6]}
+{"fn":"decodeVarint","args":[{"$bytes":[128,128,128,128,128,1]},-1],"ok":[0,0]}
+{"fn":"decodeVarint","args":[{"$bytes":[128,128,128,128,128,1]},1.5],"ok":[0,2.5]}
+{"fn":"decodeField","args":[{"$bytes":[128,128,128,128,128,1]},0],"ok":[1,0,0,6]}
+{"fn":"decodeField","args":[{"$bytes":[128,128,128,128,128,1]},2],"ok":[262144,0,0,6]}
+{"fn":"decodeMessage","args":[{"$bytes":[128,128,128,128,128,1]}],"ok":{"$map":[[1,[{"wireType":0,"value":0}]]]}}
+{"fn":"decodeVarint","args":[{"$buffer":[18,2,104,105]},0],"ok":[18,1]}
+{"fn":"decodeVarint","args":[{"$buffer":[18,2,104,105]},1],"ok":[2,2]}
+{"fn":"decodeVarint","args":[{"$buffer":[18,2,104,105]},-1],"ok":[0,0]}
+{"fn":"decodeVarint","args":[{"$buffer":[18,2,104,105]},1.5],"ok":[0,2.5]}
+{"fn":"decodeField","args":[{"$buffer":[18,2,104,105]},0],"ok":[2,2,{"$buffer":[104,105]},4]}
+{"fn":"decodeField","args":[{"$buffer":[18,2,104,105]},2],"ok":[13,0,105,4]}
+{"fn":"decodeMessage","args":[{"$buffer":[18,2,104,105]}],"ok":{"$map":[[2,[{"wireType":2,"value":{"$buffer":[104,105]}}]]]}}
+{"fn":"decodeVarint","args":[{"$buffer":[26,2,8,1]},0],"ok":[26,1]}
+{"fn":"decodeVarint","args":[{"$buffer":[26,2,8,1]},1],"ok":[2,2]}
+{"fn":"decodeVarint","args":[{"$buffer":[26,2,8,1]},-1],"ok":[0,0]}
+{"fn":"decodeVarint","args":[{"$buffer":[26,2,8,1]},1.5],"ok":[0,2.5]}
+{"fn":"decodeField","args":[{"$buffer":[26,2,8,1]},0],"ok":[3,2,{"$buffer":[8,1]},4]}
+{"fn":"decodeField","args":[{"$buffer":[26,2,8,1]},2],"ok":[1,0,1,4]}
+{"fn":"decodeMessage","args":[{"$buffer":[26,2,8,1]}],"ok":{"$map":[[3,[{"wireType":2,"value":{"$buffer":[8,1]}}]]]}}
+{"fn":"decodeVarint","args":[{"$bytes":[97,98,99]},0],"ok":[97,1]}
+{"fn":"decodeVarint","args":[{"$bytes":[97,98,99]},1],"ok":[98,2]}
+{"fn":"decodeVarint","args":[{"$bytes":[97,98,99]},-1],"ok":[0,0]}
+{"fn":"decodeVarint","args":[{"$bytes":[97,98,99]},1.5],"ok":[0,2.5]}
+{"fn":"decodeField","args":[{"$bytes":[97,98,99]},0],"ok":[12,1,{"$bytes":[98,99]},9]}
+{"fn":"decodeField","args":[{"$bytes":[97,98,99]},2],"ok":[12,3,null,3]}
+{"fn":"decodeMessage","args":[{"$bytes":[97,98,99]}],"ok":{"$map":[[12,[{"wireType":1,"value":{"$bytes":[98,99]}}]]]}}
+{"fn":"decodeVarint","args":[{"$bytes":[11]},0],"ok":[11,1]}
+{"fn":"decodeVarint","args":[{"$bytes":[11]},1],"ok":[0,1]}
+{"fn":"decodeVarint","args":[{"$bytes":[11]},-1],"ok":[0,0]}
+{"fn":"decodeVarint","args":[{"$bytes":[11]},1.5],"ok":[0,1.5]}
+{"fn":"decodeField","args":[{"$bytes":[11]},0],"ok":[1,3,null,1]}
+{"fn":"decodeField","args":[{"$bytes":[11]},2],"ok":[null,null,null,2]}
+{"fn":"decodeMessage","args":[{"$bytes":[11]}],"ok":{"$map":[[1,[{"wireType":3,"value":null}]]]}}
+{"fn":"decodeVarint","args":[{"$bytes":[13]},0],"ok":[13,1]}
+{"fn":"decodeVarint","args":[{"$bytes":[13]},1],"ok":[0,1]}
+{"fn":"decodeVarint","args":[{"$bytes":[13]},-1],"ok":[0,0]}
+{"fn":"decodeVarint","args":[{"$bytes":[13]},1.5],"ok":[0,1.5]}
+{"fn":"decodeField","args":[{"$bytes":[13]},0],"ok":[1,5,{"$bytes":[]},5]}
+{"fn":"decodeField","args":[{"$bytes":[13]},2],"ok":[null,null,null,2]}
+{"fn":"decodeMessage","args":[{"$bytes":[13]}],"ok":{"$map":[[1,[{"wireType":5,"value":{"$bytes":[]}}]]]}}
+{"fn":"decodeVarint","args":[{"$bytes":[15]},0],"ok":[15,1]}
+{"fn":"decodeVarint","args":[{"$bytes":[15]},1],"ok":[0,1]}
+{"fn":"decodeVarint","args":[{"$bytes":[15]},-1],"ok":[0,0]}
+{"fn":"decodeVarint","args":[{"$bytes":[15]},1.5],"ok":[0,1.5]}
+{"fn":"decodeField","args":[{"$bytes":[15]},0],"ok":[1,7,null,1]}
+{"fn":"decodeField","args":[{"$bytes":[15]},2],"ok":[null,null,null,2]}
+{"fn":"decodeMessage","args":[{"$bytes":[15]}],"ok":{"$map":[[1,[{"wireType":7,"value":null}]]]}}
+{"fn":"decodeVarint","args":[[8,150,1],0],"ok":[8,1]}
+{"fn":"decodeVarint","args":[[8,150,1],1],"ok":[150,3]}
+{"fn":"decodeVarint","args":[[8,150,1],-1],"ok":[0,0]}
+{"fn":"decodeVarint","args":[[8,150,1],1.5],"ok":[0,2.5]}
+{"fn":"decodeField","args":[[8,150,1],0],"ok":[1,0,150,3]}
+{"fn":"decodeField","args":[[8,150,1],2],"ok":[0,1,[],11]}
+{"fn":"decodeMessage","args":[[8,150,1]],"ok":{"$map":[[1,[{"wireType":0,"value":150}]]]}}
+{"fn":"decodeVarint","args":["abc",0],"ok":[0,1]}
+{"fn":"decodeVarint","args":["abc",1],"ok":[0,2]}
+{"fn":"decodeVarint","args":["abc",-1],"ok":[0,0]}
+{"fn":"decodeVarint","args":["abc",1.5],"ok":[0,2.5]}
+{"fn":"decodeField","args":["abc",0],"ok":[0,0,0,2]}
+{"fn":"decodeField","args":["abc",2],"ok":[0,0,0,3]}
+{"fn":"decodeMessage","args":["abc"],"ok":{"$map":[[0,[{"wireType":0,"value":0},{"wireType":0,"value":0}]]]}}
+{"fn":"decodeVarint","args":[5,0],"ok":[0,0]}
+{"fn":"decodeVarint","args":[5,1],"ok":[0,1]}
+{"fn":"decodeVarint","args":[5,-1],"ok":[0,-1]}
+{"fn":"decodeVarint","args":[5,1.5],"ok":[0,1.5]}
+{"fn":"decodeField","args":[5,0],"ok":[0,0,0,0]}
+{"fn":"decodeField","args":[5,2],"ok":[0,0,0,2]}
+{"fn":"decodeMessage","args":[5],"ok":{"$map":[]}}
+{"fn":"decodeVarint","args":[null,0],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeVarint","args":[null,1],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeVarint","args":[null,-1],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeVarint","args":[null,1.5],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeField","args":[null,0],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeField","args":[null,2],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeMessage","args":[null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"decodeVarint","args":[{},0],"ok":[0,0]}
+{"fn":"decodeVarint","args":[{},1],"ok":[0,1]}
+{"fn":"decodeVarint","args":[{},-1],"ok":[0,-1]}
+{"fn":"decodeVarint","args":[{},1.5],"ok":[0,1.5]}
+{"fn":"decodeField","args":[{},0],"ok":[0,0,0,0]}
+{"fn":"decodeField","args":[{},2],"ok":[0,0,0,2]}
+{"fn":"decodeMessage","args":[{}],"ok":{"$map":[]}}
+{"fn":"decodeVarint","args":[{"$bytes":[1,2,3]},0],"ok":[1,1]}
+{"fn":"decodeVarint","args":[{"$bytes":[1,2,3]},1],"ok":[2,2]}
+{"fn":"decodeVarint","args":[{"$bytes":[1,2,3]},-1],"ok":[0,0]}
+{"fn":"decodeVarint","args":[{"$bytes":[1,2,3]},1.5],"ok":[0,2.5]}
+{"fn":"decodeField","args":[{"$bytes":[1,2,3]},0],"ok":[0,1,{"$bytes":[2,3]},9]}
+{"fn":"decodeField","args":[{"$bytes":[1,2,3]},2],"ok":[0,3,null,3]}
+{"fn":"decodeMessage","args":[{"$bytes":[1,2,3]}],"ok":{"$map":[[0,[{"wireType":1,"value":{"$bytes":[2,3]}}]]]}}
+{"fn":"extractTextFromResponse","args":[{"$bytes":[]}],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null}}
+{"fn":"extractTextFromResponse","args":[{"$bytes":[0]}],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null}}
+{"fn":"extractTextFromResponse","args":[{"$bytes":[8]}],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null}}
+{"fn":"extractTextFromResponse","args":[{"$bytes":[8,150,1]}],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null}}
+{"fn":"extractTextFromResponse","args":[{"$bytes":[10,3,97,98,99]}],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null}}
+{"fn":"extractTextFromResponse","args":[{"$bytes":[255,255,255,255,15]}],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null}}
+{"fn":"extractTextFromResponse","args":[{"$bytes":[128]}],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null}}
+{"fn":"extractTextFromResponse","args":[{"$bytes":[128,128,128,128,128,1]}],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null}}
+{"fn":"extractTextFromResponse","args":[{"$buffer":[18,2,104,105]}],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null}}
+{"fn":"extractTextFromResponse","args":[{"$buffer":[26,2,8,1]}],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null}}
+{"fn":"extractTextFromResponse","args":[{"$bytes":[97,98,99]}],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null}}
+{"fn":"extractTextFromResponse","args":[{"$bytes":[11]}],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null,"raw":"Cw==","decodeError":"Cannot read properties of null (reading 'length')"}}
+{"fn":"extractTextFromResponse","args":[{"$bytes":[13]}],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null}}
+{"fn":"extractTextFromResponse","args":[{"$bytes":[15]}],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null,"raw":"Dw==","decodeError":"Cannot read properties of null (reading 'length')"}}
+{"fn":"extractTextFromResponse","args":[[8,150,1]],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null}}
+{"fn":"extractTextFromResponse","args":["abc"],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null}}
+{"fn":"extractTextFromResponse","args":[5],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null}}
+{"fn":"extractTextFromResponse","args":[null],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received null"}
+{"fn":"extractTextFromResponse","args":[{}],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null}}
+{"fn":"extractTextFromResponse","args":[{"$bytes":[1,2,3]}],"ok":{"text":null,"error":null,"toolCall":null,"thinking":null}}
+{"fn":"encodeAgentValue","args":[null],"ok":{"$bytes":[8,0]}}
+{"fn":"encodeAgentValue","args":[{"$undefined":true}],"ok":{"$bytes":[8,0]}}
+{"fn":"encodeAgentValue","args":[true],"ok":{"$bytes":[32,1]}}
+{"fn":"encodeAgentValue","args":[false],"ok":{"$bytes":[32,0]}}
+{"fn":"encodeAgentValue","args":[0],"ok":{"$bytes":[17,0,0,0,0,0,0,0,0]}}
+{"fn":"encodeAgentValue","args":[1],"ok":{"$bytes":[17,0,0,0,0,0,0,240,63]}}
+{"fn":"encodeAgentValue","args":[-1],"ok":{"$bytes":[17,0,0,0,0,0,0,240,191]}}
+{"fn":"encodeAgentValue","args":[0.5],"ok":{"$bytes":[17,0,0,0,0,0,0,224,63]}}
+{"fn":"encodeAgentValue","args":[-2.5],"ok":{"$bytes":[17,0,0,0,0,0,0,4,192]}}
+{"fn":"encodeAgentValue","args":[{"$num":"NaN"}],"ok":{"$bytes":[17,0,0,0,0,0,0,248,127]}}
+{"fn":"encodeAgentValue","args":[{"$num":"Infinity"}],"ok":{"$bytes":[17,0,0,0,0,0,0,240,127]}}
+{"fn":"encodeAgentValue","args":[{"$num":"-Infinity"}],"ok":{"$bytes":[17,0,0,0,0,0,0,240,255]}}
+{"fn":"encodeAgentValue","args":[10000000000],"ok":{"$bytes":[17,0,0,0,32,95,160,2,66]}}
+{"fn":"encodeAgentValue","args":[""],"ok":{"$bytes":[26,0]}}
+{"fn":"encodeAgentValue","args":["a"],"ok":{"$bytes":[26,1,97]}}
+{"fn":"encodeAgentValue","args":["hello"],"ok":{"$bytes":[26,5,104,101,108,108,111]}}
+{"fn":"encodeAgentValue","args":["mcp_custom_Read"],"ok":{"$bytes":[26,15,109,99,112,95,99,117,115,116,111,109,95,82,101,97,100]}}
+{"fn":"encodeAgentValue","args":["x\nmc_model"],"ok":{"$bytes":[26,10,120,10,109,99,95,109,111,100,101,108]}}
+{"fn":"encodeAgentValue","args":["é"],"ok":{"$bytes":[26,2,195,169]}}
+{"fn":"encodeAgentValue","args":["5"],"ok":{"$bytes":[26,1,53]}}
+{"fn":"encodeAgentValue","args":[{"$bigint":"5"}],"ok":{"$bytes":[26,1,53]}}
+{"fn":"encodeAgentValue","args":[[]],"ok":{"$bytes":[50,0]}}
+{"fn":"encodeAgentValue","args":[[1]],"ok":{"$bytes":[50,11,10,9,17,0,0,0,0,0,0,240,63]}}
+{"fn":"encodeAgentValue","args":[[1,2]],"ok":{"$bytes":[50,22,10,9,17,0,0,0,0,0,0,240,63,10,9,17,0,0,0,0,0,0,0,64]}}
+{"fn":"encodeAgentValue","args":[{}],"ok":{"$bytes":[42,0]}}
+{"fn":"encodeAgentValue","args":[{"a":1}],"ok":{"$bytes":[42,16,10,14,10,1,97,18,9,17,0,0,0,0,0,0,240,63]}}
+{"fn":"encodeAgentValue","args":[{"a":null,"b":[1,"x",{"c":true}]}],"ok":{"$bytes":[42,47,10,7,10,1,97,18,2,8,0,10,36,10,1,98,18,31,50,29,10,9,17,0,0,0,0,0,0,240,63,10,3,26,1,120,10,11,42,9,10,7,10,1,99,18,2,32,1]}}
+{"fn":"encodeAgentValue","args":[{"0":"zero","1":"one","2":"two","10":"ten","a":"ay"}],"ok":{"$bytes":[42,61,10,11,10,1,48,18,6,26,4,122,101,114,111,10,10,10,1,49,18,5,26,3,111,110,101,10,10,10,1,50,18,5,26,3,116,119,111,10,11,10,2,49,48,18,5,26,3,116,101,110,10,9,10,1,97,18,4,26,2,97,121]}}
+{"fn":"encodeAgentValue","args":[{"nested":{"deep":{"deeper":[1,{"x":"y"}]}}}],"ok":{"$bytes":[42,65,10,63,10,6,110,101,115,116,101,100,18,53,42,51,10,49,10,4,100,101,101,112,18,41,42,39,10,37,10,6,100,101,101,112,101,114,18,27,50,25,10,9,17,0,0,0,0,0,0,240,63,10,12,42,10,10,8,10,1,120,18,3,26,1,121]}}
+{"fn":"decodeAgentValue","args":[{"$bytes":[]}],"ok":null}
+{"fn":"decodeAgentValue","args":[{"$bytes":[0]}],"ok":null}
+{"fn":"decodeAgentValue","args":[{"$bytes":[8]}],"ok":null}
+{"fn":"decodeAgentValue","args":[{"$bytes":[8,150,1]}],"ok":null}
+{"fn":"decodeAgentValue","args":[{"$bytes":[10,3,97,98,99]}],"ok":null}
+{"fn":"decodeAgentValue","args":[{"$bytes":[255,255,255,255,15]}],"ok":null}
+{"fn":"decodeAgentValue","args":[{"$bytes":[128]}],"ok":null}
+{"fn":"decodeAgentValue","args":[{"$bytes":[128,128,128,128,128,1]}],"ok":null}
+{"fn":"decodeAgentValue","args":[{"$buffer":[18,2,104,105]}],"error":"Attempt to access memory outside buffer bounds"}
+{"fn":"decodeAgentValue","args":[{"$buffer":[26,2,8,1]}],"ok":"\b\u0001"}
+{"fn":"decodeAgentValue","args":[{"$bytes":[97,98,99]}],"ok":null}
+{"fn":"decodeAgentValue","args":[{"$bytes":[11]}],"ok":null}
+{"fn":"decodeAgentValue","args":[{"$bytes":[13]}],"ok":null}
+{"fn":"decodeAgentValue","args":[{"$bytes":[15]}],"ok":null}
+{"fn":"decodeAgentValue","args":[[8,150,1]],"ok":null}
+{"fn":"decodeAgentValue","args":["abc"],"ok":null}
+{"fn":"decodeAgentValue","args":[5],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received type number (5)"}
+{"fn":"decodeAgentValue","args":[null],"ok":null}
+{"fn":"decodeAgentValue","args":[{}],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received an instance of Object"}
+{"fn":"decodeAgentValue","args":[{"$bytes":[1,2,3]}],"ok":null}
+{"fn":"decodeMcpArgs","args":[{"$bytes":[]}],"ok":{"name":"","toolCallId":"","toolName":"","args":{}}}
+{"fn":"decodeMcpArgs","args":[{"$bytes":[0]}],"ok":{"name":"","toolCallId":"","toolName":"","args":{}}}
+{"fn":"decodeMcpArgs","args":[{"$bytes":[8]}],"ok":{"name":"","toolCallId":"","toolName":"","args":{}}}
+{"fn":"decodeMcpArgs","args":[{"$bytes":[8,150,1]}],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received type number (150)"}
+{"fn":"decodeMcpArgs","args":[{"$bytes":[10,3,97,98,99]}],"ok":{"name":"abc","toolCallId":"","toolName":"","args":{}}}
+{"fn":"decodeMcpArgs","args":[{"$bytes":[255,255,255,255,15]}],"ok":{"name":"","toolCallId":"","toolName":"","args":{}}}
+{"fn":"decodeMcpArgs","args":[{"$bytes":[128]}],"ok":{"name":"","toolCallId":"","toolName":"","args":{}}}
+{"fn":"decodeMcpArgs","args":[{"$bytes":[128,128,128,128,128,1]}],"ok":{"name":"","toolCallId":"","toolName":"","args":{}}}
+{"fn":"decodeMcpArgs","args":[{"$buffer":[18,2,104,105]}],"ok":{"name":"","toolCallId":"","toolName":"","args":{}}}
+{"fn":"decodeMcpArgs","args":[{"$buffer":[26,2,8,1]}],"ok":{"name":"","toolCallId":"\b\u0001","toolName":"","args":{}}}
+{"fn":"decodeMcpArgs","args":[{"$bytes":[97,98,99]}],"ok":{"name":"","toolCallId":"","toolName":"","args":{}}}
+{"fn":"decodeMcpArgs","args":[{"$bytes":[11]}],"ok":{"name":"","toolCallId":"","toolName":"","args":{}}}
+{"fn":"decodeMcpArgs","args":[{"$bytes":[13]}],"ok":{"name":"","toolCallId":"","toolName":"","args":{}}}
+{"fn":"decodeMcpArgs","args":[{"$bytes":[15]}],"ok":{"name":"","toolCallId":"","toolName":"","args":{}}}
+{"fn":"decodeMcpArgs","args":[[8,150,1]],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received type number (150)"}
+{"fn":"decodeMcpArgs","args":["abc"],"ok":{"name":"","toolCallId":"","toolName":"","args":{}}}
+{"fn":"decodeMcpArgs","args":[5],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received type number (5)"}
+{"fn":"decodeMcpArgs","args":[null],"ok":{"name":"","toolCallId":"","toolName":"","args":{}}}
+{"fn":"decodeMcpArgs","args":[{}],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received an instance of Object"}
+{"fn":"decodeMcpArgs","args":[{"$bytes":[1,2,3]}],"ok":{"name":"","toolCallId":"","toolName":"","args":{}}}
+{"fn":"encodeMcpResultSuccess","args":[{}],"ok":{"$bytes":[10,2,16,0]}}
+{"fn":"encodeMcpResultSuccess","args":[{"textItems":[]}],"ok":{"$bytes":[10,2,16,0]}}
+{"fn":"encodeMcpResultSuccess","args":[{"textItems":["a","b"]}],"ok":{"$bytes":[10,16,10,5,10,3,10,1,97,10,5,10,3,10,1,98,16,0]}}
+{"fn":"encodeMcpResultSuccess","args":[{"textItems":["a","",5,null]}],"ok":{"$bytes":[10,27,10,5,10,3,10,1,97,10,4,10,2,10,0,10,4,10,2,10,0,10,4,10,2,10,0,16,0]}}
+{"fn":"encodeMcpResultSuccess","args":[{"imageItems":[{"data":{"$bytes":[1,2]},"mimeType":"image/png"}]}],"ok":{"$bytes":[10,21,10,17,18,15,10,2,1,2,18,9,105,109,97,103,101,47,112,110,103,16,0]}}
+{"fn":"encodeMcpResultSuccess","args":[{"imageItems":[{"data":{"$buffer":[9]},"mimeType":"image/jpeg"},"s",null]}],"ok":{"$bytes":[10,86,10,17,18,15,10,1,9,18,10,105,109,97,103,101,47,106,112,101,103,10,31,18,29,10,1,115,18,24,97,112,112,108,105,99,97,116,105,111,110,47,111,99,116,101,116,45,115,116,114,101,97,109,10,30,18,28,10,0,18,24,97,112,112,108,105,99,97,116,105,111,110,47,111,99,116,101,116,45,115,116,114,101,97,109,16,0]}}
+{"fn":"encodeMcpResultSuccess","args":[{"textItems":["x"],"imageItems":[],"isError":true}],"ok":{"$bytes":[10,9,10,5,10,3,10,1,120,16,1]}}
+{"fn":"encodeMcpResultSuccess","args":[{"textItems":"x"}],"error":"textItems.map is not a function"}
+{"fn":"encodeMcpResultSuccess","args":[{"imageItems":null}],"error":"Cannot read properties of null (reading 'map')"}
+{"fn":"encodeMcpResultSuccess","args":[null],"error":"Cannot read properties of null (reading 'textItems')"}
+{"fn":"encodeMcpResultSuccess","args":[5],"ok":{"$bytes":[10,2,16,0]}}
+{"fn":"encodeMcpResultSuccess","args":[{}],"ok":{"$bytes":[10,2,16,0]}}
+{"fn":"encodeMcpResultError","args":["err"],"ok":{"$bytes":[18,5,10,3,101,114,114]}}
+{"fn":"encodeMcpResultError","args":[""],"ok":{"$bytes":[18,2,10,0]}}
+{"fn":"encodeMcpResultError","args":[5],"ok":{"$bytes":[18,3,10,1,53]}}
+{"fn":"encodeMcpResultError","args":[null],"ok":{"$bytes":[18,2,10,0]}}
+{"fn":"encodeMcpResultError","args":[{"$undefined":true}],"ok":{"$bytes":[18,2,10,0]}}
+{"fn":"encodeMcpResultError","args":["line1\nline2"],"ok":{"$bytes":[18,13,10,11,108,105,110,101,49,10,108,105,110,101,50]}}
+{"fn":"encodeMcpResultToolNotFound","args":["tool"],"ok":{"$bytes":[42,6,10,4,116,111,111,108]}}
+{"fn":"encodeMcpResultToolNotFound","args":[""],"ok":{"$bytes":[42,2,10,0]}}
+{"fn":"encodeMcpResultToolNotFound","args":[5],"ok":{"$bytes":[42,3,10,1,53]}}
+{"fn":"encodeMcpResultToolNotFound","args":[null],"ok":{"$bytes":[42,2,10,0]}}
+{"fn":"encodeMcpResultToolNotFound","args":[{"$undefined":true}],"ok":{"$bytes":[42,2,10,0]}}
