@@ -1,0 +1,468 @@
+{"fn":"isForcingToolChoice","args":[{"$undefined":true}]}
+{"fn":"isForcingToolChoice","args":[null]}
+{"fn":"isForcingToolChoice","args":[true]}
+{"fn":"isForcingToolChoice","args":[false]}
+{"fn":"isForcingToolChoice","args":[0]}
+{"fn":"isForcingToolChoice","args":[1]}
+{"fn":"isForcingToolChoice","args":[-1]}
+{"fn":"isForcingToolChoice","args":[1.5]}
+{"fn":"isForcingToolChoice","args":[{"$num":"NaN"}]}
+{"fn":"isForcingToolChoice","args":[{"$num":"Infinity"}]}
+{"fn":"isForcingToolChoice","args":[{"$num":"-Infinity"}]}
+{"fn":"isForcingToolChoice","args":[""]}
+{"fn":"isForcingToolChoice","args":[" "]}
+{"fn":"isForcingToolChoice","args":["a"]}
+{"fn":"isForcingToolChoice","args":["x"]}
+{"fn":"isForcingToolChoice","args":["required"]}
+{"fn":"isForcingToolChoice","args":["REQUIRED"]}
+{"fn":"isForcingToolChoice","args":[" Required "]}
+{"fn":"isForcingToolChoice","args":["any"]}
+{"fn":"isForcingToolChoice","args":["ANY"]}
+{"fn":"isForcingToolChoice","args":["auto"]}
+{"fn":"isForcingToolChoice","args":["none"]}
+{"fn":"isForcingToolChoice","args":["NONE"]}
+{"fn":"isForcingToolChoice","args":[" None "]}
+{"fn":"isForcingToolChoice","args":["minimal"]}
+{"fn":"isForcingToolChoice","args":["MINIMAL"]}
+{"fn":"isForcingToolChoice","args":[" Minimal "]}
+{"fn":"isForcingToolChoice","args":["low"]}
+{"fn":"isForcingToolChoice","args":["medium"]}
+{"fn":"isForcingToolChoice","args":["high"]}
+{"fn":"isForcingToolChoice","args":["xhigh"]}
+{"fn":"isForcingToolChoice","args":["max"]}
+{"fn":"isForcingToolChoice","args":["function"]}
+{"fn":"isForcingToolChoice","args":["tool"]}
+{"fn":"isForcingToolChoice","args":["xyz"]}
+{"fn":"isForcingToolChoice","args":["requiredx"]}
+{"fn":"isForcingToolChoice","args":["none "]}
+{"fn":"isForcingToolChoice","args":[" minimal"]}
+{"fn":"isForcingToolChoice","args":["\tnone\n"]}
+{"fn":"isForcingToolChoice","args":["none "]}
+{"fn":"isForcingToolChoice","args":["requİred"]}
+{"fn":"isForcingToolChoice","args":["ｒｅｑｕｉｒｅｄ"]}
+{"fn":"isForcingToolChoice","args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]}
+{"fn":"isForcingToolChoice","args":[[]]}
+{"fn":"isForcingToolChoice","args":[[1,2]]}
+{"fn":"isForcingToolChoice","args":[["required"]]}
+{"fn":"isForcingToolChoice","args":[{}]}
+{"fn":"isForcingToolChoice","args":[{"a":1}]}
+{"fn":"isForcingToolChoice","args":[{"type":"function"}]}
+{"fn":"isForcingToolChoice","args":[{"type":"tool"}]}
+{"fn":"isForcingToolChoice","args":[{"type":"any"}]}
+{"fn":"isForcingToolChoice","args":[{"type":"auto"}]}
+{"fn":"isForcingToolChoice","args":[{"type":"none"}]}
+{"fn":"isForcingToolChoice","args":[{"type":"required"}]}
+{"fn":"isForcingToolChoice","args":[{"type":""}]}
+{"fn":"isForcingToolChoice","args":[{"type":"   "}]}
+{"fn":"isForcingToolChoice","args":[{"type":5}]}
+{"fn":"isForcingToolChoice","args":[{"type":null}]}
+{"fn":"isForcingToolChoice","args":[{"type":{"$undefined":true}}]}
+{"fn":"isForcingToolChoice","args":[{"type":{}}]}
+{"fn":"isForcingToolChoice","args":[{"type":["function"]}]}
+{"fn":"isForcingToolChoice","args":[{"type":" FUNCTION "}]}
+{"fn":"isForcingToolChoice","args":[{"name":"f"}]}
+{"fn":"isForcingToolChoice","args":[{"function":{}}]}
+{"fn":"isForcingToolChoice","args":[{"type":"function","name":"f"}]}
+{"fn":"isForcingToolChoice","args":[{"TYPE":"function"}]}
+{"fn":"requestsThinkingBudget","args":[{"$undefined":true}]}
+{"fn":"requestsThinkingBudget","args":[null]}
+{"fn":"requestsThinkingBudget","args":[true]}
+{"fn":"requestsThinkingBudget","args":[false]}
+{"fn":"requestsThinkingBudget","args":[0]}
+{"fn":"requestsThinkingBudget","args":[1]}
+{"fn":"requestsThinkingBudget","args":[-1]}
+{"fn":"requestsThinkingBudget","args":[1.5]}
+{"fn":"requestsThinkingBudget","args":[{"$num":"NaN"}]}
+{"fn":"requestsThinkingBudget","args":[{"$num":"Infinity"}]}
+{"fn":"requestsThinkingBudget","args":[{"$num":"-Infinity"}]}
+{"fn":"requestsThinkingBudget","args":[""]}
+{"fn":"requestsThinkingBudget","args":[" "]}
+{"fn":"requestsThinkingBudget","args":["a"]}
+{"fn":"requestsThinkingBudget","args":["x"]}
+{"fn":"requestsThinkingBudget","args":["required"]}
+{"fn":"requestsThinkingBudget","args":["REQUIRED"]}
+{"fn":"requestsThinkingBudget","args":[" Required "]}
+{"fn":"requestsThinkingBudget","args":["any"]}
+{"fn":"requestsThinkingBudget","args":["ANY"]}
+{"fn":"requestsThinkingBudget","args":["auto"]}
+{"fn":"requestsThinkingBudget","args":["none"]}
+{"fn":"requestsThinkingBudget","args":["NONE"]}
+{"fn":"requestsThinkingBudget","args":[" None "]}
+{"fn":"requestsThinkingBudget","args":["minimal"]}
+{"fn":"requestsThinkingBudget","args":["MINIMAL"]}
+{"fn":"requestsThinkingBudget","args":[" Minimal "]}
+{"fn":"requestsThinkingBudget","args":["low"]}
+{"fn":"requestsThinkingBudget","args":["medium"]}
+{"fn":"requestsThinkingBudget","args":["high"]}
+{"fn":"requestsThinkingBudget","args":["xhigh"]}
+{"fn":"requestsThinkingBudget","args":["max"]}
+{"fn":"requestsThinkingBudget","args":["function"]}
+{"fn":"requestsThinkingBudget","args":["tool"]}
+{"fn":"requestsThinkingBudget","args":["xyz"]}
+{"fn":"requestsThinkingBudget","args":["requiredx"]}
+{"fn":"requestsThinkingBudget","args":["none "]}
+{"fn":"requestsThinkingBudget","args":[" minimal"]}
+{"fn":"requestsThinkingBudget","args":["\tnone\n"]}
+{"fn":"requestsThinkingBudget","args":["none "]}
+{"fn":"requestsThinkingBudget","args":["requİred"]}
+{"fn":"requestsThinkingBudget","args":["ｒｅｑｕｉｒｅｄ"]}
+{"fn":"requestsThinkingBudget","args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]}
+{"fn":"requestsThinkingBudget","args":[[]]}
+{"fn":"requestsThinkingBudget","args":[[1,2]]}
+{"fn":"requestsThinkingBudget","args":[["required"]]}
+{"fn":"requestsThinkingBudget","args":[{}]}
+{"fn":"requestsThinkingBudget","args":[{"a":1}]}
+{"fn":"requestsThinkingBudget","args":[{"type":"function"}]}
+{"fn":"requestsThinkingBudget","args":[{"type":"tool"}]}
+{"fn":"requestsThinkingBudget","args":[{"type":"any"}]}
+{"fn":"requestsThinkingBudget","args":[{"type":"auto"}]}
+{"fn":"requestsThinkingBudget","args":[{"type":"none"}]}
+{"fn":"requestsThinkingBudget","args":[{"type":"required"}]}
+{"fn":"requestsThinkingBudget","args":[{"type":""}]}
+{"fn":"requestsThinkingBudget","args":[{"type":"   "}]}
+{"fn":"requestsThinkingBudget","args":[{"type":5}]}
+{"fn":"requestsThinkingBudget","args":[{"type":null}]}
+{"fn":"requestsThinkingBudget","args":[{"type":{"$undefined":true}}]}
+{"fn":"requestsThinkingBudget","args":[{"type":{}}]}
+{"fn":"requestsThinkingBudget","args":[{"type":["function"]}]}
+{"fn":"requestsThinkingBudget","args":[{"type":" FUNCTION "}]}
+{"fn":"requestsThinkingBudget","args":[{"name":"f"}]}
+{"fn":"requestsThinkingBudget","args":[{"function":{}}]}
+{"fn":"requestsThinkingBudget","args":[{"type":"function","name":"f"}]}
+{"fn":"requestsThinkingBudget","args":[{"TYPE":"function"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"$undefined":true}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[null]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[true]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[5]}
+{"fn":"checkGeminiWebUnsupportedControls","args":["x"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[[]]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"high"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"none"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"minimal"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"low"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":" HIGH "}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"max"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":5}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":null}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":{}}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":["high"]}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":"required"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":"any"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":{"type":"function"}}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":{"type":"tool"}}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":{"type":"any"}}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":"auto"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":"none"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":{"type":"auto"}}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":null}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":5}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":["required"]}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"high","tool_choice":"required"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"none","tool_choice":"auto"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"none","tool_choice":{"type":"function"}}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"minimal","tool_choice":"none"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"medium","tool_choice":{"type":"tool"}}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"x","tool_choice":{"type":"any"}}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"none","tool_choice":"none","tools":[1]}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"other":1}]}
+{"fn":"requestsThinkingBudget","args":[["required"]]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"xhigh","tool_choice":"NONE"}]}
+{"fn":"isForcingToolChoice","args":[{"$num":"-Infinity"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"low","tool_choice":{"type":"tool"}}]}
+{"fn":"requestsThinkingBudget","args":[" None "]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"required","tool_choice":{}}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":{"type":"tool"}}]}
+{"fn":"requestsThinkingBudget","args":["NONE"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"tool","tool_choice":"minimal"}]}
+{"fn":"isForcingToolChoice","args":["none"]}
+{"fn":"requestsThinkingBudget","args":[{"type":{}}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"minimal","tool_choice":0}]}
+{"fn":"isForcingToolChoice","args":["xhigh"]}
+{"fn":"requestsThinkingBudget","args":[{}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{}]}
+{"fn":"isForcingToolChoice","args":["none "]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{}]}
+{"fn":"isForcingToolChoice","args":[""]}
+{"fn":"isForcingToolChoice","args":["low"]}
+{"fn":"isForcingToolChoice","args":[false]}
+{"fn":"requestsThinkingBudget","args":[{}]}
+{"fn":"requestsThinkingBudget","args":[{"type":"function"}]}
+{"fn":"isForcingToolChoice","args":[0]}
+{"fn":"isForcingToolChoice","args":[{"type":"   "}]}
+{"fn":"isForcingToolChoice","args":["xhigh"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":{"type":"required"}}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"REQUIRED","tool_choice":"function"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"auto","tool_choice":{"type":"minimal"}}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"xhigh","tool_choice":"requİred"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":"tool"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"NONE","tool_choice":" "}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"required"}]}
+{"fn":"requestsThinkingBudget","args":["any"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":""}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"minimal","tool_choice":"required"}]}
+{"fn":"requestsThinkingBudget","args":["none"]}
+{"fn":"requestsThinkingBudget","args":["xhigh"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"none","tool_choice":{"type":"none"}}]}
+{"fn":"isForcingToolChoice","args":[" "]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":"high"}]}
+{"fn":"isForcingToolChoice","args":["xhigh"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"tool","tool_choice":"auto"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":{"type":"none"},"tool_choice":{"type":"required"}}]}
+{"fn":"requestsThinkingBudget","args":["minimal"]}
+{"fn":"requestsThinkingBudget","args":["x"]}
+{"fn":"requestsThinkingBudget","args":["function"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"minimal","tool_choice":"Any"}]}
+{"fn":"isForcingToolChoice","args":["medium"]}
+{"fn":"isForcingToolChoice","args":[""]}
+{"fn":"isForcingToolChoice","args":["xhigh"]}
+{"fn":"isForcingToolChoice","args":[{"type":{}}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"none"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"","tool_choice":{"type":"xhigh"}}]}
+{"fn":"requestsThinkingBudget","args":["any"]}
+{"fn":"isForcingToolChoice","args":[{"$num":"Infinity"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"none","tool_choice":"a"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":[]}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"any","tool_choice":"auto"}]}
+{"fn":"isForcingToolChoice","args":["function"]}
+{"fn":"requestsThinkingBudget","args":[0]}
+{"fn":"requestsThinkingBudget","args":[-1]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"x","tool_choice":{"type":"minimal"}}]}
+{"fn":"isForcingToolChoice","args":[{}]}
+{"fn":"isForcingToolChoice","args":[null]}
+{"fn":"isForcingToolChoice","args":["MINIMAL"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"none","tool_choice":"high"}]}
+{"fn":"isForcingToolChoice","args":[false]}
+{"fn":"isForcingToolChoice","args":["NONE"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"medium"}]}
+{"fn":"isForcingToolChoice","args":[0]}
+{"fn":"requestsThinkingBudget","args":["NONE"]}
+{"fn":"isForcingToolChoice","args":[[]]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"xhigh","tool_choice":"\tnone\n"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":null}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"required","tool_choice":"Any"}]}
+{"fn":"requestsThinkingBudget","args":[0]}
+{"fn":"isForcingToolChoice","args":[{"name":"f"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":" minimal","tool_choice":"xhigh"}]}
+{"fn":"isForcingToolChoice","args":[{"$num":"Infinity"}]}
+{"fn":"isForcingToolChoice","args":["\tnone\n"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"high","tool_choice":"function"}]}
+{"fn":"isForcingToolChoice","args":["none "]}
+{"fn":"requestsThinkingBudget","args":["x"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":"Any"}]}
+{"fn":"requestsThinkingBudget","args":["minimal"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"x","tool_choice":"any"}]}
+{"fn":"requestsThinkingBudget","args":["any"]}
+{"fn":"requestsThinkingBudget","args":["ANY"]}
+{"fn":"isForcingToolChoice","args":[{"$num":"-Infinity"}]}
+{"fn":"requestsThinkingBudget","args":[{"$num":"Infinity"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{}]}
+{"fn":"isForcingToolChoice","args":["auto"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":{"type":"   "},"tool_choice":"minimal"}]}
+{"fn":"isForcingToolChoice","args":[{"type":"required"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"medium","tool_choice":"x"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"REQUIRED","tool_choice":"required"}]}
+{"fn":"requestsThinkingBudget","args":["none "]}
+{"fn":"isForcingToolChoice","args":[{"TYPE":"function"}]}
+{"fn":"isForcingToolChoice","args":[{"type":"required"}]}
+{"fn":"isForcingToolChoice","args":[" Required "]}
+{"fn":"requestsThinkingBudget","args":[{}]}
+{"fn":"isForcingToolChoice","args":["none "]}
+{"fn":"isForcingToolChoice","args":["medium"]}
+{"fn":"requestsThinkingBudget","args":["tool"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":" Required ","tool_choice":"function"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"required","tool_choice":"auto"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":"x"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"function"}]}
+{"fn":"requestsThinkingBudget","args":["high"]}
+{"fn":"isForcingToolChoice","args":[" "]}
+{"fn":"isForcingToolChoice","args":[1]}
+{"fn":"requestsThinkingBudget","args":[{"type":"function"}]}
+{"fn":"isForcingToolChoice","args":[1.5]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"minimal","tool_choice":"requiredx"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"x","tool_choice":"low"}]}
+{"fn":"isForcingToolChoice","args":[{"type":" FUNCTION "}]}
+{"fn":"isForcingToolChoice","args":[false]}
+{"fn":"isForcingToolChoice","args":["medium"]}
+{"fn":"isForcingToolChoice","args":["high"]}
+{"fn":"isForcingToolChoice","args":["low"]}
+{"fn":"requestsThinkingBudget","args":[{"type":"required"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"REQUIRED","tool_choice":{"type":"auto"}}]}
+{"fn":"requestsThinkingBudget","args":[" minimal"]}
+{"fn":"isForcingToolChoice","args":["minimal"]}
+{"fn":"isForcingToolChoice","args":["NONE"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":"medium"}]}
+{"fn":"isForcingToolChoice","args":[{"type":["function"]}]}
+{"fn":"isForcingToolChoice","args":["none "]}
+{"fn":"isForcingToolChoice","args":[["required"]]}
+{"fn":"isForcingToolChoice","args":[" Required "]}
+{"fn":"isForcingToolChoice","args":[{"type":"any"}]}
+{"fn":"isForcingToolChoice","args":["any"]}
+{"fn":"requestsThinkingBudget","args":[{"$num":"NaN"}]}
+{"fn":"isForcingToolChoice","args":["xhigh"]}
+{"fn":"requestsThinkingBudget","args":[{"type":"tool"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":{"type":{}},"tool_choice":"none "}]}
+{"fn":"requestsThinkingBudget","args":[1]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"none ","tool_choice":"high"}]}
+{"fn":"isForcingToolChoice","args":["low"]}
+{"fn":"isForcingToolChoice","args":["max"]}
+{"fn":"isForcingToolChoice","args":[{"type":" FUNCTION "}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":" None ","tool_choice":{"type":"tool"}}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":"function"}]}
+{"fn":"isForcingToolChoice","args":["none"]}
+{"fn":"isForcingToolChoice","args":[" Required "]}
+{"fn":"isForcingToolChoice","args":["function"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{}]}
+{"fn":"requestsThinkingBudget","args":["minimal"]}
+{"fn":"requestsThinkingBudget","args":[{"$num":"-Infinity"}]}
+{"fn":"requestsThinkingBudget","args":["low"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"xhigh","tool_choice":"xyz"}]}
+{"fn":"requestsThinkingBudget","args":[{"type":"required"}]}
+{"fn":"requestsThinkingBudget","args":["none"]}
+{"fn":"isForcingToolChoice","args":["none "]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"NONE"}]}
+{"fn":"requestsThinkingBudget","args":[""]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":{"a":1}}]}
+{"fn":"requestsThinkingBudget","args":[1]}
+{"fn":"isForcingToolChoice","args":[{"type":""}]}
+{"fn":"requestsThinkingBudget","args":["required"]}
+{"fn":"requestsThinkingBudget","args":["tool"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"auto","tool_choice":"xhigh"}]}
+{"fn":"isForcingToolChoice","args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]}
+{"fn":"isForcingToolChoice","args":[{"$undefined":true}]}
+{"fn":"requestsThinkingBudget","args":[{"type":"tool"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"medium","tool_choice":{"type":null}}]}
+{"fn":"isForcingToolChoice","args":["auto"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"auto","tool_choice":-1}]}
+{"fn":"isForcingToolChoice","args":["none "]}
+{"fn":"requestsThinkingBudget","args":["x"]}
+{"fn":"isForcingToolChoice","args":[{"type":{"$undefined":true}}]}
+{"fn":"requestsThinkingBudget","args":["max"]}
+{"fn":"isForcingToolChoice","args":[" None "]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":false}]}
+{"fn":"requestsThinkingBudget","args":["none"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"auto","tool_choice":{"type":"required"}}]}
+{"fn":"isForcingToolChoice","args":["xhigh"]}
+{"fn":"requestsThinkingBudget","args":[{"a":1}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"medium","tool_choice":["required"]}]}
+{"fn":"requestsThinkingBudget","args":["required"]}
+{"fn":"requestsThinkingBudget","args":["auto"]}
+{"fn":"requestsThinkingBudget","args":["x"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":" minimal"}]}
+{"fn":"requestsThinkingBudget","args":[{"$num":"NaN"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"Any","tool_choice":{"type":""}}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":{"type":"none"}}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"NONE","tool_choice":"none "}]}
+{"fn":"isForcingToolChoice","args":["any"]}
+{"fn":"requestsThinkingBudget","args":[" minimal"]}
+{"fn":"isForcingToolChoice","args":["high"]}
+{"fn":"requestsThinkingBudget","args":[1.5]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"none ","tool_choice":"tool"}]}
+{"fn":"isForcingToolChoice","args":[{"type":"none"}]}
+{"fn":"isForcingToolChoice","args":["auto"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"NONE"}]}
+{"fn":"requestsThinkingBudget","args":["minimal"]}
+{"fn":"isForcingToolChoice","args":["medium"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"low","tool_choice":"\tnone\n"}]}
+{"fn":"requestsThinkingBudget","args":["required"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":{"type":""},"tool_choice":"none "}]}
+{"fn":"isForcingToolChoice","args":[{"$undefined":true}]}
+{"fn":"isForcingToolChoice","args":["tool"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"xhigh","tool_choice":"function"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"","tool_choice":"required"}]}
+{"fn":"isForcingToolChoice","args":[{"$num":"Infinity"}]}
+{"fn":"isForcingToolChoice","args":["\tnone\n"]}
+{"fn":"isForcingToolChoice","args":["xhigh"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"max","tool_choice":"REQUIRED"}]}
+{"fn":"isForcingToolChoice","args":[" Required "]}
+{"fn":"requestsThinkingBudget","args":[{"$num":"Infinity"}]}
+{"fn":"isForcingToolChoice","args":["function"]}
+{"fn":"isForcingToolChoice","args":[{"type":"any"}]}
+{"fn":"isForcingToolChoice","args":[false]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"any","tool_choice":"medium"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":{"type":"minimal"}}]}
+{"fn":"requestsThinkingBudget","args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]}
+{"fn":"requestsThinkingBudget","args":["low"]}
+{"fn":"isForcingToolChoice","args":["xyz"]}
+{"fn":"isForcingToolChoice","args":[[1,2]]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"minimal","tool_choice":"medium"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":"function"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"MINIMAL","tool_choice":{"type":"low"}}]}
+{"fn":"isForcingToolChoice","args":["NONE"]}
+{"fn":"requestsThinkingBudget","args":["tool"]}
+{"fn":"requestsThinkingBudget","args":["none"]}
+{"fn":"isForcingToolChoice","args":["Any"]}
+{"fn":"isForcingToolChoice","args":[{"type":"required"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"any","tool_choice":"required"}]}
+{"fn":"isForcingToolChoice","args":["x"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":{"type":"any"}}]}
+{"fn":"isForcingToolChoice","args":["x"]}
+{"fn":"isForcingToolChoice","args":[""]}
+{"fn":"isForcingToolChoice","args":[{"$num":"-Infinity"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"low"}]}
+{"fn":"requestsThinkingBudget","args":["none"]}
+{"fn":"requestsThinkingBudget","args":[{"$num":"Infinity"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"xhigh","tool_choice":"function"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":" ","tool_choice":""}]}
+{"fn":"requestsThinkingBudget","args":[{"type":{}}]}
+{"fn":"requestsThinkingBudget","args":["minimal"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"x","tool_choice":{"type":" "}}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"function","tool_choice":"tool"}]}
+{"fn":"isForcingToolChoice","args":["xyz"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":{"TYPE":"function"},"tool_choice":"none"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":"minimal"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"xhigh","tool_choice":"function"}]}
+{"fn":"isForcingToolChoice","args":["a"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"none"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"xhigh","tool_choice":"none"}]}
+{"fn":"requestsThinkingBudget","args":["\tnone\n"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":{"type":"none"}}]}
+{"fn":"requestsThinkingBudget","args":["high"]}
+{"fn":"requestsThinkingBudget","args":[{"a":1}]}
+{"fn":"requestsThinkingBudget","args":["tool"]}
+{"fn":"isForcingToolChoice","args":[{"name":"f"}]}
+{"fn":"isForcingToolChoice","args":["tool"]}
+{"fn":"requestsThinkingBudget","args":["x"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":"none"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"","tool_choice":null}]}
+{"fn":"isForcingToolChoice","args":[{"type":"none"}]}
+{"fn":"isForcingToolChoice","args":["NONE"]}
+{"fn":"requestsThinkingBudget","args":["REQUIRED"]}
+{"fn":"isForcingToolChoice","args":["high"]}
+{"fn":"isForcingToolChoice","args":["none "]}
+{"fn":"isForcingToolChoice","args":["function"]}
+{"fn":"isForcingToolChoice","args":[{"type":["function"]}]}
+{"fn":"requestsThinkingBudget","args":[" minimal"]}
+{"fn":"isForcingToolChoice","args":[true]}
+{"fn":"isForcingToolChoice","args":["max"]}
+{"fn":"isForcingToolChoice","args":["medium"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"low","tool_choice":{"type":"medium"}}]}
+{"fn":"requestsThinkingBudget","args":[" minimal"]}
+{"fn":"isForcingToolChoice","args":["NONE"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"none","tool_choice":"max"}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"minimal"}]}
+{"fn":"requestsThinkingBudget","args":["function"]}
+{"fn":"requestsThinkingBudget","args":[null]}
+{"fn":"requestsThinkingBudget","args":[" "]}
+{"fn":"isForcingToolChoice","args":[{"TYPE":"function"}]}
+{"fn":"isForcingToolChoice","args":[[1,2]]}
+{"fn":"isForcingToolChoice","args":[{"type":5}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":{"type":""}}]}
+{"fn":"requestsThinkingBudget","args":[{"$num":"Infinity"}]}
+{"fn":"isForcingToolChoice","args":["a"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":"xhigh"}]}
+{"fn":"isForcingToolChoice","args":[{"type":5}]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"function","tool_choice":"any"}]}
+{"fn":"requestsThinkingBudget","args":[{"type":"   "}]}
+{"fn":"requestsThinkingBudget","args":[{"type":"required"}]}
+{"fn":"requestsThinkingBudget","args":[{"type":"function","name":"f"}]}
+{"fn":"requestsThinkingBudget","args":["low"]}
+{"fn":"isForcingToolChoice","args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":" ","tool_choice":{}}]}
+{"fn":"requestsThinkingBudget","args":["a"]}
+{"fn":"requestsThinkingBudget","args":["high"]}
+{"fn":"isForcingToolChoice","args":["function"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"high","tool_choice":"none"}]}
+{"fn":"isForcingToolChoice","args":["required"]}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"high","tool_choice":""}]}

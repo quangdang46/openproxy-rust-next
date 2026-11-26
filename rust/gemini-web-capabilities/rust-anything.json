@@ -1,0 +1,66 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "open-sse/executors/gemini-web/capabilities.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "gemini-web-capabilities-rs",
+  "classes": [],
+  "exports": [
+    {
+      "name": "isForcingToolChoice",
+      "file": "open-sse/executors/gemini-web/capabilities.js",
+      "line": 45,
+      "params": [
+        {
+          "name": "toolChoice",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "requestsThinkingBudget",
+      "file": "open-sse/executors/gemini-web/capabilities.js",
+      "line": 51,
+      "params": [
+        {
+          "name": "reasoningEffort",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "checkGeminiWebUnsupportedControls",
+      "file": "open-sse/executors/gemini-web/capabilities.js",
+      "line": 62,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "object | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "js_only": []
+}

@@ -1,0 +1,468 @@
+{"fn":"isForcingToolChoice","args":[{"$undefined":true}],"ok":false}
+{"fn":"isForcingToolChoice","args":[null],"ok":false}
+{"fn":"isForcingToolChoice","args":[true],"ok":false}
+{"fn":"isForcingToolChoice","args":[false],"ok":false}
+{"fn":"isForcingToolChoice","args":[0],"ok":false}
+{"fn":"isForcingToolChoice","args":[1],"ok":false}
+{"fn":"isForcingToolChoice","args":[-1],"ok":false}
+{"fn":"isForcingToolChoice","args":[1.5],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"$num":"NaN"}],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"$num":"Infinity"}],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"$num":"-Infinity"}],"ok":false}
+{"fn":"isForcingToolChoice","args":[""],"ok":false}
+{"fn":"isForcingToolChoice","args":[" "],"ok":false}
+{"fn":"isForcingToolChoice","args":["a"],"ok":false}
+{"fn":"isForcingToolChoice","args":["x"],"ok":false}
+{"fn":"isForcingToolChoice","args":["required"],"ok":true}
+{"fn":"isForcingToolChoice","args":["REQUIRED"],"ok":true}
+{"fn":"isForcingToolChoice","args":[" Required "],"ok":true}
+{"fn":"isForcingToolChoice","args":["any"],"ok":true}
+{"fn":"isForcingToolChoice","args":["ANY"],"ok":true}
+{"fn":"isForcingToolChoice","args":["auto"],"ok":false}
+{"fn":"isForcingToolChoice","args":["none"],"ok":false}
+{"fn":"isForcingToolChoice","args":["NONE"],"ok":false}
+{"fn":"isForcingToolChoice","args":[" None "],"ok":false}
+{"fn":"isForcingToolChoice","args":["minimal"],"ok":false}
+{"fn":"isForcingToolChoice","args":["MINIMAL"],"ok":false}
+{"fn":"isForcingToolChoice","args":[" Minimal "],"ok":false}
+{"fn":"isForcingToolChoice","args":["low"],"ok":false}
+{"fn":"isForcingToolChoice","args":["medium"],"ok":false}
+{"fn":"isForcingToolChoice","args":["high"],"ok":false}
+{"fn":"isForcingToolChoice","args":["xhigh"],"ok":false}
+{"fn":"isForcingToolChoice","args":["max"],"ok":false}
+{"fn":"isForcingToolChoice","args":["function"],"ok":false}
+{"fn":"isForcingToolChoice","args":["tool"],"ok":false}
+{"fn":"isForcingToolChoice","args":["xyz"],"ok":false}
+{"fn":"isForcingToolChoice","args":["requiredx"],"ok":false}
+{"fn":"isForcingToolChoice","args":["none "],"ok":false}
+{"fn":"isForcingToolChoice","args":[" minimal"],"ok":false}
+{"fn":"isForcingToolChoice","args":["\tnone\n"],"ok":false}
+{"fn":"isForcingToolChoice","args":["none "],"ok":false}
+{"fn":"isForcingToolChoice","args":["requİred"],"ok":false}
+{"fn":"isForcingToolChoice","args":["ｒｅｑｕｉｒｅｄ"],"ok":false}
+{"fn":"isForcingToolChoice","args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],"ok":false}
+{"fn":"isForcingToolChoice","args":[[]],"ok":false}
+{"fn":"isForcingToolChoice","args":[[1,2]],"ok":false}
+{"fn":"isForcingToolChoice","args":[["required"]],"ok":false}
+{"fn":"isForcingToolChoice","args":[{}],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"a":1}],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"type":"function"}],"ok":true}
+{"fn":"isForcingToolChoice","args":[{"type":"tool"}],"ok":true}
+{"fn":"isForcingToolChoice","args":[{"type":"any"}],"ok":true}
+{"fn":"isForcingToolChoice","args":[{"type":"auto"}],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"type":"none"}],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"type":"required"}],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"type":""}],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"type":"   "}],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"type":5}],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"type":null}],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"type":{"$undefined":true}}],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"type":{}}],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"type":["function"]}],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"type":" FUNCTION "}],"ok":true}
+{"fn":"isForcingToolChoice","args":[{"name":"f"}],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"function":{}}],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"type":"function","name":"f"}],"ok":true}
+{"fn":"isForcingToolChoice","args":[{"TYPE":"function"}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"$undefined":true}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[null],"ok":false}
+{"fn":"requestsThinkingBudget","args":[true],"ok":false}
+{"fn":"requestsThinkingBudget","args":[false],"ok":false}
+{"fn":"requestsThinkingBudget","args":[0],"ok":false}
+{"fn":"requestsThinkingBudget","args":[1],"ok":false}
+{"fn":"requestsThinkingBudget","args":[-1],"ok":false}
+{"fn":"requestsThinkingBudget","args":[1.5],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"$num":"NaN"}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"$num":"Infinity"}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"$num":"-Infinity"}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[""],"ok":false}
+{"fn":"requestsThinkingBudget","args":[" "],"ok":false}
+{"fn":"requestsThinkingBudget","args":["a"],"ok":true}
+{"fn":"requestsThinkingBudget","args":["x"],"ok":true}
+{"fn":"requestsThinkingBudget","args":["required"],"ok":true}
+{"fn":"requestsThinkingBudget","args":["REQUIRED"],"ok":true}
+{"fn":"requestsThinkingBudget","args":[" Required "],"ok":true}
+{"fn":"requestsThinkingBudget","args":["any"],"ok":true}
+{"fn":"requestsThinkingBudget","args":["ANY"],"ok":true}
+{"fn":"requestsThinkingBudget","args":["auto"],"ok":true}
+{"fn":"requestsThinkingBudget","args":["none"],"ok":false}
+{"fn":"requestsThinkingBudget","args":["NONE"],"ok":false}
+{"fn":"requestsThinkingBudget","args":[" None "],"ok":false}
+{"fn":"requestsThinkingBudget","args":["minimal"],"ok":false}
+{"fn":"requestsThinkingBudget","args":["MINIMAL"],"ok":false}
+{"fn":"requestsThinkingBudget","args":[" Minimal "],"ok":false}
+{"fn":"requestsThinkingBudget","args":["low"],"ok":true}
+{"fn":"requestsThinkingBudget","args":["medium"],"ok":true}
+{"fn":"requestsThinkingBudget","args":["high"],"ok":true}
+{"fn":"requestsThinkingBudget","args":["xhigh"],"ok":true}
+{"fn":"requestsThinkingBudget","args":["max"],"ok":true}
+{"fn":"requestsThinkingBudget","args":["function"],"ok":true}
+{"fn":"requestsThinkingBudget","args":["tool"],"ok":true}
+{"fn":"requestsThinkingBudget","args":["xyz"],"ok":true}
+{"fn":"requestsThinkingBudget","args":["requiredx"],"ok":true}
+{"fn":"requestsThinkingBudget","args":["none "],"ok":false}
+{"fn":"requestsThinkingBudget","args":[" minimal"],"ok":false}
+{"fn":"requestsThinkingBudget","args":["\tnone\n"],"ok":false}
+{"fn":"requestsThinkingBudget","args":["none "],"ok":false}
+{"fn":"requestsThinkingBudget","args":["requİred"],"ok":true}
+{"fn":"requestsThinkingBudget","args":["ｒｅｑｕｉｒｅｄ"],"ok":true}
+{"fn":"requestsThinkingBudget","args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],"ok":true}
+{"fn":"requestsThinkingBudget","args":[[]],"ok":false}
+{"fn":"requestsThinkingBudget","args":[[1,2]],"ok":false}
+{"fn":"requestsThinkingBudget","args":[["required"]],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"a":1}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"type":"function"}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"type":"tool"}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"type":"any"}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"type":"auto"}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"type":"none"}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"type":"required"}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"type":""}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"type":"   "}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"type":5}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"type":null}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"type":{"$undefined":true}}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"type":{}}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"type":["function"]}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"type":" FUNCTION "}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"name":"f"}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"function":{}}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"type":"function","name":"f"}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"TYPE":"function"}],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"$undefined":true}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[null],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[true],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[5],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":["x"],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[[]],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"high"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"none"}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"minimal"}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"low"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":" HIGH "}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"max"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":5}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":null}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":{}}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":["high"]}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":"required"}],"ok":{"param":"tool_choice","message":"Model provider \"gemini-web\" cannot guarantee a forced tool call. Its tool support is prompt-emulated — the model is asked to emit a tool block and may answer with prose instead — so \"tool_choice\" values that require one (\"required\", \"any\", or a named function) cannot be honored. Use \"auto\" to keep best-effort tool calling, or route to a model with native function calling."}}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":"any"}],"ok":{"param":"tool_choice","message":"Model provider \"gemini-web\" cannot guarantee a forced tool call. Its tool support is prompt-emulated — the model is asked to emit a tool block and may answer with prose instead — so \"tool_choice\" values that require one (\"required\", \"any\", or a named function) cannot be honored. Use \"auto\" to keep best-effort tool calling, or route to a model with native function calling."}}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":{"type":"function"}}],"ok":{"param":"tool_choice","message":"Model provider \"gemini-web\" cannot guarantee a forced tool call. Its tool support is prompt-emulated — the model is asked to emit a tool block and may answer with prose instead — so \"tool_choice\" values that require one (\"required\", \"any\", or a named function) cannot be honored. Use \"auto\" to keep best-effort tool calling, or route to a model with native function calling."}}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":{"type":"tool"}}],"ok":{"param":"tool_choice","message":"Model provider \"gemini-web\" cannot guarantee a forced tool call. Its tool support is prompt-emulated — the model is asked to emit a tool block and may answer with prose instead — so \"tool_choice\" values that require one (\"required\", \"any\", or a named function) cannot be honored. Use \"auto\" to keep best-effort tool calling, or route to a model with native function calling."}}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":{"type":"any"}}],"ok":{"param":"tool_choice","message":"Model provider \"gemini-web\" cannot guarantee a forced tool call. Its tool support is prompt-emulated — the model is asked to emit a tool block and may answer with prose instead — so \"tool_choice\" values that require one (\"required\", \"any\", or a named function) cannot be honored. Use \"auto\" to keep best-effort tool calling, or route to a model with native function calling."}}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":"auto"}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":"none"}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":{"type":"auto"}}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":null}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":5}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":["required"]}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"high","tool_choice":"required"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"none","tool_choice":"auto"}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"none","tool_choice":{"type":"function"}}],"ok":{"param":"tool_choice","message":"Model provider \"gemini-web\" cannot guarantee a forced tool call. Its tool support is prompt-emulated — the model is asked to emit a tool block and may answer with prose instead — so \"tool_choice\" values that require one (\"required\", \"any\", or a named function) cannot be honored. Use \"auto\" to keep best-effort tool calling, or route to a model with native function calling."}}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"minimal","tool_choice":"none"}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"medium","tool_choice":{"type":"tool"}}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"x","tool_choice":{"type":"any"}}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"none","tool_choice":"none","tools":[1]}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"other":1}],"ok":null}
+{"fn":"requestsThinkingBudget","args":[["required"]],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"xhigh","tool_choice":"NONE"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"isForcingToolChoice","args":[{"$num":"-Infinity"}],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"low","tool_choice":{"type":"tool"}}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"requestsThinkingBudget","args":[" None "],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"required","tool_choice":{}}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":{"type":"tool"}}],"ok":{"param":"tool_choice","message":"Model provider \"gemini-web\" cannot guarantee a forced tool call. Its tool support is prompt-emulated — the model is asked to emit a tool block and may answer with prose instead — so \"tool_choice\" values that require one (\"required\", \"any\", or a named function) cannot be honored. Use \"auto\" to keep best-effort tool calling, or route to a model with native function calling."}}
+{"fn":"requestsThinkingBudget","args":["NONE"],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"tool","tool_choice":"minimal"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"isForcingToolChoice","args":["none"],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"type":{}}],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"minimal","tool_choice":0}],"ok":null}
+{"fn":"isForcingToolChoice","args":["xhigh"],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{}],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{}],"ok":null}
+{"fn":"isForcingToolChoice","args":["none "],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{}],"ok":null}
+{"fn":"isForcingToolChoice","args":[""],"ok":false}
+{"fn":"isForcingToolChoice","args":["low"],"ok":false}
+{"fn":"isForcingToolChoice","args":[false],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"type":"function"}],"ok":false}
+{"fn":"isForcingToolChoice","args":[0],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"type":"   "}],"ok":false}
+{"fn":"isForcingToolChoice","args":["xhigh"],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":{"type":"required"}}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"REQUIRED","tool_choice":"function"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"auto","tool_choice":{"type":"minimal"}}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"xhigh","tool_choice":"requİred"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":"tool"}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"NONE","tool_choice":" "}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"required"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"requestsThinkingBudget","args":["any"],"ok":true}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":""}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"minimal","tool_choice":"required"}],"ok":{"param":"tool_choice","message":"Model provider \"gemini-web\" cannot guarantee a forced tool call. Its tool support is prompt-emulated — the model is asked to emit a tool block and may answer with prose instead — so \"tool_choice\" values that require one (\"required\", \"any\", or a named function) cannot be honored. Use \"auto\" to keep best-effort tool calling, or route to a model with native function calling."}}
+{"fn":"requestsThinkingBudget","args":["none"],"ok":false}
+{"fn":"requestsThinkingBudget","args":["xhigh"],"ok":true}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"none","tool_choice":{"type":"none"}}],"ok":null}
+{"fn":"isForcingToolChoice","args":[" "],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":"high"}],"ok":null}
+{"fn":"isForcingToolChoice","args":["xhigh"],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"tool","tool_choice":"auto"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":{"type":"none"},"tool_choice":{"type":"required"}}],"ok":null}
+{"fn":"requestsThinkingBudget","args":["minimal"],"ok":false}
+{"fn":"requestsThinkingBudget","args":["x"],"ok":true}
+{"fn":"requestsThinkingBudget","args":["function"],"ok":true}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"minimal","tool_choice":"Any"}],"ok":{"param":"tool_choice","message":"Model provider \"gemini-web\" cannot guarantee a forced tool call. Its tool support is prompt-emulated — the model is asked to emit a tool block and may answer with prose instead — so \"tool_choice\" values that require one (\"required\", \"any\", or a named function) cannot be honored. Use \"auto\" to keep best-effort tool calling, or route to a model with native function calling."}}
+{"fn":"isForcingToolChoice","args":["medium"],"ok":false}
+{"fn":"isForcingToolChoice","args":[""],"ok":false}
+{"fn":"isForcingToolChoice","args":["xhigh"],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"type":{}}],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"none"}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"","tool_choice":{"type":"xhigh"}}],"ok":null}
+{"fn":"requestsThinkingBudget","args":["any"],"ok":true}
+{"fn":"isForcingToolChoice","args":[{"$num":"Infinity"}],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"none","tool_choice":"a"}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":[]}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"any","tool_choice":"auto"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"isForcingToolChoice","args":["function"],"ok":false}
+{"fn":"requestsThinkingBudget","args":[0],"ok":false}
+{"fn":"requestsThinkingBudget","args":[-1],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"x","tool_choice":{"type":"minimal"}}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"isForcingToolChoice","args":[{}],"ok":false}
+{"fn":"isForcingToolChoice","args":[null],"ok":false}
+{"fn":"isForcingToolChoice","args":["MINIMAL"],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"none","tool_choice":"high"}],"ok":null}
+{"fn":"isForcingToolChoice","args":[false],"ok":false}
+{"fn":"isForcingToolChoice","args":["NONE"],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"medium"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"isForcingToolChoice","args":[0],"ok":false}
+{"fn":"requestsThinkingBudget","args":["NONE"],"ok":false}
+{"fn":"isForcingToolChoice","args":[[]],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"xhigh","tool_choice":"\tnone\n"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":null}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"required","tool_choice":"Any"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"requestsThinkingBudget","args":[0],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"name":"f"}],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":" minimal","tool_choice":"xhigh"}],"ok":null}
+{"fn":"isForcingToolChoice","args":[{"$num":"Infinity"}],"ok":false}
+{"fn":"isForcingToolChoice","args":["\tnone\n"],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"high","tool_choice":"function"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"isForcingToolChoice","args":["none "],"ok":false}
+{"fn":"requestsThinkingBudget","args":["x"],"ok":true}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":"Any"}],"ok":{"param":"tool_choice","message":"Model provider \"gemini-web\" cannot guarantee a forced tool call. Its tool support is prompt-emulated — the model is asked to emit a tool block and may answer with prose instead — so \"tool_choice\" values that require one (\"required\", \"any\", or a named function) cannot be honored. Use \"auto\" to keep best-effort tool calling, or route to a model with native function calling."}}
+{"fn":"requestsThinkingBudget","args":["minimal"],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"x","tool_choice":"any"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"requestsThinkingBudget","args":["any"],"ok":true}
+{"fn":"requestsThinkingBudget","args":["ANY"],"ok":true}
+{"fn":"isForcingToolChoice","args":[{"$num":"-Infinity"}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"$num":"Infinity"}],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{}],"ok":null}
+{"fn":"isForcingToolChoice","args":["auto"],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":{"type":"   "},"tool_choice":"minimal"}],"ok":null}
+{"fn":"isForcingToolChoice","args":[{"type":"required"}],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"medium","tool_choice":"x"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"REQUIRED","tool_choice":"required"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"requestsThinkingBudget","args":["none "],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"TYPE":"function"}],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"type":"required"}],"ok":false}
+{"fn":"isForcingToolChoice","args":[" Required "],"ok":true}
+{"fn":"requestsThinkingBudget","args":[{}],"ok":false}
+{"fn":"isForcingToolChoice","args":["none "],"ok":false}
+{"fn":"isForcingToolChoice","args":["medium"],"ok":false}
+{"fn":"requestsThinkingBudget","args":["tool"],"ok":true}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":" Required ","tool_choice":"function"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"required","tool_choice":"auto"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":"x"}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"function"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"requestsThinkingBudget","args":["high"],"ok":true}
+{"fn":"isForcingToolChoice","args":[" "],"ok":false}
+{"fn":"isForcingToolChoice","args":[1],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"type":"function"}],"ok":false}
+{"fn":"isForcingToolChoice","args":[1.5],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"minimal","tool_choice":"requiredx"}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"x","tool_choice":"low"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"isForcingToolChoice","args":[{"type":" FUNCTION "}],"ok":true}
+{"fn":"isForcingToolChoice","args":[false],"ok":false}
+{"fn":"isForcingToolChoice","args":["medium"],"ok":false}
+{"fn":"isForcingToolChoice","args":["high"],"ok":false}
+{"fn":"isForcingToolChoice","args":["low"],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"type":"required"}],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"REQUIRED","tool_choice":{"type":"auto"}}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"requestsThinkingBudget","args":[" minimal"],"ok":false}
+{"fn":"isForcingToolChoice","args":["minimal"],"ok":false}
+{"fn":"isForcingToolChoice","args":["NONE"],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":"medium"}],"ok":null}
+{"fn":"isForcingToolChoice","args":[{"type":["function"]}],"ok":false}
+{"fn":"isForcingToolChoice","args":["none "],"ok":false}
+{"fn":"isForcingToolChoice","args":[["required"]],"ok":false}
+{"fn":"isForcingToolChoice","args":[" Required "],"ok":true}
+{"fn":"isForcingToolChoice","args":[{"type":"any"}],"ok":true}
+{"fn":"isForcingToolChoice","args":["any"],"ok":true}
+{"fn":"requestsThinkingBudget","args":[{"$num":"NaN"}],"ok":false}
+{"fn":"isForcingToolChoice","args":["xhigh"],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"type":"tool"}],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":{"type":{}},"tool_choice":"none "}],"ok":null}
+{"fn":"requestsThinkingBudget","args":[1],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"none ","tool_choice":"high"}],"ok":null}
+{"fn":"isForcingToolChoice","args":["low"],"ok":false}
+{"fn":"isForcingToolChoice","args":["max"],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"type":" FUNCTION "}],"ok":true}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":" None ","tool_choice":{"type":"tool"}}],"ok":{"param":"tool_choice","message":"Model provider \"gemini-web\" cannot guarantee a forced tool call. Its tool support is prompt-emulated — the model is asked to emit a tool block and may answer with prose instead — so \"tool_choice\" values that require one (\"required\", \"any\", or a named function) cannot be honored. Use \"auto\" to keep best-effort tool calling, or route to a model with native function calling."}}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":"function"}],"ok":null}
+{"fn":"isForcingToolChoice","args":["none"],"ok":false}
+{"fn":"isForcingToolChoice","args":[" Required "],"ok":true}
+{"fn":"isForcingToolChoice","args":["function"],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{}],"ok":null}
+{"fn":"requestsThinkingBudget","args":["minimal"],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"$num":"-Infinity"}],"ok":false}
+{"fn":"requestsThinkingBudget","args":["low"],"ok":true}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"xhigh","tool_choice":"xyz"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"requestsThinkingBudget","args":[{"type":"required"}],"ok":false}
+{"fn":"requestsThinkingBudget","args":["none"],"ok":false}
+{"fn":"isForcingToolChoice","args":["none "],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"NONE"}],"ok":null}
+{"fn":"requestsThinkingBudget","args":[""],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":{"a":1}}],"ok":null}
+{"fn":"requestsThinkingBudget","args":[1],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"type":""}],"ok":false}
+{"fn":"requestsThinkingBudget","args":["required"],"ok":true}
+{"fn":"requestsThinkingBudget","args":["tool"],"ok":true}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"auto","tool_choice":"xhigh"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"isForcingToolChoice","args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"$undefined":true}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"type":"tool"}],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"medium","tool_choice":{"type":null}}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"isForcingToolChoice","args":["auto"],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"auto","tool_choice":-1}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"isForcingToolChoice","args":["none "],"ok":false}
+{"fn":"requestsThinkingBudget","args":["x"],"ok":true}
+{"fn":"isForcingToolChoice","args":[{"type":{"$undefined":true}}],"ok":false}
+{"fn":"requestsThinkingBudget","args":["max"],"ok":true}
+{"fn":"isForcingToolChoice","args":[" None "],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":false}],"ok":null}
+{"fn":"requestsThinkingBudget","args":["none"],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"auto","tool_choice":{"type":"required"}}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"isForcingToolChoice","args":["xhigh"],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"a":1}],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"medium","tool_choice":["required"]}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"requestsThinkingBudget","args":["required"],"ok":true}
+{"fn":"requestsThinkingBudget","args":["auto"],"ok":true}
+{"fn":"requestsThinkingBudget","args":["x"],"ok":true}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":" minimal"}],"ok":null}
+{"fn":"requestsThinkingBudget","args":[{"$num":"NaN"}],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"Any","tool_choice":{"type":""}}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":{"type":"none"}}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"NONE","tool_choice":"none "}],"ok":null}
+{"fn":"isForcingToolChoice","args":["any"],"ok":true}
+{"fn":"requestsThinkingBudget","args":[" minimal"],"ok":false}
+{"fn":"isForcingToolChoice","args":["high"],"ok":false}
+{"fn":"requestsThinkingBudget","args":[1.5],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"none ","tool_choice":"tool"}],"ok":null}
+{"fn":"isForcingToolChoice","args":[{"type":"none"}],"ok":false}
+{"fn":"isForcingToolChoice","args":["auto"],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"NONE"}],"ok":null}
+{"fn":"requestsThinkingBudget","args":["minimal"],"ok":false}
+{"fn":"isForcingToolChoice","args":["medium"],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"low","tool_choice":"\tnone\n"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"requestsThinkingBudget","args":["required"],"ok":true}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":{"type":""},"tool_choice":"none "}],"ok":null}
+{"fn":"isForcingToolChoice","args":[{"$undefined":true}],"ok":false}
+{"fn":"isForcingToolChoice","args":["tool"],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"xhigh","tool_choice":"function"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"","tool_choice":"required"}],"ok":{"param":"tool_choice","message":"Model provider \"gemini-web\" cannot guarantee a forced tool call. Its tool support is prompt-emulated — the model is asked to emit a tool block and may answer with prose instead — so \"tool_choice\" values that require one (\"required\", \"any\", or a named function) cannot be honored. Use \"auto\" to keep best-effort tool calling, or route to a model with native function calling."}}
+{"fn":"isForcingToolChoice","args":[{"$num":"Infinity"}],"ok":false}
+{"fn":"isForcingToolChoice","args":["\tnone\n"],"ok":false}
+{"fn":"isForcingToolChoice","args":["xhigh"],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"max","tool_choice":"REQUIRED"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"isForcingToolChoice","args":[" Required "],"ok":true}
+{"fn":"requestsThinkingBudget","args":[{"$num":"Infinity"}],"ok":false}
+{"fn":"isForcingToolChoice","args":["function"],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"type":"any"}],"ok":true}
+{"fn":"isForcingToolChoice","args":[false],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"any","tool_choice":"medium"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":{"type":"minimal"}}],"ok":null}
+{"fn":"requestsThinkingBudget","args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],"ok":true}
+{"fn":"requestsThinkingBudget","args":["low"],"ok":true}
+{"fn":"isForcingToolChoice","args":["xyz"],"ok":false}
+{"fn":"isForcingToolChoice","args":[[1,2]],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"minimal","tool_choice":"medium"}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":"function"}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"MINIMAL","tool_choice":{"type":"low"}}],"ok":null}
+{"fn":"isForcingToolChoice","args":["NONE"],"ok":false}
+{"fn":"requestsThinkingBudget","args":["tool"],"ok":true}
+{"fn":"requestsThinkingBudget","args":["none"],"ok":false}
+{"fn":"isForcingToolChoice","args":["Any"],"ok":true}
+{"fn":"isForcingToolChoice","args":[{"type":"required"}],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"any","tool_choice":"required"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"isForcingToolChoice","args":["x"],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":{"type":"any"}}],"ok":{"param":"tool_choice","message":"Model provider \"gemini-web\" cannot guarantee a forced tool call. Its tool support is prompt-emulated — the model is asked to emit a tool block and may answer with prose instead — so \"tool_choice\" values that require one (\"required\", \"any\", or a named function) cannot be honored. Use \"auto\" to keep best-effort tool calling, or route to a model with native function calling."}}
+{"fn":"isForcingToolChoice","args":["x"],"ok":false}
+{"fn":"isForcingToolChoice","args":[""],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"$num":"-Infinity"}],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"low"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"requestsThinkingBudget","args":["none"],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"$num":"Infinity"}],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"xhigh","tool_choice":"function"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":" ","tool_choice":""}],"ok":null}
+{"fn":"requestsThinkingBudget","args":[{"type":{}}],"ok":false}
+{"fn":"requestsThinkingBudget","args":["minimal"],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"x","tool_choice":{"type":" "}}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"function","tool_choice":"tool"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"isForcingToolChoice","args":["xyz"],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":{"TYPE":"function"},"tool_choice":"none"}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":"minimal"}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"xhigh","tool_choice":"function"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"isForcingToolChoice","args":["a"],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"none"}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"xhigh","tool_choice":"none"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"requestsThinkingBudget","args":["\tnone\n"],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":{"type":"none"}}],"ok":null}
+{"fn":"requestsThinkingBudget","args":["high"],"ok":true}
+{"fn":"requestsThinkingBudget","args":[{"a":1}],"ok":false}
+{"fn":"requestsThinkingBudget","args":["tool"],"ok":true}
+{"fn":"isForcingToolChoice","args":[{"name":"f"}],"ok":false}
+{"fn":"isForcingToolChoice","args":["tool"],"ok":false}
+{"fn":"requestsThinkingBudget","args":["x"],"ok":true}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":"none"}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"","tool_choice":null}],"ok":null}
+{"fn":"isForcingToolChoice","args":[{"type":"none"}],"ok":false}
+{"fn":"isForcingToolChoice","args":["NONE"],"ok":false}
+{"fn":"requestsThinkingBudget","args":["REQUIRED"],"ok":true}
+{"fn":"isForcingToolChoice","args":["high"],"ok":false}
+{"fn":"isForcingToolChoice","args":["none "],"ok":false}
+{"fn":"isForcingToolChoice","args":["function"],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"type":["function"]}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[" minimal"],"ok":false}
+{"fn":"isForcingToolChoice","args":[true],"ok":false}
+{"fn":"isForcingToolChoice","args":["max"],"ok":false}
+{"fn":"isForcingToolChoice","args":["medium"],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"low","tool_choice":{"type":"medium"}}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"requestsThinkingBudget","args":[" minimal"],"ok":false}
+{"fn":"isForcingToolChoice","args":["NONE"],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"none","tool_choice":"max"}],"ok":null}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"minimal"}],"ok":null}
+{"fn":"requestsThinkingBudget","args":["function"],"ok":true}
+{"fn":"requestsThinkingBudget","args":[null],"ok":false}
+{"fn":"requestsThinkingBudget","args":[" "],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"TYPE":"function"}],"ok":false}
+{"fn":"isForcingToolChoice","args":[[1,2]],"ok":false}
+{"fn":"isForcingToolChoice","args":[{"type":5}],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":{"type":""}}],"ok":null}
+{"fn":"requestsThinkingBudget","args":[{"$num":"Infinity"}],"ok":false}
+{"fn":"isForcingToolChoice","args":["a"],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"tool_choice":"xhigh"}],"ok":null}
+{"fn":"isForcingToolChoice","args":[{"type":5}],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"function","tool_choice":"any"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"requestsThinkingBudget","args":[{"type":"   "}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"type":"required"}],"ok":false}
+{"fn":"requestsThinkingBudget","args":[{"type":"function","name":"f"}],"ok":false}
+{"fn":"requestsThinkingBudget","args":["low"],"ok":true}
+{"fn":"isForcingToolChoice","args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":" ","tool_choice":{}}],"ok":null}
+{"fn":"requestsThinkingBudget","args":["a"],"ok":true}
+{"fn":"requestsThinkingBudget","args":["high"],"ok":true}
+{"fn":"isForcingToolChoice","args":["function"],"ok":false}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"high","tool_choice":"none"}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
+{"fn":"isForcingToolChoice","args":["required"],"ok":true}
+{"fn":"checkGeminiWebUnsupportedControls","args":[{"reasoning_effort":"high","tool_choice":""}],"ok":{"param":"reasoning_effort","message":"Model provider \"gemini-web\" does not support \"reasoning_effort\". It drives the gemini.google.com web UI through a typed prompt and has no thinking-budget control to set, so any effort above \"minimal\" would be silently ignored. Remove \"reasoning_effort\" (or send \"none\"/\"minimal\") or route to a reasoning-capable model."}}
