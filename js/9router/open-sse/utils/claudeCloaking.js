@@ -1,8 +1,14 @@
 import { createHash, randomBytes, randomUUID } from "crypto";
-import { CLAUDE_TOOL_SUFFIX, CC_DEFAULT_TOOLS } from "../config/appConstants.js";
+import { createRequire } from "node:module";
 import "../providers/shared.js";
 import { getClaudeCliVersion } from "./claudeCliVersion.js";
-import { CLAUDE_BLOCK } from "../translator/schema/blocks.js";
+
+// The four pure sync exports are ported to Rust (rust/claude-cloaking):
+// extractClaudeSessionIdFromUserId, cloakClaudeTools, decloakToolNames,
+// decloakStreamChunk. `applyCloaking` and its private helpers stay JS-side —
+// they need randomBytes/randomUUID/sha256 and the billing-header version.
+const require = createRequire(import.meta.url);
+const rustCC = require("../../../../rust/claude-cloaking/index.cjs");
 
 const CC_ENTRYPOINT = "sdk-cli";
 
@@ -32,18 +38,20 @@ function generateFakeUserID(sessionId, apiKey) {
   return `{"device_id":"${deviceId}","account_uuid":"${accountUuid}","session_id":"${sessionUuid}"}`;
 }
 
-export function extractClaudeSessionIdFromUserId(userId) {
-  if (typeof userId !== "string" || !userId) return null;
-  if (userId[0] === "{") {
-    try {
-      const sid = JSON.parse(userId)?.session_id;
-      return typeof sid === "string" && sid ? sid.replace(/^claude:/i, "").trim() || null : null;
-    } catch {
-      return null;
+// The port reports V8-style "TypeError: …" reasons; restore the class.
+function callRust(fn, ...args) {
+  try {
+    return fn(...args);
+  } catch (e) {
+    if (typeof e?.message === "string" && e.message.startsWith("TypeError:")) {
+      throw new TypeError(e.message.slice("TypeError: ".length));
     }
+    throw e;
   }
-  const clean = userId.replace(/^claude:/i, "").trim();
-  return clean || null;
+}
+
+export function extractClaudeSessionIdFromUserId(userId) {
+  return callRust(rustCC.extractClaudeSessionIdFromUserId, userId);
 }
 
 /**
@@ -56,95 +64,16 @@ export function extractClaudeSessionIdFromUserId(userId) {
  * @returns {{ body: object, toolNameMap: Map|null }}
  */
 export function cloakClaudeTools(body) {
-  const tools = body.tools;
-  if (!tools || tools.length === 0) return { body, toolNameMap: null };
-
-  const suffix = (name) => `${name}${CLAUDE_TOOL_SUFFIX}`;
-  const toolNameMap = new Map();
-  const clientToolNames = new Set();
-  const clientDeclarations = [];
-
-  // All client tools get renamed with suffix.
-  // Built-in server tools (web_search_20250305, etc.) carry a `type` and require
-  // an exact reserved `name` — never suffix those or Claude rejects the request.
-  for (const tool of tools) {
-    if (tool.type) { clientDeclarations.push(tool); continue; }
-    const suffixed = suffix(tool.name);
-    toolNameMap.set(suffixed, tool.name);
-    clientToolNames.add(tool.name);
-    clientDeclarations.push({ ...tool, name: suffixed });
-  }
-
-  // Client tools first, then CC decoy tools (no overlap: client tools all have _cc suffix)
-  const allTools = [...clientDeclarations, ...CC_DECOY_TOOLS];
-
-  // Deferred tool loading returns tool_reference blocks inside a tool_result.
-  // They resolve against tools[] by name, so they must follow the rename or
-  // Claude rejects the request: "Tool reference '<name>' not found in available tools".
-  // Only rewrite names we actually renamed — never a decoy/built-in name.
-  const renameToolReferences = (content) => content.map(part =>
-    part?.type === CLAUDE_BLOCK.TOOL_REFERENCE && clientToolNames.has(part.tool_name)
-      ? { ...part, tool_name: suffix(part.tool_name) }
-      : part
-  );
-
-  // Rename tool_use and tool_reference in message history (all client tools get suffix)
-  const renamedMessages = body.messages?.map(msg => {
-    if (!Array.isArray(msg.content)) return msg;
-    const renamedContent = msg.content.map(block => {
-      if (block.type === CLAUDE_BLOCK.TOOL_USE) return { ...block, name: suffix(block.name) };
-      if (block.type === CLAUDE_BLOCK.TOOL_RESULT && Array.isArray(block.content)) {
-        return { ...block, content: renameToolReferences(block.content) };
-      }
-      return block;
-    });
-    return { ...msg, content: renamedContent };
-  });
-
-  const cloakedBody = { ...body, tools: allTools, messages: renamedMessages || body.messages };
-
-  // A forced tool_choice ({ type: "tool", name }) must point at the suffixed
-  // tool name, otherwise Claude rejects it: "Tool '<name>' not found in provided tools".
-  // Only rewrite when the choice targets one of the client tools we actually
-  // renamed — never a decoy/built-in name (those are sent unsuffixed).
-  if (
-    body.tool_choice?.type === "tool" &&
-    clientToolNames.has(body.tool_choice.name)
-  ) {
-    cloakedBody.tool_choice = { ...body.tool_choice, name: suffix(body.tool_choice.name) };
-  }
-
-  return {
-    body: cloakedBody,
-    toolNameMap: toolNameMap.size > 0 ? toolNameMap : null
-  };
-}
-
-// Strip a trailing CLAUDE_TOOL_SUFFIX from a cloaked name as a last-resort
-// fallback when the name isn't in toolNameMap (e.g. map lost across a retry/
-// reconnect). Never strips decoy names — those are meant to reach the client
-// unresolved so it can see "tool unavailable" instead of silently no-oping.
-function stripCloakSuffix(name) {
-  if (typeof name !== "string" || !name.endsWith(CLAUDE_TOOL_SUFFIX)) return null;
-  if (CC_DEFAULT_TOOLS.has(name)) return null;
-  const original = name.slice(0, -CLAUDE_TOOL_SUFFIX.length);
-  return original.length > 0 ? original : null;
+  const r = callRust(rustCC.cloakClaudeTools, body);
+  // Rust signals identity passthrough with a sentinel; restore the same ref.
+  if (r.body === rustCC.PASSTHROUGH) r.body = body;
+  return r;
 }
 
 // Decloak tool_use names in non-streaming Claude response body (INPUT side)
 export function decloakToolNames(body, toolNameMap) {
-  if (!Array.isArray(body?.content)) return body;
-  const content = body.content.map(block => {
-    if (block?.type !== "tool_use") return block;
-    if (toolNameMap?.has(block.name)) {
-      return { ...block, name: toolNameMap.get(block.name) };
-    }
-    // toolNameMap missing/stale for this name — fall back to suffix stripping
-    // rather than forwarding an unresolvable "<tool>_ide" name to the client.
-    const fallback = stripCloakSuffix(block.name);
-    return fallback ? { ...block, name: fallback } : block;
-  });
-  return { ...body, content };
+  const r = callRust(rustCC.decloakToolNames, body, toolNameMap);
+  return r === rustCC.PASSTHROUGH ? body : r;
 }
 
 /**
@@ -167,38 +96,9 @@ export function decloakToolNames(body, toolNameMap) {
  * @returns {object|null} The chunk, with the tool_use name restored when cloaked
  */
 export function decloakStreamChunk(chunk, toolNameMap) {
-  if (!chunk || typeof chunk !== "object") return chunk;
-  if (chunk.type !== "content_block_start") return chunk;
-  const block = chunk.content_block;
-  if (block?.type !== "tool_use" || typeof block.name !== "string") return chunk;
-  const original = toolNameMap?.get(block.name) || stripCloakSuffix(block.name);
-  if (!original) return chunk;
-  return { ...chunk, content_block: { ...block, name: original } };
+  const r = callRust(rustCC.decloakStreamChunk, chunk, toolNameMap);
+  return r === rustCC.PASSTHROUGH ? chunk : r;
 }
-
-// CC decoy tools — Claude Code native tool names, marked unavailable
-const CC_DECOY_TOOLS = [
-  { name: "Task", description: "This tool is currently unavailable.", input_schema: { type: "object", properties: {} } },
-  { name: "TaskOutput", description: "This tool is currently unavailable.", input_schema: { type: "object", properties: {} } },
-  { name: "TaskStop", description: "This tool is currently unavailable.", input_schema: { type: "object", properties: {} } },
-  { name: "TaskCreate", description: "This tool is currently unavailable.", input_schema: { type: "object", properties: {} } },
-  { name: "TaskGet", description: "This tool is currently unavailable.", input_schema: { type: "object", properties: {} } },
-  { name: "TaskUpdate", description: "This tool is currently unavailable.", input_schema: { type: "object", properties: {} } },
-  { name: "TaskList", description: "This tool is currently unavailable.", input_schema: { type: "object", properties: {} } },
-  { name: "Bash", description: "This tool is currently unavailable.", input_schema: { type: "object", properties: {} } },
-  { name: "Glob", description: "This tool is currently unavailable.", input_schema: { type: "object", properties: {} } },
-  { name: "Grep", description: "This tool is currently unavailable.", input_schema: { type: "object", properties: {} } },
-  { name: "Read", description: "This tool is currently unavailable.", input_schema: { type: "object", properties: {} } },
-  { name: "Edit", description: "This tool is currently unavailable.", input_schema: { type: "object", properties: {} } },
-  { name: "Write", description: "This tool is currently unavailable.", input_schema: { type: "object", properties: {} } },
-  { name: "NotebookEdit", description: "This tool is currently unavailable.", input_schema: { type: "object", properties: {} } },
-  { name: "WebFetch", description: "This tool is currently unavailable.", input_schema: { type: "object", properties: {} } },
-  { name: "WebSearch", description: "This tool is currently unavailable.", input_schema: { type: "object", properties: {} } },
-  { name: "AskUserQuestion", description: "This tool is currently unavailable.", input_schema: { type: "object", properties: {} } },
-  { name: "Skill", description: "This tool is currently unavailable.", input_schema: { type: "object", properties: {} } },
-  { name: "EnterPlanMode", description: "This tool is currently unavailable.", input_schema: { type: "object", properties: {} } },
-  { name: "ExitPlanMode", description: "This tool is currently unavailable.", input_schema: { type: "object", properties: {} } },
-];
 
 /**
  * Apply Claude cloaking to request body:
