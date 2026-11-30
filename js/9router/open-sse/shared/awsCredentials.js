@@ -1,3 +1,18 @@
+// AWS credential resolution for Bedrock, in two modes.
+//
+// detectCredentialMode + resolveRegion are ported to Rust
+// (rust/aws-credentials, crate awscrendentials-rs). Rust errors propagate —
+// no fallback to the old JS logic.
+//
+// resolveAwsCredentials / clearAwsCredentialCache stay in JS: they are
+// async, cache profile-mode resolutions in a Map, and lazily import
+// @aws-sdk/credential-providers — none of which crosses the JSON wire.
+// They call the Rust-backed detectCredentialMode/resolveRegion below, so
+// the ported logic is what actually runs.
+//
+// The original source is preserved at ./.awsCredentials.orig.js (parity
+// oracle together with rust/aws-credentials/parity-manual.mjs).
+
 import {
   AWS_CREDENTIAL_MODE,
   AWS_CREDENTIAL_PROVIDERS_MODULE,
@@ -5,46 +20,18 @@ import {
   AWS_CREDENTIAL_RESOLVE_TIMEOUT_MS,
   AWS_CREDENTIAL_REFRESH_LEAD_MS,
   AWS_PROFILE_PATTERN,
-  AWS_REGION_PATTERN,
-  BEDROCK,
 } from "../config/awsConstants.js";
+import { createRequire } from "node:module";
 
-/**
- * AWS credential resolution for Bedrock, in two modes.
- *
- * static  — the connection carries the keys: `apiKey` is the AWS secret access key,
- *           `providerSpecificData.accessKeyId` the key id, and `providerSpecificData.sessionToken`
- *           is set when they came from STS. Nothing is refreshable; when temporary keys expire the
- *           user must paste new ones.
- *
- * profile — the connection names a local AWS profile and nothing else. Credentials are resolved
- *           through the AWS SDK, which is what makes `aws sso login --profile X` work: the SDK
- *           reads ~/.aws/config, follows `sso_session`, reads the token from ~/.aws/sso/cache,
- *           calls GetRoleCredentials, and handles source_profile/role chaining. Re-resolving
- *           after expiry gives us refresh for free.
- *
- * The SDK is imported lazily so static-key users never pay for it, and so a missing optional
- * dependency produces an actionable error instead of breaking module load for every provider.
- */
-
-// profile → { promise } while resolving, then { credentials, expiresAt }.
-// Only profile mode is cached: static resolution is pure object reads, and caching it meant a
-// rotated secret was served from cache long after the user fixed it.
-const credentialCache = new Map();
-
-/** Test seam: drop cached credentials between cases. */
-export function clearAwsCredentialCache() {
-  credentialCache.clear();
-}
+const require = createRequire(import.meta.url);
+const rustAwsCredentials = require("../../../../rust/aws-credentials/index.cjs");
 
 /**
  * Which mode a connection is configured for. A named profile wins over stray static keys,
  * because a user who filled in a profile meant to use it.
  */
 export function detectCredentialMode(credentials) {
-  const psd = credentials?.providerSpecificData || {};
-  if (psd.profile) return AWS_CREDENTIAL_MODE.PROFILE;
-  return AWS_CREDENTIAL_MODE.STATIC;
+  return rustAwsCredentials.detectCredentialMode(credentials);
 }
 
 /**
@@ -58,28 +45,17 @@ export function detectCredentialMode(credentials) {
  * request, its body, and the session token are sent to an attacker-chosen origin.
  */
 export function resolveRegion(credentials, env = process.env) {
-  // Tracking the source matters for the error message: a bad AWS_REGION in the operator's shell
-  // otherwise reads as a dashboard problem and sends them looking in the wrong place.
-  const candidates = [
-    [credentials?.providerSpecificData?.region, "providerSpecificData.region"],
-    [env.AWS_REGION, "the AWS_REGION environment variable"],
-    [env.AWS_DEFAULT_REGION, "the AWS_DEFAULT_REGION environment variable"],
-    [BEDROCK.defaultRegion, "the built-in default"],
-  ];
-  const [rawRegion, source] = candidates.find(([value]) => value) || [];
+  return rustAwsCredentials.resolveRegion(credentials, env);
+}
 
-  // Trim first: a region pasted into the dashboard with a trailing space is a typo to absorb,
-  // not a reason to fail every request.
-  const region = typeof rawRegion === "string" ? rawRegion.trim() : rawRegion;
+// profile → { promise } while resolving, then { credentials, expiresAt }.
+// Only profile mode is cached: static resolution is pure object reads, and caching it meant a
+// rotated secret was served from cache long after the user fixed it.
+const credentialCache = new Map();
 
-  if (typeof region !== "string" || !AWS_REGION_PATTERN.test(region)) {
-    throw new Error(
-      `Invalid AWS region ${JSON.stringify(rawRegion)} from ${source}. A region looks like ` +
-        '"us-east-1": lowercase letters, digits and hyphens only. It is used to build the ' +
-        "Bedrock hostname, so anything else is rejected rather than sent to an unintended host.",
-    );
-  }
-  return region;
+/** Test seam: drop cached credentials between cases. */
+export function clearAwsCredentialCache() {
+  credentialCache.clear();
 }
 
 function readStaticCredentials(credentials) {

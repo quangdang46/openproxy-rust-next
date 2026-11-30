@@ -1,0 +1,67 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "open-sse/shared/awsCredentials.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "awscrendentials-rs",
+  "exports": [
+    {
+      "name": "detectCredentialMode",
+      "file": "open-sse/shared/awsCredentials.js",
+      "line": 44,
+      "params": [
+        {
+          "name": "credentials",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "resolveRegion",
+      "file": "open-sse/shared/awsCredentials.js",
+      "line": 60,
+      "params": [
+        {
+          "name": "credentials",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "env",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "clearAwsCredentialCache",
+      "file": "open-sse/shared/awsCredentials.js",
+      "line": 36,
+      "reason": "cache state"
+    },
+    {
+      "name": "resolveAwsCredentials",
+      "file": "open-sse/shared/awsCredentials.js",
+      "line": 235,
+      "reason": "async SDK/cache"
+    }
+  ]
+}
