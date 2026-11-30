@@ -1,0 +1,178 @@
+{"fn":"getRequestedToolNames","args":[[{"type":"function","function":{"name":"get_weather","description":"desc for get_weather","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"search_web","description":"desc for search_web","parameters":{"type":"object","properties":{}}}}]]}
+{"fn":"getRequestedToolNames","args":[[{"type":"function","function":{"name":"get_weather","description":"desc for get_weather","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"get_weather","description":"desc for get_weather","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"","description":"desc for ","parameters":{"type":"object","properties":{}}}}]]}
+{"fn":"getRequestedToolNames","args":[[{"type":"function","function":{"parameters":{}}},{"function":null},null,"x",5]]}
+{"fn":"getRequestedToolNames","args":[[{"function":{"name":"has space","description":"d: with colon\nand newline"}},{"function":{"name":"a`b${c}","description":""}},{"function":{"name":42}},{"function":{"name":"ok","parameters":{"big":{"$bigint":"10"}}}},{"function":{"name":"ok2","parameters":{"$undefined":true}}}]]}
+{"fn":"getRequestedToolNames","args":[[]]}
+{"fn":"getRequestedToolNames","args":[null]}
+{"fn":"getRequestedToolNames","args":["x"]}
+{"fn":"getRequestedToolNames","args":[{}]}
+{"fn":"getRequestedToolNames","args":[5]}
+{"fn":"getRequestedToolNames","args":[[{"function":{"name":"  padded  "}}]]}
+{"fn":"getRequestedToolNames","args":[[{"function":{"name":"MiXeD_Case-9"}}]]}
+{"fn":"resolveRequestedToolName","args":["get_weather",[{"original":"get_weather","normalized":"getweather"},{"original":"search_web","normalized":"searchweb"}]]}
+{"fn":"resolveRequestedToolName","args":["GET_WEATHER",[{"original":"get_weather","normalized":"getweather"},{"original":"search_web","normalized":"searchweb"}]]}
+{"fn":"resolveRequestedToolName","args":["getweather",[{"original":"get_weather","normalized":"getweather"},{"original":"search_web","normalized":"searchweb"}]]}
+{"fn":"resolveRequestedToolName","args":["Get-Weather",[{"original":"get_weather","normalized":"getweather"},{"original":"search_web","normalized":"searchweb"}]]}
+{"fn":"resolveRequestedToolName","args":["get_weatherr",[{"original":"get_weather","normalized":"getweather"},{"original":"search_web","normalized":"searchweb"}]]}
+{"fn":"resolveRequestedToolName","args":["get",[{"original":"get_weather","normalized":"getweather"},{"original":"search_web","normalized":"searchweb"}]]}
+{"fn":"resolveRequestedToolName","args":["weather_get",[{"original":"get_weather","normalized":"getweather"},{"original":"search_web","normalized":"searchweb"}]]}
+{"fn":"resolveRequestedToolName","args":["searchweb",[{"original":"get_weather","normalized":"getweather"},{"original":"search_web","normalized":"searchweb"}]]}
+{"fn":"resolveRequestedToolName","args":["unknown_tool",[{"original":"get_weather","normalized":"getweather"},{"original":"search_web","normalized":"searchweb"}]]}
+{"fn":"resolveRequestedToolName","args":["get_weather",[]]}
+{"fn":"resolveRequestedToolName","args":["anything",null]}
+{"fn":"resolveRequestedToolName","args":[123,[{"original":"get_weather","normalized":"getweather"},{"original":"search_web","normalized":"searchweb"}]]}
+{"fn":"resolveRequestedToolName","args":[null,[{"original":"get_weather","normalized":"getweather"},{"original":"search_web","normalized":"searchweb"}]]}
+{"fn":"resolveRequestedToolName","args":["",[{"original":"get_weather","normalized":"getweather"},{"original":"search_web","normalized":"searchweb"}]]}
+{"fn":"resolveRequestedToolName","args":["a",[{"original":"a","normalized":"a"},{"original":"b","normalized":"ab"}]]}
+{"fn":"resolveRequestedToolName","args":["ab",[{"original":"a","normalized":"a"},{"original":"b","normalized":"ab"}]]}
+{"fn":"parseLooseJsonObject","args":["{\"a\":1}"]}
+{"fn":"parseLooseJsonObject","args":["{\"name\":\"x\",\"arguments\":{\"k\":\"v\"}}"]}
+{"fn":"parseLooseJsonObject","args":["  {\"a\": 1}  "]}
+{"fn":"parseLooseJsonObject","args":["```json\n{\"a\":1}\n```"]}
+{"fn":"parseLooseJsonObject","args":["```\n{\"a\":1}\n```"]}
+{"fn":"parseLooseJsonObject","args":["```javascript\n{\"a\":1}\n```"]}
+{"fn":"parseLooseJsonObject","args":["{'a':1}"]}
+{"fn":"parseLooseJsonObject","args":["{a:1}"]}
+{"fn":"parseLooseJsonObject","args":["{\"a\":True,\"b\":False,\"c\":None}"]}
+{"fn":"parseLooseJsonObject","args":["{\"a\":1,}"]}
+{"fn":"parseLooseJsonObject","args":["[1,2,3]"]}
+{"fn":"parseLooseJsonObject","args":["\"just a string\""]}
+{"fn":"parseLooseJsonObject","args":["42"]}
+{"fn":"parseLooseJsonObject","args":["null"]}
+{"fn":"parseLooseJsonObject","args":["{}"]}
+{"fn":"parseLooseJsonObject","args":[""]}
+{"fn":"parseLooseJsonObject","args":["   "]}
+{"fn":"parseLooseJsonObject","args":["{\"a\":"]}
+{"fn":"parseLooseJsonObject","args":["{\"a\":1} trailing"]}
+{"fn":"parseLooseJsonObject","args":["prefix {\"a\":1}"]}
+{"fn":"parseLooseJsonObject","args":["{\"nested\":{\"x\":[1,{\"y\":2}]}}"]}
+{"fn":"parseLooseJsonObject","args":["{\"unicode\":\"\\u0041\\ud83d\\ude00\"}"]}
+{"fn":"parseLooseJsonObject","args":["not json at all"]}
+{"fn":"parseLooseJsonObject","args":["{\"a\":\"it's\"}"]}
+{"fn":"parseLooseJsonObject","args":["{\"a\":1}\n```"]}
+{"fn":"parseLooseJsonObject","args":["```json {\"a\":1} ```"]}
+{"fn":"parseLooseJsonObject","args":[5]}
+{"fn":"parseLooseJsonObject","args":[null]}
+{"fn":"parseLooseJsonObject","args":[{"$undefined":true}]}
+{"fn":"stripRanges","args":["line0\nline1 TOOL line2\nline3\nline4",[{"start":12,"end":17}]]}
+{"fn":"stripRanges","args":["line0\nline1 TOOL line2\nline3\nline4",[{"start":6,"end":11}]]}
+{"fn":"stripRanges","args":["aaa\nbbb\nccc\nddd",[{"start":4,"end":7}]]}
+{"fn":"stripRanges","args":["aaa\nbbb\nccc\nddd",[{"start":0,"end":3}]]}
+{"fn":"stripRanges","args":["aaa\nbbb\nccc\nddd",[{"start":8,"end":11}]]}
+{"fn":"stripRanges","args":["aaa\nbbb\nccc\nddd",[{"start":4,"end":7},{"start":0,"end":3}]]}
+{"fn":"stripRanges","args":["aaa\nbbb\nccc\nddd",[{"start":4,"end":7},{"start":6,"end":9}]]}
+{"fn":"stripRanges","args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",[{"start":10,"end":20}]]}
+{"fn":"stripRanges","args":["a\n\n\n\nb",[{"start":2,"end":3}]]}
+{"fn":"stripRanges","args":["hello world",[{"start":6,"end":11}]]}
+{"fn":"stripRanges","args":["hello world",[{"start":0,"end":11}]]}
+{"fn":"stripRanges","args":["hello",[]]}
+{"fn":"stripRanges","args":["hello",[{"start":100,"end":200}]]}
+{"fn":"stripRanges","args":["hello",[{"start":-5,"end":2}]]}
+{"fn":"stripRanges","args":["a\rb\rc",[{"start":2,"end":4}]]}
+{"fn":"stripRanges","args":["pre <tool>{}</tool> post",[{"start":4,"end":20}]]}
+{"fn":"stripRanges","args":["one\ntwo\nthree\nfour\nfive",[{"start":4,"end":7},{"start":8,"end":13},{"start":14,"end":18}]]}
+{"fn":"stripRanges","args":[null,[]]}
+{"fn":"stripRanges","args":["text",null]}
+{"fn":"stripRanges","args":["text",[{"start":"a","end":1}]]}
+{"fn":"toArgumentsString","args":[{"$undefined":true}]}
+{"fn":"toArgumentsString","args":["{}"]}
+{"fn":"toArgumentsString","args":["{\"b\":2,\"a\":1}"]}
+{"fn":"toArgumentsString","args":["not json"]}
+{"fn":"toArgumentsString","args":["{\"a\":1} extra"]}
+{"fn":"toArgumentsString","args":[""]}
+{"fn":"toArgumentsString","args":[{"a":1,"b":[1,2]}]}
+{"fn":"toArgumentsString","args":[[1,"x"]]}
+{"fn":"toArgumentsString","args":[42]}
+{"fn":"toArgumentsString","args":[null]}
+{"fn":"toArgumentsString","args":[true]}
+{"fn":"toArgumentsString","args":[{"$bigint":"10"}]}
+{"fn":"toArgumentsString","args":[{"big":{"$bigint":"10"}}]}
+{"fn":"toArgumentsString","args":[{"$date":"2020-01-02T03:04:05.000Z"}]}
+{"fn":"toArgumentsString","args":[{"nested":{"k":"v"}}]}
+{"fn":"toArgumentsString","args":["```json\n{\"x\":1}\n```"]}
+{"fn":"serializeToolsToPrompt","args":[[],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"serializeToolsToPrompt","args":[null,{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"serializeToolsToPrompt","args":["x",{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"serializeToolsToPrompt","args":[[{"type":"function","function":{"name":"get_weather","description":"desc for get_weather","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"search_web","description":"desc for search_web","parameters":{"type":"object","properties":{}}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"serializeToolsToPrompt","args":[[{"type":"function","function":{"name":"get_weather","description":"desc for get_weather","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"get_weather","description":"desc for get_weather","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"","description":"desc for ","parameters":{"type":"object","properties":{}}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"serializeToolsToPrompt","args":[[{"type":"function","function":{"parameters":{}}},{"function":null},null,"x",5],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"serializeToolsToPrompt","args":[[{"function":{"name":"has space","description":"d: with colon\nand newline"}},{"function":{"name":"a`b${c}","description":""}},{"function":{"name":42}},{"function":{"name":"ok","parameters":{"big":{"$bigint":"10"}}}},{"function":{"name":"ok2","parameters":{"$undefined":true}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"serializeToolsToPrompt","args":[[{"function":{"name":"solo"}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"serializeToolsToPrompt","args":[[{"function":{"name":"p","parameters":{"type":"object","properties":{"a":{"type":"string"}}}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"serializeToolsToPrompt","args":[[{"function":{"name":"big","parameters":{"big":{"$bigint":"10"}}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"serializeToolsToPrompt","args":[[{"function":{"name":"multi\nline","description":"d1\nd2"}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"serializeToolsToPrompt","args":[[{"type":"function","function":{"name":"get_weather","description":"desc for get_weather","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"search_web","description":"desc for search_web","parameters":{"type":"object","properties":{}}}}],{"nonce":"n0nce_-.~","now":1}]}
+{"fn":"parseToolCallsFromText","args":["plain answer no tools","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["prefix <tool>{\"name\":\"get_weather\",\"arguments\":{\"city\":\"Hanoi\"}}</tool> suffix","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool>{\"name\":\"get_weather\"}</tool>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool>{\"name\":\"get_weather\",\"arguments\":\"{\\\"a\\\":1}\"}</tool>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool>{\"name\":\"get_weather\",\"arguments\":\"not json\"}</tool>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool>{\"command\":\"search_web\",\"arguments\":{\"q\":\"x\"}}</tool>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool>{\"name\":\"unknown_fn\",\"arguments\":{}}</tool>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool>{\"name\":\"get_weatherr\",\"arguments\":{}}</tool>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool>{\"name\":\"GET_WEATHER\",\"arguments\":{}}</tool>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool>{bad json}</tool>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool>{\"name\":123,\"arguments\":{}}</tool>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool>{}</tool>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool>{\"name\":\"a\"}</tool> mid <tool>{\"name\":\"b\",\"arguments\":{\"x\":1}}</tool>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool_call name=\"ignored\">{\"name\":\"search_web\",\"arguments\":{\"q\":\"rust\"}}</tool_call>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool_call>{\"name\":\"search_web\"}</tool_call>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool_call name=\"x\">{bad}</tool_call>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool>{\"name\":\"get_weather\",\"arguments\":{},\"_nonce\":\"zznonce01\"}</tool>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool>{\"name\":\"get_weather\",\"arguments\":{},\"_nonce\":\"WRONG\"}</tool>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool>{\"name\":\"get_weather\",\"arguments\":{},\"_nonce\":123}</tool>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool>{\"name\":\"get_weather\",\"arguments\":{}}</tool>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["{\"name\":\"get_weather\",\"arguments\":{}}","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["```json\n{\"name\":\"get_weather\",\"arguments\":{}}\n```","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<｜DSML｜invoke name=\"get_weather\">\n<｜DSML｜parameter name=\"city\">Hanoi</｜DSML｜parameter>\n</｜DSML｜invoke>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<|DSML|invoke name=\"search_web\"><|DSML|parameter name=\"q\">rust</|DSML|parameter></|DSML|invoke>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<｜DSML｜calls><｜DSML｜invoke name=\"get_weather\">{\"city\":\"X\"}</｜DSML｜invoke></｜DSML｜calls>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":[null,"call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":[42,"call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":[{},"call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["</tool>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool_call","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["text <TOOL>{\"name\":\"x\"}</TOOL> more","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool>{\"name\":\"a\"}</tool><tool>{\"name\":\"b\"}</tool>","call2",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool>{\"name\":\"a\"}</tool>",{"$undefined":true},[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool>{\"name\":\"a\"}</tool>",null,[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool>{\"name\":\"a\"}</tool>",7,[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool>{\"name\":\"a\"}</tool>","call",null,{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool>{\"name\":\"a\"}</tool>","call","x",{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool>{\"name\":\"a\"}</tool>","call",[{"type":"function","function":{"parameters":{}}},{"function":null},null,"x",5],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool>{\"name\":\"  spaced  \",\"arguments\":{}}</tool>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool>{\"name\":\"a\\u0041\",\"arguments\":{}}</tool>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool>  {\"name\":\"spaced\",\"arguments\":{}}  </tool>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool>{\"name\":\"x\",\"arguments\":{\"nested\":{\"deep\":[1,2,{\"z\":null}]}}}</tool>","seed",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool>{\"name\":\"x\",\"arguments\":{\"_nonce\":\"zznonce01\"}}</tool>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"parseToolCallsFromText","args":["<tool>{\"name\":\"get_weather\",\"arguments\":{},\"_nonce\":\"zznonce01\"}</tool>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"abcdefgh","now":42}]}
+{"fn":"parseToolCallsFromText","args":["<tool>{\"name\":\"get_weather\",\"arguments\":{},\"_nonce\":\"zznonce01\"}</tool>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"othernonce","now":1}]}
+{"fn":"parseToolCallsFromText","args":["<tool>{\"name\":\"get_weather\",\"arguments\":{}}</tool>","call",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"prepareToolMessages","args":[{},[{"role":"system","content":"sys"},{"role":"user","content":"hello"},{"role":"assistant","content":"hi"}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"prepareToolMessages","args":[{"tools":[]},[{"role":"system","content":"sys"},{"role":"user","content":"hello"},{"role":"assistant","content":"hi"}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"prepareToolMessages","args":[{"tools":"x"},[{"role":"system","content":"sys"},{"role":"user","content":"hello"},{"role":"assistant","content":"hi"}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"prepareToolMessages","args":[{"tools":[{"type":"function","function":{"name":"get_weather","description":"desc for get_weather","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"search_web","description":"desc for search_web","parameters":{"type":"object","properties":{}}}}]},[{"role":"system","content":"sys"},{"role":"user","content":"hello"},{"role":"assistant","content":"hi"}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"prepareToolMessages","args":[{"tools":[{"type":"function","function":{"name":"get_weather","description":"desc for get_weather","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"search_web","description":"desc for search_web","parameters":{"type":"object","properties":{}}}}]},[{"role":"user","content":[{"type":"text","text":"part1"}]},{"role":"user","content":"last user"}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"prepareToolMessages","args":[{"tools":[{"type":"function","function":{"name":"get_weather","description":"desc for get_weather","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"search_web","description":"desc for search_web","parameters":{"type":"object","properties":{}}}}]},[{"role":"system","content":"s"},{"role":"assistant","content":"a"}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"prepareToolMessages","args":[{"tools":[{"type":"function","function":{"name":"get_weather","description":"desc for get_weather","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"search_web","description":"desc for search_web","parameters":{"type":"object","properties":{}}}}]},[{"role":"user","content":42},{"role":"user","content":"second"}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"prepareToolMessages","args":[{"tools":[{"type":"function","function":{"parameters":{}}},{"function":null},null,"x",5]},[{"role":"system","content":"sys"},{"role":"user","content":"hello"},{"role":"assistant","content":"hi"}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"prepareToolMessages","args":[{"tools":[{"type":"function","function":{"name":"get_weather","description":"desc for get_weather","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"search_web","description":"desc for search_web","parameters":{"type":"object","properties":{}}}}]},[],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"prepareToolMessages","args":[{"tools":[{"type":"function","function":{"name":"get_weather","description":"desc for get_weather","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"search_web","description":"desc for search_web","parameters":{"type":"object","properties":{}}}}]},"notarray",{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"prepareToolMessages","args":[{"tools":[{"type":"function","function":{"name":"get_weather","description":"desc for get_weather","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"search_web","description":"desc for search_web","parameters":{"type":"object","properties":{}}}}]},null,{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"prepareToolMessages","args":[null,[{"role":"system","content":"sys"},{"role":"user","content":"hello"},{"role":"assistant","content":"hi"}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"prepareToolMessages","args":[{"$undefined":true},[{"role":"system","content":"sys"},{"role":"user","content":"hello"},{"role":"assistant","content":"hi"}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"prepareToolMessages","args":["x",[{"role":"system","content":"sys"},{"role":"user","content":"hello"},{"role":"assistant","content":"hi"}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"prepareToolMessages","args":[{"tools":[{"function":{"name":"has space","description":"d: with colon\nand newline"}},{"function":{"name":"a`b${c}","description":""}},{"function":{"name":42}},{"function":{"name":"ok","parameters":{"big":{"$bigint":"10"}}}},{"function":{"name":"ok2","parameters":{"$undefined":true}}}]},[{"role":"system","content":"sys"},{"role":"user","content":"hello"},{"role":"assistant","content":"hi"}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"prepareToolMessages","args":[{"tools":[{"type":"function","function":{"name":"get_weather","description":"desc for get_weather","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"search_web","description":"desc for search_web","parameters":{"type":"object","properties":{}}}}]},[{"role":"user"},{"role":"user","content":null}],{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"prepareToolMessages","args":[{"tools":[{"type":"function","function":{"name":"get_weather","description":"desc for get_weather","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"search_web","description":"desc for search_web","parameters":{"type":"object","properties":{}}}}]},[{"role":"system","content":"sys"},{"role":"user","content":"hello"},{"role":"assistant","content":"hi"}],{"nonce":"abcdefgh","now":42}]}
+{"fn":"buildToolAwareResult","args":["plain text",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],"call",{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"buildToolAwareResult","args":["pre <tool>{\"name\":\"get_weather\",\"arguments\":{\"a\":1}}</tool> post",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],"call",{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"buildToolAwareResult","args":["pre <tool>{\"name\":\"get_weather\"}</tool> post",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],"seed-x",{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"buildToolAwareResult","args":["<tool>{bad}</tool> stays",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],"call",{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"buildToolAwareResult","args":["no tags here",null,"call",{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"buildToolAwareResult","args":["<tool>{\"name\":\"a\"}</tool>",null,{"$undefined":true},{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"buildToolAwareResult","args":["<tool>{\"name\":\"a\"}</tool>",[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],null,{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"buildToolAwareResult","args":[42,[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],"call",{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"buildToolAwareResult","args":[null,[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object"}}},{"type":"function","function":{"name":"search_web","parameters":{"type":"object"}}}],"call",{"nonce":"zznonce01","now":1700000000000}]}
+{"fn":"buildToolAwareResult","args":["<tool>{\"name\":\"a\"}</tool>",null,"call",{"nonce":"abcdefgh","now":42}]}
