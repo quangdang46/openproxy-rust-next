@@ -1,0 +1,36 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "open-sse/shared/clineEnvelope.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "clineenvelope-rs",
+  "exports": [
+    {
+      "name": "unwrapClineEnvelope",
+      "file": "open-sse/shared/clineEnvelope.js",
+      "line": 14,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "object",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "provider",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "object",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}
