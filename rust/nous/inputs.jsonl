@@ -1,0 +1,221 @@
+{"fn":"normalizeNousModels","args":[{"$undefined":true}]}
+{"fn":"normalizeNousModels","args":[null]}
+{"fn":"normalizeNousModels","args":[true]}
+{"fn":"normalizeNousModels","args":[5]}
+{"fn":"normalizeNousModels","args":["x"]}
+{"fn":"normalizeNousModels","args":[[]]}
+{"fn":"normalizeNousModels","args":[{}]}
+{"fn":"normalizeNousModels","args":[[{"id":"a/b"}]]}
+{"fn":"normalizeNousModels","args":[[{"$undefined":true},null,true,5,"x",[],{},{"id":"m1"},{"id":"  padded  "},{"id":"   "},{"id":""},{"id":5},{"id":null},{"id":{}},{"id":"m2","name":"Pretty Name","description":"desc"},{"id":"m3","name":""},{"id":"m4","name":0},{"id":"m5","name":false},{"id":"m6","name":42},{"id":"m7","name":{"x":1}},{"id":"m8","name":[1,2]},{"id":"m9","description":""},{"id":"m10","description":0},{"id":"m11","description":"d"},{"id":"m12","context_length":1000},{"id":"m13","context_length":"2000"},{"id":"m14","context_length":" 3000 "},{"id":"m15","context_length":"abc"},{"id":"m16","context_length":0},{"id":"m17","context_length":-5},{"id":"m18","context_length":3.5},{"id":"m19","context_length":null},{"id":"m20","context_length":true},{"id":"m21","context_length":[]},{"id":"m22","context_length":[5]},{"id":"m23","context_length":1e+21},{"id":"m24","context_length":"0x10"},{"id":"m25","context_length":"Infinity"},{"id":"m26","context_length":"1e3"},{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500}},{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500},"context_length":null},{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500},"context_length":0},{"id":"a/b","top_provider":{"max_completion_tokens":"800"}},{"id":"a/b","top_provider":"x"},{"id":"a/b","top_provider":null},{"id":"a/b","top_provider":5},{"id":"a/b","context_length":9007199254740992},{"id":"nousresearch/foo","context_length":100},{"id":"other/bar","context_length":200},{"id":"nousresearch/baz"},{"id":"x","architecture":{"output_modalities":["text"]}},{"id":"y","architecture":{"output_modalities":[]}},{"id":"z","architecture":{"output_modalities":["image"]}},{"id":"w","architecture":{"output_modalities":"text"}},{"id":"v","architecture":null},{"id":"u","architecture":5},{"id":"t","architecture":{"output_modalities":[1,"text",null]}},{"id":"s","architecture":{"output_modalities":["TEXT"]}},{"id":"r","architecture":{"output_modalities":[" text "]}},{"id":"q","name":" spaced ","context_length":10,"description":"d","architecture":{"output_modalities":["text"]}}]]}
+{"fn":"normalizeNousModels","args":[{"data":[{"$undefined":true},null,true,5,"x",[],{},{"id":"m1"},{"id":"  padded  "},{"id":"   "},{"id":""},{"id":5},{"id":null},{"id":{}},{"id":"m2","name":"Pretty Name","description":"desc"},{"id":"m3","name":""},{"id":"m4","name":0},{"id":"m5","name":false},{"id":"m6","name":42},{"id":"m7","name":{"x":1}},{"id":"m8","name":[1,2]},{"id":"m9","description":""},{"id":"m10","description":0},{"id":"m11","description":"d"},{"id":"m12","context_length":1000},{"id":"m13","context_length":"2000"},{"id":"m14","context_length":" 3000 "},{"id":"m15","context_length":"abc"},{"id":"m16","context_length":0},{"id":"m17","context_length":-5},{"id":"m18","context_length":3.5},{"id":"m19","context_length":null},{"id":"m20","context_length":true},{"id":"m21","context_length":[]},{"id":"m22","context_length":[5]},{"id":"m23","context_length":1e+21},{"id":"m24","context_length":"0x10"},{"id":"m25","context_length":"Infinity"},{"id":"m26","context_length":"1e3"},{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500}},{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500},"context_length":null},{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500},"context_length":0},{"id":"a/b","top_provider":{"max_completion_tokens":"800"}},{"id":"a/b","top_provider":"x"},{"id":"a/b","top_provider":null},{"id":"a/b","top_provider":5},{"id":"a/b","context_length":9007199254740992},{"id":"nousresearch/foo","context_length":100},{"id":"other/bar","context_length":200},{"id":"nousresearch/baz"},{"id":"x","architecture":{"output_modalities":["text"]}},{"id":"y","architecture":{"output_modalities":[]}},{"id":"z","architecture":{"output_modalities":["image"]}},{"id":"w","architecture":{"output_modalities":"text"}},{"id":"v","architecture":null},{"id":"u","architecture":5},{"id":"t","architecture":{"output_modalities":[1,"text",null]}},{"id":"s","architecture":{"output_modalities":["TEXT"]}},{"id":"r","architecture":{"output_modalities":[" text "]}},{"id":"q","name":" spaced ","context_length":10,"description":"d","architecture":{"output_modalities":["text"]}}]}]}
+{"fn":"normalizeNousModels","args":[{"models":[{"$undefined":true},null,true,5,"x",[],{},{"id":"m1"},{"id":"  padded  "},{"id":"   "},{"id":""},{"id":5},{"id":null},{"id":{}},{"id":"m2","name":"Pretty Name","description":"desc"},{"id":"m3","name":""},{"id":"m4","name":0},{"id":"m5","name":false},{"id":"m6","name":42},{"id":"m7","name":{"x":1}},{"id":"m8","name":[1,2]},{"id":"m9","description":""},{"id":"m10","description":0},{"id":"m11","description":"d"},{"id":"m12","context_length":1000},{"id":"m13","context_length":"2000"},{"id":"m14","context_length":" 3000 "},{"id":"m15","context_length":"abc"},{"id":"m16","context_length":0},{"id":"m17","context_length":-5},{"id":"m18","context_length":3.5},{"id":"m19","context_length":null},{"id":"m20","context_length":true},{"id":"m21","context_length":[]},{"id":"m22","context_length":[5]},{"id":"m23","context_length":1e+21},{"id":"m24","context_length":"0x10"},{"id":"m25","context_length":"Infinity"},{"id":"m26","context_length":"1e3"},{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500}},{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500},"context_length":null},{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500},"context_length":0},{"id":"a/b","top_provider":{"max_completion_tokens":"800"}},{"id":"a/b","top_provider":"x"},{"id":"a/b","top_provider":null},{"id":"a/b","top_provider":5},{"id":"a/b","context_length":9007199254740992},{"id":"nousresearch/foo","context_length":100},{"id":"other/bar","context_length":200},{"id":"nousresearch/baz"},{"id":"x","architecture":{"output_modalities":["text"]}},{"id":"y","architecture":{"output_modalities":[]}},{"id":"z","architecture":{"output_modalities":["image"]}},{"id":"w","architecture":{"output_modalities":"text"}},{"id":"v","architecture":null},{"id":"u","architecture":5},{"id":"t","architecture":{"output_modalities":[1,"text",null]}},{"id":"s","architecture":{"output_modalities":["TEXT"]}},{"id":"r","architecture":{"output_modalities":[" text "]}},{"id":"q","name":" spaced ","context_length":10,"description":"d","architecture":{"output_modalities":["text"]}}]}]}
+{"fn":"normalizeNousModels","args":[{"results":[{"$undefined":true},null,true,5,"x",[],{},{"id":"m1"},{"id":"  padded  "},{"id":"   "},{"id":""},{"id":5},{"id":null},{"id":{}},{"id":"m2","name":"Pretty Name","description":"desc"},{"id":"m3","name":""},{"id":"m4","name":0},{"id":"m5","name":false},{"id":"m6","name":42},{"id":"m7","name":{"x":1}},{"id":"m8","name":[1,2]},{"id":"m9","description":""},{"id":"m10","description":0},{"id":"m11","description":"d"},{"id":"m12","context_length":1000},{"id":"m13","context_length":"2000"},{"id":"m14","context_length":" 3000 "},{"id":"m15","context_length":"abc"},{"id":"m16","context_length":0},{"id":"m17","context_length":-5},{"id":"m18","context_length":3.5},{"id":"m19","context_length":null},{"id":"m20","context_length":true},{"id":"m21","context_length":[]},{"id":"m22","context_length":[5]},{"id":"m23","context_length":1e+21},{"id":"m24","context_length":"0x10"},{"id":"m25","context_length":"Infinity"},{"id":"m26","context_length":"1e3"},{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500}},{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500},"context_length":null},{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500},"context_length":0},{"id":"a/b","top_provider":{"max_completion_tokens":"800"}},{"id":"a/b","top_provider":"x"},{"id":"a/b","top_provider":null},{"id":"a/b","top_provider":5},{"id":"a/b","context_length":9007199254740992},{"id":"nousresearch/foo","context_length":100},{"id":"other/bar","context_length":200},{"id":"nousresearch/baz"},{"id":"x","architecture":{"output_modalities":["text"]}},{"id":"y","architecture":{"output_modalities":[]}},{"id":"z","architecture":{"output_modalities":["image"]}},{"id":"w","architecture":{"output_modalities":"text"}},{"id":"v","architecture":null},{"id":"u","architecture":5},{"id":"t","architecture":{"output_modalities":[1,"text",null]}},{"id":"s","architecture":{"output_modalities":["TEXT"]}},{"id":"r","architecture":{"output_modalities":[" text "]}},{"id":"q","name":" spaced ","context_length":10,"description":"d","architecture":{"output_modalities":["text"]}}]}]}
+{"fn":"normalizeNousModels","args":[{"data":null,"models":[{"$undefined":true},null,true,5,"x",[],{},{"id":"m1"},{"id":"  padded  "},{"id":"   "},{"id":""},{"id":5},{"id":null},{"id":{}},{"id":"m2","name":"Pretty Name","description":"desc"},{"id":"m3","name":""},{"id":"m4","name":0},{"id":"m5","name":false},{"id":"m6","name":42},{"id":"m7","name":{"x":1}},{"id":"m8","name":[1,2]},{"id":"m9","description":""},{"id":"m10","description":0},{"id":"m11","description":"d"},{"id":"m12","context_length":1000},{"id":"m13","context_length":"2000"},{"id":"m14","context_length":" 3000 "},{"id":"m15","context_length":"abc"},{"id":"m16","context_length":0},{"id":"m17","context_length":-5},{"id":"m18","context_length":3.5},{"id":"m19","context_length":null},{"id":"m20","context_length":true},{"id":"m21","context_length":[]},{"id":"m22","context_length":[5]},{"id":"m23","context_length":1e+21},{"id":"m24","context_length":"0x10"},{"id":"m25","context_length":"Infinity"},{"id":"m26","context_length":"1e3"},{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500}},{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500},"context_length":null},{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500},"context_length":0},{"id":"a/b","top_provider":{"max_completion_tokens":"800"}},{"id":"a/b","top_provider":"x"},{"id":"a/b","top_provider":null},{"id":"a/b","top_provider":5},{"id":"a/b","context_length":9007199254740992},{"id":"nousresearch/foo","context_length":100},{"id":"other/bar","context_length":200},{"id":"nousresearch/baz"},{"id":"x","architecture":{"output_modalities":["text"]}},{"id":"y","architecture":{"output_modalities":[]}},{"id":"z","architecture":{"output_modalities":["image"]}},{"id":"w","architecture":{"output_modalities":"text"}},{"id":"v","architecture":null},{"id":"u","architecture":5},{"id":"t","architecture":{"output_modalities":[1,"text",null]}},{"id":"s","architecture":{"output_modalities":["TEXT"]}},{"id":"r","architecture":{"output_modalities":[" text "]}},{"id":"q","name":" spaced ","context_length":10,"description":"d","architecture":{"output_modalities":["text"]}}]}]}
+{"fn":"normalizeNousModels","args":[{"data":0,"models":[{"$undefined":true},null,true,5,"x",[],{},{"id":"m1"},{"id":"  padded  "},{"id":"   "},{"id":""},{"id":5},{"id":null},{"id":{}},{"id":"m2","name":"Pretty Name","description":"desc"},{"id":"m3","name":""},{"id":"m4","name":0},{"id":"m5","name":false},{"id":"m6","name":42},{"id":"m7","name":{"x":1}},{"id":"m8","name":[1,2]},{"id":"m9","description":""},{"id":"m10","description":0},{"id":"m11","description":"d"},{"id":"m12","context_length":1000},{"id":"m13","context_length":"2000"},{"id":"m14","context_length":" 3000 "},{"id":"m15","context_length":"abc"},{"id":"m16","context_length":0},{"id":"m17","context_length":-5},{"id":"m18","context_length":3.5},{"id":"m19","context_length":null},{"id":"m20","context_length":true},{"id":"m21","context_length":[]},{"id":"m22","context_length":[5]},{"id":"m23","context_length":1e+21},{"id":"m24","context_length":"0x10"},{"id":"m25","context_length":"Infinity"},{"id":"m26","context_length":"1e3"},{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500}},{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500},"context_length":null},{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500},"context_length":0},{"id":"a/b","top_provider":{"max_completion_tokens":"800"}},{"id":"a/b","top_provider":"x"},{"id":"a/b","top_provider":null},{"id":"a/b","top_provider":5},{"id":"a/b","context_length":9007199254740992},{"id":"nousresearch/foo","context_length":100},{"id":"other/bar","context_length":200},{"id":"nousresearch/baz"},{"id":"x","architecture":{"output_modalities":["text"]}},{"id":"y","architecture":{"output_modalities":[]}},{"id":"z","architecture":{"output_modalities":["image"]}},{"id":"w","architecture":{"output_modalities":"text"}},{"id":"v","architecture":null},{"id":"u","architecture":5},{"id":"t","architecture":{"output_modalities":[1,"text",null]}},{"id":"s","architecture":{"output_modalities":["TEXT"]}},{"id":"r","architecture":{"output_modalities":[" text "]}},{"id":"q","name":" spaced ","context_length":10,"description":"d","architecture":{"output_modalities":["text"]}}]}]}
+{"fn":"normalizeNousModels","args":[{"data":"","results":[{"$undefined":true},null,true,5,"x",[],{},{"id":"m1"},{"id":"  padded  "},{"id":"   "},{"id":""},{"id":5},{"id":null},{"id":{}},{"id":"m2","name":"Pretty Name","description":"desc"},{"id":"m3","name":""},{"id":"m4","name":0},{"id":"m5","name":false},{"id":"m6","name":42},{"id":"m7","name":{"x":1}},{"id":"m8","name":[1,2]},{"id":"m9","description":""},{"id":"m10","description":0},{"id":"m11","description":"d"},{"id":"m12","context_length":1000},{"id":"m13","context_length":"2000"},{"id":"m14","context_length":" 3000 "},{"id":"m15","context_length":"abc"},{"id":"m16","context_length":0},{"id":"m17","context_length":-5},{"id":"m18","context_length":3.5},{"id":"m19","context_length":null},{"id":"m20","context_length":true},{"id":"m21","context_length":[]},{"id":"m22","context_length":[5]},{"id":"m23","context_length":1e+21},{"id":"m24","context_length":"0x10"},{"id":"m25","context_length":"Infinity"},{"id":"m26","context_length":"1e3"},{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500}},{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500},"context_length":null},{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500},"context_length":0},{"id":"a/b","top_provider":{"max_completion_tokens":"800"}},{"id":"a/b","top_provider":"x"},{"id":"a/b","top_provider":null},{"id":"a/b","top_provider":5},{"id":"a/b","context_length":9007199254740992},{"id":"nousresearch/foo","context_length":100},{"id":"other/bar","context_length":200},{"id":"nousresearch/baz"},{"id":"x","architecture":{"output_modalities":["text"]}},{"id":"y","architecture":{"output_modalities":[]}},{"id":"z","architecture":{"output_modalities":["image"]}},{"id":"w","architecture":{"output_modalities":"text"}},{"id":"v","architecture":null},{"id":"u","architecture":5},{"id":"t","architecture":{"output_modalities":[1,"text",null]}},{"id":"s","architecture":{"output_modalities":["TEXT"]}},{"id":"r","architecture":{"output_modalities":[" text "]}},{"id":"q","name":" spaced ","context_length":10,"description":"d","architecture":{"output_modalities":["text"]}}]}]}
+{"fn":"normalizeNousModels","args":[{"data":"x"}]}
+{"fn":"normalizeNousModels","args":[{"data":{"models":[{"$undefined":true},null,true,5,"x",[],{},{"id":"m1"},{"id":"  padded  "},{"id":"   "},{"id":""},{"id":5},{"id":null},{"id":{}},{"id":"m2","name":"Pretty Name","description":"desc"},{"id":"m3","name":""},{"id":"m4","name":0},{"id":"m5","name":false},{"id":"m6","name":42},{"id":"m7","name":{"x":1}},{"id":"m8","name":[1,2]},{"id":"m9","description":""},{"id":"m10","description":0},{"id":"m11","description":"d"},{"id":"m12","context_length":1000},{"id":"m13","context_length":"2000"},{"id":"m14","context_length":" 3000 "},{"id":"m15","context_length":"abc"},{"id":"m16","context_length":0},{"id":"m17","context_length":-5},{"id":"m18","context_length":3.5},{"id":"m19","context_length":null},{"id":"m20","context_length":true},{"id":"m21","context_length":[]},{"id":"m22","context_length":[5]},{"id":"m23","context_length":1e+21},{"id":"m24","context_length":"0x10"},{"id":"m25","context_length":"Infinity"},{"id":"m26","context_length":"1e3"},{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500}},{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500},"context_length":null},{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500},"context_length":0},{"id":"a/b","top_provider":{"max_completion_tokens":"800"}},{"id":"a/b","top_provider":"x"},{"id":"a/b","top_provider":null},{"id":"a/b","top_provider":5},{"id":"a/b","context_length":9007199254740992},{"id":"nousresearch/foo","context_length":100},{"id":"other/bar","context_length":200},{"id":"nousresearch/baz"},{"id":"x","architecture":{"output_modalities":["text"]}},{"id":"y","architecture":{"output_modalities":[]}},{"id":"z","architecture":{"output_modalities":["image"]}},{"id":"w","architecture":{"output_modalities":"text"}},{"id":"v","architecture":null},{"id":"u","architecture":5},{"id":"t","architecture":{"output_modalities":[1,"text",null]}},{"id":"s","architecture":{"output_modalities":["TEXT"]}},{"id":"r","architecture":{"output_modalities":[" text "]}},{"id":"q","name":" spaced ","context_length":10,"description":"d","architecture":{"output_modalities":["text"]}}]}}]}
+{"fn":"normalizeNousModels","args":[{"data":[{"$undefined":true},null,true,5,"x",[],{},{"id":"m1"},{"id":"  padded  "},{"id":"   "},{"id":""},{"id":5},{"id":null},{"id":{}},{"id":"m2","name":"Pretty Name","description":"desc"},{"id":"m3","name":""},{"id":"m4","name":0},{"id":"m5","name":false},{"id":"m6","name":42},{"id":"m7","name":{"x":1}},{"id":"m8","name":[1,2]},{"id":"m9","description":""},{"id":"m10","description":0},{"id":"m11","description":"d"},{"id":"m12","context_length":1000},{"id":"m13","context_length":"2000"},{"id":"m14","context_length":" 3000 "},{"id":"m15","context_length":"abc"},{"id":"m16","context_length":0},{"id":"m17","context_length":-5},{"id":"m18","context_length":3.5},{"id":"m19","context_length":null},{"id":"m20","context_length":true},{"id":"m21","context_length":[]},{"id":"m22","context_length":[5]},{"id":"m23","context_length":1e+21},{"id":"m24","context_length":"0x10"},{"id":"m25","context_length":"Infinity"},{"id":"m26","context_length":"1e3"},{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500}},{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500},"context_length":null},{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500},"context_length":0},{"id":"a/b","top_provider":{"max_completion_tokens":"800"}},{"id":"a/b","top_provider":"x"},{"id":"a/b","top_provider":null},{"id":"a/b","top_provider":5},{"id":"a/b","context_length":9007199254740992},{"id":"nousresearch/foo","context_length":100},{"id":"other/bar","context_length":200},{"id":"nousresearch/baz"},{"id":"x","architecture":{"output_modalities":["text"]}},{"id":"y","architecture":{"output_modalities":[]}},{"id":"z","architecture":{"output_modalities":["image"]}},{"id":"w","architecture":{"output_modalities":"text"}},{"id":"v","architecture":null},{"id":"u","architecture":5},{"id":"t","architecture":{"output_modalities":[1,"text",null]}},{"id":"s","architecture":{"output_modalities":["TEXT"]}},{"id":"r","architecture":{"output_modalities":[" text "]}},{"id":"q","name":" spaced ","context_length":10,"description":"d","architecture":{"output_modalities":["text"]}}],"models":[]}]}
+{"fn":"normalizeNousModels","args":[{"models":"nope"}]}
+{"fn":"normalizeNousModels","args":[{"results":42}]}
+{"fn":"normalizeNousModels","args":[{"data":[{"id":"a/b"}],"extra":1}]}
+{"fn":"normalizeNousModels","args":[[{"$undefined":true}]]}
+{"fn":"normalizeNousModels","args":[[null]]}
+{"fn":"normalizeNousModels","args":[[true]]}
+{"fn":"normalizeNousModels","args":[[5]]}
+{"fn":"normalizeNousModels","args":[["x"]]}
+{"fn":"normalizeNousModels","args":[[[]]]}
+{"fn":"normalizeNousModels","args":[[{}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"m1"}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"  padded  "}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"   "}]]}
+{"fn":"normalizeNousModels","args":[[{"id":""}]]}
+{"fn":"normalizeNousModels","args":[[{"id":5}]]}
+{"fn":"normalizeNousModels","args":[[{"id":null}]]}
+{"fn":"normalizeNousModels","args":[[{"id":{}}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"m2","name":"Pretty Name","description":"desc"}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"m3","name":""}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"m4","name":0}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"m5","name":false}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"m6","name":42}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"m7","name":{"x":1}}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"m8","name":[1,2]}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"m9","description":""}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"m10","description":0}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"m11","description":"d"}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"m12","context_length":1000}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"m13","context_length":"2000"}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"m14","context_length":" 3000 "}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"m15","context_length":"abc"}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"m16","context_length":0}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"m17","context_length":-5}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"m18","context_length":3.5}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"m19","context_length":null}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"m20","context_length":true}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"m21","context_length":[]}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"m22","context_length":[5]}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"m23","context_length":1e+21}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"m24","context_length":"0x10"}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"m25","context_length":"Infinity"}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"m26","context_length":"1e3"}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500}}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500},"context_length":null}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"a/b","top_provider":{"context_length":4000,"max_completion_tokens":500},"context_length":0}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"a/b","top_provider":{"max_completion_tokens":"800"}}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"a/b","top_provider":"x"}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"a/b","top_provider":null}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"a/b","top_provider":5}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"a/b","context_length":9007199254740992}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"nousresearch/foo","context_length":100}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"other/bar","context_length":200}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"nousresearch/baz"}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"x","architecture":{"output_modalities":["text"]}}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"y","architecture":{"output_modalities":[]}}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"z","architecture":{"output_modalities":["image"]}}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"w","architecture":{"output_modalities":"text"}}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"v","architecture":null}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"u","architecture":5}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"t","architecture":{"output_modalities":[1,"text",null]}}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"s","architecture":{"output_modalities":["TEXT"]}}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"r","architecture":{"output_modalities":[" text "]}}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"q","name":" spaced ","context_length":10,"description":"d","architecture":{"output_modalities":["text"]}}]]}
+{"fn":"normalizeNousModels","args":[[{"$undefined":true},null,{"id":"a/b"},{"id":"  "},{"id":"ok","name":"n"}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"b"},{"id":"a"},{"id":"c"}]]}
+{"fn":"normalizeNousModels","args":[[{"id":"z1"},{"id":"nousresearch/z2"},{"id":"a1"},{"id":"nousresearch/a2"}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"$undefined":true}]]}
+{"fn":"normalizeNousFreeModels","args":[[null]]}
+{"fn":"normalizeNousFreeModels","args":[[true]]}
+{"fn":"normalizeNousFreeModels","args":[[5]]}
+{"fn":"normalizeNousFreeModels","args":[["x"]]}
+{"fn":"normalizeNousFreeModels","args":[[[]]]}
+{"fn":"normalizeNousFreeModels","args":[[{}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"f1","context_length":300000,"pricing":{"prompt":0,"completion":0}}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"f2","context_length":199999,"pricing":{"prompt":0,"completion":0}}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"f3","context_length":200000,"pricing":{"prompt":0,"completion":0}}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"f4","context_length":"250000","pricing":{"prompt":0,"completion":0}}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"f5","context_length":300000,"pricing":{"prompt":"0","completion":"0.0"}}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"f6","context_length":300000,"pricing":{"prompt":false,"completion":""}}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"f7","context_length":300000,"pricing":{"prompt":[],"completion":[0]}}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"f8","context_length":300000,"pricing":{"prompt":null,"completion":0}}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"f9","context_length":300000,"pricing":{"prompt":0,"completion":null}}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"f10","context_length":300000,"pricing":{"prompt":0,"completion":1}}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"f11","context_length":300000,"pricing":{"prompt":1,"completion":0}}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"f12","context_length":300000,"pricing":{"prompt":"x","completion":0}}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"f13","context_length":300000}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"f14","context_length":300000,"pricing":null}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"f15","context_length":300000,"pricing":"x"}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"f16","top_provider":{"context_length":250000},"pricing":{"prompt":0,"completion":0}}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"f17","top_provider":{"max_completion_tokens":500},"pricing":{"prompt":0,"completion":0}}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"f18","context_length":300000,"pricing":{"prompt":0,"completion":0},"architecture":{"output_modalities":["image"]}}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"f19","context_length":300000,"pricing":{"prompt":0,"completion":0},"architecture":{"output_modalities":["text"]}}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"f20","context_length":300000,"pricing":{"prompt":0,"completion":0},"architecture":{"output_modalities":[]}}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"f21","context_length":100000,"top_provider":{"context_length":400000},"pricing":{"prompt":0,"completion":0}}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"f22","context_length":500000,"pricing":{"prompt":0,"completion":0},"name":"Big"}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"nousresearch/f23","context_length":100000,"pricing":{"prompt":0,"completion":0}}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"other/f24","context_length":900000,"pricing":{"prompt":0,"completion":0}}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"f25","context_length":300000,"pricing":{"prompt":{"$num":"-0"},"completion":{"$num":"-0"}}}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"f26","context_length":300000,"pricing":{"prompt":" 0 ","completion":"0e0"}}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"f27","context_length":300000,"pricing":{"prompt":0,"completion":0}}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"f1","context_length":300000,"pricing":{"prompt":0,"completion":0}},{"id":"f2","context_length":199999,"pricing":{"prompt":0,"completion":0}},{"id":"f3","context_length":200000,"pricing":{"prompt":0,"completion":0}},{"id":"f4","context_length":"250000","pricing":{"prompt":0,"completion":0}},{"id":"f5","context_length":300000,"pricing":{"prompt":"0","completion":"0.0"}},{"id":"f6","context_length":300000,"pricing":{"prompt":false,"completion":""}},{"id":"f7","context_length":300000,"pricing":{"prompt":[],"completion":[0]}},{"id":"f8","context_length":300000,"pricing":{"prompt":null,"completion":0}},{"id":"f9","context_length":300000,"pricing":{"prompt":0,"completion":null}},{"id":"f10","context_length":300000,"pricing":{"prompt":0,"completion":1}},{"id":"f11","context_length":300000,"pricing":{"prompt":1,"completion":0}},{"id":"f12","context_length":300000,"pricing":{"prompt":"x","completion":0}},{"id":"f13","context_length":300000},{"id":"f14","context_length":300000,"pricing":null},{"id":"f15","context_length":300000,"pricing":"x"},{"id":"f16","top_provider":{"context_length":250000},"pricing":{"prompt":0,"completion":0}},{"id":"f17","top_provider":{"max_completion_tokens":500},"pricing":{"prompt":0,"completion":0}},{"id":"f18","context_length":300000,"pricing":{"prompt":0,"completion":0},"architecture":{"output_modalities":["image"]}},{"id":"f19","context_length":300000,"pricing":{"prompt":0,"completion":0},"architecture":{"output_modalities":["text"]}},{"id":"f20","context_length":300000,"pricing":{"prompt":0,"completion":0},"architecture":{"output_modalities":[]}},{"id":"f21","context_length":100000,"top_provider":{"context_length":400000},"pricing":{"prompt":0,"completion":0}},{"id":"f22","context_length":500000,"pricing":{"prompt":0,"completion":0},"name":"Big"},{"id":"nousresearch/f23","context_length":100000,"pricing":{"prompt":0,"completion":0}},{"id":"other/f24","context_length":900000,"pricing":{"prompt":0,"completion":0}},{"id":"f25","context_length":300000,"pricing":{"prompt":{"$num":"-0"},"completion":{"$num":"-0"}}},{"id":"f26","context_length":300000,"pricing":{"prompt":" 0 ","completion":"0e0"}},{"id":"f27","context_length":300000,"pricing":{"prompt":0,"completion":0}}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"data":[{"$undefined":true},null,true,5,"x",[],{},{"id":"f1","context_length":300000,"pricing":{"prompt":0,"completion":0}},{"id":"f2","context_length":199999,"pricing":{"prompt":0,"completion":0}},{"id":"f3","context_length":200000,"pricing":{"prompt":0,"completion":0}},{"id":"f4","context_length":"250000","pricing":{"prompt":0,"completion":0}},{"id":"f5","context_length":300000,"pricing":{"prompt":"0","completion":"0.0"}},{"id":"f6","context_length":300000,"pricing":{"prompt":false,"completion":""}},{"id":"f7","context_length":300000,"pricing":{"prompt":[],"completion":[0]}},{"id":"f8","context_length":300000,"pricing":{"prompt":null,"completion":0}},{"id":"f9","context_length":300000,"pricing":{"prompt":0,"completion":null}},{"id":"f10","context_length":300000,"pricing":{"prompt":0,"completion":1}},{"id":"f11","context_length":300000,"pricing":{"prompt":1,"completion":0}},{"id":"f12","context_length":300000,"pricing":{"prompt":"x","completion":0}},{"id":"f13","context_length":300000},{"id":"f14","context_length":300000,"pricing":null},{"id":"f15","context_length":300000,"pricing":"x"},{"id":"f16","top_provider":{"context_length":250000},"pricing":{"prompt":0,"completion":0}},{"id":"f17","top_provider":{"max_completion_tokens":500},"pricing":{"prompt":0,"completion":0}},{"id":"f18","context_length":300000,"pricing":{"prompt":0,"completion":0},"architecture":{"output_modalities":["image"]}},{"id":"f19","context_length":300000,"pricing":{"prompt":0,"completion":0},"architecture":{"output_modalities":["text"]}},{"id":"f20","context_length":300000,"pricing":{"prompt":0,"completion":0},"architecture":{"output_modalities":[]}},{"id":"f21","context_length":100000,"top_provider":{"context_length":400000},"pricing":{"prompt":0,"completion":0}},{"id":"f22","context_length":500000,"pricing":{"prompt":0,"completion":0},"name":"Big"},{"id":"nousresearch/f23","context_length":100000,"pricing":{"prompt":0,"completion":0}},{"id":"other/f24","context_length":900000,"pricing":{"prompt":0,"completion":0}},{"id":"f25","context_length":300000,"pricing":{"prompt":{"$num":"-0"},"completion":{"$num":"-0"}}},{"id":"f26","context_length":300000,"pricing":{"prompt":" 0 ","completion":"0e0"}},{"id":"f27","context_length":300000,"pricing":{"prompt":0,"completion":0}}]}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"a","context_length":300000,"pricing":{"prompt":0,"completion":0}},{"id":"b","context_length":300000,"pricing":{"prompt":0,"completion":0}},{"id":"c","context_length":500000,"pricing":{"prompt":0,"completion":0}}]]}
+{"fn":"normalizeNousFreeModels","args":[[{"id":"d","context_length":400000,"pricing":{"prompt":0,"completion":0}},{"id":"e"},{"id":"f","context_length":200000,"pricing":{"prompt":0,"completion":0}}]]}
+{"fn":"createNousApiKeyProbe","args":[{"$undefined":true}]}
+{"fn":"createNousApiKeyProbe","args":[null]}
+{"fn":"createNousApiKeyProbe","args":[true]}
+{"fn":"createNousApiKeyProbe","args":[false]}
+{"fn":"createNousApiKeyProbe","args":[0]}
+{"fn":"createNousApiKeyProbe","args":[{"$num":"-0"}]}
+{"fn":"createNousApiKeyProbe","args":[5]}
+{"fn":"createNousApiKeyProbe","args":[1e+21]}
+{"fn":"createNousApiKeyProbe","args":[{"$num":"NaN"}]}
+{"fn":"createNousApiKeyProbe","args":[{"$num":"Infinity"}]}
+{"fn":"createNousApiKeyProbe","args":[{"$num":"-Infinity"}]}
+{"fn":"createNousApiKeyProbe","args":[3.14]}
+{"fn":"createNousApiKeyProbe","args":["x"]}
+{"fn":"createNousApiKeyProbe","args":[""]}
+{"fn":"createNousApiKeyProbe","args":["  key  "]}
+{"fn":"createNousApiKeyProbe","args":["héllo"]}
+{"fn":"createNousApiKeyProbe","args":["line\nbreak"]}
+{"fn":"createNousApiKeyProbe","args":[[]]}
+{"fn":"createNousApiKeyProbe","args":[[1,2]]}
+{"fn":"createNousApiKeyProbe","args":[["a"]]}
+{"fn":"createNousApiKeyProbe","args":[[null]]}
+{"fn":"createNousApiKeyProbe","args":[{}]}
+{"fn":"createNousApiKeyProbe","args":[{"a":"b"}]}
+{"fn":"createNousApiKeyProbe","args":[9007199254740992]}
+{"fn":"createNousApiKeyProbe","args":[{"$utf16":[108,111,110,101,55296,115,117,114,114,111,103,97,116,101]}]}
+{"fn":"createNousApiKeyProbe","args":[{"$utf16":[55296]}]}
+{"fn":"createNousApiKeyProbe","args":[{"$utf16":[97,56320,98]}]}
+{"fn":"isNousApiKeyAccepted","args":[{"$undefined":true}]}
+{"fn":"isNousApiKeyAccepted","args":[null]}
+{"fn":"isNousApiKeyAccepted","args":[true]}
+{"fn":"isNousApiKeyAccepted","args":[false]}
+{"fn":"isNousApiKeyAccepted","args":[0]}
+{"fn":"isNousApiKeyAccepted","args":[{"$num":"-0"}]}
+{"fn":"isNousApiKeyAccepted","args":[1]}
+{"fn":"isNousApiKeyAccepted","args":[199]}
+{"fn":"isNousApiKeyAccepted","args":[200]}
+{"fn":"isNousApiKeyAccepted","args":[201]}
+{"fn":"isNousApiKeyAccepted","args":[204]}
+{"fn":"isNousApiKeyAccepted","args":[250]}
+{"fn":"isNousApiKeyAccepted","args":[299]}
+{"fn":"isNousApiKeyAccepted","args":[300]}
+{"fn":"isNousApiKeyAccepted","args":[301]}
+{"fn":"isNousApiKeyAccepted","args":[399]}
+{"fn":"isNousApiKeyAccepted","args":[400]}
+{"fn":"isNousApiKeyAccepted","args":[401]}
+{"fn":"isNousApiKeyAccepted","args":[403]}
+{"fn":"isNousApiKeyAccepted","args":[429]}
+{"fn":"isNousApiKeyAccepted","args":[500]}
+{"fn":"isNousApiKeyAccepted","args":[200.5]}
+{"fn":"isNousApiKeyAccepted","args":[199.9]}
+{"fn":"isNousApiKeyAccepted","args":[299.9]}
+{"fn":"isNousApiKeyAccepted","args":[{"$num":"NaN"}]}
+{"fn":"isNousApiKeyAccepted","args":[{"$num":"Infinity"}]}
+{"fn":"isNousApiKeyAccepted","args":[{"$num":"-Infinity"}]}
+{"fn":"isNousApiKeyAccepted","args":["200"]}
+{"fn":"isNousApiKeyAccepted","args":[" 200 "]}
+{"fn":"isNousApiKeyAccepted","args":["299"]}
+{"fn":"isNousApiKeyAccepted","args":["300"]}
+{"fn":"isNousApiKeyAccepted","args":["x"]}
+{"fn":"isNousApiKeyAccepted","args":[""]}
+{"fn":"isNousApiKeyAccepted","args":["401"]}
+{"fn":"isNousApiKeyAccepted","args":[[]]}
+{"fn":"isNousApiKeyAccepted","args":[[200]]}
+{"fn":"isNousApiKeyAccepted","args":[[200,1]]}
+{"fn":"isNousApiKeyAccepted","args":[[null]]}
+{"fn":"isNousApiKeyAccepted","args":[{}]}
+{"fn":"isNousApiKeyAccepted","args":[{"a":1}]}
+{"fn":"isNousApiKeyAccepted","args":[9007199254740992]}
+{"fn":"isNousApiKeyAccepted","args":["2e2"]}
+{"fn":"isNousApiKeyAccepted","args":["0x12C"]}
+{"fn":"getNousApiKeyValidationError","args":[{"$undefined":true}]}
+{"fn":"getNousApiKeyValidationError","args":[null]}
+{"fn":"getNousApiKeyValidationError","args":[true]}
+{"fn":"getNousApiKeyValidationError","args":[false]}
+{"fn":"getNousApiKeyValidationError","args":[0]}
+{"fn":"getNousApiKeyValidationError","args":[{"$num":"-0"}]}
+{"fn":"getNousApiKeyValidationError","args":[5]}
+{"fn":"getNousApiKeyValidationError","args":[200]}
+{"fn":"getNousApiKeyValidationError","args":[401]}
+{"fn":"getNousApiKeyValidationError","args":[403]}
+{"fn":"getNousApiKeyValidationError","args":[404]}
+{"fn":"getNousApiKeyValidationError","args":[500]}
+{"fn":"getNousApiKeyValidationError","args":[200]}
+{"fn":"getNousApiKeyValidationError","args":[401.5]}
+{"fn":"getNousApiKeyValidationError","args":[{"$num":"NaN"}]}
+{"fn":"getNousApiKeyValidationError","args":[{"$num":"Infinity"}]}
+{"fn":"getNousApiKeyValidationError","args":["401"]}
+{"fn":"getNousApiKeyValidationError","args":["403"]}
+{"fn":"getNousApiKeyValidationError","args":["x"]}
+{"fn":"getNousApiKeyValidationError","args":[""]}
+{"fn":"getNousApiKeyValidationError","args":["200"]}
+{"fn":"getNousApiKeyValidationError","args":[" 401 "]}
+{"fn":"getNousApiKeyValidationError","args":[[]]}
+{"fn":"getNousApiKeyValidationError","args":[[401]]}
+{"fn":"getNousApiKeyValidationError","args":[{}]}
+{"fn":"getNousApiKeyValidationError","args":[{"a":"b"}]}
+{"fn":"getNousApiKeyValidationError","args":[9007199254740992]}
+{"fn":"getNousApiKeyValidationError","args":[1e+21]}
+{"fn":"getNousApiKeyValidationError","args":[{"$utf16":[108,111,110,101,55296,101,114,114]}]}
