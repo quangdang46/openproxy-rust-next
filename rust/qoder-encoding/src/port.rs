@@ -85,21 +85,36 @@ pub fn qoder_encode_body(plaintext: Value) -> Result<String, String> {
     // A JSON value can never be a real Buffer, so the first branch is dead
     // on the wire; Buffer.from accepts arrays of byte values and throws on
     // everything else.
-    let buf: Vec<u8> = match &plaintext {
-        Value::String(s) => s.as_bytes().to_vec(),
-        Value::Array(a) => {
-            let mut out = Vec::with_capacity(a.len());
-            for item in a {
-                // Buffer.from(array) applies ToUint8 to each entry:
-                // ToNumber then truncate toward zero, mod 256; NaN/Infinity → 0.
+    // `Buffer.from(array)` applies ToUint8 to each entry:
+    // ToNumber then truncate toward zero, mod 256; NaN/Infinity → 0.
+    let bytes_of = |items: &[Value]| -> Vec<u8> {
+        items
+            .iter()
+            .map(|item| {
                 let n = js_to_number(item);
-                out.push(if n.is_finite() {
+                if n.is_finite() {
                     n.trunc().rem_euclid(256.0) as u8
                 } else {
                     0
-                });
+                }
+            })
+            .collect()
+    };
+    let buf: Vec<u8> = match &plaintext {
+        Value::String(s) => s.as_bytes().to_vec(),
+        Value::Array(a) => bytes_of(a),
+        // index.cjs encodes Buffer → `{"$buffer":[...]}` and Uint8Array →
+        // `{"$bytes":[...]}`; both are `Buffer.from` byte sources.
+        Value::Object(o) if o.len() == 1 => {
+            match o.get("$buffer").or_else(|| o.get("$bytes")).and_then(Value::as_array) {
+                Some(items) => bytes_of(items),
+                None => {
+                    return Err(
+                        "The first argument must be of type string or an instance of Buffer"
+                            .to_string(),
+                    );
+                }
             }
-            out
         }
         _ => {
             return Err(
