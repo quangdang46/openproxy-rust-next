@@ -1,0 +1,133 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "open-sse/shared/zedAuth.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "zedauth-rs",
+  "exports": [
+    {
+      "name": "encodeZedPrivateKeyVerifier",
+      "file": "open-sse/shared/zedAuth.js",
+      "line": 60,
+      "params": [
+        {
+          "name": "privateKeyPem",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "decodeZedPrivateKeyVerifier",
+      "file": "open-sse/shared/zedAuth.js",
+      "line": 64,
+      "params": [
+        {
+          "name": "verifier",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseZedCallbackPayload",
+      "file": "open-sse/shared/zedAuth.js",
+      "line": 102,
+      "params": [
+        {
+          "name": "input",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "buildZedUserAuthHeader",
+      "file": "open-sse/shared/zedAuth.js",
+      "line": 176,
+      "params": [
+        {
+          "name": "credentials",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "resolveZedOrganizationId",
+      "file": "open-sse/shared/zedAuth.js",
+      "line": 244,
+      "params": [
+        {
+          "name": "credentials",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "userInfo",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "mapZedModel",
+      "file": "open-sse/shared/zedAuth.js",
+      "line": 349,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "decryptZedAccessToken",
+      "file": "open-sse/shared/zedAuth.js",
+      "line": 141,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    }
+  ]
+}
