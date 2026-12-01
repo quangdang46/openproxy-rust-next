@@ -2,127 +2,85 @@ import { register } from "../index.js";
 import { FORMATS } from "../formats.js";
 import { GEMINI_ROLE, OPENAI_FINISH, GEMINI_FINISH } from "../schema/index.js";
 import { extractReasoningText } from "../concerns/reasoning.js";
+import { createRequire } from "node:module";
+import { openaiToAntigravityResponse as origOpenaiToAntigravityResponse } from "./.openai-to-antigravity.orig.js";
 
-// Convert OpenAI SSE chunk to Antigravity SSE format
-// Real Antigravity format:
-//   data: {"response":{"candidates":[{"content":{"role":"model","parts":[...]}, "finishReason":"STOP"}], "usageMetadata":{...}, "modelVersion":"...", "responseId":"..."}}
-// Tool calls: OpenAI sends incremental args across chunks → accumulate and emit ONCE at finish
-export function openaiToAntigravityResponse(chunk, state) {
-  if (!chunk) return null;
+const require = createRequire(import.meta.url);
+const rustAntigravity = require("../../../../../rust/openai-to-antigravity/index.cjs");
 
-  const choice = chunk.choices?.[0];
-  if (!choice) {
-    if (chunk.usage) {
-      state._usage = chunk.usage;
-    }
-    return null;
-  }
-
-  const delta = choice.delta || {};
-  const finishReason = choice.finish_reason;
-
-  // Init state
-  if (!state._toolCallAccum) state._toolCallAccum = {};
-  if (!state._responseId) state._responseId = chunk.id || `resp_${Date.now()}`;
-  if (!state._modelVersion) state._modelVersion = chunk.model || "";
-
-  const parts = [];
-
-  // Thinking/reasoning → thought part (reasoning_content, plus the vendor
-  // aliases `reasoning` / `reasoning_details[]` some lanes — OpenCode Free's
-  // MiMo route — stream instead; same extraction the Claude/Responses
-  // translators use, so an alias-only chunk is not dropped as empty)
-  const reasoningText = extractReasoningText(delta);
-  if (reasoningText) {
-    parts.push({ thought: true, text: reasoningText });
-  }
-
-  // Text content
-  if (delta.content) {
-    parts.push({ text: delta.content });
-  }
-
-  // Accumulate tool calls silently (no emit until finish)
-  if (delta.tool_calls) {
-    for (const tc of delta.tool_calls) {
-      const idx = tc.index ?? 0;
-      if (!state._toolCallAccum[idx]) {
-        state._toolCallAccum[idx] = { id: "", name: "", arguments: "" };
+// Mirrors index.cjs's wDyn encoder: returns false for anything the wire
+// cannot represent. `seen` tracks the current recursion path only, so DAG
+// sharing (same object twice, no cycle) stays wire-safe like wDyn. Map, Set,
+// Date and typed arrays DO cross (as $map/$set/$date/$bytes markers), so
+// their contents are checked recursively.
+const wireSafe = (v, seen = new Set()) => {
+  switch (typeof v) {
+    case "undefined":
+    case "boolean":
+    case "number":
+    case "string":
+      return true;
+    case "object": {
+      if (v === null) return true;
+      if (v instanceof Date) return true;
+      if (ArrayBuffer.isView(v)) return true;
+      if (seen.has(v)) return false;
+      seen.add(v);
+      let ok;
+      if (v instanceof Map) {
+        ok = [...v].every(([k, x]) => wireSafe(k, seen) && wireSafe(x, seen));
+      } else if (v instanceof Set) {
+        ok = [...v].every((x) => wireSafe(x, seen));
+      } else if (Array.isArray(v)) {
+        ok = v.every((x) => wireSafe(x, seen));
+      } else {
+        const p = Object.getPrototypeOf(v);
+        ok =
+          (p === Object.prototype || p === null) &&
+          Object.keys(v).every((k) => wireSafe(v[k], seen));
       }
-      const accum = state._toolCallAccum[idx];
-      if (tc.id) accum.id = tc.id;
-      if (tc.function?.name) accum.name += tc.function.name;
-      if (tc.function?.arguments) accum.arguments += tc.function.arguments;
+      seen.delete(v);
+      return ok;
     }
-    // Skip emit — wait for finish_reason
-    if (parts.length === 0 && !finishReason) return null;
+    default:
+      return false; // bigint, function, symbol
   }
+};
 
-  // On finish, emit accumulated tool calls as complete functionCall parts
-  if (finishReason) {
-    const indices = Object.keys(state._toolCallAccum);
-    for (const idx of indices) {
-      const accum = state._toolCallAccum[idx];
-      let args = {};
-      try { args = JSON.parse(accum.arguments); } catch { /* empty */ }
-      // Restore original tool name if it was prefixed during cloaking
-      const originalName = state.toolNameMap?.get(accum.name) || accum.name;
-      parts.push({
-        functionCall: {
-          name: originalName,
-          args
-        }
-      });
-    }
+// openaiToAntigravityResponse is ported to Rust (rust/openai-to-antigravity,
+// crate openai-to-antigravity). Rust errors propagate — no fallback to the
+// old JS logic. The port uses the staged contract
+// `(chunk, state, { now }) -> { response, state }`: `now` replaces the single
+// `Date.now()` fallback id, and the mutated `state` clone is copied back
+// onto the caller's object (the original mutates in place).
+//
+// `state` as an Array is delegated to the original: JS arrays accept named
+// props (`state._toolCallAccum = …`) that are invisible to JSON and cannot
+// round-trip through the wire.
+export function openaiToAntigravityResponse(chunk, state) {
+  if (
+    !wireSafe(chunk) ||
+    state === undefined ||
+    Array.isArray(state) ||
+    !wireSafe(state)
+  ) {
+    return origOpenaiToAntigravityResponse(chunk, state);
   }
-
-  // Skip empty non-finish chunks
-  if (parts.length === 0 && !finishReason) return null;
-
-  // Ensure at least empty text part on finish with no content
-  if (parts.length === 0 && finishReason) {
-    parts.push({ text: "" });
+  const r = rustAntigravity.openaiToAntigravityResponse(chunk, state, {
+    now: Date.now(),
+  });
+  if (
+    r &&
+    typeof r === "object" &&
+    r.state &&
+    typeof r.state === "object" &&
+    state &&
+    typeof state === "object"
+  ) {
+    for (const k of Object.keys(r.state)) state[k] = r.state[k];
   }
-
-  // Build candidate
-  const candidate = { content: { role: GEMINI_ROLE.MODEL, parts } };
-
-  // Finish reason mapping
-  if (finishReason) {
-    const reasonMap = {
-      [OPENAI_FINISH.STOP]: GEMINI_FINISH.STOP,
-      [OPENAI_FINISH.LENGTH]: GEMINI_FINISH.MAX_TOKENS,
-      [OPENAI_FINISH.TOOL_CALLS]: GEMINI_FINISH.STOP,
-      [OPENAI_FINISH.CONTENT_FILTER]: GEMINI_FINISH.SAFETY
-    };
-    candidate.finishReason = reasonMap[finishReason] || GEMINI_FINISH.STOP;
-  }
-
-  // Build response
-  const response = {
-    candidates: [candidate],
-    modelVersion: state._modelVersion,
-    responseId: state._responseId
-  };
-
-  // Usage metadata
-  const usage = chunk.usage || state._usage;
-  if (usage) {
-    response.usageMetadata = {
-      promptTokenCount: usage.prompt_tokens || 0,
-      candidatesTokenCount: usage.completion_tokens || 0,
-      totalTokenCount: usage.total_tokens || 0
-    };
-    if (usage.completion_tokens_details?.reasoning_tokens) {
-      response.usageMetadata.thoughtsTokenCount = usage.completion_tokens_details.reasoning_tokens;
-    }
-    if (usage.prompt_tokens_details?.cached_tokens) {
-      response.usageMetadata.cachedContentTokenCount = usage.prompt_tokens_details.cached_tokens;
-    }
-  }
-
-  return { response };
+  return r ? r.response : r;
 }
 
-// Register
+// Register translator
 register(FORMATS.OPENAI, FORMATS.ANTIGRAVITY, null, openaiToAntigravityResponse);
