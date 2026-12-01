@@ -1,0 +1,36 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next",
+  "unit": "js/9router/open-sse/translator/formats/maxTokens.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "max-tokens",
+  "exports": [
+    {
+      "name": "adjustMaxTokens",
+      "file": "js/9router/open-sse/translator/formats/maxTokens.js",
+      "line": 12,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "object",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "ceiling",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

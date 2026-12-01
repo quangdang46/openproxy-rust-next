@@ -1,34 +1,59 @@
-import { DEFAULT_MAX_TOKENS, DEFAULT_MIN_TOKENS } from "../../config/runtimeConfig.js";
+// Max-tokens helpers, ported to Rust (rust/max-tokens, crate max-tokens-rs).
+// Rust errors propagate — no fallback to the old JS logic.
+//
+// The binary wire cannot carry values JSON has no shape for — functions,
+// symbols, circular references, or class instances with own behavior
+// (e.g. `{ valueOf() {…} }`). For those rare arguments the call delegates
+// to the preserved original at ./.maxTokens.orig.js (which is also the
+// parity oracle together with rust/max-tokens/parity-manual.mjs); everything
+// else runs in Rust.
+
+import { createRequire } from "node:module";
+import * as origMaxTokens from "./.maxTokens.orig.js";
+
+const require = createRequire(import.meta.url);
+const rustMaxTokens = require("../../../../../rust/max-tokens/index.cjs");
+
+// Mirrors index.cjs's wDyn encoder: returns false for anything the wire
+// cannot represent. `seen` tracks the current recursion path only, so DAG
+// sharing (same object twice, no cycle) stays wire-safe like wDyn.
+const wireSafe = (v, seen = new Set()) => {
+  switch (typeof v) {
+    case "undefined":
+    case "boolean":
+    case "number":
+    case "string":
+      return true;
+    case "object": {
+      if (v === null) return true;
+      if (seen.has(v)) return false;
+      seen.add(v);
+      let ok;
+      if (Array.isArray(v)) {
+        ok = v.every((x) => wireSafe(x, seen));
+      } else {
+        const p = Object.getPrototypeOf(v);
+        ok =
+          (p === Object.prototype || p === null) &&
+          Object.keys(v).every((k) => wireSafe(v[k], seen));
+      }
+      seen.delete(v);
+      return ok;
+    }
+    default:
+      return false; // bigint, function, symbol
+  }
+};
 
 /**
  * Adjust max_tokens based on request context
  * @param {object} body - Request body
  * @param {number} [ceiling=DEFAULT_MAX_TOKENS] - Upper bound for max_tokens.
- *   Callers with model context (e.g. openai-to-claude) pass the model's real
- *   maxOutput so high-output models (Opus 4.8 = 128000) aren't pre-clamped to
- *   the conservative 64000 default before the model-aware step sees them.
  * @returns {number} Adjusted max_tokens
  */
-export function adjustMaxTokens(body, ceiling = DEFAULT_MAX_TOKENS) {
-  let maxTokens = body.max_tokens || DEFAULT_MAX_TOKENS;
-
-  // Auto-increase for tool calling to prevent truncated arguments (min never above max)
-  if (body.tools && Array.isArray(body.tools) && body.tools.length > 0) {
-    if (maxTokens < DEFAULT_MIN_TOKENS) {
-      maxTokens = DEFAULT_MIN_TOKENS;
-    }
+export function adjustMaxTokens(body, ceiling) {
+  if (!wireSafe(body) || (ceiling !== undefined && !wireSafe(ceiling))) {
+    return origMaxTokens.adjustMaxTokens(body, ceiling);
   }
-
-  // Ensure max_tokens > thinking.budget_tokens (Claude API requirement)
-  // Claude API requires strictly greater, so add buffer instead of using the
-  // ceiling which could equal budget_tokens when budget_tokens >= ceiling
-  if (body.thinking?.budget_tokens && maxTokens <= body.thinking.budget_tokens) {
-    maxTokens = body.thinking.budget_tokens + 1024;
-  }
-
-  // Never exceed the ceiling
-  if (maxTokens > ceiling) maxTokens = ceiling;
-
-  return maxTokens;
+  return rustMaxTokens.adjustMaxTokens(body, ceiling);
 }
-
