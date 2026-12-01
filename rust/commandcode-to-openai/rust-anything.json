@@ -1,0 +1,42 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next",
+  "unit": "rust/commandcode-to-openai/oracle.mjs",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "commandcode-to-openai",
+  "exports": [
+    {
+      "name": "commandCodeToOpenAIResponse",
+      "file": "rust/commandcode-to-openai/oracle.mjs",
+      "line": 284,
+      "params": [
+        {
+          "name": "chunk",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "state",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "entropy",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

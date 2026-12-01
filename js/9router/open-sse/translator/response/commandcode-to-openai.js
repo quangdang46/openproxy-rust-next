@@ -1,183 +1,104 @@
-/**
- * CommandCode → OpenAI response translator
- *
- * CommandCode upstream emits NDJSON-style AI SDK v5 stream events:
- *   {"type":"start"} {"type":"start-step", ...}
- *   {"type":"reasoning-start","id":"..."} {"type":"reasoning-delta","text":"..."}
- *   {"type":"text-start","id":"..."}     {"type":"text-delta","text":"..."}
- *   {"type":"tool-input-start","id","toolName"}
- *   {"type":"tool-input-delta","id","delta"}
- *   {"type":"tool-input-end","id"}
- *   {"type":"tool-call","toolCallId","toolName","input"}
- *   {"type":"finish-step","finishReason","usage": {...}, ...}
- *   {"type":"finish",...}
- *
- * Each upstream "event" arrives as one JSON object per line — we receive it as a string chunk
- * already split per line by the upstream SSE/JSON-line reader in 9router.
- */
-import { register } from "../index.js";
-import { FORMATS } from "../formats.js";
 import { ROLE, OPENAI_BLOCK, OPENAI_FINISH } from "../schema/index.js";
 import { buildChunk } from "../concerns/chunk.js";
 import { toOpenAIUsage } from "../concerns/usage.js";
 import { reasoningDelta } from "../concerns/reasoning.js";
 import { fallbackToolCallId } from "../concerns/toolCall.js";
 import { toOpenAIFinish } from "../concerns/finishReason.js";
+import { register } from "../index.js";
+import { FORMATS } from "../formats.js";
+import { createRequire } from "node:module";
+import { commandCodeToOpenAIResponse as origCommandCodeToOpenAIResponse } from "./.commandcode-to-openai.orig.js";
+import { revive } from "../../../../../rust/commandcode-to-openai/revive.mjs";
 
-function ensureState(state, model) {
-  if (!state.responseId) {
-    state.responseId = `chatcmpl-${Date.now()}`;
-    state.created = Math.floor(Date.now() / 1000);
-    state.model = state.model || model || "commandcode";
-    state.chunkIndex = 0;
-    state.toolIndex = 0;
-    state.toolIndexById = new Map();
-    state.openTools = new Set();
-    state.openText = false;
-    state.finishReason = null;
-    state.usage = null;
-  }
-}
+const require = createRequire(import.meta.url);
+const rustCommandCode = require("../../../../../rust/commandcode-to-openai/index.cjs");
 
-function makeChunk(state, delta, finishReason = null) {
-  return buildChunk(
-    { id: state.responseId, created: state.created, model: state.model },
-    delta,
-    finishReason
-  );
-}
-
-const mapFinishReason = (reason) => toOpenAIFinish(reason, "commandcode");
-
-export function commandCodeToOpenAIResponse(chunk, state) {
-  if (!chunk) return null;
-
-  // Already-OpenAI chunk: pass through
-  if (chunk && typeof chunk === "object" && chunk.object === "chat.completion.chunk") {
-    return chunk;
-  }
-
-  // Parse string lines coming out of upstream
-  let event = chunk;
-  if (typeof chunk === "string") {
-    const line = chunk.trim();
-    if (!line) return null;
-    // Tolerate raw "data: {...}" framing if the upstream wrapper inserts it
-    const json = line.startsWith("data:") ? line.slice(5).trim() : line;
-    if (!json || json === "[DONE]") return null;
-    try {
-      event = JSON.parse(json);
-    } catch {
-      return null;
-    }
-  }
-
-  if (!event || typeof event !== "object" || !event.type) return null;
-
-  ensureState(state, event.model);
-  const out = [];
-
-  switch (event.type) {
-    case "text-delta": {
-      const text = event.text || event.delta || "";
-      if (!text) break;
-      const delta = state.chunkIndex === 0 ? { role: ROLE.ASSISTANT, content: text } : { content: text };
-      state.chunkIndex++;
-      state.openText = true;
-      out.push(makeChunk(state, delta));
-      break;
-    }
-    case "reasoning-delta": {
-      const text = event.text || "";
-      if (!text) break;
-      // Map reasoning to OpenAI "reasoning_content" field (used by deepseek-reasoner-style clients).
-      const delta = reasoningDelta(text, state.chunkIndex === 0);
-      state.chunkIndex++;
-      out.push(makeChunk(state, delta));
-      break;
-    }
-    case "tool-input-start": {
-      const id = event.id || event.toolCallId || fallbackToolCallId(state.toolIndex);
-      let idx = state.toolIndexById.get(id);
-      if (idx == null) {
-        idx = state.toolIndex++;
-        state.toolIndexById.set(id, idx);
+// Mirrors index.cjs's wDyn encoder: returns false for anything the wire
+// cannot represent. `seen` tracks the current recursion path only, so DAG
+// sharing stays wire-safe like wDyn. Map, Set, Date and typed arrays DO
+// cross the JSON path (as $map/$set/$date/$bytes markers), so their contents
+// are checked recursively — but NOT the binary wire, which rejects them and
+// falls back to the JSON path inside index.cjs.
+const wireSafe = (v, seen = new Set()) => {
+  switch (typeof v) {
+    case "undefined":
+    case "boolean":
+    case "number":
+    case "string":
+      return true;
+    case "object": {
+      if (v === null) return true;
+      if (v instanceof Date) return true;
+      if (ArrayBuffer.isView(v)) return true;
+      if (seen.has(v)) return false;
+      seen.add(v);
+      let ok;
+      if (v instanceof Map) {
+        ok = [...v].every(([k, x]) => wireSafe(k, seen) && wireSafe(x, seen));
+      } else if (v instanceof Set) {
+        ok = [...v].every((x) => wireSafe(x, seen));
+      } else if (Array.isArray(v)) {
+        ok = v.every((x) => wireSafe(x, seen));
+      } else {
+        const p = Object.getPrototypeOf(v);
+        ok =
+          (p === Object.prototype || p === null) &&
+          Object.keys(v).every((k) => wireSafe(v[k], seen));
       }
-      state.openTools.add(id);
-      const delta = {
-        ...(state.chunkIndex === 0 ? { role: ROLE.ASSISTANT } : {}),
-        tool_calls: [{
-          index: idx,
-          id,
-          type: OPENAI_BLOCK.FUNCTION,
-          function: { name: event.toolName || "", arguments: "" },
-        }],
-      };
-      state.chunkIndex++;
-      out.push(makeChunk(state, delta));
-      break;
+      seen.delete(v);
+      return ok;
     }
-    case "tool-input-delta": {
-      const id = event.id || event.toolCallId;
-      const idx = state.toolIndexById.get(id);
-      if (idx == null) break;
-      const delta = {
-        tool_calls: [{
-          index: idx,
-          function: { arguments: event.delta || event.inputTextDelta || "" },
-        }],
-      };
-      out.push(makeChunk(state, delta));
-      break;
-    }
-    case "tool-call": {
-      // Final consolidated tool call — only emit if we never saw tool-input-* deltas.
-      const id = event.toolCallId;
-      if (state.toolIndexById.has(id)) break;
-      const idx = state.toolIndex++;
-      state.toolIndexById.set(id, idx);
-      const argsStr = typeof event.input === "string" ? event.input : JSON.stringify(event.input ?? {});
-      const delta = {
-        ...(state.chunkIndex === 0 ? { role: ROLE.ASSISTANT } : {}),
-        tool_calls: [{
-          index: idx,
-          id,
-          type: OPENAI_BLOCK.FUNCTION,
-          function: { name: event.toolName || "", arguments: argsStr },
-        }],
-      };
-      state.chunkIndex++;
-      out.push(makeChunk(state, delta));
-      break;
-    }
-    case "finish-step": {
-      state.finishReason = mapFinishReason(event.finishReason);
-      if (event.usage) state.usage = event.usage;
-      break;
-    }
-    case "finish": {
-      const finishReason = state.finishReason || mapFinishReason(event.finishReason || "stop");
-      const finalChunk = makeChunk(state, {}, finishReason);
-      const totalUsage = event.totalUsage || state.usage;
-      const usage = toOpenAIUsage(totalUsage, "commandcode");
-      if (usage) finalChunk.usage = usage;
-      out.push(finalChunk);
-      break;
-    }
-    case "error": {
-      const errVal = event.error ?? event.message ?? "unknown";
-      const errStr = typeof errVal === "string" ? errVal : JSON.stringify(errVal);
-      // Mid-stream error: throw rather than emitting as fake content with finish_reason: "stop"
-      // This ensures the downstream stream handler marks the stream as errored/aborted.
-      throw new Error(`[CommandCode error: ${errStr}]`);
-    }
-    // Silently ignore: start, start-step, reasoning-start, reasoning-end, text-start, text-end,
-    // provider-metadata, message-metadata, etc. They carry no client-visible content.
     default:
-      break;
+      return false; // bigint, function, symbol
   }
+};
 
-  return out.length ? out : null;
+// commandCodeToOpenAIResponse is ported to Rust (rust/commandcode-to-openai).
+// Rust errors propagate — no fallback to the old JS logic. The port uses the
+// staged contract `(chunk, state, { now }) -> { response, state }`:
+// `now` replaces every `Date.now()` (ensureState chatcmpl id + created
+// seconds, fallbackToolCallId timestamp), and the mutated `state` clone is
+// copied back onto the caller's object (the original mutates in place).
+//
+// The result is run through `revive`: on the binary-wire path index.cjs's
+// rDyn decoder has no marker tags, so port-emitted `{"$map": ...}` /
+// `{"$set": ...}` / `{"$undefined": true}` markers (state.toolIndexById,
+// state.openTools, sparse tool_calls indexes) arrive as plain objects and
+// must become real Map/Set/undefined again — the JSON path already revives.
+//
+// `state` as an Array is delegated to the original: JS arrays accept named
+// props (responseId, toolIndexById, …) that are invisible to JSON and cannot
+// round-trip through the wire. Map/Set/Date states take expando props for
+// the same reason.
+export function commandCodeToOpenAIResponse(chunk, state) {
+  if (
+    !wireSafe(chunk) ||
+    state === undefined ||
+    Array.isArray(state) ||
+    state instanceof Map ||
+    state instanceof Set ||
+    state instanceof Date ||
+    !wireSafe(state)
+  ) {
+    return origCommandCodeToOpenAIResponse(chunk, state);
+  }
+  const r = rustCommandCode.commandCodeToOpenAIResponse(chunk, state, {
+    now: Date.now(),
+  });
+  if (r && typeof r === "object") {
+    const rs = revive(r.state);
+    const rr = revive(r.response);
+    if (
+      rs &&
+      typeof rs === "object" &&
+      state &&
+      typeof state === "object"
+    ) {
+      for (const k of Object.keys(rs)) state[k] = rs[k];
+    }
+    return rr;
+  }
+  return r;
 }
 
 register(FORMATS.COMMANDCODE, FORMATS.OPENAI, null, commandCodeToOpenAIResponse);
