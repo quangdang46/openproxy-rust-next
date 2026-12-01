@@ -1,0 +1,912 @@
+use serde_json::{Map, Value};
+use webtools_rs::port as wt;
+
+use serde_json::{Map, Value};
+
+// ============================ JS value helpers ==============================
+
+fn is_undef(v: &Value) -> bool {
+    crate::js::is_undefined(v)
+}
+
+fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
+    let o = v.as_object()?;
+    (o.len() == 1).then(|| o.get(key)).flatten()
+}
+
+fn js_typeof(v: &Value) -> &'static str {
+    match v {
+        Value::Null => "object",
+        Value::Bool(_) => "boolean",
+        Value::Number(_) => "number",
+        Value::String(_) => "string",
+        Value::Array(_) => "object",
+        Value::Object(_) => {
+            if crate::js::string_units(v).is_some() {
+                "string"
+            } else if crate::js::as_number(v).is_some() {
+                "number"
+            } else if marker(v, "$bigint").is_some() {
+                "bigint"
+            } else if is_undef(v) {
+                "undefined"
+            } else {
+                "object"
+            }
+        }
+    }
+}
+
+fn js_truthy(v: &Value) -> bool {
+    if is_undef(v) {
+        return false;
+    }
+    match js_typeof(v) {
+        "undefined" => false,
+        "object" => !v.is_null(),
+        "boolean" => matches!(v, Value::Bool(true)),
+        "number" => crate::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
+        "bigint" => marker(v, "$bigint")
+            .and_then(|b| b.as_str())
+            .is_some_and(|s| s != "0"),
+        "string" => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        _ => false,
+    }
+}
+
+fn is_nullish(v: &Value) -> bool {
+    v.is_null() || is_undef(v)
+}
+
+/// `obj.key` on plain objects only; primitives/arrays read as `undefined`
+/// for every property this module touches (`.function`, `.name`, `.role`, …).
+fn safe_prop<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
+    match v {
+        Value::Object(o) if !is_undef(v) => o.get(key),
+        _ => None,
+    }
+}
+
+/// `v.key` that reproduces the V8 property-access TypeError on nullish
+/// receivers (`null.x` / `undefined.x`); primitives box → `undefined`.
+fn js_prop_read<'a>(v: &'a Value, key: &str) -> Result<Option<&'a Value>, String> {
+    if is_nullish(v) {
+        let kind = if v.is_null() { "null" } else { "undefined" };
+        return Err(format!(
+            "TypeError: Cannot read properties of {kind} (reading '{key}')"
+        ));
+    }
+    Ok(safe_prop(v, key))
+}
+
+/// `toRecord`: `value && typeof value === "object" && !Array.isArray(value)`.
+fn to_record(v: &Value) -> Option<&Map<String, Value>> {
+    if js_truthy(v) && js_typeof(v) == "object" && !matches!(v, Value::Array(_)) {
+        v.as_object()
+    } else {
+        None
+    }
+}
+
+// ------------------------------ strings (UTF-16) ----------------------------
+
+const JS_WS: &[u16] = &[
+    0x20, 0x09, 0x0a, 0x0d, 0x0b, 0x0c, 0xa0, 0x1680, 0x2000, 0x2001, 0x2002, 0x2003, 0x2004,
+    0x2005, 0x2006, 0x2007, 0x2008, 0x2009, 0x200a, 0x2028, 0x2029, 0x202f, 0x205f, 0x3000, 0xfeff,
+];
+
+fn is_js_space(u: u16) -> bool {
+    JS_WS.contains(&u)
+}
+
+fn units(s: &str) -> Vec<u16> {
+    s.encode_utf16().collect()
+}
+
+fn str_of(units: &[u16]) -> String {
+    String::from_utf16_lossy(units)
+}
+
+fn val_of(units: &[u16]) -> Value {
+    crate::js::utf16_string(units)
+}
+
+/// `String(v)` → UTF-16 units.
+fn js_str_units(v: &Value) -> Result<Vec<u16>, String> {
+    match js_typeof(v) {
+        "undefined" => Ok(units("undefined")),
+        "object" => {
+            if v.is_null() {
+                return Ok(units("null"));
+            }
+            if let Some(u) = crate::js::string_units(v) {
+                return Ok(u);
+            }
+            if marker(v, "$date").is_some() {
+                // Date#toString is locale/TZ-bound — cannot cross the wire.
+                return Ok(units("Invalid Date"));
+            }
+            if marker(v, "$map").is_some() {
+                return Ok(units("[object Map]"));
+            }
+            if marker(v, "$set").is_some() {
+                return Ok(units("[object Set]"));
+            }
+            if let Some(b) = marker(v, "$bigint") {
+                return Ok(b.as_str().map(units).unwrap_or_default());
+            }
+            match v {
+                Value::Array(items) => {
+                    // Array#toString = join(","); null/undefined → "".
+                    let mut out: Vec<u16> = Vec::new();
+                    for (i, x) in items.iter().enumerate() {
+                        if i > 0 {
+                            out.push(b',' as u16);
+                        }
+                        if !is_nullish(x) {
+                            out.extend(js_str_units(x)?);
+                        }
+                    }
+                    Ok(out)
+                }
+                _ => Ok(units("[object Object]")),
+            }
+        }
+        "number" => Ok(units(&crate::js::number_to_string(
+            crate::js::as_number(v).unwrap_or(f64::NAN),
+        ))),
+        "boolean" => Ok(units(if matches!(v, Value::Bool(true)) {
+            "true"
+        } else {
+            "false"
+        })),
+        "string" => Ok(crate::js::string_units(v).unwrap_or_default()),
+        "bigint" => Ok(marker(v, "$bigint")
+            .and_then(|b| b.as_str())
+            .map(units)
+            .unwrap_or_default()),
+        _ => Ok(Vec::new()),
+    }
+}
+
+fn js_trim_units(u: &[u16]) -> Vec<u16> {
+    let start = u.iter().position(|c| !is_js_space(*c)).unwrap_or(u.len());
+    let end = u
+        .iter()
+        .rposition(|c| !is_js_space(*c))
+        .map(|i| i + 1)
+        .unwrap_or(start);
+    u[start..end.max(start)].to_vec()
+}
+
+fn find_subslice(hay: &[u16], needle: &[u16], from: usize) -> Option<usize> {
+    if needle.is_empty() {
+        return Some(from.min(hay.len()));
+    }
+    let from = from.min(hay.len());
+    hay[from..]
+        .windows(needle.len())
+        .position(|w| w == needle)
+        .map(|i| i + from)
+}
+
+fn units_eq(a: &[u16], b: &[u16]) -> bool {
+    a == b
+}
+
+fn units_contains(hay: &[u16], needle: &[u16]) -> bool {
+    find_subslice(hay, needle, 0).is_some()
+}
+
+fn units_includes(hay: &[u16], needle: &[u16]) -> bool {
+    units_contains(hay, needle)
+}
+
+fn units_starts_with(u: &[u16], prefix: &[u16]) -> bool {
+    u.len() >= prefix.len() && &u[..prefix.len()] == prefix
+}
+
+fn units_eq_ascii_ci(a: &[u16], b: &str) -> bool {
+    let bu = units(b);
+    a.len() == bu.len()
+        && a.iter()
+            .zip(bu.iter())
+            .all(|(x, y)| ascii_lower_u16(*x) == ascii_lower_u16(*y))
+}
+
+fn ascii_lower_u16(u: u16) -> u16 {
+    if (0x41..=0x5a).contains(&u) {
+        u + 32
+    } else {
+        u
+    }
+}
+
+fn is_ascii_alpha_u16(u: u16) -> bool {
+    (0x41..=0x5a).contains(&u) || (0x61..=0x7a).contains(&u)
+}
+
+fn is_ascii_alnum_u16(u: u16) -> bool {
+    is_ascii_alpha_u16(u) || (0x30..=0x39).contains(&u)
+}
+
+fn match_literal_units_at(u: &[u16], i: usize, lit: &str) -> bool {
+    let lu = units(lit);
+    i + lu.len() <= u.len() && &u[i..i + lu.len()] == lu.as_slice()
+}
+
+fn skip_ws_units(u: &[u16], mut i: usize) -> usize {
+    while i < u.len() && is_js_space(u[i]) {
+        i += 1;
+    }
+    i
+}
+
+// --------------------------- ToNumber / ToInteger ----------------------------
+
+fn js_to_integer(x: f64) -> f64 {
+    // ToIntegerOrInfinity: NaN → 0, ±Infinity kept, else truncate toward 0.
+    if x.is_nan() { 0.0 } else { x.trunc() }
+}
+
+/// `Number(str)` for a JS string's UTF-16 units (trim + decimal/hex/binary/
+/// octal literals + Infinity).
+fn js_str_to_number(u: &[u16]) -> f64 {
+    let t = str_of(&js_trim_units(u));
+    if t.is_empty() {
+        return 0.0;
+    }
+    let lower = t.to_ascii_lowercase();
+    if lower == "infinity" || lower == "+infinity" {
+        return f64::INFINITY;
+    }
+    if lower == "-infinity" {
+        return f64::NEG_INFINITY;
+    }
+    let (neg, rest) = match lower.strip_prefix('-') {
+        Some(r) => (true, r),
+        None => (false, lower.strip_prefix('+').unwrap_or(&lower)),
+    };
+    let parsed = if let Some(hex) = rest.strip_prefix("0x") {
+        u64::from_str_radix(hex, 16).ok().map(|n| n as f64)
+    } else if let Some(bin) = rest.strip_prefix("0b") {
+        u64::from_str_radix(bin, 2).ok().map(|n| n as f64)
+    } else if let Some(oct) = rest.strip_prefix("0o") {
+        u64::from_str_radix(oct, 8).ok().map(|n| n as f64)
+    } else {
+        // JS decimal grammar is a superset Rust accepts except edge forms
+        // like ".5"/"5." which Rust also parses; "1e" style fails → NaN.
+        t.parse::<f64>().ok()
+    };
+    match parsed {
+        Some(n) => {
+            if neg {
+                -n
+            } else {
+                n
+            }
+        }
+        None => f64::NAN,
+    }
+}
+
+/// `new Date(iso).getTime()` for the fixed `toISOString()` shape the wire
+/// marker carries: `YYYY-MM-DDTHH:mm:ss.sssZ`.
+fn iso_to_ms(iso: &str) -> Option<f64> {
+    let b = iso.as_bytes();
+    if b.len() != 24
+        || b[4] != b'-'
+        || b[7] != b'-'
+        || b[10] != b'T'
+        || b[13] != b':'
+        || b[16] != b':'
+        || b[19] != b'.'
+        || b[23] != b'Z'
+    {
+        return None;
+    }
+    let num = |i: usize, n: usize| -> Option<i64> { iso[i..i + n].parse().ok() };
+    let (y, mo, d, h, mi, s, ms) = (
+        num(0, 4)?,
+        num(5, 2)?,
+        num(8, 2)?,
+        num(11, 2)?,
+        num(14, 2)?,
+        num(17, 2)?,
+        num(20, 3)?,
+    );
+    // days-from-civil (Howard Hinnant's algorithm).
+    let y = if mo <= 2 { y - 1 } else { y };
+    let era = if y >= 0 { y } else { y - 399 } / 400;
+    let yoe = y - era * 400;
+    let mp = (mo + 9) % 12;
+    let doy = (153 * mp + 2) / 5 + d - 1;
+    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+    let days = era * 146097 + doe - 719468;
+    Some(((((days * 24 + h) * 60 + mi) * 60 + s) * 1000 + ms) as f64)
+}
+
+/// `ToNumber(v)` for the coercions this module performs.
+fn js_to_number(v: &Value) -> f64 {
+    match js_typeof(v) {
+        "number" => crate::js::as_number(v).unwrap_or(f64::NAN),
+        "string" => js_str_to_number(&crate::js::string_units(v).unwrap_or_default()),
+        "boolean" => {
+            if matches!(v, Value::Bool(true)) {
+                1.0
+            } else {
+                0.0
+            }
+        }
+        "undefined" => f64::NAN,
+        "bigint" => f64::NAN, // JS throws; unreachable in recorded paths
+        "object" => {
+            if v.is_null() {
+                0.0
+            } else if let Some(d) = marker(v, "$date").and_then(|d| d.as_str()) {
+                if d == "Invalid" {
+                    f64::NAN
+                } else {
+                    iso_to_ms(d).unwrap_or(f64::NAN)
+                }
+            } else if let Some(arr) = v.as_array() {
+                // Array#toString → join(",") → Number.
+                let mut parts: Vec<u16> = Vec::new();
+                for (i, x) in arr.iter().enumerate() {
+                    if i > 0 {
+                        parts.push(b',' as u16);
+                    }
+                    if !is_nullish(x) {
+                        parts.extend(js_str_units(x).unwrap_or_default());
+                    }
+                }
+                js_str_to_number(&parts)
+            } else {
+                f64::NAN // "[object Object]" → NaN
+            }
+        }
+        _ => f64::NAN,
+    }
+}
+
+// ------------------------------ JSON (UTF-16) -------------------------------
+
+/// `JSON.parse` over UTF-16 units. Fast path: well-formed UTF-16 → UTF-8 →
+/// serde_json; falls back to a hand-rolled parser that accepts what JS
+/// accepts but serde rejects (`1e999` → Infinity, lone-surrogate escapes).
+fn js_json_parse_units(text: &[u16]) -> Result<Value, ()> {
+    if let Ok(s) = String::from_utf16(text)
+        && let Ok(v) = serde_json::from_str::<Value>(&s)
+    {
+        return Ok(v);
+    }
+    JsonParser::new(text.to_vec()).parse().map_err(|_| ())
+}
+
+struct JsonParser {
+    u: Vec<u16>,
+    i: usize,
+}
+
+impl JsonParser {
+    fn new(u: Vec<u16>) -> Self {
+        Self { u, i: 0 }
+    }
+
+    fn unit(&self) -> Option<u16> {
+        self.u.get(self.i).copied()
+    }
+
+    fn ws(&mut self) {
+        while matches!(self.unit(), Some(0x20 | 0x09 | 0x0a | 0x0d)) {
+            self.i += 1;
+        }
+    }
+
+    fn parse(mut self) -> Result<Value, ()> {
+        self.ws();
+        let v = self.value(0)?;
+        self.ws();
+        if self.i == self.u.len() {
+            Ok(v)
+        } else {
+            Err(())
+        }
+    }
+
+    fn value(&mut self, depth: usize) -> Result<Value, ()> {
+        if depth > 10000 {
+            return Err(());
+        }
+        self.ws();
+        match self.unit().ok_or(())? {
+            0x7b => self.object(depth),
+            0x5b => self.array(depth),
+            0x22 => Ok(val_of(&self.string_units()?)),
+            0x74 => self.lit("true", Value::Bool(true)),
+            0x66 => self.lit("false", Value::Bool(false)),
+            0x6e => self.lit("null", Value::Null),
+            0x2d | 0x30..=0x39 => self.number(),
+            _ => Err(()),
+        }
+    }
+
+    fn lit(&mut self, word: &str, v: Value) -> Result<Value, ()> {
+        let wu = units(word);
+        if self.u.len() >= self.i + wu.len() && self.u[self.i..self.i + wu.len()] == wu[..] {
+            self.i += wu.len();
+            Ok(v)
+        } else {
+            Err(())
+        }
+    }
+
+    fn object(&mut self, depth: usize) -> Result<Value, ()> {
+        self.i += 1;
+        let mut map = Map::new();
+        self.ws();
+        if self.unit() == Some(0x7d) {
+            self.i += 1;
+            return Ok(Value::Object(map));
+        }
+        loop {
+            self.ws();
+            if self.unit() != Some(0x22) {
+                return Err(());
+            }
+            let key_units = self.string_units()?;
+            let key = str_of(&key_units);
+            self.ws();
+            if self.unit() != Some(0x3a) {
+                return Err(());
+            }
+            self.i += 1;
+            let val = self.value(depth + 1)?;
+            map.insert(key, val);
+            self.ws();
+            match self.unit() {
+                Some(0x2c) => self.i += 1,
+                Some(0x7d) => {
+                    self.i += 1;
+                    return Ok(Value::Object(map));
+                }
+                _ => return Err(()),
+            }
+        }
+    }
+
+    fn array(&mut self, depth: usize) -> Result<Value, ()> {
+        self.i += 1;
+        let mut items = Vec::new();
+        self.ws();
+        if self.unit() == Some(0x5d) {
+            self.i += 1;
+            return Ok(Value::Array(items));
+        }
+        loop {
+            items.push(self.value(depth + 1)?);
+            self.ws();
+            match self.unit() {
+                Some(0x2c) => self.i += 1,
+                Some(0x5d) => {
+                    self.i += 1;
+                    return Ok(Value::Array(items));
+                }
+                _ => return Err(()),
+            }
+        }
+    }
+
+    fn string_units(&mut self) -> Result<Vec<u16>, ()> {
+        if self.unit() != Some(0x22) {
+            return Err(());
+        }
+        self.i += 1;
+        let mut out = Vec::new();
+        loop {
+            let c = self.unit().ok_or(())?;
+            self.i += 1;
+            match c {
+                0x22 => return Ok(out),
+                0x5c => {
+                    let e = self.unit().ok_or(())?;
+                    self.i += 1;
+                    match e {
+                        0x22 => out.push(0x22),
+                        0x5c => out.push(0x5c),
+                        0x2f => out.push(0x2f),
+                        0x62 => out.push(0x08),
+                        0x66 => out.push(0x0c),
+                        0x6e => out.push(0x0a),
+                        0x72 => out.push(0x0d),
+                        0x74 => out.push(0x09),
+                        0x75 => {
+                            let h1 = self.hex4()?;
+                            if (0xd800..0xdc00).contains(&h1) {
+                                let save = self.i;
+                                if self.unit() == Some(0x5c) {
+                                    self.i += 1;
+                                    if self.unit() == Some(0x75) {
+                                        self.i += 1;
+                                        let h2 = self.hex4()?;
+                                        if (0xdc00..0xe000).contains(&h2) {
+                                            out.push(h1);
+                                            out.push(h2);
+                                            continue;
+                                        }
+                                    }
+                                }
+                                self.i = save;
+                                out.push(h1);
+                            } else {
+                                out.push(h1);
+                            }
+                        }
+                        _ => return Err(()),
+                    }
+                }
+                c if c < 0x20 => return Err(()),
+                c => out.push(c),
+            }
+        }
+    }
+
+    fn hex4(&mut self) -> Result<u16, ()> {
+        let mut v: u16 = 0;
+        for _ in 0..4 {
+            let c = self.unit().ok_or(())?;
+            self.i += 1;
+            let d = char::from_u32(c as u32)
+                .and_then(|ch| ch.to_digit(16))
+                .ok_or(())?;
+            v = v * 16 + d as u16;
+        }
+        Ok(v)
+    }
+
+    fn number(&mut self) -> Result<Value, ()> {
+        let start = self.i;
+        if self.unit() == Some(0x2d) {
+            self.i += 1;
+        }
+        match self.unit() {
+            Some(0x30) => self.i += 1,
+            Some(0x31..=0x39) => {
+                while matches!(self.unit(), Some(0x30..=0x39)) {
+                    self.i += 1;
+                }
+            }
+            _ => return Err(()),
+        }
+        if self.unit() == Some(0x2e) {
+            self.i += 1;
+            let ds = self.i;
+            while matches!(self.unit(), Some(0x30..=0x39)) {
+                self.i += 1;
+            }
+            if self.i == ds {
+                return Err(());
+            }
+        }
+        if matches!(self.unit(), Some(0x65 | 0x45)) {
+            self.i += 1;
+            if matches!(self.unit(), Some(0x2b | 0x2d)) {
+                self.i += 1;
+            }
+            let ds = self.i;
+            while matches!(self.unit(), Some(0x30..=0x39)) {
+                self.i += 1;
+            }
+            if self.i == ds {
+                return Err(());
+            }
+        }
+        let text = str_of(&self.u[start..self.i]);
+        let n: f64 = text.parse().map_err(|_| ())?;
+        if n.is_finite() {
+            serde_json::Number::from_f64(n).map(Value::Number).ok_or(())
+        } else {
+            Ok(crate::js::number(n))
+        }
+    }
+}
+
+// ------------------------------ JSON.stringify ------------------------------
+
+fn is_array_index_key(k: &str) -> Option<u32> {
+    // Canonical array index: ToString(ToUint32(k)) === k && k !== "4294967295".
+    if k.is_empty() || !k.bytes().all(|b| b.is_ascii_digit()) {
+        return None;
+    }
+    if k.len() > 1 && k.starts_with('0') {
+        return None;
+    }
+    let n: u64 = k.parse().ok()?;
+    if n >= u32::MAX as u64 {
+        return None;
+    }
+    if n.to_string() == k {
+        Some(n as u32)
+    } else {
+        None
+    }
+}
+
+fn js_json_write(v: &Value, out: &mut String) -> Result<(), String> {
+    match js_typeof(v) {
+        "undefined" => Err("__undefined__".into()),
+        "object" => {
+            if v.is_null() {
+                out.push_str("null");
+                return Ok(());
+            }
+            if let Some(u) = crate::js::string_units(v) {
+                js_json_escape_into(out, &u);
+                return Ok(());
+            }
+            if let Some(n) = crate::js::as_number(v) {
+                if n.is_finite() {
+                    out.push_str(&crate::js::number_to_string(n));
+                } else {
+                    out.push_str("null");
+                }
+                return Ok(());
+            }
+            if marker(v, "$bigint").is_some() {
+                return Err("TypeError: Do not know how to serialize a BigInt".into());
+            }
+            if marker(v, "$date").is_some() {
+                let s = marker(v, "$date").and_then(|d| d.as_str()).unwrap_or("");
+                if s == "Invalid" || s.is_empty() {
+                    out.push_str("null");
+                } else {
+                    js_json_write(&Value::String(s.to_string()), out)?;
+                }
+                return Ok(());
+            }
+            if marker(v, "$map").is_some() || marker(v, "$set").is_some() {
+                out.push_str("{}");
+                return Ok(());
+            }
+            // Uint8Array → {"0":b,...}; Buffer → Buffer#toJSON shape.
+            if let Some(bytes) = marker(v, "$bytes").and_then(|m| m.as_array()) {
+                out.push('{');
+                for (i, b) in bytes.iter().enumerate() {
+                    if i > 0 {
+                        out.push(',');
+                    }
+                    out.push_str(&format!("\"{i}\":"));
+                    out.push_str(&crate::js::number_to_string(b.as_f64().unwrap_or(f64::NAN)));
+                }
+                out.push('}');
+                return Ok(());
+            }
+            if let Some(bytes) = marker(v, "$buffer").and_then(|m| m.as_array()) {
+                out.push_str("{\"type\":\"Buffer\",\"data\":[");
+                for (i, b) in bytes.iter().enumerate() {
+                    if i > 0 {
+                        out.push(',');
+                    }
+                    out.push_str(&crate::js::number_to_string(b.as_f64().unwrap_or(f64::NAN)));
+                }
+                out.push_str("]}");
+                return Ok(());
+            }
+            match v {
+                Value::Array(items) => {
+                    out.push('[');
+                    for (i, x) in items.iter().enumerate() {
+                        if i > 0 {
+                            out.push(',');
+                        }
+                        match js_json_write(x, out) {
+                            Ok(()) => {}
+                            Err(e) if e == "__undefined__" => out.push_str("null"),
+                            Err(e) => return Err(e),
+                        }
+                    }
+                    out.push(']');
+                    Ok(())
+                }
+                Value::Object(o) => {
+                    // JS own-key order: canonical array indices ascending,
+                    // then remaining string keys in insertion order.
+                    let mut idx: Vec<(&String, &Value)> = Vec::new();
+                    let mut rest: Vec<(&String, &Value)> = Vec::new();
+                    for (k, x) in o.iter() {
+                        if is_undef(x) {
+                            continue;
+                        }
+                        if is_array_index_key(k).is_some() {
+                            idx.push((k, x));
+                        } else {
+                            rest.push((k, x));
+                        }
+                    }
+                    idx.sort_by_key(|(k, _)| is_array_index_key(k).unwrap());
+                    out.push('{');
+                    let mut first = true;
+                    for (k, x) in idx.into_iter().chain(rest) {
+                        if !first {
+                            out.push(',');
+                        }
+                        first = false;
+                        js_json_escape_into(out, &units(k));
+                        out.push(':');
+                        js_json_write(x, out)?;
+                    }
+                    out.push('}');
+                    Ok(())
+                }
+                _ => unreachable!("js_typeof object covers all remaining values"),
+            }
+        }
+        "number" => {
+            let n = crate::js::as_number(v).unwrap_or(f64::NAN);
+            if n.is_finite() {
+                out.push_str(&crate::js::number_to_string(n));
+            } else {
+                out.push_str("null");
+            }
+            Ok(())
+        }
+        "boolean" => {
+            out.push_str(if matches!(v, Value::Bool(true)) {
+                "true"
+            } else {
+                "false"
+            });
+            Ok(())
+        }
+        "string" => {
+            js_json_escape_into(out, &crate::js::string_units(v).unwrap_or_default());
+            Ok(())
+        }
+        "bigint" => Err("TypeError: Do not know how to serialize a BigInt".into()),
+        _ => Ok(()),
+    }
+}
+
+fn js_json_stringify(v: &Value) -> Result<String, String> {
+    let mut out = String::new();
+    js_json_write(v, &mut out)?;
+    Ok(out)
+}
+
+fn js_json_escape_into(out: &mut String, units: &[u16]) {
+    out.push('"');
+    let mut i = 0;
+    while i < units.len() {
+        let u = units[i];
+        match u {
+            0x22 => out.push_str("\\\""),
+            0x5c => out.push_str("\\\\"),
+            0x08 => out.push_str("\\b"),
+            0x0c => out.push_str("\\f"),
+            0x0a => out.push_str("\\n"),
+            0x0d => out.push_str("\\r"),
+            0x09 => out.push_str("\\t"),
+            0x00..=0x1f => out.push_str(&format!("\\u{:04x}", u)),
+            0xd800..=0xdbff => {
+                if i + 1 < units.len() && (0xdc00..=0xdfff).contains(&units[i + 1]) {
+                    let cp =
+                        0x10000 + (((u as u32) - 0xd800) << 10) + (units[i + 1] as u32 - 0xdc00);
+                    if let Some(c) = char::from_u32(cp) {
+                        out.push(c);
+                    }
+                    i += 1;
+                } else {
+                    out.push_str(&format!("\\u{:04x}", u));
+                }
+            }
+            0xdc00..=0xdfff => out.push_str(&format!("\\u{:04x}", u)),
+            _ => {
+                if let Some(c) = char::from_u32(u as u32) {
+                    out.push(c);
+                }
+            }
+        }
+        i += 1;
+    }
+    out.push('"');
+}
+
+// ------------------------- loose JSON normalization -------------------------
+
+fn js_strict_eq(a: &Value, b: &Value) -> bool {
+    match (js_typeof(a), js_typeof(b)) {
+        ("string", "string") => {
+            crate::js::string_units(a).unwrap_or_default()
+                == crate::js::string_units(b).unwrap_or_default()
+        }
+        ("number", "number") => crate::js::as_number(a) == crate::js::as_number(b),
+        ("boolean", "boolean") => matches!((a, b), (Value::Bool(x), Value::Bool(y)) if x == y),
+        ("undefined", "undefined") => true,
+        ("object", "object") => a.is_null() && b.is_null(),
+        ("bigint", "bigint") => {
+            marker(a, "$bigint").and_then(|v| v.as_str())
+                == marker(b, "$bigint").and_then(|v| v.as_str())
+        }
+        _ => false,
+    }
+}
+
+/// `scoreToolName(emitted, requested)`.
+
+fn js_length(v: &Value) -> Value {
+    match v {
+        Value::Array(a) => crate::js::number(a.len() as f64),
+        _ => {
+            if let Some(u) = crate::js::string_units(v) {
+                return crate::js::number(u.len() as f64);
+            }
+            if let Value::Object(o) = v {
+                // Typed arrays/Buffer report element count as `.length`.
+                for key in ["$bytes", "$buffer"] {
+                    if let Some(n) = marker(v, key).and_then(|m| m.as_array()).map(|a| a.len()) {
+                        return crate::js::number(n as f64);
+                    }
+                }
+                return o
+                    .get("length")
+                    .cloned()
+                    .unwrap_or_else(crate::js::undefined);
+            }
+            crate::js::undefined()
+        }
+    }
+}
+
+/// `for (const x of v)` — arrays, strings (code points), $set/$map/$bytes/
+/// $buffer markers iterate like their JS counterparts.
+fn js_for_of(v: &Value, ctx: &str) -> Result<Vec<Value>, String> {
+    match v {
+        Value::Array(a) => Ok(a.clone()),
+        Value::String(_) | Value::Object(_) if crate::js::string_units(v).is_some() => {
+            let u = crate::js::string_units(v).unwrap_or_default();
+            let mut out = Vec::new();
+            let mut i = 0;
+            while i < u.len() {
+                if (0xd800..0xdc00).contains(&u[i])
+                    && i + 1 < u.len()
+                    && (0xdc00..0xdfff).contains(&u[i + 1])
+                {
+                    out.push(val_of(&u[i..i + 2]));
+                    i += 2;
+                } else {
+                    out.push(val_of(&u[i..i + 1]));
+                    i += 1;
+                }
+            }
+            Ok(out)
+        }
+        Value::Object(o) if marker(v, "$set").is_some() => o
+            .get("$set")
+            .and_then(|s| s.as_array())
+            .cloned()
+            .ok_or_else(|| format!("TypeError: {ctx} is not iterable")),
+        Value::Object(o) if marker(v, "$map").is_some() => o
+            .get("$map")
+            .and_then(|s| s.as_array())
+            .cloned()
+            .ok_or_else(|| format!("TypeError: {ctx} is not iterable")),
+        Value::Object(o) if marker(v, "$bytes").is_some() || marker(v, "$buffer").is_some() => {
+            let key = if marker(v, "$bytes").is_some() {
+                "$bytes"
+            } else {
+                "$buffer"
+            };
+            o.get(key)
+                .and_then(|s| s.as_array())
+                .map(|items| {
+                    items
+                        .iter()
+                        .map(|b| crate::js::number(b.as_u64().unwrap_or(0) as f64))
+                        .collect()
+                })
+                .ok_or_else(|| format!("TypeError: {ctx} is not iterable"))
+        }
+        _ => Err(format!("TypeError: {ctx} is not iterable")),
+    }
+}
+
