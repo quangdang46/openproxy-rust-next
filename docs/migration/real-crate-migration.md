@@ -286,6 +286,10 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   StrippedModel`, `ContextMarker` enum. String-only API; non-string JS
   passthrough documented as divergence. 1/12 recorded cases replayed
   (rest are non-string fuzz), 7 unit tests.
+- `cline-auth` — **real**. `cline_access_token(&str) -> String`,
+  `cline_authorization_header(&str) -> String`; non-string JS inputs
+  collapse to `""` (documented). `buildClineHeaders` stays JS-only.
+  24/24 recorded cases replayed, 6 unit tests.
 
 ## 7. Risks / open questions
 

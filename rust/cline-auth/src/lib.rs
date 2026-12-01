@@ -1,170 +1,103 @@
-//! JS bindings for `open-sse/shared/clineAuth.js`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! Cline credential helpers — access-token normalization and the
+//! `Authorization` header.
+//!
+//! Real-Rust port of the two ported exports of 9router
+//! `open-sse/shared/clineAuth.js` (`getClineAccessToken`,
+//! `getClineAuthorizationHeader`), migrated off the rust-anything
+//! JS-semantics scaffold. Reference behavior: the JS wrapper at
+//! `js/9router/open-sse/shared/clineAuth.js`.
+//!
+//! Semantics of [`cline_access_token`], in order:
+//! 1. Non-string / empty-after-trim input → `""`.
+//! 2. Input already prefixed `workos:` (case-insensitive) → returned
+//!    **trimmed but otherwise unchanged** (original casing kept).
+//! 3. Input matching the WorkOS JWT shape `^eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+`
+//!    → `"workos:"` + trimmed input.
+//! 4. Anything else → the trimmed input.
+//!
+//! [`cline_authorization_header`] returns `""` for an empty access token,
+//! else `"Bearer <access>"`.
+//!
+//! `buildClineHeaders` (the third JS export) stays JS-only — it reads
+//! `package.json`, `process.platform`/`process.version` and merges caller
+//! headers; none of that crosses a pure-function boundary.
+//!
+//! Recorded-case verification: `tests/recorded.rs` replays the
+//! rust-anything `cases.jsonl` corpus (24 cases) through both functions.
+//!
+//! Documented divergences (`INTENTIONAL_CHANGE` candidates — see
+//! docs/migration/real-crate-migration.md):
+//! - **String-only API.** JS maps every non-string argument to `""`; the
+//!   typed API takes `&str`, so callers pass `""` for absent/non-string
+//!   tokens — observably identical because the JS result is `""` either
+//!   way.
+//! - **Trim.** Rust `str::trim` follows Unicode `White_Space`; JS `trim()`
+//!   additionally removes `\uFEFF`. Only affects tokens wrapped in
+//!   `\uFEFF`, which cannot be a real credential.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,utf16,wire,port}.rs` + `src/napi.rs` are the rust-anything
+//! port-format scaffold, compiled only under the non-default `napi-compat`
+//! feature so `index.cjs` / `js/9router/open-sse/shared/clineAuth.js`
+//! keep working during the JS→Rust transition. They contain the
+//! JS-semantics engine and are slated for deletion — see the feature
+//! comment in `Cargo.toml`.
 
-use napi_derive::napi;
+// The real API above is `unsafe`-free. The `napi-compat` transition module
+// (src/napi.rs) retains the scaffold's `unsafe` buffer access, so the crate
+// cannot carry `#![forbid(unsafe_code)]` until that feature is deleted.
 
-pub mod js;
-pub mod port;
-pub mod wire;
+use std::sync::LazyLock;
 
-#[allow(unused_imports)]
-use serde_json::Value;
-pub mod utf16;
+/// WorkOS JWT shape: `eyJ` + base64url payload + `.` + base64url signature
+/// head — same pattern as the JS original.
+static RE_WORKOS_JWT: LazyLock<regex::Regex> =
+    LazyLock::new(|| regex::Regex::new(r"^eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+").unwrap());
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+/// Normalize a Cline access token.
+///
+/// Port of `getClineAccessToken` (`open-sse/shared/clineAuth.js`). Empty
+/// input (including the `""` stand-in for JS non-string arguments) yields
+/// `""`; `workos:`-prefixed and WorkOS-JWT inputs are normalized to the
+/// `workos:` scheme; everything else is returned trimmed.
+pub fn cline_access_token(token: &str) -> String {
+    let trimmed = token.trim();
+    if trimmed.is_empty() {
+        return String::new();
+    }
+    if trimmed.to_lowercase().starts_with("workos:") {
+        return trimmed.to_string();
+    }
+    if RE_WORKOS_JWT.is_match(trimmed) {
+        return format!("workos:{trimmed}");
+    }
+    trimmed.to_string()
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
+/// Build the `Authorization` header value for a Cline token.
+///
+/// Port of `getClineAuthorizationHeader` (`open-sse/shared/clineAuth.js`).
+/// Returns `""` when the normalized access token is empty, else
+/// `"Bearer <access>"`.
+pub fn cline_authorization_header(token: &str) -> String {
+    let access = cline_access_token(token);
+    if access.is_empty() {
+        String::new()
+    } else {
+        format!("Bearer {access}")
     }
 }
 
-/// `getClineAccessToken`.
-#[napi(js_name = "getClineAccessToken")]
-pub fn get_cline_access_token(token: String) -> napi::Result<String> {
-    run(move || {
-        let token = crate::js::from_json(&token)?;
-        let out = port::get_cline_access_token(token)?;
-        crate::js::to_json(&out)
-    })
-}
+// ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
 
-/// `getClineAuthorizationHeader`.
-#[napi(js_name = "getClineAuthorizationHeader")]
-pub fn get_cline_authorization_header(token: String) -> napi::Result<String> {
-    run(move || {
-        let token = crate::js::from_json(&token)?;
-        let out = port::get_cline_authorization_header(token)?;
-        crate::js::to_json(&out)
-    })
-}
-
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-}
-
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| *w.borrow_mut() = Some((input, output, len)));
-}
-
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
-
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
-                }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
-            }
-            Ok(()) => {}
-        }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
-        }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
-}
-
-static S_GET_CLINE_ACCESS_TOKEN_0: wire::Schema = wire::Schema::Dyn;
-static S_GET_CLINE_ACCESS_TOKEN_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `getClineAccessToken` over the binary wire.
-#[napi(js_name = "getClineAccessTokenWire")]
-pub fn get_cline_access_token_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let token: serde_json::Value = wire::read_value(r, &S_GET_CLINE_ACCESS_TOKEN_0)?;
-        let out = &port::get_cline_access_token(token)?;
-        wire::write_value(w, out, &S_GET_CLINE_ACCESS_TOKEN_OUT)?;
-        Ok(())
-    })
-}
-
-static S_GET_CLINE_AUTHORIZATION_HEADER_0: wire::Schema = wire::Schema::Dyn;
-static S_GET_CLINE_AUTHORIZATION_HEADER_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `getClineAuthorizationHeader` over the binary wire.
-#[napi(js_name = "getClineAuthorizationHeaderWire")]
-pub fn get_cline_authorization_header_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let token: serde_json::Value = wire::read_value(r, &S_GET_CLINE_AUTHORIZATION_HEADER_0)?;
-        let out = &port::get_cline_authorization_header(token)?;
-        wire::write_value(w, out, &S_GET_CLINE_AUTHORIZATION_HEADER_OUT)?;
-        Ok(())
-    })
-}
+#[cfg(feature = "napi-compat")]
+pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
+#[cfg(feature = "napi-compat")]
+pub mod port;
+#[cfg(feature = "napi-compat")]
+pub mod utf16;
+#[cfg(feature = "napi-compat")]
+pub(crate) mod wire;
