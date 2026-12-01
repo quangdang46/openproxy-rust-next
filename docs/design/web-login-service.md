@@ -219,18 +219,26 @@ Components:
 - Total: ~1.5-2 weeks. Biggest unknowns: chromiumoxide persistent-context
   support and headed-Chrome-on-headless-host behavior.
 
-## 9. Open questions for the owner
+## 9. Owner decisions (answered)
 
-1. Deployment model: is OpenProxy only ever run on a desktop with a GUI?
-   If headless/server use matters, web-login must degrade gracefully or be
-   disabled — confirm acceptable.
-2. Rust CDP client choice: chromiumoxide vs hand-rolled CDP over the
-   existing tokio-tungstenite dep. Any preference / prior art in repo?
-3. perplexity-web: add a web-login config even though 9Router lacks one
-   (its cookie IS the NextAuth session token — likely works)?
-4. Should re-login refresh existing connections in place (9Router parity)
-   or always create new?
-5. Does the owner want the js/9router N-API path to also get this (i.e.,
-   port webLogin.js to a rust/* crate) or is OpenProxy-only acceptable?
-6. Browser binary policy: require system Chrome (9Router behavior) or
-   bundle/download a Chromium build (~150 MB)?
+1. **Deployment model**: must also work on headless/server hosts. A headed
+   login window cannot appear without a display — the service must classify
+   missing-display/missing-Chrome as clear, non-retryable host errors
+   (never tripping provider circuit breakers) and document that truly
+   display-less hosts need a display solution (Xvfb/RDP) or the existing
+   manual-cookie path. Where a display exists (desktop OR server with
+   X11/Xvfb/RDP session), headed Chrome works identically.
+2. **CDP client**: `chromiumoxide` (add the dep; verify persistent-context
+   support early — may need `Target.createBrowserContext` + `Storage`
+   domain calls by hand).
+3. **perplexity-web**: undecided — ship the 6 upstream configs first;
+   perplexity can be added later if wanted (its cookie IS the NextAuth
+   session token).
+4. **Re-login**: refresh the existing `authMethod:"web-login"` connection
+   in place (update `api_key`), NOT 9router's dedupe-to-single-row. Match
+   by provider + authMethod; if none exists, create.
+5. **Scope**: OpenProxy-only implementation (no js/9router N-API port of
+   webLogin.js).
+6. **Browser binary**: system Chrome only — `OPENPROXY_BROWSER_BIN` /
+   `CHROME_PATH` env overrides + platform well-known paths (9router
+   parity). No bundled Chromium download.
