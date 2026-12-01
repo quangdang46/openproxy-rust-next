@@ -1,185 +1,70 @@
-/**
- * OpenAI to Cursor Request Translator
- * Converts OpenAI messages to Cursor ask/agent format.
- *
- * Important: Cursor can loop when tool outputs are sent via protobuf tool_results
- * with partial schema mismatches. For stability, tool outputs are represented as
- * structured text blocks in user messages.
- */
 import { register } from "../index.js";
 import { FORMATS } from "../formats.js";
-import { ROLE, OPENAI_BLOCK, CLAUDE_BLOCK } from "../schema/index.js";
-import { DEFAULT_MIN_TOKENS } from "../../config/runtimeConfig.js";
+import { createRequire } from "node:module";
+import { openaiToCursorRequest as origOpenaiToCursorRequest } from "./.openai-to-cursor.orig.js";
+import { revive } from "../../../../../rust/openai-to-cursor-request/revive.mjs";
 
-function extractContent(content) {
-  if (typeof content === "string") return content;
-  if (Array.isArray(content)) {
-    return content
-      .filter(part => {
-        if (!part || typeof part !== "object") return false;
-        return part.type === OPENAI_BLOCK.TEXT && typeof part.text === "string";
-      })
-      .map(part => part.text || "")
-      .join("");
-  }
-  return "";
-}
+const require = createRequire(import.meta.url);
+const rustCursor = require("../../../../../rust/openai-to-cursor-request/index.cjs");
 
-function sanitizeToolResultText(text) {
-  // Strip non-printable control chars that can produce backend request errors
-  return text.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "");
-}
-
-function escapeXml(text) {
-  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-}
-
-function buildToolResultBlock(toolName, toolCallId, resultText) {
-  const cleanResult = sanitizeToolResultText(resultText || "");
-  return [
-    "<tool_result>",
-    `<tool_name>${escapeXml(toolName || "tool")}</tool_name>`,
-    `<tool_call_id>${escapeXml(toolCallId || "")}</tool_call_id>`,
-    `<result>${escapeXml(cleanResult)}</result>`,
-    "</tool_result>"
-  ].join("\n");
-}
-
-function normalizeToolCallId(id) {
-  return typeof id === "string" ? id.split("\n")[0] : "";
-}
-
-function convertMessages(messages) {
-  const result = [];
-  
-  // Build a map of tool_call_id -> tool name from assistant tool calls
-  const toolCallMetaMap = new Map();
-  const rememberToolMeta = (toolCallId, toolName) => {
-    if (!toolCallId) return;
-    const name = toolName || "tool";
-    toolCallMetaMap.set(toolCallId, { name });
-    const normalized = normalizeToolCallId(toolCallId);
-    if (normalized && normalized !== toolCallId) {
-      toolCallMetaMap.set(normalized, { name });
-    }
-  };
-
-  for (const msg of messages) {
-    if (msg.role === ROLE.ASSISTANT && msg.tool_calls) {
-      for (const tc of msg.tool_calls) {
-        rememberToolMeta(tc.id || "", tc.function?.name || "tool");
-      }
-    }
-    if (msg.role === ROLE.ASSISTANT && Array.isArray(msg.content)) {
-      for (const part of msg.content) {
-        if (part?.type !== CLAUDE_BLOCK.TOOL_USE) continue;
-        rememberToolMeta(part.id || "", part.name || "tool");
-      }
-    }
-  }
-
-  for (let i = 0; i < messages.length; i++) {
-    const msg = messages[i];
-
-    if (msg.role === ROLE.SYSTEM) {
-      result.push({
-        role: ROLE.USER,
-        content: `[System Instructions]\n${extractContent(msg.content)}`
-      });
-      continue;
-    }
-
-    if (msg.role === ROLE.TOOL) {
-      const toolContent = extractContent(msg.content);
-      const toolCallId = msg.tool_call_id || "";
-      const toolMeta = toolCallMetaMap.get(toolCallId) || {};
-      const toolName = msg.name || toolMeta.name || "tool";
-      result.push({
-        role: ROLE.USER,
-        content: buildToolResultBlock(toolName, toolCallId, toolContent)
-      });
-      continue;
-    }
-
-    if (msg.role === ROLE.USER || msg.role === ROLE.ASSISTANT) {
-      if (msg.role === ROLE.USER && Array.isArray(msg.content)) {
-        const parts = [];
-        for (const block of msg.content) {
-          if (!block || typeof block !== "object") continue;
-          if (block.type === CLAUDE_BLOCK.TEXT) {
-            if (typeof block.text === "string") {
-              parts.push(block.text || "");
-            }
-            continue;
-          }
-          if (block.type === CLAUDE_BLOCK.TOOL_RESULT) {
-            const toolCallId = block.tool_use_id || "";
-            const toolMeta =
-              toolCallMetaMap.get(toolCallId) ||
-              toolCallMetaMap.get(normalizeToolCallId(toolCallId));
-            const toolName = toolMeta?.name || "tool";
-            const toolContent = extractContent(block.content);
-            parts.push(buildToolResultBlock(toolName, toolCallId, toolContent));
-          }
-        }
-        const joined = parts.filter(Boolean).join("\n");
-        if (joined) result.push({ role: ROLE.USER, content: joined });
-        continue;
-      }
-
-      const content = extractContent(msg.content);
-
-      if (msg.role === ROLE.ASSISTANT && msg.tool_calls && msg.tool_calls.length > 0) {
-        const assistantMsg = { role: ROLE.ASSISTANT, content: content || "" };
-        assistantMsg.tool_calls = msg.tool_calls.map(tc => {
-          const { index, ...rest } = tc || {};
-          return rest;
-        });
-        result.push(assistantMsg);
-      } else if (msg.role === ROLE.ASSISTANT && Array.isArray(msg.content)) {
-        const extractedToolCalls = msg.content
-          .filter(b => b?.type === CLAUDE_BLOCK.TOOL_USE)
-          .map(b => ({
-            id: b.id || "",
-            type: OPENAI_BLOCK.FUNCTION,
-            function: {
-              name: b.name || "tool",
-              arguments: JSON.stringify(b.input || {})
-            }
-          }))
-          .filter(tc => tc.id);
-
-        if (extractedToolCalls.length > 0) {
-          result.push({
-            role: ROLE.ASSISTANT,
-            content: content || "",
-            tool_calls: extractedToolCalls
-          });
-        } else if (content) {
-          result.push({ role: ROLE.ASSISTANT, content });
-        }
+// Mirrors index.cjs's wDyn encoder: returns false for anything the wire
+// cannot represent. `seen` tracks the current recursion path only, so DAG
+// sharing stays wire-safe like wDyn. Map, Set, Date and typed arrays DO
+// cross the JSON path (as $map/$set/$date/$bytes markers), so their contents
+// are checked recursively — but NOT the binary wire, which rejects them and
+// falls back to the JSON path inside index.cjs.
+const wireSafe = (v, seen = new Set()) => {
+  switch (typeof v) {
+    case "undefined":
+    case "boolean":
+    case "number":
+    case "string":
+      return true;
+    case "object": {
+      if (v === null) return true;
+      if (v instanceof Date) return true;
+      if (ArrayBuffer.isView(v)) return true;
+      if (seen.has(v)) return false;
+      seen.add(v);
+      let ok;
+      if (v instanceof Map) {
+        ok = [...v].every(([k, x]) => wireSafe(k, seen) && wireSafe(x, seen));
+      } else if (v instanceof Set) {
+        ok = [...v].every((x) => wireSafe(x, seen));
+      } else if (Array.isArray(v)) {
+        ok = v.every((x) => wireSafe(x, seen));
       } else {
-        if (content) {
-          result.push({ role: msg.role, content });
-        }
+        const p = Object.getPrototypeOf(v);
+        ok =
+          (p === Object.prototype || p === null) &&
+          Object.keys(v).every((k) => wireSafe(v[k], seen));
       }
+      seen.delete(v);
+      return ok;
     }
+    default:
+      return false; // bigint, function, symbol
   }
+};
 
-  return result;
-}
-
+// openaiToCursorRequest is ported to Rust (rust/openai-to-cursor-request).
+// Pure function — no state, no mutation, no entropy; model/stream/
+// credentials are accepted but unused (same as the original). The result
+// is run through `revive`: on the binary-wire path index.cjs's rDyn decoder
+// has no marker tags, so port-emitted `{"$undefined": true}` markers
+// (e.g. `arguments: JSON.stringify(undefined)`) arrive as plain objects.
 export function openaiToCursorRequest(model, body, stream, credentials) {
-  const messages = convertMessages(body.messages || []);
-
-  // Strip fields irrelevant to Cursor (OpenAI/Anthropic-specific)
-  const { user, metadata, tool_choice, stream_options, system, ...rest } = body;
-
-  return {
-    ...rest,
-    messages,
-    max_tokens: DEFAULT_MIN_TOKENS
-  };
+  if (
+    !wireSafe(model) ||
+    !wireSafe(body) ||
+    !wireSafe(stream) ||
+    !wireSafe(credentials)
+  ) {
+    return origOpenaiToCursorRequest(model, body, stream, credentials);
+  }
+  return revive(
+    rustCursor.openaiToCursorRequest(model, body, stream, credentials),
+  );
 }
 
 register(FORMATS.OPENAI, FORMATS.CURSOR, openaiToCursorRequest, null);
