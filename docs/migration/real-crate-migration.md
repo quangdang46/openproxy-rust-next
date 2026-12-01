@@ -282,6 +282,10 @@ Crates converted to the real-API pattern (hybrid: typed API default +
 - `db-migrations` — **real**. `Migration { version, name }`,
   `MIGRATIONS`, `latest_version() -> u32`. `up(db)` fns stay JS (partial
   module, documented). 1/1 recorded case replayed.
+- `model-markers` — **real**. `strip_model_context_marker(&str) ->
+  StrippedModel`, `ContextMarker` enum. String-only API; non-string JS
+  passthrough documented as divergence. 1/12 recorded cases replayed
+  (rest are non-string fuzz), 7 unit tests.
 
 ## 7. Risks / open questions
 

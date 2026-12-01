@@ -1,146 +1,118 @@
-//! JS bindings for `open-sse/utils/modelMarkers.js`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! Model-name context markers — `strip_model_context_marker`.
+//!
+//! Real-Rust port of 9router `open-sse/utils/modelMarkers.js`
+//! (`stripModelContextMarker`), migrated off the rust-anything
+//! JS-semantics scaffold. Reference behavior: the JS wrapper at
+//! `js/9router/open-sse/utils/modelMarkers.js`.
+//!
+//! Semantics (Claude Code appends `[1m]` to a model name when the 1M-context
+//! beta is toggled on; the marker is a client-side annotation, not part of
+//! any model id):
+//! 1. Trim the input, then test it against `(?i)\[1m\]$`.
+//! 2. No match → the model is returned **unchanged** (the original,
+//!    *untrimmed* string) with `context_marker: None`.
+//! 3. Match → the model is the trimmed string minus the 4-character
+//!    `[1m]`-style suffix, and `context_marker` is
+//!    [`ContextMarker::Context1m`] (JS always lowercases the captured text,
+//!    so `[1M]` also reports `"1m"`).
+//!
+//! Recorded-case verification: `tests/recorded.rs` replays the
+//! rust-anything `cases.jsonl` corpus (12 cases) through
+//! [`strip_model_context_marker`].
+//!
+//! Documented divergences (`INTENTIONAL_CHANGE` candidates — see
+//! docs/migration/real-crate-migration.md):
+//! - **String-only API.** JS passes non-string arguments through as
+//!   `{model: <arg>, contextMarker: null}`; the typed API takes `&str`, so
+//!   those inputs are unrepresentable. Model names are always strings at
+//!   every real call site.
+//! - **`contextMarker` type.** JS returns the string `"1m"` or `null`;
+//!   the typed API returns [`ContextMarker`]/`None` (`as_str()` → `"1m"`).
+//! - **Trim.** Rust `str::trim` follows Unicode `White_Space`; JS `trim()`
+//!   additionally removes `\uFEFF`. A model name ending in `\uFEFF[1m]` is
+//!   the only divergent shape — not reachable in practice.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,utf16,wire,port}.rs` + `src/napi.rs` are the rust-anything
+//! port-format scaffold, compiled only under the non-default `napi-compat`
+//! feature so `index.cjs` / `js/9router/open-sse/utils/modelMarkers.js`
+//! keep working during the JS→Rust transition. They contain the
+//! JS-semantics engine (`js_typeof`/`js_truthy`/marker objects) and are
+//! slated for deletion — see the feature comment in `Cargo.toml`.
 
-use napi_derive::napi;
+// The real API above is `unsafe`-free. The `napi-compat` transition module
+// (src/napi.rs) retains the scaffold's `unsafe` buffer access, so the crate
+// cannot carry `#![forbid(unsafe_code)]` until that feature is deleted.
 
-pub mod js;
-pub mod port;
-pub mod wire;
+use std::sync::LazyLock;
 
-#[allow(unused_imports)]
-use serde_json::Value;
-pub mod utf16;
+/// Matches the trailing context marker, case-insensitive — same pattern as
+/// the JS original (`/\[1m\]$/i`).
+static RE_CONTEXT_MARKER: LazyLock<regex::Regex> =
+    LazyLock::new(|| regex::Regex::new(r"(?i)\[1m\]$").unwrap());
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+/// The context-size marker Claude Code appends to model names.
+///
+/// Currently only the 1M-context marker exists upstream; the JS original
+/// reports it as the string `"1m"`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ContextMarker {
+    /// `[1m]` / `[1M]` suffix — the `context-1m-2025-08-07` beta.
+    Context1m,
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
+impl ContextMarker {
+    /// The marker text as reported by the JS original (`"1m"`).
+    pub fn as_str(self) -> &'static str {
+        match self {
+            ContextMarker::Context1m => "1m",
+        }
     }
 }
 
-/// `stripModelContextMarker`.
-#[napi(js_name = "stripModelContextMarker")]
-pub fn strip_model_context_marker(model_str: String) -> napi::Result<String> {
-    run(move || {
-        let model_str = crate::js::from_json(&model_str)?;
-        let out = port::strip_model_context_marker(model_str)?;
-        crate::js::to_json(&out)
-    })
+/// Result of [`strip_model_context_marker`].
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct StrippedModel {
+    /// The model name with any context marker removed. When no marker is
+    /// present this is the input string **verbatim** (not trimmed) — the
+    /// JS original only trims for the marker test.
+    pub model: String,
+    /// The stripped marker, or `None` when the name carries none.
+    pub context_marker: Option<ContextMarker>,
 }
 
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
+/// Strip a trailing Claude Code context marker (`[1m]`) from a model name.
+///
+/// Port of `stripModelContextMarker` (`open-sse/utils/modelMarkers.js`).
+/// The JS original accepts any value and echoes non-strings back inside
+/// `{model, contextMarker}`; this API is string-only (see crate docs).
+pub fn strip_model_context_marker(model_str: &str) -> StrippedModel {
+    let trimmed = model_str.trim();
+    match RE_CONTEXT_MARKER.find(trimmed) {
+        // `match[0]` is exactly the 4-character `[1m]`-style suffix; the JS
+        // original removes it by UTF-16 length — identical for this ASCII
+        // suffix — and lowercases the captured text (`"1m"` always).
+        Some(m) => StrippedModel {
+            model: trimmed[..m.start()].to_string(),
+            context_marker: Some(ContextMarker::Context1m),
+        },
+        None => StrippedModel {
+            model: model_str.to_string(),
+            context_marker: None,
+        },
+    }
 }
 
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| *w.borrow_mut() = Some((input, output, len)));
-}
+// ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
 
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
-
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
-                }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
-            }
-            Ok(()) => {}
-        }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
-        }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
-}
-
-static S_STRIP_MODEL_CONTEXT_MARKER_0: wire::Schema = wire::Schema::Dyn;
-static S_STRIP_MODEL_CONTEXT_MARKER_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `stripModelContextMarker` over the binary wire.
-#[napi(js_name = "stripModelContextMarkerWire")]
-pub fn strip_model_context_marker_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let model_str: serde_json::Value = wire::read_value(r, &S_STRIP_MODEL_CONTEXT_MARKER_0)?;
-        let out = &port::strip_model_context_marker(model_str)?;
-        wire::write_value(w, out, &S_STRIP_MODEL_CONTEXT_MARKER_OUT)?;
-        Ok(())
-    })
-}
+#[cfg(feature = "napi-compat")]
+pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
+#[cfg(feature = "napi-compat")]
+pub mod port;
+#[cfg(feature = "napi-compat")]
+pub mod utf16;
+#[cfg(feature = "napi-compat")]
+pub(crate) mod wire;
