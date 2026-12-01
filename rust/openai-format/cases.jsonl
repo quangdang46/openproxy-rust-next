@@ -1,0 +1,102 @@
+{"fn":"filterToOpenAIFormat","args":[{}],"ok":{}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":null}],"ok":{"messages":null}}
+{"fn":"filterToOpenAIFormat","args":[{}],"ok":{}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":0}],"ok":{"messages":0}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":""}],"ok":{"messages":""}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":"x"}],"ok":{"messages":"x"}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":{}}],"ok":{"messages":{}}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":true}],"ok":{"messages":true}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user"}],"extra":1}],"ok":{"messages":[{"role":"user"}],"extra":1}}
+{"fn":"filterToOpenAIFormat","args":[null],"error":"Cannot read properties of null (reading 'messages')"}
+{"fn":"filterToOpenAIFormat","args":[null],"error":"Cannot read properties of null (reading 'messages')"}
+{"fn":"filterToOpenAIFormat","args":["str"],"ok":"str"}
+{"fn":"filterToOpenAIFormat","args":[5],"ok":5}
+{"fn":"filterToOpenAIFormat","args":[[]],"ok":[]}
+{"fn":"filterToOpenAIFormat","args":[true],"ok":true}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[]}],"ok":{"messages":[]}}
+{"fn":"filterToOpenAIFormat","args":[null,null],"error":"Cannot read properties of null (reading 'messages')"}
+{"fn":"filterToOpenAIFormat","args":[null,{}],"error":"Cannot read properties of null (reading 'messages')"}
+{"fn":"filterToOpenAIFormat","args":[{"messages":"notarray"},{"preserveCacheControl":true}],"ok":{"messages":"notarray"}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"developer","content":"dev"}]}],"ok":{"messages":[{"role":"system","content":"dev"}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"developer","content":[{"type":"text","text":"t","signature":"s","cache_control":{"type":"ephemeral"}}]}]}],"ok":{"messages":[{"role":"system","content":[{"type":"text","text":"t"}]}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"system","content":"sys"}]}],"ok":{"messages":[{"role":"system","content":"sys"}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":"hi"}]}],"ok":{"messages":[{"role":"user","content":"hi"}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":""}]}],"ok":{"messages":[]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":"   "}]}],"ok":{"messages":[]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":" \t\n "}]}],"ok":{"messages":[]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"assistant","content":"ok","tool_calls":[{"id":"1"}]}]}],"ok":{"messages":[{"role":"assistant","content":"ok","tool_calls":[{"id":"1"}]}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"assistant","content":"ok","tool_calls":[]}]}],"ok":{"messages":[{"role":"assistant","content":"ok","tool_calls":[]}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"assistant","content":"ok","tool_calls":null}]}],"ok":{"messages":[{"role":"assistant","content":"ok","tool_calls":null}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"assistant","content":""}]}],"ok":{"messages":[]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"tool","content":""}]}],"ok":{"messages":[{"role":"tool","content":""}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"tool","tool_calls":null}]}],"ok":{"messages":[{"role":"tool","tool_calls":null}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"unknown","content":"x"}]}],"ok":{"messages":[{"role":"unknown","content":"x"}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"content":"no-role"}]}],"ok":{"messages":[{"content":"no-role"}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{}]}],"ok":{"messages":[{}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[null]}],"error":"Cannot read properties of null (reading 'role')"}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[null]}],"error":"Cannot read properties of null (reading 'role')"}
+{"fn":"filterToOpenAIFormat","args":[{"messages":["string-msg"]}],"ok":{"messages":["string-msg"]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[5]}],"ok":{"messages":[5]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[{"type":"text","text":"a","signature":"sig","cache_control":{"type":"ephemeral"}},{"type":"thinking","thinking":"hmm","signature":"s"},{"type":"redacted_thinking","data":"x"},{"type":"image_url","image_url":{"url":"u"}},{"type":"image","source":{}},{"type":"input_audio","input_audio":{}},{"type":"audio_url","audio_url":{}},{"type":"file","file":{}},{"type":"tool_use","id":"t","name":"n"},{"type":"tool_result","tool_use_id":"t","content":"r"},{"type":"mystery","x":1},{"type":"text"}]}]}],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"a"},{"type":"image_url","image_url":{"url":"u"}},{"type":"image","source":{}},{"type":"input_audio","input_audio":{}},{"type":"audio_url","audio_url":{}},{"type":"file","file":{}},{"type":"tool_result","tool_use_id":"t","content":"r"},{"type":"text"}]}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[{"type":"thinking"}]}]}],"ok":{"messages":[]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[]}]}],"ok":{"messages":[]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[null]}]}],"error":"Cannot read properties of null (reading 'type')"}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[null]}]}],"error":"Cannot read properties of null (reading 'type')"}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":["str-block"]}]}],"ok":{"messages":[]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[5]}]}],"ok":{"messages":[]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[{"type":"text","text":"","signature":1}]}]}],"ok":{"messages":[]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[{"type":"TEXT","text":"case"}]}]}],"ok":{"messages":[]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"assistant","content":[{"type":"text","text":"a"}],"tool_calls":[{"id":1}]}]}],"ok":{"messages":[{"role":"assistant","content":[{"type":"text","text":"a"}],"tool_calls":[{"id":1}]}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[{"type":"text","text":"a","cache_control":{"type":"ephemeral"},"signature":"s"}]}]}],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"a"}]}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[{"type":"text","text":"a","cache_control":{"type":"ephemeral"},"signature":"s"}]}]},{}],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"a"}]}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[{"type":"text","text":"a","cache_control":{"type":"ephemeral"},"signature":"s"}]}]},{"preserveCacheControl":true}],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"a","cache_control":{"type":"ephemeral"}}]}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[{"type":"text","text":"a","cache_control":{"type":"ephemeral"},"signature":"s"}]}]},{"preserveCacheControl":1}],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"a","cache_control":{"type":"ephemeral"}}]}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[{"type":"text","text":"a","cache_control":{"type":"ephemeral"},"signature":"s"}]}]},{"preserveCacheControl":""}],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"a"}]}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[{"type":"text","text":"a","cache_control":{"type":"ephemeral"},"signature":"s"}]}]},{"preserveCacheControl":null}],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"a"}]}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[{"type":"text","text":"a","cache_control":{"type":"ephemeral"},"signature":"s"}]}]},null],"error":"Cannot read properties of null (reading 'preserveCacheControl')"}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[{"type":"text","text":"a","cache_control":{"type":"ephemeral"},"signature":"s"}]}]},"str"],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"a"}]}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[{"type":"text","text":"a","cache_control":{"type":"ephemeral"},"signature":"s"}]}]},5],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"a"}]}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[{"type":"text","text":"a","cache_control":{"type":"ephemeral"},"signature":"s"}]}]},true],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"a"}]}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[{"type":"text","text":"a","cache_control":{"type":"ephemeral"},"signature":"s"}]}]},{"$undefined":true}],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"a"}]}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[{"type":"text","text":"a","cache_control":{"type":"ephemeral"},"signature":"s"}]}]},{"preserveCacheControl":{"$num":"NaN"}}],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"a"}]}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[{"type":"text","text":"a","cache_control":{"type":"ephemeral"},"signature":"s"}]}]},{"$map":[["preserveCacheControl",true]]}],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"a"}]}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":"hi"}],"tools":[]}],"ok":{"messages":[{"role":"user","content":"hi"}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":"hi"}],"tools":null}],"ok":{"messages":[{"role":"user","content":"hi"}],"tools":null}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":"hi"}],"tools":"x"}],"ok":{"messages":[{"role":"user","content":"hi"}],"tools":"x"}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":"hi"}],"tools":{}}],"ok":{"messages":[{"role":"user","content":"hi"}],"tools":{}}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":"hi"}],"tools":[{"type":"function","function":{"name":"f","parameters":{}}},{"type":"function"},{"name":"mytool","description":"does x","input_schema":{"type":"object"}},{"name":"desc-only","description":"d"},{"name":"schema-only","input_schema":{"properties":{}}},{"name":"","description":"d","input_schema":{}},{"name":"both","description":"d","input_schema":{},"functionDeclarations":[{"name":"fd"}]},{"functionDeclarations":[{"name":"fd1","description":"d1","parameters":{"type":"object"}},{"name":"fd2"},{"description":"no-name"}]},{"functionDeclarations":[]},{"functionDeclarations":"notarray"},{"type":"other","function":null,"name":null},null,"strtool",42]}],"error":"Cannot read properties of null (reading 'type')"}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":"hi"}],"tools":[{"name":"n","description":5,"input_schema":{"a":1}},{"name":"n2","description":{"x":1},"input_schema":true},{"name":"n3","description":null,"input_schema":{"a":1}},{"name":"n4","description":{"$undefined":true},"input_schema":{"a":1}},{"name":"n5","description":{"$num":"NaN"},"input_schema":{"a":1}},{"name":"n6","description":{"$bigint":"123"},"input_schema":{"a":1}},{"name":"n8","description":{"$bytes":[1,2]},"input_schema":{"a":1}},{"name":"n9","description":{"$buffer":[1]},"input_schema":{"a":1}},{"name":"n10","description":{"$map":[]},"input_schema":{"a":1}},{"name":"n11","description":{"$set":[]},"input_schema":{"a":1}},{"name":"n12","description":[1,"a"],"input_schema":{"a":1}},{"name":"n13","description":"ok","input_schema":0},{"name":"n14","description":"","input_schema":{}}]}],"ok":{"messages":[{"role":"user","content":"hi"}],"tools":[{"type":"function","function":{"name":"n","description":"5","parameters":{"a":1}}},{"type":"function","function":{"name":"n2","description":"[object Object]","parameters":true}},{"type":"function","function":{"name":"n3","description":"","parameters":{"a":1}}},{"type":"function","function":{"name":"n4","description":"","parameters":{"a":1}}},{"type":"function","function":{"name":"n5","description":"","parameters":{"a":1}}},{"type":"function","function":{"name":"n6","description":"123","parameters":{"a":1}}},{"type":"function","function":{"name":"n8","description":"1,2","parameters":{"a":1}}},{"type":"function","function":{"name":"n9","description":"\u0001","parameters":{"a":1}}},{"type":"function","function":{"name":"n10","description":"[object Map]","parameters":{"a":1}}},{"type":"function","function":{"name":"n11","description":"[object Set]","parameters":{"a":1}}},{"type":"function","function":{"name":"n12","description":"1,a","parameters":{"a":1}}},{"type":"function","function":{"name":"n13","description":"ok","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"n14","description":"","parameters":{}}}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":"hi"}],"tool_choice":"auto"}],"ok":{"messages":[{"role":"user","content":"hi"}],"tool_choice":"auto"}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":"hi"}],"tool_choice":"none"}],"ok":{"messages":[{"role":"user","content":"hi"}],"tool_choice":"none"}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":"hi"}],"tool_choice":{"type":"auto"}}],"ok":{"messages":[{"role":"user","content":"hi"}],"tool_choice":"auto"}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":"hi"}],"tool_choice":{"type":"any"}}],"ok":{"messages":[{"role":"user","content":"hi"}],"tool_choice":"required"}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":"hi"}],"tool_choice":{"type":"tool","name":"f"}}],"ok":{"messages":[{"role":"user","content":"hi"}],"tool_choice":{"type":"function","function":{"name":"f"}}}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":"hi"}],"tool_choice":{"type":"tool"}}],"ok":{"messages":[{"role":"user","content":"hi"}],"tool_choice":{"type":"tool"}}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":"hi"}],"tool_choice":{"type":"tool","name":""}}],"ok":{"messages":[{"role":"user","content":"hi"}],"tool_choice":{"type":"tool","name":""}}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":"hi"}],"tool_choice":{"type":"function","function":{"name":"f"}}}],"ok":{"messages":[{"role":"user","content":"hi"}],"tool_choice":{"type":"function","function":{"name":"f"}}}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":"hi"}],"tool_choice":{"type":"AUTO"}}],"ok":{"messages":[{"role":"user","content":"hi"}],"tool_choice":{"type":"AUTO"}}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":"hi"}],"tool_choice":null}],"ok":{"messages":[{"role":"user","content":"hi"}],"tool_choice":null}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":"hi"}],"tool_choice":0}],"ok":{"messages":[{"role":"user","content":"hi"}],"tool_choice":0}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":"hi"}],"tool_choice":""}],"ok":{"messages":[{"role":"user","content":"hi"}],"tool_choice":""}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":"hi"}],"tool_choice":[]}],"ok":{"messages":[{"role":"user","content":"hi"}],"tool_choice":[]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":"hi"}],"tool_choice":["auto"]}],"ok":{"messages":[{"role":"user","content":"hi"}],"tool_choice":["auto"]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":"hi"}],"tool_choice":{"type":"any","extra":1}}],"ok":{"messages":[{"role":"user","content":"hi"}],"tool_choice":"required"}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":"hi"}],"tool_choice":{"type":5}}],"ok":{"messages":[{"role":"user","content":"hi"}],"tool_choice":{"type":5}}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":"hi"}],"tool_choice":{"$undefined":true}}],"ok":{"messages":[{"role":"user","content":"hi"}],"tool_choice":{"$undefined":true}}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":"hi"}],"tool_choice":{"type":"tool","name":5}}],"ok":{"messages":[{"role":"user","content":"hi"}],"tool_choice":{"type":"function","function":{"name":5}}}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":"hi"}],"tool_choice":{"type":"tool","name":{"x":1}}}],"ok":{"messages":[{"role":"user","content":"hi"}],"tool_choice":{"type":"function","function":{"name":{"x":1}}}}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[{"type":"text","text":"   "},{"type":"image_url","url":"u"}]}]}],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"   "},{"type":"image_url","url":"u"}]}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[{"type":"text","text":"  "},{"type":"text","text":"ok"}]}]}],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"  "},{"type":"text","text":"ok"}]}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[{"type":"text","text":"  "},{"type":"text","text":"   "}]}]}],"ok":{"messages":[]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[{"type":"text","text":null}]}]}],"ok":{"messages":[]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[{"type":"text","text":5}]}]}],"error":"b.text?.trim is not a function"}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[{"type":"text"},{"type":"text","text":"x"}]}]}],"ok":{"messages":[{"role":"user","content":[{"type":"text"},{"type":"text","text":"x"}]}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[{"type":"text","text":{"$utf16":[32,32,97]}}]}]}],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"  a"}]}]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[{"type":"text","text":" "}]}]}],"ok":{"messages":[]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"assistant","content":[{"type":"text","text":""}],"tool_calls":null}]}],"ok":{"messages":[]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":"x"}],"tools":[{"name":"t","description":"d","input_schema":{}}],"tool_choice":{"type":"any"}}],"ok":{"messages":[{"role":"user","content":"x"}],"tools":[{"type":"function","function":{"name":"t","description":"d","parameters":{}}}],"tool_choice":"required"}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":"notarray-but-truthy"}],"ok":{"messages":"notarray-but-truthy"}}
+{"fn":"filterToOpenAIFormat","args":[{"$map":[["messages",[{"role":"user","content":"x"}]]]}],"ok":{"$map":[["messages",[{"role":"user","content":"x"}]]]}}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[{"type":"text","text":"a"}]}]},{"preserveCacheControl":true}],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"a"}]}]}}
+{"fn":"filterToOpenAIFormat","args":[[{"role":"user","content":"arr-body"}]],"ok":[{"role":"user","content":"arr-body"}]}
+{"fn":"filterToOpenAIFormat","args":[{"messages":[{"role":"user","content":[{"type":"text","text":"a","extra":{"deep":[1,{"y":2}]}}]}]}],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"a","extra":{"deep":[1,{"y":2}]}}]}]}}
