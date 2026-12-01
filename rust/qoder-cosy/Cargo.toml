@@ -21,6 +21,8 @@ rsa = { version = "0.9", features = ["getrandom"] }
 sha2 = "0.10"
 url = "2"
 
+js-bridge = { path = "../js-bridge" }
+
 [build-dependencies]
 napi-build = "2"
 

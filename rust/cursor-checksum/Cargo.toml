@@ -17,6 +17,8 @@ serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "
 sha2 = "0.10"
 uuid = { version = "1", features = ["v5"] }
 
+js-bridge = { path = "../js-bridge" }
+
 [build-dependencies]
 napi-build = "2"
 

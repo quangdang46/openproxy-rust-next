@@ -86,7 +86,7 @@ fn join_units(parts: &[Vec<u16>], sep: u16) -> Vec<u16> {
     out
 }
 
-/// `String(v)` / ToString returning UTF-16 code units — preserves lone
+/// `String(v)` / ToString returning UTF-16 code units - preserves lone
 /// surrogates end-to-end ($utf16 markers stay markers until index.cjs
 /// revives them).
 fn js_to_string_units(v: &Value) -> Result<Vec<u16>, String> {
@@ -109,7 +109,7 @@ fn js_to_string_units(v: &Value) -> Result<Vec<u16>, String> {
                     parts.push(js_to_string_units(x)?);
                 }
             }
-            Ok(join_units(&parts, ','.into()))
+            Ok(join_units(&parts, b',' as u16))
         }
         Value::Object(o) => {
             if let Some(u) = units_of(v) {
@@ -175,7 +175,7 @@ fn js_to_string_units(v: &Value) -> Result<Vec<u16>, String> {
     }
 }
 
-/// `String(v)` / ToString — lossy UTF-16 decode for callers that need a Rust
+/// `String(v)` / ToString - lossy UTF-16 decode for callers that need a Rust
 /// String (numeric coercion, property keys). Output paths use
 /// `js_to_string_units` to preserve lone surrogates.
 fn js_to_string(v: &Value) -> Result<String, String> {

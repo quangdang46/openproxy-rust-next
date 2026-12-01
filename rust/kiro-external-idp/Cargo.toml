@@ -17,6 +17,8 @@ serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "
 base64 = "0.22"
 url = "2"
 
+js-bridge = { path = "../js-bridge" }
+
 [build-dependencies]
 napi-build = "2"
 
