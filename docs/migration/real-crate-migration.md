@@ -290,6 +290,11 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   `cline_authorization_header(&str) -> String`; non-string JS inputs
   collapse to `""` (documented). `buildClineHeaders` stays JS-only.
   24/24 recorded cases replayed, 6 unit tests.
+- `cursor-resp` — **real** (Value passthrough per plan §2.3).
+  `cursor_to_openai_response(&Value) -> Option<&Value>`; `state` dropped
+  (unused in original); plain-JSON truthiness, marker objects documented
+  as divergence. 157/272 recorded cases replayed (115 marker cases
+  skipped), 3 unit tests.
 
 ## 7. Risks / open questions
 
