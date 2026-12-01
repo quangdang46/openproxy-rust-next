@@ -89,6 +89,34 @@ source to identify all remaining backend functionality.
 - Research 9Router UI/UX functionality and implement useful missing
   capabilities inside the OpenProxy UI, preserving its design language.
 
+## Owner Directives (2026-12-01)
+
+The following were added by the project owner and are part of this goal:
+
+1. **UI target is OpenProxy, not 9Router.** The UI to integrate with is
+   `reference/openproxy/web` (the OpenProxy Astro dashboard sidecar). The
+   9Router dashboard (`js/9router/src`) is a behavioral reference only —
+   it is NOT the UI being extended. All UI work lands in
+   `reference/openproxy/web`.
+
+2. **Wire the Rust ports into the OpenProxy product.** The `rust/*`
+   crates ported from 9Router `open-sse` must be integrated into the
+   OpenProxy application (`reference/openproxy`: its Rust backend in
+   `src/` plus the `web/` sidecar), so the dashboard exercises the
+   migrated logic end-to-end — not only through the `js/9router`
+   N-API adapter path.
+
+3. **Feature parity into OpenProxy UI.** Where the OpenProxy UI lacks
+   features that the 9Router UI has, implement them inside the OpenProxy
+   UI, preserving its design language.
+
+4. **Migrate port-format crates to real dev crates.** The `rust/*`
+   crates are currently rust-anything port scaffolding (`src/port.rs`
+   JS-semantics engine, `src/js.rs`, `src/wire.rs`, `index.cjs`,
+   `cases.jsonl`). They must be restructured into idiomatic Rust crates
+   with real domain logic and types — the port format is a migration
+   artifact, not the final codebase shape.
+
 ## Documentation Requirements
 
 - `docs/behavioral-spec/` — authoritative backend behavioral documentation
