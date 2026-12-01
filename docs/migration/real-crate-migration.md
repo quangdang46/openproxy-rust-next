@@ -274,6 +274,15 @@ cargo build && cargo test            # 11 tests pass; 586/2130 replayed
 cargo build --features napi-compat   # compat .node still builds
 ```
 
+## 6a. Conversion log
+
+Crates converted to the real-API pattern (hybrid: typed API default +
+`napi-compat` bridge), in completion order:
+
+- `db-migrations` — **real**. `Migration { version, name }`,
+  `MIGRATIONS`, `latest_version() -> u32`. `up(db)` fns stay JS (partial
+  module, documented). 1/1 recorded case replayed.
+
 ## 7. Risks / open questions
 
 - **JS call sites**: every migrated crate's `index.cjs` is `require`d by a

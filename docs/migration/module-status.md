@@ -4,7 +4,7 @@ One row per migration PR. Update in the same PR that migrates a module.
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `src/lib/db/migrations/` (`latestVersion`) | behavioral-spec/05-data-behavior | local | yes | diff 1/1, gate pass | RUST_PASS |
+| `src/lib/db/migrations/` (`latestVersion`) | behavioral-spec/05-data-behavior | local | yes | diff 1/1, gate pass; crate converted to real API (`latest_version() -> u32`, `MIGRATIONS` metadata) with `napi-compat` bridge | RUST_PASS |
 | `src/lib/modelCatalog/` (`build`) | behavioral-spec/04-core-engine (model-resolution area) | local | yes | diff 88/88, gate pass | RUST_PASS |
 | `src/sse/utils/` (`fmtThink`, `maskKey`) | behavioral-spec/04-core-engine | local | yes | diff 24/24, gate pass | RUST_PASS |
 | `open-sse/providers/models/` (all 13 exports) | behavioral-spec/04-core-engine | local | yes | diff 156/156, gate pass | RUST_PASS |
