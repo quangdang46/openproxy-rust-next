@@ -1,0 +1,295 @@
+# Real-Crate Migration Plan
+
+GOAL.md directive 4: the `rust/*` crates produced by `rust-anything` are
+port-format scaffolding — a JS-semantics engine (`js_typeof`, `js_truthy`,
+JSON marker objects like `{"$undefined":true}`, `{"$num":…}`, `{"$map":…}`)
+plus generated NAPI/wire bindings. This document plans their conversion
+into idiomatic Rust crates with real domain types, and records the pattern
+established by the first exemplar, `rust/max-tokens`.
+
+Status legend for crate classes used below:
+
+- **scaffold** — port-format crate; behavior verified (`RUST_PASS` in
+  `docs/migration/module-status.md`) but the API is `serde_json::Value` +
+  JS semantics, not idiomatic Rust.
+- **real** — typed domain API, no JS-semantics engine in the default build.
+- **hybrid** — real API coexists with a feature-gated `napi-compat`
+  transition bridge (the `max-tokens` pattern).
+
+## 1. Inventory
+
+`rust/` contains ~83 crates. `js-bridge` is a shared-helper library (real,
+permanent until the last scaffold crate is gone). Everything else is a
+`rust-anything` unit: `src/port.rs` (engine + ported functions),
+`src/{js,utf16,wire}.rs` (transport), `src/lib.rs` (generated `#[napi]`
+bindings), `index.cjs` (JS loader), `cases.jsonl`/`inputs.jsonl` (recorded
+oracle corpus), `oracle.mjs`/`parity-manual.mjs`/`fuzz-parity.mjs` (harnesses).
+
+| Class | Crates |
+|-------|--------|
+| Real already | `js-bridge` (shared `js`/`utf16` helpers consumed by every scaffold crate) |
+| Consumed by openproxy, still scaffold-shaped | `qoder-cosy` — path dep of `reference/openproxy` (`Cargo.toml:167`); openproxy calls `qoder_cosy::port::build_cosy_headers(...) -> Value` (`src/core/executor/qoder.rs:1759`). Its 305-case oracle is replayed in `reference/openproxy/tests/qoder_cosy_oracle.rs`. |
+| Hybrid (exemplar) | `max-tokens` — this migration. Real typed API in `src/lib.rs`; scaffold moved behind non-default `napi-compat` feature. |
+| Scaffold, `RUST_PASS`-verified | ~78 crates listed in `docs/migration/module-status.md` (80 `RUST_PASS` rows). Includes `translator-concerns` (5 494-line `port.rs`, 6 867 recorded cases — the largest unit). |
+| Scaffold, not yet verified / in flight | `rust/kiro-to-openai/` (untracked in git), any crate absent from `module-status.md` — treat as unverified until a status row exists. |
+
+Important nuance: `RUST_PASS` certifies that the **JS-semantics port**
+reproduces the recorded JS behavior. It says nothing about whether the API
+is idiomatic Rust — nearly every "verified" crate is still scaffold.
+
+Two related-but-different `max_tokens` implementations exist and must not
+be conflated:
+
+- `rust/max-tokens` ← `open-sse/translator/formats/maxTokens.js`
+  (`adjustMaxTokens(body, ceiling)`, returns number-or-echo).
+- `reference/openproxy/src/core/translator/helpers/max_tokens_helper.rs`
+  ← documented as a port of `open-sse/translator/helpers/maxTokensHelper.js`
+  (no `ceiling` param, returns `u32`, saturating add). That source file was
+  **not found** under `js/9router/open-sse/translator/helpers/` — likely a
+  divergence or a file from a different 9router revision. **Action for
+  owner:** reconcile which JS function is authoritative before wiring
+  `rust/max-tokens` into openproxy.
+
+## 2. Target architecture
+
+The consumer is `reference/openproxy` — a single binary crate with
+`src/{server,core,db,oauth,types}`. Relevant existing structure:
+
+- `src/core/translator/{request,response,concerns,helpers}` — per-format-pair
+  translator modules and shared helpers, operating on `serde_json::Value`.
+- `src/core/executor/` — per-provider executors behind `ProviderExecutor`.
+- `src/core/model/` — model catalog/resolution.
+- `src/types/` — shared domain types.
+
+Proposal:
+
+1. **Keep one crate per migrated JS module** (the `rust-anything` unit
+   boundary already matches `module-status.md` rows and keeps PRs small —
+   AGENTS.md rule 3/9). Crates remain `publish = false` path dependencies,
+   exactly like `qoder-cosy` today.
+2. **Real API shape**: typed structs/enums at the domain boundary; plain
+   functions, no `serde_json::Value` in signatures except where the domain
+   genuinely is "arbitrary JSON" (e.g. passthrough translators — those may
+   keep `Value` but drop the JS-semantics engine). `from_body(&Value)`
+   extraction helpers are acceptable at the request-body edge (see
+   `MaxTokensInput::from_body`).
+3. **Shared domain types**: introduce one small crate (e.g.
+   `rust/openai-types` or fold into `js-bridge`'s successor) for `Chunk`,
+   `Usage`, `ToolCall`, `Message`, `FinishReason` once the first
+   stream/translator crates migrate — otherwise each `*-to-openai` crate
+   will invent its own. `reference/openproxy/src/types` +
+   `core/translator` should re-use or re-export it rather than duplicate.
+   Decide the home when migrating the first SSE/stream crate, not before.
+4. **openproxy integration**: path deps in `reference/openproxy/Cargo.toml`
+   (monorepo-relative, as `qoder-cosy`); replace the corresponding
+   `core/translator/*` helper bodies with calls into the crate; delete the
+   local re-implementation in the same PR (AGENTS.md rule 5 — no duplicate
+   implementations). Recorded-case replay tests live in the crate
+   (`tests/recorded.rs`); openproxy keeps a thin smoke/parity test like
+   `tests/qoder_cosy_oracle.rs`.
+5. **Crate naming**: keep `rust/<kebab-name>` dirs and Cargo package names;
+   the `-rs` suffixes in some `Cargo.toml`s (`crate-type cdylib`) disappear
+   with the NAPI bridge.
+
+## 3. Per-crate migration order and effort
+
+Effort assumes the `max-tokens` pattern: typed API + `from_body`-style
+extractor where needed + `tests/unit.rs` + `tests/recorded.rs` replay +
+`napi-compat` feature preserving the JS bridge.
+
+### Tier 0 — done / in place
+
+| Crate | State |
+|-------|-------|
+| `js-bridge` | Real shared helpers; permanent until last scaffold deleted. |
+| `qoder-cosy` | Consumed by openproxy; still `Value`-based `port::` API — candidate for a typed-API pass when its consumers are touched. |
+| `max-tokens` | Hybrid exemplar (this change). |
+
+### Tier 1 — leaf exemplars (pure functions, small `port.rs`, few JS edges)
+
+Best next candidates; each is an independent small PR.
+
+| Crate | port.rs | cases | Notes |
+|-------|--------:|------:|-------|
+| `model-markers` | 47 | 12 | `stripModelContextMarker` — string in/out. Trivial. |
+| `upstream-headers` | 110 | 25 | Header pair lists → `Vec<(String,String)>` / `HeaderMap`. |
+| `sse-utils` | 177 | 24 | `fmtThink`, `maskKey` — pure string fns. |
+| `responses-stream-helpers` | 98 | 178 | 2 of 4 exports ported; check which stay JS-only. |
+| `cline-auth` | 49 | 24 | Token/header builders — needs a credential type. |
+| `commandcode-headers` | 126 | 12 | `slugifyPath` etc. |
+| `claude-signature` | 151 | 24 | Signature parse/format — good enum candidate. |
+| `qoder-encoding` | 151 | 200 | `qoderEncodeBody` — bytes in/out. |
+| `sse` | 206 | 51 | `sseChunk`/`chatChunkSse` — first crate needing the shared `Chunk` type; do after deciding §2.3. |
+| `db-migrations` | 17 | 1 | `latestVersion` — trivial but low value; batch with `db-helpers`. |
+| `db-helpers` | 202 | 127 | `parseJson`/`stringifyJson`/`stripNullBytes` — JSON-edge semantics; real API likely thin wrappers over `serde_json` + documented divergences. |
+| `error-utils` | 275 | 521 | `buildErrorBody` — typed `ErrorBody` struct; `Response`/async fns stay JS-only (boundary note). |
+| `client-detector` | 259 | 344 | User-agent → client enum. Nice typed-enum exemplar. |
+| `codex-tool-schema` | 201 | 116 | Tool-schema stats mutation — decide return-by-value vs mutation. |
+| `image-sniff` | 534 | 1064 | `sniffImageFormat`/`sniffImageDimensions` — pure byte parsing; excellent typed exemplar (`ImageFormat`, `Dimensions` enums) despite size. |
+| `aws-event-stream` | 457 | 123 | `crc32`/`encodeEventFrame` — real binary types; `parseEventFrame` stays JS-only (`instanceof Uint8Array`). |
+| `minimax-code-usage` | 498 | 502 | Parsers → typed structs. |
+| `gemini-web-capabilities` | 146 | 468 | Predicate fns over typed request flags. |
+| `deepseek-stream-format` | 525 | 1387 | Format helpers → typed enums. |
+| `token-refresh` | 477 | 1161 | Only 4 pure exports ported; refresh dispatch stays JS — partial migration, coordinate with oauth work. |
+
+Effort: ~0.5–2 days each (S: <300 port lines; M: 300–800).
+
+### Tier 2 — medium domain crates (need shared types or modest infra)
+
+`thinking-levels` (721), `tool-deduper` (487),
+`reasoning-content-injector` (441), `stream-helpers` (1157 — edits-replay
+adapters mean in-place mutation semantics; design owned-vs-borrowed API),
+`session-manager` (772), `usage-tracking` (1441), `provider-utils` (554),
+`provider-models` (452), `provider-capabilities` (950),
+`provider-pricing` (999, 7 120 cases), `model-utils` (376),
+`model-catalog` (360), `empty-failover` (559), `combo-utils` (730 port but
+7 818 cases), `rtk-filters` (1264), `rtk-autodetect` (683),
+`rtk-system-inject` (707), `kiro-session-replay` (551),
+`kiro-external-idp` (500), `oauth-provider-helpers` (209),
+`web-cookie-auth` (556), `gemini-cookies` (298), `aws-sigv4` (877),
+`aws-credentials` (411 — 2 of 4 exports; async/cache parts stay JS),
+`cursor-checksum` (693), `cursor-models` (675), `grok-cli-models` (572),
+`kimchi-models` (550), `commandcode-models` (155), `copilot-models` (192),
+`qoder-models` (463), `qoder-constants` (332), `qoder-context-tier` (450),
+`qoder-queue` (327), `qoder-sse` (278), `systemone-router` (908),
+`capacity-adapter` (945), `minimax…` (above), `nous` (570),
+`zed-auth` (1265), `deepseek-pow` (680), `deepseek-stream-format` (above),
+`openai-format` (684), `responsesapi-rs` (1040).
+
+Translator pairs (`commandcode-to-openai` 2070, `gemini-to-openai` 1992,
+`kiro-to-openai` 1954, `ollama-to-openai` 1802, `openai-to-antigravity`
+1545, `cursor-resp` 74) sit here too — they need the shared `Chunk`/`Usage`
+types from §2.3 first, then become mostly mechanical.
+
+Effort: ~2–5 days each (M–L).
+
+### Tier 3 — large / entangled (do last, possibly split per-export)
+
+`translator-concerns` (5 494 port lines, 35 ported exports — split into
+per-concern crates or one crate with per-export modules),
+`account-fallback` (2293), `claude-cloaking` (1323),
+`opencode-fingerprint` (1362), `cursor-protobuf` (2504 — codec primitives
+are real-able; the request builders stay JS-only for uuid/zlib/env),
+`chatgpt-web-delta` (1038 — class state machine; port as a struct with
+explicit state), `grok-web-tools` (2679), `web-tools` (2549),
+`deepseekwebtools-rs` (3825). Several have `js_only` exports that must
+remain JS until their dependencies migrate — track per-export, not
+per-crate, in `module-status.md`.
+
+Effort: 1–3 weeks each; `translator-concerns` likely needs splitting.
+
+## 4. Port-format artifacts — disposition
+
+| Artifact | During transition | Sunset criteria |
+|----------|-------------------|-----------------|
+| `cases.jsonl`, `inputs.jsonl` | **Keep** — the executable oracle; replayed by `tests/recorded.rs` in the real crate. | Delete only if the behavioral spec + typed tests fully supersede them; recommend keeping indefinitely as regression corpus. |
+| `parity-manual.mjs`, `fuzz-parity.mjs`, `oracle.mjs`, `gen-inputs.mjs`, `recorded-from.json`, `rust-anything.json` | **Keep** for the `napi-compat` feature until the JS wrapper is retired. | Delete with the feature. |
+| `src/{js,utf16,wire,port}.rs`, `src/napi.rs`, `index.cjs`, `build.rs` (napi part) | Compiled **only** under non-default `napi-compat` cargo feature (pattern below). | Delete feature + files + the JS wrapper's `require` + `.orig.js` oracle once openproxy consumes the real API and the JS call site is removed. |
+| `js-bridge` | Shared by all compat builds. | Delete after the last `napi-compat` feature is gone. |
+| `.orig.js` files next to JS wrappers (e.g. `.maxTokens.orig.js`) | Oracle + fallback for wire-unencodable args. | Delete when the JS wrapper itself is deleted (GOAL: JS business logic removed). |
+
+Rule going forward: **no crate keeps the JS-semantics engine in its
+default build.** If a JS call site still needs the old behavior, that is
+what `napi-compat` is for — time-boxed, per crate, tracked in
+`module-status.md`.
+
+### The `napi-compat` pattern (from `rust/max-tokens`)
+
+```toml
+[features]
+default = []
+napi-compat = ["dep:napi", "dep:napi-derive", "dep:js-bridge"]
+
+[dependencies]
+serde_json = "1"          # real API may still use Value at boundaries
+napi = { version = "3", optional = true }
+napi-derive = { version = "3", optional = true }
+js-bridge = { path = "../js-bridge", optional = true }
+```
+
+- `src/lib.rs`: real typed API unconditionally; scaffold modules gated:
+  `#[cfg(feature = "napi-compat")] pub mod js; pub mod port; …`
+- `src/napi.rs`: the generated `#[napi]` fns + binary wire, moved out of
+  `lib.rs` verbatim (adjust `use` paths only).
+- `build.rs`: `if env::var_os("CARGO_FEATURE_NAPI_COMPAT").is_some() { napi_build::setup(); }`
+- `#![forbid(unsafe_code)]` cannot be crate-level while `napi-compat`
+  exists (the wire uses `unsafe`); document instead.
+- Rebuild the `.node` for JS with `cargo build --features napi-compat`
+  and copy `target/<profile>/lib<name>.dll|so|dylib` → `<name>.node`
+  (what `rust-anything build` automates today).
+
+## 5. Recorded cases as the test suite for real crates
+
+`cases.jsonl` lines look like `{"fn":"adjustMaxTokens","args":[…],"ok":…}`
+with `{"error":"…"}` for throws, and marker objects for values JSON can't
+express (`$undefined`, `$num`, `$bigint`, `$date`, `$utf16`, `$map`,
+`$set`, `$bytes`, `$buffer`). The real-crate test pattern
+(`rust/max-tokens/tests/recorded.rs`):
+
+1. `include_str!("../cases.jsonl")`, iterate lines.
+2. Decode each case into the typed domain via a small per-crate decoder
+   (`opt_num`, `is_undef_marker`, …). Cases needing JS-only coercions —
+   non-numeric scalars where the domain is numeric, `null` bodies that
+   throw, BigInt/Date/Symbol args, non-JSON-shaped results — are
+   **skipped and counted**, not failed.
+3. Replay the rest through the real API and assert equality; print
+   `total / replayed / skipped` and assert a minimum replay count so the
+   harness can't silently decay.
+4. Document every skip class as a deliberate `INTENTIONAL_CHANGE`/
+   unreachable-in-practice divergence in the crate docs (max-tokens
+   example: 2 130 total → 586 replayed → 1 544 skipped, all JS-coercion
+   fuzz).
+
+`tests/unit.rs` adds hand-written typed tests for the domain semantics
+(order of operations, edge cases the corpus under-covers).
+
+The `.mjs` harnesses stay useful while `napi-compat` exists (they diff the
+JS original vs the compat build). After sunset, coverage = typed unit tests
++ recorded replay + openproxy consumer tests. Optional later: `proptest`/
+`quickcheck` over the typed domain.
+
+## 6. Exemplar: `rust/max-tokens` (this change)
+
+- **Real API** (`src/lib.rs`): `DEFAULT_MAX_TOKENS`/`DEFAULT_MIN_TOKENS`/
+  `BUDGET_TOKENS_BUFFER` consts; `MaxTokensInput { max_tokens, has_tools,
+  thinking_budget_tokens }` with `from_body(&serde_json::Value)`;
+  `adjust_max_tokens(&MaxTokensInput, ceiling: Option<f64>) -> f64`.
+- **Scaffold preserved** under `napi-compat` (`src/{js,utf16,wire,port}.rs`
+  + `src/napi.rs`); `cargo build --features napi-compat` reproduces
+  `max_tokens.node` — verified: `index.cjs` → `adjustMaxTokens({max_tokens:100,tools:[{}]})` → `32000`.
+- **Tests**: `tests/unit.rs` (10 typed tests), `tests/recorded.rs`
+  (586 recorded cases replayed, 0 mismatches).
+- **Divergences documented** (numeric-only API; `f64` return; null-body
+  throw unreachable) — candidates for `INTENTIONAL_CHANGE` rows in
+  `module-status.md`.
+- **Files changed**: `Cargo.toml`, `build.rs`, `src/lib.rs` (rewritten),
+  `src/napi.rs` (new, scaffold bindings moved), `tests/{unit,recorded}.rs`
+  (new). `cases.jsonl`, `index.cjs`, `.mjs` harnesses untouched.
+
+Verification run:
+
+```sh
+cd rust/max-tokens
+cargo build && cargo test            # 11 tests pass; 586/2130 replayed
+cargo build --features napi-compat   # compat .node still builds
+```
+
+## 7. Risks / open questions
+
+- **JS call sites**: every migrated crate's `index.cjs` is `require`d by a
+  JS wrapper. Until openproxy replaces that call site, `napi-compat` must
+  keep building — do not delete `.orig.js`/wrapper early (AGENTS.md rules
+  4–5).
+- **`Value`-based consumers**: `qoder-cosy` proves openproxy will consume
+  `serde_json::Value` APIs. Decide per crate whether "real" means fully
+  typed structs (preferred) or typed-fn-over-`Value` (acceptable at wire
+  boundaries, e.g. passthrough translators like `cursor-resp` whose whole
+  job is identity on `Value`).
+- **Duplicated logic in openproxy**: `max_tokens_helper.rs` vs
+  `formats/maxTokens.js` (§1) — audit other `core/translator/helpers/*`
+  for similar re-implementations before wiring crates in.
+- **Untracked crates** (`rust/kiro-to-openai/`) — verify status before
+  planning their migration.
+- **`js_only` exports**: several `RUST_PASS` rows ported only part of a JS
+  module. Real-crate migration should track remaining JS exports; the
+  crate is "real" only for the ported surface.

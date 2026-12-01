@@ -1,149 +1,157 @@
-//! JS bindings for `js/9router/open-sse/translator/formats/maxTokens.js`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! Adjusted `max_tokens` computation.
+//!
+//! Real-Rust port of 9router `open-sse/translator/formats/maxTokens.js`
+//! (`adjustMaxTokens`), migrated off the rust-anything JS-semantics scaffold.
+//! Reference behavior: `js/9router/open-sse/translator/formats/.maxTokens.orig.js`
+//! (the preserved original / parity oracle).
+//!
+//! Semantics, in order:
+//! 1. `body.max_tokens` absent or JS-falsy (`0`, `-0`, `NaN`, `null`,
+//!    `undefined`) → [`DEFAULT_MAX_TOKENS`] (64 000).
+//! 2. If the request carries a non-empty `tools` array and the result is
+//!    below [`DEFAULT_MIN_TOKENS`] (32 000) → raised to 32 000. (Tool-call
+//!    argument streaming needs the headroom.)
+//! 3. If `body.thinking.budget_tokens` is truthy and the result is
+//!    `<= budget_tokens` → `budget_tokens + 1024` (Claude API requires
+//!    `max_tokens` strictly greater than the thinking budget).
+//! 4. The result is clamped to `ceiling`; the JS default parameter applies
+//!    only for `undefined`, so `None` maps to [`DEFAULT_MAX_TOKENS`].
+//!
+//! Recorded-case verification: `tests/recorded.rs` replays the rust-anything
+//! `cases.jsonl` corpus (2 130 cases) through [`MaxTokensInput::from_body`]
+//! and asserts every case representable in the typed domain matches.
+//!
+//! Documented divergences from the JS original (`INTENTIONAL_CHANGE`
+//! candidates — see docs/migration/real-crate-migration.md):
+//! - **Numeric-only API.** JS echoes back non-numeric truthy values
+//!   (`"max_tokens": " "` → returns `" "`, `true` → `true`, `{}` → `{}`).
+//!   [`MaxTokensInput::from_body`] treats non-numeric fields as absent.
+//!   Real callers (OpenAI-compatible request bodies, the Rust translator)
+//!   always send numbers, so this is unreachable in practice.
+//! - **`f64` return.** JS can return `Infinity` (e.g. `budget_tokens` near
+//!   `f64::MAX`); consumers that need an integer token count should clamp.
+//! - **`null`/non-object bodies.** JS throws `TypeError` reading
+//!   `max_tokens` of `null`/`undefined`; the typed API has no body argument
+//!   to be null — extraction yields the all-default input instead.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,utf16,wire,port}.rs` + `src/napi.rs` are the rust-anything
+//! port-format scaffold, compiled only under the non-default `napi-compat`
+//! feature so `index.cjs` / `js/9router/.../maxTokens.js` keep working
+//! during the JS→Rust transition. They contain the JS-semantics engine
+//! (`js_typeof`/`js_truthy`/marker objects) and are slated for deletion —
+//! see the feature comment in `Cargo.toml`.
 
-use napi_derive::napi;
+// The real API above is `unsafe`-free. The `napi-compat` transition module
+// (src/napi.rs) retains the scaffold's `unsafe` buffer access, so the crate
+// cannot carry `#![forbid(unsafe_code)]` until that feature is deleted.
 
-pub mod js;
-pub mod port;
-pub mod wire;
-
-#[allow(unused_imports)]
 use serde_json::Value;
-pub mod utf16;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+/// JS default for `body.max_tokens` / the `ceiling` default parameter.
+pub const DEFAULT_MAX_TOKENS: f64 = 64_000.0;
+
+/// Floor applied when the request carries tools.
+pub const DEFAULT_MIN_TOKENS: f64 = 32_000.0;
+
+/// Buffer added on top of `thinking.budget_tokens` so `max_tokens` is
+/// strictly greater (Claude API rejects equality).
+pub const BUDGET_TOKENS_BUFFER: f64 = 1_024.0;
+
+/// The fields of an OpenAI-style chat request body that
+/// `adjustMaxTokens` reads. Construction is the caller's responsibility;
+/// [`MaxTokensInput::from_body`] performs the JS-faithful extraction for
+/// `serde_json::Value` bodies.
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub struct MaxTokensInput {
+    /// `body.max_tokens` as a number. JS-falsy values (`0`, `-0`, `NaN`)
+    /// may be stored; [`adjust_max_tokens`] applies the `||` default.
+    pub max_tokens: Option<f64>,
+    /// `body.tools` is an array with `length > 0`.
+    pub has_tools: bool,
+    /// `body.thinking.budget_tokens` as a number.
+    pub thinking_budget_tokens: Option<f64>,
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
+impl MaxTokensInput {
+    /// Extract the `adjustMaxTokens` inputs from a request body.
+    ///
+    /// - `max_tokens` / `budget_tokens`: `as_f64` only — non-numeric JSON
+    ///   (strings, bools, objects, arrays) yields `None`, matching the
+    ///   documented numeric-only divergence above.
+    /// - `tools`: `true` only for a non-empty JSON array (mirrors
+    ///   `body.tools && Array.isArray(body.tools) && body.tools.length > 0`).
+    /// - `thinking`: `?.` semantics — a non-object `thinking` value yields
+    ///   `None` for the budget.
+    pub fn from_body(body: &Value) -> Self {
+        let max_tokens = body.get("max_tokens").and_then(Value::as_f64);
+        let has_tools = body
+            .get("tools")
+            .and_then(Value::as_array)
+            .is_some_and(|tools| !tools.is_empty());
+        let thinking_budget_tokens = body
+            .get("thinking")
+            .and_then(|thinking| thinking.get("budget_tokens"))
+            .and_then(Value::as_f64);
+        Self {
+            max_tokens,
+            has_tools,
+            thinking_budget_tokens,
+        }
     }
 }
 
-/// `adjustMaxTokens`.
-#[napi(js_name = "adjustMaxTokens")]
-pub fn adjust_max_tokens(body: String, ceiling: String) -> napi::Result<String> {
-    run(move || {
-        let body = crate::js::from_json(&body)?;
-        let ceiling = crate::js::from_json(&ceiling)?;
-        let out = port::adjust_max_tokens(body, ceiling)?;
-        crate::js::to_json(&out)
-    })
+/// JS truthiness for numbers: everything except `0`, `-0` and `NaN`.
+fn js_number_truthy(n: f64) -> bool {
+    n != 0.0 && !n.is_nan()
 }
 
-// ---- the binary wire ------------------------------------------------------------------------
+/// Adjust `max_tokens` based on request context.
+///
+/// Port of `adjustMaxTokens` (`open-sse/translator/formats/maxTokens.js`).
+/// `ceiling` is the upper bound; pass `None` for the JS default parameter
+/// (`undefined` → [`DEFAULT_MAX_TOKENS`]).
+pub fn adjust_max_tokens(input: &MaxTokensInput, ceiling: Option<f64>) -> f64 {
+    // `body.max_tokens || DEFAULT_MAX_TOKENS`
+    let mut max_tokens = input
+        .max_tokens
+        .filter(|v| js_number_truthy(*v))
+        .unwrap_or(DEFAULT_MAX_TOKENS);
 
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
+    // Auto-increase for tool calling to prevent truncated arguments.
+    if input.has_tools && max_tokens < DEFAULT_MIN_TOKENS {
+        max_tokens = DEFAULT_MIN_TOKENS;
+    }
 
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-}
-
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| *w.borrow_mut() = Some((input, output, len)));
-}
-
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
-
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
-                }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
-            }
-            Ok(()) => {}
+    // Ensure max_tokens > thinking.budget_tokens (Claude API requirement).
+    if let Some(budget) = input
+        .thinking_budget_tokens
+        .filter(|v| js_number_truthy(*v))
+    {
+        if max_tokens <= budget {
+            max_tokens = budget + BUDGET_TOKENS_BUFFER;
         }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
-        }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
+    }
+
+    // Never exceed the ceiling.
+    let ceiling = ceiling.unwrap_or(DEFAULT_MAX_TOKENS);
+    if max_tokens > ceiling {
+        max_tokens = ceiling;
+    }
+
+    max_tokens
 }
 
-static S_ADJUST_MAX_TOKENS_0: wire::Schema = wire::Schema::Dyn;
-static S_ADJUST_MAX_TOKENS_1: wire::Schema = wire::Schema::Dyn;
-static S_ADJUST_MAX_TOKENS_OUT: wire::Schema = wire::Schema::Dyn;
+// ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
 
-/// `adjustMaxTokens` over the binary wire.
-#[napi(js_name = "adjustMaxTokensWire")]
-pub fn adjust_max_tokens_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let body: Value = wire::read_value(r, &S_ADJUST_MAX_TOKENS_0)?;
-        let ceiling: Value = wire::read_value(r, &S_ADJUST_MAX_TOKENS_1)?;
-        let out = &port::adjust_max_tokens(body, ceiling)?;
-        wire::write_value(w, out, &S_ADJUST_MAX_TOKENS_OUT)?;
-        Ok(())
-    })
-}
+#[cfg(feature = "napi-compat")]
+pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
+#[cfg(feature = "napi-compat")]
+pub mod port;
+#[cfg(feature = "napi-compat")]
+pub mod utf16;
+#[cfg(feature = "napi-compat")]
+pub(crate) mod wire;
