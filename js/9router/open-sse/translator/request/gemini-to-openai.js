@@ -1,157 +1,64 @@
 import { register } from "../index.js";
 import { FORMATS } from "../formats.js";
-import { adjustMaxTokens } from "../formats/maxTokens.js";
-import { encodeDataUri } from "../concerns/image.js";
-import { collapseTextParts } from "../concerns/message.js";
-import { ROLE, GEMINI_ROLE, OPENAI_BLOCK } from "../schema/index.js";
+import { createRequire } from "node:module";
+import { geminiToOpenAIRequest as origGeminiToOpenAIRequest } from "./.gemini-to-openai.orig.js";
+import { revive } from "../../../../../rust/gemini-to-openai-request/revive.mjs";
 
-// Convert Gemini request to OpenAI format
+const require = createRequire(import.meta.url);
+const rustGemini = require("../../../../../rust/gemini-to-openai-request/index.cjs");
+
+// Mirrors index.cjs's wDyn encoder: returns false for anything the wire
+// cannot represent. `seen` tracks the current recursion path only, so DAG
+// sharing stays wire-safe like wDyn. Map, Set, Date and typed arrays DO
+// cross the JSON path (as $map/$set/$date/$bytes markers), so their contents
+// are checked recursively — but NOT the binary wire, which rejects them and
+// falls back to the JSON path inside index.cjs.
+const wireSafe = (v, seen = new Set()) => {
+  switch (typeof v) {
+    case "undefined":
+    case "boolean":
+    case "number":
+    case "string":
+      return true;
+    case "object": {
+      if (v === null) return true;
+      if (v instanceof Date) return true;
+      if (ArrayBuffer.isView(v)) return true;
+      if (seen.has(v)) return false;
+      seen.add(v);
+      let ok;
+      if (v instanceof Map) {
+        ok = [...v].every(([k, x]) => wireSafe(k, seen) && wireSafe(x, seen));
+      } else if (v instanceof Set) {
+        ok = [...v].every((x) => wireSafe(x, seen));
+      } else if (Array.isArray(v)) {
+        ok = v.every((x) => wireSafe(x, seen));
+      } else {
+        const p = Object.getPrototypeOf(v);
+        ok =
+          (p === Object.prototype || p === null) &&
+          Object.keys(v).every((k) => wireSafe(v[k], seen));
+      }
+      seen.delete(v);
+      return ok;
+    }
+    default:
+      return false; // bigint, function, symbol
+  }
+};
+
+// geminiToOpenAIRequest is ported to Rust (rust/gemini-to-openai-request).
+// Pure function — no state, no mutation, no entropy. The result is run
+// through `revive`: on the binary-wire path index.cjs's rDyn decoder has no
+// marker tags, so port-emitted `{"$undefined": true}` / `{"$num": ...}`
+// markers (e.g. `function.name` reads that are undefined) arrive as plain
+// objects and must become real values again — the JSON path already revives.
 export function geminiToOpenAIRequest(model, body, stream) {
-  const result = {
-    model: model,
-    messages: [],
-    stream: stream
-  };
-
-  // Generation config
-  if (body.generationConfig) {
-    const config = body.generationConfig;
-    if (config.maxOutputTokens) {
-      const tempBody = { max_tokens: config.maxOutputTokens, tools: body.tools };
-      result.max_tokens = adjustMaxTokens(tempBody);
-    }
-    if (config.temperature !== undefined) {
-      result.temperature = config.temperature;
-    }
-    if (config.topP !== undefined) {
-      result.top_p = config.topP;
-    }
+  if (!wireSafe(model) || !wireSafe(body) || !wireSafe(stream)) {
+    return origGeminiToOpenAIRequest(model, body, stream);
   }
-
-  // System instruction
-  if (body.systemInstruction) {
-    const systemText = extractGeminiText(body.systemInstruction);
-    if (systemText) {
-      result.messages.push({
-        role: ROLE.SYSTEM,
-        content: systemText
-      });
-    }
-  }
-
-  // Convert contents to messages
-  if (body.contents && Array.isArray(body.contents)) {
-    for (const content of body.contents) {
-      const converted = convertGeminiContent(content);
-      if (converted) {
-        if (Array.isArray(converted)) result.messages.push(...converted);
-        else result.messages.push(converted);
-      }
-    }
-  }
-
-  // Tools
-  if (body.tools && Array.isArray(body.tools)) {
-    result.tools = [];
-    for (const tool of body.tools) {
-      if (tool.functionDeclarations) {
-        for (const func of tool.functionDeclarations) {
-          result.tools.push({
-            type: OPENAI_BLOCK.FUNCTION,
-            function: {
-              name: func.name,
-              description: func.description || "",
-              parameters: func.parameters || { type: "object", properties: {} }
-            }
-          });
-        }
-      }
-    }
-  }
-
-  return result;
+  return revive(rustGemini.geminiToOpenAIRequest(model, body, stream));
 }
 
-// Convert Gemini content to OpenAI message
-function convertGeminiContent(content) {
-  const role = content.role === GEMINI_ROLE.USER ? ROLE.USER : ROLE.ASSISTANT;
-  
-  if (!content.parts || !Array.isArray(content.parts)) {
-    return null;
-  }
-
-  const parts = [];
-  const toolCalls = [];
-  const toolResults = [];
-
-  for (const part of content.parts) {
-    if (part.text !== undefined) {
-      parts.push({ type: OPENAI_BLOCK.TEXT, text: part.text });
-    }
-
-    if (part.inlineData) {
-      parts.push({
-        type: OPENAI_BLOCK.IMAGE_URL,
-        image_url: {
-          url: encodeDataUri(part.inlineData.mimeType, part.inlineData.data)
-        }
-      });
-    }
-
-    if (part.functionCall) {
-      // Gemini lacks a native call id; derive a deterministic one from the name so the
-      // matching functionResponse maps to the same tool_call_id (providers require pairing).
-      toolCalls.push({
-        id: part.functionCall.id || `call_${part.functionCall.name}`,
-        type: OPENAI_BLOCK.FUNCTION,
-        function: {
-          name: part.functionCall.name,
-          arguments: JSON.stringify(part.functionCall.args || {})
-        }
-      });
-    }
-
-    if (part.functionResponse) {
-      toolResults.push({
-        role: ROLE.TOOL,
-        tool_call_id: part.functionResponse.id || `call_${part.functionResponse.name}`,
-        content: JSON.stringify(part.functionResponse.response?.result || part.functionResponse.response || {})
-      });
-    }
-  }
-
-  let message = null;
-  if (toolCalls.length > 0) {
-    message = { role: ROLE.ASSISTANT };
-    if (parts.length > 0) {
-      message.content = parts.length === 1 ? parts[0].text : parts;
-    }
-    message.tool_calls = toolCalls;
-  } else if (parts.length > 0) {
-    message = {
-      role,
-      content: collapseTextParts(parts)
-    };
-  }
-
-  // Complete the parts scan before returning: parallel results must all precede
-  // any co-located follow-up text or calls in the OpenAI message sequence.
-  if (toolResults.length > 0) {
-    return message ? [...toolResults, message] : toolResults;
-  }
-  return message;
-}
-
-// Extract text from Gemini content
-function extractGeminiText(content) {
-  if (typeof content === "string") return content;
-  if (content.parts && Array.isArray(content.parts)) {
-    return content.parts.map(p => p.text || "").join("");
-  }
-  return "";
-}
-
-// Register
 register(FORMATS.GEMINI, FORMATS.OPENAI, geminiToOpenAIRequest, null);
 register(FORMATS.GEMINI_CLI, FORMATS.OPENAI, geminiToOpenAIRequest, null);
-
