@@ -1,0 +1,130 @@
+{"fn": "normalizeResponsesInput", "args": ["hello"]}
+{"fn": "normalizeResponsesInput", "args": [""]}
+{"fn": "normalizeResponsesInput", "args": ["   "]}
+{"fn": "normalizeResponsesInput", "args": ["  hi  "]}
+{"fn": "normalizeResponsesInput", "args": ["\u00e6\u2014\u00a5\u00e6\u0153\u00ac\u00e8\u00aa\u017e"]}
+{"fn": "normalizeResponsesInput", "args": ["..."]}
+{"fn": "normalizeResponsesInput", "args": [[]]}
+{"fn": "normalizeResponsesInput", "args": [[1, "x"]]}
+{"fn": "normalizeResponsesInput", "args": [[{"type": "message", "role": "user", "content": []}]]}
+{"fn": "normalizeResponsesInput", "args": [null]}
+{"fn": "normalizeResponsesInput", "args": [null]}
+{"fn": "normalizeResponsesInput", "args": [0]}
+{"fn": "normalizeResponsesInput", "args": [false]}
+{"fn": "normalizeResponsesInput", "args": [{}]}
+{"fn": "normalizeResponsesInput", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]}
+{"fn": "normalizeResponsesInput", "args": [[null]]}
+{"fn": "normalizeResponsesInput", "args": [[null]]}
+{"fn": "normalizeResponsesInput", "args": [[{"role": "user"}]]}
+{"fn": "normalizeResponsesInput", "args": ["\u00f0\u0178\u02dc\u20acemoji"]}
+{"fn": "normalizeResponsesInput", "args": [{"$utf16": [55296, 108, 111, 110, 101]}]}
+{"fn": "clampResponsesCallId", "args": ["short", {"now": 1700000000000}]}
+{"fn": "clampResponsesCallId", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", {"now": 1700000000000}]}
+{"fn": "clampResponsesCallId", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", {"now": 1700000000000}]}
+{"fn": "clampResponsesCallId", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", {"now": 1700000000000}]}
+{"fn": "clampResponsesCallId", "args": ["", {"now": 1700000000000}]}
+{"fn": "clampResponsesCallId", "args": [null, {"now": 1700000000000}]}
+{"fn": "clampResponsesCallId", "args": [null, {"now": 1700000000000}]}
+{"fn": "clampResponsesCallId", "args": [0, {"now": 1700000000000}]}
+{"fn": "clampResponsesCallId", "args": [false, {"now": 1700000000000}]}
+{"fn": "clampResponsesCallId", "args": [{}, {"now": 1700000000000}]}
+{"fn": "clampResponsesCallId", "args": [[], {"now": 1700000000000}]}
+{"fn": "clampResponsesCallId", "args": ["\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac\u00f0\u0178\u02dc\u20ac", {"now": 1700000000000}]}
+{"fn": "clampResponsesCallId", "args": [{"$utf16": [55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296, 55296]}, {"now": 1700000000000}]}
+{"fn": "clampResponsesCallId", "args": [{"$utf16": [97, 98]}, {"now": 1700000000000}]}
+{"fn": "clampResponsesCallId", "args": [123, {"now": 1700000000000}]}
+{"fn": "clampResponsesCallId", "args": [true, {"now": 1700000000000}]}
+{"fn": "clampResponsesCallId", "args": ["ok", {"now": "notanum"}]}
+{"fn": "clampResponsesCallId", "args": ["ok", {"now": {"$num": "NaN"}}]}
+{"fn": "clampResponsesCallId", "args": ["ok", {"now": {"$num": "Infinity"}}]}
+{"fn": "coerceResponsesArguments", "args": [null]}
+{"fn": "coerceResponsesArguments", "args": [null]}
+{"fn": "coerceResponsesArguments", "args": [""]}
+{"fn": "coerceResponsesArguments", "args": ["{}"]}
+{"fn": "coerceResponsesArguments", "args": ["{bad"]}
+{"fn": "coerceResponsesArguments", "args": ["[1,2]"]}
+{"fn": "coerceResponsesArguments", "args": ["  {\"a\":1}  "]}
+{"fn": "coerceResponsesArguments", "args": ["null"]}
+{"fn": "coerceResponsesArguments", "args": ["123"]}
+{"fn": "coerceResponsesArguments", "args": ["\"str\""]}
+{"fn": "coerceResponsesArguments", "args": [5]}
+{"fn": "coerceResponsesArguments", "args": [0]}
+{"fn": "coerceResponsesArguments", "args": [{"$num": "NaN"}]}
+{"fn": "coerceResponsesArguments", "args": [{"$num": "Infinity"}]}
+{"fn": "coerceResponsesArguments", "args": [true]}
+{"fn": "coerceResponsesArguments", "args": [false]}
+{"fn": "coerceResponsesArguments", "args": [{}]}
+{"fn": "coerceResponsesArguments", "args": [{"a": 1, "b": [2, null]}]}
+{"fn": "coerceResponsesArguments", "args": [[]]}
+{"fn": "coerceResponsesArguments", "args": [[1, "x"]]}
+{"fn": "coerceResponsesArguments", "args": [{"$bigint": "123"}]}
+{"fn": "coerceResponsesArguments", "args": [{"$bigint": "-5"}]}
+{"fn": "coerceResponsesArguments", "args": [{"$date": "2024-01-01T00:00:00.000Z"}]}
+{"fn": "coerceResponsesArguments", "args": [{"$date": "Invalid"}]}
+{"fn": "coerceResponsesArguments", "args": [{"$bytes": [1, 2, 255]}]}
+{"fn": "coerceResponsesArguments", "args": [{"$buffer": [104, 105]}]}
+{"fn": "coerceResponsesArguments", "args": [{"$map": [[["k", 1]]]}]}
+{"fn": "coerceResponsesArguments", "args": [{"$set": [1, 2]}]}
+{"fn": "coerceResponsesArguments", "args": [{"nested": {"$undefined": true}}]}
+{"fn": "coerceResponsesArguments", "args": [[{"$undefined": true}, {"a": {"$undefined": true}}]]}
+{"fn": "coerceResponsesArguments", "args": ["\u00f0\u0178\u02dc\u20ac"]}
+{"fn": "coerceResponsesArguments", "args": [{"$utf16": [97, 55296]}]}
+{"fn": "coerceResponsesArguments", "args": [{"$utf16": [97, 55296]}]}
+{"fn": "coerceResponsesOutput", "args": ["text"]}
+{"fn": "coerceResponsesOutput", "args": [""]}
+{"fn": "coerceResponsesOutput", "args": [null]}
+{"fn": "coerceResponsesOutput", "args": [null]}
+{"fn": "coerceResponsesOutput", "args": [0]}
+{"fn": "coerceResponsesOutput", "args": [5]}
+{"fn": "coerceResponsesOutput", "args": [-3.14]}
+{"fn": "coerceResponsesOutput", "args": [{"$num": "NaN"}]}
+{"fn": "coerceResponsesOutput", "args": [{"$num": "-0"}]}
+{"fn": "coerceResponsesOutput", "args": [true]}
+{"fn": "coerceResponsesOutput", "args": [false]}
+{"fn": "coerceResponsesOutput", "args": [{}]}
+{"fn": "coerceResponsesOutput", "args": [{"a": 1}]}
+{"fn": "coerceResponsesOutput", "args": [[]]}
+{"fn": "coerceResponsesOutput", "args": [[1, "x"]]}
+{"fn": "coerceResponsesOutput", "args": [[null, null, "a", 5, {}, [1, 2]]]}
+{"fn": "coerceResponsesOutput", "args": [[{"text": "hello"}, {"text": 5}, {"noText": 1}, null, "str", {"text": null}, {"text": [1, 2]}, {"text": {"a": 1}}]]}
+{"fn": "coerceResponsesOutput", "args": [{"$bigint": "42"}]}
+{"fn": "coerceResponsesOutput", "args": [{"$date": "2024-06-01T12:00:00.000Z"}]}
+{"fn": "coerceResponsesOutput", "args": [{"$date": "Invalid"}]}
+{"fn": "coerceResponsesOutput", "args": [{"$bytes": [65, 66]}]}
+{"fn": "coerceResponsesOutput", "args": [{"$buffer": [1]}]}
+{"fn": "coerceResponsesOutput", "args": [{"$map": []}]}
+{"fn": "coerceResponsesOutput", "args": [{"$set": []}]}
+{"fn": "coerceResponsesOutput", "args": [{"$undefined": true}]}
+{"fn": "coerceResponsesOutput", "args": [{"nested": {"deep": [1, {"x": {"$undefined": true}}]}}]}
+{"fn": "convertResponsesApiFormat", "args": [{}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": ""}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": null}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": 0}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": false}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": "hello"}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": "   "}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": []}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": [{"type": "message", "role": "user", "content": [{"type": "input_text", "text": "hi"}]}]}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": [{"role": "user", "content": "plain"}]}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": [{"type": "message", "role": "user"}]}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": [{"type": "message", "role": "user", "content": "str content"}]}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": [{"type": "message", "role": "user", "content": [{"type": "input_text", "text": "a"}, {"type": "input_text", "text": "b"}, {"type": "output_text", "text": "c"}, {"type": "input_image", "image_url": "http://x", "detail": "high"}, {"type": "input_image", "file_id": "fid"}, {"type": "other", "keep": 1}, "raw", 5, null]}]}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": [{"type": "function_call", "name": "fn", "arguments": "{}", "call_id": "c1"}]}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": [{"type": "function_call", "call_id": "c1"}]}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": [{"type": "function_call", "name": "  ", "call_id": "c1"}]}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": [{"type": "function_call", "name": 5, "call_id": "c1"}]}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": [{"type": "function_call", "name": "f", "arguments": {"a": 1}, "call_id": "c1"}, {"type": "function_call", "name": "g", "arguments": "[1]", "call_id": "c2"}, {"type": "function_call_output", "call_id": "c1", "output": "res1"}, {"type": "function_call_output", "call_id": "c2", "output": {"x": 1}}, {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "next"}]}]}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": [{"type": "reasoning", "summary": []}, {"type": "message", "role": "assistant", "content": [{"type": "output_text", "text": "think"}]}]}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": [{"type": "unknown_type", "foo": 1}, {"type": "message", "role": "user", "content": []}]}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": [null]}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": [null]}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": [5, "str", true]}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": "txt", "instructions": "be nice", "include": ["x"], "prompt_cache_key": "k", "store": true, "reasoning": {"e": 1}, "extra": "keep"}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": [{"type": "message", "role": "user", "content": [{"type": "input_text", "text": "a"}]}], "messages": [{"role": "old"}]}]}
+{"fn": "convertResponsesApiFormat", "args": [null]}
+{"fn": "convertResponsesApiFormat", "args": [null]}
+{"fn": "convertResponsesApiFormat", "args": ["str"]}
+{"fn": "convertResponsesApiFormat", "args": [5]}
+{"fn": "convertResponsesApiFormat", "args": [true]}
+{"fn": "convertResponsesApiFormat", "args": [[]]}
+{"fn": "convertResponsesApiFormat", "args": [[1]]}
