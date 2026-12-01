@@ -31,3 +31,4 @@ Thumbs.db
 
 # rust-anything tool source clone (local only)
 /reference/rust-anything/
+rust/*/shadow/
