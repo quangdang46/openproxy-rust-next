@@ -1,185 +1,111 @@
-/**
- * Kiro to OpenAI Response Translator
- * Converts Kiro/AWS CodeWhisperer streaming events to OpenAI SSE format
- */
 import { register } from "../index.js";
 import { FORMATS } from "../formats.js";
-import { ROLE, OPENAI_BLOCK } from "../schema/index.js";
-import { buildChunk } from "../concerns/chunk.js";
-import { toOpenAIUsage } from "../concerns/usage.js";
-import { fallbackToolCallId } from "../concerns/toolCall.js";
-import { reasoningDelta } from "../concerns/reasoning.js";
-import { toOpenAIFinish } from "../concerns/finishReason.js";
+import { createRequire } from "node:module";
+import { kiroToOpenAIResponse as origKiroToOpenAIResponse } from "./.kiro-to-openai.orig.js";
+import { revive } from "../../../../../rust/kiro-to-openai/revive.mjs";
 
-// Build chunk meta for current kiro state
-function chunkMeta(state) {
-  return { id: state.responseId, created: state.created, model: state.model || "kiro" };
-}
+const require = createRequire(import.meta.url);
+const rustKiro = require("../../../../../rust/kiro-to-openai/index.cjs");
 
-/**
- * Parse Kiro SSE event and convert to OpenAI format
- * Kiro events: assistantResponseEvent, codeEvent, supplementaryWebLinksEvent, etc.
- */
-// Kiro only accepts sanitized tool names; the request translator leaves the
-// reverse map on the stream state so calls come back under the client's names.
-function restoreToolName(state, name) {
-  const raw = name || "";
-  const map = state?.toolNameMap;
-  return map && typeof map.get === "function" && map.has(raw) ? map.get(raw) : raw;
-}
-
-export function kiroToOpenAIResponse(chunk, state) {
-  
-  if (!chunk) return null;
-
-  // If chunk is already in OpenAI format (from executor transform), return it
-  // with the client's tool names restored.
-  if (chunk.object === "chat.completion.chunk" && chunk.choices) {
-    if (!state?.toolNameMap?.size) return chunk;
-    return {
-      ...chunk,
-      choices: chunk.choices.map((choice) => {
-        const calls = choice?.delta?.tool_calls;
-        if (!Array.isArray(calls)) return choice;
-        return {
-          ...choice,
-          delta: {
-            ...choice.delta,
-            tool_calls: calls.map((tc) => tc?.function?.name
-              ? { ...tc, function: { ...tc.function, name: restoreToolName(state, tc.function.name) } }
-              : tc),
-          },
-        };
-      }),
-    };
-  }
-  
-  // Handle string chunk (raw SSE data)
-  let data = chunk;
-  if (typeof chunk === "string") {
-    // Parse SSE format: event:xxx\ndata:xxx
-    const lines = chunk.split("\n");
-    let eventType = "";
-    let eventData = "";
-
-    for (const line of lines) {
-      if (line.startsWith("event:")) {
-        eventType = line.slice(6).trim();
-      } else if (line.startsWith(":event-type:")) {
-        eventType = line.slice(12).trim();
-      } else if (line.startsWith("data:")) {
-        eventData = line.slice(5).trim();
-      } else if (line.startsWith(":content-type:")) {
-        // Skip content-type header
-      } else if (line.trim() && !line.startsWith(":")) {
-        // Raw JSON data
-        eventData = line.trim();
+// Mirrors index.cjs's wDyn encoder: returns false for anything the wire
+// cannot represent. `seen` tracks the current recursion path only, so DAG
+// sharing stays wire-safe like wDyn. Map, Set, Date and typed arrays DO
+// cross the JSON path (as $map/$set/$date/$bytes markers), so their contents
+// are checked recursively — but NOT the binary wire, which rejects them and
+// falls back to the JSON path inside index.cjs.
+const wireSafe = (v, seen = new Set()) => {
+  switch (typeof v) {
+    case "undefined":
+    case "boolean":
+    case "number":
+    case "string":
+      return true;
+    case "object": {
+      if (v === null) return true;
+      if (v instanceof Date) return true;
+      if (ArrayBuffer.isView(v)) return true;
+      if (seen.has(v)) return false;
+      seen.add(v);
+      let ok;
+      if (v instanceof Map) {
+        ok = [...v].every(([k, x]) => wireSafe(k, seen) && wireSafe(x, seen));
+      } else if (v instanceof Set) {
+        ok = [...v].every((x) => wireSafe(x, seen));
+      } else if (Array.isArray(v)) {
+        ok = v.every((x) => wireSafe(x, seen));
+      } else {
+        const p = Object.getPrototypeOf(v);
+        ok =
+          (p === Object.prototype || p === null) &&
+          Object.keys(v).every((k) => wireSafe(v[k], seen));
       }
+      seen.delete(v);
+      return ok;
     }
+    default:
+      return false; // bigint, function, symbol
+  }
+};
 
-    if (!eventData) return null;
-
-    try {
-      data = JSON.parse(eventData);
-      data._eventType = eventType;
-    } catch {
-      // Not JSON, might be raw text
-      data = { text: eventData, _eventType: eventType };
+// kiroToOpenAIResponse is ported to Rust (rust/kiro-to-openai). Rust errors
+// propagate — no fallback to the old JS logic. The port uses the staged
+// contract `(chunk, state, { now }) -> { response, state }`: `now` replaces
+// every `Date.now()` (chatcmpl id, created seconds, fallbackToolCallId
+// timestamp), and the mutated `state` clone is copied back onto the caller's
+// object (the original mutates in place). The original returns a single
+// chunk object or null — NOT an array.
+//
+// The result is run through `revive`: on the binary-wire path index.cjs's
+// rDyn decoder has no marker tags, so port-emitted `{"$map": ...}` /
+// `{"$set": ...}` / `{"$undefined": true}` markers (state.toolNameMap
+// lookups, sparse values) arrive as plain objects and must become real
+// Map/Set/undefined again — the JSON path already revives.
+//
+// `state` as an Array is delegated to the original: JS arrays accept named
+// props (responseId, chunkIndex, hadToolUse, …) that are invisible to JSON
+// and cannot round-trip through the wire. Map/Set/Date states take expando
+// props for the same reason — `state.toolNameMap` itself is a Map VALUE
+// (not the state), which the wire carries fine.
+export function kiroToOpenAIResponse(chunk, state) {
+  // Pass-through identity: the original returns `chunk` itself (same
+  // reference, no state writes) when toolNameMap is absent/empty — callers
+  // rely on `toBe` identity, which a wire round-trip cannot preserve.
+  if (
+    chunk &&
+    chunk.object === "chat.completion.chunk" &&
+    chunk.choices &&
+    !(state?.toolNameMap?.size)
+  ) {
+    return chunk;
+  }
+  if (
+    !wireSafe(chunk) ||
+    state === undefined ||
+    Array.isArray(state) ||
+    state instanceof Map ||
+    state instanceof Set ||
+    state instanceof Date ||
+    !wireSafe(state)
+  ) {
+    return origKiroToOpenAIResponse(chunk, state);
+  }
+  const r = rustKiro.kiroToOpenAIResponse(chunk, state, {
+    now: Date.now(),
+  });
+  if (r && typeof r === "object") {
+    const rs = revive(r.state);
+    const rr = revive(r.response);
+    if (
+      rs &&
+      typeof rs === "object" &&
+      state &&
+      typeof state === "object"
+    ) {
+      for (const k of Object.keys(rs)) state[k] = rs[k];
     }
+    return rr;
   }
-
-  // Initialize state if needed
-  if (!state.responseId) {
-    state.responseId = `chatcmpl-${Date.now()}`;
-    state.created = Math.floor(Date.now() / 1000);
-    state.chunkIndex = 0;
-  }
-
-  const eventType = data._eventType || data.event || "";
-
-  // Handle different Kiro event types
-  if (eventType === "assistantResponseEvent" || data.assistantResponseEvent) {
-    const content = data.assistantResponseEvent?.content || data.content || "";
-    if (!content) return null;
-
-    const openaiChunk = buildChunk(chunkMeta(state), {
-      ...(state.chunkIndex === 0 ? { role: ROLE.ASSISTANT } : {}),
-      content: content
-    }, null);
-
-    state.chunkIndex++;
-    return openaiChunk;
-  }
-
-  // Handle reasoning/thinking events.
-  // Kiro emits reasoningContentEvent when the request enabled thinking via
-  // the <thinking_mode>enabled</thinking_mode> system-prompt tag. We surface
-  // this as OpenAI delta.reasoning_content so downstream translators can map
-  // it to Claude thinking blocks / Anthropic reasoning / etc.
-  if (eventType === "reasoningContentEvent" || data.reasoningContentEvent) {
-    const reasoning = data.reasoningContentEvent || data;
-    const content = (typeof reasoning === "string")
-      ? reasoning
-      : (reasoning.text || reasoning.content || data.content || "");
-    if (!content) return null;
-
-    const openaiChunk = buildChunk(chunkMeta(state), reasoningDelta(content, state.chunkIndex === 0), null);
-
-    state.chunkIndex++;
-    return openaiChunk;
-  }
-
-  // Handle tool use events
-  if (eventType === "toolUseEvent" || data.toolUseEvent) {
-    state.hadToolUse = true;
-    const toolUse = data.toolUseEvent || data;
-    const toolCallId = toolUse.toolUseId || fallbackToolCallId();
-    const toolName = restoreToolName(state, toolUse.name);
-    const toolInput = toolUse.input || {};
-
-    const openaiChunk = buildChunk(chunkMeta(state), {
-      ...(state.chunkIndex === 0 ? { role: ROLE.ASSISTANT } : {}),
-      tool_calls: [{
-        index: 0,
-        id: toolCallId,
-        type: OPENAI_BLOCK.FUNCTION,
-        function: {
-          name: toolName,
-          arguments: JSON.stringify(toolInput)
-        }
-      }]
-    }, null);
-
-    state.chunkIndex++;
-    return openaiChunk;
-  }
-
-  // Handle completion/done events
-  if (eventType === "messageStopEvent" || eventType === "done" || data.messageStopEvent) {
-    // tool_calls when a tool was used this turn, else stop (kiro upstream has no explicit reason)
-    const finishReason = toOpenAIFinish(state.hadToolUse ? "tool_use" : "stop", "kiro");
-    state.finishReason = finishReason; // Mark for usage injection in stream.js
-
-    const openaiChunk = buildChunk(chunkMeta(state), {}, finishReason);
-
-    // Include usage in final chunk if available
-    if (state.usage && typeof state.usage === "object") {
-      openaiChunk.usage = state.usage;
-    }
-
-    return openaiChunk;
-  }
-
-// Handle usage events
-  if (eventType === "usageEvent" || data.usageEvent) {
-    const usage = toOpenAIUsage(data.usageEvent || data, "kiro");
-    if (usage) state.usage = usage;
-    return null;
-  }
-
-  // Unknown event type - skip
-  return null;
+  return r;
 }
 
-// Register translator
 register(FORMATS.KIRO, FORMATS.OPENAI, null, kiroToOpenAIResponse);

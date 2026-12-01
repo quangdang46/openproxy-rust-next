@@ -1,0 +1,303 @@
+{"fn":"kiroToOpenAIResponse","args":[{},{"a":{"b":"c"}},[]],"ok":{"response":null,"state":{"a":{"b":"c"},"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[null,"x",{"a":"b"}],"ok":{"response":null,"state":"x"}}
+{"fn":"kiroToOpenAIResponse","args":[0,["a",1],{}],"ok":{"response":null,"state":["a",1]}}
+{"fn":"kiroToOpenAIResponse","args":[null,null,[]],"ok":{"response":null,"state":null}}
+{"fn":"kiroToOpenAIResponse","args":[{"a":{"b":"c"}},true,[]],"error":"Cannot create property 'responseId' on boolean 'true'"}
+{"fn":"kiroToOpenAIResponse","args":[{},{"a":{"b":"c"}},"x"],"ok":{"response":null,"state":{"a":{"b":"c"},"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[["a",1],[],{}],"ok":{"response":null,"state":[]}}
+{"fn":"kiroToOpenAIResponse","args":[0,null,[]],"ok":{"response":null,"state":null}}
+{"fn":"kiroToOpenAIResponse","args":["x",null,"x"],"error":"Cannot read properties of null (reading 'responseId')"}
+{"fn":"kiroToOpenAIResponse","args":["x",{"a":"b"},{}],"ok":{"response":null,"state":{"a":"b","responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[{"a":{"b":"c"}},"x",{"a":{"b":"c"}}],"error":"Cannot create property 'responseId' on string 'x'"}
+{"fn":"kiroToOpenAIResponse","args":[true,true,"x"],"error":"Cannot create property 'responseId' on boolean 'true'"}
+{"fn":"kiroToOpenAIResponse","args":[true,"x","x"],"error":"Cannot create property 'responseId' on string 'x'"}
+{"fn":"kiroToOpenAIResponse","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},null],"error":"Cannot read properties of null (reading 'now')"}
+{"fn":"kiroToOpenAIResponse","args":[0,{"a":"b"},{}],"ok":{"response":null,"state":{"a":"b"}}}
+{"fn":"kiroToOpenAIResponse","args":[0,"x",{}],"ok":{"response":null,"state":"x"}}
+{"fn":"kiroToOpenAIResponse","args":[{"a":{"b":"c"}},["a",1],0],"ok":{"response":null,"state":["a",1]}}
+{"fn":"kiroToOpenAIResponse","args":[true,[],null],"error":"Cannot read properties of null (reading 'now')"}
+{"fn":"kiroToOpenAIResponse","args":[null,true,{"a":"b"}],"ok":{"response":null,"state":true}}
+{"fn":"kiroToOpenAIResponse","args":[true,true,{}],"error":"Cannot create property 'responseId' on boolean 'true'"}
+{"fn":"kiroToOpenAIResponse","args":[null,0,["a",1]],"ok":{"response":null,"state":0}}
+{"fn":"kiroToOpenAIResponse","args":[0,"x",["a",1]],"ok":{"response":null,"state":"x"}}
+{"fn":"kiroToOpenAIResponse","args":[{"a":"b"},{"a":"b"},["a",1]],"ok":{"response":null,"state":{"a":"b","responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[{"a":"b"},true,{"a":"b"}],"error":"Cannot create property 'responseId' on boolean 'true'"}
+{"fn":"kiroToOpenAIResponse","args":["x",{"a":{"b":"c"}},[]],"ok":{"response":null,"state":{"a":{"b":"c"},"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[{"a":{"b":"c"}},0,"x"],"error":"Cannot create property 'responseId' on number '0'"}
+{"fn":"kiroToOpenAIResponse","args":[{},{"a":{"b":"c"}},{}],"ok":{"response":null,"state":{"a":{"b":"c"},"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[0,["a",1],{"a":{"b":"c"}}],"ok":{"response":null,"state":["a",1]}}
+{"fn":"kiroToOpenAIResponse","args":[true,{},true],"ok":{"response":null,"state":{"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[0,[],{"a":{"b":"c"}}],"ok":{"response":null,"state":[]}}
+{"fn":"kiroToOpenAIResponse","args":[{"a":{"b":"c"}},{"a":"b"},null],"error":"Cannot read properties of null (reading 'now')"}
+{"fn":"kiroToOpenAIResponse","args":[["a",1],0,"x"],"error":"Cannot create property 'responseId' on number '0'"}
+{"fn":"kiroToOpenAIResponse","args":[{"a":"b"},0,{}],"error":"Cannot create property 'responseId' on number '0'"}
+{"fn":"kiroToOpenAIResponse","args":[{"a":"b"},0,{"a":"b"}],"error":"Cannot create property 'responseId' on number '0'"}
+{"fn":"kiroToOpenAIResponse","args":[{},0,"x"],"error":"Cannot create property 'responseId' on number '0'"}
+{"fn":"kiroToOpenAIResponse","args":[0,{},[]],"ok":{"response":null,"state":{}}}
+{"fn":"kiroToOpenAIResponse","args":["x",["a",1],null],"error":"Cannot read properties of null (reading 'now')"}
+{"fn":"kiroToOpenAIResponse","args":[true,{"a":{"b":"c"}},["a",1]],"ok":{"response":null,"state":{"a":{"b":"c"},"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[{"a":{"b":"c"}},{"a":"b"},true],"ok":{"response":null,"state":{"a":"b","responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[["a",1],"x",null],"error":"Cannot read properties of null (reading 'now')"}
+{"fn":"kiroToOpenAIResponse","args":[null,{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"response":null,"state":{"a":{"b":"c"}}}}
+{"fn":"kiroToOpenAIResponse","args":[{},{"a":"b"},{"a":"b"}],"ok":{"response":null,"state":{"a":"b","responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[["a",1],{"a":"b"},["a",1]],"ok":{"response":null,"state":{"a":"b","responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[{"a":"b"},"x",["a",1]],"error":"Cannot create property 'responseId' on string 'x'"}
+{"fn":"kiroToOpenAIResponse","args":[[],0,null],"error":"Cannot read properties of null (reading 'now')"}
+{"fn":"kiroToOpenAIResponse","args":[{"a":"b"},null,"x"],"error":"Cannot read properties of null (reading 'responseId')"}
+{"fn":"kiroToOpenAIResponse","args":[["a",1],"x",true],"error":"Cannot create property 'responseId' on string 'x'"}
+{"fn":"kiroToOpenAIResponse","args":[{},0,{}],"error":"Cannot create property 'responseId' on number '0'"}
+{"fn":"kiroToOpenAIResponse","args":["x",["a",1],[]],"ok":{"response":null,"state":["a",1]}}
+{"fn":"kiroToOpenAIResponse","args":[{},[],{"a":{"b":"c"}}],"ok":{"response":null,"state":[]}}
+{"fn":"kiroToOpenAIResponse","args":["x",{"a":{"b":"c"}},0],"ok":{"response":null,"state":{"a":{"b":"c"},"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[[],null,{}],"error":"Cannot read properties of null (reading 'responseId')"}
+{"fn":"kiroToOpenAIResponse","args":[0,[],0],"ok":{"response":null,"state":[]}}
+{"fn":"kiroToOpenAIResponse","args":[null,{},{"a":{"b":"c"}}],"ok":{"response":null,"state":{}}}
+{"fn":"kiroToOpenAIResponse","args":[[],true,{"a":{"b":"c"}}],"error":"Cannot create property 'responseId' on boolean 'true'"}
+{"fn":"kiroToOpenAIResponse","args":[0,[],{"a":"b"}],"ok":{"response":null,"state":[]}}
+{"fn":"kiroToOpenAIResponse","args":[null,["a",1],true],"ok":{"response":null,"state":["a",1]}}
+{"fn":"kiroToOpenAIResponse","args":[["a",1],0,0],"error":"Cannot create property 'responseId' on number '0'"}
+{"fn":"kiroToOpenAIResponse","args":[null,{"a":"b"},0],"ok":{"response":null,"state":{"a":"b"}}}
+{"fn":"kiroToOpenAIResponse","args":["x",["a",1],{}],"ok":{"response":null,"state":["a",1]}}
+{"fn":"kiroToOpenAIResponse","args":[0,["a",1],"x"],"ok":{"response":null,"state":["a",1]}}
+{"fn":"kiroToOpenAIResponse","args":[{"a":"b"},null,["a",1]],"error":"Cannot read properties of null (reading 'responseId')"}
+{"fn":"kiroToOpenAIResponse","args":[{"a":"b"},["a",1],"x"],"ok":{"response":null,"state":["a",1]}}
+{"fn":"kiroToOpenAIResponse","args":[{"a":"b"},{"a":"b"},{}],"ok":{"response":null,"state":{"a":"b","responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[{"a":{"b":"c"}},null,{}],"error":"Cannot read properties of null (reading 'responseId')"}
+{"fn":"kiroToOpenAIResponse","args":[[],true,[]],"error":"Cannot create property 'responseId' on boolean 'true'"}
+{"fn":"kiroToOpenAIResponse","args":[[],0,{"a":"b"}],"error":"Cannot create property 'responseId' on number '0'"}
+{"fn":"kiroToOpenAIResponse","args":[{},true,["a",1]],"error":"Cannot create property 'responseId' on boolean 'true'"}
+{"fn":"kiroToOpenAIResponse","args":[{},0,null],"error":"Cannot read properties of null (reading 'now')"}
+{"fn":"kiroToOpenAIResponse","args":[{},{"a":{"b":"c"}},{"a":"b"}],"ok":{"response":null,"state":{"a":{"b":"c"},"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":["x",[],true],"ok":{"response":null,"state":[]}}
+{"fn":"kiroToOpenAIResponse","args":[[],null,{"a":"b"}],"error":"Cannot read properties of null (reading 'responseId')"}
+{"fn":"kiroToOpenAIResponse","args":[null,{},{"a":"b"}],"ok":{"response":null,"state":{}}}
+{"fn":"kiroToOpenAIResponse","args":[{"a":"b"},null,{}],"error":"Cannot read properties of null (reading 'responseId')"}
+{"fn":"kiroToOpenAIResponse","args":[[],{"a":"b"},{"a":{"b":"c"}}],"ok":{"response":null,"state":{"a":"b","responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[[],"x",0],"error":"Cannot create property 'responseId' on string 'x'"}
+{"fn":"kiroToOpenAIResponse","args":[{"a":"b"},"x",{}],"error":"Cannot create property 'responseId' on string 'x'"}
+{"fn":"kiroToOpenAIResponse","args":[["a",1],true,["a",1]],"error":"Cannot create property 'responseId' on boolean 'true'"}
+{"fn":"kiroToOpenAIResponse","args":[{"a":"b"},0,true],"error":"Cannot create property 'responseId' on number '0'"}
+{"fn":"kiroToOpenAIResponse","args":[null,"x",{"a":{"b":"c"}}],"ok":{"response":null,"state":"x"}}
+{"fn":"kiroToOpenAIResponse","args":[0,null,null],"error":"Cannot read properties of null (reading 'now')"}
+{"fn":"kiroToOpenAIResponse","args":[["a",1],[],{"a":{"b":"c"}}],"ok":{"response":null,"state":[]}}
+{"fn":"kiroToOpenAIResponse","args":[{},0,0],"error":"Cannot create property 'responseId' on number '0'"}
+{"fn":"kiroToOpenAIResponse","args":[{"a":{"b":"c"}},true,0],"error":"Cannot create property 'responseId' on boolean 'true'"}
+{"fn":"kiroToOpenAIResponse","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},{}],"ok":{"response":null,"state":{"a":{"b":"c"},"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[null,0,{"a":"b"}],"ok":{"response":null,"state":0}}
+{"fn":"kiroToOpenAIResponse","args":[["a",1],null,{"a":"b"}],"error":"Cannot read properties of null (reading 'responseId')"}
+{"fn":"kiroToOpenAIResponse","args":[0,true,{}],"ok":{"response":null,"state":true}}
+{"fn":"kiroToOpenAIResponse","args":[{},{},0],"ok":{"response":null,"state":{"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[{},null,true],"error":"Cannot read properties of null (reading 'responseId')"}
+{"fn":"kiroToOpenAIResponse","args":[[],{"a":"b"},{"a":"b"}],"ok":{"response":null,"state":{"a":"b","responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[[],null,true],"error":"Cannot read properties of null (reading 'responseId')"}
+{"fn":"kiroToOpenAIResponse","args":[["a",1],{"a":"b"},true],"ok":{"response":null,"state":{"a":"b","responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[["a",1],["a",1],true],"ok":{"response":null,"state":["a",1]}}
+{"fn":"kiroToOpenAIResponse","args":[[],true,{}],"error":"Cannot create property 'responseId' on boolean 'true'"}
+{"fn":"kiroToOpenAIResponse","args":[{"a":"b"},true,{}],"error":"Cannot create property 'responseId' on boolean 'true'"}
+{"fn":"kiroToOpenAIResponse","args":["x","x",[]],"error":"Cannot create property 'responseId' on string 'x'"}
+{"fn":"kiroToOpenAIResponse","args":[["a",1],{},{"a":"b"}],"ok":{"response":null,"state":{"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[["a",1],["a",1],[]],"ok":{"response":null,"state":["a",1]}}
+{"fn":"kiroToOpenAIResponse","args":[["a",1],{"a":{"b":"c"}},"x"],"ok":{"response":null,"state":{"a":{"b":"c"},"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[null,{"a":{"b":"c"}},{"a":"b"}],"ok":{"response":null,"state":{"a":{"b":"c"}}}}
+{"fn":"kiroToOpenAIResponse","args":[{"a":{"b":"c"}},{"a":"b"},{"a":{"b":"c"}}],"ok":{"response":null,"state":{"a":"b","responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[[],{"a":{"b":"c"}},true],"ok":{"response":null,"state":{"a":{"b":"c"},"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[null,true,{}],"ok":{"response":null,"state":true}}
+{"fn":"kiroToOpenAIResponse","args":[true,true,{"a":"b"}],"error":"Cannot create property 'responseId' on boolean 'true'"}
+{"fn":"kiroToOpenAIResponse","args":[null,{},"x"],"ok":{"response":null,"state":{}}}
+{"fn":"kiroToOpenAIResponse","args":[true,0,[]],"error":"Cannot create property 'responseId' on number '0'"}
+{"fn":"kiroToOpenAIResponse","args":[null,null,0],"ok":{"response":null,"state":null}}
+{"fn":"kiroToOpenAIResponse","args":[0,null,{"a":{"b":"c"}}],"ok":{"response":null,"state":null}}
+{"fn":"kiroToOpenAIResponse","args":[{"a":"b"},"x",[]],"error":"Cannot create property 'responseId' on string 'x'"}
+{"fn":"kiroToOpenAIResponse","args":[{"a":{"b":"c"}},["a",1],{"a":{"b":"c"}}],"ok":{"response":null,"state":["a",1]}}
+{"fn":"kiroToOpenAIResponse","args":[{"a":"b"},"x",0],"error":"Cannot create property 'responseId' on string 'x'"}
+{"fn":"kiroToOpenAIResponse","args":[[],{},["a",1]],"ok":{"response":null,"state":{"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[[],{"a":{"b":"c"}},null],"error":"Cannot read properties of null (reading 'now')"}
+{"fn":"kiroToOpenAIResponse","args":[true,"x",null],"error":"Cannot read properties of null (reading 'now')"}
+{"fn":"kiroToOpenAIResponse","args":[{},{"a":{"b":"c"}},null],"error":"Cannot read properties of null (reading 'now')"}
+{"fn":"kiroToOpenAIResponse","args":["x","x",true],"error":"Cannot create property 'responseId' on string 'x'"}
+{"fn":"kiroToOpenAIResponse","args":[[],{"a":"b"},0],"ok":{"response":null,"state":{"a":"b","responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[{"a":{"b":"c"}},["a",1],"x"],"ok":{"response":null,"state":["a",1]}}
+{"fn":"kiroToOpenAIResponse","args":[{"a":{"b":"c"}},0,{}],"error":"Cannot create property 'responseId' on number '0'"}
+{"fn":"kiroToOpenAIResponse","args":[null,{"a":"b"},[]],"ok":{"response":null,"state":{"a":"b"}}}
+{"fn":"kiroToOpenAIResponse","args":[0,{},{"a":{"b":"c"}}],"ok":{"response":null,"state":{}}}
+{"fn":"kiroToOpenAIResponse","args":[{"a":"b"},"x","x"],"error":"Cannot create property 'responseId' on string 'x'"}
+{"fn":"kiroToOpenAIResponse","args":[0,{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"response":null,"state":{"a":{"b":"c"}}}}
+{"fn":"kiroToOpenAIResponse","args":[[],["a",1],0],"ok":{"response":null,"state":["a",1]}}
+{"fn":"kiroToOpenAIResponse","args":[{"a":{"b":"c"}},"x",{}],"error":"Cannot create property 'responseId' on string 'x'"}
+{"fn":"kiroToOpenAIResponse","args":[{"a":{"b":"c"}},"x",null],"error":"Cannot read properties of null (reading 'now')"}
+{"fn":"kiroToOpenAIResponse","args":[0,{},["a",1]],"ok":{"response":null,"state":{}}}
+{"fn":"kiroToOpenAIResponse","args":[{},{},"x"],"ok":{"response":null,"state":{"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[true,0,{}],"error":"Cannot create property 'responseId' on number '0'"}
+{"fn":"kiroToOpenAIResponse","args":[{"a":"b"},[],"x"],"ok":{"response":null,"state":[]}}
+{"fn":"kiroToOpenAIResponse","args":[{},"x",true],"error":"Cannot create property 'responseId' on string 'x'"}
+{"fn":"kiroToOpenAIResponse","args":[true,true,[]],"error":"Cannot create property 'responseId' on boolean 'true'"}
+{"fn":"kiroToOpenAIResponse","args":[null,{"a":"b"},null],"error":"Cannot read properties of null (reading 'now')"}
+{"fn":"kiroToOpenAIResponse","args":[{"a":{"b":"c"}},{"a":"b"},"x"],"ok":{"response":null,"state":{"a":"b","responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":["x",null,null],"error":"Cannot read properties of null (reading 'now')"}
+{"fn":"kiroToOpenAIResponse","args":[{"a":"b"},"x",{"a":{"b":"c"}}],"error":"Cannot create property 'responseId' on string 'x'"}
+{"fn":"kiroToOpenAIResponse","args":[["a",1],{"a":{"b":"c"}},{"a":"b"}],"ok":{"response":null,"state":{"a":{"b":"c"},"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[[],0,0],"error":"Cannot create property 'responseId' on number '0'"}
+{"fn":"kiroToOpenAIResponse","args":[0,{"a":{"b":"c"}},{}],"ok":{"response":null,"state":{"a":{"b":"c"}}}}
+{"fn":"kiroToOpenAIResponse","args":[true,["a",1],"x"],"ok":{"response":null,"state":["a",1]}}
+{"fn":"kiroToOpenAIResponse","args":[{"a":{"b":"c"}},null,[]],"error":"Cannot read properties of null (reading 'responseId')"}
+{"fn":"kiroToOpenAIResponse","args":[null,["a",1],{"a":"b"}],"ok":{"response":null,"state":["a",1]}}
+{"fn":"kiroToOpenAIResponse","args":[true,null,null],"error":"Cannot read properties of null (reading 'now')"}
+{"fn":"kiroToOpenAIResponse","args":[{"a":"b"},{},"x"],"ok":{"response":null,"state":{"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[[],"x",{"a":"b"}],"error":"Cannot create property 'responseId' on string 'x'"}
+{"fn":"kiroToOpenAIResponse","args":[["a",1],0,["a",1]],"error":"Cannot create property 'responseId' on number '0'"}
+{"fn":"kiroToOpenAIResponse","args":[true,true,{"a":{"b":"c"}}],"error":"Cannot create property 'responseId' on boolean 'true'"}
+{"fn":"kiroToOpenAIResponse","args":[{},{"a":"b"},true],"ok":{"response":null,"state":{"a":"b","responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[{},{"a":"b"},{"a":{"b":"c"}}],"ok":{"response":null,"state":{"a":"b","responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[[],["a",1],{}],"ok":{"response":null,"state":["a",1]}}
+{"fn":"kiroToOpenAIResponse","args":[true,0,null],"error":"Cannot read properties of null (reading 'now')"}
+{"fn":"kiroToOpenAIResponse","args":[{},["a",1],"x"],"ok":{"response":null,"state":["a",1]}}
+{"fn":"kiroToOpenAIResponse","args":[[],0,{}],"error":"Cannot create property 'responseId' on number '0'"}
+{"fn":"kiroToOpenAIResponse","args":["x",0,{"a":{"b":"c"}}],"error":"Cannot create property 'responseId' on number '0'"}
+{"fn":"kiroToOpenAIResponse","args":[0,{"a":{"b":"c"}},null],"error":"Cannot read properties of null (reading 'now')"}
+{"fn":"kiroToOpenAIResponse","args":[true,null,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'responseId')"}
+{"fn":"kiroToOpenAIResponse","args":[{"a":"b"},{"a":"b"},{"a":{"b":"c"}}],"ok":{"response":null,"state":{"a":"b","responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[null,{},null],"error":"Cannot read properties of null (reading 'now')"}
+{"fn":"kiroToOpenAIResponse","args":[["a",1],{},"x"],"ok":{"response":null,"state":{"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[null,[],[]],"ok":{"response":null,"state":[]}}
+{"fn":"kiroToOpenAIResponse","args":[{},"x",{"a":"b"}],"error":"Cannot create property 'responseId' on string 'x'"}
+{"fn":"kiroToOpenAIResponse","args":[{"a":{"b":"c"}},["a",1],[]],"ok":{"response":null,"state":["a",1]}}
+{"fn":"kiroToOpenAIResponse","args":[{"a":{"b":"c"}},"x","x"],"error":"Cannot create property 'responseId' on string 'x'"}
+{"fn":"kiroToOpenAIResponse","args":[null,true,["a",1]],"ok":{"response":null,"state":true}}
+{"fn":"kiroToOpenAIResponse","args":[{"a":"b"},[],["a",1]],"ok":{"response":null,"state":[]}}
+{"fn":"kiroToOpenAIResponse","args":[{"a":{"b":"c"}},{"a":"b"},{"a":"b"}],"ok":{"response":null,"state":{"a":"b","responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[["a",1],{"a":{"b":"c"}},["a",1]],"ok":{"response":null,"state":{"a":{"b":"c"},"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[null,{"a":{"b":"c"}},null],"error":"Cannot read properties of null (reading 'now')"}
+{"fn":"kiroToOpenAIResponse","args":[{},0,{"a":{"b":"c"}}],"error":"Cannot create property 'responseId' on number '0'"}
+{"fn":"kiroToOpenAIResponse","args":[{"a":"b"},{},null],"error":"Cannot read properties of null (reading 'now')"}
+{"fn":"kiroToOpenAIResponse","args":[true,true,0],"error":"Cannot create property 'responseId' on boolean 'true'"}
+{"fn":"kiroToOpenAIResponse","args":[{},null,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'responseId')"}
+{"fn":"kiroToOpenAIResponse","args":[["a",1],"x","x"],"error":"Cannot create property 'responseId' on string 'x'"}
+{"fn":"kiroToOpenAIResponse","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},["a",1]],"ok":{"response":null,"state":{"a":{"b":"c"},"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[{},null,[]],"error":"Cannot read properties of null (reading 'responseId')"}
+{"fn":"kiroToOpenAIResponse","args":[true,{"a":{"b":"c"}},{}],"ok":{"response":null,"state":{"a":{"b":"c"},"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[null,null,{}],"ok":{"response":null,"state":null}}
+{"fn":"kiroToOpenAIResponse","args":[{"a":"b"},null,true],"error":"Cannot read properties of null (reading 'responseId')"}
+{"fn":"kiroToOpenAIResponse","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},{"a":"b"}],"ok":{"response":null,"state":{"a":{"b":"c"},"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[{},null,"x"],"error":"Cannot read properties of null (reading 'responseId')"}
+{"fn":"kiroToOpenAIResponse","args":[null,true,0],"ok":{"response":null,"state":true}}
+{"fn":"kiroToOpenAIResponse","args":[["a",1],{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"response":null,"state":{"a":{"b":"c"},"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[0,true,null],"error":"Cannot read properties of null (reading 'now')"}
+{"fn":"kiroToOpenAIResponse","args":[[],{},"x"],"ok":{"response":null,"state":{"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[[],[],{"a":"b"}],"ok":{"response":null,"state":[]}}
+{"fn":"kiroToOpenAIResponse","args":[true,{"a":{"b":"c"}},0],"ok":{"response":null,"state":{"a":{"b":"c"},"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":["x",{"a":"b"},[]],"ok":{"response":null,"state":{"a":"b","responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[null,"x",null],"error":"Cannot read properties of null (reading 'now')"}
+{"fn":"kiroToOpenAIResponse","args":[0,"x",0],"ok":{"response":null,"state":"x"}}
+{"fn":"kiroToOpenAIResponse","args":[{"a":"b"},{"a":{"b":"c"}},{}],"ok":{"response":null,"state":{"a":{"b":"c"},"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[{"a":{"b":"c"}},{},{}],"ok":{"response":null,"state":{"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":["x",0,{}],"error":"Cannot create property 'responseId' on number '0'"}
+{"fn":"kiroToOpenAIResponse","args":[[],null,["a",1]],"error":"Cannot read properties of null (reading 'responseId')"}
+{"fn":"kiroToOpenAIResponse","args":["x","x",0],"error":"Cannot create property 'responseId' on string 'x'"}
+{"fn":"kiroToOpenAIResponse","args":[true,{},null],"error":"Cannot read properties of null (reading 'now')"}
+{"fn":"kiroToOpenAIResponse","args":[null,"x",[]],"ok":{"response":null,"state":"x"}}
+{"fn":"kiroToOpenAIResponse","args":[0,{"a":{"b":"c"}},["a",1]],"ok":{"response":null,"state":{"a":{"b":"c"}}}}
+{"fn":"kiroToOpenAIResponse","args":[["a",1],null,true],"error":"Cannot read properties of null (reading 'responseId')"}
+{"fn":"kiroToOpenAIResponse","args":[["a",1],{"a":"b"},"x"],"ok":{"response":null,"state":{"a":"b","responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":{"b":"c"}},[]],"ok":{"response":null,"state":{"a":{"b":"c"},"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":{"b":"c"}},[]],"ok":{"response":null,"state":{"a":{"b":"c"},"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[[3,1,2],{"a":{"b":"c"}},[]],"ok":{"response":null,"state":{"a":{"b":"c"},"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[{},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},[]],"ok":{"response":null,"state":{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6,"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[{},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},[]],"ok":{"response":null,"state":{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7,"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[{},[3,1,2],[]],"ok":{"response":null,"state":[3,1,2]}}
+{"fn":"kiroToOpenAIResponse","args":[{},{},[]],"ok":{"response":null,"state":{"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[{},{"a":{"b":"c"}},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"response":null,"state":{"a":{"b":"c"},"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[{},{"a":{"b":"c"}},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"response":null,"state":{"a":{"b":"c"},"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[{},{"a":{"b":"c"}},[3,1,2]],"ok":{"response":null,"state":{"a":{"b":"c"},"responseId":"chatcmpl-undefined","created":{"$num":"NaN"},"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[null,{},{"now":1700000000000}],"ok":{"response":null,"state":{}}}
+{"fn":"kiroToOpenAIResponse","args":[0,{},{"now":1700000000000}],"ok":{"response":null,"state":{}}}
+{"fn":"kiroToOpenAIResponse","args":["",{},{"now":1700000000000}],"ok":{"response":null,"state":{}}}
+{"fn":"kiroToOpenAIResponse","args":[false,{},{"now":1700000000000}],"ok":{"response":null,"state":{}}}
+{"fn":"kiroToOpenAIResponse","args":[null,{},{"now":1700000000000}],"ok":{"response":null,"state":{}}}
+{"fn":"kiroToOpenAIResponse","args":[null,{},null],"error":"Cannot read properties of null (reading 'now')"}
+{"fn":"kiroToOpenAIResponse","args":[null,{},{}],"ok":{"response":null,"state":{}}}
+{"fn":"kiroToOpenAIResponse","args":[{"object":"chat.completion.chunk","choices":[{"delta":{}}]},{},{"now":1700000000000}],"ok":{"response":{"object":"chat.completion.chunk","choices":[{"delta":{}}]},"state":{}}}
+{"fn":"kiroToOpenAIResponse","args":[{"object":"chat.completion.chunk"},{},{"now":1700000000000}],"ok":{"response":null,"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[{"object":"chat.completion.chunk","choices":[]},{},{"now":1700000000000}],"ok":{"response":{"object":"chat.completion.chunk","choices":[]},"state":{}}}
+{"fn":"kiroToOpenAIResponse","args":[{"object":"chat.completion.chunk","choices":[{},{}]},{"responseId":"r","created":1,"chunkIndex":2},{"now":1700000000000}],"ok":{"response":{"object":"chat.completion.chunk","choices":[{},{}]},"state":{"responseId":"r","created":1,"chunkIndex":2}}}
+{"fn":"kiroToOpenAIResponse","args":[{"object":"chat.completion.chunk","choices":[{"delta":{"tool_calls":[{"function":{"name":"sanitized"}},{"function":{"name":"other"}},{"function":{}},{}]}}]},{"toolNameMap":{"$map":[["sanitized","client-name"]]}},{"now":1700000000000}],"ok":{"response":{"object":"chat.completion.chunk","choices":[{"delta":{"tool_calls":[{"function":{"name":"client-name"}},{"function":{"name":"other"}},{"function":{}},{}]}}]},"state":{"toolNameMap":{"$map":[["sanitized","client-name"]]}}}}
+{"fn":"kiroToOpenAIResponse","args":[{"object":"chat.completion.chunk","choices":[{"delta":{"tool_calls":[{"function":{"name":"sanitized"}}]}}]},{"toolNameMap":{"$map":[]}},{"now":1700000000000}],"ok":{"response":{"object":"chat.completion.chunk","choices":[{"delta":{"tool_calls":[{"function":{"name":"sanitized"}}]}}]},"state":{"toolNameMap":{"$map":[]}}}}
+{"fn":"kiroToOpenAIResponse","args":[{"object":"chat.completion.chunk","choices":[{"delta":{"tool_calls":[{"function":{"name":"x"}}]}}]},{"toolNameMap":{}},{"now":1700000000000}],"ok":{"response":{"object":"chat.completion.chunk","choices":[{"delta":{"tool_calls":[{"function":{"name":"x"}}]}}]},"state":{"toolNameMap":{}}}}
+{"fn":"kiroToOpenAIResponse","args":[{"object":"chat.completion.chunk","choices":[{"delta":{"tool_calls":[{"function":{"name":"x"}}]}}]},{"toolNameMap":5},{"now":1700000000000}],"ok":{"response":{"object":"chat.completion.chunk","choices":[{"delta":{"tool_calls":[{"function":{"name":"x"}}]}}]},"state":{"toolNameMap":5}}}
+{"fn":"kiroToOpenAIResponse","args":[{"object":"chat.completion.chunk","choices":[{"delta":{"tool_calls":[{"function":{"name":"x"}}]}}]},{"toolNameMap":{"size":1}},{"now":1700000000000}],"ok":{"response":{"object":"chat.completion.chunk","choices":[{"delta":{"tool_calls":[{"function":{"name":"x"}}]}}]},"state":{"toolNameMap":{"size":1}}}}
+{"fn":"kiroToOpenAIResponse","args":[{"object":"chat.completion.chunk","choices":"not-array"},{"toolNameMap":{"$map":[["sanitized","client-name"]]}},{"now":1700000000000}],"error":"chunk.choices.map is not a function"}
+{"fn":"kiroToOpenAIResponse","args":[{"object":"chat.completion.chunk","choices":[null,5,"s"]},{"toolNameMap":{"$map":[["sanitized","client-name"]]}},{"now":1700000000000}],"ok":{"response":{"object":"chat.completion.chunk","choices":[null,5,"s"]},"state":{"toolNameMap":{"$map":[["sanitized","client-name"]]}}}}
+{"fn":"kiroToOpenAIResponse","args":[{"object":"chat.completion.chunk","choices":[{"delta":null},{"delta":{"tool_calls":"str"}},{"delta":{"tool_calls":[null,{"function":null}]}}]},{"toolNameMap":{"$map":[["sanitized","client-name"]]}},{"now":1700000000000}],"ok":{"response":{"object":"chat.completion.chunk","choices":[{"delta":null},{"delta":{"tool_calls":"str"}},{"delta":{"tool_calls":[null,{"function":null}]}}]},"state":{"toolNameMap":{"$map":[["sanitized","client-name"]]}}}}
+{"fn":"kiroToOpenAIResponse","args":[{"object":"chat.completion.chunk","choices":[{"delta":{"tool_calls":[{"function":{"name":"n"}}]}}]},null,{"now":1700000000000}],"ok":{"response":{"object":"chat.completion.chunk","choices":[{"delta":{"tool_calls":[{"function":{"name":"n"}}]}}]},"state":null}}
+{"fn":"kiroToOpenAIResponse","args":[{"object":"chat.completion.chunk","choices":[{"delta":{"tool_calls":[{"function":{"name":"n"}}]}}]},null,{"now":1700000000000}],"ok":{"response":{"object":"chat.completion.chunk","choices":[{"delta":{"tool_calls":[{"function":{"name":"n"}}]}}]},"state":null}}
+{"fn":"kiroToOpenAIResponse","args":[{"object":"chat.completion.chunk","choices":[{"delta":{"tool_calls":[{"function":{"name":5}}]}}]},{"toolNameMap":{"$map":[[5,"five"]]}},{"now":1700000000000}],"ok":{"response":{"object":"chat.completion.chunk","choices":[{"delta":{"tool_calls":[{"function":{"name":"five"}}]}}]},"state":{"toolNameMap":{"$map":[[5,"five"]]}}}}
+{"fn":"kiroToOpenAIResponse","args":["event:assistantResponseEvent\ndata:{\"assistantResponseEvent\":{\"content\":\"hi\"}}",{},{"now":1700000000000}],"ok":{"response":{"id":"chatcmpl-1700000000000","object":"chat.completion.chunk","created":1700000000,"model":"kiro","choices":[{"index":0,"delta":{"role":"assistant","content":"hi"},"finish_reason":null}]},"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":1}}}
+{"fn":"kiroToOpenAIResponse","args":["event:assistantResponseEvent\ndata:{\"assistantResponseEvent\":{\"content\":\"hi\"}}",{},{"now":1700000000000}],"ok":{"response":{"id":"chatcmpl-1700000000000","object":"chat.completion.chunk","created":1700000000,"model":"kiro","choices":[{"index":0,"delta":{"role":"assistant","content":"hi"},"finish_reason":null}]},"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":1}}}
+{"fn":"kiroToOpenAIResponse","args":[":event-type:assistantResponseEvent\ndata:{\"assistantResponseEvent\":{\"content\":\"hi\"}}\n:content-type:application/json",{},{"now":1700000000000}],"ok":{"response":{"id":"chatcmpl-1700000000000","object":"chat.completion.chunk","created":1700000000,"model":"kiro","choices":[{"index":0,"delta":{"role":"assistant","content":"hi"},"finish_reason":null}]},"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":1}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"assistantResponseEvent\":{\"content\":\"hi\"}}",{},{"now":1700000000000}],"ok":{"response":{"id":"chatcmpl-1700000000000","object":"chat.completion.chunk","created":1700000000,"model":"kiro","choices":[{"index":0,"delta":{"role":"assistant","content":"hi"},"finish_reason":null}]},"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":1}}}
+{"fn":"kiroToOpenAIResponse","args":["event:assistantResponseEvent\n\ndata:{\"assistantResponseEvent\":{\"content\":\"x\"}}",{},{"now":1700000000000}],"ok":{"response":{"id":"chatcmpl-1700000000000","object":"chat.completion.chunk","created":1700000000,"model":"kiro","choices":[{"index":0,"delta":{"role":"assistant","content":"x"},"finish_reason":null}]},"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":1}}}
+{"fn":"kiroToOpenAIResponse","args":["event:assistantResponseEvent\ndata:not-json{{{",{},{"now":1700000000000}],"ok":{"response":null,"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":["event:foo\ndata:   \n   ",{},{"now":1700000000000}],"ok":{"response":null,"state":{}}}
+{"fn":"kiroToOpenAIResponse","args":["\n\n\n",{},{"now":1700000000000}],"ok":{"response":null,"state":{}}}
+{"fn":"kiroToOpenAIResponse","args":[": comment line\n:another",{},{"now":1700000000000}],"ok":{"response":null,"state":{}}}
+{"fn":"kiroToOpenAIResponse","args":["data:5",{},{"now":1700000000000}],"ok":{"response":null,"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":["data:\"str\"",{},{"now":1700000000000}],"ok":{"response":null,"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":["data:null",{},{"now":1700000000000}],"ok":{"response":null,"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"assistantResponseEvent\":{\"content\":\"c\"}}",{"responseId":"r","created":1,"chunkIndex":2},{"now":1700000000000}],"ok":{"response":{"id":"r","object":"chat.completion.chunk","created":1,"model":"kiro","choices":[{"index":0,"delta":{"content":"c"},"finish_reason":null}]},"state":{"responseId":"r","created":1,"chunkIndex":3}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"content\":\"direct\"}",{},{"now":1700000000000}],"ok":{"response":null,"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":["event:assistantResponseEvent\ndata:{\"content\":\"ev-content\"}",{},{"now":1700000000000}],"ok":{"response":{"id":"chatcmpl-1700000000000","object":"chat.completion.chunk","created":1700000000,"model":"kiro","choices":[{"index":0,"delta":{"role":"assistant","content":"ev-content"},"finish_reason":null}]},"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":1}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"assistantResponseEvent\":{}}",{},{"now":1700000000000}],"ok":{"response":null,"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"assistantResponseEvent\":{\"content\":\"\"}}",{},{"now":1700000000000}],"ok":{"response":null,"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"assistantResponseEvent\":{\"content\":0}}",{},{"now":1700000000000}],"ok":{"response":null,"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"assistantResponseEvent\":{\"content\":5}}",{},{"now":1700000000000}],"ok":{"response":{"id":"chatcmpl-1700000000000","object":"chat.completion.chunk","created":1700000000,"model":"kiro","choices":[{"index":0,"delta":{"role":"assistant","content":5},"finish_reason":null}]},"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":1}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"assistantResponseEvent\":null,\"content\":\"fb\"}",{},{"now":1700000000000}],"ok":{"response":null,"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"assistantResponseEvent\":\"str-content\"}",{},{"now":1700000000000}],"ok":{"response":null,"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"reasoningContentEvent\":{\"text\":\"think\"}}",{},{"now":1700000000000}],"ok":{"response":{"id":"chatcmpl-1700000000000","object":"chat.completion.chunk","created":1700000000,"model":"kiro","choices":[{"index":0,"delta":{"role":"assistant","reasoning_content":"think"},"finish_reason":null}]},"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":1}}}
+{"fn":"kiroToOpenAIResponse","args":["event:reasoningContentEvent\ndata:{\"reasoningContentEvent\":{\"text\":\"t\"}}",{},{"now":1700000000000}],"ok":{"response":{"id":"chatcmpl-1700000000000","object":"chat.completion.chunk","created":1700000000,"model":"kiro","choices":[{"index":0,"delta":{"role":"assistant","reasoning_content":"t"},"finish_reason":null}]},"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":1}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"reasoningContentEvent\":\"raw-string\"}",{},{"now":1700000000000}],"ok":{"response":{"id":"chatcmpl-1700000000000","object":"chat.completion.chunk","created":1700000000,"model":"kiro","choices":[{"index":0,"delta":{"role":"assistant","reasoning_content":"raw-string"},"finish_reason":null}]},"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":1}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"reasoningContentEvent\":{\"content\":\"c\"}}",{},{"now":1700000000000}],"ok":{"response":{"id":"chatcmpl-1700000000000","object":"chat.completion.chunk","created":1700000000,"model":"kiro","choices":[{"index":0,"delta":{"role":"assistant","reasoning_content":"c"},"finish_reason":null}]},"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":1}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"reasoningContentEvent\":{\"text\":\"\",\"content\":\"fb\"}}",{},{"now":1700000000000}],"ok":{"response":{"id":"chatcmpl-1700000000000","object":"chat.completion.chunk","created":1700000000,"model":"kiro","choices":[{"index":0,"delta":{"role":"assistant","reasoning_content":"fb"},"finish_reason":null}]},"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":1}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"reasoningContentEvent\":{}}",{},{"now":1700000000000}],"ok":{"response":null,"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"reasoningContentEvent\":{\"text\":5}}",{},{"now":1700000000000}],"ok":{"response":{"id":"chatcmpl-1700000000000","object":"chat.completion.chunk","created":1700000000,"model":"kiro","choices":[{"index":0,"delta":{"role":"assistant","reasoning_content":5},"finish_reason":null}]},"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":1}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"toolUseEvent\":{\"toolUseId\":\"tu1\",\"name\":\"fn\",\"input\":{\"a\":1}}}",{},{"now":1700000000000}],"ok":{"response":{"id":"chatcmpl-1700000000000","object":"chat.completion.chunk","created":1700000000,"model":"kiro","choices":[{"index":0,"delta":{"role":"assistant","tool_calls":[{"index":0,"id":"tu1","type":"function","function":{"name":"fn","arguments":"{\"a\":1}"}}]},"finish_reason":null}]},"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":1,"hadToolUse":true}}}
+{"fn":"kiroToOpenAIResponse","args":["event:toolUseEvent\ndata:{\"toolUseEvent\":{\"toolUseId\":\"tu2\",\"name\":\"sanitized\",\"input\":[1]}}",{"toolNameMap":{"$map":[["sanitized","client-name"]]}},{"now":1700000000000}],"ok":{"response":{"id":"chatcmpl-1700000000000","object":"chat.completion.chunk","created":1700000000,"model":"kiro","choices":[{"index":0,"delta":{"role":"assistant","tool_calls":[{"index":0,"id":"tu2","type":"function","function":{"name":"client-name","arguments":"[1]"}}]},"finish_reason":null}]},"state":{"toolNameMap":{"$map":[["sanitized","client-name"]]},"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":1,"hadToolUse":true}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"toolUseEvent\":{\"name\":\"nofields\"}}",{},{"now":1700000000000}],"ok":{"response":{"id":"chatcmpl-1700000000000","object":"chat.completion.chunk","created":1700000000,"model":"kiro","choices":[{"index":0,"delta":{"role":"assistant","tool_calls":[{"index":0,"id":"call_1700000000000","type":"function","function":{"name":"nofields","arguments":"{}"}}]},"finish_reason":null}]},"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":1,"hadToolUse":true}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"toolUseEvent\":{\"toolUseId\":\"t\",\"name\":\"n\",\"input\":\"str-input\"}}",{},{"now":1700000000000}],"ok":{"response":{"id":"chatcmpl-1700000000000","object":"chat.completion.chunk","created":1700000000,"model":"kiro","choices":[{"index":0,"delta":{"role":"assistant","tool_calls":[{"index":0,"id":"t","type":"function","function":{"name":"n","arguments":"\"str-input\""}}]},"finish_reason":null}]},"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":1,"hadToolUse":true}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"toolUseEvent\":{\"toolUseId\":\"t\",\"name\":\"n\",\"input\":null}}",{},{"now":1700000000000}],"ok":{"response":{"id":"chatcmpl-1700000000000","object":"chat.completion.chunk","created":1700000000,"model":"kiro","choices":[{"index":0,"delta":{"role":"assistant","tool_calls":[{"index":0,"id":"t","type":"function","function":{"name":"n","arguments":"{}"}}]},"finish_reason":null}]},"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":1,"hadToolUse":true}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"toolUseEvent\":\"str-tooluse\"}",{},{"now":1700000000000}],"ok":{"response":{"id":"chatcmpl-1700000000000","object":"chat.completion.chunk","created":1700000000,"model":"kiro","choices":[{"index":0,"delta":{"role":"assistant","tool_calls":[{"index":0,"id":"call_1700000000000","type":"function","function":{"name":"","arguments":"{}"}}]},"finish_reason":null}]},"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":1,"hadToolUse":true}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"toolUseEvent\":5}",{},{"now":1700000000000}],"ok":{"response":{"id":"chatcmpl-1700000000000","object":"chat.completion.chunk","created":1700000000,"model":"kiro","choices":[{"index":0,"delta":{"role":"assistant","tool_calls":[{"index":0,"id":"call_1700000000000","type":"function","function":{"name":"","arguments":"{}"}}]},"finish_reason":null}]},"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":1,"hadToolUse":true}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"messageStopEvent\":{}}",{},{"now":1700000000000}],"ok":{"response":{"id":"chatcmpl-1700000000000","object":"chat.completion.chunk","created":1700000000,"model":"kiro","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]},"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":0,"finishReason":"stop"}}}
+{"fn":"kiroToOpenAIResponse","args":["event:messageStopEvent\ndata:{\"messageStopEvent\":{}}",{"hadToolUse":true,"responseId":"r","created":1,"chunkIndex":0},{"now":1700000000000}],"ok":{"response":{"id":"r","object":"chat.completion.chunk","created":1,"model":"kiro","choices":[{"index":0,"delta":{},"finish_reason":"tool_calls"}]},"state":{"hadToolUse":true,"responseId":"r","created":1,"chunkIndex":0,"finishReason":"tool_calls"}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"done\":true}",{},{"now":1700000000000}],"ok":{"response":null,"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":["event:done\ndata:{}",{"responseId":"r","created":1,"chunkIndex":1},{"now":1700000000000}],"ok":{"response":{"id":"r","object":"chat.completion.chunk","created":1,"model":"kiro","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]},"state":{"responseId":"r","created":1,"chunkIndex":1,"finishReason":"stop"}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"messageStopEvent\":{}}",{"usage":{"inputTokens":3,"outputTokens":4},"responseId":"r","created":1,"chunkIndex":0},{"now":1700000000000}],"ok":{"response":{"id":"r","object":"chat.completion.chunk","created":1,"model":"kiro","choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":{"inputTokens":3,"outputTokens":4}},"state":{"usage":{"inputTokens":3,"outputTokens":4},"responseId":"r","created":1,"chunkIndex":0,"finishReason":"stop"}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"messageStopEvent\":{}}",{"usage":"str","responseId":"r","created":1,"chunkIndex":0},{"now":1700000000000}],"ok":{"response":{"id":"r","object":"chat.completion.chunk","created":1,"model":"kiro","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]},"state":{"usage":"str","responseId":"r","created":1,"chunkIndex":0,"finishReason":"stop"}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"messageStopEvent\":{}}",{"usage":[1],"responseId":"r","created":1,"chunkIndex":0},{"now":1700000000000}],"ok":{"response":{"id":"r","object":"chat.completion.chunk","created":1,"model":"kiro","choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":[1]},"state":{"usage":[1],"responseId":"r","created":1,"chunkIndex":0,"finishReason":"stop"}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"usageEvent\":{\"inputTokens\":10,\"outputTokens\":5,\"cache_read_input_tokens\":2,\"cache_creation_input_tokens\":1}}",{},{"now":1700000000000}],"ok":{"response":null,"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":0,"usage":{"prompt_tokens":10,"completion_tokens":5,"total_tokens":15,"prompt_tokens_details":{"cached_tokens":2,"cache_creation_tokens":1}}}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"usageEvent\":{\"inputTokens\":1,\"cachedTokens\":3}}",{},{"now":1700000000000}],"ok":{"response":null,"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":0,"usage":{"prompt_tokens":1,"completion_tokens":0,"total_tokens":1,"prompt_tokens_details":{"cached_tokens":3}}}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"usageEvent\":{\"inputTokens\":1,\"cached_tokens\":4}}",{},{"now":1700000000000}],"ok":{"response":null,"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":0,"usage":{"prompt_tokens":1,"completion_tokens":0,"total_tokens":1,"prompt_tokens_details":{"cached_tokens":4}}}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"usageEvent\":{\"inputTokens\":1,\"cache_read_input_tokens\":0,\"cachedTokens\":7}}",{},{"now":1700000000000}],"ok":{"response":null,"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":0,"usage":{"prompt_tokens":1,"completion_tokens":0,"total_tokens":1,"prompt_tokens_details":{"cached_tokens":7}}}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"usageEvent\":{\"inputTokens\":1,\"cache_read_input_tokens\":-1,\"cachedTokens\":7}}",{},{"now":1700000000000}],"ok":{"response":null,"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":0,"usage":{"prompt_tokens":1,"completion_tokens":0,"total_tokens":1}}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"usageEvent\":{\"inputTokens\":\"x\",\"outputTokens\":\"y\"}}",{},{"now":1700000000000}],"ok":{"response":null,"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":0,"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"usageEvent\":{}}",{},{"now":1700000000000}],"ok":{"response":null,"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":0,"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"usageEvent\":\"str\"}",{},{"now":1700000000000}],"ok":{"response":null,"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"usageEvent\":5}",{},{"now":1700000000000}],"ok":{"response":null,"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"unknownEvent\":{\"x\":1}}",{},{"now":1700000000000}],"ok":{"response":null,"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"event\":\"assistantResponseEvent\",\"assistantResponseEvent\":{\"content\":\"via-event-field\"}}",{},{"now":1700000000000}],"ok":{"response":{"id":"chatcmpl-1700000000000","object":"chat.completion.chunk","created":1700000000,"model":"kiro","choices":[{"index":0,"delta":{"role":"assistant","content":"via-event-field"},"finish_reason":null}]},"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":1}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"event\":\"toolUseEvent\",\"toolUseEvent\":{\"toolUseId\":\"e1\",\"name\":\"en\"}}",{},{"now":1700000000000}],"ok":{"response":{"id":"chatcmpl-1700000000000","object":"chat.completion.chunk","created":1700000000,"model":"kiro","choices":[{"index":0,"delta":{"role":"assistant","tool_calls":[{"index":0,"id":"e1","type":"function","function":{"name":"en","arguments":"{}"}}]},"finish_reason":null}]},"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":1,"hadToolUse":true}}}
+{"fn":"kiroToOpenAIResponse","args":[5,{},{"now":1700000000000}],"ok":{"response":null,"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[true,{},{"now":1700000000000}],"ok":{"response":null,"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[[1,2],{},{"now":1700000000000}],"ok":{"response":null,"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[{"foo":"bar"},{},{"now":1700000000000}],"ok":{"response":null,"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":[{"content":"obj-content"},{},{"now":1700000000000}],"ok":{"response":null,"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":0}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"assistantResponseEvent\":{\"content\":\"x\"}}",null,{"now":1700000000000}],"error":"Cannot read properties of null (reading 'responseId')"}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"assistantResponseEvent\":{\"content\":\"x\"}}",null,{"now":1700000000000}],"error":"Cannot read properties of null (reading 'responseId')"}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"assistantResponseEvent\":{\"content\":\"x\"}}",5,{"now":1700000000000}],"error":"Cannot create property 'responseId' on number '5'"}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"assistantResponseEvent\":{\"content\":\"x\"}}",[],{"now":1700000000000}],"ok":{"response":{"id":"chatcmpl-1700000000000","object":"chat.completion.chunk","created":1700000000,"model":"kiro","choices":[{"index":0,"delta":{"role":"assistant","content":"x"},"finish_reason":null}]},"state":[]}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"toolUseEvent\":{\"name\":\"n\"}}",{"responseId":"r","chunkIndex":"x","toolNameMap":{"$map":[["sanitized","client-name"]]}},{"now":1700000000000}],"ok":{"response":{"id":"r","object":"chat.completion.chunk","created":{"$undefined":true},"model":"kiro","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"id":"call_1700000000000","type":"function","function":{"name":"n","arguments":"{}"}}]},"finish_reason":null}]},"state":{"responseId":"r","chunkIndex":{"$num":"NaN"},"toolNameMap":{"$map":[["sanitized","client-name"]]},"hadToolUse":true}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"toolUseEvent\":{\"name\":\"sanitized\"}}",{"responseId":"r","chunkIndex":0,"toolNameMap":{"$map":[["sanitized","client-name"]]}},{"now":1700000000000}],"ok":{"response":{"id":"r","object":"chat.completion.chunk","created":{"$undefined":true},"model":"kiro","choices":[{"index":0,"delta":{"role":"assistant","tool_calls":[{"index":0,"id":"call_1700000000000","type":"function","function":{"name":"client-name","arguments":"{}"}}]},"finish_reason":null}]},"state":{"responseId":"r","chunkIndex":1,"toolNameMap":{"$map":[["sanitized","client-name"]]},"hadToolUse":true}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"assistantResponseEvent\":{\"content\":\"a\"}}",{"responseId":"r","chunkIndex":0},{"now":1700000000000}],"ok":{"response":{"id":"r","object":"chat.completion.chunk","created":{"$undefined":true},"model":"kiro","choices":[{"index":0,"delta":{"role":"assistant","content":"a"},"finish_reason":null}]},"state":{"responseId":"r","chunkIndex":1}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"assistantResponseEvent\":{\"content\":\"a\"}}",{"responseId":"r","chunkIndex":"0"},{"now":1700000000000}],"ok":{"response":{"id":"r","object":"chat.completion.chunk","created":{"$undefined":true},"model":"kiro","choices":[{"index":0,"delta":{"content":"a"},"finish_reason":null}]},"state":{"responseId":"r","chunkIndex":1}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"assistantResponseEvent\":{\"content\":\"a\"}}",{"responseId":"r"},{"now":1700000000000}],"ok":{"response":{"id":"r","object":"chat.completion.chunk","created":{"$undefined":true},"model":"kiro","choices":[{"index":0,"delta":{"content":"a"},"finish_reason":null}]},"state":{"responseId":"r","chunkIndex":{"$num":"NaN"}}}}
+{"fn":"kiroToOpenAIResponse","args":["data:{\"a\":1}\ndata:{\"assistantResponseEvent\":{\"content\":\"last\"}}",{},{"now":1700000000000}],"ok":{"response":{"id":"chatcmpl-1700000000000","object":"chat.completion.chunk","created":1700000000,"model":"kiro","choices":[{"index":0,"delta":{"role":"assistant","content":"last"},"finish_reason":null}]},"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":1}}}
+{"fn":"kiroToOpenAIResponse","args":["event:assistantResponseEvent\nevent:other\ndata:{\"assistantResponseEvent\":{\"content\":\"x\"}}",{},{"now":1700000000000}],"ok":{"response":{"id":"chatcmpl-1700000000000","object":"chat.completion.chunk","created":1700000000,"model":"kiro","choices":[{"index":0,"delta":{"role":"assistant","content":"x"},"finish_reason":null}]},"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":1}}}
+{"fn":"kiroToOpenAIResponse","args":["  event:assistantResponseEvent  \ndata:{\"assistantResponseEvent\":{\"content\":\"x\"}}",{},{"now":1700000000000}],"ok":{"response":{"id":"chatcmpl-1700000000000","object":"chat.completion.chunk","created":1700000000,"model":"kiro","choices":[{"index":0,"delta":{"role":"assistant","content":"x"},"finish_reason":null}]},"state":{"responseId":"chatcmpl-1700000000000","created":1700000000,"chunkIndex":1}}}

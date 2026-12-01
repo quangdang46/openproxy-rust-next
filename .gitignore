@@ -32,3 +32,6 @@ Thumbs.db
 # rust-anything tool source clone (local only)
 /reference/rust-anything/
 rust/*/shadow/
+
+# rust-anything per-crate shadow/recording artifacts (regenerable)
+rust/*/.rust-anything/
