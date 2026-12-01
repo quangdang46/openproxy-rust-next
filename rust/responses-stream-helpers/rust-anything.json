@@ -53,28 +53,6 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false
-    },
-    {
-      "name": "buildAbortedResponsesTerminalBytes",
-      "file": "open-sse/utils/responsesStreamHelpers.js",
-      "line": 29,
-      "params": [],
-      "returns": "unknown",
-      "is_async": false,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "formatIncompleteOpenAIResponsesStreamFailure",
-      "file": "open-sse/utils/responsesStreamHelpers.js",
-      "line": 34,
-      "params": [],
-      "returns": "unknown",
-      "is_async": false,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
     }
   ],
   "classes": [],
