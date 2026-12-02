@@ -1,195 +1,169 @@
-//! JS bindings for `src/lib/db/helpers/`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! SQLite column helpers — `parseJson`, `stringifyJson`, `stripNullBytes`.
+//!
+//! Real-Rust port of 9router `src/lib/db/helpers/{jsonCol,nullBytes}.js`,
+//! migrated off the rust-anything JS-semantics scaffold. Reference
+//! behavior: the JS wrappers at `js/9router/src/lib/db/helpers/` (which
+//! already delegate to this crate's `napi-compat` bridge).
+//!
+//! These helpers guard JSON/text columns bound into SQLite:
+//!
+//!   • [`parse_json`] — `JSON.parse` with a fallback for nullish input and
+//!     parse failures; non-string values pass through untouched.
+//!   • [`stringify_json`] — `JSON.stringify` with JS `Number::toString`
+//!     formatting (V8-exact via `js-bridge`), returning the JSON text.
+//!   • [`strip_null_bytes`] — removes embedded `\0` bytes from strings
+//!     (SQLite binds TEXT NUL-terminated); everything else passes through.
+//!
+//! The API boundary is plain `serde_json::Value` — every real call site
+//! passes values that came from `JSON.parse`/user data, never wire
+//! markers.
+//!
+//! Recorded-case verification: `tests/recorded.rs` replays the
+//! rust-anything `cases.jsonl` corpus (127 cases) through the typed API.
+//!
+//! Documented divergences (`INTENTIONAL_CHANGE` candidates — see
+//! docs/migration/real-crate-migration.md):
+//! - **Wire-marker objects unrepresentable.** The scaffold interprets
+//!   `$undefined`/`$num`/`$utf16`/`$bigint`/`$date`/`$map`/`$set`/`$bytes`
+//!   markers as JS values; the typed API sees them as ordinary objects.
+//!   `$undefined` *fallbacks* are modeled by `Option::None` (the only
+//!   marker shape in the corpus, and it replays identically).
+//! - **`undefined` vs `null`.** JS `str == null` matches both; plain JSON
+//!   has only `null`. JS `undefined` *results* (e.g. `JSON.stringify`
+//!   of `undefined`) are unrepresentable — `stringify_json` always
+//!   returns `String`.
+//! - **f64 overflow literals.** `JSON.parse("1e999")` yields `Infinity`
+//!   in JS — unrepresentable in `serde_json::Value`. The typed API treats
+//!   it as a parse failure (fallback), where the scaffold emits a `$num`
+//!   marker.
+//! - **Non-finite numbers / lone surrogates.** Cannot appear inside a
+//!   plain `serde_json::Value` (JSON has no NaN/Infinity; Rust `String`s
+//!   have no lone surrogates).
+//! - **`$utf16` strings.** A JS string with lone surrogates crosses as a
+//!   marker object; `parse_json`/`strip_null_bytes` treat it as an
+//!   opaque object (passthrough) rather than a string.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,port,wire}.rs` + `src/napi.rs` are the rust-anything
+//! port-format scaffold, compiled only under the non-default
+//! `napi-compat` feature so `index.cjs` /
+//! `js/9router/src/lib/db/helpers/` keep working during the JS→Rust
+//! transition. They are slated for deletion — see the feature comment in
+//! `Cargo.toml`.
 
-use napi_derive::napi;
+// The real API above is `unsafe`-free at the library level. The
+// `napi-compat` transition module (src/napi.rs + src/wire.rs) retains
+// the scaffold's `unsafe` buffer access, so the crate cannot carry
+// `#![forbid(unsafe_code)]` until that feature is deleted.
 
-pub mod js;
-pub mod port;
-pub mod wire;
-
-#[allow(unused_imports)]
 use serde_json::Value;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
-}
-
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
+/// `parseJson(str, fallback = null)` → `Value`.
+///
+/// Port of `parseJson` (`src/lib/db/helpers/jsonCol.js`):
+///
+///   • `str` null → `fallback` (or `null` when `None`/absent).
+///   • `str` a string → `JSON.parse` semantics: parsed value on success,
+///     `fallback` (or `null`) on failure. Numeric literals that overflow
+///     f64 (`"1e999"` → JS `Infinity`) are unrepresentable and take the
+///     failure path — see crate docs.
+///   • any other `str` → returned unchanged (JS `typeof !== "string"`).
+///
+/// `fallback: Option<&Value>` models the JS optional second parameter;
+/// `None` covers both an absent argument and an explicit `undefined`.
+pub fn parse_json(str: &Value, fallback: Option<&Value>) -> Value {
+    if str.is_null() {
+        return fallback.cloned().unwrap_or(Value::Null);
+    }
+    let Value::String(text) = str else {
+        return str.clone();
+    };
+    match serde_json::from_str::<Value>(text) {
+        Ok(v) => v,
+        Err(_) => fallback.cloned().unwrap_or(Value::Null),
     }
 }
 
-/// `parseJson`.
-#[napi(js_name = "parseJson")]
-pub fn parse_json(str: String, fallback: String) -> napi::Result<String> {
-    run(move || {
-        let str = crate::js::from_json(&str)?;
-        let fallback = crate::js::from_json(&fallback)?;
-        let out = port::parse_json(str, fallback)?;
-        crate::js::to_json(&out)
-    })
-}
-
-/// `stringifyJson`.
-#[napi(js_name = "stringifyJson")]
-pub fn stringify_json(value: String) -> napi::Result<String> {
-    run(move || {
-        let value = crate::js::from_json(&value)?;
-        let out = port::stringify_json(value)?;
-        crate::js::to_json(&out)
-    })
-}
-
-/// `stripNullBytes`.
-#[napi(js_name = "stripNullBytes")]
-pub fn strip_null_bytes(value: String) -> napi::Result<String> {
-    run(move || {
-        let value = crate::js::from_json(&value)?;
-        let out = port::strip_null_bytes(value)?;
-        crate::js::to_json(&out)
-    })
-}
-
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-}
-
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| *w.borrow_mut() = Some((input, output, len)));
-}
-
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
-
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
+/// `JSON.stringify` over a plain `serde_json::Value`, with V8-exact
+/// `Number::toString` formatting (`1e+21`, `0.1`, `-7`, …) via
+/// `js_bridge::js::number_to_string`. Object key order follows insertion
+/// order (`preserve_order`), matching JS own-property order for
+/// JSON-parsed objects.
+fn write_json(v: &Value, out: &mut String) {
+    match v {
+        Value::Null => out.push_str("null"),
+        Value::Bool(b) => out.push_str(if *b { "true" } else { "false" }),
+        Value::String(s) => {
+            // serde_json's string escaping matches JSON.stringify for
+            // well-formed (non-lone-surrogate) strings.
+            out.push_str(&serde_json::to_string(s).unwrap_or_default());
+        }
+        Value::Number(n) => {
+            // JS numbers are f64; `as_f64` reproduces V8's rounding of
+            // integer literals beyond 2^53 (e.g. 9007199254740993 parses
+            // to ...992 in JS too).
+            out.push_str(&js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)));
+        }
+        Value::Array(arr) => {
+            out.push('[');
+            for (i, item) in arr.iter().enumerate() {
+                if i > 0 {
+                    out.push(',');
                 }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
+                write_json(item, out);
             }
-            Ok(()) => {}
+            out.push(']');
         }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
+        Value::Object(o) => {
+            out.push('{');
+            for (i, (k, val)) in o.iter().enumerate() {
+                if i > 0 {
+                    out.push(',');
+                }
+                out.push_str(&serde_json::to_string(k).unwrap_or_default());
+                out.push(':');
+                write_json(val, out);
+            }
+            out.push('}');
         }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
+    }
 }
 
-static S_PARSE_JSON_0: wire::Schema = wire::Schema::Dyn;
-static S_PARSE_JSON_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `parseJson` over the binary wire.
-#[napi(js_name = "parseJsonWire")]
-pub fn parse_json_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let str: serde_json::Value = wire::read_value(r, &S_PARSE_JSON_0)?;
-        let fallback: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
-        let out = &port::parse_json(str, fallback)?;
-        wire::write_value(w, out, &S_PARSE_JSON_OUT)?;
-        Ok(())
-    })
+/// `stringifyJson(value)` → JSON `String`.
+///
+/// Port of `stringifyJson` (`src/lib/db/helpers/jsonCol.js`):
+/// `JSON.stringify(value)` where `null` input stringifies to `"null"`.
+/// Plain-JSON inputs only — JS `undefined` object properties (dropped by
+/// `JSON.stringify`) and `$undefined`/`$num`/`$utf16` markers are
+/// unrepresentable (see crate docs).
+pub fn stringify_json(value: &Value) -> String {
+    let mut out = String::new();
+    write_json(value, &mut out);
+    out
 }
 
-static S_STRINGIFY_JSON_0: wire::Schema = wire::Schema::Dyn;
-static S_STRINGIFY_JSON_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `stringifyJson` over the binary wire.
-#[napi(js_name = "stringifyJsonWire")]
-pub fn stringify_json_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let value: serde_json::Value = wire::read_value(r, &S_STRINGIFY_JSON_0)?;
-        let out = &port::stringify_json(value)?;
-        wire::write_value(w, out, &S_STRINGIFY_JSON_OUT)?;
-        Ok(())
-    })
+/// `stripNullBytes(value)` → `Value`.
+///
+/// Port of `stripNullBytes` (`src/lib/db/helpers/nullBytes.js`): strings
+/// have every `\0` removed (SQLite binds TEXT NUL-terminated); every
+/// other value passes through unchanged. Only the top-level value is
+/// inspected — matching the JS original, which does not recurse.
+/// `$utf16`-marked strings are unrepresentable (see crate docs).
+pub fn strip_null_bytes(value: &Value) -> Value {
+    match value {
+        Value::String(s) if s.contains('\0') => Value::String(s.replace('\0', "")),
+        _ => value.clone(),
+    }
 }
 
-static S_STRIP_NULL_BYTES_0: wire::Schema = wire::Schema::Dyn;
-static S_STRIP_NULL_BYTES_OUT: wire::Schema = wire::Schema::Dyn;
+// ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
 
-/// `stripNullBytes` over the binary wire.
-#[napi(js_name = "stripNullBytesWire")]
-pub fn strip_null_bytes_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let value: serde_json::Value = wire::read_value(r, &S_STRIP_NULL_BYTES_0)?;
-        let out = &port::strip_null_bytes(value)?;
-        wire::write_value(w, out, &S_STRIP_NULL_BYTES_OUT)?;
-        Ok(())
-    })
-}
+#[cfg(feature = "napi-compat")]
+pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
+#[cfg(feature = "napi-compat")]
+pub mod port;
+#[cfg(feature = "napi-compat")]
+pub mod wire;

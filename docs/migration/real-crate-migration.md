@@ -121,7 +121,7 @@ Best next candidates; each is an independent small PR.
 | ~~`qoder-encoding`~~ | done — see §6a | | | |
 | `sse` | 206 | 51 | `sseChunk`/`chatChunkSse` — first crate needing the shared `Chunk` type; do after deciding §2.3. |
 | ~~`db-migrations`~~ | done — see §6a | | | |
-| `db-helpers` | 202 | 127 | `parseJson`/`stringifyJson`/`stripNullBytes` — JSON-edge semantics; real API likely thin wrappers over `serde_json` + documented divergences. |
+| ~~`db-helpers`~~ | done — see §6a | | | |
 | `error-utils` | 275 | 521 | `buildErrorBody` — typed `ErrorBody` struct; `Response`/async fns stay JS-only (boundary note). |
 | `client-detector` | 259 | 344 | User-agent → client enum. Nice typed-enum exemplar. |
 | `codex-tool-schema` | 201 | 116 | Tool-schema stats mutation — decide return-by-value vs mutation. |
@@ -346,6 +346,13 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   are treated as plain objects (documented divergence); all 27 marker
   cases in the corpus expect `false`/`null`, which the typed path also
   produces. 468/468 recorded cases replayed, 6 unit tests.
+- `db-helpers` — **real**. `parse_json(&Value, Option<&Value>) -> Value`,
+  `stringify_json(&Value) -> String` (V8-exact `Number::toString` via
+  `js-bridge`, a pure-Rust non-optional dep), `strip_null_bytes(&Value) ->
+  Value`. `$undefined` fallbacks model as `Option::None`; other wire
+  markers, `undefined` results, and f64-overflow literals (`"1e999"` →
+  JS `Infinity`) are documented divergences. 127/127 recorded cases
+  replayed, 5 unit tests.
 
 ## 7. Risks / open questions
 
