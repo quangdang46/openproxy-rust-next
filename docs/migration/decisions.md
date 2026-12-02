@@ -47,3 +47,21 @@
 - Workaround: always pass the absolute path (e.g.
   `rust-anything gate "C:/.../rust/<crate>"`).
 - Status: accepted (verified on `rust/sse-utils`).
+
+## ADR-0006: True-source migration plan adopted (owner directive 2026-12-02)
+
+- Owner supplied `ChatGPT-Migration Rust OpenProxy True Source` plan,
+  vendored at `docs/migration/true-source-migration-plan.md`.
+- Supersedes/refines earlier port-format assumptions: end state is
+  `crates/` (ALL Rust source, domain/application/infrastructure/
+  protocols/interfaces/shared crates) + `web/` (OpenProxy UI only,
+  calls Rust HTTP API). `rust/*` rust-anything crates are migration
+  INPUTS, not the target architecture — no superficial renames.
+- Phased execution: P0 audit -> P1 Cargo workspace -> P2 real crates ->
+  P3 OpenProxy runtime integration -> P4 agent-first CLI/API -> P5 UI
+  completion -> P6 legacy removal -> P7 verification.
+- Agent-first CLI is non-negotiable: every dashboard use case needs a
+  CLI/API equivalent on the same application services.
+- `GOAL.md` left unchanged per its own change-control rule; this ADR +
+  the vendored plan carry the directive for agents.
+- Status: accepted (owner-supplied).
