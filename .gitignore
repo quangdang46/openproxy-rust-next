@@ -38,3 +38,4 @@ rust/*/.rust-anything/
 
 # rust-anything domain staging leftovers
 **/domain.tmp
+analyze.json
