@@ -35,3 +35,6 @@ rust/*/shadow/
 
 # rust-anything per-crate shadow/recording artifacts (regenerable)
 rust/*/.rust-anything/
+
+# rust-anything domain staging leftovers
+**/domain.tmp

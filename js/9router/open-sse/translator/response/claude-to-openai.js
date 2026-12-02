@@ -1,196 +1,149 @@
 import { register } from "../index.js";
 import { FORMATS } from "../formats.js";
-import { ROLE, OPENAI_BLOCK, CLAUDE_BLOCK, OPENAI_FINISH } from "../schema/index.js";
-import { buildChunk } from "../concerns/chunk.js";
-import { toOpenAIUsage } from "../concerns/usage.js";
-import { reasoningDelta } from "../concerns/reasoning.js";
-import { toOpenAIFinish } from "../concerns/finishReason.js";
+import { createRequire } from "node:module";
+import { claudeToOpenAIResponse as origClaudeToOpenAIResponse } from "./.claude-to-openai.orig.js";
+import { revive } from "../../../../../rust/claude-to-openai-response/revive.mjs";
 
-// Create OpenAI chunk helper
-function createChunk(state, delta, finishReason = null) {
-  return buildChunk(
-    { id: `chatcmpl-${state.messageId}`, created: Math.floor(Date.now() / 1000), model: state.model },
-    delta,
-    finishReason
-  );
-}
+const require = createRequire(import.meta.url);
+const rustClaude = require("../../../../../rust/claude-to-openai-response/index.cjs");
 
-// Convert Claude stream chunk to OpenAI format
-export function claudeToOpenAIResponse(chunk, state) {
-  if (!chunk) return null;
-
-  const results = [];
-  const event = chunk.type;
-
-  switch (event) {
-    case "message_start": {
-      state.messageId = chunk.message?.id || `msg_${Date.now()}`;
-      state.model = chunk.message?.model;
-      state.toolCallIndex = 0;
-      // Claude sends input_tokens + cache_read + cache_creation here; message_delta
-      // later carries only the final output_tokens. Capture cache now so the
-      // delta (output-only) doesn't reset it to zero.
-      const startUsage = chunk.message?.usage;
-      if (startUsage && typeof startUsage === "object") {
-        const inputTokens = typeof startUsage.input_tokens === "number" ? startUsage.input_tokens : 0;
-        const cacheReadTokens = typeof startUsage.cache_read_input_tokens === "number" ? startUsage.cache_read_input_tokens : 0;
-        const cacheCreationTokens = typeof startUsage.cache_creation_input_tokens === "number" ? startUsage.cache_creation_input_tokens : 0;
-        const promptTokens = inputTokens + cacheReadTokens + cacheCreationTokens;
-        state.usage = {
-          prompt_tokens: promptTokens,
-          completion_tokens: 0,
-          total_tokens: promptTokens,
-          input_tokens: inputTokens,
-          output_tokens: 0
-        };
-        if (cacheReadTokens > 0) state.usage.cache_read_input_tokens = cacheReadTokens;
-        if (cacheCreationTokens > 0) state.usage.cache_creation_input_tokens = cacheCreationTokens;
+// Mirrors index.cjs's wDyn encoder: returns false for anything the wire
+// cannot represent. `seen` tracks the current recursion path only, so DAG
+// sharing stays wire-safe like wDyn. Map, Set, Date and typed arrays DO
+// cross the JSON path (as $map/$set/$date/$bytes markers), so their contents
+// are checked recursively — but NOT the binary wire, which rejects them and
+// falls back to the JSON path inside index.cjs.
+const wireSafe = (v, seen = new Set()) => {
+  switch (typeof v) {
+    case "undefined":
+    case "boolean":
+    case "number":
+    case "string":
+      return true;
+    case "object": {
+      if (v === null) return true;
+      if (v instanceof Date) return true;
+      if (ArrayBuffer.isView(v)) return true;
+      if (seen.has(v)) return false;
+      seen.add(v);
+      let ok;
+      if (v instanceof Map) {
+        ok = [...v].every(([k, x]) => wireSafe(k, seen) && wireSafe(x, seen));
+      } else if (v instanceof Set) {
+        ok = [...v].every((x) => wireSafe(x, seen));
+      } else if (Array.isArray(v)) {
+        ok = v.every((x) => wireSafe(x, seen));
+      } else {
+        const p = Object.getPrototypeOf(v);
+        ok =
+          (p === Object.prototype || p === null) &&
+          Object.keys(v).every((k) => wireSafe(v[k], seen));
       }
-      results.push(createChunk(state, { role: ROLE.ASSISTANT }));
-      break;
+      seen.delete(v);
+      return ok;
     }
+    default:
+      return false; // bigint, function, symbol
+  }
+};
 
-    case "content_block_start": {
-      const block = chunk.content_block;
-      if (block?.type === "server_tool_use") {
-        // Built-in tool (web search) - Claude handles internally, skip
-        state.serverToolBlockIndex = chunk.index;
-        break;
-      }
-      if (block?.type === CLAUDE_BLOCK.TEXT) {
-        state.textBlockStarted = true;
-      } else if (block?.type === CLAUDE_BLOCK.TOOL_USE) {
-        const toolCallIndex = state.toolCallIndex++;
-        // Restore original tool name from mapping (Claude OAuth)
-        const toolName = state.toolNameMap?.get(block.name) || block.name;
-        const toolCall = {
-          index: toolCallIndex,
-          id: block.id,
-          type: OPENAI_BLOCK.FUNCTION,
-          function: {
-            name: toolName,
-            arguments: ""
+// claudeToOpenAIResponse is ported to Rust (rust/claude-to-openai-response).
+// Rust errors propagate — no fallback to the old JS logic. The port uses the
+// staged contract `(chunk, state, { now }) -> { response, state }`: `now`
+// replaces every `Date.now()` (msg_ fallback id + per-chunk created seconds),
+// and the mutated `state` clone is copied back onto the caller's object (the
+// original mutates in place). The original returns an ARRAY of chunk objects
+// or null — the staged `response` carries that same array.
+//
+// The result is run through `revive`: on the binary-wire path index.cjs's
+// rDyn decoder has no marker tags, so port-emitted `{"$map": ...}` /
+// `{"$set": ...}` / `{"$undefined": true}` markers (state.toolCalls is a Map,
+// sparse state values) arrive as plain objects and must become real
+// Map/Set/undefined again — the JSON path already revives.
+//
+// The original embeds the live `toolCall` object (the same reference stored
+// in `state.toolCalls`) inside the content_block_start chunk's delta — later
+// `input_json_delta` events mutate `toolCall.function.arguments`, and
+// deferred readers (e.g. tests that JSON.stringify the collected chunks
+// after the stream ends) must see the accumulated value. Object identity
+// cannot cross the Rust wire, so the adapter re-links `arguments` as a
+// getter that resolves against the CURRENT `state.toolCalls` entry (matched
+// by the static `index`+`id` pair) at read time.
+const linkToolCallArgs = (chunks, state) => {
+  if (!Array.isArray(chunks)) return;
+  for (const c of chunks) {
+    const tcs = c?.choices?.[0]?.delta?.tool_calls;
+    if (!Array.isArray(tcs)) continue;
+    for (const tc of tcs) {
+      const fn = tc?.function;
+      // Only the start chunk embeds the shared toolCall — it carries
+      // type:"function" + a name key. Delta chunks are fresh per-event
+      // objects ({index, id, function:{arguments}} only).
+      if (tc?.type !== "function" || !fn || typeof fn !== "object" || !("name" in fn))
+        continue;
+      const idx = tc.index;
+      const id = tc.id;
+      const fallback = fn.arguments;
+      Object.defineProperty(fn, "arguments", {
+        enumerable: true,
+        configurable: true,
+        get() {
+          const m = state?.toolCalls;
+          if (m instanceof Map) {
+            for (const v of m.values()) {
+              if (
+                v &&
+                typeof v === "object" &&
+                v.index === idx &&
+                v.id === id &&
+                v.function
+              ) {
+                return v.function.arguments;
+              }
+            }
           }
-        };
-        state.toolCalls.set(chunk.index, toolCall);
-        results.push(createChunk(state, { tool_calls: [toolCall] }));
-      }
-      break;
-    }
-
-    case "content_block_delta": {
-      // Skip deltas for built-in server tool blocks (web search)
-      if (chunk.index === state.serverToolBlockIndex) break;
-      const delta = chunk.delta;
-      if (delta?.type === "text_delta" && delta.text) {
-        results.push(createChunk(state, { content: delta.text }));
-      } else if (delta?.type === "thinking_delta" && delta.thinking) {
-        // Thinking travels only in reasoning_content. No "<think>" markers in
-        // content: OpenAI-format clients render them as literal text.
-        results.push(createChunk(state, reasoningDelta(delta.thinking)));
-      } else if (delta?.type === "input_json_delta" && delta.partial_json) {
-        const toolCall = state.toolCalls.get(chunk.index);
-        if (toolCall) {
-          toolCall.function.arguments += delta.partial_json;
-          results.push(createChunk(state, {
-            tool_calls: [{
-              index: toolCall.index,
-              id: toolCall.id,
-              function: { arguments: delta.partial_json }
-            }]
-          }));
-        }
-      }
-      break;
-    }
-
-    case "content_block_stop": {
-      // Skip stop for built-in server tool blocks (web search)
-      if (chunk.index === state.serverToolBlockIndex) {
-        state.serverToolBlockIndex = -1;
-        break;
-      }
-      state.textBlockStarted = false;
-      state.thinkingBlockStarted = false;
-      break;
-    }
-
-    case "message_delta": {
-      // Extract usage from message_delta event (Claude native format).
-      // Anthropic sends input/cache in message_start and only output here, so
-      // fall back to cache captured in message_start when the delta omits it.
-      if (chunk.usage && typeof chunk.usage === "object") {
-        const prev = state.usage || {};
-        const inputTokens = typeof chunk.usage.input_tokens === "number" ? chunk.usage.input_tokens : (prev.input_tokens || 0);
-        const outputTokens = typeof chunk.usage.output_tokens === "number" ? chunk.usage.output_tokens : 0;
-        const cacheReadTokens = typeof chunk.usage.cache_read_input_tokens === "number" ? chunk.usage.cache_read_input_tokens : (prev.cache_read_input_tokens || 0);
-        const cacheCreationTokens = typeof chunk.usage.cache_creation_input_tokens === "number" ? chunk.usage.cache_creation_input_tokens : (prev.cache_creation_input_tokens || 0);
-
-        // prompt_tokens = input_tokens + cache_read + cache_creation (all prompt-side tokens)
-        const promptTokens = inputTokens + cacheReadTokens + cacheCreationTokens;
-
-        state.usage = {
-          prompt_tokens: promptTokens,
-          completion_tokens: outputTokens,
-          total_tokens: promptTokens + outputTokens,
-          input_tokens: inputTokens,
-          output_tokens: outputTokens
-        };
-
-        if (cacheReadTokens > 0) state.usage.cache_read_input_tokens = cacheReadTokens;
-        if (cacheCreationTokens > 0) state.usage.cache_creation_input_tokens = cacheCreationTokens;
-      }
-
-      if (chunk.delta?.stop_reason) {
-        state.finishReason = convertStopReason(chunk.delta.stop_reason);
-        // A refusal produces no content blocks at all. Surface Anthropic's own
-        // explanation as the message text so the client shows *why* the turn is
-        // empty instead of a blank reply.
-        const refusalNote = chunk.delta.stop_reason === "refusal" && chunk.delta.stop_details?.explanation;
-        if (refusalNote) {
-          results.push(createChunk(state, { content: refusalNote }));
-        }
-        const finalChunk = createChunk(state, {}, state.finishReason);
-
-        if (state.usage) {
-          // Build OpenAI usage from the merged state (cache from message_start +
-          // output from message_delta), not the delta chunk alone.
-          finalChunk.usage = toOpenAIUsage({
-            input_tokens: state.usage.input_tokens || 0,
-            output_tokens: state.usage.output_tokens || 0,
-            cache_read_input_tokens: state.usage.cache_read_input_tokens,
-            cache_creation_input_tokens: state.usage.cache_creation_input_tokens
-          }, "claude");
-        }
-
-        results.push(finalChunk);
-        state.finishReasonSent = true;
-      }
-      break;
-    }
-
-    case "message_stop": {
-      if (!state.finishReasonSent) {
-        const finishReason = state.finishReason || (state.toolCalls?.size > 0 ? OPENAI_FINISH.TOOL_CALLS : OPENAI_FINISH.STOP);
-        const usageObj = (state.usage && typeof state.usage === 'object') ? {
-          usage: {
-            prompt_tokens: state.usage.input_tokens || 0,
-            completion_tokens: state.usage.output_tokens || 0,
-            total_tokens: (state.usage.input_tokens || 0) + (state.usage.output_tokens || 0)
-          }
-        } : {};
-        results.push({ ...createChunk(state, {}, finishReason), ...usageObj });
-        state.finishReasonSent = true;
-      }
-      break;
+          return fallback;
+        },
+      });
     }
   }
+};
 
-  return results.length > 0 ? results : null;
+// `state` as an Array or Map/Set/Date instance is delegated to the
+// original: JS arrays accept named props (messageId, model, toolCalls, …)
+// that are invisible to JSON and cannot round-trip through the wire;
+// Map/Set/Date states take expando props for the same reason. Map/Set
+// VALUES inside state (toolCalls, toolNameMap) cross fine as markers.
+export function claudeToOpenAIResponse(chunk, state) {
+  if (
+    !wireSafe(chunk) ||
+    state === undefined ||
+    Array.isArray(state) ||
+    state instanceof Map ||
+    state instanceof Set ||
+    state instanceof Date ||
+    !wireSafe(state)
+  ) {
+    return origClaudeToOpenAIResponse(chunk, state);
+  }
+  const r = rustClaude.claudeToOpenAIResponse(chunk, state, {
+    now: Date.now(),
+  });
+  if (r && typeof r === "object") {
+    const rs = revive(r.state);
+    const rr = revive(r.response);
+    linkToolCallArgs(rr, state);
+    if (
+      rs &&
+      typeof rs === "object" &&
+      state &&
+      typeof state === "object"
+    ) {
+      for (const k of Object.keys(rs)) state[k] = rs[k];
+    }
+    return rr;
+  }
+  return r;
 }
 
-const convertStopReason = (reason) => toOpenAIFinish(reason, "claude");
-
-// Register
 register(FORMATS.CLAUDE, FORMATS.OPENAI, null, claudeToOpenAIResponse);
-
