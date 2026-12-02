@@ -1,179 +1,136 @@
-//! JS bindings for `open-sse/utils/responsesStreamHelpers.js`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! OpenAI Responses-API stream event helpers.
+//!
+//! Real-Rust port of the two pure exports of 9router
+//! `open-sse/utils/responsesStreamHelpers.js`
+//! (`getOpenAIResponsesEventName`, `isOpenAIResponsesTerminalEvent`),
+//! migrated off the rust-anything JS-semantics scaffold. Reference
+//! behavior: the JS wrapper at
+//! `js/9router/open-sse/utils/responsesStreamHelpers.js`.
+//!
+//! Semantics of [`openai_responses_event_name`]:
+//! 1. `event_name` truthy → returned unchanged (the JS original echoes
+//!    whatever it was given, so the typed API returns `Value`).
+//! 2. Otherwise, when `chunk` is truthy and `chunk.type` is a string →
+//!    that string.
+//! 3. Otherwise → `None` (JS `null`).
+//!
+//! [`is_openai_responses_terminal_event`] resolves the event name the same
+//! way, then reports `true` when the name is one of
+//! `response.completed`, `response.done`, `response.failed` or `error`,
+//! **or** when `chunk.response.status` is `"completed"`/`"failed"`.
+//!
+//! `serde_json::Value` is kept in the signatures deliberately: the event
+//! name position genuinely carries arbitrary JSON in the recorded corpus
+//! (arrays, objects, booleans are echoed back), and `chunk` is an
+//! arbitrary event object — this is the passthrough-translator exception
+//! of plan §2.3, not lazy typing. The JS-semantics engine is gone from
+//! the default build.
+//!
+//! The other two JS exports (`buildAbortedResponsesTerminalBytes`,
+//! `formatIncompleteOpenAIResponsesStreamFailure`) stay JS-only: they need
+//! `TextEncoder`, `Date.now` and `formatSSE`.
+//!
+//! Recorded-case verification: `tests/recorded.rs` replays the
+//! rust-anything `cases.jsonl` corpus (178 cases) through both functions.
+//!
+//! Documented divergences (`INTENTIONAL_CHANGE` candidates — see
+//! docs/migration/real-crate-migration.md):
+//! - **Plain-JSON truthiness.** `null`/`false`/`0`/`""` are falsy;
+//!   arrays, objects and non-empty strings are truthy. Wire-marker
+//!   objects (`{"$undefined":true}`, `{"$num":"0"}`, …) are a `napi-compat`
+//!   encoding artifact — inside the real API they are ordinary objects.
+//! - **`chunk.type`/`status` access.** Only plain JSON objects are
+//!   inspected; JS optional-chaining on primitives also yields
+//!   `undefined`, so behavior matches for all JSON inputs.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,utf16,wire,port}.rs` + `src/napi.rs` are the rust-anything
+//! port-format scaffold, compiled only under the non-default `napi-compat`
+//! feature so `index.cjs` /
+//! `js/9router/open-sse/utils/responsesStreamHelpers.js` keep working
+//! during the JS→Rust transition. The scaffold is slated for deletion —
+//! see the feature comment in `Cargo.toml`.
 
-use napi_derive::napi;
+// The real API above is `unsafe`-free. The `napi-compat` transition module
+// (src/napi.rs) retains the scaffold's `unsafe` buffer access, so the crate
+// cannot carry `#![forbid(unsafe_code)]` until that feature is deleted.
 
-pub mod js;
-pub mod port;
-pub mod wire;
-
-#[allow(unused_imports)]
 use serde_json::Value;
-pub mod utf16;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
-}
+/// Event names that terminate an OpenAI Responses stream — the same set
+/// as the JS original.
+const TERMINAL_EVENT_NAMES: [&str; 4] = [
+    "response.completed",
+    "response.done",
+    "response.failed",
+    "error",
+];
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
+/// JS truthiness over plain JSON values (no marker decoding — see crate
+/// docs). `NaN` cannot occur in `serde_json::Value`.
+fn json_truthy(v: &Value) -> bool {
+    match v {
+        Value::Null => false,
+        Value::Bool(b) => *b,
+        Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0),
+        Value::String(s) => !s.is_empty(),
+        Value::Array(_) | Value::Object(_) => true,
     }
 }
 
-/// `getOpenAIResponsesEventName`.
-#[napi(js_name = "getOpenAIResponsesEventName")]
-pub fn get_open_ai_responses_event_name(event_name: String, chunk: String) -> napi::Result<String> {
-    run(move || {
-        let event_name = crate::js::from_json(&event_name)?;
-        let chunk = crate::js::from_json(&chunk)?;
-        let out = port::get_open_ai_responses_event_name(event_name, chunk)?;
-        crate::js::to_json(&out)
-    })
+/// Resolve the effective event name for a stream chunk.
+///
+/// Port of `getOpenAIResponsesEventName`
+/// (`open-sse/utils/responsesStreamHelpers.js`). `Some` carries either the
+/// truthy `event_name` verbatim or `chunk.type` when it is a string;
+/// `None` is the JS `null` result.
+pub fn openai_responses_event_name(event_name: &Value, chunk: &Value) -> Option<Value> {
+    if json_truthy(event_name) {
+        return Some(event_name.clone());
+    }
+    // `chunk && typeof chunk.type === "string"` — `Value::get` already
+    // yields `None` for non-objects, matching JS `?.`/boxing semantics.
+    if json_truthy(chunk)
+        && let Some(t) = chunk.get("type").and_then(Value::as_str)
+    {
+        return Some(Value::String(t.to_string()));
+    }
+    None
 }
 
-/// `isOpenAIResponsesTerminalEvent`.
-#[napi(js_name = "isOpenAIResponsesTerminalEvent")]
-pub fn is_open_ai_responses_terminal_event(
-    event_name: String,
-    chunk: String,
-) -> napi::Result<String> {
-    run(move || {
-        let event_name = crate::js::from_json(&event_name)?;
-        let chunk = crate::js::from_json(&chunk)?;
-        let out = port::is_open_ai_responses_terminal_event(event_name, chunk)?;
-        crate::js::to_json(&out)
-    })
+/// Whether the chunk/event pair terminates an OpenAI Responses stream.
+///
+/// Port of `isOpenAIResponsesTerminalEvent`
+/// (`open-sse/utils/responsesStreamHelpers.js`). True when the resolved
+/// event name is a terminal name, or when `chunk.response.status` is
+/// `"completed"`/`"failed"`.
+pub fn is_openai_responses_terminal_event(event_name: &Value, chunk: &Value) -> bool {
+    let name = openai_responses_event_name(event_name, chunk);
+    if name
+        .as_ref()
+        .and_then(Value::as_str)
+        .is_some_and(|s| TERMINAL_EVENT_NAMES.contains(&s))
+    {
+        return true;
+    }
+    // `chunk?.response?.status` — primitives yield undefined → no match.
+    let status = chunk
+        .get("response")
+        .and_then(|r| r.get("status"))
+        .and_then(Value::as_str);
+    matches!(status, Some("completed") | Some("failed"))
 }
 
-// ---- the binary wire ------------------------------------------------------------------------
+// ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
 
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-}
-
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| *w.borrow_mut() = Some((input, output, len)));
-}
-
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
-
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
-                }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
-            }
-            Ok(()) => {}
-        }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
-        }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
-}
-
-static S_GET_OPEN_AI_RESPONSES_EVENT_NAME_0: wire::Schema = wire::Schema::Dyn;
-static S_GET_OPEN_AI_RESPONSES_EVENT_NAME_1: wire::Schema = wire::Schema::Dyn;
-static S_GET_OPEN_AI_RESPONSES_EVENT_NAME_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `getOpenAIResponsesEventName` over the binary wire.
-#[napi(js_name = "getOpenAIResponsesEventNameWire")]
-pub fn get_open_ai_responses_event_name_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let event_name: Value = wire::read_value(r, &S_GET_OPEN_AI_RESPONSES_EVENT_NAME_0)?;
-        let chunk: Value = wire::read_value(r, &S_GET_OPEN_AI_RESPONSES_EVENT_NAME_1)?;
-        let out = &port::get_open_ai_responses_event_name(event_name, chunk)?;
-        wire::write_value(w, out, &S_GET_OPEN_AI_RESPONSES_EVENT_NAME_OUT)?;
-        Ok(())
-    })
-}
-
-static S_IS_OPEN_AI_RESPONSES_TERMINAL_EVENT_0: wire::Schema = wire::Schema::Dyn;
-static S_IS_OPEN_AI_RESPONSES_TERMINAL_EVENT_1: wire::Schema = wire::Schema::Dyn;
-static S_IS_OPEN_AI_RESPONSES_TERMINAL_EVENT_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `isOpenAIResponsesTerminalEvent` over the binary wire.
-#[napi(js_name = "isOpenAIResponsesTerminalEventWire")]
-pub fn is_open_ai_responses_terminal_event_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let event_name: Value = wire::read_value(r, &S_IS_OPEN_AI_RESPONSES_TERMINAL_EVENT_0)?;
-        let chunk: Value = wire::read_value(r, &S_IS_OPEN_AI_RESPONSES_TERMINAL_EVENT_1)?;
-        let out = &port::is_open_ai_responses_terminal_event(event_name, chunk)?;
-        wire::write_value(w, out, &S_IS_OPEN_AI_RESPONSES_TERMINAL_EVENT_OUT)?;
-        Ok(())
-    })
-}
+#[cfg(feature = "napi-compat")]
+pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
+#[cfg(feature = "napi-compat")]
+pub mod port;
+#[cfg(feature = "napi-compat")]
+pub mod utf16;
+#[cfg(feature = "napi-compat")]
+pub(crate) mod wire;

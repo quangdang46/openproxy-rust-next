@@ -295,6 +295,13 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   (unused in original); plain-JSON truthiness, marker objects documented
   as divergence. 157/272 recorded cases replayed (115 marker cases
   skipped), 3 unit tests.
+- `responses-stream-helpers` — **real** (Value passthrough per plan
+  §2.3). `openai_responses_event_name(&Value, &Value) -> Option<Value>`
+  (truthy `event_name` echoed verbatim — genuinely arbitrary JSON) and
+  `is_openai_responses_terminal_event(&Value, &Value) -> bool`. The two
+  encoder/`formatSSE` exports stay JS-only (TextEncoder/Date.now/
+  formatSSE). Plain-JSON truthiness; wire-marker objects documented as
+  divergence. 178/178 recorded cases replayed, 6 unit tests.
 
 ## 7. Risks / open questions
 
