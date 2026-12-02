@@ -1,285 +1,110 @@
-/**
- * Kiro → Claude Response Translator (DIRECT route, no OpenAI pivot)
- *
- * IMPORTANT: This translator does NOT receive raw Kiro AWS-EventStream frames.
- * KiroExecutor.transformEventStreamToSSE() (open-sse/executors/kiro.js) already
- * parses the binary EventStream and emits OpenAI-shaped
- * `chat.completion.chunk` objects. So the chunks arriving here are OpenAI
- * streaming chunks, and our job is OpenAI-chunk → Claude SSE events — the same
- * transformation openai-to-claude.js performs. We re-implement it here so the
- * direct `kiro:claude` route is self-contained and lossless (reasoning_content
- * → thinking blocks, tool_calls → tool_use blocks, usage → message_delta).
- *
- * Registered on the direct route by ../index.js; reached only when source
- * format is Claude and target is Kiro.
- */
 import { register } from "../index.js";
 import { FORMATS } from "../formats.js";
+import { createRequire } from "node:module";
+import {
+  kiroToClaudeResponse as origKiroToClaudeResponse,
+  kiroToClaudeNonStreaming as origKiroToClaudeNonStreaming,
+} from "./.kiro-to-claude.orig.js";
+import { revive } from "../../../../../rust/kiro-to-claude-response/revive.mjs";
 
-function stopThinkingBlock(state, results) {
-  if (!state.thinkingBlockStarted) return;
-  results.push({ type: "content_block_stop", index: state.thinkingBlockIndex });
-  state.thinkingBlockStarted = false;
-}
+const require = createRequire(import.meta.url);
+const rustKiro = require("../../../../../rust/kiro-to-claude-response/index.cjs");
 
-function stopTextBlock(state, results) {
-  if (!state.textBlockStarted || state.textBlockClosed) return;
-  state.textBlockClosed = true;
-  results.push({ type: "content_block_stop", index: state.textBlockIndex });
-  state.textBlockStarted = false;
-}
-
-function convertFinishReason(reason) {
-  switch (reason) {
-    case "stop":
-      return "end_turn";
-    case "length":
-      return "max_tokens";
-    case "tool_calls":
-      return "tool_use";
+// Mirrors index.cjs's wDyn encoder: returns false for anything the wire
+// cannot represent. `seen` tracks the current recursion path only, so DAG
+// sharing stays wire-safe like wDyn. Map, Set, Date and typed arrays DO
+// cross the JSON path (as $map/$set/$date/$bytes markers), so their contents
+// are checked recursively — but NOT the binary wire, which rejects them and
+// falls back to the JSON path inside index.cjs.
+const wireSafe = (v, seen = new Set()) => {
+  switch (typeof v) {
+    case "undefined":
+    case "boolean":
+    case "number":
+    case "string":
+      return true;
+    case "object": {
+      if (v === null) return true;
+      if (v instanceof Date) return true;
+      if (ArrayBuffer.isView(v)) return true;
+      if (seen.has(v)) return false;
+      seen.add(v);
+      let ok;
+      if (v instanceof Map) {
+        ok = [...v].every(([k, x]) => wireSafe(k, seen) && wireSafe(x, seen));
+      } else if (v instanceof Set) {
+        ok = [...v].every((x) => wireSafe(x, seen));
+      } else if (Array.isArray(v)) {
+        ok = v.every((x) => wireSafe(x, seen));
+      } else {
+        const p = Object.getPrototypeOf(v);
+        ok =
+          (p === Object.prototype || p === null) &&
+          Object.keys(v).every((k) => wireSafe(v[k], seen));
+      }
+      seen.delete(v);
+      return ok;
+    }
     default:
-      return "end_turn";
+      return false; // bigint, function, symbol
   }
-}
+};
 
-/**
- * Convert one OpenAI-format chunk (from KiroExecutor) into Claude SSE events.
- * Returns an array of Claude events, or null when the chunk yields nothing.
- */
-// Kiro only accepts sanitized tool names; the request translator leaves the
-// reverse map on the stream state so calls come back under the client's names.
-function restoreToolName(stateOrData, name) {
-  const raw = name || "";
-  const map = stateOrData?.toolNameMap || stateOrData?._toolNameMap;
-  return map && typeof map.get === "function" && map.has(raw) ? map.get(raw) : raw;
-}
+// `state` as an Array or Map/Set/Date instance is delegated to the
+// original: JS arrays accept named props (messageStartSent, toolCalls, …)
+// that are invisible to JSON and cannot round-trip through the wire;
+// Map/Set/Date states take expando props for the same reason. Map/Set
+// VALUES inside state (toolCalls, toolArgBuffers, toolNameMap) cross fine
+// as markers.
+const stateDelegated = (state) =>
+  state === undefined ||
+  Array.isArray(state) ||
+  state instanceof Map ||
+  state instanceof Set ||
+  state instanceof Date;
 
+// kiroToClaudeResponse / kiroToClaudeNonStreaming are ported to Rust
+// (rust/kiro-to-claude-response). Rust errors propagate — no fallback to
+// the old JS logic. The streaming port uses the staged contract
+// `(chunk, state, { now }) -> { response, state }`: `now` replaces every
+// `Date.now()` (msg_/toolu_ fallbacks), and the mutated `state` clone is
+// copied back onto the caller's object (the original mutates in place).
+// The original returns an ARRAY of Claude events or null — the staged
+// `response` carries that same array. String chunks (SSE lines, `data:`,
+// `[DONE]`) are handled inside the port.
+//
+// Results are run through `revive`: on the binary-wire path index.cjs's
+// rDyn decoder has no marker tags, so port-emitted `{"$map": ...}` /
+// `{"$set": ...}` / `{"$undefined": true}` markers (state.toolCalls /
+// toolArgBuffers / toolNameMap are Maps; restored tool names may be
+// undefined) arrive as plain objects and must become real Map/Set/
+// undefined again — the JSON path already revives.
 export function kiroToClaudeResponse(chunk, state) {
-  // KiroExecutor emits chat.completion.chunk objects; tolerate string chunks
-  // by attempting a parse (defensive — the direct path is always objects).
-  let data = chunk;
-  if (typeof chunk === "string") {
-    const trimmed = chunk.trim();
-    if (!trimmed || trimmed === "[DONE]") return null;
-    try {
-      data = JSON.parse(trimmed.startsWith("data:") ? trimmed.slice(5).trim() : trimmed);
-    } catch {
-      return null;
+  if (!wireSafe(chunk) || stateDelegated(state) || !wireSafe(state)) {
+    return origKiroToClaudeResponse(chunk, state);
+  }
+  const r = rustKiro.kiroToClaudeResponse(chunk, state, {
+    now: Date.now(),
+  });
+  if (r && typeof r === "object") {
+    const rs = revive(r.state);
+    const rr = revive(r.response);
+    if (rs && typeof rs === "object" && state && typeof state === "object") {
+      for (const k of Object.keys(rs)) state[k] = rs[k];
     }
+    return rr;
   }
-
-  if (!data || !data.choices?.[0]) return null;
-
-  const results = [];
-  const choice = data.choices[0];
-  const delta = choice.delta || {};
-
-  // Track usage if present on the chunk.
-  if (data.usage && typeof data.usage === "object") {
-    const promptTokens =
-      typeof data.usage.prompt_tokens === "number" ? data.usage.prompt_tokens : 0;
-    const outputTokens =
-      typeof data.usage.completion_tokens === "number"
-        ? data.usage.completion_tokens
-        : 0;
-    state.usage = { input_tokens: promptTokens, output_tokens: outputTokens };
-    // Claude clients read cache_read/cache_creation to price a turn and to size
-    // their prompt cache. Both spellings are accepted because the Kiro executor
-    // emits the Chat shape and passthrough responses use the nested details form.
-    const cacheRead = data.usage.cache_read_input_tokens
-      ?? data.usage.prompt_tokens_details?.cached_tokens;
-    const cacheCreation = data.usage.cache_creation_input_tokens
-      ?? data.usage.prompt_tokens_details?.cache_creation_tokens;
-    if (typeof cacheRead === "number") state.usage.cache_read_input_tokens = cacheRead;
-    if (typeof cacheCreation === "number") state.usage.cache_creation_input_tokens = cacheCreation;
-  }
-
-  // First chunk → emit message_start.
-  if (!state.messageStartSent) {
-    state.messageStartSent = true;
-    state.messageId =
-      (typeof data.id === "string" && data.id.replace("chatcmpl-", "")) ||
-      `msg_${Date.now()}`;
-    state.model = data.model || "kiro";
-    state.nextBlockIndex = 0;
-    results.push({
-      type: "message_start",
-      message: {
-        id: state.messageId,
-        type: "message",
-        role: "assistant",
-        model: state.model,
-        content: [],
-        stop_reason: null,
-        stop_sequence: null,
-        usage: { input_tokens: 0, output_tokens: 0 },
-      },
-    });
-  }
-
-  // Reasoning / thinking content (Kiro reasoningContentEvent → reasoning_content).
-  const reasoningContent = delta.reasoning_content || delta.reasoning;
-  if (reasoningContent) {
-    stopTextBlock(state, results);
-    if (!state.thinkingBlockStarted) {
-      state.thinkingBlockIndex = state.nextBlockIndex++;
-      state.thinkingBlockStarted = true;
-      results.push({
-        type: "content_block_start",
-        index: state.thinkingBlockIndex,
-        content_block: { type: "thinking", thinking: "" },
-      });
-    }
-    results.push({
-      type: "content_block_delta",
-      index: state.thinkingBlockIndex,
-      delta: { type: "thinking_delta", thinking: reasoningContent },
-    });
-  }
-
-  // Regular text content.
-  if (delta.content) {
-    stopThinkingBlock(state, results);
-    if (!state.textBlockStarted) {
-      state.textBlockIndex = state.nextBlockIndex++;
-      state.textBlockStarted = true;
-      state.textBlockClosed = false;
-      results.push({
-        type: "content_block_start",
-        index: state.textBlockIndex,
-        content_block: { type: "text", text: "" },
-      });
-    }
-    results.push({
-      type: "content_block_delta",
-      index: state.textBlockIndex,
-      delta: { type: "text_delta", text: delta.content },
-    });
-  }
-
-  // Tool calls.
-  if (delta.tool_calls) {
-    if (!state.toolCalls) state.toolCalls = new Map();
-    if (!state.toolArgBuffers) state.toolArgBuffers = new Map();
-    for (const tc of delta.tool_calls) {
-      const idx = tc.index ?? 0;
-      if (tc.id) {
-        stopThinkingBlock(state, results);
-        stopTextBlock(state, results);
-        const toolBlockIndex = state.nextBlockIndex++;
-        state.toolCalls.set(idx, {
-          id: tc.id,
-          name: restoreToolName(state, tc.function?.name),
-          blockIndex: toolBlockIndex,
-        });
-        results.push({
-          type: "content_block_start",
-          index: toolBlockIndex,
-          content_block: {
-            type: "tool_use",
-            id: tc.id,
-            name: restoreToolName(state, tc.function?.name),
-            input: {},
-          },
-        });
-      }
-      if (tc.function?.arguments) {
-        const toolInfo = state.toolCalls.get(idx);
-        if (toolInfo) {
-          state.toolArgBuffers.set(
-            idx,
-            (state.toolArgBuffers.get(idx) || "") + tc.function.arguments
-          );
-        }
-      }
-    }
-  }
-
-  // Finish.
-  if (choice.finish_reason) {
-    stopThinkingBlock(state, results);
-    stopTextBlock(state, results);
-
-    if (state.toolCalls) {
-      for (const [idx, toolInfo] of state.toolCalls) {
-        const buffered = state.toolArgBuffers?.get(idx);
-        if (buffered) {
-          results.push({
-            type: "content_block_delta",
-            index: toolInfo.blockIndex,
-            delta: { type: "input_json_delta", partial_json: buffered },
-          });
-        }
-        results.push({ type: "content_block_stop", index: toolInfo.blockIndex });
-      }
-    }
-
-    state.finishReason = choice.finish_reason;
-    const finalUsage = state.usage || { input_tokens: 0, output_tokens: 0 };
-    results.push({
-      type: "message_delta",
-      delta: { stop_reason: convertFinishReason(choice.finish_reason) },
-      usage: finalUsage,
-    });
-    results.push({ type: "message_stop" });
-  }
-
-  return results.length > 0 ? results : null;
+  return r;
 }
 
-/**
- * Non-streaming Kiro → Claude. KiroExecutor only produces a stream, so this is
- * a defensive helper for any non-streaming caller that hands us an aggregated
- * OpenAI-shaped completion.
- */
+// kiroToClaudeNonStreaming is a defensive helper for non-streaming
+// callers; same port, staged `(data, { now }) -> result`.
 export function kiroToClaudeNonStreaming(data) {
-  const content = [];
-  const choice = data?.choices?.[0];
-  const message = choice?.message || {};
-
-  if (message.content) {
-    content.push({ type: "text", text: message.content });
+  if (!wireSafe(data)) {
+    return origKiroToClaudeNonStreaming(data);
   }
-  if (Array.isArray(message.tool_calls)) {
-    for (const tc of message.tool_calls) {
-      let input = {};
-      try {
-        input =
-          typeof tc.function?.arguments === "string"
-            ? JSON.parse(tc.function.arguments)
-            : tc.function?.arguments || {};
-      } catch {
-        input = {};
-      }
-      content.push({
-        type: "tool_use",
-        id: tc.id || `toolu_${Date.now()}`,
-        name: restoreToolName(data, tc.function?.name),
-        input,
-      });
-    }
-  }
-
-  const usage = data?.usage || {};
-  return {
-    id: `msg_${Date.now()}`,
-    type: "message",
-    role: "assistant",
-    content,
-    model: data?.model || "kiro",
-    stop_reason: convertFinishReason(choice?.finish_reason || "stop"),
-    usage: {
-      input_tokens: usage.prompt_tokens || 0,
-      output_tokens: usage.completion_tokens || 0,
-      // Same cache preservation as the streaming path above.
-      ...(typeof (usage.cache_read_input_tokens ?? usage.prompt_tokens_details?.cached_tokens) === "number"
-        ? { cache_read_input_tokens: usage.cache_read_input_tokens ?? usage.prompt_tokens_details.cached_tokens }
-        : {}),
-      ...(typeof (usage.cache_creation_input_tokens ?? usage.prompt_tokens_details?.cache_creation_tokens) === "number"
-        ? { cache_creation_input_tokens: usage.cache_creation_input_tokens ?? usage.prompt_tokens_details.cache_creation_tokens }
-        : {}),
-    },
-  };
+  const r = rustKiro.kiroToClaudeNonStreaming(data, { now: Date.now() });
+  return revive(r);
 }
 
 register(FORMATS.KIRO, FORMATS.CLAUDE, null, kiroToClaudeResponse);
