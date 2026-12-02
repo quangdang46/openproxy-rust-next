@@ -125,9 +125,9 @@ Best next candidates; each is an independent small PR.
 | ~~`error-utils`~~ | done — see §6a | | | |
 | ~~`client-detector`~~ | done — see §6a | | | |
 | ~~`codex-tool-schema`~~ | done — see §6a | | | |
-| `image-sniff` | 534 | 1064 | `sniffImageFormat`/`sniffImageDimensions` — pure byte parsing; excellent typed exemplar (`ImageFormat`, `Dimensions` enums) despite size. |
-| `aws-event-stream` | 457 | 123 | `crc32`/`encodeEventFrame` — real binary types; `parseEventFrame` stays JS-only (`instanceof Uint8Array`). |
-| `minimax-code-usage` | 498 | 502 | Parsers → typed structs. |
+| ~~`image-sniff`~~ | done — see §6a | | | |
+| ~~`aws-event-stream`~~ | done — see §6a | | | |
+| ~~`minimax-code-usage`~~ | done — see §6a | | | |
 | ~~`gemini-web-capabilities`~~ | done — see §6a | | | |
 | `deepseek-stream-format` | 525 | 1387 | Format helpers → typed enums. |
 | `token-refresh` | 477 | 1161 | Only 4 pure exports ported; refresh dispatch stays JS — partial migration, coordinate with oauth work. |
@@ -378,6 +378,31 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   unrepresentable — 100/521 recorded cases skipped; `+Infinity` →
   `server_error` is the only outcome that genuinely diverges. 421/521
   replayed, 5 unit tests.
+- `image-sniff` — **real**. `ImageFormat` enum (`as_str()` → JS id)
+  + `ImageDimensions { width, height }` (`to_value()`); `&[u8]` in,
+  `Option` out — `sniff_image_format`/`sniff_image_dimensions` ported
+  from `.imageSniff.orig.js` with Node `Buffer` semantics
+  (`readUInt*BE/LE`, `toString("ascii")` `& 0x7f` mask). Non-Buffer JS
+  receivers (`$bytes`/arrays/strings/…) and all JS throws are
+  unrepresentable — 956/1064 recorded cases replayed (108 skipped),
+  7 unit tests. jpeg `{height,width}` key-order artifact documented.
+- `aws-event-stream` — **real** (codec half). `crc32(&[u8]) -> u32`
+  and `encode_event_frame(Option<&Value>, Option<&Value>) ->
+  Result<Vec<u8>, EncodeError>` — JS `Object.entries` ordering,
+  `String()` header-value coercion, and V8-exact `JSON.stringify`
+  payload encoding preserved for plain JSON (`$undefined` honored as
+  JS `undefined`); `null` headers → `EncodeError::NullHeaders`.
+  `parseEventFrame` stays JS (`instanceof Uint8Array`). crc32's JS
+  iterable/`ToInt32` domain is `&[u8]`-only — 113/123 recorded cases
+  replayed (10 skipped), 10 unit tests.
+- `minimax-code-usage` — **real** (parser half). `Membership` struct +
+  `parse_membership(&Value) -> Membership` and `PlanWindow` struct +
+  `parse_plan_windows(&Value) -> Result<Vec<PlanWindow>, String>` —
+  JS `??`/`obj`/`num`/`str` coercions, JS-trim set, V8-exact number
+  formatting, `Date#toISOString` range check all preserved on plain
+  `serde_json::Value` (`$undefined`/`$num` honored). Signing +
+  fetch-backed exports stay JS. **502/502 recorded cases replayed,
+  0 skipped**, 6 unit tests.
 
 ## 7. Risks / open questions
 
