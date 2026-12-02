@@ -1,245 +1,317 @@
-//! JS bindings for `src/lib/oauth/providerHelpers.js`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! OAuth provider helpers — JWT payload decoding, xAI endpoint
+//! validation, and Codex account-info extraction.
+//!
+//! Real-Rust port of the five ported exports of 9router
+//! `src/lib/oauth/providerHelpers.js`, migrated off the rust-anything
+//! JS-semantics scaffold. Reference behavior: the JS wrapper at
+//! `js/9router/src/lib/oauth/providerHelpers.js`.
+//!
+//! Semantics, mirroring the recorded JS original:
+//! - JWTs are `header.payload.signature`; only the payload segment is
+//!   decoded — base64url→base64, Node-`Buffer.from(…, "base64")` lenient
+//!   decode (alphabet filtering, missing-padding tolerance), UTF-8
+//!   (lossy, like `Buffer#toString("utf8")`), then strict JSON.
+//! - [`decode_jwt_payload`] returns `None` where JS returns `null`
+//!   (non-string/empty token, wrong segment count, bad base64/JSON);
+//!   a successfully parsed payload is returned verbatim as `Value`
+//!   (arbitrary JSON — a genuine JSON boundary).
+//! - [`decode_xai_id_token_email`] /
+//!   [`extract_email_from_access_token`] return `None` where JS returns
+//!   `undefined`: non-string/empty input, undecodable token, or no
+//!   truthy `email`/`preferred_username`/`sub` claim. Claims are
+//!   returned verbatim (`Value`) — JS `||` does not stringify.
+//! - [`extract_codex_account_info`] returns a
+//!   [`CodexAccountInfo`]; `email` is `payload.email` **verbatim** (no
+//!   fallback, falsy values kept), while `chatgptAccountId` /
+//!   `chatgptPlanType` are `||`-chains
+//!   (`chatgpt.chatgpt_account_id || payload.account_id`,
+//!   `chatgpt.chatgpt_plan_type || payload.plan_type`) over
+//!   `payload["https://api.openai.com/auth"] || {}`.
+//! - [`validate_xai_o_auth_endpoint`] trims (JS `trim` set, incl.
+//!   U+FEFF), requires a parseable absolute URL with `https:` scheme
+//!   and host `x.ai` or `*.x.ai`; errors are the same message strings
+//!   the JS original threw.
+//!
+//! The JS original's `fetchKiroProfileArn` stays JS-only (needs
+//! `fetch`); `BASE64_BLOCK_SIZE` remains a JS export.
+//!
+//! Recorded-case verification: `tests/recorded.rs` replays the
+//! rust-anything `cases.jsonl` corpus (136 cases) through the typed
+//! API.
+//!
+//! Documented divergences (`INTENTIONAL_CHANGE` candidates — see
+//! docs/migration/real-crate-migration.md):
+//! - **`&str` inputs.** JS `String(x || "")` / `typeof` checks coerce or
+//!   reject non-strings (numbers, arrays → `[object Object]`/joins,
+//!   objects, booleans). The typed API takes already-stringified
+//!   `&str`; `tests/recorded.rs` reproduces the plain-JSON subset of
+//!   that coercion. Non-string JS inputs that produce `undefined`/`null`
+//!   results map to `None` in the harness.
+//! - **Wire-marker objects** (`{"$undefined":…}`, `{"$num":…}`, …) are
+//!   a rust-anything wire-encoding artifact; cases containing them are
+//!   skipped and counted.
+//! - **`undefined` vs absent.** JS returns `undefined` for the
+//!   email/sub helpers and emits `undefined`-valued fields on
+//!   `extractCodexAccountInfo`; `None`/omitted fields model that —
+//!   identical under `JSON.stringify`.
+//! - **JSON parser.** `serde_json` vs V8 `JSON.parse` can diverge on
+//!   exotic inputs (lone-surrogate escapes, duplicate-key order is
+//!   preserved by `preserve_order`); such cases are skipped when they
+//!   surface in the corpus.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,port,wire}.rs` + `src/napi.rs` are the rust-anything
+//! port-format scaffold, compiled only under the non-default
+//! `napi-compat` feature so `index.cjs` /
+//! `js/9router/src/lib/oauth/providerHelpers.js` keep working during
+//! the JS→Rust transition. The scaffold is slated for deletion — see
+//! the feature comment in `Cargo.toml`.
 
-use napi_derive::napi;
+// The real API above is `unsafe`-free and uses no JS-semantics helpers.
+// The `napi-compat` transition module (src/napi.rs) retains the
+// scaffold's `unsafe` buffer access, so the crate cannot carry
+// `#![forbid(unsafe_code)]` until that feature is deleted.
 
-pub mod js;
-pub mod port;
-pub mod wire;
+use base64::Engine;
+use base64::engine::general_purpose::STANDARD;
+use serde_json::{Map, Value};
 
-#[allow(unused_imports)]
-use serde_json::Value;
+/// `BASE64_BLOCK_SIZE` — kept for parity with the JS module export.
+pub const BASE64_BLOCK_SIZE: usize = 4;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+/// JS `String.prototype.trim` — WhiteSpace + LineTerminator. Unlike
+/// Rust's `char::is_whitespace`, JS trims U+FEFF and does NOT trim
+/// U+0085.
+fn is_js_trim(c: char) -> bool {
+    matches!(
+        c,
+        '\u{0009}' | '\u{000B}' | '\u{000C}' | ' ' | '\u{00A0}' | '\u{1680}' | '\u{2000}'
+            ..='\u{200A}'
+                | '\u{2028}'
+                | '\u{2029}'
+                | '\u{202F}'
+                | '\u{205F}'
+                | '\u{3000}'
+                | '\u{FEFF}'
+    ) || c.is_whitespace() && !matches!(c, '\u{0085}')
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
+fn js_trim(s: &str) -> &str {
+    s.trim_matches(is_js_trim)
+}
+
+/// JS truthiness on plain JSON.
+fn js_truthy(v: &Value) -> bool {
+    match v {
+        Value::Null => false,
+        Value::Bool(b) => *b,
+        Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0 && !f.is_nan()),
+        Value::String(s) => !s.is_empty(),
+        Value::Array(_) | Value::Object(_) => true,
     }
 }
 
-/// `extractCodexAccountInfo`.
-#[napi(js_name = "extractCodexAccountInfo")]
-pub fn extract_codex_account_info(id_token: String) -> napi::Result<String> {
-    run(move || {
-        let id_token = crate::js::from_json(&id_token)?;
-        let out = port::extract_codex_account_info(id_token)?;
-        crate::js::to_json(&out)
-    })
+/// `obj.key` / `obj?.key` — objects only; primitives yield `undefined`.
+fn prop<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
+    match v {
+        Value::Object(m) => m.get(key),
+        _ => None,
+    }
 }
 
-/// `validateXaiOAuthEndpoint`.
-#[napi(js_name = "validateXaiOAuthEndpoint")]
-pub fn validate_xai_o_auth_endpoint(raw_url: String, field: String) -> napi::Result<String> {
-    run(move || {
-        let raw_url = crate::js::from_json(&raw_url)?;
-        let field = crate::js::from_json(&field)?;
-        let out = port::validate_xai_o_auth_endpoint(raw_url, field)?;
-        crate::js::to_json(&out)
-    })
+/// Node's `Buffer.from(str, "base64")` is lenient: it ignores characters
+/// outside the alphabet and tolerates missing padding.
+fn b64_decode_lenient(input: &str) -> Option<Vec<u8>> {
+    let filtered: String = input
+        .chars()
+        .filter(|c| c.is_ascii_alphanumeric() || *c == '+' || *c == '/' || *c == '=')
+        .collect();
+    // '=' padding is stripped then re-added below.
+    let body: String = filtered.chars().filter(|c| *c != '=').collect();
+    let pad = (BASE64_BLOCK_SIZE - (body.len() % BASE64_BLOCK_SIZE)) % BASE64_BLOCK_SIZE;
+    let padded = format!("{body}{}", "=".repeat(pad));
+    STANDARD.decode(padded.as_bytes()).ok()
 }
 
-/// `decodeXaiIdTokenEmail`.
-#[napi(js_name = "decodeXaiIdTokenEmail")]
-pub fn decode_xai_id_token_email(id_token: String) -> napi::Result<String> {
-    run(move || {
-        let id_token = crate::js::from_json(&id_token)?;
-        let out = port::decode_xai_id_token_email(id_token)?;
-        crate::js::to_json(&out)
-    })
+/// Decode a JWT's payload segment to a `Value`; `None` where the JS
+/// original's try/catch yields `null`/`undefined`.
+fn decode_jwt_payload_value(token: &str) -> Option<Value> {
+    let parts: Vec<&str> = token.split('.').collect();
+    if parts.len() != 3 {
+        return None;
+    }
+    let b64 = parts[1].replace('-', "+").replace('_', "/");
+    let bytes = b64_decode_lenient(&b64)?;
+    // `Buffer.toString("utf8")` is lossy on invalid sequences —
+    // `from_utf8_lossy` matches.
+    let text = String::from_utf8_lossy(&bytes);
+    serde_json::from_str::<Value>(&text).ok()
 }
 
-/// `decodeJwtPayload`.
-#[napi(js_name = "decodeJwtPayload")]
-pub fn decode_jwt_payload(jwt: String) -> napi::Result<String> {
-    run(move || {
-        let jwt = crate::js::from_json(&jwt)?;
-        let out = port::decode_jwt_payload(jwt)?;
-        crate::js::to_json(&out)
-    })
-}
-
-/// `extractEmailFromAccessToken`.
-#[napi(js_name = "extractEmailFromAccessToken")]
-pub fn extract_email_from_access_token(access_token: String) -> napi::Result<String> {
-    run(move || {
-        let access_token = crate::js::from_json(&access_token)?;
-        let out = port::extract_email_from_access_token(access_token)?;
-        crate::js::to_json(&out)
-    })
-}
-
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-}
-
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| *w.borrow_mut() = Some((input, output, len)));
-}
-
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
-
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
-                }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
-            }
-            Ok(()) => {}
+/// `payload.email || payload.preferred_username || payload.sub ||
+/// undefined` — first truthy claim, verbatim.
+fn email_or_sub(payload: &Value) -> Option<Value> {
+    for key in ["email", "preferred_username", "sub"] {
+        if let Some(v) = prop(payload, key)
+            && js_truthy(v)
+        {
+            return Some(v.clone());
         }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
+    }
+    None
+}
+
+/// Decode a JWT and return its payload claims object.
+///
+/// Port of `decodeJwtPayload`
+/// (`src/lib/oauth/providerHelpers.js`). `jwt` is the raw token string;
+/// `None` models the JS `null` return (non-string/empty input, wrong
+/// segment count, undecodable payload).
+pub fn decode_jwt_payload(jwt: &str) -> Option<Value> {
+    if jwt.is_empty() {
+        return None;
+    }
+    decode_jwt_payload_value(jwt)
+}
+
+/// Extract the email-ish claim (`email || preferred_username || sub`)
+/// from an xAI ID token.
+///
+/// Port of `decodeXaiIdTokenEmail`
+/// (`src/lib/oauth/providerHelpers.js`). `None` models JS `undefined`.
+pub fn decode_xai_id_token_email(id_token: &str) -> Option<Value> {
+    if id_token.is_empty() {
+        return None;
+    }
+    let payload = decode_jwt_payload_value(id_token)?;
+    email_or_sub(&payload)
+}
+
+/// Extract the email-ish claim from an OAuth access token.
+///
+/// Port of `extractEmailFromAccessToken`
+/// (`src/lib/oauth/providerHelpers.js`). `None` models JS `undefined`;
+/// a decoded-but-falsy payload (`0`, `""`, `false`, `null`) also yields
+/// `None`, matching `if (!payload) return undefined`.
+pub fn extract_email_from_access_token(access_token: &str) -> Option<Value> {
+    let payload = decode_jwt_payload(access_token)?;
+    if !js_truthy(&payload) {
+        return None;
+    }
+    email_or_sub(&payload)
+}
+
+/// Codex account claims extracted from an ID-token payload — the
+/// `{email, chatgptAccountId, chatgptPlanType}` object the JS original
+/// returns (`{}` when the payload is missing/falsy).
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct CodexAccountInfo {
+    /// `payload.email` verbatim — `None` = JS `undefined`.
+    pub email: Option<Value>,
+    /// `chatgpt.chatgpt_account_id || payload.account_id`.
+    pub chatgpt_account_id: Option<Value>,
+    /// `chatgpt.chatgpt_plan_type || payload.plan_type`.
+    pub chatgpt_plan_type: Option<Value>,
+}
+
+impl CodexAccountInfo {
+    /// The JS-shaped object; `None` fields (JS `undefined`) are omitted,
+    /// matching `JSON.stringify`.
+    pub fn to_value(&self) -> Value {
+        let mut m = Map::new();
+        if let Some(v) = &self.email {
+            m.insert("email".into(), v.clone());
         }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
+        if let Some(v) = &self.chatgpt_account_id {
+            m.insert("chatgptAccountId".into(), v.clone());
+        }
+        if let Some(v) = &self.chatgpt_plan_type {
+            m.insert("chatgptPlanType".into(), v.clone());
+        }
+        Value::Object(m)
+    }
 }
 
-static S_EXTRACT_CODEX_ACCOUNT_INFO_0: wire::Schema = wire::Schema::Dyn;
-static S_EXTRACT_CODEX_ACCOUNT_INFO_OUT: wire::Schema = wire::Schema::Dyn;
+/// Extract Codex account info from an ID token.
+///
+/// Port of `extractCodexAccountInfo`
+/// (`src/lib/oauth/providerHelpers.js`). Returns the default (all
+/// `None`) info where JS returns `{}`.
+pub fn extract_codex_account_info(id_token: &str) -> CodexAccountInfo {
+    let Some(payload) = decode_jwt_payload(id_token) else {
+        return CodexAccountInfo::default();
+    };
+    if !js_truthy(&payload) {
+        return CodexAccountInfo::default();
+    }
+    // `payload["https://api.openai.com/auth"] || {}` — truthy check;
+    // non-object truthy values yield no props, like JS boxed reads.
+    let chatgpt = prop(&payload, "https://api.openai.com/auth")
+        .filter(|v| js_truthy(v))
+        .cloned()
+        .unwrap_or_else(|| Value::Object(Map::new()));
 
-/// `extractCodexAccountInfo` over the binary wire.
-#[napi(js_name = "extractCodexAccountInfoWire")]
-pub fn extract_codex_account_info_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let id_token: serde_json::Value = wire::read_value(r, &S_EXTRACT_CODEX_ACCOUNT_INFO_0)?;
-        let out = &port::extract_codex_account_info(id_token)?;
-        wire::write_value(w, out, &S_EXTRACT_CODEX_ACCOUNT_INFO_OUT)?;
-        Ok(())
-    })
+    // `chatgpt.chatgpt_account_id || payload.account_id`
+    let chatgpt_account_id = [prop(&chatgpt, "chatgpt_account_id"), prop(&payload, "account_id")]
+        .into_iter()
+        .flatten()
+        .find(|v| js_truthy(v))
+        .cloned();
+    // `chatgpt.chatgpt_plan_type || payload.plan_type`
+    let chatgpt_plan_type = [prop(&chatgpt, "chatgpt_plan_type"), prop(&payload, "plan_type")]
+        .into_iter()
+        .flatten()
+        .find(|v| js_truthy(v))
+        .cloned();
+
+    CodexAccountInfo {
+        // `email: payload.email` — verbatim, no `||` fallback.
+        email: prop(&payload, "email").cloned(),
+        chatgpt_account_id,
+        chatgpt_plan_type,
+    }
 }
 
-static S_VALIDATE_XAI_O_AUTH_ENDPOINT_0: wire::Schema = wire::Schema::Dyn;
-static S_VALIDATE_XAI_O_AUTH_ENDPOINT_1: wire::Schema = wire::Schema::Dyn;
-static S_VALIDATE_XAI_O_AUTH_ENDPOINT_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `validateXaiOAuthEndpoint` over the binary wire.
-#[napi(js_name = "validateXaiOAuthEndpointWire")]
-pub fn validate_xai_o_auth_endpoint_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let raw_url: serde_json::Value = wire::read_value(r, &S_VALIDATE_XAI_O_AUTH_ENDPOINT_0)?;
-        let field: serde_json::Value = wire::read_value(r, &S_VALIDATE_XAI_O_AUTH_ENDPOINT_1)?;
-        let out = &port::validate_xai_o_auth_endpoint(raw_url, field)?;
-        wire::write_value(w, out, &S_VALIDATE_XAI_O_AUTH_ENDPOINT_OUT)?;
-        Ok(())
-    })
+/// Validate an xAI OAuth discovery endpoint URL.
+///
+/// Port of `validateXaiOAuthEndpoint`
+/// (`src/lib/oauth/providerHelpers.js`). `raw_url` is the already
+/// stringified input (JS `String(rawUrl || "")`); `field` is the
+/// already stringified field name interpolated into error messages.
+/// Returns the trimmed URL on success; errors carry the same message
+/// text the JS original threw.
+pub fn validate_xai_o_auth_endpoint(raw_url: &str, field: &str) -> Result<String, String> {
+    let value = js_trim(raw_url).to_string();
+    if value.is_empty() {
+        return Err(format!("xai discovery {field} is empty"));
+    }
+    let parsed = match url::Url::parse(&value) {
+        Ok(u) => u,
+        Err(_) => {
+            return Err(format!("xai discovery {field} is invalid: Invalid URL"));
+        }
+    };
+    if parsed.scheme() != "https" {
+        return Err(format!("xai discovery {field} must use https: {value}"));
+    }
+    let host = parsed.host_str().unwrap_or("").to_lowercase();
+    let host = js_trim(&host).to_string();
+    if host != "x.ai" && !host.ends_with(".x.ai") {
+        return Err(format!(
+            "xai discovery {field} host {host} is not on x.ai"
+        ));
+    }
+    Ok(value)
 }
 
-static S_DECODE_XAI_ID_TOKEN_EMAIL_0: wire::Schema = wire::Schema::Dyn;
-static S_DECODE_XAI_ID_TOKEN_EMAIL_OUT: wire::Schema = wire::Schema::Dyn;
+// ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
 
-/// `decodeXaiIdTokenEmail` over the binary wire.
-#[napi(js_name = "decodeXaiIdTokenEmailWire")]
-pub fn decode_xai_id_token_email_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let id_token: serde_json::Value = wire::read_value(r, &S_DECODE_XAI_ID_TOKEN_EMAIL_0)?;
-        let out = &port::decode_xai_id_token_email(id_token)?;
-        wire::write_value(w, out, &S_DECODE_XAI_ID_TOKEN_EMAIL_OUT)?;
-        Ok(())
-    })
-}
-
-static S_DECODE_JWT_PAYLOAD_0: wire::Schema = wire::Schema::Dyn;
-static S_DECODE_JWT_PAYLOAD_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `decodeJwtPayload` over the binary wire.
-#[napi(js_name = "decodeJwtPayloadWire")]
-pub fn decode_jwt_payload_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let jwt: serde_json::Value = wire::read_value(r, &S_DECODE_JWT_PAYLOAD_0)?;
-        let out = &port::decode_jwt_payload(jwt)?;
-        wire::write_value(w, out, &S_DECODE_JWT_PAYLOAD_OUT)?;
-        Ok(())
-    })
-}
-
-static S_EXTRACT_EMAIL_FROM_ACCESS_TOKEN_0: wire::Schema = wire::Schema::Dyn;
-static S_EXTRACT_EMAIL_FROM_ACCESS_TOKEN_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `extractEmailFromAccessToken` over the binary wire.
-#[napi(js_name = "extractEmailFromAccessTokenWire")]
-pub fn extract_email_from_access_token_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let access_token: serde_json::Value =
-            wire::read_value(r, &S_EXTRACT_EMAIL_FROM_ACCESS_TOKEN_0)?;
-        let out = &port::extract_email_from_access_token(access_token)?;
-        wire::write_value(w, out, &S_EXTRACT_EMAIL_FROM_ACCESS_TOKEN_OUT)?;
-        Ok(())
-    })
-}
+#[cfg(feature = "napi-compat")]
+pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
+#[cfg(feature = "napi-compat")]
+pub mod port;
+#[cfg(feature = "napi-compat")]
+pub mod wire;

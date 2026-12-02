@@ -156,7 +156,7 @@ adapters mean in-place mutation semantics; design owned-vs-borrowed API),
 `model-catalog` (360), `empty-failover` (559), `combo-utils` (730 port but
 7 818 cases), `rtk-filters` (1264), `rtk-autodetect` (683),
 `rtk-system-inject` (707), `kiro-session-replay` (551),
-`kiro-external-idp` (500), `oauth-provider-helpers` (209),
+`kiro-external-idp` (500), ~~`oauth-provider-helpers`~~ (done — see §6a),
 `web-cookie-auth` (556), `gemini-cookies` (298), `aws-sigv4` (877),
 `aws-credentials` (411 — 2 of 4 exports; async/cache parts stay JS),
 `cursor-checksum` (693), `cursor-models` (675), `grok-cli-models` (572),
@@ -465,6 +465,17 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   recorded cases replayed, 0 mismatches** (10 marker cases skipped),
   6 unit tests. `sse_rs.node` rebuilt under `napi-compat`; verified via
   `index.cjs` and the `open-sse/utils/sse.js` wrapper.
+- `oauth-provider-helpers` — **real**. `decode_jwt_payload(&str) ->
+  Option<Value>`, `decode_xai_id_token_email`/
+  `extract_email_from_access_token(&str) -> Option<Value>` (first
+  truthy of `email`/`preferred_username`/`sub`, verbatim),
+  `extract_codex_account_info(&str) -> CodexAccountInfo` (`email`
+  verbatim, `||`-chains for the chatgpt fields), and
+  `validate_xai_o_auth_endpoint(&str, &str) -> Result<String, String>`
+  (JS-trim set, `url` crate, same error strings). Lenient base64
+  (Buffer semantics) + `from_utf8_lossy` preserved. **92/136 recorded
+  cases replayed, 0 mismatches** (44 non-string token args verified
+  against the undefined/null/{} sentinels — `&str` API), 10 unit tests.
 
 ## 7. Risks / open questions
 
