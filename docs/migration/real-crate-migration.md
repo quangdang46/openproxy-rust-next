@@ -80,6 +80,16 @@ Proposal:
    will invent its own. `reference/openproxy/src/types` +
    `core/translator` should re-use or re-export it rather than duplicate.
    Decide the home when migrating the first SSE/stream crate, not before.
+   **Decided (with the `sse` conversion): the home is
+   `rust/openai-types`** — the types are the OpenAI chat-completion
+   domain (`chat.completion.chunk`, choices/delta/message, tool calls,
+   usage counters), not SSE-transport-specific, so `openai-types` names
+   the domain rather than the first consumer. Pure Rust, serde only; no
+   napi-compat, no JS semantics. Field sets are minimal — only members
+   actually read/written by the `rust/*/src/port.rs` ports (see the
+   crate's lib.rs docs for the per-field evidence and the documented
+   looseness: `content` stays `Value`, `arguments` is a JSON string,
+   `null` collapses to absent).
 4. **openproxy integration**: path deps in `reference/openproxy/Cargo.toml`
    (monorepo-relative, as `qoder-cosy`); replace the corresponding
    `core/translator/*` helper bodies with calls into the crate; delete the
@@ -104,6 +114,7 @@ extractor where needed + `tests/unit.rs` + `tests/recorded.rs` replay +
 | `js-bridge` | Real shared helpers; permanent until last scaffold deleted. |
 | `qoder-cosy` | Consumed by openproxy; still `Value`-based `port::` API — candidate for a typed-API pass when its consumers are touched. |
 | `max-tokens` | Hybrid exemplar (this change). |
+| `openai-types` | Real shared domain types (§2.3) — `Chunk`/`Choice`/`Delta`/`Message`/`ToolCall`/`Usage`/`FinishReason`; pure Rust, no compat feature. |
 
 ### Tier 1 — leaf exemplars (pure functions, small `port.rs`, few JS edges)
 
