@@ -116,7 +116,7 @@ Best next candidates; each is an independent small PR.
 | `sse-utils` | 177 | 24 | `fmtThink`, `maskKey` — pure string fns. |
 | `responses-stream-helpers` | 98 | 178 | 2 of 4 exports ported; check which stay JS-only. |
 | `cline-auth` | 49 | 24 | Token/header builders — needs a credential type. |
-| `commandcode-headers` | 126 | 12 | `slugifyPath` etc. |
+| ~~`commandcode-headers`~~ | done — see §6a | | | |
 | `claude-signature` | 151 | 24 | Signature parse/format — good enum candidate. |
 | `qoder-encoding` | 151 | 200 | `qoderEncodeBody` — bytes in/out. |
 | `sse` | 206 | 51 | `sseChunk`/`chatChunkSse` — first crate needing the shared `Chunk` type; do after deciding §2.3. |
@@ -311,6 +311,12 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   unrepresentable in the typed API — documented divergences. 19/25
   recorded cases replayed (6 JS-throw/marker cases skipped), 7 unit
   tests.
+- `commandcode-headers` — **real**. `slugify_path(&str) -> String` —
+  the `@sindresorhus/slugify` pipeline (transliteration table, NFD +
+  combining-mark strip, 4-pass decamelize, lowercase, dash collapse).
+  `String(v ?? "")` coercion and the crypto/cwd/provider-registry
+  exports stay JS-only/documented. 12/12 recorded cases replayed (via a
+  plain-JSON coercion harness), 6 unit tests.
 
 ## 7. Risks / open questions
 
