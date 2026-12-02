@@ -9,7 +9,7 @@ One row per migration PR. Update in the same PR that migrates a module.
 | `src/sse/utils/` (`fmtThink`, `maskKey`) | behavioral-spec/04-core-engine | local | yes | diff 24/24, gate pass; crate converted to real API (`ThinkMode` enum + `fmt_think`/`mask_key`, UTF-16-unit masking) with `napi-compat` bridge; 18/24 recorded cases replayed | RUST_PASS |
 | `open-sse/providers/models/` (all 13 exports) | behavioral-spec/04-core-engine | local | yes | diff 156/156, gate pass | RUST_PASS |
 | `src/lib/oauth/providerHelpers.js` (5 of 6 exports) | behavioral-spec — oauth area | local | yes | diff 136/136, gate pass | RUST_PASS |
-| `open-sse/shared/qoder/encoding.js` (`qoderEncodeBody`) | behavioral-spec — qoder area | local | yes | diff 200/200, gate pass | RUST_PASS |
+| `open-sse/shared/qoder/encoding.js` (`qoderEncodeBody`) | behavioral-spec — qoder area | local | yes | diff 200/200, gate pass; crate converted to real API (`qoder_encode_body(&[u8]) -> String`, `QODER_CUSTOM_ALPHABET`, `Buffer.from` coercion documented as divergence) with `napi-compat` bridge; 194/200 recorded cases replayed (6 JS TypeError cases skipped) | RUST_PASS |
 | `src/lib/oauth/kiroExternalIdp.js` (4 of 5 exports) | behavioral-spec — oauth area | local | yes | diff 48/48 + manual parity, gate pass | RUST_PASS |
 | `open-sse/shared/qoder/contextTier.js` (4 of 5 exports) | behavioral-spec — qoder area | local | yes | diff 239/239, gate pass | RUST_PASS |
 | `open-sse/shared/qoder/sse.js` (`canonicalizeQoderUsage`) | behavioral-spec — qoder area | local | yes | diff 12/12 + 37-case manual parity, gate pass | RUST_PASS |

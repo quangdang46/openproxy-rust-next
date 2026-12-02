@@ -118,7 +118,7 @@ Best next candidates; each is an independent small PR.
 | `cline-auth` | 49 | 24 | Token/header builders — needs a credential type. |
 | ~~`commandcode-headers`~~ | done — see §6a | | | |
 | ~~`claude-signature`~~ | done — see §6a | | | |
-| `qoder-encoding` | 151 | 200 | `qoderEncodeBody` — bytes in/out. |
+| ~~`qoder-encoding`~~ | done — see §6a | | | |
 | `sse` | 206 | 51 | `sseChunk`/`chatChunkSse` — first crate needing the shared `Chunk` type; do after deciding §2.3. |
 | `db-migrations` | 17 | 1 | `latestVersion` — trivial but low value; batch with `db-helpers`. |
 | `db-helpers` | 202 | 127 | `parseJson`/`stringifyJson`/`stripNullBytes` — JSON-edge semantics; real API likely thin wrappers over `serde_json` + documented divergences. |
@@ -331,6 +331,12 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   `mask_key(&str) -> String` (`"<first4>...<last4>"` on UTF-16 units,
   `"***"` under 8). Console-I/O/tag exports stay JS-only. 18/24 recorded
   cases replayed (6 maskKey TypeError recordings skipped), 5 unit tests.
+- `qoder-encoding` — **real**. `qoder_encode_body(&[u8]) -> String` —
+  infallible base64 + third-reorder + custom-alphabet substitution
+  (`QODER_CUSTOM_ALPHABET` const). `Buffer.from` input coercion (arrays,
+  `ToUint8` element coercion) stays JS-side/documented; non-byte inputs
+  that throw in JS are unrepresentable. 194/200 recorded cases replayed
+  (6 JS TypeError cases skipped), 5 unit tests.
 
 ## 7. Risks / open questions
 
