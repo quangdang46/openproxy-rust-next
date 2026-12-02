@@ -161,7 +161,7 @@ adapters mean in-place mutation semantics; design owned-vs-borrowed API),
 `aws-credentials` (411 — 2 of 4 exports; async/cache parts stay JS),
 `cursor-checksum` (693), `cursor-models` (675), `grok-cli-models` (572),
 `kimchi-models` (550), ~~`commandcode-models`~~ (done — see §6a),
-`copilot-models` (192),
+~~`copilot-models`~~ (done — see §6a),
 `qoder-models` (463), `qoder-constants` (332), `qoder-context-tier` (450),
 `qoder-queue` (327), `qoder-sse` (278), `systemone-router` (908),
 `capacity-adapter` (945), `minimax…` (above), `nous` (570),
@@ -442,6 +442,13 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   markers treated as ordinary objects (documented divergence).
   **440/1223 recorded cases replayed, 0 mismatches** (683 args-side +
   100 expected-side marker cases skipped), 7 unit tests.
+- `copilot-models` — **real**. `CopilotModel { id, name }` +
+  `expand_catalog(&Value) -> Result<Vec<CopilotModel>, String>` —
+  chat-capability/policy/falsy-id/`Set`-dedup (SameValueZero on plain
+  JSON; object ids compare by identity) semantics preserved;
+  `Err("TypeError: raw is not iterable")` for non-iterable `raw`.
+  **No `cases.jsonl` exists** (oracle was 4 036-case manual parity) —
+  6 unit tests only, no `tests/recorded.rs`.
 
 ## 7. Risks / open questions
 
