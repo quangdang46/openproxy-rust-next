@@ -163,7 +163,7 @@ adapters mean in-place mutation semantics; design owned-vs-borrowed API),
 `kimchi-models` (550), ~~`commandcode-models`~~ (done — see §6a),
 ~~`copilot-models`~~ (done — see §6a),
 `qoder-models` (463), `qoder-constants` (332), `qoder-context-tier` (450),
-`qoder-queue` (327), `qoder-sse` (278), `systemone-router` (908),
+`qoder-queue` (327), ~~`qoder-sse`~~ (done — see §6a), `systemone-router` (908),
 `capacity-adapter` (945), `minimax…` (above), `nous` (570),
 `zed-auth` (1265), `deepseek-pow` (680), `deepseek-stream-format` (above),
 `openai-format` (684), `responsesapi-rs` (1040).
@@ -476,6 +476,15 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   (Buffer semantics) + `from_utf8_lossy` preserved. **92/136 recorded
   cases replayed, 0 mismatches** (44 non-string token args verified
   against the undefined/null/{} sentinels — `&str` API), 10 unit tests.
+- `qoder-sse` — **real**. `CanonicalUsage` struct +
+  `canonicalize_qoder_usage(&Value) -> Option<CanonicalUsage>` +
+  `to_value()` — `??`/`Number()` coercion chains, the
+  `total_tokens: null → 0` quirk, cached/cache-creation details
+  folding, and verbatim `completion_tokens_details` echo preserved.
+  Details fields stay `Value` (arbitrary provider JSON passthrough).
+  `createQoderSseCoalescer` stays JS (`js_only`). **12/12 recorded
+  cases replayed, 0 mismatches** (corpus is all-null fuzz), 13 unit
+  tests.
 
 ## 7. Risks / open questions
 

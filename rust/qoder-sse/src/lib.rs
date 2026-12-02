@@ -1,146 +1,401 @@
-//! JS bindings for `open-sse/shared/qoder/sse.js`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! Qoder SSE usage canonicalization — `canonicalizeQoderUsage`.
+//!
+//! Real-Rust port of the one ported export of 9router
+//! `open-sse/shared/qoder/sse.js`, migrated off the rust-anything
+//! JS-semantics scaffold. Reference behavior: the JS wrapper at
+//! `js/9router/open-sse/shared/qoder/sse.js`.
+//!
+//! Semantics, mirroring the recorded JS original
+//! (`canonicalizeQoderUsage(usage)`):
+//! - Returns `None` (JS `null`) unless `usage` is a truthy plain object
+//!   (arrays and primitives → `null`).
+//! - `prompt`/`completion` are `Number()` of
+//!   `prompt_tokens ?? input_tokens` / `completion_tokens ??
+//!   output_tokens` — `??` skips `null` **and** absent; `Number()`
+//!   coercion applies (numeric strings, booleans, arrays join, `null`
+//!   → `0` where reached directly); non-finite → treated as absent.
+//!   Both absent → `null`.
+//! - Output always carries `prompt_tokens`, `completion_tokens`
+//!   (`num || 0`, `-0` normalized), `total_tokens`
+//!   (`num(usage.total_tokens) ?? prompt + completion` — note
+//!   `total_tokens: null` coerces to `0`, it does NOT fall back).
+//! - `cached_tokens` is `num(details.cached_tokens ?? usage.cached_tokens
+//!   ?? usage.prompt_cache_hit_tokens ?? cache_read_input_tokens)` and is
+//!   emitted top-level **and** inside `prompt_tokens_details`.
+//! - `cache_creation_tokens` is `num(details.cache_creation_tokens ??
+//!   usage.cache_creation_input_tokens)` and is emitted **only** inside
+//!   `prompt_tokens_details`.
+//! - `prompt_tokens_details` is emitted only when the spread result is
+//!   non-empty; `completion_tokens_details` is echoed verbatim when
+//!   truthy object-or-array; `reasoning_tokens` is
+//!   `num(usage.reasoning_tokens ?? usage.completion_tokens_details
+//!   ?.reasoning_tokens)`.
+//!
+//! `prompt_tokens_details`/`completion_tokens_details` are
+//! `serde_json::Value` because the JS original spreads/echoes arbitrary
+//! provider JSON verbatim — a genuine arbitrary-JSON boundary.
+//!
+//! `createQoderSseCoalescer` and the rest of the module stay JS-only
+//! (stream/encoder state machine — `js_only` in
+//! `rust-anything.json`).
+//!
+//! Recorded-case verification: `tests/recorded.rs` replays the
+//! rust-anything `cases.jsonl` corpus (12 cases) through the typed
+//! API; `tests/unit.rs` covers the domain semantics the small corpus
+//! under-covers.
+//!
+//! Documented divergences (`INTENTIONAL_CHANGE` candidates — see
+//! docs/migration/real-crate-migration.md):
+//! - **Wire-marker objects** (`{"$undefined":…}`, `{"$num":…}`, …) are a
+//!   rust-anything wire-encoding artifact; the typed API treats them as
+//!   ordinary objects. Cases containing them are skipped and counted.
+//! - **`Number()` edge cases.** `js_string_to_number` mirrors the
+//!   scaffold's port (Rust `trim` + `i128` radix parse); exotic hex
+//!   magnitudes and JS-whitespace forms (U+FEFF) can diverge —
+//!   unreachable with real provider payloads.
+//! - **`undefined` own-properties** cannot appear in plain JSON;
+//!   absent members model JS `undefined` throughout.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,utf16,wire,port}.rs` + `src/napi.rs` are the rust-anything
+//! port-format scaffold, compiled only under the non-default
+//! `napi-compat` feature so `index.cjs` /
+//! `js/9router/open-sse/shared/qoder/sse.js` keep working during the
+//! JS→Rust transition. The scaffold is slated for deletion — see the
+//! feature comment in `Cargo.toml`.
 
-use napi_derive::napi;
+// The real API above is `unsafe`-free and uses no JS-semantics helpers.
+// The `napi-compat` transition module (src/napi.rs) retains the
+// scaffold's `unsafe` buffer access, so the crate cannot carry
+// `#![forbid(unsafe_code)]` until that feature is deleted.
 
-pub mod js;
-pub mod port;
-pub mod wire;
+use serde_json::{Map, Value};
 
-#[allow(unused_imports)]
-use serde_json::Value;
-pub mod utf16;
-
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+/// Canonicalized Qoder usage — the OpenAI `usage` shape
+/// `stream.js`/the Claude translator consume.
+#[derive(Debug, Clone, PartialEq)]
+pub struct CanonicalUsage {
+    pub prompt_tokens: f64,
+    pub completion_tokens: f64,
+    pub total_tokens: f64,
+    /// `cached_tokens` — emitted top-level only when `Some`.
+    pub cached_tokens: Option<f64>,
+    /// `prompt_tokens_details` — the spread details object (with
+    /// `cached_tokens`/`cache_creation_tokens` folded in); `None` when
+    /// empty, matching JS omission.
+    pub prompt_tokens_details: Option<Value>,
+    /// `completion_tokens_details` — echoed verbatim.
+    pub completion_tokens_details: Option<Value>,
+    pub reasoning_tokens: Option<f64>,
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
+impl CanonicalUsage {
+    /// The JS-shaped `usage` object (key order matches the original's
+    /// insertion order; numbers render as JS numbers — integral values
+    /// as integers).
+    pub fn to_value(&self) -> Value {
+        let mut m = Map::new();
+        m.insert("prompt_tokens".into(), js_num(self.prompt_tokens));
+        m.insert("completion_tokens".into(), js_num(self.completion_tokens));
+        m.insert("total_tokens".into(), js_num(self.total_tokens));
+        if let Some(c) = self.cached_tokens {
+            m.insert("cached_tokens".into(), js_num(c));
+        }
+        if let Some(d) = &self.prompt_tokens_details {
+            m.insert("prompt_tokens_details".into(), d.clone());
+        }
+        if let Some(d) = &self.completion_tokens_details {
+            m.insert("completion_tokens_details".into(), d.clone());
+        }
+        if let Some(r) = self.reasoning_tokens {
+            m.insert("reasoning_tokens".into(), js_num(r));
+        }
+        Value::Object(m)
     }
 }
 
-/// `canonicalizeQoderUsage`.
-#[napi(js_name = "canonicalizeQoderUsage")]
-pub fn canonicalize_qoder_usage(usage: String) -> napi::Result<String> {
-    run(move || {
-        let usage = crate::js::from_json(&usage)?;
-        let out = port::canonicalize_qoder_usage(usage)?;
-        crate::js::to_json(&out)
-    })
+/// A finite JS number as `serde_json::Value` — integral values within
+/// 2^53 serialize as integers (what `JSON.stringify` produces for the
+/// JS original's numbers).
+fn js_num(n: f64) -> Value {
+    debug_assert!(n.is_finite());
+    if n.fract() == 0.0 && n.abs() < 9_007_199_254_740_992.0 {
+        Value::from(n as i64)
+    } else {
+        Value::from(n)
+    }
 }
 
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
+/// JS truthiness on plain JSON.
+fn js_truthy(v: &Value) -> bool {
+    match v {
+        Value::Null => false,
+        Value::Bool(b) => *b,
+        Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0 && !f.is_nan()),
+        Value::String(s) => !s.is_empty(),
+        Value::Array(_) | Value::Object(_) => true,
+    }
 }
 
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| *w.borrow_mut() = Some((input, output, len)));
+/// `obj.key` / `obj?.key` — objects only; primitives yield `undefined`.
+/// Keeps `null` (the `?.`/direct-access distinction matters for `num`).
+fn prop<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
+    match v {
+        Value::Object(m) => m.get(key),
+        _ => None,
+    }
 }
 
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
+/// `obj.key ?? …` operand — skips `null` AND absent (`undefined`).
+fn prop_nullish<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
+    prop(v, key).filter(|x| !x.is_null())
 }
 
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
-                }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
-            }
-            Ok(()) => {}
+/// First non-nullish (`??`) of the named props.
+fn first_nullish<'a>(v: &'a Value, keys: &[&str]) -> Option<&'a Value> {
+    for k in keys {
+        if let Some(p) = prop_nullish(v, k) {
+            return Some(p);
         }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
+    }
+    None
+}
+
+/// `Number(v)` — finite number or `None` (JS `NaN`/`Infinity` → the
+/// `num()` wrapper's `null`). `None` input = JS `undefined`.
+fn js_to_number(v: Option<&Value>) -> Option<f64> {
+    let v = v?;
+    let n = match v {
+        // `Number(null)` is 0 — reached via direct (non-`??`) reads.
+        Value::Null => 0.0,
+        Value::Bool(b) => {
+            if *b {
+                1.0
+            } else {
+                0.0
+            }
         }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
+        Value::Number(n) => n.as_f64().unwrap_or(f64::NAN),
+        Value::String(s) => js_string_to_number(s),
+        Value::Array(_) => {
+            // `Number(array)` = `Number(array.join(","))` — elements
+            // stringify, null/undefined become empty.
+            let joined = v
+                .as_array()
+                .map(|a| {
+                    a.iter()
+                        .map(|x| match x {
+                            Value::Null => String::new(),
+                            other => js_string(other),
+                        })
+                        .collect::<Vec<_>>()
+                        .join(",")
+                })
+                .unwrap_or_default();
+            js_string_to_number(&joined)
+        }
+        _ => f64::NAN,
+    };
+    if n.is_finite() {
+        Some(n)
+    } else {
+        None
+    }
+}
+
+/// JS `Number(string)`.
+fn js_string_to_number(s: &str) -> f64 {
+    let t = s.trim();
+    if t.is_empty() {
+        return 0.0;
+    }
+    // Hex / binary / octal literals — no sign allowed before the prefix
+    // (`Number("-0x10")` is NaN in JS).
+    let radix_parsed = if let Some(h) = t.strip_prefix("0x").or_else(|| t.strip_prefix("0X")) {
+        i128::from_str_radix(h, 16).ok().map(|v| v as f64)
+    } else if let Some(b) = t.strip_prefix("0b").or_else(|| t.strip_prefix("0B")) {
+        i128::from_str_radix(b, 2).ok().map(|v| v as f64)
+    } else if let Some(o) = t.strip_prefix("0o").or_else(|| t.strip_prefix("0O")) {
+        i128::from_str_radix(o, 8).ok().map(|v| v as f64)
+    } else {
+        None
+    };
+    if let Some(v) = radix_parsed {
+        return v;
+    }
+    // Decimal: optional sign, then the usual float grammar.
+    let (neg, rest) = match t.strip_prefix('-') {
+        Some(r) => (true, r),
+        None => (false, t.strip_prefix('+').unwrap_or(t)),
+    };
+    match rest.parse::<f64>() {
+        Ok(v) => {
+            if neg {
+                -v
+            } else {
+                v
+            }
+        }
+        Err(_) => f64::NAN,
+    }
+}
+
+/// JS `String(v)` for the values array-join can carry.
+fn js_string(v: &Value) -> String {
+    match v {
+        Value::Null => String::new(), // join maps null → ""
+        Value::Bool(b) => b.to_string(),
+        Value::Number(_) => js_num_or_nan_string(v),
+        Value::String(s) => s.clone(),
+        Value::Array(a) => a.iter().map(js_string).collect::<Vec<_>>().join(","),
+        Value::Object(_) => "[object Object]".to_string(),
+    }
+}
+
+/// V8 `Number::toString` for finite numbers inside join contexts.
+fn js_num_or_nan_string(v: &Value) -> String {
+    match v.as_f64() {
+        Some(n) if n.fract() == 0.0 && n.abs() < 9_007_199_254_740_992.0 => {
+            (n as i64).to_string()
+        }
+        Some(n) => serde_json::to_string(&n).unwrap_or_default(),
+        None => "NaN".to_string(),
+    }
+}
+
+/// `num(v)` from the source: `Number(v)` kept only when finite.
+fn num(v: Option<&Value>) -> Option<f64> {
+    js_to_number(v)
+}
+
+/// `{...src}` object spread: objects copy entries; arrays spread to
+/// index keys; anything else yields `{}`.
+fn spread_object(src: Option<&Value>) -> Map<String, Value> {
+    let mut out = Map::new();
+    match src {
+        Some(Value::Object(m)) => {
+            for (k, v) in m {
+                out.insert(k.clone(), v.clone());
+            }
+        }
+        Some(Value::Array(a)) => {
+            for (i, v) in a.iter().enumerate() {
+                out.insert(i.to_string(), v.clone());
+            }
+        }
+        _ => {}
+    }
+    out
+}
+
+/// Canonicalize a Qoder/OpenAI usage object.
+///
+/// Port of `canonicalizeQoderUsage`
+/// (`open-sse/shared/qoder/sse.js`). `usage` is the decoded provider
+/// usage JSON; `None` models the JS `null` return.
+pub fn canonicalize_qoder_usage(usage: &Value) -> Option<CanonicalUsage> {
+    // `!usage || typeof usage !== "object" || Array.isArray(usage)` → null.
+    if !js_truthy(usage) || !matches!(usage, Value::Object(_)) {
+        return None;
+    }
+
+    let prompt = num(first_nullish(usage, &["prompt_tokens", "input_tokens"]));
+    let completion = num(first_nullish(
+        usage,
+        &["completion_tokens", "output_tokens"],
+    ));
+    if prompt.is_none() && completion.is_none() {
+        return None;
+    }
+
+    // `(usage.prompt_tokens_details && typeof === "object") ? {...} : {}`
+    // — arrays are `typeof "object"` and spread to index keys.
+    let details_src = prop(usage, "prompt_tokens_details")
+        .filter(|v| js_truthy(v) && matches!(v, Value::Object(_) | Value::Array(_)));
+    let mut details = spread_object(details_src);
+
+    // `??` picks the raw value first; `num()` coerces once — a
+    // present-but-non-numeric value must NOT fall through.
+    let details_value = Value::Object(details.clone());
+    let cached_raw = prop_nullish(&details_value, "cached_tokens")
+        .or_else(|| {
+            first_nullish(
+                usage,
+                &[
+                    "cached_tokens",
+                    "prompt_cache_hit_tokens",
+                    "cache_read_input_tokens",
+                ],
+            )
+        });
+    let cached = num(cached_raw);
+    let cache_creation_raw =
+        prop_nullish(&details_value, "cache_creation_tokens")
+        .or_else(|| prop_nullish(usage, "cache_creation_input_tokens"));
+    let cache_creation = num(cache_creation_raw);
+
+    // `prompt || 0` / `completion || 0`: num() already yields
+    // number-or-null; normalize -0 to +0 as JS `||` does.
+    let prompt_tokens = match prompt {
+        Some(p) if p != 0.0 => p,
+        _ => 0.0,
+    };
+    let completion_tokens = match completion {
+        Some(c) if c != 0.0 => c,
+        _ => 0.0,
+    };
+
+    // `total_tokens: num(usage.total_tokens) ?? (prompt + completion)` —
+    // `prop` (not `prop_nullish`): `null` reaches `num` → `Number(null)`
+    // = 0, it does NOT fall back.
+    let total = num(prop(usage, "total_tokens"))
+        .unwrap_or(prompt_tokens + completion_tokens);
+
+    if let Some(c) = cached {
+        details.insert("cached_tokens".into(), js_num(c));
+    }
+    if let Some(cc) = cache_creation {
+        details.insert("cache_creation_tokens".into(), js_num(cc));
+    }
+    let details_value = if details.is_empty() {
+        None
+    } else {
+        Some(Value::Object(details))
+    };
+
+    // `usage.completion_tokens_details && typeof === "object"` → as-is.
+    let completion_details = prop(usage, "completion_tokens_details")
+        .filter(|v| js_truthy(v) && matches!(v, Value::Object(_) | Value::Array(_)))
+        .cloned();
+
+    // `usage.reasoning_tokens ?? usage.completion_tokens_details
+    //   ?.reasoning_tokens` — `?.` keeps null (num(null) = 0).
+    let ctd = prop(usage, "completion_tokens_details").unwrap_or(&Value::Null);
+    let reasoning_raw =
+        prop_nullish(usage, "reasoning_tokens").or_else(|| prop(ctd, "reasoning_tokens"));
+    let reasoning = num(reasoning_raw);
+
+    Some(CanonicalUsage {
+        prompt_tokens,
+        completion_tokens,
+        total_tokens: total,
+        cached_tokens: cached,
+        prompt_tokens_details: details_value,
+        completion_tokens_details: completion_details,
+        reasoning_tokens: reasoning,
     })
 }
 
-static S_CANONICALIZE_QODER_USAGE_0: wire::Schema = wire::Schema::Dyn;
-static S_CANONICALIZE_QODER_USAGE_OUT: wire::Schema = wire::Schema::Dyn;
+// ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
 
-/// `canonicalizeQoderUsage` over the binary wire.
-#[napi(js_name = "canonicalizeQoderUsageWire")]
-pub fn canonicalize_qoder_usage_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let usage: serde_json::Value = wire::read_value(r, &S_CANONICALIZE_QODER_USAGE_0)?;
-        let out = &port::canonicalize_qoder_usage(usage)?;
-        wire::write_value(w, out, &S_CANONICALIZE_QODER_USAGE_OUT)?;
-        Ok(())
-    })
-}
+#[cfg(feature = "napi-compat")]
+pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
+#[cfg(feature = "napi-compat")]
+pub mod port;
+#[cfg(feature = "napi-compat")]
+pub mod utf16;
+#[cfg(feature = "napi-compat")]
+pub(crate) mod wire;
