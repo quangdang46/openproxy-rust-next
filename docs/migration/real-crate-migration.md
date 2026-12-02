@@ -128,7 +128,7 @@ Best next candidates; each is an independent small PR.
 | `image-sniff` | 534 | 1064 | `sniffImageFormat`/`sniffImageDimensions` — pure byte parsing; excellent typed exemplar (`ImageFormat`, `Dimensions` enums) despite size. |
 | `aws-event-stream` | 457 | 123 | `crc32`/`encodeEventFrame` — real binary types; `parseEventFrame` stays JS-only (`instanceof Uint8Array`). |
 | `minimax-code-usage` | 498 | 502 | Parsers → typed structs. |
-| `gemini-web-capabilities` | 146 | 468 | Predicate fns over typed request flags. |
+| ~~`gemini-web-capabilities`~~ | done — see §6a | | | |
 | `deepseek-stream-format` | 525 | 1387 | Format helpers → typed enums. |
 | `token-refresh` | 477 | 1161 | Only 4 pure exports ported; refresh dispatch stays JS — partial migration, coordinate with oauth work. |
 
@@ -337,6 +337,15 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   `ToUint8` element coercion) stays JS-side/documented; non-byte inputs
   that throw in JS are unrepresentable. 194/200 recorded cases replayed
   (6 JS TypeError cases skipped), 5 unit tests.
+- `gemini-web-capabilities` — **real**. `is_forcing_tool_choice(&Value)`,
+  `requests_thinking_budget(&Value)`, and
+  `check_gemini_web_unsupported_controls(&Value) ->
+  Option<UnsupportedControl>` over plain `serde_json::Value` — JS `trim()`
+  whitespace set (incl. `\uFEFF`) + `toLowerCase` normalization, object
+  `type`-member dispatch, fail-closed effort check. Wire-marker objects
+  are treated as plain objects (documented divergence); all 27 marker
+  cases in the corpus expect `false`/`null`, which the typed path also
+  produces. 468/468 recorded cases replayed, 6 unit tests.
 
 ## 7. Risks / open questions
 
