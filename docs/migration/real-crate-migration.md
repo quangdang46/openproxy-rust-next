@@ -129,8 +129,8 @@ Best next candidates; each is an independent small PR.
 | ~~`aws-event-stream`~~ | done — see §6a | | | |
 | ~~`minimax-code-usage`~~ | done — see §6a | | | |
 | ~~`gemini-web-capabilities`~~ | done — see §6a | | | |
-| `deepseek-stream-format` | 525 | 1387 | Format helpers → typed enums. |
-| `token-refresh` | 477 | 1161 | Only 4 pure exports ported; refresh dispatch stays JS — partial migration, coordinate with oauth work. |
+| ~~`deepseek-stream-format`~~ | done — see §6a | | | |
+| ~~`token-refresh`~~ | done (pure exports) — see §6a | | | |
 
 Effort: ~0.5–2 days each (S: <300 port lines; M: 300–800).
 
@@ -403,6 +403,23 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   `serde_json::Value` (`$undefined`/`$num` honored). Signing +
   fetch-backed exports stay JS. **502/502 recorded cases replayed,
   0 skipped**, 6 unit tests.
+- `deepseek-stream-format` — **real**. `is_thinking_model`/
+  `is_search_model`/`clean_deep_seek_token`/`format_stream_content`
+  take `&str`; `append_search_citations(&[Value], &str)` returns
+  `Result<String, String>` with JS TypeError messages. JS regex,
+  coercion, sort (V8 NaN→Equal), and template ToString semantics
+  preserved; `$undefined`/`$num`/`$buffer`/`$bytes` honored. **958/1387
+  recorded cases replayed, 0 mismatches, 429 skipped** (`$utf16`,
+  `$bigint`, non-string/non-array receivers), 5 unit tests.
+- `token-refresh` — **real** (pure-export half; async refresh dispatch
+  stays JS per `js_only`). `is_unrecoverable_refresh_error(&Value) ->
+  Value`, `get_refresh_lead_ms(&Value) -> Value` (`$aliasproto` for
+  inherited `Object.prototype` members), `parse_vertex_sa_json(&Value)
+  -> Option<Value>` (serde_json parse + shape check),
+  `format_provider_credentials(&Value, &Value) -> Result<Value,
+  String>`. **1145/1161 recorded cases replayed, 0 mismatches, 16
+  skipped** (13 `$aliasproto` proto-member results, 3 V8-vs-serde_json
+  parse divergences), 4 unit tests.
 
 ## 7. Risks / open questions
 
