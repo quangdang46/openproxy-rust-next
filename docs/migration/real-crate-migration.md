@@ -123,7 +123,7 @@ Best next candidates; each is an independent small PR.
 | ~~`db-migrations`~~ | done — see §6a | | | |
 | ~~`db-helpers`~~ | done — see §6a | | | |
 | `error-utils` | 275 | 521 | `buildErrorBody` — typed `ErrorBody` struct; `Response`/async fns stay JS-only (boundary note). |
-| `client-detector` | 259 | 344 | User-agent → client enum. Nice typed-enum exemplar. |
+| ~~`client-detector`~~ | done — see §6a | | | |
 | `codex-tool-schema` | 201 | 116 | Tool-schema stats mutation — decide return-by-value vs mutation. |
 | `image-sniff` | 534 | 1064 | `sniffImageFormat`/`sniffImageDimensions` — pure byte parsing; excellent typed exemplar (`ImageFormat`, `Dimensions` enums) despite size. |
 | `aws-event-stream` | 457 | 123 | `crc32`/`encodeEventFrame` — real binary types; `parseEventFrame` stays JS-only (`instanceof Uint8Array`). |
@@ -353,6 +353,16 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   markers, `undefined` results, and f64-overflow literals (`"1e999"` →
   JS `Infinity`) are documented divergences. 127/127 recorded cases
   replayed, 5 unit tests.
+- `client-detector` — **real**. `ClientTool` enum (`as_str()` → JS id)
+  + `detect_client_tool(Option<&Value>, Option<&Value>) ->
+  Result<Option<ClientTool>, String>` and `is_native_passthrough(
+  Option<&Value>, Option<&Value>) -> Result<bool, String>`. `None`
+  models JS `undefined` (defaults/falsy); `Some(&Value::Null)` models
+  `null` (throws the same null-dereference errors in source order).
+  JS truthiness, `(v || "").toLowerCase()` header reads, `NATIVE_PAIRS`
+  proto-hit TypeErrors, and property-key coercion (numbers via
+  `js-bridge` `number_to_string`) preserved; errors carry the bare V8
+  message. 344/344 recorded cases replayed, 6 unit tests.
 
 ## 7. Risks / open questions
 

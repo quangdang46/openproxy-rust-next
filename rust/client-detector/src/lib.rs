@@ -1,176 +1,294 @@
-//! JS bindings for `open-sse/utils/clientDetector.js`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! Client/tool detection — `detectClientTool`, `isNativePassthrough`.
+//!
+//! Real-Rust port of 9router `open-sse/utils/clientDetector.js`, migrated
+//! off the rust-anything JS-semantics scaffold. Reference behavior: the
+//! JS wrapper at `js/9router/open-sse/utils/clientDetector.js` (which
+//! already delegates to this crate's `napi-compat` bridge).
+//!
+//! `detect_client_tool` applies UA / `x-app` / `openai-intent` /
+//! `x-initiator` / `originator` / `body.userAgent` heuristics and returns
+//! the CLI tool id (or `None`). `is_native_passthrough` looks the tool id
+//! up in the `NATIVE_PAIRS` table with JS property-key coercion.
+//!
+//! The API boundary is plain `serde_json::Value` — headers and body are
+//! already-parsed request data. `Option<&Value>` models the JS `undefined`
+//! that triggers default parameters / falsy short-circuits; `Some(&Value::Null)`
+//! is JS `null` (which throws where the original dereferences it).
+//!
+//! Recorded-case verification: `tests/recorded.rs` replays the
+//! rust-anything `cases.jsonl` corpus (344 cases) through the typed API.
+//!
+//! Documented divergences (`INTENTIONAL_CHANGE` candidates — see
+//! docs/migration/real-crate-migration.md):
+//! - **Wire-marker objects unrepresentable.** `$undefined` args map to
+//!   `None`; `$utf16`/`$num`/`$bigint`/`$date`/`$map`/`$set`/`$bytes`
+//!   markers are seen as ordinary objects (the corpus contains only
+//!   `$undefined`, which replays identically).
+//! - **Error strings.** JS `TypeError`s surface as `Err(String)` carrying
+//!   the bare V8 `error.message` (no `"TypeError: "` prefix — the prefix
+//!   is re-added by `index.cjs`'s `restoreError` on the compat path).
+//!   Messages for the truthy-non-string `.toLowerCase` and
+//!   `provider.startsWith` failures reproduce the port's best-effort V8
+//!   text; the corpus records only the two null-dereference errors.
+//! - **JS objects with custom `toString`/prototype members.** Plain JSON
+//!   objects stringify as `"[object Object]"` and have no prototype
+//!   members — matching `NATIVE_PAIRS` proto-hit behavior for the
+//!   `__proto__`/`constructor`/… key set.
+//! - **`Headers` instances / getter properties.** Real call sites pass
+//!   plain objects; accessor side effects are unrepresentable.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,utf16,wire,port}.rs` + `src/napi.rs` are the rust-anything
+//! port-format scaffold, compiled only under the non-default
+//! `napi-compat` feature so `index.cjs` /
+//! `js/9router/open-sse/utils/clientDetector.js` keep working during the
+//! JS→Rust transition. They are slated for deletion — see the feature
+//! comment in `Cargo.toml`.
 
-use napi_derive::napi;
+// The real API above is `unsafe`-free at the library level. The
+// `napi-compat` transition module (src/napi.rs + src/wire.rs) retains
+// the scaffold's `unsafe` buffer access, so the crate cannot carry
+// `#![forbid(unsafe_code)]` until that feature is deleted.
 
-pub mod js;
-pub mod port;
-pub mod wire;
-
-#[allow(unused_imports)]
 use serde_json::Value;
-pub mod utf16;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+/// CLI tool ids `detect_client_tool` can return — the string values the
+/// JS original produces.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum ClientTool {
+    /// `body.userAgent === "antigravity"` or UA heuristics.
+    Antigravity,
+    /// `claude-cli` / `claude-code` UA or `x-app: cli`.
+    Claude,
+    /// `codex-tui`/`codex-cli`/`codex_cli_rs`/`codex desktop` UA or
+    /// `originator` starting `codex_`.
+    Codex,
+    /// `deepseek-tui` UA.
+    DeepseekTui,
+    /// `gemini-cli` UA.
+    GeminiCli,
+    /// GitHub Copilot Chat UA, `openai-intent: conversation-panel`, or
+    /// `x-initiator: user`.
+    GithubCopilot,
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
+impl ClientTool {
+    /// The tool id string the JS original returns.
+    pub fn as_str(self) -> &'static str {
+        match self {
+            ClientTool::Antigravity => "antigravity",
+            ClientTool::Claude => "claude",
+            ClientTool::Codex => "codex",
+            ClientTool::DeepseekTui => "deepseek-tui",
+            ClientTool::GeminiCli => "gemini-cli",
+            ClientTool::GithubCopilot => "github-copilot",
+        }
     }
 }
 
-/// `detectClientTool`.
-#[napi(js_name = "detectClientTool")]
-pub fn detect_client_tool(headers: String, body: String) -> napi::Result<String> {
-    run(move || {
-        let headers = crate::js::from_json(&headers)?;
-        let body = crate::js::from_json(&body)?;
-        let out = port::detect_client_tool(headers, body)?;
-        crate::js::to_json(&out)
-    })
+/// JS truthiness for plain JSON values: `null`/`false`/`0`/`""` falsy;
+/// arrays and objects always truthy (even empty).
+fn js_truthy(v: &Value) -> bool {
+    match v {
+        Value::Null => false,
+        Value::Bool(b) => *b,
+        Value::Number(n) => n.as_f64().is_some_and(|x| x != 0.0 && !x.is_nan()),
+        Value::String(s) => !s.is_empty(),
+        Value::Array(_) | Value::Object(_) => true,
+    }
 }
 
-/// `isNativePassthrough`.
-#[napi(js_name = "isNativePassthrough")]
-pub fn is_native_passthrough(client_tool: String, provider: String) -> napi::Result<String> {
-    run(move || {
-        let client_tool = crate::js::from_json(&client_tool)?;
-        let provider = crate::js::from_json(&provider)?;
-        let out = port::is_native_passthrough(client_tool, provider)?;
-        crate::js::to_json(&out)
-    })
+/// `obj[key]` member read on a plain JSON object; `None` for
+/// non-objects and missing keys (JS `undefined`).
+fn prop<'a>(obj: &'a Value, key: &str) -> Option<&'a Value> {
+    obj.as_object()?.get(key)
 }
 
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
+/// `(v || "").toLowerCase()` for a header slot. Falsy → `""`; a string →
+/// lowercased; a truthy non-string → the JS `TypeError` message (bare,
+/// without the `"TypeError: "` prefix).
+fn lower_header(v: Option<&Value>, expr: &str) -> Result<String, String> {
+    let Some(val) = v.filter(|x| js_truthy(x)) else {
+        return Ok(String::new());
+    };
+    match val {
+        Value::String(s) => Ok(s.to_lowercase()),
+        _ => Err(format!("({expr} || \"\").toLowerCase is not a function")),
+    }
 }
 
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| *w.borrow_mut() = Some((input, output, len)));
-}
-
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
-
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
+/// JS `String(v)` for the `clientTool` property-key coercion
+/// (ToPropertyKey → ToString for JSON-representable values).
+fn to_key_string(v: &Value) -> String {
+    match v {
+        Value::String(s) => s.clone(),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Bool(b) => b.to_string(),
+        Value::Null => "null".to_string(),
+        Value::Array(items) => items
+            .iter()
+            .map(|x| {
+                if x.is_null() {
+                    String::new()
+                } else {
+                    to_key_string(x)
                 }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
-            }
-            Ok(()) => {}
+            })
+            .collect::<Vec<_>>()
+            .join(","),
+        Value::Object(_) => "[object Object]".to_string(),
+    }
+}
+
+/// `detectClientTool(headers, body)` → `Result<Option<ClientTool>, String>`.
+///
+/// Port of `detectClientTool` (`open-sse/utils/clientDetector.js`).
+/// `None` arguments model JS `undefined` (the `= {}` default applies);
+/// `Some(&Value::Null)` models `null`, which throws the same
+/// null-dereference `TypeError`s as the original — in source order:
+/// `headers` first (`'user-agent'` read), `body` later (`'userAgent'`
+/// read, after all header reads).
+pub fn detect_client_tool(
+    headers: Option<&Value>,
+    body: Option<&Value>,
+) -> Result<Option<ClientTool>, String> {
+    let empty = Value::Object(serde_json::Map::new());
+    let headers = headers.unwrap_or(&empty);
+    let body = body.unwrap_or(&empty);
+
+    // headers["user-agent"] — the first read; null headers throw here.
+    if headers.is_null() {
+        return Err("Cannot read properties of null (reading 'user-agent')".to_string());
+    }
+
+    let ua = lower_header(prop(headers, "user-agent"), "headers[\"user-agent\"]")?;
+    let x_app = lower_header(prop(headers, "x-app"), "headers[\"x-app\"]")?;
+    let openai_intent = lower_header(
+        prop(headers, "openai-intent"),
+        "headers[\"openai-intent\"]",
+    )?;
+    // headers["x-initiator"] || headers["X-Initiator"] — falsy first falls
+    // through to the capitalized key.
+    let initiator_raw = match prop(headers, "x-initiator") {
+        Some(v) if js_truthy(v) => Some(v),
+        _ => prop(headers, "X-Initiator"),
+    };
+    let initiator = lower_header(
+        initiator_raw,
+        "headers[\"x-initiator\"] || headers[\"X-Initiator\"]",
+    )?;
+    let originator = lower_header(prop(headers, "originator"), "headers[\"originator\"]")?;
+
+    // body.userAgent — read after all header reads; null body throws here.
+    if body.is_null() {
+        return Err("Cannot read properties of null (reading 'userAgent')".to_string());
+    }
+    if prop(body, "userAgent") == Some(&Value::String("antigravity".to_string())) {
+        return Ok(Some(ClientTool::Antigravity));
+    }
+
+    if ua.contains("githubcopilotchat")
+        || openai_intent == "conversation-panel"
+        || initiator == "user"
+    {
+        return Ok(Some(ClientTool::GithubCopilot));
+    }
+    if ua.contains("claude-cli") || ua.contains("claude-code") || x_app == "cli" {
+        return Ok(Some(ClientTool::Claude));
+    }
+    if ua.contains("gemini-cli") {
+        return Ok(Some(ClientTool::GeminiCli));
+    }
+    if ua.contains("codex-tui")
+        || ua.contains("codex-cli")
+        || ua.contains("codex_cli_rs")
+        || ua.contains("codex desktop")
+        || originator.starts_with("codex_")
+    {
+        return Ok(Some(ClientTool::Codex));
+    }
+    if ua.contains("deepseek-tui") {
+        return Ok(Some(ClientTool::DeepseekTui));
+    }
+    Ok(None)
+}
+
+/// `isNativePassthrough(clientTool, provider)` → `Result<bool, String>`.
+///
+/// Port of `isNativePassthrough` (`open-sse/utils/clientDetector.js`):
+/// falsy `clientTool` → `false`; otherwise the JS property-key coercion is
+/// looked up in `NATIVE_PAIRS` (`claude`→`[claude, anthropic]`,
+/// `gemini-cli`, `antigravity`, `codex`); `provider` is normalized
+/// (`anthropic-compatible*` → `anthropic`) and checked with `startsWith`
+/// semantics. `None` arguments model JS `undefined`.
+pub fn is_native_passthrough(
+    client_tool: Option<&Value>,
+    provider: Option<&Value>,
+) -> Result<bool, String> {
+    let Some(client_tool) = client_tool.filter(|v| js_truthy(v)) else {
+        return Ok(false);
+    };
+    let key = to_key_string(client_tool);
+    let native: Option<&'static [&'static str]> = match key.as_str() {
+        "claude" => Some(&["claude", "anthropic"]),
+        "gemini-cli" => Some(&["gemini-cli"]),
+        "antigravity" => Some(&["antigravity"]),
+        "codex" => Some(&["codex"]),
+        _ => None,
+    };
+    let Some(list) = native else {
+        // Proto-member hits: plain-JSON objects have no prototype members,
+        // but these key strings hit `Object.prototype` in JS and produce a
+        // truthy non-array → `.includes` TypeError. Reproduced for parity.
+        const PROTO_HITS: &[&str] = &[
+            "__proto__",
+            "constructor",
+            "hasOwnProperty",
+            "isPrototypeOf",
+            "propertyIsEnumerable",
+            "toLocaleString",
+            "toString",
+            "valueOf",
+            "__defineGetter__",
+            "__defineSetter__",
+            "__lookupGetter__",
+            "__lookupSetter__",
+        ];
+        if PROTO_HITS.contains(&key.as_str()) {
+            return Err("nativeProviders.includes is not a function".to_string());
         }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
+        return Ok(false);
+    };
+    // provider.startsWith("anthropic-compatible") — provider must be a
+    // string; null/undefined/non-strings throw in source order.
+    let pstr = match provider {
+        None => {
+            return Err("Cannot read properties of undefined (reading 'startsWith')".to_string());
         }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
+        Some(Value::Null) => {
+            return Err("Cannot read properties of null (reading 'startsWith')".to_string());
+        }
+        Some(Value::String(s)) => s.as_str(),
+        Some(_) => return Err("provider.startsWith is not a function".to_string()),
+    };
+    let normalized = if pstr.starts_with("anthropic-compatible") {
+        "anthropic"
+    } else {
+        pstr
+    };
+    Ok(list.contains(&normalized))
 }
 
-static S_DETECT_CLIENT_TOOL_0: wire::Schema = wire::Schema::Dyn;
-static S_DETECT_CLIENT_TOOL_1: wire::Schema = wire::Schema::Dyn;
-static S_DETECT_CLIENT_TOOL_OUT: wire::Schema = wire::Schema::Dyn;
+// ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
 
-/// `detectClientTool` over the binary wire.
-#[napi(js_name = "detectClientToolWire")]
-pub fn detect_client_tool_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let headers: Value = wire::read_value(r, &S_DETECT_CLIENT_TOOL_0)?;
-        let body: Value = wire::read_value(r, &S_DETECT_CLIENT_TOOL_1)?;
-        let out = &port::detect_client_tool(headers, body)?;
-        wire::write_value(w, out, &S_DETECT_CLIENT_TOOL_OUT)?;
-        Ok(())
-    })
-}
-
-static S_IS_NATIVE_PASSTHROUGH_0: wire::Schema = wire::Schema::Dyn;
-static S_IS_NATIVE_PASSTHROUGH_1: wire::Schema = wire::Schema::Dyn;
-static S_IS_NATIVE_PASSTHROUGH_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `isNativePassthrough` over the binary wire.
-#[napi(js_name = "isNativePassthroughWire")]
-pub fn is_native_passthrough_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let client_tool: Value = wire::read_value(r, &S_IS_NATIVE_PASSTHROUGH_0)?;
-        let provider: Value = wire::read_value(r, &S_IS_NATIVE_PASSTHROUGH_1)?;
-        let out = &port::is_native_passthrough(client_tool, provider)?;
-        wire::write_value(w, out, &S_IS_NATIVE_PASSTHROUGH_OUT)?;
-        Ok(())
-    })
-}
+#[cfg(feature = "napi-compat")]
+pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
+#[cfg(feature = "napi-compat")]
+pub mod port;
+#[cfg(feature = "napi-compat")]
+pub mod utf16;
+#[cfg(feature = "napi-compat")]
+pub mod wire;
