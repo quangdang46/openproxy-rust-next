@@ -130,7 +130,7 @@ Best next candidates; each is an independent small PR.
 | ~~`commandcode-headers`~~ | done — see §6a | | | |
 | ~~`claude-signature`~~ | done — see §6a | | | |
 | ~~`qoder-encoding`~~ | done — see §6a | | | |
-| `sse` | 206 | 51 | `sseChunk`/`chatChunkSse` — first crate needing the shared `Chunk` type; do after deciding §2.3. |
+| ~~`sse`~~ | done — see §6a | | | |
 | ~~`db-migrations`~~ | done — see §6a | | | |
 | ~~`db-helpers`~~ | done — see §6a | | | |
 | ~~`error-utils`~~ | done — see §6a | | | |
@@ -449,6 +449,22 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   `Err("TypeError: raw is not iterable")` for non-iterable `raw`.
   **No `cases.jsonl` exists** (oracle was 4 036-case manual parity) —
   6 unit tests only, no `tests/recorded.rs`.
+- `sse` — **real** (Value passthrough per plan §2.3/cursor-resp
+  precedent — the `openai-types` mapping is NOT faithful here).
+  `sse_chunk(Option<&Value>) -> String` (`` `data:
+  ${JSON.stringify(data)}\n\n` ``, `None` → literal `undefined`) and
+  `chat_chunk_sse(&ChatChunkInput) -> String` where `ChatChunkInput`
+  types the destructured `{id, created, model, delta, finishReason}`
+  envelope over `Option<Value>` leaves (`None` = JS `undefined` →
+  member omitted / `finish_reason`→`null`; `Some(Null)` = `"id":null`
+  emitted). `ChatChunkInput::from_value` reproduces the V8 destructure
+  `TypeError`s for `null`/`undefined` args and the all-undefined
+  default for primitives. JS key order + `undefined`-member omission +
+  V8-exact numbers (`js-bridge` `number_to_string`, now a required dep)
+  preserved; wire-marker objects documented as divergence. **41/51
+  recorded cases replayed, 0 mismatches** (10 marker cases skipped),
+  6 unit tests. `sse_rs.node` rebuilt under `napi-compat`; verified via
+  `index.cjs` and the `open-sse/utils/sse.js` wrapper.
 
 ## 7. Risks / open questions
 

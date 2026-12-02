@@ -1,15 +1,14 @@
-//! JS bindings for `open-sse/utils/sse.js`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! NAPI bindings for `open-sse/utils/sse.js`, preserved verbatim from the
+//! rust-anything scaffold for the `napi-compat` transition feature.
+//! Regenerate-era code — do not extend; this module is scheduled for
+//! deletion with the feature (see `Cargo.toml`).
 
 use napi_derive::napi;
 
-pub mod js;
-pub mod port;
-pub mod wire;
+use crate::{port, wire};
 
 #[allow(unused_imports)]
 use serde_json::Value;
-pub mod utf16;
 
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
     payload
