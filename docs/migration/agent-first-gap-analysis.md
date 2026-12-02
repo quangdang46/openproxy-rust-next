@@ -117,25 +117,25 @@ Legend: ✅ exists · ◐ partial · ❌ missing · ? UNKNOWN
 | **Web-login** (`WebLoginButton`, `/api/providers/web-login`) | `web_login.rs:42-48` (GET/POST/DELETE) | ❌ | — | browser-session harvest flow; CLI/API-agent path missing entirely |
 | **API keys** (`endpoint/`, `KeyAccessControls`, `/api/keys`) | `GET/POST /api/keys`, `/{id}` PUT/DELETE — `mod.rs:349-352` | `key *` — `mod.rs:524-564` | ✅ | CLI offline-DB; `key_access.rs` settings (requireApiKey) reachable via `settings set` |
 | **Combos** (`combos/`, `CombosPageClient`) | `/api/combos*`, `/presets`, `/test-model`, `/{id}/health` — `mod.rs:383-393` | `combo *` — `combo.rs:21-73` | ✅ | no `--dry-run` on `combo apply`; combo presets/health endpoints partially covered by `combo test` (expansion dry-run) — preset CRUD UNKNOWN |
-| **Proxy pools** (`proxy-pools/`, `ProxyPoolsPageClient`) | `/api/proxy-pools*`, `/{id}/test`, `/{vercel,deno,netlify,cloudflare}-deploy` | `pool *` — `mod.rs:566-619` | ✅ | **deploy subcommands missing** (vercel/deno/netlify/cloudflare-deploy routes have no CLI) |
+| **Proxy pools** (`proxy-pools/`, `ProxyPoolsPageClient`) | `/api/proxy-pools*`, `/{id}/test`, `/{vercel,deno,netlify,cloudflare}-deploy` | `pool *` + **`pool deploy {vercel,cloudflare,deno,netlify}`** (commit `10707d2`, `pool_deploy.rs`) — `mod.rs:566-619` | ✅ | ~~deploy subcommands missing~~ — **covered** |
 | **Usage** (`usage/`, `UsagePageClient`, charts, `RequestDetailsTab`, `AutoPingScheduleModal`) | `/api/usage/*` incl. `/{id}/claude-reset`, `/{id}/codex-reset-credits` | `usage *` — `usage.rs:22-73` | ✅ | **per-connection reset credits endpoints have no CLI**; auto-ping schedule is a settings field — reachable via `settings set` but no dedicated command (schedule normalized in `quota_ping_schedule.rs`) |
 | **Quota** (`quota/`, `QuotaPageClient`) | `/api/quota/auto-ping/tick` only route found; counters via usage | `quota {list,get,reset,refresh}` — `quota.rs:15-30` | ✅ | no schedule management command; tick is server-internal |
 | **Logs / console** (`console-log/`, `ConsoleLogClient`) | `/api/observability/{logs,stream,stats,clear}` — `observability.rs:33-36` | `logs {tail,export,clear,stats}` — `logs.rs:14-36` | ✅ | — |
 | **Settings** (`settings/pricing.astro`, settings doc, `/api/settings*`) | `/api/settings`, `/database`, `/proxy-test`, `/payload-rules`, `/system-prompt`, `/api/pricing`, `/api/payments`(web literal) | `settings {get,set,apply,proxy-test,locale,version,update}` — `settings.rs:28-99` | ✅ | no dry-run on `apply`; payload-rules/system-prompt reachable only via generic `settings apply/set` — no typed command or schema resource |
-| **RTK / compression / token-saver** (`compression/`, `token-saver/`, `CompressionStats`, `TokenSaverPageClient`) | `/api/compression/stats`, `/api/headroom/{status,start,stop,restart,extras,proxy/*}` — `mod.rs:325-335`, `usage.rs:175` | `pxpipe {status,health,stats,logs}` — `pxpipe.rs:12-26` | ✅ | **headroom/compression has no CLI** — pxpipe is a different subsystem; RTK request-preprocessing is reachable only via `route`/`chat` execution |
+| **RTK / compression / token-saver** (`compression/`, `token-saver/`, `CompressionStats`, `TokenSaverPageClient`) | `/api/compression/stats`, `/api/headroom/{status,start,stop,restart,extras,proxy/*}` — `mod.rs:325-335`, `usage.rs:175` | `pxpipe {status,health,stats,logs}` — `pxpipe.rs:12-26`; **`headroom {status,start,stop,restart,extras list|install|remove}`, `compression stats --period`** (commit `1243c45`, `headroom.rs`, `compression.rs`) | ✅ | ~~headroom/compression has no CLI~~ — **covered**; pxpipe remains a separate subsystem; RTK request-preprocessing still reachable only via `route`/`chat` execution |
 | **Media providers** (`media-providers/{kind}`,combo,web; TTS/STT/embed/image example cards) | `/api/media-providers*` — `media_providers.rs:1340-1371` | `media providers/tts/stt/embed/image/video/search/web` — `media.rs:46-290` | partial | `media combo` = list+create only (no edit/delete/get in enum `media.rs:181-197`); provider `edit/delete` take kind path defaulting `tts` — kind coverage for non-tts kinds UNKNOWN |
 | **MITM** (`mitm/`, `MitmPageClient`, `MitmToolCard`) | `/api/mitm/{start,stop,cert/generate}`, `/api/mitm-config` — `mitm_config.rs` | `mitm {status,start,stop,cert,config}` — `mitm.rs:17-67` | ✅ | no dry-run on `config apply` |
 | **CLI tools** (`cli-tools/`, ~20 `*ToolCard.tsx`) | `/api/cli-tools*` — `cli_tools.rs:3268-3343` (codex/copilot/hermes/openclaw/devin/antigravity etc.) | `tool {list,show,apply,revert,hermes-profiles,execute,run,doc,antigravity-mitm}` — `tool.rs:16-81` | ✅ | **tool coverage mismatch**: `SUPPORTED_TOOLS` = 9 names (`tool.rs:135-138`) but UI has ~20 cards (jcode, grok-build, deepseek-tui, forge, smelt, codewhale, crush, kilo, cline, droid, pi, omp, cowork-mcp…). Whether server `-settings` endpoints are generic or per-tool is UNKNOWN — `settings_path` only whitelists 9 |
 | **Connect local tools** (opencode primary per AGENTS.md) | n/a (local file writes + server login) | `connect`, `show` — `connect.rs`, `connect_tools.rs:67-79` (9 tools: claude,codex,opencode,droid,crush,kilo,cline,pi,omp) | ✅ | `tool apply` (server-side settings) and `connect` (local files) are two overlapping surfaces — relationship/confusion risk |
 | **Translator** (`translator/`, `TranslatorPageClient`) | `/api/translator/{translate,send,save,formats,load,console-logs[/stream]}` — `translator.rs:22-34` | `translator {formats,translate,send,preset}` — `translator.rs:21-65` | ✅ | `/api/translator/load` + console-logs have no dedicated CLI (preset load ≈ load) |
 | **Tunnel** (`tunnel` via cli-tools/Mitm cards, EndpointPage?) | `/api/tunnel/{start,stop,status,enable,disable,tailscale-*}` | `tunnel {start,stop,status,enable,disable,tailscale}` — `mod.rs:621-647` | ✅ | `start/stop/status` are **M1 stubs** (`mod.rs:623-633`) — thin wrappers, possibly non-functional |
-| **DB backups** (`db-backups/`, `DbBackupsPageClient`) | `/api/db-backups{,/{id},/restore,/export,/import}`, `/api/db/reload` — `db_backups.rs:19-28` | `db {init,export,import,dump,migrate}` — `db.rs:23-64` | ✅ | **different mechanisms**: `db export/import` = whole-snapshot JSON; `/api/db-backups` = `BackupManager` timestamped snapshots + restore + prune. No CLI for backup list/create/restore/prune, `db reload`, or `db migrate` is a **no-op stub** (`db.rs:54-58`) |
+| **DB backups** (`db-backups/`, `DbBackupsPageClient`) | `/api/db-backups{,/{id},/restore,/export,/import}`, `/api/db/reload` — `db_backups.rs:19-28` | `db {init,export,import,dump,migrate}` — `db.rs:23-64` | ✅ | **different mechanisms**: `db export/import` = whole-snapshot JSON; `/api/db-backups` = `BackupManager` timestamped snapshots + restore + prune. `db backup {list,create,restore,delete,prune,export,import}` + `db reload` + real `db migrate` added (commit `d4ba452`) — **covered** |
 | **Skills** (`skills/`, `SkillsPageClient`) | endpoints called UNKNOWN (not grepped to a route; possibly `/api/skills*` absent from route list → UNKNOWN) | ❌/UNKNOWN | — | needs verification whether skills page calls a real API |
 | **Profile / auth** (`profile/`, `ProfilePageClient`, login/logout/OIDC/SAML) | `/api/user`, `/api/users`, `/api/auth/{login,logout,password,session*,oidc*,saml*}` | `auth {login,logout,whoami,list,reset-password}` — `mod.rs:370-418` | ✅ | CLI `auth` manages **remote-mgmt profiles**, not dashboard sessions; no CLI for OIDC/SAML config, sessions, `/api/user` profile edit, or dashboard password *change* (only reset-to-generated via `auth reset-password`) |
 | **Endpoint info** (`endpoint/`) | `/api/catalog`, `/v1/models`, version | `doctor`, `server status`, `models list`, `usage pricing` | ✅ | mostly covered indirectly |
 | **Basic chat** (`basic-chat/`) | `/api/dashboard/chat/completions` | `chat send/stream`, `route` | ✅ | two overlapping chat clients (CLI `chat` → server; `route` → in-process executor) |
-| **MCP / agent automation** | `/api/mcp*`, `/api/mcp-server/*`, `/api/a2a/*`, `/.well-known/agent.json` — `mcp.rs`, `mcp_server.rs`, `a2a.rs` | ❌ | — | **no CLI command** for MCP server config/plugins or A2A tasks; plan §7 explicitly lists "MCP and agent automation interfaces" |
-| **Headroom proxy extras** | `/api/headroom/extras`, `/api/headroom/proxy/{*path}` | ❌ | — | covered under RTK gap |
+| **MCP / agent automation** | `/api/mcp*`, `/api/mcp-server/*`, `/api/a2a/*`, `/.well-known/agent.json` — `mcp.rs`, `mcp_server.rs`, `a2a.rs` | **`a2a {agent-card,tasks send|get|cancel}`, `mcp {rpc,tools list|call,plugins list|create|delete}`** (commit `3d1e69e`, `cli/a2a.rs`, `cli/mcp.rs`) | ✅ | MCP SSE transports + `/api/headroom/proxy/*` passthrough remain CLI-less by design; custom plugins managed via `customPlugins.json` directly (no REST CRUD exists) |
+| **Headroom proxy extras** | `/api/headroom/extras`, `/api/headroom/proxy/{*path}` | `headroom extras {list,install,remove}` (commit `1243c45`) | ✅ | `/api/headroom/proxy/{*path}` dashboard-passthrough intentionally not exposed |
 | **Catalog sync** (`CatalogSyncCard` → `/api/models/catalog-sync`) | `catalog_sync.rs`, `model_merge.rs` | `sync` (different: upstream provider catalogs into db) | ✅ | possible overlap/gap — verify whether `/api/models/catalog-sync` ≡ `sync` |
 | **Mock/simulation status** | `/api/mock/status` | `provider mode/status`, `provider test` | ✅ | — |
 | **Shutdown** | `/api/shutdown`, `/api/dashboard/shutdown` | `server stop` (SIGTERM) | ✅ | shutdown-secret variant not exposed |
@@ -160,17 +160,28 @@ Legend: ✅ exists · ◐ partial · ❌ missing · ? UNKNOWN
 2. **Web-login has no agent path** — `/api/providers/web-login`
    (`web_login.rs:42-48`) drives a browser session harvest; no CLI or
    headless API equivalent.
-3. **Proxy-pool deploy flows missing** — `/api/proxy-pools/{vercel,deno,
-   netlify,cloudflare}-deploy` routes exist; zero CLI.
-4. **DB backup/restore lifecycle missing** — plan §7 requires "database
-   backup and restore". `/api/db-backups*` (BackupManager, restore,
-   export/import, prune, `/api/db/reload`) has no CLI; `db migrate` is an
-   admitted no-op stub (`db.rs:54-58`).
-5. **MCP/A2A absent from CLI** — `/api/mcp*`, `/api/mcp-server/*`,
-   `/api/a2a/*` exist server-side; no CLI surface at all.
-6. **RTK/headroom/compression control missing** — `/api/headroom/*`,
-   `/api/compression/stats` have no CLI; `pxpipe` is a separate feature.
-   `route`/`chat` exercise RTK indirectly only.
+3. ~~**Proxy-pool deploy flows missing**~~ — **IMPLEMENTED**
+   (`pool deploy {vercel,cloudflare,deno,netlify}`, commit `10707d2`,
+   `src/cli/pool_deploy.rs` → `POST /api/proxy-pools/*-deploy`).
+4. ~~**DB backup/restore lifecycle missing**~~ — **IMPLEMENTED**
+   (commit `d4ba452`, `src/cli/db_backup.rs`): `db backup
+   {list,create,restore,delete,prune,export,import}` → `/api/db-backups*`,
+   `db reload` → `/api/db/reload`, and `db migrate` now runs the real
+   `apply_pending_migrations` path instead of the no-op stub.
+5. ~~**MCP/A2A absent from CLI**~~ — **IMPLEMENTED** (commit `3d1e69e`,
+   `src/cli/a2a.rs`, `src/cli/mcp.rs`): `a2a {agent-card,tasks
+   send|get|cancel}` → `/api/a2a/*`; `mcp {rpc,tools list|call,plugins
+   list|create|delete}` → `/api/mcp-server/message` JSON-RPC plus direct
+   `customPlugins.json` catalog management (no REST CRUD exists; CLI
+   enforces the same `ALLOWED_MCP_COMMANDS` allowlist). SSE transports
+   (`/api/mcp*/sse`) remain CLI-less by design — agents use the
+   stateless/message endpoints.
+6. ~~**RTK/headroom/compression control missing**~~ — **IMPLEMENTED**
+   (commit `1243c45`, `src/cli/headroom.rs`, `src/cli/compression.rs`):
+   `headroom {status,start,stop,restart,extras list|install|remove}` →
+   `/api/headroom/*`; `compression stats --period` →
+   `/api/compression/stats`. The `/api/headroom/proxy/{*path}`
+   dashboard-passthrough is intentionally not exposed.
 7. **CLI-tools coverage mismatch** — `tool.rs` whitelists 9 tools
    (`tool.rs:135-138`) vs ~20 dashboard tool cards; per-tool settings
    endpoints for jcode/grok-build/deepseek-tui/forge/smelt/codewhale/etc.
@@ -202,7 +213,9 @@ Legend: ✅ exists · ◐ partial · ❌ missing · ? UNKNOWN
 
 11. `tunnel start/stop/status` self-described "M1 stub"
     (`mod.rs:623-633`) — verify they do anything.
-12. `db migrate` is a documented no-op (`db.rs:54-58`).
+12. ~~`db migrate` is a documented no-op~~ — **RESOLVED** (commit
+    `d4ba452`): `db migrate` now invokes `apply_pending_migrations` +
+    `sync_schema_from_tables` against the live DB.
 13. Two overlapping chat paths (`chat` → server vs `route` → in-process
     executor with its own `--json` instead of `--robot`) and two
     overlapping tool-config paths (`tool apply` server-side vs `connect`
@@ -239,13 +252,13 @@ Mapping plan §7 requirements to what exists vs what must be built.
 | Model & combo mgmt | `models *`, `combo *`, `provider models alias/custom` | favorites, availability, catalog-sync, combo presets/health endpoints |
 | Routing configuration | `combo`, `settings`, `translator`, `payload_rules` via settings | typed `routing`/`payload-rules` commands; system-prompt command |
 | Usage, quota & pricing | `usage *`, `quota *`, `models pricing`, `usage pricing` | per-connection reset credits; quota auto-ping schedule cmd; `/api/pricing` table cmd if distinct from usage pricing |
-| DB backup & restore | `db export/import/dump` (snapshot) | `db backup {list,create,restore,prune,export,import}`, `db reload`, real `db migrate` or remove stub |
+| DB backup & restore | `db export/import/dump` (snapshot) + **`db backup {list,create,restore,delete,prune,export,import}`, `db reload`, real `db migrate`** (commit `d4ba452`) | ~~built~~ done; remaining: `--dry-run` on `db import` |
 | Runtime lifecycle & diagnostics | `server {start,stop,status,init}`, `doctor`, `route` | `server reload`/`server logs`?; health deep-check cmd; `tunnel` stubs → real or remove |
-| Logs & monitoring | `logs *`, `usage stream`, `pxpipe` | `/api/cache/stats`; headroom status; observability filters |
+| Logs & monitoring | `logs *`, `usage stream`, `pxpipe`, **`headroom {status,start,stop,restart,extras}`, `compression stats`** (commit `1243c45`) | `/api/cache/stats`; observability filters |
 | Configuration mgmt | `settings *`, `auth *` (profiles), `connect` | profiles/config.toml inspection cmd; dashboard auth (OIDC/SAML/password change) — decide agent story |
 | CLI tool integrations | `tool *` (9 tools), `connect` (9 tools) | extend whitelist to all ~20 dashboard tools or make `settings_path` data-driven; unify `tool` vs `connect` docs |
-| MCP & agent automation | server-side `/api/mcp*`, `/api/a2a/*` exist | `mcp {list,enable,disable,config}` CLI; A2A task submit/status cmd; expose agent-card discovery |
-| Deploy / proxy-pool extras | `pool *` | `pool deploy {vercel,deno,netlify,cloudflare}` |
+| MCP & agent automation | **`a2a {agent-card,tasks send|get|cancel}`, `mcp {rpc,tools,plugins}`** (commit `3d1e69e`); server-side `/api/mcp*`, `/api/mcp-server/*`, `/api/a2a/*` | SSE transports (`/api/mcp*/sse`) CLI-less by design; `mcp plugins enable/disable` toggles not applicable (catalog is file-based) |
+| Deploy / proxy-pool extras | `pool *`, **`pool deploy {vercel,cloudflare,deno,netlify}`** (commit `10707d2`) | ~~built~~ done |
 | Media | `media *` | media combo edit/delete/get; per-kind delete fix |
 
 Suggested grouping (mirrors plan's domain orientation): keep flat
