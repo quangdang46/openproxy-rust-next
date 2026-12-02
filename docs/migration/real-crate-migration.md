@@ -124,7 +124,7 @@ Best next candidates; each is an independent small PR.
 | ~~`db-helpers`~~ | done — see §6a | | | |
 | `error-utils` | 275 | 521 | `buildErrorBody` — typed `ErrorBody` struct; `Response`/async fns stay JS-only (boundary note). |
 | ~~`client-detector`~~ | done — see §6a | | | |
-| `codex-tool-schema` | 201 | 116 | Tool-schema stats mutation — decide return-by-value vs mutation. |
+| ~~`codex-tool-schema`~~ | done — see §6a | | | |
 | `image-sniff` | 534 | 1064 | `sniffImageFormat`/`sniffImageDimensions` — pure byte parsing; excellent typed exemplar (`ImageFormat`, `Dimensions` enums) despite size. |
 | `aws-event-stream` | 457 | 123 | `crc32`/`encodeEventFrame` — real binary types; `parseEventFrame` stays JS-only (`instanceof Uint8Array`). |
 | `minimax-code-usage` | 498 | 502 | Parsers → typed structs. |
@@ -363,6 +363,12 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   proto-hit TypeErrors, and property-key coercion (numbers via
   `js-bridge` `number_to_string`) preserved; errors carry the bare V8
   message. 344/344 recorded cases replayed, 6 unit tests.
+- `codex-tool-schema` — **real**. `has_unicode_property_escape(&Value) ->
+  bool` and `strip_codex_unsupported_patterns(&Value) -> StrippedSchema
+  { schema, removed }` — return-by-value (the queue's mutation question
+  resolved: `stats.removed` application + its TypeErrors stay in the JS
+  wrapper). `properties` recurses per-property so property names are
+  never keywords. 116/116 recorded cases replayed, 3 unit tests.
 
 ## 7. Risks / open questions
 

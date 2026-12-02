@@ -1,183 +1,191 @@
-//! JS bindings for `open-sse/utils/codexToolSchema.js`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! Codex tool JSON-Schema compatibility — `hasUnicodePropertyEscape`,
+//! `stripCodexUnsupportedPatterns`.
+//!
+//! Real-Rust port of 9router `open-sse/utils/codexToolSchema.js`, migrated
+//! off the rust-anything JS-semantics scaffold. Reference behavior: the
+//! JS wrapper at `js/9router/open-sse/utils/codexToolSchema.js` (which
+//! already delegates to this crate's `napi-compat` bridge).
+//!
+//! Codex's `responses` endpoint validates every function tool's
+//! `parameters` with a regex engine that rejects Unicode property escapes
+//! (`\p{...}`). A `pattern` containing one makes the request deterministically
+//! malformed (400), so the strip runs only on the Codex dispatch path and
+//! only on `pattern` strings that actually contain a property escape —
+//! everything else passes through byte-identical.
+//!
+//! The API boundary is plain `serde_json::Value`.
+//!
+//! Recorded-case verification: `tests/recorded.rs` replays the
+//! rust-anything `cases.jsonl` corpus (116 cases) through the typed API.
+//!
+//! Documented divergences (`INTENTIONAL_CHANGE` candidates — see
+//! docs/migration/real-crate-migration.md):
+//! - **Return-by-value, not mutation.** The JS signature is
+//!   `stripCodexUnsupportedPatterns(schema, stats = {removed: 0})` and the
+//!   wrapper performs `stats.removed = Number(stats.removed) + removed`
+//!   itself (object identity cannot cross any bridge). The typed API
+//!   returns [`StrippedSchema`] `{ schema, removed }`; applying the count
+//!   to a stats object — including its strict-mode `TypeError`s for
+//!   null/primitive stats — stays caller-side (the JS wrapper owns it).
+//!   The recorded corpus contains no stats-error cases.
+//! - **Wire-marker objects unrepresentable.** `$utf16`-marked strings
+//!   would regex-test as strings in the scaffold; the typed API sees them
+//!   as objects → `false`/passthrough (the corpus has none). `$undefined`
+//!   stats args map to "no stats".
+//! - **Non-string `pattern` values** (numbers, objects, arrays) → `false`
+//!   in both APIs; only `Value::String` is tested.
+//! - **JS regex vs Rust `regex` crate.** The pattern
+//!   `/(^|[^\\])(\\\\)*\\[pP]\{/` is ASCII-only and leftmost-match
+//!   equivalent under both engines for all inputs.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,utf16,wire,port}.rs` + `src/napi.rs` are the rust-anything
+//! port-format scaffold, compiled only under the non-default
+//! `napi-compat` feature so `index.cjs` /
+//! `js/9router/open-sse/utils/codexToolSchema.js` keep working during the
+//! JS→Rust transition. They are slated for deletion — see the feature
+//! comment in `Cargo.toml`.
 
-use napi_derive::napi;
+// The real API above is `unsafe`-free and uses no JS-semantics helpers.
+// The `napi-compat` transition module (src/napi.rs) retains the
+// scaffold's `unsafe` buffer access, so the crate cannot carry
+// `#![forbid(unsafe_code)]` until that feature is deleted.
 
-pub mod js;
-pub mod port;
-pub mod wire;
-
-#[allow(unused_imports)]
+use regex::Regex;
 use serde_json::Value;
-pub mod utf16;
+use std::sync::LazyLock;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
-}
+/// JS regex `/(^|[^\\])(\\\\)*\\[pP]\{/` — a `\p{`/`\P{` property escape
+/// not preceded by an odd-length backslash run (i.e. an actual escape,
+/// not escaped-backslash text).
+static UNICODE_PROPERTY_ESCAPE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(^|[^\\])(\\\\)*\\[pP]\{").expect("valid regex"));
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
+/// `hasUnicodePropertyEscape(pattern)` → `bool`.
+///
+/// Port of `hasUnicodePropertyEscape`
+/// (`open-sse/utils/codexToolSchema.js`): tests whether a `pattern`
+/// string contains a Unicode property escape Codex's validator rejects.
+/// Non-string inputs → `false` (the JS original's `as_str` equivalent).
+pub fn has_unicode_property_escape(pattern: &Value) -> bool {
+    match pattern {
+        Value::String(s) => UNICODE_PROPERTY_ESCAPE.is_match(s),
+        _ => false,
     }
 }
 
-/// `hasUnicodePropertyEscape`.
-#[napi(js_name = "hasUnicodePropertyEscape")]
-pub fn has_unicode_property_escape(pattern: String) -> napi::Result<String> {
-    run(move || {
-        let pattern = crate::js::from_json(&pattern)?;
-        let out = port::has_unicode_property_escape(pattern)?;
-        crate::js::to_json(&out)
-    })
+/// Result of [`strip_codex_unsupported_patterns`]: the stripped schema
+/// plus how many `pattern` constraints were removed.
+#[derive(Debug, Clone, PartialEq)]
+pub struct StrippedSchema {
+    /// The schema with offending `pattern` keys dropped. Equal-by-value
+    /// to the input when nothing changed (the JS original returned the
+    /// same reference; callers assign unconditionally).
+    pub schema: Value,
+    /// Number of `pattern` constraints removed — the caller applies this
+    /// to its own stats object (see crate docs).
+    pub removed: u64,
 }
 
-/// `stripCodexUnsupportedPatterns`.
-#[napi(js_name = "stripCodexUnsupportedPatterns")]
-pub fn strip_codex_unsupported_patterns(schema: String, stats: String) -> napi::Result<String> {
-    run(move || {
-        let schema = crate::js::from_json(&schema)?;
-        let stats = crate::js::from_json(&stats)?;
-        let out = port::strip_codex_unsupported_patterns(schema, stats)?;
-        crate::js::to_json(&out)
-    })
+/// `stripCodexUnsupportedPatterns(schema)` → [`StrippedSchema`].
+///
+/// Port of the schema walk in `stripCodexUnsupportedPatterns`
+/// (`open-sse/utils/codexToolSchema.js`): recursively drops `pattern`
+/// keys whose string value contains a Unicode property escape. A
+/// `properties` object recurses per-property so a property literally
+/// named `"pattern"`/`"properties"` is treated as data, not a keyword.
+pub fn strip_codex_unsupported_patterns(schema: &Value) -> StrippedSchema {
+    let mut removed = 0u64;
+    let (schema, _) = strip_node(schema, &mut removed);
+    StrippedSchema { schema, removed }
 }
 
-/// `stripCodexUnsupportedPatternsCount`.
-#[napi(js_name = "stripCodexUnsupportedPatternsCount")]
-pub fn strip_codex_unsupported_patterns_count(schema: String) -> napi::Result<String> {
-    run(move || {
-        let schema = crate::js::from_json(&schema)?;
-        let out = port::strip_codex_unsupported_patterns_count(schema)?;
-        crate::js::to_json(&out)
-    })
-}
-
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-}
-
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| *w.borrow_mut() = Some((input, output, len)));
-}
-
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
-
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
+/// Recursive copy-on-write walk: returns `(value, changed)`.
+fn strip_node(node: &Value, removed: &mut u64) -> (Value, bool) {
+    match node {
+        Value::Array(items) => {
+            let mut changed = false;
+            let mut next = Vec::with_capacity(items.len());
+            for item in items {
+                let (cleaned, c) = strip_node(item, removed);
+                if c {
+                    changed = true;
                 }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
+                next.push(cleaned);
             }
-            Ok(()) => {}
+            (
+                if changed {
+                    Value::Array(next)
+                } else {
+                    node.clone()
+                },
+                changed,
+            )
         }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
+        Value::Object(map) => {
+            if map.is_empty() {
+                return (node.clone(), false);
+            }
+            let mut changed = false;
+            let mut next = serde_json::Map::new();
+            for (key, value) in map {
+                if key == "pattern" && has_unicode_property_escape(value) {
+                    *removed += 1;
+                    changed = true;
+                    continue;
+                }
+                // `key === "properties" && value && typeof value === "object" && !Array.isArray(value)`
+                // — recurse per-property so property names are never
+                // mistaken for schema keywords.
+                if key == "properties"
+                    && let Value::Object(props) = value
+                {
+                    let mut props_changed = false;
+                    let mut next_props = serde_json::Map::new();
+                    for (prop_name, prop_schema) in props {
+                        let (cleaned, c) = strip_node(prop_schema, removed);
+                        if c {
+                            props_changed = true;
+                        }
+                        next_props.insert(prop_name.clone(), cleaned);
+                    }
+                    if props_changed {
+                        changed = true;
+                        next.insert(key.clone(), Value::Object(next_props));
+                    } else {
+                        next.insert(key.clone(), value.clone());
+                    }
+                    continue;
+                }
+                let (cleaned, c) = strip_node(value, removed);
+                if c {
+                    changed = true;
+                }
+                next.insert(key.clone(), cleaned);
+            }
+            (
+                if changed {
+                    Value::Object(next)
+                } else {
+                    node.clone()
+                },
+                changed,
+            )
         }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
+        _ => (node.clone(), false),
+    }
 }
 
-static S_HAS_UNICODE_PROPERTY_ESCAPE_0: wire::Schema = wire::Schema::Dyn;
-static S_HAS_UNICODE_PROPERTY_ESCAPE_OUT: wire::Schema = wire::Schema::Dyn;
+// ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
 
-/// `hasUnicodePropertyEscape` over the binary wire.
-#[napi(js_name = "hasUnicodePropertyEscapeWire")]
-pub fn has_unicode_property_escape_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let pattern: Value = wire::read_value(r, &S_HAS_UNICODE_PROPERTY_ESCAPE_0)?;
-        let out = &port::has_unicode_property_escape(pattern)?;
-        wire::write_value(w, out, &S_HAS_UNICODE_PROPERTY_ESCAPE_OUT)?;
-        Ok(())
-    })
-}
-
-static S_STRIP_CODEX_UNSUPPORTED_PATTERNS_0: wire::Schema = wire::Schema::Dyn;
-static S_STRIP_CODEX_UNSUPPORTED_PATTERNS_1: wire::Schema = wire::Schema::Dyn;
-static S_STRIP_CODEX_UNSUPPORTED_PATTERNS_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `stripCodexUnsupportedPatterns` over the binary wire.
-#[napi(js_name = "stripCodexUnsupportedPatternsWire")]
-pub fn strip_codex_unsupported_patterns_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let schema: Value = wire::read_value(r, &S_STRIP_CODEX_UNSUPPORTED_PATTERNS_0)?;
-        let stats: Value = wire::read_value(r, &S_STRIP_CODEX_UNSUPPORTED_PATTERNS_1)?;
-        let out = &port::strip_codex_unsupported_patterns(schema, stats)?;
-        wire::write_value(w, out, &S_STRIP_CODEX_UNSUPPORTED_PATTERNS_OUT)?;
-        Ok(())
-    })
-}
+#[cfg(feature = "napi-compat")]
+pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
+#[cfg(feature = "napi-compat")]
+pub mod port;
+#[cfg(feature = "napi-compat")]
+pub mod utf16;
+#[cfg(feature = "napi-compat")]
+pub mod wire;
