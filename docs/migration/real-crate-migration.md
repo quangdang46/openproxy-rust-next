@@ -117,7 +117,7 @@ Best next candidates; each is an independent small PR.
 | `responses-stream-helpers` | 98 | 178 | 2 of 4 exports ported; check which stay JS-only. |
 | `cline-auth` | 49 | 24 | Token/header builders — needs a credential type. |
 | ~~`commandcode-headers`~~ | done — see §6a | | | |
-| `claude-signature` | 151 | 24 | Signature parse/format — good enum candidate. |
+| ~~`claude-signature`~~ | done — see §6a | | | |
 | `qoder-encoding` | 151 | 200 | `qoderEncodeBody` — bytes in/out. |
 | `sse` | 206 | 51 | `sseChunk`/`chatChunkSse` — first crate needing the shared `Chunk` type; do after deciding §2.3. |
 | `db-migrations` | 17 | 1 | `latestVersion` — trivial but low value; batch with `db-helpers`. |
@@ -317,6 +317,13 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   `String(v ?? "")` coercion and the crypto/cwd/provider-registry
   exports stay JS-only/documented. 12/12 recorded cases replayed (via a
   plain-JSON coercion harness), 6 unit tests.
+- `claude-signature` — **real**. `has_claude_signature_prefix(&str)` /
+  `is_valid_claude_signature(&str)` — E-form/R-form base64 validation
+  with the `0x12` marker, `#` cache-prefix strip, Node-lenient base64
+  (`+/` and `-_` alphabets), UTF-16-unit 32 MiB cap. `&str` input;
+  falsy→`""`/truthy-non-string→TypeError JS semantics documented.
+  6/24 recorded cases replayed (corpus is mostly TypeError recordings),
+  8 unit tests.
 
 ## 7. Risks / open questions
 
