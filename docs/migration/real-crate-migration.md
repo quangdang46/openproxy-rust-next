@@ -160,7 +160,8 @@ adapters mean in-place mutation semantics; design owned-vs-borrowed API),
 `web-cookie-auth` (556), `gemini-cookies` (298), `aws-sigv4` (877),
 `aws-credentials` (411 — 2 of 4 exports; async/cache parts stay JS),
 `cursor-checksum` (693), `cursor-models` (675), `grok-cli-models` (572),
-`kimchi-models` (550), `commandcode-models` (155), `copilot-models` (192),
+`kimchi-models` (550), ~~`commandcode-models`~~ (done — see §6a),
+`copilot-models` (192),
 `qoder-models` (463), `qoder-constants` (332), `qoder-context-tier` (450),
 `qoder-queue` (327), `qoder-sse` (278), `systemone-router` (908),
 `capacity-adapter` (945), `minimax…` (above), `nous` (570),
@@ -431,6 +432,16 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   String>`. **1145/1161 recorded cases replayed, 0 mismatches, 16
   skipped** (13 `$aliasproto` proto-member results, 3 V8-vs-serde_json
   parse divergences), 4 unit tests.
+- `commandcode-models` — **real**. `CommandCodeModel` struct
+  (`id`/`name`/`description`/`context_length`/`max_output_tokens` as
+  `Value`/`Option<Value>` — the vendor catalog is a genuine
+  arbitrary-JSON boundary) + `parse_command_code_models(&Value) ->
+  Vec<CommandCodeModel>` + `to_value()`. JS truthiness/`||`/`??`
+  semantics preserved on plain JSON; `undefined` own-properties model
+  as `None` (omitted by `to_value`, matching `JSON.stringify`). Wire
+  markers treated as ordinary objects (documented divergence).
+  **440/1223 recorded cases replayed, 0 mismatches** (683 args-side +
+  100 expected-side marker cases skipped), 7 unit tests.
 
 ## 7. Risks / open questions
 

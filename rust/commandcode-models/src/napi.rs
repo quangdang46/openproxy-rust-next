@@ -1,10 +1,11 @@
-//! JS bindings for `open-sse/services/commandcodeModels.js`.
+//! NAPI bindings for `open-sse/services/commandcodeModels.js`, preserved
+//! verbatim from the rust-anything scaffold for the `napi-compat`
+//! transition feature. Regenerate-era code — do not extend; scheduled for
+//! deletion with the feature (see `Cargo.toml`).
 
 use napi_derive::napi;
 
-pub mod js;
-pub mod port;
-pub mod utf16;
+use crate::port;
 
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
     payload
