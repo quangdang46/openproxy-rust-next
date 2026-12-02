@@ -111,16 +111,16 @@ Best next candidates; each is an independent small PR.
 
 | Crate | port.rs | cases | Notes |
 |-------|--------:|------:|-------|
-| `model-markers` | 47 | 12 | `stripModelContextMarker` — string in/out. Trivial. |
+| ~~`model-markers`~~ | done — see §6a | | | |
 | ~~`upstream-headers`~~ | done — see §6a | | | |
 | ~~`sse-utils`~~ | done — see §6a | | | |
-| `responses-stream-helpers` | 98 | 178 | 2 of 4 exports ported; check which stay JS-only. |
-| `cline-auth` | 49 | 24 | Token/header builders — needs a credential type. |
+| ~~`responses-stream-helpers`~~ | done — see §6a | | | |
+| ~~`cline-auth`~~ | done — see §6a | | | |
 | ~~`commandcode-headers`~~ | done — see §6a | | | |
 | ~~`claude-signature`~~ | done — see §6a | | | |
 | ~~`qoder-encoding`~~ | done — see §6a | | | |
 | `sse` | 206 | 51 | `sseChunk`/`chatChunkSse` — first crate needing the shared `Chunk` type; do after deciding §2.3. |
-| `db-migrations` | 17 | 1 | `latestVersion` — trivial but low value; batch with `db-helpers`. |
+| ~~`db-migrations`~~ | done — see §6a | | | |
 | `db-helpers` | 202 | 127 | `parseJson`/`stringifyJson`/`stripNullBytes` — JSON-edge semantics; real API likely thin wrappers over `serde_json` + documented divergences. |
 | `error-utils` | 275 | 521 | `buildErrorBody` — typed `ErrorBody` struct; `Response`/async fns stay JS-only (boundary note). |
 | `client-detector` | 259 | 344 | User-agent → client enum. Nice typed-enum exemplar. |
