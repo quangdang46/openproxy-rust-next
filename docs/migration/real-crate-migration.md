@@ -113,7 +113,7 @@ Best next candidates; each is an independent small PR.
 |-------|--------:|------:|-------|
 | `model-markers` | 47 | 12 | `stripModelContextMarker` — string in/out. Trivial. |
 | ~~`upstream-headers`~~ | done — see §6a | | | |
-| `sse-utils` | 177 | 24 | `fmtThink`, `maskKey` — pure string fns. |
+| ~~`sse-utils`~~ | done — see §6a | | | |
 | `responses-stream-helpers` | 98 | 178 | 2 of 4 exports ported; check which stay JS-only. |
 | `cline-auth` | 49 | 24 | Token/header builders — needs a credential type. |
 | ~~`commandcode-headers`~~ | done — see §6a | | | |
@@ -324,6 +324,13 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   falsy→`""`/truthy-non-string→TypeError JS semantics documented.
   6/24 recorded cases replayed (corpus is mostly TypeError recordings),
   8 unit tests.
+- `sse-utils` — **real**. `ThinkMode` enum (`Disabled`/`Auto`/
+  `Budget(f64)`/`Level(String)`) modeling the `extractThinking`
+  `{mode,budget?,level?}` shape; `fmt_think(Option<&ThinkMode>) ->
+  Option<String>` (`"off"`/`"auto"`/`"{n}k"`/raw budget/level label) and
+  `mask_key(&str) -> String` (`"<first4>...<last4>"` on UTF-16 units,
+  `"***"` under 8). Console-I/O/tag exports stay JS-only. 18/24 recorded
+  cases replayed (6 maskKey TypeError recordings skipped), 5 unit tests.
 
 ## 7. Risks / open questions
 
