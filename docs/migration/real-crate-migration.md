@@ -112,7 +112,7 @@ Best next candidates; each is an independent small PR.
 | Crate | port.rs | cases | Notes |
 |-------|--------:|------:|-------|
 | `model-markers` | 47 | 12 | `stripModelContextMarker` — string in/out. Trivial. |
-| `upstream-headers` | 110 | 25 | Header pair lists → `Vec<(String,String)>` / `HeaderMap`. |
+| ~~`upstream-headers`~~ | done — see §6a | | | |
 | `sse-utils` | 177 | 24 | `fmtThink`, `maskKey` — pure string fns. |
 | `responses-stream-helpers` | 98 | 178 | 2 of 4 exports ported; check which stay JS-only. |
 | `cline-auth` | 49 | 24 | Token/header builders — needs a credential type. |
@@ -302,6 +302,15 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   encoder/`formatSSE` exports stay JS-only (TextEncoder/Date.now/
   formatSSE). Plain-JSON truthiness; wire-marker objects documented as
   divergence. 178/178 recorded cases replayed, 6 unit tests.
+- `upstream-headers` — **real**. `upstream_response_headers(pairs) ->
+  Vec<(String, V)>` generic over `(name, value)` pair types — lowercase
+  match on `retry-after`/`x-should-retry`/`anthropic-ratelimit-*`,
+  `__proto__` dropped, last-wins dedup at first-seen position (JS object
+  semantics). The `forEach`/`$map`/`$set` input dispatch stays in the
+  `napi-compat` scaffold; non-string JS names (TypeError) are
+  unrepresentable in the typed API — documented divergences. 19/25
+  recorded cases replayed (6 JS-throw/marker cases skipped), 7 unit
+  tests.
 
 ## 7. Risks / open questions
 

@@ -1,156 +1,126 @@
-//! JS bindings for `open-sse/utils/upstreamHeaders.js`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! Upstream response-header filtering — `upstreamResponseHeaders`.
+//!
+//! Real-Rust port of 9router `open-sse/utils/upstreamHeaders.js`, migrated
+//! off the rust-anything JS-semantics scaffold. Reference behavior: the
+//! JS wrapper at `js/9router/open-sse/utils/upstreamHeaders.js`.
+//!
+//! The JS module keeps only the upstream headers safe to forward to the
+//! client: `retry-after`, `x-should-retry`, and `anthropic-ratelimit-*`.
+//! Its input dispatch (`typeof headers?.forEach === "function"`, the
+//! array-throws edge, `Headers`/`Map`/`Set` unwrapping) is adapter
+//! mechanics; the domain operation — shared by both JS paths — is
+//! filtering `(name, value)` pairs, which is what
+//! [`upstream_response_headers`] ports.
+//!
+//! Semantics, in order, per pair:
+//! 1. `name.toLowerCase()` — JS throws `TypeError` on non-string names;
+//!    the typed API takes `AsRef<str>` so that case is unrepresentable
+//!    (see divergences).
+//! 2. Keep the pair iff the lowered name is `retry-after`,
+//!    `x-should-retry`, or starts with `anthropic-ratelimit-`, and is
+//!    not `__proto__` (an assignment to `out["__proto__"]` would be a
+//!    silent no-op on the JS object accumulator — the key is dropped for
+//!    every value shape).
+//! 3. Duplicate lowered names collapse last-wins **at the first-seen
+//!    position**, exactly like re-assigning a property on the JS `{}`
+//!    accumulator.
+//!
+//! Recorded-case verification: `tests/recorded.rs` replays the
+//! rust-anything `cases.jsonl` corpus (25 cases) through the typed API.
+//!
+//! Documented divergences (`INTENTIONAL_CHANGE` candidates — see
+//! docs/migration/real-crate-migration.md):
+//! - **String-only names.** JS `name.toLowerCase()` throws a `TypeError`
+//!   for non-string names (e.g. `Array#forEach` yields a numeric index,
+//!   `Map`/`Set` markers can hold non-string keys). `AsRef<str>` makes
+//!   that unrepresentable; callers with untrusted names must stringify
+//!   or reject upstream.
+//! - **`forEach` dispatch stays JS-side.** Plain objects, arrays,
+//!   primitives and the `$map`/`$set` wire markers never reach the typed
+//!   API — the `napi-compat` scaffold (`port.rs`) keeps that behavior
+//!   for `index.cjs`. Real callers hand over already-flattened pairs,
+//!   matching what the JS wrapper computes for real `Headers` input.
+//! - **Unicode case folding.** Rust `str::to_lowercase` and JS
+//!   `String.prototype.toLowerCase` both implement Unicode default
+//!   case conversion; they can differ on a handful of exotic code
+//!   points, irrelevant for HTTP header names (ASCII in practice).
+//! - **Result shape.** JS returns a plain object (JSON object); the
+//!   typed API returns `Vec<(String, V)>` in first-seen order with
+//!   last-wins dedup — lossless for consumers that iterate or convert.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,utf16,wire,port}.rs` + `src/napi.rs` are the rust-anything
+//! port-format scaffold, compiled only under the non-default `napi-compat`
+//! feature so `index.cjs` / `js/9router/open-sse/utils/upstreamHeaders.js`
+//! keep working during the JS→Rust transition. The scaffold is slated for
+//! deletion — see the feature comment in `Cargo.toml`.
 
-use napi_derive::napi;
+// The real API above is `unsafe`-free and generic — no `serde_json` in
+// the default build. The `napi-compat` transition module (src/napi.rs)
+// retains the scaffold's `unsafe` buffer access, so the crate cannot
+// carry `#![forbid(unsafe_code)]` until that feature is deleted.
 
-pub mod js;
-pub mod port;
-pub mod wire;
+use std::collections::HashMap;
 
-#[allow(unused_imports)]
-use serde_json::Value;
-pub mod utf16;
+/// Forwarded header names, verbatim from the JS original.
+pub const FORWARDED_HEADER_NAMES: [&str; 2] = ["retry-after", "x-should-retry"];
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+/// Forwarded header-name prefix (`anthropic-ratelimit-*`).
+pub const FORWARDED_HEADER_PREFIX: &str = "anthropic-ratelimit-";
+
+/// Whether a lowercased header name is forwarded to the client.
+fn is_forwarded(lowered: &str) -> bool {
+    FORWARDED_HEADER_NAMES.contains(&lowered) || lowered.starts_with(FORWARDED_HEADER_PREFIX)
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
+/// Filter upstream response header pairs down to the forwardable set.
+///
+/// Port of the pair-filtering core shared by `upstreamResponseHeaders`
+/// and its adapter `upstreamResponseHeadersPairs`
+/// (`open-sse/utils/upstreamHeaders.js`). Accepts any iterator of
+/// `(name, value)` pairs — `Headers::for_each`-style callbacks,
+/// `Vec<(String, String)>`, `&[(&str, &Value)]`, etc. Names are
+/// lowercased with Unicode case folding before matching; values are
+/// carried through untouched (the JS original never inspects them).
+///
+/// Returns the kept pairs in first-seen order; a repeated lowered name
+/// overwrites the earlier value in place (JS object last-wins).
+pub fn upstream_response_headers<P, S, V>(pairs: P) -> Vec<(String, V)>
+where
+    P: IntoIterator<Item = (S, V)>,
+    S: AsRef<str>,
+{
+    let mut out: Vec<(String, V)> = Vec::new();
+    let mut index: HashMap<String, usize> = HashMap::new();
+    for (name, value) in pairs {
+        let key = name.as_ref().to_lowercase();
+        // `__proto__` assignments are silent no-ops on the JS object
+        // accumulator; the JS source drops the key explicitly. (It can
+        // never match the forwarded set anyway — kept for parity.)
+        if key == "__proto__" || !is_forwarded(&key) {
+            continue;
+        }
+        match index.get(&key) {
+            Some(&i) => out[i].1 = value,
+            None => {
+                index.insert(key.clone(), out.len());
+                out.push((key, value));
+            }
+        }
     }
+    out
 }
 
-/// `upstreamResponseHeaders`.
-#[napi(js_name = "upstreamResponseHeaders")]
-pub fn upstream_response_headers(headers: String) -> napi::Result<String> {
-    run(move || {
-        let headers = crate::js::from_json(&headers)?;
-        let out = port::upstream_response_headers(headers)?;
-        crate::js::to_json(&out)
-    })
-}
+// ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
 
-/// `upstreamResponseHeadersPairs` (adapter-only; not a JS export).
-#[napi(js_name = "upstreamResponseHeadersPairs")]
-pub fn upstream_response_headers_pairs(pairs: String) -> napi::Result<String> {
-    run(move || {
-        let pairs = crate::js::from_json(&pairs)?;
-        let out = port::upstream_response_headers_pairs(&pairs)?;
-        crate::js::to_json(&out)
-    })
-}
-
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-}
-
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| *w.borrow_mut() = Some((input, output, len)));
-}
-
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
-
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
-                }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
-            }
-            Ok(()) => {}
-        }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
-        }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
-}
-
-static S_UPSTREAM_RESPONSE_HEADERS_0: wire::Schema = wire::Schema::Dyn;
-static S_UPSTREAM_RESPONSE_HEADERS_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `upstreamResponseHeaders` over the binary wire.
-#[napi(js_name = "upstreamResponseHeadersWire")]
-pub fn upstream_response_headers_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let headers: serde_json::Value = wire::read_value(r, &S_UPSTREAM_RESPONSE_HEADERS_0)?;
-        let out = &port::upstream_response_headers(headers)?;
-        wire::write_value(w, out, &S_UPSTREAM_RESPONSE_HEADERS_OUT)?;
-        Ok(())
-    })
-}
+#[cfg(feature = "napi-compat")]
+pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
+#[cfg(feature = "napi-compat")]
+pub mod port;
+#[cfg(feature = "napi-compat")]
+pub mod utf16;
+#[cfg(feature = "napi-compat")]
+pub(crate) mod wire;
