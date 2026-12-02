@@ -1,174 +1,263 @@
-//! JS bindings for `open-sse/utils/geminiCookies.js`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! Gemini cookie normalization — `normalizeGeminiCookieInput` /
+//! `normalizeGeminiValidationCookie`.
+//!
+//! Real-Rust port of `open-sse/utils/geminiCookies.js`, migrated off the
+//! rust-anything JS-semantics scaffold. Reference behavior: the JS
+//! wrapper at `js/9router/open-sse/utils/geminiCookies.js` (which
+//! delegates both exports here).
+//!
+//! Semantics, mirroring the recorded JS original:
+//! - `raw` is `raw.trim()`ed first — JS `trim` whitespace set (incl.
+//!   U+FEFF, excl. U+0085). Empty → `""` / `None`.
+//! - If the trimmed text parses as a JSON **object** (it must start
+//!   with `{`; a parse failure yields no pairs), its `cookies` member
+//!   (when truthy and an object) — else the object itself — is walked
+//!   with `Object.entries` ordering: canonical array-index keys
+//!   ascending, then remaining keys in insertion order. String values
+//!   with non-blank trimmed content become `name=value` pairs joined
+//!   by `"; "` (value trimmed, name verbatim). A non-empty join wins.
+//! - Otherwise text containing `=` is returned verbatim; bare tokens
+//!   become `{cookieName}={token}` with `cookieName` defaulting to
+//!   `__Secure-1PSID`.
+//! - `normalize_gemini_validation_cookie` additionally strips a pasted
+//!   `Cookie:` header prefix (ASCII case-insensitive + JS `\s*`), then
+//!   requires a `__Secure-1PSID=` pair (case-insensitive) with a
+//!   non-blank value — else `None` (JS `null`).
+//!
+//! Recorded-case verification: `tests/recorded.rs` replays the
+//! rust-anything `cases.jsonl` corpus (275 cases) through the typed
+//! API; `tests/unit.rs` covers the domain semantics.
+//!
+//! Documented divergences (`INTENTIONAL_CHANGE` candidates — see
+//! docs/migration/real-crate-migration.md):
+//! - **`&str` input.** JS `raw.trim()` throws `TypeError` for
+//!   non-strings (numbers, booleans, `null`/`undefined`, plain objects,
+//!   arrays) — 219 of the 275 recorded cases are exactly those throws.
+//!   The typed API cannot express them; the harness skips and counts
+//!   them. Lone-surrogate strings are likewise unrepresentable in Rust
+//!   `String`.
+//! - **`cookieName` coercion.** JS interpolates `${cookieName}` — a
+//!   non-string truthy value stringifies (`null` → `"null"`); the typed
+//!   `Option<&str>` covers string/`undefined` only.
+//! - **Wire-marker objects** inside JSON text cannot occur (the text is
+//!   parsed by `serde_json`); marker args are skipped in replay.
+//! - **`undefined` cookieName** maps to `None` → default name, matching
+//!   the JS default parameter.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,utf16,wire,port}.rs` + `src/napi.rs` are the rust-anything
+//! port-format scaffold, compiled only under the non-default
+//! `napi-compat` feature so `index.cjs` /
+//! `js/9router/open-sse/utils/geminiCookies.js` keep working during the
+//! JS→Rust transition. The scaffold is slated for deletion — see the
+//! feature comment in `Cargo.toml`.
 
-use napi_derive::napi;
+// The real API above is `unsafe`-free and uses no JS-semantics helpers.
+// The `napi-compat` transition module (src/napi.rs) retains the
+// scaffold's `unsafe` buffer access, so the crate cannot carry
+// `#![forbid(unsafe_code)]` until that feature is deleted.
 
-pub mod js;
-pub mod port;
-pub mod wire;
-
-#[allow(unused_imports)]
 use serde_json::Value;
-pub mod utf16;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+/// Default cookie name — `__Secure-1PSID`.
+pub const DEFAULT_COOKIE_NAME: &str = "__Secure-1PSID";
+
+/// JS `String.prototype.trim` — WhiteSpace + LineTerminator. Unlike
+/// Rust's `char::is_whitespace`, JS trims U+FEFF and does NOT trim
+/// U+0085.
+fn is_js_trim(c: char) -> bool {
+    matches!(
+        c,
+        '\u{0009}' | '\u{000B}' | '\u{000C}' | ' ' | '\u{00A0}' | '\u{1680}' | '\u{2000}'
+            ..='\u{200A}'
+                | '\u{2028}'
+                | '\u{2029}'
+                | '\u{202F}'
+                | '\u{205F}'
+                | '\u{3000}'
+                | '\u{FEFF}'
+    ) || c.is_whitespace() && !matches!(c, '\u{0085}')
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
+fn js_trim(s: &str) -> &str {
+    s.trim_matches(is_js_trim)
+}
+
+/// JS truthiness on plain JSON.
+fn truthy(v: &Value) -> bool {
+    match v {
+        Value::Null => false,
+        Value::Bool(b) => *b,
+        Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0 && !f.is_nan()),
+        Value::String(s) => !s.is_empty(),
+        Value::Array(_) | Value::Object(_) => true,
     }
 }
 
-/// `normalizeGeminiCookieInput`.
-#[napi(js_name = "normalizeGeminiCookieInput")]
-pub fn normalize_gemini_cookie_input(
-    raw: String,
-    cookie_name: Option<String>,
-) -> napi::Result<String> {
-    run(move || {
-        let raw = crate::js::from_json(&raw)?;
-        let out = port::normalize_gemini_cookie_input(raw, cookie_name)?;
-        crate::js::to_json(&out)
-    })
+/// Canonical array-index key: `"0".."4294967294"`, no leading zeros.
+fn is_array_index(k: &str) -> bool {
+    if k.is_empty() || k.len() > 10 {
+        return false;
+    }
+    if k.len() > 1 && k.starts_with('0') {
+        return false;
+    }
+    if !k.bytes().all(|b| b.is_ascii_digit()) {
+        return false;
+    }
+    k.parse::<u64>().is_ok_and(|n| n < 4_294_967_295)
 }
 
-/// `normalizeGeminiValidationCookie`.
-#[napi(js_name = "normalizeGeminiValidationCookie")]
-pub fn normalize_gemini_validation_cookie(raw: String) -> napi::Result<String> {
-    run(move || {
-        let raw = crate::js::from_json(&raw)?;
-        let out = port::normalize_gemini_validation_cookie(raw)?;
-        crate::js::to_json(&out)
-    })
-}
-
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-}
-
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| *w.borrow_mut() = Some((input, output, len)));
-}
-
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
-
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
+/// `Object.entries(v)` ordering for plain JSON: strings yield
+/// per-UTF-16-unit indexed entries; arrays yield index entries; objects
+/// yield canonical index keys ascending, then the rest in insertion
+/// order. Returns `(key, string-value)` pairs — non-string leaf values
+/// are filtered by the caller like JS `typeof value === "string"`.
+fn object_entries(v: &Value) -> Vec<(String, Value)> {
+    match v {
+        Value::String(s) => s
+            .encode_utf16()
+            .enumerate()
+            .map(|(i, u)| {
+                (
+                    i.to_string(),
+                    Value::String(String::from_utf16_lossy(&[u])),
+                )
+            })
+            .collect(),
+        Value::Array(items) => items
+            .iter()
+            .enumerate()
+            .map(|(i, x)| (i.to_string(), x.clone()))
+            .collect(),
+        Value::Object(o) => {
+            let mut indexed: Vec<(u64, String, Value)> = Vec::new();
+            let mut rest: Vec<(String, Value)> = Vec::new();
+            for (k, val) in o {
+                if is_array_index(k) {
+                    indexed.push((k.parse::<u64>().unwrap_or(0), k.clone(), val.clone()));
+                } else {
+                    rest.push((k.clone(), val.clone()));
                 }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
             }
-            Ok(()) => {}
+            indexed.sort_by_key(|(n, _, _)| *n);
+            indexed
+                .into_iter()
+                .map(|(_, k, v)| (k, v))
+                .chain(rest)
+                .collect()
         }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
+        _ => Vec::new(),
+    }
+}
+
+/// `cookiePairsFromJson` — `Some(joined)` when `raw` starts with `{`
+/// (empty string on parse failure / no pairs), `None` otherwise.
+fn cookie_pairs_from_json(raw: &str) -> Option<String> {
+    if !raw.starts_with('{') {
+        return None;
+    }
+    let parsed: Value = serde_json::from_str(raw).unwrap_or(Value::Null);
+    let Value::Object(root) = &parsed else {
+        return Some(String::new());
+    };
+    // `parsed.cookies && typeof === "object" && !Array.isArray` → use
+    // it, else the parsed object itself.
+    let cookies = match root.get("cookies") {
+        Some(c) if truthy(c) && matches!(c, Value::Object(_)) => c.clone(),
+        _ => parsed.clone(),
+    };
+    let mut pairs = Vec::new();
+    for (name, value) in object_entries(&cookies) {
+        let s = match &value {
+            Value::String(s) => s.clone(),
+            _ => continue,
+        };
+        if js_trim(&s).is_empty() {
+            continue;
         }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
+        pairs.push(format!("{}={}", name, js_trim(&s)));
+    }
+    Some(pairs.join("; "))
 }
 
-static S_NORMALIZE_GEMINI_COOKIE_INPUT_0: wire::Schema = wire::Schema::Dyn;
-static S_NORMALIZE_GEMINI_COOKIE_INPUT_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `normalizeGeminiCookieInput` over the binary wire.
-#[napi(js_name = "normalizeGeminiCookieInputWire")]
-pub fn normalize_gemini_cookie_input_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let raw: serde_json::Value = wire::read_value(r, &S_NORMALIZE_GEMINI_COOKIE_INPUT_0)?;
-        let cookie_name: Option<String> = r.opt_js(|r| r.string16())?;
-        let out = &port::normalize_gemini_cookie_input(raw, cookie_name)?;
-        wire::write_value(w, out, &S_NORMALIZE_GEMINI_COOKIE_INPUT_OUT)?;
-        Ok(())
-    })
+/// Shared normalize core — `raw` already a `&str`; `cookie_name` is
+/// `None` for JS `undefined` (default parameter).
+fn normalize(raw: &str, cookie_name: Option<&str>) -> String {
+    let trimmed = js_trim(raw);
+    if trimmed.is_empty() {
+        return String::new();
+    }
+    if let Some(joined) = cookie_pairs_from_json(trimmed)
+        && !joined.is_empty()
+    {
+        return joined;
+    }
+    if trimmed.contains('=') {
+        return trimmed.to_string();
+    }
+    let name = cookie_name.unwrap_or(DEFAULT_COOKIE_NAME);
+    format!("{name}={trimmed}")
 }
 
-static S_NORMALIZE_GEMINI_VALIDATION_COOKIE_0: wire::Schema = wire::Schema::Dyn;
-static S_NORMALIZE_GEMINI_VALIDATION_COOKIE_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `normalizeGeminiValidationCookie` over the binary wire.
-#[napi(js_name = "normalizeGeminiValidationCookieWire")]
-pub fn normalize_gemini_validation_cookie_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let raw: serde_json::Value = wire::read_value(r, &S_NORMALIZE_GEMINI_VALIDATION_COOKIE_0)?;
-        let out = &port::normalize_gemini_validation_cookie(raw)?;
-        wire::write_value(w, out, &S_NORMALIZE_GEMINI_VALIDATION_COOKIE_OUT)?;
-        Ok(())
-    })
+/// Normalize a pasted Gemini cookie header, bare PSID, or
+/// browser-export JSON into `name=value; …` cookie pairs.
+///
+/// Port of `normalizeGeminiCookieInput`
+/// (`open-sse/utils/geminiCookies.js`). Returns `""` for empty input.
+pub fn normalize_gemini_cookie_input(raw: &str, cookie_name: Option<&str>) -> String {
+    normalize(raw, cookie_name)
 }
+
+/// `/^cookie:\s*/i` — ASCII case-insensitive prefix, then JS `\s*`
+/// whitespace (the JS trim set).
+fn strip_cookie_prefix(s: &str) -> &str {
+    const PREFIX: &str = "cookie:";
+    if s.get(..PREFIX.len())
+        .is_some_and(|p| p.eq_ignore_ascii_case(PREFIX))
+    {
+        s[PREFIX.len()..].trim_start_matches(is_js_trim)
+    } else {
+        s
+    }
+}
+
+/// Normalize a pasted Gemini credential for the connection test and
+/// require a non-empty `__Secure-1PSID` cookie.
+///
+/// Port of `normalizeGeminiValidationCookie`
+/// (`open-sse/utils/geminiCookies.js`). `None` models JS `null` (no
+/// usable PSID found).
+pub fn normalize_gemini_validation_cookie(raw: &str) -> Option<String> {
+    let trimmed = js_trim(raw);
+    let stripped = strip_cookie_prefix(trimmed);
+    let cookie = normalize(stripped, None);
+    if cookie.is_empty() {
+        return None;
+    }
+    // Find the `__Secure-1PSID=` pair (case-insensitive) with a
+    // non-blank value.
+    let psid = cookie
+        .split(';')
+        .map(js_trim)
+        .find(|p| p.to_lowercase().starts_with("__secure-1psid="))?;
+    let eq = psid.find('=').unwrap_or(0);
+    if js_trim(&psid[eq + 1..]).is_empty() {
+        return None;
+    }
+    Some(cookie)
+}
+
+// ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
+
+#[cfg(feature = "napi-compat")]
+pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
+#[cfg(feature = "napi-compat")]
+pub mod port;
+#[cfg(feature = "napi-compat")]
+pub mod utf16;
+#[cfg(feature = "napi-compat")]
+pub(crate) mod wire;
