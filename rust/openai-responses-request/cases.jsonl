@@ -1,0 +1,493 @@
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],{},{"a":{"b":"c"}},{"a":"b"}],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,0,null,0],"ok":0}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":{"b":"c"}},0,["a",1],{"a":"b"}],"ok":0}
+{"fn":"openaiResponsesToOpenAIRequest","args":["x",[],{},0],"ok":[]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,{"a":{"b":"c"}},{"a":"b"},"x"],"ok":{"a":{"b":"c"}}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,[],["a",1],["a",1]],"ok":[]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,{"a":{"b":"c"}},[],{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{},["a",1],null,true],"ok":["a",1]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,true,{"a":"b"},["a",1]],"ok":true}
+{"fn":"openaiResponsesToOpenAIRequest","args":[true,{},null,true],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{},[],null,{"a":"b"}],"ok":[]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,{},{"a":{"b":"c"}},[]],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["x",[],{"a":"b"},null],"ok":[]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[[],null,null,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[true,{},0,{"a":"b"}],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,"x",{},"x"],"ok":"x"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[[],{"a":"b"},true,0],"ok":{"a":"b"}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{},null,"x",0],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":"b"},true,["a",1],0],"ok":true}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,{},0,[]],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,{"a":"b"},"x","x"],"ok":{"a":"b"}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,["a",1],{"a":"b"},{"a":"b"}],"ok":["a",1]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,null,true,{"a":"b"}],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,{},true,{"a":{"b":"c"}}],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,null,{},null],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[true,{},true,0],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,true,true,null],"ok":true}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":{"b":"c"}},{"a":"b"},null,{}],"ok":{"a":"b"}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,{"a":{"b":"c"}},0,["a",1]],"ok":{"a":{"b":"c"}}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[true,true,["a",1],{"a":"b"}],"ok":true}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{},0,[],[]],"ok":0}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,0,["a",1],{}],"ok":0}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,{},["a",1],true],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,null,"x",{}],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[true,null,{},{}],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[[],null,{"a":"b"},0],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,"x",{"a":{"b":"c"}},null],"ok":"x"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,{"a":{"b":"c"}},null,["a",1]],"ok":{"a":{"b":"c"}}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,{"a":{"b":"c"}},[],{"a":"b"}],"ok":{"a":{"b":"c"}}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[[],[],{},"x"],"ok":[]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[true,true,[],["a",1]],"ok":true}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,{"a":"b"},{"a":{"b":"c"}},0],"ok":{"a":"b"}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[[],null,[],{"a":"b"}],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],"x",null,[]],"ok":"x"}
+{"fn":"openaiResponsesToOpenAIRequest","args":["x",{"a":{"b":"c"}},["a",1],null],"ok":{"a":{"b":"c"}}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],["a",1],true,{}],"ok":["a",1]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,{"a":{"b":"c"}},["a",1],true],"ok":{"a":{"b":"c"}}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["x",{},[],{"a":"b"}],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":{"b":"c"}},true,["a",1],"x"],"ok":true}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,0,0,{"a":"b"}],"ok":0}
+{"fn":"openaiResponsesToOpenAIRequest","args":[[],true,"x",{"a":{"b":"c"}}],"ok":true}
+{"fn":"openaiResponsesToOpenAIRequest","args":[true,true,{"a":{"b":"c"}},{"a":"b"}],"ok":true}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,{"a":"b"},null,true],"ok":{"a":"b"}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,{"a":"b"},{"a":{"b":"c"}},{"a":"b"}],"ok":{"a":"b"}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,"x","x",true],"ok":"x"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[[],{},{"a":{"b":"c"}},[]],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[true,null,{"a":"b"},"x"],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[true,{"a":{"b":"c"}},{"a":{"b":"c"}},{}],"ok":{"a":{"b":"c"}}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":"b"},{"a":{"b":"c"}},{"a":"b"},null],"ok":{"a":{"b":"c"}}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[true,0,null,{}],"ok":0}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":"b"},{},0,{"a":{"b":"c"}}],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{},0,null,[]],"ok":0}
+{"fn":"openaiResponsesToOpenAIRequest","args":["x",0,["a",1],{"a":"b"}],"ok":0}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],[],{},"x"],"ok":[]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,true,0,[]],"ok":true}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,{"a":{"b":"c"}},{"a":{"b":"c"}},0],"ok":{"a":{"b":"c"}}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":{"b":"c"}},true,[],"x"],"ok":true}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":{"b":"c"}},{"a":"b"},"x","x"],"ok":{"a":"b"}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],{},["a",1],[]],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{},{"a":{"b":"c"}},[],true],"ok":{"a":{"b":"c"}}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,[],{"a":{"b":"c"}},"x"],"ok":[]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[true,[],{"a":{"b":"c"}},"x"],"ok":[]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[true,null,0,"x"],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],0,{"a":{"b":"c"}},0],"ok":0}
+{"fn":"openaiResponsesToOpenAIRequest","args":[true,{},{},{}],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[true,true,{},{"a":{"b":"c"}}],"ok":true}
+{"fn":"openaiResponsesToOpenAIRequest","args":[[],true,0,{}],"ok":true}
+{"fn":"openaiResponsesToOpenAIRequest","args":[true,["a",1],{"a":{"b":"c"}},[]],"ok":["a",1]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],{"a":{"b":"c"}},{"a":{"b":"c"}},true],"ok":{"a":{"b":"c"}}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],"x",0,[]],"ok":"x"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[[],{},[],true],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["x",null,true,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,true,true,"x"],"ok":true}
+{"fn":"openaiResponsesToOpenAIRequest","args":[true,true,{"a":{"b":"c"}},["a",1]],"ok":true}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,"x",0,["a",1]],"ok":"x"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":{"b":"c"}},null,{},true],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":["x",[],{},{"a":"b"}],"ok":[]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":{"b":"c"}},["a",1],0,{"a":{"b":"c"}}],"ok":["a",1]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":{"b":"c"}},{},null,0],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,{"a":{"b":"c"}},{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{},null,"x",["a",1]],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":["x",0,{"a":"b"},"x"],"ok":0}
+{"fn":"openaiResponsesToOpenAIRequest","args":[true,{},{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,0,[],{"a":{"b":"c"}}],"ok":0}
+{"fn":"openaiResponsesToOpenAIRequest","args":[true,{"a":{"b":"c"}},null,{"a":"b"}],"ok":{"a":{"b":"c"}}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],null,{"a":"b"},null],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":["x","x",{"a":"b"},["a",1]],"ok":"x"}
+{"fn":"openaiResponsesToOpenAIRequest","args":["x",[],["a",1],null],"ok":[]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],[],{"a":{"b":"c"}},null],"ok":[]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,[],["a",1],{}],"ok":[]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[[],"x",["a",1],0],"ok":"x"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,["a",1],null,["a",1]],"ok":["a",1]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],true,{},true],"ok":true}
+{"fn":"openaiResponsesToOpenAIRequest","args":[[],[],0,[]],"ok":[]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],true,{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":true}
+{"fn":"openaiResponsesToOpenAIRequest","args":["x",{"a":"b"},{"a":{"b":"c"}},[]],"ok":{"a":"b"}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["x",0,{},0],"ok":0}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{},[],[],{"a":{"b":"c"}}],"ok":[]}
+{"fn":"openaiResponsesToOpenAIRequest","args":["x",null,true,[]],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":"b"},["a",1],"x",[]],"ok":["a",1]}
+{"fn":"openaiResponsesToOpenAIRequest","args":["x",["a",1],{},true],"ok":["a",1]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[true,["a",1],[],null],"ok":["a",1]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,[],0,true],"ok":[]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],["a",1],null,{"a":{"b":"c"}}],"ok":["a",1]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{},["a",1],{"a":{"b":"c"}},null],"ok":["a",1]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":"b"},null,0,[]],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{},{"a":{"b":"c"}},true,{"a":"b"}],"ok":{"a":{"b":"c"}}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{},["a",1],[],["a",1]],"ok":["a",1]}
+{"fn":"openaiResponsesToOpenAIRequest","args":["x",true,true,{"a":{"b":"c"}}],"ok":true}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,{"a":{"b":"c"}},null,{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,0,0,"x"],"ok":0}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,null,["a",1],["a",1]],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":"b"},null,[],0],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":{"b":"c"}},{"a":"b"},"x",{}],"ok":{"a":"b"}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{},true,"x",null],"ok":true}
+{"fn":"openaiResponsesToOpenAIRequest","args":[true,{},{},0],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[[],{"a":{"b":"c"}},[],true],"ok":{"a":{"b":"c"}}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,{},{"a":"b"},{"a":"b"}],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":"b"},[],{"a":{"b":"c"}},["a",1]],"ok":[]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":{"b":"c"}},["a",1],{"a":{"b":"c"}},[]],"ok":["a",1]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[true,true,true,{"a":"b"}],"ok":true}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,true,true,[]],"ok":true}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,"x",{},true],"ok":"x"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,{},{"a":{"b":"c"}},["a",1]],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},{},{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["x","x",{"a":"b"},0],"ok":"x"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[true,"x",{"a":"b"},true],"ok":"x"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[true,0,[],{"a":{"b":"c"}}],"ok":0}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,["a",1],true,["a",1]],"ok":["a",1]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":{"b":"c"}},[],[],{"a":{"b":"c"}}],"ok":[]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[[],["a",1],0,[]],"ok":["a",1]}
+{"fn":"openaiResponsesToOpenAIRequest","args":["x",null,["a",1],"x"],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{},true,null,"x"],"ok":true}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,{"a":{"b":"c"}},{},{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["x","x",["a",1],{"a":{"b":"c"}}],"ok":"x"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":"b"},{"a":"b"},["a",1],{}],"ok":{"a":"b"}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,["a",1],["a",1],null],"ok":["a",1]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":"b"},0,{"a":"b"},0],"ok":0}
+{"fn":"openaiResponsesToOpenAIRequest","args":[true,{},[],true],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{},null,null,null],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,"x",null,{"a":{"b":"c"}}],"ok":"x"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":{"b":"c"}},["a",1],{"a":"b"},{"a":{"b":"c"}}],"ok":["a",1]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[[],0,{"a":{"b":"c"}},{"a":"b"}],"ok":0}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{},0,["a",1],0],"ok":0}
+{"fn":"openaiResponsesToOpenAIRequest","args":[[],"x",{"a":"b"},null],"ok":"x"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,"x",[],{"a":"b"}],"ok":"x"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[[],["a",1],true,"x"],"ok":["a",1]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],{"a":{"b":"c"}},"x",{}],"ok":{"a":{"b":"c"}}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":{"b":"c"}},0,"x",{"a":{"b":"c"}}],"ok":0}
+{"fn":"openaiResponsesToOpenAIRequest","args":[[],null,"x",[]],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,true,{},"x"],"ok":true}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],0,null,0],"ok":0}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":{"b":"c"}},null,true,[]],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{},{"a":"b"},["a",1],null],"ok":{"a":"b"}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["x",{},{"a":{"b":"c"}},true],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["x",true,null,["a",1]],"ok":true}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":"b"},[],{},true],"ok":[]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],0,[],[]],"ok":0}
+{"fn":"openaiResponsesToOpenAIRequest","args":[[],{"a":{"b":"c"}},{"a":{"b":"c"}},true],"ok":{"a":{"b":"c"}}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":"b"},["a",1],"x",{"a":{"b":"c"}}],"ok":["a",1]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{},["a",1],null,0],"ok":["a",1]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[[],true,null,["a",1]],"ok":true}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,["a",1],{"a":"b"},{"a":{"b":"c"}}],"ok":["a",1]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],null,true,0],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,{},["a",1],{"a":"b"}],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],null,{"a":"b"},["a",1]],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,{},0,"x"],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],{},null,{"a":{"b":"c"}}],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[[],true,{"a":"b"},"x"],"ok":true}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,["a",1],["a",1],["a",1]],"ok":["a",1]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":{"b":"c"}},[],"x",true],"ok":[]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,[],0,null],"ok":[]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[true,{},0,["a",1]],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[0,null,["a",1],0],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,["a",1],{"a":"b"},{}],"ok":["a",1]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{},0,"x","x"],"ok":0}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{},{"a":"b"},"x",{"a":{"b":"c"}}],"ok":{"a":"b"}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":"b"},[],true,["a",1]],"ok":[]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,[],0,true],"ok":[]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[true,{"a":{"b":"c"}},null,["a",1]],"ok":{"a":{"b":"c"}}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[[],0,[],[]],"ok":0}
+{"fn":"openaiResponsesToOpenAIRequest","args":[true,{},[],null],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],{},"x",true],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[[],{},0,["a",1]],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],{},{"a":"b"},"x"],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,["a",1],"x",{"a":"b"}],"ok":["a",1]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],{"a":{"b":"c"}},"x",[]],"ok":{"a":{"b":"c"}}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":"b"},{"a":{"b":"c"}},null,{"a":"b"}],"ok":{"a":{"b":"c"}}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,["a",1],0,"x"],"ok":["a",1]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"a":{"b":"c"}},0,"x","x"],"ok":0}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{},{"a":{"b":"c"}},{"a":"b"}],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{},{"a":{"b":"c"}},{"a":"b"}],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[[3,1,2],{},{"a":{"b":"c"}},{"a":"b"}],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{},{},{"a":{"b":"c"}},{"a":"b"}],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":{"b":"c"}},{"a":"b"}],"ok":{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":{"b":"c"}},{"a":"b"}],"ok":{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],[3,1,2],{"a":{"b":"c"}},{"a":"b"}],"ok":[3,1,2]}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],{},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":"b"}],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],{},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":"b"}],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],{},[3,1,2],{"a":"b"}],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],{},{},{"a":"b"}],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],{},{"a":{"b":"c"}},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],{},{"a":{"b":"c"}},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],{},{"a":{"b":"c"}},[3,1,2]],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[["a",1],{},{"a":{"b":"c"}},{}],"ok":{}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},{},{"a":{"b":"c"}},{}],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[true,{"a":"b"},{},true],"ok":{"model":true,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[0,true,{"a":{"b":"c"}},null],"ok":{"model":0,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[[],["a",1],{},[]],"ok":{"model":[],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[["a",1],["a",1],["a",1],["a",1]],"ok":{"model":["a",1],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},"x",true,true],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[[],[],{"a":"b"},["a",1]],"ok":{"model":[],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{},0,[],0],"ok":{"model":{},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[null,null,{"a":{"b":"c"}},0],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},["a",1],{},{"a":{"b":"c"}}],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{},["a",1],{},["a",1]],"ok":{"model":{},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[null,{},"x",[]],"ok":{"model":null,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[true,"x",true,{"a":"b"}],"ok":{"model":true,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["x",null,{"a":"b"},"x"],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiToOpenAIResponsesRequest","args":[["a",1],{},{},["a",1]],"ok":{"model":["a",1],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},true,"x",{}],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["x",[],{"a":{"b":"c"}},{}],"ok":{"model":"x","input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[["a",1],{"a":{"b":"c"}},{},["a",1]],"ok":{"model":["a",1],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":"b"},["a",1],{},{"a":{"b":"c"}}],"ok":{"model":{"a":"b"},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["x",true,null,{"a":{"b":"c"}}],"ok":{"model":"x","input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":"b"},"x",["a",1],{}],"ok":{"model":{"a":"b"},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[[],["a",1],{"a":{"b":"c"}},["a",1]],"ok":{"model":[],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["x","x",{"a":{"b":"c"}},["a",1]],"ok":{"model":"x","input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":"b"},[],null,[]],"ok":{"model":{"a":"b"},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[0,["a",1],"x",{}],"ok":{"model":0,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[[],0,{},{}],"ok":{"model":[],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},{},{},true],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{},"x",{},{"a":"b"}],"ok":{"model":{},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[["a",1],"x",null,{"a":{"b":"c"}}],"ok":{"model":["a",1],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{},null,true,{"a":"b"}],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiToOpenAIResponsesRequest","args":[0,[],null,true],"ok":{"model":0,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},["a",1],"x",0],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[null,true,"x",{}],"ok":{"model":null,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[[],true,[],{"a":"b"}],"ok":{"model":[],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},0,true,"x"],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[0,0,[],0],"ok":{"model":0,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},{"a":"b"},0,["a",1]],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["x",true,0,{"a":{"b":"c"}}],"ok":{"model":"x","input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[null,{},"x",0],"ok":{"model":null,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[true,true,{"a":"b"},{"a":"b"}],"ok":{"model":true,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[0,true,[],[]],"ok":{"model":0,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["x",true,{"a":"b"},{"a":"b"}],"ok":{"model":"x","input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[["a",1],[],null,"x"],"ok":{"model":["a",1],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[[],{},{"a":"b"},{"a":{"b":"c"}}],"ok":{"model":[],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":"b"},0,null,0],"ok":{"model":{"a":"b"},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[0,{"a":{"b":"c"}},0,null],"ok":{"model":0,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[0,0,["a",1],["a",1]],"ok":{"model":0,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[[],0,["a",1],0],"ok":{"model":[],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[["a",1],"x","x",{"a":{"b":"c"}}],"ok":{"model":["a",1],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[null,["a",1],0,["a",1]],"ok":{"model":null,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[["a",1],{},true,{}],"ok":{"model":["a",1],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[0,{},{"a":{"b":"c"}},0],"ok":{"model":0,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{},["a",1],["a",1],{"a":"b"}],"ok":{"model":{},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[[],{},["a",1],true],"ok":{"model":[],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":"b"},"x",["a",1],{"a":"b"}],"ok":{"model":{"a":"b"},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{},"x","x",true],"ok":{"model":{},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{},"x",0,{"a":{"b":"c"}}],"ok":{"model":{},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{},{"a":{"b":"c"}},{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"model":{},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[null,{"a":{"b":"c"}},[],"x"],"ok":{"model":null,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[["a",1],null,null,null],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},0,null,null],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[0,["a",1],{"a":{"b":"c"}},null],"ok":{"model":0,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[0,0,["a",1],null],"ok":{"model":0,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[0,{"a":{"b":"c"}},{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"model":0,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["x",["a",1],null,{"a":{"b":"c"}}],"ok":{"model":"x","input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{},{},"x",{"a":{"b":"c"}}],"ok":{"model":{},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{},{},[],0],"ok":{"model":{},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[0,[],{},"x"],"ok":{"model":0,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[["a",1],{"a":{"b":"c"}},[],true],"ok":{"model":["a",1],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[null,[],{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"model":null,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[true,"x",["a",1],[]],"ok":{"model":true,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["x",0,[],0],"ok":{"model":"x","input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{},true,[],null],"ok":{"model":{},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{},["a",1],"x",true],"ok":{"model":{},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{},0,0,{"a":"b"}],"ok":{"model":{},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},{"a":"b"},0,null],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[true,{"a":{"b":"c"}},"x",{"a":"b"}],"ok":{"model":true,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{},{},0,0],"ok":{"model":{},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[[],[],["a",1],{"a":{"b":"c"}}],"ok":{"model":[],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[["a",1],[],null,0],"ok":{"model":["a",1],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":"b"},{"a":"b"},{},null],"ok":{"model":{"a":"b"},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":"b"},[],true,{"a":{"b":"c"}}],"ok":{"model":{"a":"b"},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[["a",1],true,true,null],"ok":{"model":["a",1],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":"b"},{"a":{"b":"c"}},{"a":{"b":"c"}},["a",1]],"ok":{"model":{"a":"b"},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["x",{},"x",{"a":{"b":"c"}}],"ok":{"model":"x","input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[null,"x",{"a":"b"},"x"],"ok":{"model":null,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[0,true,null,["a",1]],"ok":{"model":0,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[["a",1],{"a":{"b":"c"}},{"a":"b"},{"a":{"b":"c"}}],"ok":{"model":["a",1],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[["a",1],["a",1],["a",1],{"a":{"b":"c"}}],"ok":{"model":["a",1],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{},{"a":"b"},null,{}],"ok":{"model":{},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[0,"x",true,{"a":"b"}],"ok":{"model":0,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[null,"x",[],{"a":{"b":"c"}}],"ok":{"model":null,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{},true,{},0],"ok":{"model":{},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[true,true,0,0],"ok":{"model":true,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[0,{"a":"b"},null,["a",1]],"ok":{"model":0,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[["a",1],null,{"a":"b"},0],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiToOpenAIResponsesRequest","args":[null,"x",null,true],"ok":{"model":null,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[null,{"a":{"b":"c"}},true,[]],"ok":{"model":null,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[0,["a",1],true,{}],"ok":{"model":0,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[true,true,{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"model":true,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[true,"x",{"a":{"b":"c"}},null],"ok":{"model":true,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["x",0,["a",1],{}],"ok":{"model":"x","input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[null,0,"x",[]],"ok":{"model":null,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":"b"},{"a":{"b":"c"}},{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"model":{"a":"b"},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},[],{"a":"b"},["a",1]],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[null,{},{"a":{"b":"c"}},"x"],"ok":{"model":null,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["x",{},["a",1],{}],"ok":{"model":"x","input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[0,{"a":{"b":"c"}},null,{"a":"b"}],"ok":{"model":0,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["x",["a",1],[],{"a":{"b":"c"}}],"ok":{"model":"x","input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["x",[],"x",null],"ok":{"model":"x","input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[["a",1],true,{"a":"b"},true],"ok":{"model":["a",1],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[true,{"a":{"b":"c"}},["a",1],[]],"ok":{"model":true,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[null,"x",{"a":"b"},{}],"ok":{"model":null,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[true,{},true,0],"ok":{"model":true,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[["a",1],{},{"a":{"b":"c"}},null],"ok":{"model":["a",1],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{},0,{"a":{"b":"c"}},0],"ok":{"model":{},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[null,true,0,null],"ok":{"model":null,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[[],0,true,{"a":{"b":"c"}}],"ok":{"model":[],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[["a",1],"x","x",{}],"ok":{"model":["a",1],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[["a",1],{"a":{"b":"c"}},["a",1],["a",1]],"ok":{"model":["a",1],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},null,"x",true],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiToOpenAIResponsesRequest","args":["x",{"a":{"b":"c"}},null,[]],"ok":{"model":"x","input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},{},"x",{}],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["x",[],true,["a",1]],"ok":{"model":"x","input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":"b"},{"a":{"b":"c"}},[],[]],"ok":{"model":{"a":"b"},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["x","x",[],"x"],"ok":{"model":"x","input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},true,true,true],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[0,0,"x",0],"ok":{"model":0,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":"b"},true,"x",[]],"ok":{"model":{"a":"b"},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[true,[],["a",1],null],"ok":{"model":true,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[true,{},null,["a",1]],"ok":{"model":true,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[null,0,0,{"a":"b"}],"ok":{"model":null,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["x",{},null,{"a":{"b":"c"}}],"ok":{"model":"x","input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{},{"a":{"b":"c"}},{},{"a":"b"}],"ok":{"model":{},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[[],["a",1],{},"x"],"ok":{"model":[],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{},{"a":{"b":"c"}},0,["a",1]],"ok":{"model":{},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[["a",1],{"a":"b"},[],[]],"ok":{"model":["a",1],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},{"a":"b"},["a",1],null],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[null,{"a":"b"},{"a":{"b":"c"}},null],"ok":{"model":null,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["x",0,"x",true],"ok":{"model":"x","input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[["a",1],0,0,true],"ok":{"model":["a",1],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[0,{"a":{"b":"c"}},{"a":{"b":"c"}},[]],"ok":{"model":0,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},0,"x",null],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[true,true,0,{"a":{"b":"c"}}],"ok":{"model":true,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[0,{},{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"model":0,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{},true,"x",0],"ok":{"model":{},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[null,{"a":"b"},true,true],"ok":{"model":null,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[[],0,{"a":"b"},true],"ok":{"model":[],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[null,{},null,[]],"ok":{"model":null,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[["a",1],[],{"a":"b"},[]],"ok":{"model":["a",1],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[[],null,{},{}],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiToOpenAIResponsesRequest","args":["x",{},true,{"a":{"b":"c"}}],"ok":{"model":"x","input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[[],[],true,{"a":{"b":"c"}}],"ok":{"model":[],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{},["a",1],{"a":"b"},0],"ok":{"model":{},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[0,["a",1],{"a":{"b":"c"}},true],"ok":{"model":0,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},{"a":"b"},true,["a",1]],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[null,null,{},{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiToOpenAIResponsesRequest","args":[null,0,[],["a",1]],"ok":{"model":null,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[["a",1],"x",{},["a",1]],"ok":{"model":["a",1],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{},null,{"a":"b"},"x"],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiToOpenAIResponsesRequest","args":[["a",1],null,{"a":"b"},true],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiToOpenAIResponsesRequest","args":[[],{},{},null],"ok":{"model":[],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{},0,["a",1],true],"ok":{"model":{},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[["a",1],"x",[],{}],"ok":{"model":["a",1],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},{},true,[]],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[["a",1],true,{"a":"b"},{"a":"b"}],"ok":{"model":["a",1],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},"x","x",[]],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":"b"},true,{},["a",1]],"ok":{"model":{"a":"b"},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[[],"x",{"a":{"b":"c"}},"x"],"ok":{"model":[],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[true,{"a":{"b":"c"}},"x",{"a":{"b":"c"}}],"ok":{"model":true,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":"b"},["a",1],[],{"a":"b"}],"ok":{"model":{"a":"b"},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},null,true,["a",1]],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiToOpenAIResponsesRequest","args":["x",[],{},null],"ok":{"model":"x","input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[null,{"a":"b"},true,["a",1]],"ok":{"model":null,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":"b"},null,{},0],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":"b"},"x",true,true],"ok":{"model":{"a":"b"},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},true,{"a":{"b":"c"}},"x"],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{},{},["a",1],["a",1]],"ok":{"model":{},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[[],"x","x",{"a":"b"}],"ok":{"model":[],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["x",null,{"a":{"b":"c"}},{}],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiToOpenAIResponsesRequest","args":[null,true,{"a":{"b":"c"}},0],"ok":{"model":null,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[0,null,"x",[]],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiToOpenAIResponsesRequest","args":[[],true,0,[]],"ok":{"model":[],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[[],{"a":{"b":"c"}},true,[]],"ok":{"model":[],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["x",[],{},"x"],"ok":{"model":"x","input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[["a",1],true,0,null],"ok":{"model":["a",1],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{},true,["a",1],null],"ok":{"model":{},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},["a",1],0,{"a":{"b":"c"}}],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["x",{"a":"b"},{},null],"ok":{"model":"x","input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["x",0,null,{"a":"b"}],"ok":{"model":"x","input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[0,0,"x",{}],"ok":{"model":0,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[true,"x",["a",1],true],"ok":{"model":true,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[["a",1],{"a":{"b":"c"}},{"a":"b"},"x"],"ok":{"model":["a",1],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[null,0,true,"x"],"ok":{"model":null,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[[],{"a":"b"},[],0],"ok":{"model":[],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["x",0,{"a":{"b":"c"}},0],"ok":{"model":"x","input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[null,[],{"a":"b"},{"a":{"b":"c"}}],"ok":{"model":null,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["x",0,{},"x"],"ok":{"model":"x","input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":"b"},null,null,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiToOpenAIResponsesRequest","args":[[],{},{},"x"],"ok":{"model":[],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{},{"a":{"b":"c"}},{}],"ok":{"model":{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{},{"a":{"b":"c"}},{}],"ok":{"model":{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[[3,1,2],{},{"a":{"b":"c"}},{}],"ok":{"model":[3,1,2],"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{},{},{"a":{"b":"c"}},{}],"ok":{"model":{},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":{"b":"c"}},{}],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":{"b":"c"}},{}],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},[3,1,2],{"a":{"b":"c"}},{}],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},{},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{}],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},{},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{}],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},{},[3,1,2],{}],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},{},{},{}],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},{},{"a":{"b":"c"}},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},{},{"a":{"b":"c"}},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[{"a":{"b":"c"}},{},{"a":{"b":"c"}},[3,1,2]],"ok":{"model":{"a":{"b":"c"}},"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",null,true,null,{"now":1767225600000}],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",null,true,null,{"now":1767225600000}],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{},true,null,{"now":1767225600000}],"ok":{}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":null},true,null,{"now":1767225600000}],"ok":{"input":null}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":""},true,null,{"now":1767225600000}],"ok":{"input":""}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":0},true,null,{"now":1767225600000}],"ok":{"input":0}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":"plain string input"},true,null,{"now":1767225600000}],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"plain string input"}]}]}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":[]},true,null,{"now":1767225600000}],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"..."}]}]}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":{}},true,null,{"now":1767225600000}],"ok":{"input":{}}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":[null,null,0,"",false]},true,null,{"now":1767225600000}],"error":"Cannot read properties of null (reading 'type')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":"x","instructions":"sys prompt"},true,null,{"now":1767225600000}],"ok":{"messages":[{"role":"system","content":"sys prompt"},{"role":"user","content":[{"type":"text","text":"x"}]}]}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":"x","instructions":42},true,null,{"now":1767225600000}],"ok":{"messages":[{"role":"system","content":42},{"role":"user","content":[{"type":"text","text":"x"}]}]}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":"x","instructions":""},true,null,{"now":1767225600000}],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"x"}]}]}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":[{"type":"message","role":"user","content":[{"type":"input_text","text":"hello"},{"type":"output_text","text":"world"},{"type":"input_image","image_url":"data:image/png;base64,AA==","detail":"high"},{"type":"input_image","file_id":"file-123"},{"type":"input_image"},{"type":"mystery","keep":1},"raw-string-part",null]}]},true,null,{"now":1767225600000}],"error":"Cannot read properties of null (reading 'type')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":[{"type":"message","role":"assistant","content":"plain string content"},{"type":"message","role":"user","content":"user str"},{"type":"message","role":"assistant","content":[{"type":"output_text","text":"a1"}]},{"role":"user","content":"no-type role fallback"},{"type":"message","content":"no role"},{"type":"message","role":42,"content":"numeric role"}]},true,null,{"now":1767225600000}],"ok":{"messages":[{"role":"assistant","content":"plain string content"},{"role":"user","content":"user str"},{"role":"assistant","content":[{"type":"text","text":"a1"}]},{"role":"user","content":"no-type role fallback"},{"role":{"$undefined":true},"content":"no role"},{"role":42,"content":"numeric role"}]}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":[{"type":"message","role":"assistant","content":null},{"type":"message","role":"user"}]},true,null,{"now":1767225600000}],"ok":{"messages":[{"role":"assistant","content":null},{"role":"user","content":{"$undefined":true}}]}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":[{"type":"function_call","call_id":"call_1","name":"get_weather","arguments":"{\"city\":\"HCM\"}"},{"type":"function_call","call_id":"call_2","name":"  ","arguments":"{}"},{"type":"function_call","name":"no_call_id"},{"type":"custom_tool_call","call_id":"c9","name":"my_custom","input":"raw input string"},{"type":"custom_tool_call","call_id":"c10","name":"obj_input","input":{"a":1}},{"type":"custom_tool_call","call_id":"c11","name":"nil_input","input":null},{"type":"function_call","call_id":"c12","name":"obj_args","arguments":{"x":1}},{"type":"function_call","call_id":"c13","name":"nil_args","arguments":null}]},true,null,{"now":1767225600000}],"ok":{"messages":[{"role":"assistant","content":null,"tool_calls":[{"id":"call_1","type":"function","function":{"name":"get_weather","arguments":"{\"city\":\"HCM\"}"}},{"id":{"$undefined":true},"type":"function","function":{"name":"no_call_id","arguments":"{}"}},{"id":"c9","type":"function","function":{"name":"my_custom","arguments":"{\"input\":\"raw input string\"}"}},{"id":"c10","type":"function","function":{"name":"obj_input","arguments":"{\"input\":\"{\\\"a\\\":1}\"}"}},{"id":"c11","type":"function","function":{"name":"nil_input","arguments":"{\"input\":\"\\\"\\\"\"}"}},{"id":"c12","type":"function","function":{"name":"obj_args","arguments":"{\"x\":1}"}},{"id":"c13","type":"function","function":{"name":"nil_args","arguments":"{}"}}]}],"_customToolNames":["my_custom","obj_input","nil_input"]}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":[{"type":"reasoning","summary":[{"type":"summary_text","text":"thinking about it"}]},{"type":"function_call","call_id":"r1","name":"toolA","arguments":"{}"},{"type":"reasoning","content":[{"text":"c1"},{"text":"c2"}],"encrypted_content":"ENC1"},{"type":"message","role":"assistant","content":"after reasoning"},{"type":"reasoning","encrypted_content":"ENC2"},{"type":"message","role":"user","content":"clears pending"}]},true,null,{"now":1767225600000}],"ok":{"messages":[{"role":"assistant","content":null,"tool_calls":[{"id":"r1","type":"function","function":{"name":"toolA","arguments":"{}"}}],"reasoning_content":"thinking about it"},{"role":"assistant","content":"after reasoning","reasoning_content":"c1\nc2","encrypted_content":"ENC1"},{"role":"user","content":"clears pending"}]}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":[{"type":"function_call","call_id":"f1","name":"t","arguments":"{}"},{"type":"function_call_output","call_id":"f1","output":"result text"},{"type":"function_call_output","call_id":"f2","output":{"nested":true}},{"type":"function_call_output","call_id":"f3","output":42},{"type":"custom_tool_call_output","call_id":"f4","output":[1,2]}]},true,null,{"now":1767225600000}],"ok":{"messages":[{"role":"assistant","content":null,"tool_calls":[{"id":"f1","type":"function","function":{"name":"t","arguments":"{}"}}]},{"role":"tool","tool_call_id":"f1","content":"result text"},{"role":"tool","tool_call_id":"f2","content":"{\"nested\":true}"},{"role":"tool","tool_call_id":"f3","content":"42"},{"role":"tool","tool_call_id":"f4","content":"[1,2]"}]}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":[{"type":"additional_tools","tools":[{"type":"function","name":"extra1"},{"type":"custom","name":"extra2"}]},{"type":"additional_tools","tools":"not-array"},{"type":"additional_tools"}]},true,null,{"now":1767225600000}],"ok":{"messages":[],"tools":[{"type":"function","function":{"name":"extra1","description":"","parameters":{"type":"object","properties":{}},"strict":{"$undefined":true}}},{"type":"function","function":{"name":"extra2","description":"","parameters":{"type":"object","properties":{"input":{"type":"string","description":"Raw freeform input for this custom tool"}},"required":["input"],"additionalProperties":false}}}],"_customToolNames":["extra2"]}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":[{"type":"reasoning","summary":"not-array"},{"type":"reasoning","summary":[null,{"text":"s1"},{"text":5},"raw"]},{"type":"reasoning","content":"not-array"},{"type":"reasoning","encrypted_content":123},{"type":"reasoning","encrypted_content":""},{"type":"function_call","call_id":"z","name":"n","arguments":"{}"}]},true,null,{"now":1767225600000}],"ok":{"messages":[{"role":"assistant","content":null,"tool_calls":[{"id":"z","type":"function","function":{"name":"n","arguments":"{}"}}],"reasoning_content":"s1\n5"}]}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":[],"tools":[{"type":"function","function":{"name":"already_chat","description":"d","parameters":{"type":"object"},"strict":true}},{"type":"function","name":"resp_fn","description":"rd","parameters":{"type":"object","properties":{"a":{}}},"strict":false},{"type":"custom","name":"cust","description":"cd","format":{"syntax":"python","definition":"def f()"}},{"type":"custom","name":"cust2"},{"type":"function"},{"type":"function","name":""},{"type":"function","name":"   "},{"name":"hosted_no_type"},{"type":"web_search_preview"}]},true,null,{"now":1767225600000}],"ok":{"tools":[{"type":"function","function":{"name":"already_chat","description":"d","parameters":{"type":"object"},"strict":true}},{"type":"function","function":{"name":"resp_fn","description":"rd","parameters":{"type":"object","properties":{"a":{}}},"strict":false}},{"type":"function","function":{"name":"cust","description":"cd\n\npython\ndef f()","parameters":{"type":"object","properties":{"input":{"type":"string","description":"Raw freeform input for this custom tool"}},"required":["input"],"additionalProperties":false}}},{"type":"function","function":{"name":"cust2","description":"","parameters":{"type":"object","properties":{"input":{"type":"string","description":"Raw freeform input for this custom tool"}},"required":["input"],"additionalProperties":false}}},{"type":"function","function":{"name":"hosted_no_type","description":"","parameters":{"type":"object","properties":{}},"strict":{"$undefined":true}}}],"messages":[{"role":"user","content":[{"type":"text","text":"..."}]}],"_customToolNames":["cust","cust2"]}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":[],"tools":"not-array"},true,null,{"now":1767225600000}],"ok":{"tools":"not-array","messages":[{"role":"user","content":[{"type":"text","text":"..."}]}]}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":[],"tools":[null,5,"x"]},true,null,{"now":1767225600000}],"error":"Cannot read properties of null (reading 'function')"}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":"x","max_output_tokens":100},true,null,{"now":1767225600000}],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"x"}]}],"max_tokens":100}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":"x","max_output_tokens":100,"max_tokens":50},true,null,{"now":1767225600000}],"ok":{"max_tokens":50,"messages":[{"role":"user","content":[{"type":"text","text":"x"}]}]}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":"x","reasoning":{"effort":"high"}},true,null,{"now":1767225600000}],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"x"}]}],"reasoning_effort":"high"}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":"x","reasoning":{"effort":5}},true,null,{"now":1767225600000}],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"x"}]}]}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":"x","reasoning":"str"},true,null,{"now":1767225600000}],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"x"}]}]}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":"x","include":["a"],"prompt_cache_key":"pk","store":false,"client_metadata":{"k":1}},true,null,{"now":1767225600000}],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"x"}]}]}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":"x","extra_field":"kept?"},true,null,{"now":1767225600000}],"ok":{"extra_field":"kept?","messages":[{"role":"user","content":[{"type":"text","text":"x"}]}]}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":"x"},false,null,{"now":1767225600000}],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"x"}]}]}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":"x"},"yes",{"rawHeaders":{}},{"now":1767225600000}],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"x"}]}]}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[123,{"input":"x"},true,null,{"now":1767225600000}],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"x"}]}]}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[null,{"input":"x"},true,null,{"now":1767225600000}],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"x"}]}]}}
+{"fn":"openaiResponsesToOpenAIRequest","args":[{},{"input":"x"},true,null,{"now":1767225600000}],"ok":{"messages":[{"role":"user","content":[{"type":"text","text":"x"}]}]}}
+{"fn":"openaiResponsesToOpenAIRequest","args":["m",{"input":[{"type":"message","role":"assistant","content":[{"type":"output_text","text":"t"}]}],"tools":[{"type":"custom","name":"c1"}]},true,null,{"now":1767225600000}],"ok":{"tools":[{"type":"function","function":{"name":"c1","description":"","parameters":{"type":"object","properties":{"input":{"type":"string","description":"Raw freeform input for this custom tool"}},"required":["input"],"additionalProperties":false}}}],"messages":[{"role":"assistant","content":[{"type":"text","text":"t"}]}],"_customToolNames":["c1"]}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["m",{"input":[{"type":"message","role":"user","content":"already responses"}]},true,null,{"now":1767225600000}],"ok":{"input":[{"type":"message","role":"user","content":"already responses"}],"model":"m","stream":true}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["m",{"input":"string-input","messages":[{"role":"user","content":"ignored?"}]},true,null,{"now":1767225600000}],"ok":{"input":"string-input","messages":[{"role":"user","content":"ignored?"}],"model":"m","stream":true}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["m",{"input":[],"max_tokens":10,"max_completion_tokens":20,"max_output_tokens":30},true,null,{"now":1767225600000}],"ok":{"input":[],"max_output_tokens":30,"model":"m","stream":true}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["m",{"input":[],"max_tokens":10},true,null,{"now":1767225600000}],"ok":{"input":[],"model":"m","stream":true,"max_output_tokens":10}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["m",{"input":[],"max_completion_tokens":20},true,null,{"now":1767225600000}],"ok":{"input":[],"model":"m","stream":true,"max_output_tokens":20}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["m",{"input":[],"max_output_tokens":5,"max_tokens":10},true,null,{"now":1767225600000}],"ok":{"input":[],"max_output_tokens":5,"model":"m","stream":true}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["m",{"messages":[{"role":"system","content":"sys string"},{"role":"developer","content":[{"text":"d1"},{"content":"d2"},{"text":5},"raw",null]},{"role":"system","content":"second sys ignored"},{"role":"user","content":"hi"}]},true,null,{"now":1767225600000}],"ok":{"model":"m","input":[{"type":"message","role":"user","content":[{"type":"input_text","text":"hi"}]}],"stream":true,"store":false,"instructions":"sys string"}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["m",{"messages":[{"role":"system","content":[{"type":"text","text":"t1"},{"content":"c1"}]},{"role":"assistant","content":"a"}]},true,null,{"now":1767225600000}],"ok":{"model":"m","input":[{"type":"message","role":"assistant","content":[{"type":"output_text","text":"a"}]}],"stream":true,"store":false,"instructions":"t1\nc1"}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["m",{"messages":[]},true,null,{"now":1767225600000}],"ok":{"model":"m","input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["m",{},true,null,{"now":1767225600000}],"ok":{"model":"m","input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["m",{"messages":null},true,null,{"now":1767225600000}],"ok":{"model":"m","input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["m",{"messages":"abc"},true,null,{"now":1767225600000}],"ok":{"model":"m","input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["m",{"messages":5},true,null,{"now":1767225600000}],"error":"messages is not iterable"}
+{"fn":"openaiToOpenAIResponsesRequest","args":["m",{"messages":[{"role":"user","content":"plain"},{"role":"assistant","content":[{"type":"text","text":"a-text"},{"type":"image_url","image_url":{"url":"https://x/i.png","detail":"low"}},{"type":"image_url","image_url":"https://x/j.png"},{"type":"image_url","image_url":{"url":"u"}},{"type":"input_image","image_url":"keep-me","detail":"x"},{"type":"mystery","text":"has text"},{"type":"mystery2","content":"has content"},{"type":"mystery3"},"raw-part",null]},{"role":"assistant","content":null},{"role":"assistant","tool_calls":[{"id":"call_abc","type":"function","function":{"name":"do_thing","arguments":"{\"a\":1}"}}]},{"role":"assistant","tool_calls":[{"id":"c1","function":{"name":"  padded  ","arguments":"args"}},{"id":"c2","function":{"name":"","arguments":"skip me"}},{"id":"c3","function":{"arguments":"no name"}},{"id":"c4","function":{"name":42,"arguments":"numeric name"}},{"function":{"name":"no id","arguments":{}}}]},{"role":"tool","tool_call_id":"call_abc","content":"tool output"},{"role":"tool","tool_call_id":"t2","content":{"complex":[1,2]}},{"role":"tool","content":"no tool_call_id"}]},true,null,{"now":1767225600000}],"error":"Cannot read properties of null (reading 'type')"}
+{"fn":"openaiToOpenAIResponsesRequest","args":["m",{"messages":[{"role":"assistant","reasoning_content":"chain of thought","content":"answer"},{"role":"assistant","encrypted_content":"ENC_blob","content":"a2"},{"role":"assistant","reasoning_encrypted_content":"ENC2","content":"a3"},{"role":"assistant","reasoning":{"encrypted_content":"ENC3"},"content":"a4"},{"role":"assistant","reasoning_details":[{"text":"d1"},{"content":"d2"},{}],"content":"a5"},{"role":"assistant","reasoning":"plain reasoning string","content":"a6"},{"role":"assistant","content":"no reasoning at all"}]},true,null,{"now":1767225600000}],"ok":{"model":"m","input":[{"type":"reasoning","summary":[{"type":"summary_text","text":"chain of thought"}]},{"type":"message","role":"assistant","content":[{"type":"output_text","text":"answer"}]},{"type":"reasoning","encrypted_content":"ENC_blob"},{"type":"message","role":"assistant","content":[{"type":"output_text","text":"a2"}]},{"type":"reasoning","encrypted_content":"ENC2"},{"type":"message","role":"assistant","content":[{"type":"output_text","text":"a3"}]},{"type":"reasoning","encrypted_content":"ENC3"},{"type":"message","role":"assistant","content":[{"type":"output_text","text":"a4"}]},{"type":"reasoning","summary":[{"type":"summary_text","text":"d1\nd2"}]},{"type":"message","role":"assistant","content":[{"type":"output_text","text":"a5"}]},{"type":"reasoning","summary":[{"type":"summary_text","text":"plain reasoning string"}]},{"type":"message","role":"assistant","content":[{"type":"output_text","text":"a6"}]},{"type":"message","role":"assistant","content":[{"type":"output_text","text":"no reasoning at all"}]}],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["m",{"messages":[{"role":"assistant","reasoning_content":"   ","encrypted_content":"","content":"ws-only"},{"role":"assistant","reasoning_content":"","content":"empty rc"}]},true,null,{"now":1767225600000}],"ok":{"model":"m","input":[{"type":"message","role":"assistant","content":[{"type":"output_text","text":"ws-only"}]},{"type":"message","role":"assistant","content":[{"type":"output_text","text":"empty rc"}]}],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["m",{"messages":[{"role":"user","content":"hi"}],"tools":[{"type":"function","function":{"name":"fn1","description":"d","parameters":{"type":"object"},"strict":true}},{"type":"function","function":{"name":"  fn2  ","description":5,"parameters":null}},{"type":"function","function":{"name":"","description":"skip"}},{"type":"function","function":{"name":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","parameters":{"type":"object"}}},{"type":"function"},{"type":"custom","name":"passthrough"},"bare-string-tool",null]},true,null,{"now":1767225600000}],"error":"Cannot read properties of null (reading 'type')"}
+{"fn":"openaiToOpenAIResponsesRequest","args":["m",{"messages":[],"tools":"not-array"},true,null,{"now":1767225600000}],"ok":{"model":"m","input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["m",{"messages":[],"tools":[]},true,null,{"now":1767225600000}],"ok":{"model":"m","input":[],"stream":true,"store":false,"instructions":"","tools":[]}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["m",{"messages":[{"role":"user","content":"hi"}],"temperature":0.5,"top_p":0.9,"reasoning":{"effort":"low"},"reasoning_effort":"high","service_tier":"auto","prompt_cache_key":"pk"},true,null,{"now":1767225600000}],"ok":{"model":"m","input":[{"type":"message","role":"user","content":[{"type":"input_text","text":"hi"}]}],"stream":true,"store":false,"instructions":"","temperature":0.5,"top_p":0.9,"reasoning":{"effort":"high","summary":"auto"},"service_tier":"auto","prompt_cache_key":"pk"}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["m",{"messages":[{"role":"user","content":"hi"}]},true,null,{"now":1767225600000}],"ok":{"model":"m","input":[{"type":"message","role":"user","content":[{"type":"input_text","text":"hi"}]}],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["gpt-5",{"messages":[{"role":"user","content":"hi"}]},true,null,{"now":1767225600000}],"ok":{"model":"gpt-5","input":[{"type":"message","role":"user","content":[{"type":"input_text","text":"hi"}]}],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":["m",{"messages":[{"role":"user","content":"hi"}]},false,null,{"now":1767225600000}],"ok":{"model":"m","input":[{"type":"message","role":"user","content":[{"type":"input_text","text":"hi"}]}],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[null,{"messages":[]},true,null,{"now":1767225600000}],"ok":{"model":null,"input":[],"stream":true,"store":false,"instructions":""}}
+{"fn":"openaiToOpenAIResponsesRequest","args":[42,null,true,null,{"now":1767225600000}],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiToOpenAIResponsesRequest","args":["m",null,true,null,{"now":1767225600000}],"error":"Cannot read properties of null (reading 'input')"}
+{"fn":"openaiToOpenAIResponsesRequest","args":["m",{"messages":[{"role":"assistant","tool_calls":[{"id":null,"function":{"name":"t","arguments":"{}"}}]},{"role":"tool","content":"x"}]},true,null,{"now":1767225600000}],"ok":{"model":"m","input":[{"type":"function_call","call_id":"call_1767225600000_1","name":"t","arguments":"{}"},{"type":"function_call_output","call_id":"call_1767225600000_2","output":"x"}],"stream":true,"store":false,"instructions":""}}
