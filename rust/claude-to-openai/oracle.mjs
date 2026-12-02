@@ -1,0 +1,313 @@
+// Deterministic oracle for claude-to-openai.js — register() pulls the whole
+// translator registry, so record/diff run against this staged copy.
+// Contract: claudeToOpenAIRequest(model, body, stream, credentials, opts) -> result
+// Pure function — no entropy, no env reads. `credentials` is unused by the
+// original; `opts = {}` defaults (opts.preserveCacheControl matters).
+
+const ROLE = { USER: "user", ASSISTANT: "assistant", TOOL: "tool", SYSTEM: "system" };
+const OPENAI_BLOCK = {
+  TEXT: "text",
+  IMAGE_URL: "image_url",
+  IMAGE: "image",
+  INPUT_AUDIO: "input_audio",
+  AUDIO_URL: "audio_url",
+  FILE: "file",
+  FUNCTION: "function",
+};
+const CLAUDE_BLOCK = {
+  TEXT: "text",
+  IMAGE: "image",
+  TOOL_USE: "tool_use",
+  TOOL_RESULT: "tool_result",
+};
+
+const DEFAULT_MAX_TOKENS = 64000;
+const DEFAULT_MIN_TOKENS = 32000;
+
+function adjustMaxTokens(body, ceiling = DEFAULT_MAX_TOKENS) {
+  let maxTokens = body.max_tokens || DEFAULT_MAX_TOKENS;
+  if (body.tools && Array.isArray(body.tools) && body.tools.length > 0) {
+    if (maxTokens < DEFAULT_MIN_TOKENS) {
+      maxTokens = DEFAULT_MIN_TOKENS;
+    }
+  }
+  if (body.thinking?.budget_tokens && maxTokens <= body.thinking.budget_tokens) {
+    maxTokens = body.thinking.budget_tokens + 1024;
+  }
+  if (maxTokens > ceiling) maxTokens = ceiling;
+  return maxTokens;
+}
+
+function encodeDataUri(mimeType, base64) {
+  return `data:${mimeType};base64,${base64}`;
+}
+
+function collapseTextParts(parts, opts = {}) {
+  return parts.length === 1 && parts[0].type === OPENAI_BLOCK.TEXT
+    && !(opts.preserveCacheControl && parts[0].cache_control) ? parts[0].text : parts;
+}
+
+function stripAnthropicBillingHeader(text) {
+  if (typeof text !== "string") return "";
+  return text.replace(/^x-anthropic-billing-header:[^\n]*(?:\r?\n)?/i, "");
+}
+
+export function claudeToOpenAIRequest(model, body, stream, credentials, opts = {}) {
+  const result = {
+    model: model,
+    messages: [],
+    stream: stream
+  };
+
+  if (body.max_tokens) {
+    result.max_tokens = adjustMaxTokens(body);
+  }
+
+  if (body.temperature !== undefined) {
+    result.temperature = body.temperature;
+  }
+
+  if (body.system) {
+    let systemContent = Array.isArray(body.system)
+      ? body.system.map(s => stripAnthropicBillingHeader(s.text || "")).filter(Boolean).join("\n")
+      : stripAnthropicBillingHeader(body.system);
+
+    if (opts.preserveCacheControl && Array.isArray(body.system) && body.system.some(s => s.cache_control)) {
+      const systemParts = [];
+      for (const block of body.system) {
+        const text = stripAnthropicBillingHeader(block.text || "");
+        if (text) {
+          systemParts.push({ type: OPENAI_BLOCK.TEXT, text,
+            ...(block.cache_control ? { cache_control: block.cache_control } : {}),
+          });
+        } else if (block.cache_control && systemParts.length) {
+          systemParts[systemParts.length - 1].cache_control = block.cache_control;
+        }
+      }
+      systemContent = systemParts.some(s => s.cache_control)
+        ? systemParts : systemParts.map(s => s.text).join("\n");
+    }
+
+    if (Array.isArray(systemContent) ? systemContent.length > 0 : systemContent) {
+      result.messages.push({
+        role: ROLE.SYSTEM,
+        content: systemContent
+      });
+    }
+  }
+
+  if (body.messages && Array.isArray(body.messages)) {
+    for (let i = 0; i < body.messages.length; i++) {
+      const msg = body.messages[i];
+      const converted = convertClaudeMessage(msg, opts);
+      if (converted) {
+        if (Array.isArray(converted)) {
+          result.messages.push(...converted);
+        } else {
+          result.messages.push(converted);
+        }
+      }
+    }
+  }
+
+  fixMissingToolResponsesOpenAI(result.messages);
+
+  if (body.tools && Array.isArray(body.tools)) {
+    result.tools = body.tools.map(tool => ({
+      type: OPENAI_BLOCK.FUNCTION,
+      function: {
+        name: tool.name,
+        description: String(tool.description || ""),
+        parameters: tool.input_schema || { type: "object", properties: {} }
+      }
+    }));
+  }
+
+  if (body.tool_choice) {
+    result.tool_choice = convertToolChoice(body.tool_choice);
+  }
+
+  if (body.reasoning_effort !== undefined) {
+    result.reasoning_effort = body.reasoning_effort;
+  } else if (body.output_config?.effort !== undefined) {
+    result.reasoning_effort = body.output_config.effort;
+  } else if (body.reasoning?.effort !== undefined) {
+    result.reasoning_effort = body.reasoning.effort;
+  }
+
+  if (body.reasoning !== undefined) {
+    result.reasoning = body.reasoning;
+  }
+
+  return result;
+}
+
+function fixMissingToolResponsesOpenAI(messages) {
+  for (let i = 0; i < messages.length; i++) {
+    const msg = messages[i];
+    if (msg.role === ROLE.ASSISTANT && msg.tool_calls && msg.tool_calls.length > 0) {
+      const toolCallIds = msg.tool_calls.map(tc => tc.id);
+
+      const respondedIds = new Set();
+      let insertPosition = i + 1;
+      for (let j = i + 1; j < messages.length; j++) {
+        const nextMsg = messages[j];
+        if (nextMsg.role === ROLE.TOOL && nextMsg.tool_call_id) {
+          respondedIds.add(nextMsg.tool_call_id);
+          insertPosition = j + 1;
+        } else {
+          break;
+        }
+      }
+
+      const missingIds = toolCallIds.filter(id => !respondedIds.has(id));
+
+      if (missingIds.length > 0) {
+        const missingResponses = missingIds.map(id => ({
+          role: ROLE.TOOL,
+          tool_call_id: id,
+          content: "[No response received]"
+        }));
+        messages.splice(insertPosition, 0, ...missingResponses);
+        i = insertPosition + missingResponses.length - 1;
+      }
+    }
+  }
+}
+
+function systemReminderText(content) {
+  const parts = Array.isArray(content)
+    ? content.filter(c => c?.type === CLAUDE_BLOCK.TEXT).map(c => c.text || "")
+    : [typeof content === "string" ? content : ""];
+  const text = parts.filter(Boolean).join("\n");
+  if (!text.trim()) return "";
+  return `<instructions>\n${text}\n</instructions>`;
+}
+
+function convertClaudeMessage(msg, opts = {}) {
+  if (msg.content && typeof msg.content === "object" && !Array.isArray(msg.content)) {
+    msg.content = [msg.content];
+  }
+  if (msg.role === ROLE.SYSTEM) {
+    const text = systemReminderText(msg.content);
+    return text ? { role: ROLE.USER, content: text } : null;
+  }
+
+  const role = msg.role === ROLE.USER || msg.role === ROLE.TOOL ? ROLE.USER : ROLE.ASSISTANT;
+
+  if (typeof msg.content === "string") {
+    return { role, content: msg.content };
+  }
+
+  if (Array.isArray(msg.content)) {
+    const parts = [];
+    const toolCalls = [];
+    const toolResults = [];
+
+    for (const block of msg.content) {
+      switch (block.type) {
+        case CLAUDE_BLOCK.TEXT:
+          parts.push({ type: OPENAI_BLOCK.TEXT, text: block.text,
+            ...(opts.preserveCacheControl && block.cache_control ? { cache_control: block.cache_control } : {}),
+          });
+          break;
+
+        case CLAUDE_BLOCK.IMAGE:
+          if (block.source?.type === "base64") {
+            parts.push({
+              type: OPENAI_BLOCK.IMAGE_URL,
+              image_url: {
+                url: encodeDataUri(block.source.media_type, block.source.data)
+              }
+            });
+          }
+          break;
+
+        case CLAUDE_BLOCK.TOOL_USE:
+          toolCalls.push({
+            id: block.id,
+            type: OPENAI_BLOCK.FUNCTION,
+            function: {
+              name: block.name,
+              arguments: JSON.stringify(block.input || {})
+            }
+          });
+          break;
+
+        case CLAUDE_BLOCK.TOOL_RESULT: {
+          let resultContent = "";
+          const resultImages = [];
+          if (typeof block.content === "string") {
+            resultContent = block.content;
+          } else if (Array.isArray(block.content)) {
+            for (const c of block.content) {
+              if (c?.type === CLAUDE_BLOCK.IMAGE && c.source?.type === "base64") {
+                resultImages.push({
+                  type: OPENAI_BLOCK.IMAGE_URL,
+                  image_url: { url: encodeDataUri(c.source.media_type, c.source.data) }
+                });
+              }
+            }
+            const textOnly = block.content.filter(c => c?.type === CLAUDE_BLOCK.TEXT);
+            resultContent = textOnly.map(c => c.text).join("\n")
+              || (resultImages.length ? "" : JSON.stringify(block.content));
+          } else if (block.content) {
+            resultContent = JSON.stringify(block.content);
+          }
+
+          toolResults.push({
+            role: ROLE.TOOL,
+            tool_call_id: block.tool_use_id,
+            content: resultContent
+          });
+          if (resultImages.length) {
+            parts.push({ type: OPENAI_BLOCK.TEXT, text: `[Image from tool result ${block.tool_use_id}]` });
+            parts.push(...resultImages);
+          }
+          break;
+        }
+      }
+    }
+
+    if (toolResults.length > 0) {
+      if (parts.length > 0) {
+        return [...toolResults, { role: ROLE.USER, content: collapseTextParts(parts, opts) }];
+      }
+      return toolResults;
+    }
+
+    if (toolCalls.length > 0) {
+      const result = { role: ROLE.ASSISTANT };
+      if (parts.length > 0) {
+        result.content = collapseTextParts(parts, opts);
+      }
+      result.tool_calls = toolCalls;
+      return result;
+    }
+
+    if (parts.length > 0) {
+      return {
+        role,
+        content: collapseTextParts(parts, opts)
+      };
+    }
+
+    if (msg.content.length === 0) {
+      return { role, content: "" };
+    }
+  }
+
+  return null;
+}
+
+function convertToolChoice(choice) {
+  if (!choice) return "auto";
+  if (typeof choice === "string") return choice;
+
+  switch (choice.type) {
+    case "auto": return "auto";
+    case "any": return "required";
+    case "tool": return { type: OPENAI_BLOCK.FUNCTION, function: { name: choice.name } };
+    default: return "auto";
+  }
+}
