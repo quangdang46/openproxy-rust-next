@@ -122,7 +122,7 @@ Best next candidates; each is an independent small PR.
 | `sse` | 206 | 51 | `sseChunk`/`chatChunkSse` — first crate needing the shared `Chunk` type; do after deciding §2.3. |
 | ~~`db-migrations`~~ | done — see §6a | | | |
 | ~~`db-helpers`~~ | done — see §6a | | | |
-| `error-utils` | 275 | 521 | `buildErrorBody` — typed `ErrorBody` struct; `Response`/async fns stay JS-only (boundary note). |
+| ~~`error-utils`~~ | done — see §6a | | | |
 | ~~`client-detector`~~ | done — see §6a | | | |
 | ~~`codex-tool-schema`~~ | done — see §6a | | | |
 | `image-sniff` | 534 | 1064 | `sniffImageFormat`/`sniffImageDimensions` — pure byte parsing; excellent typed exemplar (`ImageFormat`, `Dimensions` enums) despite size. |
@@ -369,6 +369,15 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   resolved: `stats.removed` application + its TypeErrors stay in the JS
   wrapper). `properties` recurses per-property so property names are
   never keywords. 116/116 recorded cases replayed, 3 unit tests.
+- `error-utils` — **real**. `build_error_body(&Value, &Value) ->
+  ErrorBody { message: Value, error_type, code }` + `to_value()`.
+  JS `ToPropertyKey`/`ToNumber` coercion preserved (incl. `0x`/`0o`/`0b`
+  radix literals and exact-case `Infinity` via a verbatim port of the
+  scaffold's `js_str_to_number`; V8 number formatting via `js-bridge`).
+  `$num` non-finite status codes (`NaN`/`±0`/`±Infinity`) are
+  unrepresentable — 100/521 recorded cases skipped; `+Infinity` →
+  `server_error` is the only outcome that genuinely diverges. 421/521
+  replayed, 5 unit tests.
 
 ## 7. Risks / open questions
 
