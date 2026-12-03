@@ -156,8 +156,8 @@ let wIn = new Uint8Array(1 << 16), wOut = new Uint8Array(1 << 16)
 // nobody read, and Rust then reads a length of 0 and reports `wire data ended early`.
 const wLen = new Uint32Array(new ArrayBuffer(8))
 let iv = new DataView(wIn.buffer), ov = new DataView(wOut.buffer), at = 0, p = 0
-native.rustAnythingWireInit(wIn, wOut, wLen)
-const regrow = () => native.rustAnythingWireInit(wIn, wOut, wLen)
+native.claudeFormatWireInit(wIn, wOut, wLen)
+const regrow = () => native.claudeFormatWireInit(wIn, wOut, wLen)
 // Runs a wire function; a result larger than `wOut` is fetched once `wOut` has grown.
 const wireCall = fn => {
   if (wLen[1] !== 1) regrow()
@@ -171,8 +171,8 @@ const wireCall = fn => {
   if (n < 0) {
     wOut = new Uint8Array(Math.max(wOut.length * 2, -n))
     ov = new DataView(wOut.buffer)
-    native.rustAnythingWireInit(wIn, wOut, wLen)
-    native.rustAnythingWireFlush()
+    native.claudeFormatWireInit(wIn, wOut, wLen)
+    native.claudeFormatWireFlush()
   }
   p = 0
   return true

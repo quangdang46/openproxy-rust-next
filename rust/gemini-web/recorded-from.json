@@ -1,27 +1,5 @@
 {
   "unit": "open-sse/executors/gemini-web/",
-  "files": 9,
-  "fingerprint": "9405a2cc9f397f35",
-  "loosened": {
-    "float_tolerance": null,
-    "ignore_key_order": false,
-    "messages": false
-  },
-  "cases": 88,
-  "cases_hash": "81b413c9f6dec9d4",
-  "coverage": {
-    "lines": 109,
-    "reached": 38,
-    "files": [
-      {
-        "file": "open-sse/executors/gemini-web/imageGen.js",
-        "lines": 109,
-        "reached": 38,
-        "missed": "33-41, 43-85, 98-99, 101-104, 106-110, 112-119"
-      }
-    ]
-  },
-  "generated": 88,
-  "dropped": 0,
-  "inapplicable": 0
+  "files": 5,
+  "fingerprint": "010acdb4befd8386"
 }
