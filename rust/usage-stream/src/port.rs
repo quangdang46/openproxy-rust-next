@@ -9,8 +9,10 @@
 
 #![forbid(unsafe_code)]
 
-
 /// Port of `GET` (`src/app/api/usage/stream/route.js:5`).
 pub async fn get() -> Result<serde_json::Value, String> {
-    unimplemented!("port `GET` from src/app/api/usage/stream/route.js")
+    Err(
+        "js_only: GET — ReadableStream SSE + statsEmitter + DB IO + setInterval; stays JS"
+            .to_string(),
+    )
 }

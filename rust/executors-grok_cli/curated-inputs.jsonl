@@ -1,0 +1,20 @@
+{"fn":"countGrokCliUserTurns","args":[[{"role":"user","content":"hi"}]]}
+{"fn":"countGrokCliUserTurns","args":[[{"role":"user"},{"role":"assistant"},{"role":"user","type":"message"},{"role":"user","type":"function_call"}]]}
+{"fn":"countGrokCliUserTurns","args":[[{"role":"user","type":"message"},{"role":"user"},{"content":"no role"},{"role":"developer"},{"role":"user","type":5}]]}
+{"fn":"countGrokCliUserTurns","args":[[null,false,0,"","x",{"role":"user"},[1],{"role":"user","type":"message"}]]}
+{"fn":"countGrokCliUserTurns","args":[{"role":"user"}]}
+{"fn":"normalizeGrokCliEffort","args":["low"]}
+{"fn":"normalizeGrokCliEffort","args":[" MEDIUM "]}
+{"fn":"normalizeGrokCliEffort","args":["max"]}
+{"fn":"normalizeGrokCliEffort","args":["HIGH"]}
+{"fn":"normalizeGrokCliEffort","args":["bogus"]}
+{"fn":"normalizeGrokCliEffort","args":[123]}
+{"fn":"normalizeGrokCliEffort","args":[true]}
+{"fn":"normalizeGrokCliInput","args":[{"input":[{"type":"function_call","call_id":"c1","name":"fn","arguments":"{\"a\":1}"},{"type":"function_call_output","call_id":"c1","output":"res"},{"type":"function_call_output","call_id":"c2","output":"orphan"}]}]}
+{"fn":"normalizeGrokCliInput","args":[{"input":[{"type":"custom_tool_call","call_id":"x1","name":" tool ","input":{"q":1}},{"type":"custom_tool_call_output","call_id":"x1","output":[1,2]}]}]}
+{"fn":"normalizeGrokCliInput","args":[{"input":[{"type":"reasoning","id":"rs_12345678-1234-1234-1234-123456789012","encrypted_content":"enc","internal_chat_message_metadata_passthrough":{"a":1},"extra":2},{"type":"reasoning","id":"bad","encrypted_content":"enc"},{"type":"reasoning","id":"rs_12345678-1234-1234-1234-123456789012"}]}]}
+{"fn":"normalizeGrokCliInput","args":[{"input":[{"type":"function_call","id":"fc_12345678-1234-1234-1234-123456789012","call_id":"c9","name":"f","arguments":{"k":true},"status":"completed","internal_chat_message_metadata_passthrough":1},{"type":"function_call","call_id":"","name":""},{"type":"function_call_output"},{"str":1},5,null]}]}
+{"fn":"normalizeGrokCliInput","args":[{"input":"notarray"}]}
+{"fn":"normalizeGrokCliInput","args":[{}]}
+{"fn":"normalizeGrokCliInput","args":[null]}
+{"fn":"normalizeGrokCliInput","args":[{"input":[{"type":"custom_tool_call","name":"n"},{"type":"custom_tool_call_output","call_id":0,"output":"s"},{"type":"message","role":"user"}]}]}

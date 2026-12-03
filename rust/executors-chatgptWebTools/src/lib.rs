@@ -1,6 +1,9 @@
 //! JS bindings for `open-sse/executors/chatgptWebTools.js`: generated from the signatures in `port.rs` by rust-anything.
 //! Regenerate with `rust-anything refresh` after changing them.
 
+// The bridged crate name keeps the JS file's camelCase (`chatgptWebTools`).
+#![allow(non_snake_case)]
+
 use napi_derive::napi;
 
 pub mod js;

@@ -1,9 +1,11 @@
 //! The Rust port of `open-sse/executors/opencode.js`.
 //!
-//! Replace each `unimplemented!` with the port of the source function. Return `Err` where
-//! the source throws or raises: the caller gets an error there too. After changing a
-//! signature, run `rust-anything refresh` to regenerate the bindings. `rust-anything diff` checks
-//! behavior against what the source recorded.
+//! Every function in this module is `js_only` (see `rust-anything.json`):
+//! `generateSessionId`/`stableSessionId` read `crypto.randomBytes` +
+//! `Date.now`, `translateSessionId`/`forgetOpencodeSession` hold a
+//! module-level `Map` plus `setInterval` cleanup, and `OpenCodeExecutor`
+//! performs the upstream fetch/stream IO. None of that crosses the JSON
+//! wire, so the bindings return `Err` and the JS originals stay in charge.
 
 #![forbid(unsafe_code)]
 
@@ -12,7 +14,7 @@ pub fn generate_session_id(
     timestamp: Option<serde_json::Value>,
 ) -> Result<serde_json::Value, String> {
     let _ = &timestamp;
-    unimplemented!("port `generateSessionId` from open-sse/executors/opencode.js")
+    Err("js_only: generateSessionId — unstableRandom (crypto.randomBytes) + Date.now + module counter — nondeterministic/stateful; stays JS".into())
 }
 
 /// Port of `translateSessionId` (`open-sse/executors/opencode.js:128`).
@@ -21,17 +23,17 @@ pub fn translate_session_id(
     client_tool: Option<String>,
 ) -> Result<serde_json::Value, String> {
     let _ = (&session_id, &client_tool);
-    unimplemented!("port `translateSessionId` from open-sse/executors/opencode.js")
+    Err("js_only: translateSessionId — module translatedOpencodeSessions Map + Date.now + unstableRandom + setInterval — mutable module state; stays JS".into())
 }
 
 /// Port of `stableSessionId` (`open-sse/executors/opencode.js:194`).
 pub fn stable_session_id(credentials: serde_json::Value) -> Result<serde_json::Value, String> {
     let _ = &credentials;
-    unimplemented!("port `stableSessionId` from open-sse/executors/opencode.js")
+    Err("js_only: stableSessionId — derives from credentials + unstableRandom — nondeterministic; stays JS".into())
 }
 
 /// Port of `forgetOpencodeSession` (`open-sse/executors/opencode.js:216`).
 pub fn forget_opencode_session(session_id: serde_json::Value) -> Result<serde_json::Value, String> {
     let _ = &session_id;
-    unimplemented!("port `forgetOpencodeSession` from open-sse/executors/opencode.js")
+    Err("js_only: forgetOpencodeSession — mutates the module translatedOpencodeSessions Map — module state cannot cross; stays JS".into())
 }

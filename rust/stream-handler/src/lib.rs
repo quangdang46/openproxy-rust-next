@@ -41,7 +41,7 @@ pub fn create_stream_controller(arg0: String) -> napi::Result<String> {
                 Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
                 Err(e) => (crate::js::undefined(), Some(e)),
             };
-        let mut after = serde_json::Map::new();
+        let after = serde_json::Map::new();
         crate::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
         )
