@@ -1,8 +1,6 @@
 //! JS bindings for `open-sse/utils/kiroSessionReplay.js`: generated from the signatures in `port.rs` by rust-anything.
 //! Regenerate with `rust-anything refresh` after changing them.
 
-use napi_derive::napi;
-
 pub mod js;
 pub mod port;
 pub mod wire;
@@ -10,6 +8,21 @@ pub mod wire;
 #[allow(unused_imports)]
 use serde_json::Value;
 pub mod utf16;
+
+// ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
+//
+// Everything below is the rust-anything JS↔Rust scaffold kept ONLY so
+// `index.cjs` / the JS adapter keep working during the transition
+// (GOAL.md directive 4). Pure-Rust consumers (other crates' `port` modules)
+// depend on this crate without the feature and never link the napi layer —
+// that also avoids the shared `rustAnythingWireInit` export collision when
+// several crates are compiled into one cdylib.
+
+#[cfg(feature = "napi-compat")]
+mod napi_bridge {
+    use napi_derive::napi;
+
+    use crate::{port, wire};
 
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
     payload
@@ -163,4 +176,5 @@ pub fn clear_kiro_session_replay_store_wire() -> napi::Result<f64> {
         wire::write_value(w, out, &S_CLEAR_KIRO_SESSION_REPLAY_STORE_OUT)?;
         Ok(())
     })
+}
 }
