@@ -127,25 +127,6 @@
       "uses_instanceof": false
     },
     {
-      "name": "saveUsageStats",
-      "file": "open-sse/handlers/chatCore/requestDetail.js",
-      "line": 118,
-      "params": [
-        {
-          "name": "arg0",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        }
-      ],
-      "returns": "void",
-      "is_async": false,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false,
-      "prints": true
-    },
-    {
       "name": "parseSSEToOpenAIResponse",
       "file": "open-sse/handlers/chatCore/sseToJsonHandler.js",
       "line": 115,
@@ -195,6 +176,26 @@
       "file": "open-sse/handlers/chatCore/streamingHandler.js",
       "line": 123,
       "reason": "prints (`console.error`): the recording only compares return values, not output"
+    },
+    {
+      "name": "saveUsageStats",
+      "file": "open-sse/handlers/chatCore/requestDetail.js",
+      "line": 118,
+      "params": [
+        {
+          "name": "arg0",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "void",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "prints": true,
+      "reason": "saveRequestUsage (SQLite under ~/.9router) + console.log with locale/TZ-dependent toLocaleTimeString \u2014 IO/env-bound side effects stay JS-side; always returns undefined"
     }
   ]
 }

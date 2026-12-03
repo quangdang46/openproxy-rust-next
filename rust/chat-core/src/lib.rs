@@ -30,29 +30,6 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
     }
 }
 
-/// `translateNonStreamingResponse`.
-#[napi(js_name = "translateNonStreamingResponse")]
-pub fn translate_non_streaming_response(
-    response_body: String,
-    target_format: String,
-    source_format: String,
-    custom_tool_names: String,
-) -> napi::Result<String> {
-    run(move || {
-        let response_body = crate::js::from_json(&response_body)?;
-        let target_format = crate::js::from_json(&target_format)?;
-        let source_format = crate::js::from_json(&source_format)?;
-        let custom_tool_names = crate::js::from_json(&custom_tool_names)?;
-        let out = port::translate_non_streaming_response(
-            response_body,
-            target_format,
-            source_format,
-            custom_tool_names,
-        )?;
-        crate::js::to_json(&out)
-    })
-}
-
 /// `extractRequestConfig`.
 #[napi(js_name = "extractRequestConfig")]
 pub fn extract_request_config(body: String, stream: String) -> napi::Result<String> {
@@ -97,19 +74,12 @@ pub fn format_done_line(arg0: String) -> napi::Result<String> {
 
 /// `saveUsageStats`.
 #[napi(js_name = "saveUsageStats")]
-pub fn save_usage_stats(arg0: String) -> napi::Result<String> {
+pub fn save_usage_stats(_arg0: String, _stdout: String) -> napi::Result<()> {
     run(move || {
-        let arg0 = crate::js::from_json(&arg0)?;
-        let mut stdout = String::new();
-        let (ret, error): (serde_json::Value, Option<String>) =
-            match port::save_usage_stats(arg0, &mut stdout) {
-                Ok(_) => (crate::js::undefined(), None),
-                Err(e) => (crate::js::undefined(), Some(e)),
-            };
-        let mut after = serde_json::Map::new();
-        crate::js::to_json(
-            &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
-        )
+        let _arg0 = crate::js::from_json(&_arg0)?;
+        let _stdout = crate::js::from_json(&_stdout)?;
+        port::save_usage_stats(_arg0, _stdout)?;
+        Ok(())
     })
 }
 
@@ -123,6 +93,29 @@ pub fn parse_sse_to_open_ai_response(
         let raw_sse = crate::js::from_json(&raw_sse)?;
         let fallback_model = crate::js::from_json(&fallback_model)?;
         let out = port::parse_sse_to_open_ai_response(raw_sse, fallback_model)?;
+        crate::js::to_json(&out)
+    })
+}
+
+/// `translateNonStreamingResponse`.
+#[napi(js_name = "translateNonStreamingResponse")]
+pub fn translate_non_streaming_response(
+    response_body: String,
+    target_format: String,
+    source_format: String,
+    custom_tool_names: String,
+) -> napi::Result<String> {
+    run(move || {
+        let response_body = crate::js::from_json(&response_body)?;
+        let target_format = crate::js::from_json(&target_format)?;
+        let source_format = crate::js::from_json(&source_format)?;
+        let custom_tool_names = crate::js::from_json(&custom_tool_names)?;
+        let out = port::translate_non_streaming_response(
+            response_body,
+            target_format,
+            source_format,
+            custom_tool_names,
+        )?;
         crate::js::to_json(&out)
     })
 }
@@ -146,23 +139,9 @@ thread_local! {
 pub fn rust_anything_wire_init(
     input: napi::bindgen_prelude::Uint8Array,
     output: napi::bindgen_prelude::Uint8Array,
-    mut len: napi::bindgen_prelude::Uint32Array,
+    len: napi::bindgen_prelude::Uint32Array,
 ) {
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        if let Some((_, _, old)) = w.as_mut() {
-            // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-            let old = unsafe { old.as_mut() };
-            if let Some(owner) = old.get_mut(1) {
-                *owner = 0;
-            }
-        }
-        // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-        if let Some(owner) = unsafe { len.as_mut() }.get_mut(1) {
-            *owner = 1;
-        }
-        *w = Some((input, output, len));
-    });
+    WIRE.with(|w| *w.borrow_mut() = Some((input, output, len)));
 }
 
 /// Copies a result that did not fit into the (now larger) result buffer.
@@ -232,33 +211,6 @@ fn wire_io(
     })
 }
 
-static S_TRANSLATE_NON_STREAMING_RESPONSE_0: wire::Schema = wire::Schema::Dyn;
-static S_TRANSLATE_NON_STREAMING_RESPONSE_1: wire::Schema = wire::Schema::Dyn;
-static S_TRANSLATE_NON_STREAMING_RESPONSE_2: wire::Schema = wire::Schema::Dyn;
-static S_TRANSLATE_NON_STREAMING_RESPONSE_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `translateNonStreamingResponse` over the binary wire.
-#[napi(js_name = "translateNonStreamingResponseWire")]
-pub fn translate_non_streaming_response_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let response_body: serde_json::Value =
-            wire::read_value(r, &S_TRANSLATE_NON_STREAMING_RESPONSE_0)?;
-        let target_format: serde_json::Value =
-            wire::read_value(r, &S_TRANSLATE_NON_STREAMING_RESPONSE_1)?;
-        let source_format: serde_json::Value =
-            wire::read_value(r, &S_TRANSLATE_NON_STREAMING_RESPONSE_2)?;
-        let custom_tool_names: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
-        let out = &port::translate_non_streaming_response(
-            response_body,
-            target_format,
-            source_format,
-            custom_tool_names,
-        )?;
-        wire::write_value(w, out, &S_TRANSLATE_NON_STREAMING_RESPONSE_OUT)?;
-        Ok(())
-    })
-}
-
 static S_EXTRACT_REQUEST_CONFIG_0: wire::Schema = wire::Schema::Dyn;
 static S_EXTRACT_REQUEST_CONFIG_1: wire::Schema = wire::Schema::Dyn;
 static S_EXTRACT_REQUEST_CONFIG_OUT: wire::Schema = wire::Schema::Dyn;
@@ -267,8 +219,8 @@ static S_EXTRACT_REQUEST_CONFIG_OUT: wire::Schema = wire::Schema::Dyn;
 #[napi(js_name = "extractRequestConfigWire")]
 pub fn extract_request_config_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let body: serde_json::Value = wire::read_value(r, &S_EXTRACT_REQUEST_CONFIG_0)?;
-        let stream: serde_json::Value = wire::read_value(r, &S_EXTRACT_REQUEST_CONFIG_1)?;
+        let body: Value = wire::read_value(r, &S_EXTRACT_REQUEST_CONFIG_0)?;
+        let stream: Value = wire::read_value(r, &S_EXTRACT_REQUEST_CONFIG_1)?;
         let out = &port::extract_request_config(body, stream)?;
         wire::write_value(w, out, &S_EXTRACT_REQUEST_CONFIG_OUT)?;
         Ok(())
@@ -282,8 +234,7 @@ static S_EXTRACT_USAGE_FROM_RESPONSE_OUT: wire::Schema = wire::Schema::Dyn;
 #[napi(js_name = "extractUsageFromResponseWire")]
 pub fn extract_usage_from_response_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let response_body: serde_json::Value =
-            wire::read_value(r, &S_EXTRACT_USAGE_FROM_RESPONSE_0)?;
+        let response_body: Value = wire::read_value(r, &S_EXTRACT_USAGE_FROM_RESPONSE_0)?;
         let out = &port::extract_usage_from_response(response_body)?;
         wire::write_value(w, out, &S_EXTRACT_USAGE_FROM_RESPONSE_OUT)?;
         Ok(())
@@ -297,8 +248,8 @@ static S_BUILD_REQUEST_DETAIL_OUT: wire::Schema = wire::Schema::Dyn;
 #[napi(js_name = "buildRequestDetailWire")]
 pub fn build_request_detail_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let base: serde_json::Value = wire::read_value(r, &S_BUILD_REQUEST_DETAIL_0)?;
-        let overrides: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
+        let base: Value = wire::read_value(r, &S_BUILD_REQUEST_DETAIL_0)?;
+        let overrides: Option<Value> = wire::read_dyn_opt(r)?;
         let out = &port::build_request_detail(base, overrides)?;
         wire::write_value(w, out, &S_BUILD_REQUEST_DETAIL_OUT)?;
         Ok(())
@@ -312,7 +263,7 @@ static S_FORMAT_DONE_LINE_OUT: wire::Schema = wire::Schema::Dyn;
 #[napi(js_name = "formatDoneLineWire")]
 pub fn format_done_line_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let arg0: serde_json::Value = wire::read_value(r, &S_FORMAT_DONE_LINE_0)?;
+        let arg0: Value = wire::read_value(r, &S_FORMAT_DONE_LINE_0)?;
         let out = &port::format_done_line(arg0)?;
         wire::write_value(w, out, &S_FORMAT_DONE_LINE_OUT)?;
         Ok(())
@@ -327,11 +278,34 @@ static S_PARSE_SSE_TO_OPEN_AI_RESPONSE_OUT: wire::Schema = wire::Schema::Dyn;
 #[napi(js_name = "parseSSEToOpenAIResponseWire")]
 pub fn parse_sse_to_open_ai_response_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let raw_sse: serde_json::Value = wire::read_value(r, &S_PARSE_SSE_TO_OPEN_AI_RESPONSE_0)?;
-        let fallback_model: serde_json::Value =
-            wire::read_value(r, &S_PARSE_SSE_TO_OPEN_AI_RESPONSE_1)?;
+        let raw_sse: Value = wire::read_value(r, &S_PARSE_SSE_TO_OPEN_AI_RESPONSE_0)?;
+        let fallback_model: Value = wire::read_value(r, &S_PARSE_SSE_TO_OPEN_AI_RESPONSE_1)?;
         let out = &port::parse_sse_to_open_ai_response(raw_sse, fallback_model)?;
         wire::write_value(w, out, &S_PARSE_SSE_TO_OPEN_AI_RESPONSE_OUT)?;
+        Ok(())
+    })
+}
+
+static S_TRANSLATE_NON_STREAMING_RESPONSE_0: wire::Schema = wire::Schema::Dyn;
+static S_TRANSLATE_NON_STREAMING_RESPONSE_1: wire::Schema = wire::Schema::Dyn;
+static S_TRANSLATE_NON_STREAMING_RESPONSE_2: wire::Schema = wire::Schema::Dyn;
+static S_TRANSLATE_NON_STREAMING_RESPONSE_OUT: wire::Schema = wire::Schema::Dyn;
+
+/// `translateNonStreamingResponse` over the binary wire.
+#[napi(js_name = "translateNonStreamingResponseWire")]
+pub fn translate_non_streaming_response_wire() -> napi::Result<f64> {
+    wire_io(|r, w| {
+        let response_body: Value = wire::read_value(r, &S_TRANSLATE_NON_STREAMING_RESPONSE_0)?;
+        let target_format: Value = wire::read_value(r, &S_TRANSLATE_NON_STREAMING_RESPONSE_1)?;
+        let source_format: Value = wire::read_value(r, &S_TRANSLATE_NON_STREAMING_RESPONSE_2)?;
+        let custom_tool_names: Option<Value> = wire::read_dyn_opt(r)?;
+        let out = &port::translate_non_streaming_response(
+            response_body,
+            target_format,
+            source_format,
+            custom_tool_names,
+        )?;
+        wire::write_value(w, out, &S_TRANSLATE_NON_STREAMING_RESPONSE_OUT)?;
         Ok(())
     })
 }
