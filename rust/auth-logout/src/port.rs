@@ -6,7 +6,6 @@
 
 #![forbid(unsafe_code)]
 
-
 /// Port of `POST` (`src/app/api/auth/logout/route.js:5`).
 pub async fn post() -> Result<serde_json::Value, String> {
     unimplemented!("port `POST` from src/app/api/auth/logout/route.js")
