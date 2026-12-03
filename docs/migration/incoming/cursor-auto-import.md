@@ -1,14 +1,17 @@
 # cursor-auto-import — src/app/api/oauth/cursor/auto-import/
-
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `src/app/api/oauth/cursor/auto-import/` (`GET` — 0 ported, 1 js_only) | n/a (Next.js route) | local | no (pending enable) | record 0 cases, diff n/a, gate fail (recording+behavior only) | js_only |
+| `src/app/api/oauth/cursor/auto-import/` (`GET` js_only) | n/a (route handler) | local | no (pending enable) | diff n/a (0 cases), gate fail — empty recording | PARTIAL |
 
-Notes: `GET` (route.js:177) probes the filesystem (`fs.access`,
-`os.homedir`), spawns `sqlite3`/`which` via `child_process`, reads Cursor's
-`state.vscdb` via better-sqlite3, and returns `NextResponse.json`. Private
-helpers (`getCandidatePaths`, `normalize`, `extractTokensVia*`) are not
-module exports — no bridge surface. All gate checks pass except
-`recording`/`behavior` (zero recordable cases). Fixed a generated-lib.rs
-`unused_mut` clippy warning by hand (refresh would regenerate it). Do NOT
-`enable`.
+Notes: Single exported GET: probes fs for Cursor `state.vscdb` candidates
+(`os.homedir`, `process.env.APPDATA/LOCALAPPDATA`, `fs.access`), Linux
+`which cursor` check, then better-sqlite3 → `sqlite3` CLI subprocess →
+manual-paste fallback, all wrapped in `NextResponse.json`. Entirely IO/env-
+bound; private helpers (`getCandidatePaths`, `normalize`,
+`extractTokensVia*`) are not module exports so have no bridge surface.
+`GET` marked js_only; port.rs keeps a stub only so lib.rs compiles.
+Gate fails only on `ported` (stub) + `behavior` (0 recorded cases) —
+expected for a fully js_only unit (same as api-auth-oidc-start).
+`tests/unit/oauth-cursor-auto-import.test.js`: 8/8 fail — all 8 are
+catalogued in `tests/__baseline__/known-fails.txt` (pre-existing, JS
+untouched). Enable is safe later: js_only export re-exports the JS original.
