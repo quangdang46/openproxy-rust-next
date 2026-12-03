@@ -1,62 +1,62 @@
 {
- "schema": "rust-anything/bridge@1",
- "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
- "unit": "open-sse/executors/commandcode.js",
- "language": "ts",
- "kind": "napi",
- "crate_name": "executors-commandcode",
- "exports": [
-  {
-   "name": "parseCommandCodeError",
-   "file": "open-sse/executors/commandcode.js",
-   "line": 80,
-   "params": [
+  "schema": "rust-anything/bridge@1",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
+  "unit": "open-sse/executors/commandcode.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "executors-commandcode",
+  "exports": [
     {
-     "name": "event",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "parseCommandCodeError",
+      "file": "open-sse/executors/commandcode.js",
+      "line": 80,
+      "params": [
+        {
+          "name": "event",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
     }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  }
- ],
- "classes": [],
- "js_only": [
-  {
-   "name": "CommandCodeExecutor",
-   "file": "open-sse/executors/commandcode.js",
-   "line": 19,
-   "reason": "class: extends another class, async or generator method `execute`"
-  },
-  {
-   "name": "inspectAndWrapCommandCodeResponse",
-   "file": "open-sse/executors/commandcode.js",
-   "line": 140,
-   "params": [
+  ],
+  "classes": [],
+  "js_only": [
     {
-     "name": "originalResponse",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "CommandCodeExecutor",
+      "file": "open-sse/executors/commandcode.js",
+      "line": 19,
+      "reason": "class: extends another class, async or generator method `execute`"
     },
     {
-     "name": "model",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "inspectAndWrapCommandCodeResponse",
+      "file": "open-sse/executors/commandcode.js",
+      "line": 140,
+      "params": [
+        {
+          "name": "originalResponse",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "reads originalResponse.body stream + wraps Response — stream IO; record hangs on generated bodies, stays JS-side"
     }
-   ],
-   "returns": "unknown",
-   "is_async": true,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "reads originalResponse.body stream + wraps Response \u2014 stream IO; record hangs on generated bodies, stays JS-side"
-  }
- ]
+  ]
 }

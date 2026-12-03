@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
   "unit": "src/mitm/cert/",
   "language": "ts",
   "kind": "napi",
@@ -42,7 +42,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "calls generateRootCA: fs.existsSync/mkdirSync/writeFileSync + forge RSA keygen + Date.now \u2014 stays JS-side"
+      "reason": "calls generateRootCA: fs.existsSync/mkdirSync/writeFileSync + forge RSA keygen + Date.now — stays JS-side"
     },
     {
       "name": "checkCertInstalled",
@@ -61,7 +61,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "reads cert PEM (fs+crypto sha1) and spawns security/certutil via child_process \u2014 stays JS-side"
+      "reason": "reads cert PEM (fs+crypto sha1) and spawns security/certutil via child_process — stays JS-side"
     },
     {
       "name": "loadRootCA",
@@ -73,7 +73,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "reads rootCA.key/.crt PEMs from MITM_DIR into node-forge objects (not JSON-portable) \u2014 stays JS-side"
+      "reason": "reads rootCA.key/.crt PEMs from MITM_DIR into node-forge objects (not JSON-portable) — stays JS-side"
     },
     {
       "name": "generateLeafCert",
@@ -98,7 +98,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "node-forge RSA keygen + Math.random serial + forge cert objects for rootCA arg \u2014 stays JS-side"
+      "reason": "node-forge RSA keygen + Math.random serial + forge cert objects for rootCA arg — stays JS-side"
     },
     {
       "name": "isCertExpired",
@@ -117,7 +117,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "fs.readFileSync + forge.pki.certificateFromPem + Date.now clock \u2014 stays JS-side"
+      "reason": "fs.readFileSync + forge.pki.certificateFromPem + Date.now clock — stays JS-side"
     }
   ]
 }

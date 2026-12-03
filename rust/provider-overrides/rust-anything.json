@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
   "unit": "src/app/api/providers/[id]/overrides/",
   "language": "ts",
   "kind": "napi",
@@ -32,7 +32,7 @@
       "type_params": [],
       "uses_instanceof": false,
       "prints": true,
-      "reason": "Next.js route handler: SQLite settings (getSettings/updateSettings) + NextResponse; the pure helper normalizeOverride is module-internal (not exported) \u2014 stays JS-side"
+      "reason": "Next.js route handler: SQLite settings (getSettings/updateSettings) + NextResponse; the pure helper normalizeOverride is module-internal (not exported) — stays JS-side"
     },
     {
       "name": "PUT",
@@ -58,8 +58,8 @@
       "type_params": [],
       "uses_instanceof": false,
       "prints": true,
-      "reason": "Next.js route handler: SQLite settings (getSettings/updateSettings) + NextResponse; the pure helper normalizeOverride is module-internal (not exported) \u2014 stays JS-side"
+      "reason": "Next.js route handler: SQLite settings (getSettings/updateSettings) + NextResponse; the pure helper normalizeOverride is module-internal (not exported) — stays JS-side"
     }
   ],
-  "notes": "All exports are IO-bound Next.js route handlers (fs/child_process/DB/network/Response); nothing portable. Crate kept as js_only marker; gate cannot pass with an empty recording \u2014 expected."
+  "notes": "All exports are IO-bound Next.js route handlers (fs/child_process/DB/network/Response); nothing portable. Crate kept as js_only marker; gate cannot pass with an empty recording — expected."
 }

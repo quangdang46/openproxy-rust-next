@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
   "unit": "open-sse/utils/cursorProtobuf.js",
   "language": "ts",
   "kind": "napi",
@@ -677,7 +677,7 @@
       "name": "encodeMetadata",
       "file": "open-sse/utils/cursorProtobuf.js",
       "line": 423,
-      "reason": "process.platform/arch/version/cwd + new Date() \u2014 nondeterministic env-bound header"
+      "reason": "process.platform/arch/version/cwd + new Date() — nondeterministic env-bound header"
     },
     {
       "name": "encodeRequest",
@@ -695,7 +695,7 @@
       "name": "wrapConnectRPCFrame",
       "file": "open-sse/utils/cursorProtobuf.js",
       "line": 635,
-      "reason": "zlib gzipSync/gunzipSync \u2014 byte-parity of compressed frames not portable"
+      "reason": "zlib gzipSync/gunzipSync — byte-parity of compressed frames not portable"
     },
     {
       "name": "generateCursorBody",
@@ -713,7 +713,7 @@
       "name": "parseConnectRPCFrame",
       "file": "open-sse/utils/cursorProtobuf.js",
       "line": 739,
-      "reason": "zlib gunzipSync \u2014 byte-parity of decompression not portable"
+      "reason": "zlib gunzipSync — byte-parity of decompression not portable"
     }
   ],
   "notes": "22 of 29 named exports ported (pure ConnectRPC protobuf wire codec). decodeMessage returns $map markers -> real JS Map in index.cjs; Buffer results -> $buffer markers. js_only: uuidv4/gzipSync/env-metadata-bound request builders + frame wrappers."

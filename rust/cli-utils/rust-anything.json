@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router/cli",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
   "unit": "src/cli/utils/",
   "language": "ts",
   "kind": "napi",
@@ -343,7 +343,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "execSync pbcopy/clip/xclip \u2014 child_process IO stays JS"
+      "reason": "execSync pbcopy/clip/xclip — child_process IO stays JS"
     },
     {
       "name": "getEndpoint",
@@ -362,7 +362,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "await api.getTunnelStatus() \u2014 HTTP client IO stays JS"
+      "reason": "await api.getTunnelStatus() — HTTP client IO stays JS"
     },
     {
       "name": "getEndpointColored",
@@ -381,7 +381,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "await api.getTunnelStatus() via getEndpoint \u2014 IO stays JS"
+      "reason": "await api.getTunnelStatus() via getEndpoint — IO stays JS"
     },
     {
       "name": "prompt",
@@ -400,7 +400,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "readline.createInterface on process.stdin \u2014 TTY IO stays JS"
+      "reason": "readline.createInterface on process.stdin — TTY IO stays JS"
     },
     {
       "name": "select",
@@ -426,7 +426,7 @@
       "type_params": [],
       "uses_instanceof": false,
       "prints": true,
-      "reason": "readline loop on process.stdin \u2014 TTY IO stays JS"
+      "reason": "readline loop on process.stdin — TTY IO stays JS"
     },
     {
       "name": "confirm",
@@ -446,7 +446,7 @@
       "type_params": [],
       "uses_instanceof": false,
       "prints": true,
-      "reason": "readline loop on process.stdin \u2014 TTY IO stays JS"
+      "reason": "readline loop on process.stdin — TTY IO stays JS"
     },
     {
       "name": "pause",
@@ -465,7 +465,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "readline.createInterface on process.stdin \u2014 TTY IO stays JS"
+      "reason": "readline.createInterface on process.stdin — TTY IO stays JS"
     },
     {
       "name": "selectMenu",
@@ -515,7 +515,7 @@
       "type_params": [],
       "uses_instanceof": false,
       "prints": true,
-      "reason": "readline keypress + raw TTY mode + process.exit \u2014 TTY IO stays JS"
+      "reason": "readline keypress + raw TTY mode + process.exit — TTY IO stays JS"
     },
     {
       "name": "readPidRecord",
@@ -534,7 +534,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "fs.readFileSync + JSON.parse \u2014 fs IO stays JS"
+      "reason": "fs.readFileSync + JSON.parse — fs IO stays JS"
     },
     {
       "name": "isPidAlive",
@@ -559,7 +559,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "process.kill(pid,0) \u2014 process IO stays JS"
+      "reason": "process.kill(pid,0) — process IO stays JS"
     },
     {
       "name": "processMatchesExe",
@@ -584,7 +584,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "execFileSync tasklist/ps + fs.readlinkSync \u2014 process/fs IO stays JS"
+      "reason": "execFileSync tasklist/ps + fs.readlinkSync — process/fs IO stays JS"
     },
     {
       "name": "stopRecordedInstance",
@@ -609,7 +609,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "orchestrates isAlive/matchesExe/killPid (process.kill/taskkill) \u2014 IO stays JS; fn-valued options cannot cross the bridge"
+      "reason": "orchestrates isAlive/matchesExe/killPid (process.kill/taskkill) — IO stays JS; fn-valued options cannot cross the bridge"
     },
     {
       "name": "isPortInUse",
@@ -640,7 +640,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "net.connect TCP probe \u2014 socket IO stays JS"
+      "reason": "net.connect TCP probe — socket IO stays JS"
     },
     {
       "name": "waitForPortFree",
@@ -665,7 +665,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "setTimeout polling loop + isPortInUse \u2014 timers + IO stay JS"
+      "reason": "setTimeout polling loop + isPortInUse — timers + IO stay JS"
     },
     {
       "name": "waitForPidsExit",
@@ -690,7 +690,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "setTimeout polling loop + isPidAlive \u2014 timers + IO stay JS"
+      "reason": "setTimeout polling loop + isPidAlive — timers + IO stay JS"
     },
     {
       "name": "selectModelFromList",
@@ -722,7 +722,7 @@
       "type_params": [],
       "uses_instanceof": false,
       "prints": true,
-      "reason": "api.getAvailableModels/getProviders + interactive prompt loop \u2014 IO stays JS"
+      "reason": "api.getAvailableModels/getProviders + interactive prompt loop — IO stays JS"
     },
     {
       "name": "getAvailableModelsGrouped",
@@ -734,7 +734,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "api.getAvailableModels/getProviders \u2014 HTTP client IO stays JS"
+      "reason": "api.getAvailableModels/getProviders — HTTP client IO stays JS"
     }
   ]
 }

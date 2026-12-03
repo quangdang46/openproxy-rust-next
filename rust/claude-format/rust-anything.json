@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
   "unit": "open-sse/translator/formats/claude.js",
   "language": "ts",
   "kind": "napi",
@@ -200,7 +200,7 @@
       "mutates": [
         "body"
       ],
-      "reason": "Orchestrator depends on PROVIDERS registry quirks, two-phase getCapabilitiesForModel (catalog global state), js_only applyCloaking (randomBytes) and session-manager store \u2014 none linkable across the .node boundary; stays JS."
+      "reason": "Orchestrator depends on PROVIDERS registry quirks, two-phase getCapabilitiesForModel (catalog global state), js_only applyCloaking (randomBytes) and session-manager store — none linkable across the .node boundary; stays JS."
     }
   ]
 }

@@ -1,32 +1,32 @@
 {
- "schema": "rust-anything/bridge@1",
- "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
- "unit": "src/app/api/oauth/kiro/social-authorize/",
- "language": "ts",
- "kind": "napi",
- "crate_name": "social-authorize",
- "exports": [],
- "classes": [],
- "js_only": [
-  {
-   "name": "GET",
-   "file": "src/app/api/oauth/kiro/social-authorize/route.js",
-   "line": 10,
-   "params": [
+  "schema": "rust-anything/bridge@1",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
+  "unit": "src/app/api/oauth/kiro/social-authorize/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "social-authorize",
+  "exports": [],
+  "classes": [],
+  "js_only": [
     {
-     "name": "request",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "GET",
+      "file": "src/app/api/oauth/kiro/social-authorize/route.js",
+      "line": 10,
+      "params": [
+        {
+          "name": "request",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "prints": true,
+      "reason": "generatePKCE (crypto) + KiroService.buildSocialLoginUrl — IO/env stays JS"
     }
-   ],
-   "returns": "unknown",
-   "is_async": true,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "prints": true,
-   "reason": "generatePKCE (crypto) + KiroService.buildSocialLoginUrl \u2014 IO/env stays JS"
-  }
- ]
+  ]
 }

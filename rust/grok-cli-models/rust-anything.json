@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
   "unit": "open-sse/services/grokCliModels.js",
   "language": "ts",
   "kind": "napi",
@@ -55,7 +55,7 @@
       "name": "resolveGrokCliModels",
       "file": "open-sse/services/grokCliModels.js",
       "line": 73,
-      "reason": "async fetch + OAuth refresh retry \u2014 adapter keeps orchestration and calls the ported parseGrokCliModels"
+      "reason": "async fetch + OAuth refresh retry — adapter keeps orchestration and calls the ported parseGrokCliModels"
     }
   ]
 }

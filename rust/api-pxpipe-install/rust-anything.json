@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
   "unit": "src/app/api/pxpipe/install/",
   "language": "ts",
   "kind": "napi",
@@ -18,7 +18,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "Next.js route handler: @/lib/pxpipe install/unload/healthCheck (fs, npm child process, timers) + NextResponse \u2014 stays JS-side"
+      "reason": "Next.js route handler: @/lib/pxpipe install/unload/healthCheck (fs, npm child process, timers) + NextResponse — stays JS-side"
     }
   ]
 }

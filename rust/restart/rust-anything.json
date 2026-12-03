@@ -1,24 +1,24 @@
 {
- "schema": "rust-anything/bridge@1",
- "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
- "unit": "src/app/api/headroom/restart/",
- "language": "ts",
- "kind": "napi",
- "crate_name": "restart",
- "exports": [],
- "classes": [],
- "js_only": [
-  {
-   "name": "POST",
-   "file": "src/app/api/headroom/restart/route.js",
-   "line": 17,
-   "params": [],
-   "returns": "unknown",
-   "is_async": true,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "getSettings + restartHeadroomProxy process IO \u2014 stays JS"
-  }
- ]
+  "schema": "rust-anything/bridge@1",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
+  "unit": "src/app/api/headroom/restart/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "restart",
+  "exports": [],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "POST",
+      "file": "src/app/api/headroom/restart/route.js",
+      "line": 17,
+      "params": [],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "getSettings + restartHeadroomProxy process IO — stays JS"
+    }
+  ]
 }

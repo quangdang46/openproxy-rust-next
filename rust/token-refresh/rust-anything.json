@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
   "unit": "open-sse/services/tokenRefresh.js",
   "language": "ts",
   "kind": "napi",
@@ -97,38 +97,38 @@
       "name": "getAccessToken",
       "file": "open-sse/services/tokenRefresh.js",
       "line": 171,
-      "reason": "async dispatch to provider refresh fns (network) \u2014 stays JS"
+      "reason": "async dispatch to provider refresh fns (network) — stays JS"
     },
     {
       "name": "refreshTokenByProvider",
       "file": "open-sse/services/tokenRefresh.js",
       "line": 191,
-      "reason": "async dispatch to provider refresh fns (network) \u2014 stays JS"
+      "reason": "async dispatch to provider refresh fns (network) — stays JS"
     },
     {
       "name": "getAllAccessTokens",
       "file": "open-sse/services/tokenRefresh.js",
       "line": 246,
-      "reason": "async loop over getAccessToken (network) \u2014 stays JS"
+      "reason": "async loop over getAccessToken (network) — stays JS"
     },
     {
       "name": "refreshWithRetry",
       "file": "open-sse/services/tokenRefresh.js",
       "line": 266,
-      "reason": "async retry loop invoking a JS callback + setTimeout \u2014 stays JS"
+      "reason": "async retry loop invoking a JS callback + setTimeout — stays JS"
     },
     {
       "name": "refreshVertexToken",
       "file": "open-sse/services/tokenRefresh.js",
       "line": 83,
-      "reason": "jose JWT signing + fetch + vertexTokenCache Map + Date.now \u2014 stays JS"
+      "reason": "jose JWT signing + fetch + vertexTokenCache Map + Date.now — stays JS"
     },
     {
       "name": "(re-exports)",
       "file": "open-sse/services/tokenRefresh.js",
       "line": 26,
-      "reason": "re-exported provider refresh fns live in services/tokenRefresh/providers.js \u2014 separate unit"
+      "reason": "re-exported provider refresh fns live in services/tokenRefresh/providers.js — separate unit"
     }
   ],
-  "notes": "4 pure sync exports ported. parseVertexSaJson splits: index.cjs does typeof guard + JSON.parse (exact V8 semantics), Rust validates the service-account shape. getRefreshLeadMs can return inherited Object.prototype members (constructor/toString/__proto__) \u2014 emitted as $aliasproto and revived by index.cjs. formatProviderCredentials' log?.warn?. side effect stays in the JS adapter (null return triggers it). Exotic objects with custom toString/valueOf cannot cross the wire for ToPropertyKey coercion \u2014 documented limitation; real callers pass provider-id strings."
+  "notes": "4 pure sync exports ported. parseVertexSaJson splits: index.cjs does typeof guard + JSON.parse (exact V8 semantics), Rust validates the service-account shape. getRefreshLeadMs can return inherited Object.prototype members (constructor/toString/__proto__) — emitted as $aliasproto and revived by index.cjs. formatProviderCredentials' log?.warn?. side effect stays in the JS adapter (null return triggers it). Exotic objects with custom toString/valueOf cannot cross the wire for ToPropertyKey coercion — documented limitation; real callers pass provider-id strings."
 }

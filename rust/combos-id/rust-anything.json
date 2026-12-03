@@ -1,90 +1,90 @@
 {
- "schema": "rust-anything/bridge@1",
- "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
- "unit": "src/app/api/combos/[id]/",
- "language": "ts",
- "kind": "napi",
- "crate_name": "_id_",
- "exports": [],
- "classes": [],
- "js_only": [
-  {
-   "name": "GET",
-   "file": "src/app/api/combos/[id]/route.js",
-   "line": 9,
-   "params": [
+  "schema": "rust-anything/bridge@1",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
+  "unit": "src/app/api/combos/[id]/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "_id_",
+  "exports": [],
+  "classes": [],
+  "js_only": [
     {
-     "name": "request",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "GET",
+      "file": "src/app/api/combos/[id]/route.js",
+      "line": 9,
+      "params": [
+        {
+          "name": "request",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "arg1",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "prints": true,
+      "reason": "localDb getComboById IO — stays JS"
     },
     {
-     "name": "arg1",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": true,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "prints": true,
-   "reason": "localDb getComboById IO \u2014 stays JS"
-  },
-  {
-   "name": "PUT",
-   "file": "src/app/api/combos/[id]/route.js",
-   "line": 26,
-   "params": [
-    {
-     "name": "request",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "PUT",
+      "file": "src/app/api/combos/[id]/route.js",
+      "line": 26,
+      "params": [
+        {
+          "name": "request",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "arg1",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "prints": true,
+      "reason": "localDb getComboByName/getComboById/updateCombo + resetComboRotation — IO stays JS"
     },
     {
-     "name": "arg1",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "DELETE",
+      "file": "src/app/api/combos/[id]/route.js",
+      "line": 64,
+      "params": [
+        {
+          "name": "request",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "arg1",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "prints": true,
+      "reason": "localDb getComboById/deleteCombo + resetComboRotation — IO stays JS"
     }
-   ],
-   "returns": "unknown",
-   "is_async": true,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "prints": true,
-   "reason": "localDb getComboByName/getComboById/updateCombo + resetComboRotation \u2014 IO stays JS"
-  },
-  {
-   "name": "DELETE",
-   "file": "src/app/api/combos/[id]/route.js",
-   "line": 64,
-   "params": [
-    {
-     "name": "request",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    },
-    {
-     "name": "arg1",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": true,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "prints": true,
-   "reason": "localDb getComboById/deleteCombo + resetComboRotation \u2014 IO stays JS"
-  }
- ]
+  ]
 }

@@ -1,43 +1,43 @@
 {
- "schema": "rust-anything/bridge@1",
- "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
- "unit": "src/app/api/v1/messages/",
- "language": "ts",
- "kind": "napi",
- "crate_name": "v1-messages",
- "exports": [],
- "classes": [],
- "js_only": [
-  {
-   "name": "OPTIONS",
-   "file": "src/app/api/v1/messages/route.js",
-   "line": 19,
-   "params": [],
-   "returns": "unknown",
-   "is_async": true,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "Returns a Response with fixed CORS headers \u2014 Response objects cannot cross the N-API bridge; stays JS-side"
-  },
-  {
-   "name": "POST",
-   "file": "src/app/api/v1/messages/route.js",
-   "line": 32,
-   "params": [
+  "schema": "rust-anything/bridge@1",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
+  "unit": "src/app/api/v1/messages/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "v1-messages",
+  "exports": [],
+  "classes": [],
+  "js_only": [
     {
-     "name": "request",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "OPTIONS",
+      "file": "src/app/api/v1/messages/route.js",
+      "line": 19,
+      "params": [],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "Returns a Response with fixed CORS headers — Response objects cannot cross the N-API bridge; stays JS-side"
+    },
+    {
+      "name": "POST",
+      "file": "src/app/api/v1/messages/route.js",
+      "line": 32,
+      "params": [
+        {
+          "name": "request",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "Delegates to handleChat (@/sse/handlers/chat.js) — the full chat pipeline (translators, executors, SSE) stays JS-side"
     }
-   ],
-   "returns": "unknown",
-   "is_async": true,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "Delegates to handleChat (@/sse/handlers/chat.js) \u2014 the full chat pipeline (translators, executors, SSE) stays JS-side"
-  }
- ]
+  ]
 }

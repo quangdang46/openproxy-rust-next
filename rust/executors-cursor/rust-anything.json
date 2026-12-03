@@ -1,128 +1,128 @@
 {
- "schema": "rust-anything/bridge@1",
- "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
- "unit": "open-sse/executors/cursor.js",
- "language": "ts",
- "kind": "napi",
- "crate_name": "executors-cursor",
- "exports": [
-  {
-   "name": "isAgentCapableRequest",
-   "file": "open-sse/executors/cursor.js",
-   "line": 81,
-   "params": [
+  "schema": "rust-anything/bridge@1",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
+  "unit": "open-sse/executors/cursor.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "executors-cursor",
+  "exports": [
     {
-     "name": "body",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "isAgentCapableRequest",
+      "file": "open-sse/executors/cursor.js",
+      "line": 81,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "encodeKvClientMessage",
+      "file": "open-sse/executors/cursor.js",
+      "line": 242,
+      "params": [
+        {
+          "name": "kvId",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "resultField",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "resultPayload",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "metadata",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "tailOnlyCursorMessages",
+      "file": "open-sse/executors/cursor.js",
+      "line": 399,
+      "params": [
+        {
+          "name": "messages",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
     }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  },
-  {
-   "name": "encodeKvClientMessage",
-   "file": "open-sse/executors/cursor.js",
-   "line": 242,
-   "params": [
+  ],
+  "classes": [],
+  "js_only": [
     {
-     "name": "kvId",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "CursorExecutor",
+      "file": "open-sse/executors/cursor.js",
+      "line": 431,
+      "reason": "class: extends another class, async or generator method `makeFetchRequest`, async or generator method `executeAgent`, async or generator method `execute`, async or generator method `refreshCredentials`"
     },
     {
-     "name": "resultField",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    },
-    {
-     "name": "resultPayload",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    },
-    {
-     "name": "metadata",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "buildAgentRunFrame",
+      "file": "open-sse/executors/cursor.js",
+      "line": 114,
+      "params": [
+        {
+          "name": "messages",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "tools",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        },
+        {
+          "name": "reasoningEffort",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "calls crypto.randomUUID() (agentString field 2) — nondeterministic output cannot be diffed"
     }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  },
-  {
-   "name": "tailOnlyCursorMessages",
-   "file": "open-sse/executors/cursor.js",
-   "line": 399,
-   "params": [
-    {
-     "name": "messages",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  }
- ],
- "classes": [],
- "js_only": [
-  {
-   "name": "CursorExecutor",
-   "file": "open-sse/executors/cursor.js",
-   "line": 431,
-   "reason": "class: extends another class, async or generator method `makeFetchRequest`, async or generator method `executeAgent`, async or generator method `execute`, async or generator method `refreshCredentials`"
-  },
-  {
-   "name": "buildAgentRunFrame",
-   "file": "open-sse/executors/cursor.js",
-   "line": 114,
-   "params": [
-    {
-     "name": "messages",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    },
-    {
-     "name": "model",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    },
-    {
-     "name": "tools",
-     "ts_type": "unknown",
-     "optional": true,
-     "rest": false
-    },
-    {
-     "name": "reasoningEffort",
-     "ts_type": "unknown",
-     "optional": true,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "calls crypto.randomUUID() (agentString field 2) \u2014 nondeterministic output cannot be diffed"
-  }
- ]
+  ]
 }

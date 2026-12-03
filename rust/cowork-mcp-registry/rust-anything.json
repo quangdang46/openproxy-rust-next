@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
   "unit": "src/app/api/cli-tools/cowork-mcp-registry/",
   "language": "ts",
   "kind": "napi",
@@ -25,7 +25,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "\"use server\" Next.js route handler: paginates https://api.anthropic.com/mcp-registry with fetch, keeps mutable globalThis 1h cache, returns NextResponse.json \u2014 network + mutable state; next/server unresolvable outside Next bundler"
+      "reason": "\"use server\" Next.js route handler: paginates https://api.anthropic.com/mcp-registry with fetch, keeps mutable globalThis 1h cache, returns NextResponse.json — network + mutable state; next/server unresolvable outside Next bundler"
     }
   ]
 }

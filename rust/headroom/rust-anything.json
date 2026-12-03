@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
   "unit": "src/lib/headroom/",
   "language": "ts",
   "kind": "napi",
@@ -37,7 +37,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "execSync which/where + env PATH \u2014 process IO \u2014 stays JS-side"
+      "reason": "execSync which/where + env PATH — process IO — stays JS-side"
     },
     {
       "name": "findPython310",
@@ -49,7 +49,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "execSync python --version / pip show probes \u2014 process IO \u2014 stays JS-side"
+      "reason": "execSync python --version / pip show probes — process IO — stays JS-side"
     },
     {
       "name": "probeProxyRunning",
@@ -68,7 +68,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "fetch /health with AbortSignal timeout \u2014 network IO \u2014 stays JS-side"
+      "reason": "fetch /health with AbortSignal timeout — network IO — stays JS-side"
     },
     {
       "name": "getHeadroomStatus",
@@ -87,7 +87,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "aggregates findHeadroomBinary/findPython310/probeProxyRunning/getInstalledHeadroomExtras \u2014 process+network IO \u2014 stays JS-side"
+      "reason": "aggregates findHeadroomBinary/findPython310/probeProxyRunning/getInstalledHeadroomExtras — process+network IO — stays JS-side"
     },
     {
       "name": "getInstalledHeadroomExtras",
@@ -106,7 +106,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "execFileSync pip list \u2014 process IO \u2014 stays JS-side"
+      "reason": "execFileSync pip list — process IO — stays JS-side"
     },
     {
       "name": "isPidAlive",
@@ -125,7 +125,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "process.kill(pid,0) \u2014 process IO \u2014 stays JS-side"
+      "reason": "process.kill(pid,0) — process IO — stays JS-side"
     },
     {
       "name": "getManagedPid",
@@ -137,7 +137,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "fs.readFileSync pid file + process.kill \u2014 fs/process IO \u2014 stays JS-side"
+      "reason": "fs.readFileSync pid file + process.kill — fs/process IO — stays JS-side"
     },
     {
       "name": "startHeadroomProxy",
@@ -156,7 +156,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "fs/spawn detached child + pid file + timers \u2014 process/fs IO \u2014 stays JS-side"
+      "reason": "fs/spawn detached child + pid file + timers — process/fs IO — stays JS-side"
     },
     {
       "name": "stopHeadroomProxy",
@@ -168,7 +168,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "process.kill SIGTERM/SIGKILL + setTimeout \u2014 process/timer IO \u2014 stays JS-side"
+      "reason": "process.kill SIGTERM/SIGKILL + setTimeout — process/timer IO — stays JS-side"
     },
     {
       "name": "restartHeadroomProxy",
@@ -187,7 +187,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "process.kill + sleeps + startHeadroomProxy \u2014 process IO \u2014 stays JS-side"
+      "reason": "process.kill + sleeps + startHeadroomProxy — process IO — stays JS-side"
     },
     {
       "name": "getHeadroomLogTail",
@@ -206,7 +206,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "fs.readFileSync log \u2014 fs IO \u2014 stays JS-side"
+      "reason": "fs.readFileSync log — fs IO — stays JS-side"
     },
     {
       "name": "installHeadroomExtras",
@@ -225,7 +225,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "spawn pip install + fs log fd \u2014 process/fs IO \u2014 stays JS-side"
+      "reason": "spawn pip install + fs log fd — process/fs IO — stays JS-side"
     },
     {
       "name": "uninstallHeadroomExtras",
@@ -244,7 +244,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "spawn pip uninstall + fs log fd \u2014 process/fs IO \u2014 stays JS-side"
+      "reason": "spawn pip uninstall + fs log fd — process/fs IO — stays JS-side"
     },
     {
       "name": "getInstallLogTail",
@@ -263,7 +263,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "fs.readFileSync install log \u2014 fs IO \u2014 stays JS-side"
+      "reason": "fs.readFileSync install log — fs IO — stays JS-side"
     }
   ]
 }

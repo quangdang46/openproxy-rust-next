@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
   "unit": "open-sse/services/cursorModels.js",
   "language": "ts",
   "kind": "napi",
@@ -126,7 +126,7 @@
       "name": "resolveCursorModels",
       "file": "open-sse/services/cursorModels.js",
       "line": 238,
-      "reason": "async fetch + TTL cache + http2 \u2014 adapter keeps the orchestration and calls the ported parse/merge exports"
+      "reason": "async fetch + TTL cache + http2 — adapter keeps the orchestration and calls the ported parse/merge exports"
     },
     {
       "name": "clearCursorModelCache",

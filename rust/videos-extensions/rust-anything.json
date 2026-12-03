@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
   "unit": "src/app/api/v1/videos/extensions/",
   "language": "ts",
   "kind": "napi",
@@ -18,7 +18,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "OPTIONS returns a bare Response (records as {}, unverifiable per ADR-0003); POST delegates to handleVideoCreate \u2014 IO stays JS"
+      "reason": "OPTIONS returns a bare Response (records as {}, unverifiable per ADR-0003); POST delegates to handleVideoCreate — IO stays JS"
     },
     {
       "name": "POST",
@@ -37,7 +37,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "OPTIONS returns a bare Response (records as {}, unverifiable per ADR-0003); POST delegates to handleVideoCreate \u2014 IO stays JS"
+      "reason": "OPTIONS returns a bare Response (records as {}, unverifiable per ADR-0003); POST delegates to handleVideoCreate — IO stays JS"
     }
   ]
 }

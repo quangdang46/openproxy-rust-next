@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
   "unit": "open-sse/services/combo.js",
   "language": "ts",
   "kind": "napi",
@@ -187,31 +187,31 @@
       "name": "reorderByCapabilities",
       "file": "open-sse/services/combo.js",
       "line": 86,
-      "reason": "consumes getCapabilitiesForModel per model \u2014 stays JS"
+      "reason": "consumes getCapabilitiesForModel per model — stays JS"
     },
     {
       "name": "getRotatedModels",
       "file": "open-sse/services/combo.js",
       "line": 231,
-      "reason": "module-level rotation state (Map + Date.now) \u2014 stays JS"
+      "reason": "module-level rotation state (Map + Date.now) — stays JS"
     },
     {
       "name": "resetComboRotation",
       "file": "open-sse/services/combo.js",
       "line": 266,
-      "reason": "module-level rotation state \u2014 stays JS"
+      "reason": "module-level rotation state — stays JS"
     },
     {
       "name": "handleComboChat",
       "file": "open-sse/services/combo.js",
       "line": 354,
-      "reason": "async orchestration: streams, callbacks, I/O \u2014 stays JS"
+      "reason": "async orchestration: streams, callbacks, I/O — stays JS"
     },
     {
       "name": "handleFusionChat",
       "file": "open-sse/services/combo.js",
       "line": 820,
-      "reason": "async orchestration: Response objects, judge model calls \u2014 stays JS"
+      "reason": "async orchestration: Response objects, judge model calls — stays JS"
     }
   ],
   "notes": "3 pure sync exports ported: detectRequiredCapabilities (returns Set -> index.cjs rebuilds a real Set), getComboModelsFromData, isZeroContentResponse. detectRequiredCapabilities scans the trailing user turn across messages/input/contents keys with mime inference from block types, attachments, inlineData/fileData, and data URIs. Re-exported systemoneRouter helpers stay as re-exports. Wire limitations (Set identity, prototypes, custom toString) documented in parity-manual.mjs."

@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
   "unit": "open-sse/services/kimchiModels.js",
   "language": "ts",
   "kind": "napi",
@@ -108,7 +108,7 @@
       "name": "resolveKimchiModels",
       "file": "open-sse/services/kimchiModels.js",
       "line": 140,
-      "reason": "async fetch + sha256 cache key + TTL cache \u2014 adapter keeps orchestration and calls the ported normalizeKimchiModel"
+      "reason": "async fetch + sha256 cache key + TTL cache — adapter keeps orchestration and calls the ported normalizeKimchiModel"
     },
     {
       "name": "clearKimchiCatalog",

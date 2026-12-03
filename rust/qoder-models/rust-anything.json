@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
   "unit": "open-sse/services/qoderModels.js",
   "language": "ts",
   "kind": "napi",
@@ -49,32 +49,32 @@
       "name": "resolveQoderCredentials",
       "file": "open-sse/services/qoderModels.js",
       "line": 154,
-      "reason": "async PAT\u2192job-token exchange over fetch with region/proxy handling \u2014 network-bound, stays JS"
+      "reason": "async PAT→job-token exchange over fetch with region/proxy handling — network-bound, stays JS"
     },
     {
       "name": "getQoderModelConfig",
       "file": "open-sse/services/qoderModels.js",
       "line": 286,
-      "reason": "async fetch of per-model config \u2014 network-bound, stays JS"
+      "reason": "async fetch of per-model config — network-bound, stays JS"
     },
     {
       "name": "resolveQoderModels",
       "file": "open-sse/services/qoderModels.js",
       "line": 301,
-      "reason": "async catalog fetch + TTL cache + inflight dedup \u2014 network/orchestration, stays JS"
+      "reason": "async catalog fetch + TTL cache + inflight dedup — network/orchestration, stays JS"
     },
     {
       "name": "invalidateQoderCatalog",
       "file": "open-sse/services/qoderModels.js",
       "line": 398,
-      "reason": "mutates JS-side catalogCache keyed by credentials \u2014 cache stays JS"
+      "reason": "mutates JS-side catalogCache keyed by credentials — cache stays JS"
     },
     {
       "name": "clearQoderCatalog",
       "file": "open-sse/services/qoderModels.js",
       "line": 403,
-      "reason": "clears the JS-side catalogCache \u2014 cache stays JS"
+      "reason": "clears the JS-side catalogCache — cache stays JS"
     }
   ],
-  "notes": "isQoderPat + routableQoderModels ported; QODER_STATIC_MODEL_CONFIGS embedded as the two display_name entries (smodel/Sonus, cmodel/Cantus) from open-sse/shared/qoder/constants.js \u2014 snapshot at port time. Async fetch/cache exports remain JS-side; routableQoderModels is pure given the catalog argument."
+  "notes": "isQoderPat + routableQoderModels ported; QODER_STATIC_MODEL_CONFIGS embedded as the two display_name entries (smodel/Sonus, cmodel/Cantus) from open-sse/shared/qoder/constants.js — snapshot at port time. Async fetch/cache exports remain JS-side; routableQoderModels is pure given the catalog argument."
 }

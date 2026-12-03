@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
   "unit": "src/app/api/cli-tools/grok-build-settings/",
   "language": "ts",
   "kind": "napi",
@@ -12,19 +12,19 @@
       "name": "GET",
       "file": "src/app/api/cli-tools/grok-build-settings/route.js",
       "line": 76,
-      "reason": "Next.js route handler \u2014 fs (~/.grok/config.toml) + child_process which \u2014 IO-bound, stays JS"
+      "reason": "Next.js route handler — fs (~/.grok/config.toml) + child_process which — IO-bound, stays JS"
     },
     {
       "name": "POST",
       "file": "src/app/api/cli-tools/grok-build-settings/route.js",
       "line": 100,
-      "reason": "Next.js route handler \u2014 fs write + resolveCliApiKey + request.json \u2014 IO-bound, stays JS"
+      "reason": "Next.js route handler — fs write + resolveCliApiKey + request.json — IO-bound, stays JS"
     },
     {
       "name": "DELETE",
       "file": "src/app/api/cli-tools/grok-build-settings/route.js",
       "line": 131,
-      "reason": "Next.js route handler \u2014 fs read/write of ~/.grok/config.toml \u2014 IO-bound, stays JS"
+      "reason": "Next.js route handler — fs read/write of ~/.grok/config.toml — IO-bound, stays JS"
     }
   ]
 }

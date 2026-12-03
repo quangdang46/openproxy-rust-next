@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
   "unit": "rust/openai-to-kiro/oracle.mjs",
   "language": "ts",
   "kind": "napi",
@@ -11,11 +11,36 @@
       "file": "rust/openai-to-kiro/oracle.mjs",
       "line": 321,
       "params": [
-        { "name": "model", "ts_type": "unknown", "optional": false, "rest": false },
-        { "name": "body", "ts_type": "unknown", "optional": false, "rest": false },
-        { "name": "stream", "ts_type": "unknown", "optional": false, "rest": false },
-        { "name": "credentials", "ts_type": "unknown", "optional": false, "rest": false },
-        { "name": "entropy", "ts_type": "unknown", "optional": false, "rest": false }
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "stream",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "credentials",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "entropy",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
       ],
       "returns": "unknown",
       "is_async": false,

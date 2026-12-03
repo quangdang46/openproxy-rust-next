@@ -1,61 +1,61 @@
 {
- "schema": "rust-anything/bridge@1",
- "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
- "unit": "open-sse/executors/chatgpt-web/attachments.js",
- "language": "ts",
- "kind": "napi",
- "crate_name": "chatgpt-web-attachments",
- "exports": [
-  {
-   "name": "isChatGptWebAttachmentContentPart",
-   "file": "open-sse/executors/chatgpt-web/attachments.js",
-   "line": 92,
-   "params": [
+  "schema": "rust-anything/bridge@1",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
+  "unit": "open-sse/executors/chatgpt-web/attachments.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "chatgpt-web-attachments",
+  "exports": [
     {
-     "name": "value",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  },
-  {
-   "name": "extractChatGptWebAttachmentSources",
-   "file": "open-sse/executors/chatgpt-web/attachments.js",
-   "line": 140,
-   "params": [
+      "name": "isChatGptWebAttachmentContentPart",
+      "file": "open-sse/executors/chatgpt-web/attachments.js",
+      "line": 92,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
     {
-     "name": "messages",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "extractChatGptWebAttachmentSources",
+      "file": "open-sse/executors/chatgpt-web/attachments.js",
+      "line": 140,
+      "params": [
+        {
+          "name": "messages",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
     }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  }
- ],
- "classes": [],
- "js_only": [
-  {
-   "name": "ChatGptWebAttachmentError",
-   "file": "open-sse/executors/chatgpt-web/attachments.js",
-   "line": 24,
-   "reason": "class: extends another class"
-  },
-  {
-   "name": "resolveChatGptWebAttachments",
-   "file": "open-sse/executors/chatgpt-web/attachments.js",
-   "line": 199,
-   "reason": "returns Buffer bytes (not JSON-serializable) and depends on imageSniff crate; async"
-  }
- ]
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "ChatGptWebAttachmentError",
+      "file": "open-sse/executors/chatgpt-web/attachments.js",
+      "line": 24,
+      "reason": "class: extends another class"
+    },
+    {
+      "name": "resolveChatGptWebAttachments",
+      "file": "open-sse/executors/chatgpt-web/attachments.js",
+      "line": 199,
+      "reason": "returns Buffer bytes (not JSON-serializable) and depends on imageSniff crate; async"
+    }
+  ]
 }

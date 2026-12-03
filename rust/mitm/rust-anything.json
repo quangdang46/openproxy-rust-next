@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
   "unit": "src/mitm/",
   "language": "ts",
   "kind": "napi",
@@ -218,7 +218,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "fs.existsSync/readFileSync on $DATA_DIR/mitm/aliases.json + module-level DATA_DIR env-derived path \u2014 fs IO"
+      "reason": "fs.existsSync/readFileSync on $DATA_DIR/mitm/aliases.json + module-level DATA_DIR env-derived path — fs IO"
     },
     {
       "name": "dumpRequest",
@@ -249,7 +249,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "fs.writeFileSync to DUMP_DIR + new Date() timestamp \u2014 fs IO"
+      "reason": "fs.writeFileSync to DUMP_DIR + new Date() timestamp — fs IO"
     },
     {
       "name": "getMitmStatus",
@@ -261,7 +261,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "fs.existsSync/readFileSync PID_FILE + checkAllDNSStatus/exec + https \u2014 fs/process IO"
+      "reason": "fs.existsSync/readFileSync PID_FILE + checkAllDNSStatus/exec + https — fs/process IO"
     },
     {
       "name": "disableToolDNS",
@@ -286,7 +286,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "removeDNSEntry \u2192 /etc/hosts write + sudo exec \u2014 fs/process IO"
+      "reason": "removeDNSEntry → /etc/hosts write + sudo exec — fs/process IO"
     },
     {
       "name": "loadEncryptedPassword",
@@ -298,7 +298,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "awaits _getSettings hook (initDbHooks state) + crypto.decryptPassword \u2014 IO/state"
+      "reason": "awaits _getSettings hook (initDbHooks state) + crypto.decryptPassword — IO/state"
     },
     {
       "name": "isAdmin",
@@ -310,7 +310,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "execSync('net session') / process.getuid \u2014 process IO"
+      "reason": "execSync('net session') / process.getuid — process IO"
     },
     {
       "name": "log",
@@ -329,7 +329,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "console.log + new Date().toLocaleTimeString \u2014 prints and reads the clock"
+      "reason": "console.log + new Date().toLocaleTimeString — prints and reads the clock"
     },
     {
       "name": "createResponseDumper",
@@ -354,7 +354,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "returns an object of closures capturing fs/DUMP_DIR/Date; fs.writeFileSync on end() \u2014 fs IO, non-serializable"
+      "reason": "returns an object of closures capturing fs/DUMP_DIR/Date; fs.writeFileSync on end() — fs IO, non-serializable"
     },
     {
       "name": "enableToolDNS",
@@ -379,7 +379,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "addDNSEntry \u2192 /etc/hosts write + sudo exec \u2014 fs/process IO"
+      "reason": "addDNSEntry → /etc/hosts write + sudo exec — fs/process IO"
     },
     {
       "name": "getCachedPassword",
@@ -391,7 +391,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "reads mutable module state globalThis.__mitmSudoPassword \u2014 not reproducible"
+      "reason": "reads mutable module state globalThis.__mitmSudoPassword — not reproducible"
     },
     {
       "name": "hasDnsPrivilege",
@@ -403,7 +403,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "isAdmin/execSync + cached/encrypted password state \u2014 process IO"
+      "reason": "isAdmin/execSync + cached/encrypted password state — process IO"
     },
     {
       "name": "runElevatedPowerShell",
@@ -422,7 +422,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "child_process exec + Buffer utf16le + Promise \u2014 process IO"
+      "reason": "child_process exec + Buffer utf16le + Promise — process IO"
     }
   ]
 }

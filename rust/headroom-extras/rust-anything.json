@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
   "unit": "src/app/api/headroom/extras/",
   "language": "ts",
   "kind": "napi",
@@ -25,7 +25,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "Next.js route handler: headroom python detection + pip install/uninstall process IO + NextResponse \u2014 stays JS-side"
+      "reason": "Next.js route handler: headroom python detection + pip install/uninstall process IO + NextResponse — stays JS-side"
     },
     {
       "name": "POST",
@@ -44,7 +44,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "Next.js route handler: headroom python detection + pip install/uninstall process IO + NextResponse \u2014 stays JS-side"
+      "reason": "Next.js route handler: headroom python detection + pip install/uninstall process IO + NextResponse — stays JS-side"
     },
     {
       "name": "DELETE",
@@ -63,8 +63,8 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "Next.js route handler: headroom python detection + pip install/uninstall process IO + NextResponse \u2014 stays JS-side"
+      "reason": "Next.js route handler: headroom python detection + pip install/uninstall process IO + NextResponse — stays JS-side"
     }
   ],
-  "notes": "GET (?log=1 tail / status via findPython310+getInstalledHeadroomExtras), POST installHeadroomExtras, DELETE uninstallHeadroomExtras \u2014 all process/fs IO via @/lib/headroom/*. record impossible: module imports next/server (ERR_MODULE_NOT_FOUND under plain Node)."
+  "notes": "GET (?log=1 tail / status via findPython310+getInstalledHeadroomExtras), POST installHeadroomExtras, DELETE uninstallHeadroomExtras — all process/fs IO via @/lib/headroom/*. record impossible: module imports next/server (ERR_MODULE_NOT_FOUND under plain Node)."
 }

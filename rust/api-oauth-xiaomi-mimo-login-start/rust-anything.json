@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
   "unit": "src/app/api/oauth/xiaomi-mimo/login/start/",
   "language": "ts",
   "kind": "napi",
@@ -12,7 +12,7 @@
       "name": "POST",
       "file": "src/app/api/oauth/xiaomi-mimo/login/start/route.js",
       "line": 71,
-      "reason": "Next.js route handler \u2014 node:http CONNECT proxy probe + loginUpstreamFetch hops + session cookie + NextResponse \u2014 IO-bound, stays JS"
+      "reason": "Next.js route handler — node:http CONNECT proxy probe + loginUpstreamFetch hops + session cookie + NextResponse — IO-bound, stays JS"
     }
   ]
 }

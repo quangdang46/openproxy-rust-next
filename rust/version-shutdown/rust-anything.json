@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
   "unit": "src/app/api/version/shutdown/",
   "language": "ts",
   "kind": "napi",
@@ -18,7 +18,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "Next.js route handler: killAppProcesses + setTimeout(process.exit) \u2014 process IO stays JS"
+      "reason": "Next.js route handler: killAppProcesses + setTimeout(process.exit) — process IO stays JS"
     }
   ]
 }

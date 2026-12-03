@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
   "unit": "src/app/api/proxy-pools/netlify-deploy/",
   "language": "ts",
   "kind": "napi",
@@ -26,7 +26,7 @@
       "type_params": [],
       "uses_instanceof": false,
       "prints": true,
-      "reason": "Next.js route handler: Netlify deploy fetch chain + createProxyPool DB write + NextResponse \u2014 stays JS-side"
+      "reason": "Next.js route handler: Netlify deploy fetch chain + createProxyPool DB write + NextResponse — stays JS-side"
     }
   ],
   "notes": "POST does a 4-step Netlify deploy (create site, digest deploy, conditional uploads, poll) then createProxyPool. sanitizeSiteName/readError are private. All IO-bound. record impossible: module imports next/server (ERR_MODULE_NOT_FOUND under plain Node)."

@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
   "unit": "src/app/api/provider-nodes/",
   "language": "ts",
   "kind": "napi",
@@ -19,7 +19,7 @@
       "type_params": [],
       "uses_instanceof": false,
       "prints": true,
-      "reason": "Next.js route handler: @/models createProviderNode/getProviderNodes (SQLite) + NextResponse \u2014 stays JS-side"
+      "reason": "Next.js route handler: @/models createProviderNode/getProviderNodes (SQLite) + NextResponse — stays JS-side"
     },
     {
       "name": "POST",
@@ -39,7 +39,7 @@
       "type_params": [],
       "uses_instanceof": false,
       "prints": true,
-      "reason": "Next.js route handler: @/models createProviderNode/getProviderNodes (SQLite) + NextResponse \u2014 stays JS-side"
+      "reason": "Next.js route handler: @/models createProviderNode/getProviderNodes (SQLite) + NextResponse — stays JS-side"
     }
   ]
 }

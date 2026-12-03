@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
   "unit": "open-sse/utils/proxyFetch.js",
   "language": "ts",
   "kind": "napi",
@@ -56,7 +56,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "constructs/caches undici Agents keyed by proxy+TLS config \u2014 dispatcher objects and module-level Maps cannot cross the bridge; stays JS"
+      "reason": "constructs/caches undici Agents keyed by proxy+TLS config — dispatcher objects and module-level Maps cannot cross the bridge; stays JS"
     },
     {
       "name": "getFreshRetryDispatcher",
@@ -75,7 +75,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "constructs/caches undici Agents keyed by proxy+TLS config \u2014 dispatcher objects and module-level Maps cannot cross the bridge; stays JS"
+      "reason": "constructs/caches undici Agents keyed by proxy+TLS config — dispatcher objects and module-level Maps cannot cross the bridge; stays JS"
     }
   ]
 }

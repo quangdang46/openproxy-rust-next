@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
   "unit": "open-sse/utils/ollamaTransform.js",
   "language": "ts",
   "kind": "napi",
@@ -31,7 +31,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "returns a web TransformStream/Response pipeline \u2014 streams cannot cross the bridge; stays JS"
+      "reason": "returns a web TransformStream/Response pipeline — streams cannot cross the bridge; stays JS"
     }
   ]
 }

@@ -1,133 +1,133 @@
 {
- "schema": "rust-anything/bridge@1",
- "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
- "unit": "open-sse/executors/chatgpt-web/adapter.js",
- "language": "ts",
- "kind": "napi",
- "crate_name": "chatgpt-web-adapter",
- "exports": [
-  {
-   "name": "normalizeChatGptWebStorageState",
-   "file": "open-sse/executors/chatgpt-web/adapter.js",
-   "line": 79,
-   "params": [
+  "schema": "rust-anything/bridge@1",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
+  "unit": "open-sse/executors/chatgpt-web/adapter.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "chatgpt-web-adapter",
+  "exports": [
     {
-     "name": "value",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  },
-  {
-   "name": "chatGptWebStorageStateFromCookieHeader",
-   "file": "open-sse/executors/chatgpt-web/adapter.js",
-   "line": 97,
-   "params": [
-    {
-     "name": "raw",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  },
-  {
-   "name": "prepareChatGptWebBrowserRequest",
-   "file": "open-sse/executors/chatgpt-web/adapter.js",
-   "line": 325,
-   "params": [
-    {
-     "name": "model",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "normalizeChatGptWebStorageState",
+      "file": "open-sse/executors/chatgpt-web/adapter.js",
+      "line": 79,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
     },
     {
-     "name": "body",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  },
-  {
-   "name": "resolveChatGptWebPluginHints",
-   "file": "open-sse/executors/chatgpt-web/adapter.js",
-   "line": 338,
-   "params": [
+      "name": "chatGptWebStorageStateFromCookieHeader",
+      "file": "open-sse/executors/chatgpt-web/adapter.js",
+      "line": 97,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
     {
-     "name": "value",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  },
-  {
-   "name": "readStorageState",
-   "file": "open-sse/executors/chatgpt-web/adapter.js",
-   "line": 356,
-   "params": [
+      "name": "prepareChatGptWebBrowserRequest",
+      "file": "open-sse/executors/chatgpt-web/adapter.js",
+      "line": 325,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
     {
-     "name": "credentials",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "resolveChatGptWebPluginHints",
+      "file": "open-sse/executors/chatgpt-web/adapter.js",
+      "line": 338,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "readStorageState",
+      "file": "open-sse/executors/chatgpt-web/adapter.js",
+      "line": 356,
+      "params": [
+        {
+          "name": "credentials",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
     }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  }
- ],
- "classes": [],
- "js_only": [
-  {
-   "name": "resolveChatGptWebChromeExecutable",
-   "file": "open-sse/executors/chatgpt-web/adapter.js",
-   "line": 380,
-   "reason": "reads the environment (`process.env`): the recording would hold this machine's value"
-  },
-  {
-   "name": "createDefaultSession",
-   "file": "open-sse/executors/chatgpt-web/adapter.js",
-   "line": 404,
-   "reason": "services/browserPool.js Playwright pool IO"
-  },
-  {
-   "name": "buildChatGptWebOpenAiResponse",
-   "file": "open-sse/executors/chatgpt-web/adapter.js",
-   "line": 432,
-   "reason": "returns a Response object (not JSON-serializable) + randomUUID/Date.now"
-  },
-  {
-   "name": "executeChatGptWebCleanRoom",
-   "file": "open-sse/executors/chatgpt-web/adapter.js",
-   "line": 480,
-   "reason": "orchestrates browser session + attachments + tool-mode IO"
-  }
- ]
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "resolveChatGptWebChromeExecutable",
+      "file": "open-sse/executors/chatgpt-web/adapter.js",
+      "line": 380,
+      "reason": "reads the environment (`process.env`): the recording would hold this machine's value"
+    },
+    {
+      "name": "createDefaultSession",
+      "file": "open-sse/executors/chatgpt-web/adapter.js",
+      "line": 404,
+      "reason": "services/browserPool.js Playwright pool IO"
+    },
+    {
+      "name": "buildChatGptWebOpenAiResponse",
+      "file": "open-sse/executors/chatgpt-web/adapter.js",
+      "line": 432,
+      "reason": "returns a Response object (not JSON-serializable) + randomUUID/Date.now"
+    },
+    {
+      "name": "executeChatGptWebCleanRoom",
+      "file": "open-sse/executors/chatgpt-web/adapter.js",
+      "line": 480,
+      "reason": "orchestrates browser session + attachments + tool-mode IO"
+    }
+  ]
 }

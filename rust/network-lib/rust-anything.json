@@ -1,205 +1,205 @@
 {
- "schema": "rust-anything/bridge@1",
- "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
- "unit": "src/lib/network/",
- "language": "ts",
- "kind": "napi",
- "crate_name": "network-lib",
- "exports": [
-  {
-   "name": "sha1Hex",
-   "file": "src/lib/network/netlifyRelay.js",
-   "line": 98,
-   "params": [
+  "schema": "rust-anything/bridge@1",
+  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
+  "unit": "src/lib/network/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "network-lib",
+  "exports": [
     {
-     "name": "bytes",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  },
-  {
-   "name": "sha256Hex",
-   "file": "src/lib/network/netlifyRelay.js",
-   "line": 102,
-   "params": [
-    {
-     "name": "bytes",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  },
-  {
-   "name": "crc32",
-   "file": "src/lib/network/netlifyRelay.js",
-   "line": 119,
-   "params": [
-    {
-     "name": "bytes",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  },
-  {
-   "name": "buildRelayFunctionZip",
-   "file": "src/lib/network/netlifyRelay.js",
-   "line": 176,
-   "params": [],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  },
-  {
-   "name": "buildIndexFile",
-   "file": "src/lib/network/netlifyRelay.js",
-   "line": 182,
-   "params": [],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  },
-  {
-   "name": "buildRelayUrl",
-   "file": "src/lib/network/netlifyRelay.js",
-   "line": 187,
-   "params": [
-    {
-     "name": "siteUrl",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  },
-  {
-   "name": "netlifyHeaders",
-   "file": "src/lib/network/netlifyRelay.js",
-   "line": 191,
-   "params": [
-    {
-     "name": "token",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  }
- ],
- "classes": [],
- "js_only": [
-  {
-   "name": "resolveConnectionProxyConfig",
-   "file": "src/lib/network/connectionProxy.js",
-   "line": 66,
-   "reason": "prints (`console.error`): the recording only compares return values, not output"
-  },
-  {
-   "name": "ensureOutboundProxyInitialized",
-   "file": "src/lib/network/initOutboundProxy.js",
-   "line": 6,
-   "reason": "prints (`console.error`): the recording only compares return values, not output"
-  },
-  {
-   "name": "buildStoredZip",
-   "file": "src/lib/network/netlifyRelay.js",
-   "line": 127,
-   "reason": "checks `instanceof`: class identity does not survive the bridge"
-  },
-  {
-   "name": "pollDeployReady",
-   "file": "src/lib/network/netlifyRelay.js",
-   "line": 198,
-   "reason": "calls its parameter `fetchImpl`: a function value cannot cross the bridge"
-  },
-  {
-   "name": "applyOutboundProxyEnv",
-   "file": "src/lib/network/outboundProxy.js",
-   "line": 20,
-   "reason": "reads the environment (`process.env`): the recording would hold this machine's value"
-  },
-  {
-   "name": "pickProxyPoolId",
-   "file": "src/lib/network/connectionProxy.js",
-   "line": 18,
-   "params": [
-    {
-     "name": "poolIds",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "sha1Hex",
+      "file": "src/lib/network/netlifyRelay.js",
+      "line": 98,
+      "params": [
+        {
+          "name": "bytes",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
     },
     {
-     "name": "strategy",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "sha256Hex",
+      "file": "src/lib/network/netlifyRelay.js",
+      "line": 102,
+      "params": [
+        {
+          "name": "bytes",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
     },
     {
-     "name": "providerId",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "module-level rotateState Map (mutable module state) + Math.random() for \"random\" strategy \u2014 neither survives the bridge; stays JS-side"
-  },
-  {
-   "name": "testProxyUrl",
-   "file": "src/lib/network/proxyTest.js",
-   "line": 28,
-   "params": [
+      "name": "crc32",
+      "file": "src/lib/network/netlifyRelay.js",
+      "line": 119,
+      "params": [
+        {
+          "name": "bytes",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
     {
-     "name": "arg0",
-     "ts_type": "unknown",
-     "optional": true,
-     "rest": false
+      "name": "buildRelayFunctionZip",
+      "file": "src/lib/network/netlifyRelay.js",
+      "line": 176,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "buildIndexFile",
+      "file": "src/lib/network/netlifyRelay.js",
+      "line": 182,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "buildRelayUrl",
+      "file": "src/lib/network/netlifyRelay.js",
+      "line": 187,
+      "params": [
+        {
+          "name": "siteUrl",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "netlifyHeaders",
+      "file": "src/lib/network/netlifyRelay.js",
+      "line": 191,
+      "params": [
+        {
+          "name": "token",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
     }
-   ],
-   "returns": "unknown",
-   "is_async": true,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "undici ProxyAgent + fetch + AbortController timeout \u2014 network I/O stays JS-side"
-  }
- ]
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "resolveConnectionProxyConfig",
+      "file": "src/lib/network/connectionProxy.js",
+      "line": 66,
+      "reason": "prints (`console.error`): the recording only compares return values, not output"
+    },
+    {
+      "name": "ensureOutboundProxyInitialized",
+      "file": "src/lib/network/initOutboundProxy.js",
+      "line": 6,
+      "reason": "prints (`console.error`): the recording only compares return values, not output"
+    },
+    {
+      "name": "buildStoredZip",
+      "file": "src/lib/network/netlifyRelay.js",
+      "line": 127,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    },
+    {
+      "name": "pollDeployReady",
+      "file": "src/lib/network/netlifyRelay.js",
+      "line": 198,
+      "reason": "calls its parameter `fetchImpl`: a function value cannot cross the bridge"
+    },
+    {
+      "name": "applyOutboundProxyEnv",
+      "file": "src/lib/network/outboundProxy.js",
+      "line": 20,
+      "reason": "reads the environment (`process.env`): the recording would hold this machine's value"
+    },
+    {
+      "name": "pickProxyPoolId",
+      "file": "src/lib/network/connectionProxy.js",
+      "line": 18,
+      "params": [
+        {
+          "name": "poolIds",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "strategy",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "providerId",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "module-level rotateState Map (mutable module state) + Math.random() for \"random\" strategy — neither survives the bridge; stays JS-side"
+    },
+    {
+      "name": "testProxyUrl",
+      "file": "src/lib/network/proxyTest.js",
+      "line": 28,
+      "params": [
+        {
+          "name": "arg0",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "undici ProxyAgent + fetch + AbortController timeout — network I/O stays JS-side"
+    }
+  ]
 }
