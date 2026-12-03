@@ -1,33 +1,5 @@
 {
   "unit": "open-sse/executors/muse-web/",
-  "files": 5,
-  "fingerprint": "4b77c07249667e91",
-  "loosened": {
-    "float_tolerance": null,
-    "ignore_key_order": false,
-    "messages": false
-  },
-  "cases": 281,
-  "cases_hash": "6428c6d7fa77913a",
-  "coverage": {
-    "lines": 345,
-    "reached": 227,
-    "files": [
-      {
-        "file": "open-sse/executors/muse-web/dom.js",
-        "lines": 153,
-        "reached": 153,
-        "missed": ""
-      },
-      {
-        "file": "open-sse/executors/muse-web/session.js",
-        "lines": 192,
-        "reached": 74,
-        "missed": "21-24, 27-30, 33-36, 39-42, 67-68, 70-71, 92-99, 103-109, 111-117, 119-124, 135-136, 138-153, 155-160, 162-165, 167-173, 175-179, 181-203, 205-211"
-      }
-    ]
-  },
-  "generated": 281,
-  "dropped": 0,
-  "inapplicable": 0
+  "files": 3,
+  "fingerprint": "77136573b7063d61"
 }

@@ -393,7 +393,7 @@ pub fn plan_bulk_add_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
         let lines: Vec<String> = r.list(|r| r.string16())?;
         let existing_names: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
-        let opts: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
+        let opts: serde_json::Value = wire::read_dyn(r)?;
         let out = &port::plan_bulk_add(lines, existing_names, opts)?;
         w.tag(1);
         w.count(out.len());

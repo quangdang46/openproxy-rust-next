@@ -1,33 +1,5 @@
 {
   "unit": "src/lib/oauth/utils/",
-  "files": 46,
-  "fingerprint": "5d0e1541be75fcb4",
-  "loosened": {
-    "float_tolerance": null,
-    "ignore_key_order": false,
-    "messages": false
-  },
-  "cases": 330,
-  "cases_hash": "dc4267c3edd539d4",
-  "coverage": {
-    "lines": 71,
-    "reached": 56,
-    "files": [
-      {
-        "file": "src/lib/oauth/utils/pkce.js",
-        "lines": 34,
-        "reached": 21,
-        "missed": "9-10, 23-24, 30-32, 34-39"
-      },
-      {
-        "file": "src/lib/oauth/utils/ui.js",
-        "lines": 37,
-        "reached": 35,
-        "missed": "29-30"
-      }
-    ]
-  },
-  "generated": 330,
-  "dropped": 0,
-  "inapplicable": 0
+  "files": 6,
+  "fingerprint": "d6aeb2b2b916851e"
 }

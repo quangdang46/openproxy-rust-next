@@ -331,10 +331,11 @@ fn same_value_zero(a: &Value, b: &Value) -> bool {
     if strict_eq(a, b) {
         return true;
     }
-    if js_typeof(a) == "number" && js_typeof(b) == "number" {
-        if let (Some(x), Some(y)) = (crate::js::as_number(a), crate::js::as_number(b)) {
-            return x.is_nan() && y.is_nan();
-        }
+    if js_typeof(a) == "number"
+        && js_typeof(b) == "number"
+        && let (Some(x), Some(y)) = (crate::js::as_number(a), crate::js::as_number(b))
+    {
+        return x.is_nan() && y.is_nan();
     }
     false
 }
@@ -512,8 +513,9 @@ pub fn is_new_format_key(api_key: String) -> Result<bool, String> {
 
 /// `parseLine` (private) → (baseName, apiKey, providerSpecificData?).
 fn parse_bulk_line(line: &str, is_cloudflare_ai: bool) -> (String, String, Option<Value>) {
-    // /^LLM\|/i on the trimmed line — ASCII case-insensitive prefix.
-    if !is_cloudflare_ai && line.len() >= 4 && line[..4].eq_ignore_ascii_case("llm|") {
+    // /^LLM\|/i on the trimmed line — ASCII case-insensitive prefix, matched
+    // on UTF-16 code units (byte slicing would panic inside multi-byte chars).
+    if !is_cloudflare_ai && has_llm_pipe_prefix(line) {
         return ("LLM".to_string(), line.to_string(), None);
     }
     let parts: Vec<&str> = line.split('|').collect();
@@ -549,17 +551,27 @@ fn parse_bulk_line(line: &str, is_cloudflare_ai: bool) -> (String, String, Optio
     ("Key".to_string(), js_trim_str(parts[0]).to_string(), None)
 }
 
+/// `/^LLM\|/i` — first four UTF-16 units are `L`,`L`,`M`,`|` (L/M any case).
+fn has_llm_pipe_prefix(line: &str) -> bool {
+    let mut it = line.encode_utf16();
+    let (Some(a), Some(b), Some(c), Some(d)) = (it.next(), it.next(), it.next(), it.next()) else {
+        return false;
+    };
+    let lower = |u: u16, c: char| u == c as u16 || u == c.to_ascii_uppercase() as u16;
+    lower(a, 'l') && lower(b, 'l') && lower(c, 'm') && d == '|' as u16
+}
+
 /// Port of `planBulkAdd` (`src/shared/utils/bulkAdd.js:65`).
 pub fn plan_bulk_add(
     lines: Vec<String>,
     existing_names: Option<serde_json::Value>,
-    opts: Option<serde_json::Value>,
+    opts: serde_json::Value,
 ) -> Result<Vec<serde_json::Value>, String> {
     // `planBulkAdd(lines, existingNames, opts = {})` then
-    // `const { isCloudflareAi = false } = opts;` — undefined → {} default;
-    // null → "Cannot read properties of null (reading 'isCloudflareAi')";
-    // primitives box to objects with no such prop → default false.
-    let opts = opts.unwrap_or_else(|| Value::Object(Map::new()));
+    // `const { isCloudflareAi = false } = opts;` — `undefined` hits the `{}`
+    // default, `null` throws "Cannot read properties of null (reading
+    // 'isCloudflareAi')"; primitives box to objects with no such prop → false.
+    // `opts` arrives as a `Value` (not `Option`) so JS `null` stays `Null`.
     let is_cf = if opts.is_null() {
         return Err("Cannot read properties of null (reading 'isCloudflareAi')".into());
     } else {
@@ -571,15 +583,15 @@ pub fn plan_bulk_add(
 
     // `new Set(safeExisting.map(n => typeof n === "string" ? n.toLowerCase() : ""))`
     let mut used: Vec<String> = Vec::new();
-    if let Some(en) = &existing_names {
-        if let Value::Array(items) = en {
-            for n in items {
-                if js_typeof(n) == "string" {
-                    let units = crate::js::string_units(n).unwrap_or_default();
-                    used.push(String::from_utf16_lossy(&units).to_lowercase());
-                } else {
-                    used.push(String::new());
-                }
+    if let Some(en) = &existing_names
+        && let Value::Array(items) = en
+    {
+        for n in items {
+            if js_typeof(n) == "string" {
+                let units = crate::js::string_units(n).unwrap_or_default();
+                used.push(String::from_utf16_lossy(&units).to_lowercase());
+            } else {
+                used.push(String::new());
             }
         }
     }
@@ -601,7 +613,7 @@ pub fn plan_bulk_add(
         let name = loop {
             let candidate = format!("{base} {idx}");
             let key = candidate.to_lowercase();
-            if !used.iter().any(|u| *u == key) {
+            if !used.contains(&key) {
                 break candidate;
             }
             idx += 1;
@@ -750,11 +762,7 @@ pub fn get_deactivated_provider_ids(
     }
     indexed.sort_by_key(|(n, _)| *n);
     let mut out = Vec::new();
-    for (_, i) in indexed
-        .into_iter()
-        .map(|(n, i)| (n, i))
-        .chain(rest.into_iter().map(|i| (0, i)))
-    {
+    for (_, i) in indexed.into_iter().chain(rest.into_iter().map(|i| (0, i))) {
         if totals[i] > 0 && actives[i] == 0 {
             out.push(crate::js::utf16_string(&keys[i]));
         }
@@ -816,7 +824,7 @@ fn normalize_allow_entries(list: &Value) -> Vec<Value> {
             continue;
         }
         let key = String::from_utf16_lossy(trimmed).to_lowercase();
-        if seen.iter().any(|s| *s == key) {
+        if seen.contains(&key) {
             continue;
         }
         seen.push(key);
@@ -847,12 +855,11 @@ pub fn key_access_from_columns(
     }
     // `typeof allowCol === "string" && allowCol` → JSON.parse try/catch.
     let mut parsed = Value::Array(vec![]);
-    if js_typeof(&allow_col) == "string" {
-        if let Some(units) = crate::js::string_units(&allow_col) {
-            if !units.is_empty() {
-                parsed = js_json_parse_str(&units).unwrap_or(Value::Array(vec![]));
-            }
-        }
+    if js_typeof(&allow_col) == "string"
+        && let Some(units) = crate::js::string_units(&allow_col)
+        && !units.is_empty()
+    {
+        parsed = js_json_parse_str(&units).unwrap_or(Value::Array(vec![]));
     }
     let mut o = Map::new();
     o.insert("restricted".into(), Value::Bool(true));
@@ -975,10 +982,10 @@ pub fn validate_key_access_input(input: serde_json::Value) -> Result<serde_json:
 /// `model?.kind || model?.type || "llm"` — truthy chain over raw values.
 fn model_type(model: &Value) -> Value {
     for key in ["kind", "type"] {
-        if let Some(v) = safe_prop(model, key) {
-            if js_truthy(v) {
-                return v.clone();
-            }
+        if let Some(v) = safe_prop(model, key)
+            && js_truthy(v)
+        {
+            return v.clone();
         }
     }
     Value::String("llm".into())
@@ -1250,7 +1257,7 @@ pub fn get_provider_custom_model_rows(
         let mut full = js_to_string_units(&provider_alias);
         full.push(0x2F);
         full.extend(js_to_string_units(&id_v));
-        if seen_full.iter().any(|f| *f == full) {
+        if seen_full.contains(&full) {
             continue;
         }
         seen_full.push(full.clone());
@@ -1322,7 +1329,7 @@ pub fn get_provider_custom_model_rows(
         if built_in_has(&id_str) {
             continue;
         }
-        if seen_full.iter().any(|f| *f == fm_units) {
+        if seen_full.contains(&fm_units) {
             continue;
         }
         seen_full.push(fm_units);
@@ -1359,7 +1366,7 @@ fn pools_method_array<'a>(pools: &'a Value, method: &str) -> Result<&'a [Value],
 }
 
 /// `pool.id` — throws on null/undefined pool elements.
-fn pool_id<'a>(pool: &'a Value) -> Result<&'a Value, String> {
+fn pool_id(pool: &Value) -> Result<&Value, String> {
     match pool {
         Value::Object(_) => Ok(safe_prop(pool, "id").unwrap_or(&Value::Null)),
         Value::Null => Err(null_read_err(pool, "id")),
