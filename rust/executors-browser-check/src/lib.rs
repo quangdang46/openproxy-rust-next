@@ -1,6 +1,11 @@
 //! JS bindings for `open-sse/executors/browserExecutableCheck.js`: generated from the signatures in `port.rs` by rust-anything.
 //! Regenerate with `rust-anything refresh` after changing them.
 
+// The crate/lib name keeps the source file's camelCase (`browserExecutableCheck`)
+// so the built `.node` filename matches `index.cjs`; allow the resulting
+// non-snake-case lint on the crate name.
+#![allow(non_snake_case)]
+
 use napi_derive::napi;
 
 pub mod js;

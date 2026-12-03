@@ -138,9 +138,7 @@ pub fn get_executor(_provider: serde_json::Value) -> Result<serde_json::Value, S
 }
 
 /// Port of `hasSpecializedExecutor` (`open-sse/executors/index.js:100`).
-pub fn has_specialized_executor(
-    provider: serde_json::Value,
-) -> Result<serde_json::Value, String> {
+pub fn has_specialized_executor(provider: serde_json::Value) -> Result<serde_json::Value, String> {
     let key = if is_undef(&provider) {
         // ToPropertyKey(undefined) → "undefined"
         "undefined".to_string()

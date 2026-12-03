@@ -509,7 +509,11 @@ fn js_typeof(v: &Value) -> &'static str {
                     return "function";
                 }
                 if let Some(a) = o.get("$aliasproto").and_then(|x| x.as_str()) {
-                    return if a == "__proto__" { "object" } else { "function" };
+                    return if a == "__proto__" {
+                        "object"
+                    } else {
+                        "function"
+                    };
                 }
             }
             "object"
@@ -534,9 +538,7 @@ fn member_or_undef(v: &Value, key: &str) -> Value {
             if is_string_typed(v) {
                 return crate::js::undefined();
             }
-            prop(v, key)
-                .cloned()
-                .unwrap_or_else(crate::js::undefined)
+            prop(v, key).cloned().unwrap_or_else(crate::js::undefined)
         }
         _ => crate::js::undefined(),
     }
@@ -604,9 +606,7 @@ fn content_to_text(content: &Value, images: &mut Vec<Value>) -> Result<String, S
             if js_truthy(&t) {
                 parts.push(t);
             }
-        } else if strict_eq_str(&ptype, "image_url")
-            || strict_eq_str(&ptype, "input_image")
-        {
+        } else if strict_eq_str(&ptype, "image_url") || strict_eq_str(&ptype, "input_image") {
             let iu = member_or_undef(part, "image_url");
             let reference = if js_truthy(&iu) && js_typeof(&iu) == "object" {
                 member_or_undef(&iu, "url")
@@ -662,9 +662,7 @@ static ROLE_LABELS: LazyLock<Map<String, Value>> = LazyLock::new(|| {
 fn slot_template_string(slot: &Slot) -> Result<String, String> {
     match slot {
         Slot::Val(v) => js_to_string(v),
-        Slot::Fn { func_name, .. } => {
-            Ok(format!("function {func_name}() {{ [native code] }}"))
-        }
+        Slot::Fn { func_name, .. } => Ok(format!("function {func_name}() {{ [native code] }}")),
         Slot::ObjProto => Ok("[object Object]".into()),
         Slot::Undef => js_to_string(&crate::js::undefined()),
     }

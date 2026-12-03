@@ -1,136 +1,136 @@
-{"fn":"extractCodexAccountInfo","args":[{"a":"b"}],"ok":{},"post":true}
-{"fn":"extractCodexAccountInfo","args":[[]],"ok":{},"post":true}
-{"fn":"extractCodexAccountInfo","args":[{}],"ok":{},"post":true}
-{"fn":"extractCodexAccountInfo","args":["x"],"ok":{},"post":true}
-{"fn":"extractCodexAccountInfo","args":[["a",1]],"ok":{},"post":true}
-{"fn":"extractCodexAccountInfo","args":[null],"ok":{},"post":true}
-{"fn":"extractCodexAccountInfo","args":[true],"ok":{},"post":true}
-{"fn":"extractCodexAccountInfo","args":[{"a":{"b":"c"}}],"ok":{},"post":true}
-{"fn":"extractCodexAccountInfo","args":[0],"ok":{},"post":true}
-{"fn":"extractCodexAccountInfo","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{},"post":true}
-{"fn":"extractCodexAccountInfo","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{},"post":true}
-{"fn":"extractCodexAccountInfo","args":[[3,1,2]],"ok":{},"post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{"a":{"b":"c"}},0],"error":"xai discovery 0 is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":["x",{"a":"b"}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":["x",{}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[true,null],"error":"xai discovery null is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":["x",[]],"error":"xai discovery  is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[true,true],"error":"xai discovery true is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{},{"a":{"b":"c"}}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[null,true],"error":"xai discovery true is empty","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{},["a",1]],"error":"xai discovery a,1 is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[["a",1],"x"],"error":"xai discovery x is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{"a":"b"},[]],"error":"xai discovery  is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{"a":{"b":"c"}},["a",1]],"error":"xai discovery a,1 is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[true,{"a":{"b":"c"}}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[[],"x"],"error":"xai discovery x is empty","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[true,"x"],"error":"xai discovery x is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[true,{}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{},true],"error":"xai discovery true is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[0,["a",1]],"error":"xai discovery a,1 is empty","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[0,0],"error":"xai discovery 0 is empty","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[[],{}],"error":"xai discovery [object Object] is empty","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[["a",1],{"a":{"b":"c"}}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{"a":"b"},0],"error":"xai discovery 0 is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{"a":{"b":"c"}},null],"error":"xai discovery null is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[0,{"a":{"b":"c"}}],"error":"xai discovery [object Object] is empty","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[0,{}],"error":"xai discovery [object Object] is empty","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[[],[]],"error":"xai discovery  is empty","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":["x",null],"error":"xai discovery null is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{},"x"],"error":"xai discovery x is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{"a":"b"},{"a":{"b":"c"}}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":["x",true],"error":"xai discovery true is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[true,["a",1]],"error":"xai discovery a,1 is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[[],null],"error":"xai discovery null is empty","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{},null],"error":"xai discovery null is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{},[]],"error":"xai discovery  is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[true,{"a":"b"}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":["x","x"],"error":"xai discovery x is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[null,{"a":{"b":"c"}}],"error":"xai discovery [object Object] is empty","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{"a":{"b":"c"}},"x"],"error":"xai discovery x is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[[],true],"error":"xai discovery true is empty","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{"a":"b"},true],"error":"xai discovery true is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[["a",1],[]],"error":"xai discovery  is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":["x",0],"error":"xai discovery 0 is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[0,"x"],"error":"xai discovery x is empty","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[null,"x"],"error":"xai discovery x is empty","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[["a",1],{"a":"b"}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{},{"a":"b"}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{"a":"b"},["a",1]],"error":"xai discovery a,1 is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":["x",{"a":{"b":"c"}}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[["a",1],null],"error":"xai discovery null is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[[],0],"error":"xai discovery 0 is empty","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[true,[]],"error":"xai discovery  is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{"a":{"b":"c"}},[]],"error":"xai discovery  is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{"a":"b"},{"a":"b"}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[0,true],"error":"xai discovery true is empty","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[["a",1],{}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[0,[]],"error":"xai discovery  is empty","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[0,{"a":"b"}],"error":"xai discovery [object Object] is empty","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[[],["a",1]],"error":"xai discovery a,1 is empty","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{"a":"b"},{}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[null,["a",1]],"error":"xai discovery a,1 is empty","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[null,{"a":"b"}],"error":"xai discovery [object Object] is empty","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{"a":{"b":"c"}},{"a":"b"}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{"a":"b"},null],"error":"xai discovery null is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[null,[]],"error":"xai discovery  is empty","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[["a",1],true],"error":"xai discovery true is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[[],{"a":"b"}],"error":"xai discovery [object Object] is empty","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[0,null],"error":"xai discovery null is empty","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{"a":{"b":"c"}},true],"error":"xai discovery true is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{},{}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{},0],"error":"xai discovery 0 is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[null,{}],"error":"xai discovery [object Object] is empty","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{"a":{"b":"c"}},{}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{"a":"b"},"x"],"error":"xai discovery x is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[null,0],"error":"xai discovery 0 is empty","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":["x",["a",1]],"error":"xai discovery a,1 is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[["a",1],["a",1]],"error":"xai discovery a,1 is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[["a",1],0],"error":"xai discovery 0 is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[null,null],"error":"xai discovery null is empty","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[[],{"a":{"b":"c"}}],"error":"xai discovery [object Object] is empty","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[true,0],"error":"xai discovery 0 is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":["x","X"],"error":"xai discovery X is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},0],"error":"xai discovery 0 is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},0],"error":"xai discovery 0 is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[[3,1,2],0],"error":"xai discovery 0 is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{"a":{"b":"c"}},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{"a":{"b":"c"}},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"validateXaiOAuthEndpoint","args":[{"a":{"b":"c"}},[3,1,2]],"error":"xai discovery 3,1,2 is invalid: Invalid URL","error_type":"Error","post":true}
-{"fn":"decodeXaiIdTokenEmail","args":[{"a":"b"}],"ok":{"$undefined":true},"post":true}
-{"fn":"decodeXaiIdTokenEmail","args":[true],"ok":{"$undefined":true},"post":true}
-{"fn":"decodeXaiIdTokenEmail","args":[{}],"ok":{"$undefined":true},"post":true}
-{"fn":"decodeXaiIdTokenEmail","args":[null],"ok":{"$undefined":true},"post":true}
-{"fn":"decodeXaiIdTokenEmail","args":[[]],"ok":{"$undefined":true},"post":true}
-{"fn":"decodeXaiIdTokenEmail","args":[0],"ok":{"$undefined":true},"post":true}
-{"fn":"decodeXaiIdTokenEmail","args":["x"],"ok":{"$undefined":true},"post":true}
-{"fn":"decodeXaiIdTokenEmail","args":[{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
-{"fn":"decodeXaiIdTokenEmail","args":[["a",1]],"ok":{"$undefined":true},"post":true}
-{"fn":"decodeXaiIdTokenEmail","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$undefined":true},"post":true}
-{"fn":"decodeXaiIdTokenEmail","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$undefined":true},"post":true}
-{"fn":"decodeXaiIdTokenEmail","args":[[3,1,2]],"ok":{"$undefined":true},"post":true}
-{"fn":"decodeJwtPayload","args":[null],"ok":null,"post":true}
-{"fn":"decodeJwtPayload","args":[[]],"ok":null,"post":true}
-{"fn":"decodeJwtPayload","args":[0],"ok":null,"post":true}
-{"fn":"decodeJwtPayload","args":[{"a":"b"}],"ok":null,"post":true}
-{"fn":"decodeJwtPayload","args":["x"],"ok":null,"post":true}
-{"fn":"decodeJwtPayload","args":[{"a":{"b":"c"}}],"ok":null,"post":true}
-{"fn":"decodeJwtPayload","args":[{}],"ok":null,"post":true}
-{"fn":"decodeJwtPayload","args":[["a",1]],"ok":null,"post":true}
-{"fn":"decodeJwtPayload","args":[true],"ok":null,"post":true}
-{"fn":"decodeJwtPayload","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":null,"post":true}
-{"fn":"decodeJwtPayload","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":null,"post":true}
-{"fn":"decodeJwtPayload","args":[[3,1,2]],"ok":null,"post":true}
-{"fn":"extractEmailFromAccessToken","args":[0],"ok":{"$undefined":true},"post":true}
-{"fn":"extractEmailFromAccessToken","args":[["a",1]],"ok":{"$undefined":true},"post":true}
-{"fn":"extractEmailFromAccessToken","args":[{"a":"b"}],"ok":{"$undefined":true},"post":true}
-{"fn":"extractEmailFromAccessToken","args":[[]],"ok":{"$undefined":true},"post":true}
-{"fn":"extractEmailFromAccessToken","args":[{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
-{"fn":"extractEmailFromAccessToken","args":[true],"ok":{"$undefined":true},"post":true}
-{"fn":"extractEmailFromAccessToken","args":[{}],"ok":{"$undefined":true},"post":true}
-{"fn":"extractEmailFromAccessToken","args":["x"],"ok":{"$undefined":true},"post":true}
-{"fn":"extractEmailFromAccessToken","args":[null],"ok":{"$undefined":true},"post":true}
-{"fn":"extractEmailFromAccessToken","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$undefined":true},"post":true}
-{"fn":"extractEmailFromAccessToken","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$undefined":true},"post":true}
-{"fn":"extractEmailFromAccessToken","args":[[3,1,2]],"ok":{"$undefined":true},"post":true}
+{"fn":"extractCodexAccountInfo","args":[{"a":"b"}],"ok":{}}
+{"fn":"extractCodexAccountInfo","args":[[]],"ok":{}}
+{"fn":"extractCodexAccountInfo","args":[{}],"ok":{}}
+{"fn":"extractCodexAccountInfo","args":["x"],"ok":{}}
+{"fn":"extractCodexAccountInfo","args":[["a",1]],"ok":{}}
+{"fn":"extractCodexAccountInfo","args":[null],"ok":{}}
+{"fn":"extractCodexAccountInfo","args":[true],"ok":{}}
+{"fn":"extractCodexAccountInfo","args":[{"a":{"b":"c"}}],"ok":{}}
+{"fn":"extractCodexAccountInfo","args":[0],"ok":{}}
+{"fn":"extractCodexAccountInfo","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{}}
+{"fn":"extractCodexAccountInfo","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{}}
+{"fn":"extractCodexAccountInfo","args":[[3,1,2]],"ok":{}}
+{"fn":"validateXaiOAuthEndpoint","args":[{"a":{"b":"c"}},0],"error":"xai discovery 0 is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":["x",{"a":"b"}],"error":"xai discovery [object Object] is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":["x",{}],"error":"xai discovery [object Object] is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[true,null],"error":"xai discovery null is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":["x",[]],"error":"xai discovery  is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[true,true],"error":"xai discovery true is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[{},{"a":{"b":"c"}}],"error":"xai discovery [object Object] is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[null,true],"error":"xai discovery true is empty"}
+{"fn":"validateXaiOAuthEndpoint","args":[{},["a",1]],"error":"xai discovery a,1 is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[["a",1],"x"],"error":"xai discovery x is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[{"a":"b"},[]],"error":"xai discovery  is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[{"a":{"b":"c"}},["a",1]],"error":"xai discovery a,1 is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[true,{"a":{"b":"c"}}],"error":"xai discovery [object Object] is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[[],"x"],"error":"xai discovery x is empty"}
+{"fn":"validateXaiOAuthEndpoint","args":[true,"x"],"error":"xai discovery x is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[true,{}],"error":"xai discovery [object Object] is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[{},true],"error":"xai discovery true is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[0,["a",1]],"error":"xai discovery a,1 is empty"}
+{"fn":"validateXaiOAuthEndpoint","args":[0,0],"error":"xai discovery 0 is empty"}
+{"fn":"validateXaiOAuthEndpoint","args":[[],{}],"error":"xai discovery [object Object] is empty"}
+{"fn":"validateXaiOAuthEndpoint","args":[["a",1],{"a":{"b":"c"}}],"error":"xai discovery [object Object] is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[{"a":"b"},0],"error":"xai discovery 0 is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[{"a":{"b":"c"}},null],"error":"xai discovery null is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[0,{"a":{"b":"c"}}],"error":"xai discovery [object Object] is empty"}
+{"fn":"validateXaiOAuthEndpoint","args":[0,{}],"error":"xai discovery [object Object] is empty"}
+{"fn":"validateXaiOAuthEndpoint","args":[[],[]],"error":"xai discovery  is empty"}
+{"fn":"validateXaiOAuthEndpoint","args":["x",null],"error":"xai discovery null is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[{},"x"],"error":"xai discovery x is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[{"a":"b"},{"a":{"b":"c"}}],"error":"xai discovery [object Object] is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":["x",true],"error":"xai discovery true is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[true,["a",1]],"error":"xai discovery a,1 is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[[],null],"error":"xai discovery null is empty"}
+{"fn":"validateXaiOAuthEndpoint","args":[{},null],"error":"xai discovery null is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[{},[]],"error":"xai discovery  is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[true,{"a":"b"}],"error":"xai discovery [object Object] is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":["x","x"],"error":"xai discovery x is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[null,{"a":{"b":"c"}}],"error":"xai discovery [object Object] is empty"}
+{"fn":"validateXaiOAuthEndpoint","args":[{"a":{"b":"c"}},"x"],"error":"xai discovery x is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[[],true],"error":"xai discovery true is empty"}
+{"fn":"validateXaiOAuthEndpoint","args":[{"a":"b"},true],"error":"xai discovery true is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[["a",1],[]],"error":"xai discovery  is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":["x",0],"error":"xai discovery 0 is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[0,"x"],"error":"xai discovery x is empty"}
+{"fn":"validateXaiOAuthEndpoint","args":[null,"x"],"error":"xai discovery x is empty"}
+{"fn":"validateXaiOAuthEndpoint","args":[["a",1],{"a":"b"}],"error":"xai discovery [object Object] is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[{},{"a":"b"}],"error":"xai discovery [object Object] is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[{"a":"b"},["a",1]],"error":"xai discovery a,1 is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":["x",{"a":{"b":"c"}}],"error":"xai discovery [object Object] is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[["a",1],null],"error":"xai discovery null is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[[],0],"error":"xai discovery 0 is empty"}
+{"fn":"validateXaiOAuthEndpoint","args":[true,[]],"error":"xai discovery  is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[{"a":{"b":"c"}},[]],"error":"xai discovery  is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[{"a":"b"},{"a":"b"}],"error":"xai discovery [object Object] is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[0,true],"error":"xai discovery true is empty"}
+{"fn":"validateXaiOAuthEndpoint","args":[["a",1],{}],"error":"xai discovery [object Object] is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[0,[]],"error":"xai discovery  is empty"}
+{"fn":"validateXaiOAuthEndpoint","args":[0,{"a":"b"}],"error":"xai discovery [object Object] is empty"}
+{"fn":"validateXaiOAuthEndpoint","args":[[],["a",1]],"error":"xai discovery a,1 is empty"}
+{"fn":"validateXaiOAuthEndpoint","args":[{"a":"b"},{}],"error":"xai discovery [object Object] is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[null,["a",1]],"error":"xai discovery a,1 is empty"}
+{"fn":"validateXaiOAuthEndpoint","args":[null,{"a":"b"}],"error":"xai discovery [object Object] is empty"}
+{"fn":"validateXaiOAuthEndpoint","args":[{"a":{"b":"c"}},{"a":"b"}],"error":"xai discovery [object Object] is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[{"a":"b"},null],"error":"xai discovery null is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[null,[]],"error":"xai discovery  is empty"}
+{"fn":"validateXaiOAuthEndpoint","args":[["a",1],true],"error":"xai discovery true is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[[],{"a":"b"}],"error":"xai discovery [object Object] is empty"}
+{"fn":"validateXaiOAuthEndpoint","args":[0,null],"error":"xai discovery null is empty"}
+{"fn":"validateXaiOAuthEndpoint","args":[{"a":{"b":"c"}},true],"error":"xai discovery true is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[{},{}],"error":"xai discovery [object Object] is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[{},0],"error":"xai discovery 0 is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[null,{}],"error":"xai discovery [object Object] is empty"}
+{"fn":"validateXaiOAuthEndpoint","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"xai discovery [object Object] is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[{"a":{"b":"c"}},{}],"error":"xai discovery [object Object] is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[{"a":"b"},"x"],"error":"xai discovery x is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[null,0],"error":"xai discovery 0 is empty"}
+{"fn":"validateXaiOAuthEndpoint","args":["x",["a",1]],"error":"xai discovery a,1 is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[["a",1],["a",1]],"error":"xai discovery a,1 is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[["a",1],0],"error":"xai discovery 0 is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[null,null],"error":"xai discovery null is empty"}
+{"fn":"validateXaiOAuthEndpoint","args":[[],{"a":{"b":"c"}}],"error":"xai discovery [object Object] is empty"}
+{"fn":"validateXaiOAuthEndpoint","args":[true,0],"error":"xai discovery 0 is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":["x","X"],"error":"xai discovery X is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},0],"error":"xai discovery 0 is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},0],"error":"xai discovery 0 is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[[3,1,2],0],"error":"xai discovery 0 is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[{"a":{"b":"c"}},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"xai discovery [object Object] is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[{"a":{"b":"c"}},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"xai discovery [object Object] is invalid: Invalid URL"}
+{"fn":"validateXaiOAuthEndpoint","args":[{"a":{"b":"c"}},[3,1,2]],"error":"xai discovery 3,1,2 is invalid: Invalid URL"}
+{"fn":"decodeXaiIdTokenEmail","args":[{"a":"b"}],"ok":{"$undefined":true}}
+{"fn":"decodeXaiIdTokenEmail","args":[true],"ok":{"$undefined":true}}
+{"fn":"decodeXaiIdTokenEmail","args":[{}],"ok":{"$undefined":true}}
+{"fn":"decodeXaiIdTokenEmail","args":[null],"ok":{"$undefined":true}}
+{"fn":"decodeXaiIdTokenEmail","args":[[]],"ok":{"$undefined":true}}
+{"fn":"decodeXaiIdTokenEmail","args":[0],"ok":{"$undefined":true}}
+{"fn":"decodeXaiIdTokenEmail","args":["x"],"ok":{"$undefined":true}}
+{"fn":"decodeXaiIdTokenEmail","args":[{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"decodeXaiIdTokenEmail","args":[["a",1]],"ok":{"$undefined":true}}
+{"fn":"decodeXaiIdTokenEmail","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$undefined":true}}
+{"fn":"decodeXaiIdTokenEmail","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$undefined":true}}
+{"fn":"decodeXaiIdTokenEmail","args":[[3,1,2]],"ok":{"$undefined":true}}
+{"fn":"decodeJwtPayload","args":[null],"ok":null}
+{"fn":"decodeJwtPayload","args":[[]],"ok":null}
+{"fn":"decodeJwtPayload","args":[0],"ok":null}
+{"fn":"decodeJwtPayload","args":[{"a":"b"}],"ok":null}
+{"fn":"decodeJwtPayload","args":["x"],"ok":null}
+{"fn":"decodeJwtPayload","args":[{"a":{"b":"c"}}],"ok":null}
+{"fn":"decodeJwtPayload","args":[{}],"ok":null}
+{"fn":"decodeJwtPayload","args":[["a",1]],"ok":null}
+{"fn":"decodeJwtPayload","args":[true],"ok":null}
+{"fn":"decodeJwtPayload","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":null}
+{"fn":"decodeJwtPayload","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":null}
+{"fn":"decodeJwtPayload","args":[[3,1,2]],"ok":null}
+{"fn":"extractEmailFromAccessToken","args":[0],"ok":{"$undefined":true}}
+{"fn":"extractEmailFromAccessToken","args":[["a",1]],"ok":{"$undefined":true}}
+{"fn":"extractEmailFromAccessToken","args":[{"a":"b"}],"ok":{"$undefined":true}}
+{"fn":"extractEmailFromAccessToken","args":[[]],"ok":{"$undefined":true}}
+{"fn":"extractEmailFromAccessToken","args":[{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"extractEmailFromAccessToken","args":[true],"ok":{"$undefined":true}}
+{"fn":"extractEmailFromAccessToken","args":[{}],"ok":{"$undefined":true}}
+{"fn":"extractEmailFromAccessToken","args":["x"],"ok":{"$undefined":true}}
+{"fn":"extractEmailFromAccessToken","args":[null],"ok":{"$undefined":true}}
+{"fn":"extractEmailFromAccessToken","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$undefined":true}}
+{"fn":"extractEmailFromAccessToken","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$undefined":true}}
+{"fn":"extractEmailFromAccessToken","args":[[3,1,2]],"ok":{"$undefined":true}}

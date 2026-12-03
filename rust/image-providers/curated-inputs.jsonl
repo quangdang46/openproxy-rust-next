@@ -1,0 +1,27 @@
+{"fn":"sizeToAspectRatio","args":["1024x1024"]}
+{"fn":"sizeToAspectRatio","args":["1024x1792"]}
+{"fn":"sizeToAspectRatio","args":["1792x1024"]}
+{"fn":"sizeToAspectRatio","args":["1024x1536"]}
+{"fn":"sizeToAspectRatio","args":["1536x1024"]}
+{"fn":"sizeToAspectRatio","args":["512x512"]}
+{"fn":"sizeToAspectRatio","args":["16:9"]}
+{"fn":"sizeToAspectRatio","args":["1024X1024"]}
+{"fn":"sizeToAspectRatio","args":[" 1024x1024 "]}
+{"fn":"sizeToAspectRatio","args":[""]}
+{"fn":"isImageProvider","args":["openai"]}
+{"fn":"isImageProvider","args":["minimax"]}
+{"fn":"isImageProvider","args":["uc-web"]}
+{"fn":"isImageProvider","args":["muse-web"]}
+{"fn":"isImageProvider","args":["toString"]}
+{"fn":"isImageProvider","args":["constructor"]}
+{"fn":"isImageProvider","args":["__proto__"]}
+{"fn":"isImageProvider","args":["hasOwnProperty"]}
+{"fn":"isImageProvider","args":["valueOf"]}
+{"fn":"isImageProvider","args":["nonexistent"]}
+{"fn":"isImageProvider","args":["OPENAI"]}
+{"fn":"isImageProvider","args":[null]}
+{"fn":"isImageProvider","args":[0]}
+{"fn":"isImageProvider","args":[true]}
+{"fn":"isImageProvider","args":[{}]}
+{"fn":"isImageProvider","args":[[]]}
+{"fn":"isImageProvider","args":["open ai"]}

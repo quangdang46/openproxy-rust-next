@@ -1,33 +1,5 @@
 {
   "unit": "src/lib/oauth/providerHelpers.js",
-  "files": 3,
-  "fingerprint": "9c12d3d55f25c67a",
-  "loosened": {
-    "float_tolerance": null,
-    "ignore_key_order": false,
-    "messages": false
-  },
-  "cases": 136,
-  "cases_hash": "9bc178e5849a5b1c",
-  "coverage": {
-    "lines": 368,
-    "reached": 260,
-    "files": [
-      {
-        "file": "src/lib/oauth/providerHelpers.js",
-        "lines": 55,
-        "reached": 37,
-        "missed": "33-50"
-      },
-      {
-        "file": "/Users/tranquangdang21/Projects/openproxy-rust-next/rust/oauth-provider-helpers/index.cjs",
-        "lines": 313,
-        "reached": 223,
-        "missed": "9-20, 24-35, 38-40, 42-46, 67, 73-80, 99-103, 110-114, 128, 147, 171-175, 197-200, 215-218, 222, 246-249, 270-273, 294-297, 314-324"
-      }
-    ]
-  },
-  "generated": 136,
-  "dropped": 0,
-  "inapplicable": 0
+  "files": 1,
+  "fingerprint": "8c99f06c3e0dcff3"
 }
