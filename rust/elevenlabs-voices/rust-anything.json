@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
   "unit": "src/app/api/media-providers/tts/elevenlabs/voices/",
   "language": "ts",
   "kind": "napi",
@@ -25,7 +25,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "Next.js route handler: getProviderConnections DB read + fetchElevenLabsVoices network call — IO stays JS (ADR-0003)"
+      "reason": "Next.js route handler: getProviderConnections DB read + fetchElevenLabsVoices network call \u00e2\u20ac\u201d IO stays JS (ADR-0003)"
     }
   ]
 }

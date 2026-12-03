@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
   "unit": "src/app/api/oauth/kiro/import/",
   "language": "ts",
   "kind": "napi",

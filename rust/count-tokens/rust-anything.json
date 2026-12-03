@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
   "unit": "src/app/api/v1/messages/count_tokens/",
   "language": "ts",
   "kind": "napi",
@@ -29,7 +29,7 @@
   "js_only": [
     {
       "name": "OPTIONS",
-      "reason": "returns a NextResponse/Response with CORS headers — HTTP boundary, stays JS",
+      "reason": "returns a NextResponse/Response with CORS headers \u00e2\u20ac\u201d HTTP boundary, stays JS",
       "file": "src/app/api/v1/messages/count_tokens/route.js",
       "line": 10,
       "params": [],
@@ -41,7 +41,7 @@
     },
     {
       "name": "POST",
-      "reason": "parses request.json() and builds a Response — HTTP/IO boundary, stays JS; delegates counting to estimateAnthropicInputTokens",
+      "reason": "parses request.json() and builds a Response \u00e2\u20ac\u201d HTTP/IO boundary, stays JS; delegates counting to estimateAnthropicInputTokens",
       "file": "src/app/api/v1/messages/count_tokens/route.js",
       "line": 75,
       "params": [

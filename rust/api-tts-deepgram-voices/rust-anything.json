@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "C:Usersdang.tranDocumentsProjectsopenproxy-rust-nextjs9router",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
   "unit": "src/app/api/media-providers/tts/deepgram/voices/",
   "language": "ts",
   "kind": "napi",
@@ -12,7 +12,7 @@
       "name": "GET",
       "file": "src/app/api/media-providers/tts/deepgram/voices/route.js",
       "line": 11,
-      "reason": "Next.js route handler — getProviderConnections DB + fetch api.deepgram.com — IO-bound, stays JS"
+      "reason": "Next.js route handler \u00e2\u20ac\u201d getProviderConnections DB + fetch api.deepgram.com \u00e2\u20ac\u201d IO-bound, stays JS"
     }
   ]
 }
