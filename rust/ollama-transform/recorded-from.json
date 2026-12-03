@@ -1,15 +1,5 @@
 {
   "unit": "open-sse/utils/ollamaTransform.js",
   "files": 1,
-  "fingerprint": "ad5d78fa0a4d6636",
-  "loosened": {
-    "float_tolerance": null,
-    "ignore_key_order": false,
-    "messages": false
-  },
-  "cases": 0,
-  "cases_hash": "cbf29ce484222325",
-  "generated": 0,
-  "dropped": 0,
-  "inapplicable": 0
+  "fingerprint": "39418b18d0ede517"
 }
