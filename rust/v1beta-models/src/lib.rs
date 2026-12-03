@@ -51,8 +51,15 @@ pub async fn options() -> napi::Result<String> {
 #[napi(js_name = "GET")]
 pub async fn get() -> napi::Result<String> {
     run_async(async move {
-        let out = port::get().await?;
-        crate::js::to_json(&out)
+        let mut stdout = String::new();
+        let (ret, error): (serde_json::Value, Option<String>) = match port::get(&mut stdout).await {
+            Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
+            Err(e) => (crate::js::undefined(), Some(e)),
+        };
+        let after = serde_json::Map::new();
+        crate::js::to_json(
+            &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
+        )
     })
     .await
 }

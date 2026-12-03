@@ -9,8 +9,10 @@
 
 #![forbid(unsafe_code)]
 
-
 /// Port of `GET` (`src/app/api/auth/status/route.js:8`).
+///
+/// `js_only`: Next.js route handler — awaits `cookies()`, `getSettings()`,
+/// `getDashboardAuthSession()` and returns `NextResponse.json`; all IO-bound.
 pub async fn get() -> Result<serde_json::Value, String> {
-    unimplemented!("port `GET` from src/app/api/auth/status/route.js")
+    Err("js_only: GET is a Next.js route handler (NextResponse + IO), stays JS-side".to_string())
 }

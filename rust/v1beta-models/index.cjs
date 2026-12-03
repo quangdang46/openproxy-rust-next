@@ -4,39 +4,25 @@ const native = require('./v1beta_models.node')
 // Structured values cross as JSON text. JSON has no `undefined`, NaN, -0, bigint, Date, Map, Set
 // or bytes, and Rust strings no lone surrogates: those travel as one-key marker objects
 // (`{"$undefined": true}`, `{"$num": "NaN"}`, `{"$map": [[k, v]]}`, `{"$bytes": [...]}`, ...),
-// the same markers recordings use. Plain marker-shaped objects are escaped under `$object`.
-const MARKERS = ['$undefined', '$utf16', '$num', '$bigint', '$date', '$bytes', '$buffer', '$map', '$set', '$object']
+// the same markers recordings use.
+const replacer = function (k, v) {
+  const raw = this[k]
+  if (raw instanceof Date) return { $date: Number.isNaN(raw.getTime()) ? 'Invalid' : raw.toISOString() }
+  if (typeof Buffer !== 'undefined' && Buffer.isBuffer(raw)) return { $buffer: Array.from(raw) }
+  if (raw instanceof Uint8Array) return { $bytes: Array.from(raw) }
+  if (raw instanceof Map) return { $map: [...raw] }
+  if (raw instanceof Set) return { $set: [...raw] }
+  return v === undefined ? { $undefined: true }
+    : typeof v === 'bigint' ? { $bigint: String(v) }
+    : typeof v === 'number' ? (Number.isFinite(v) && !Object.is(v, -0) ? v : { $num: Object.is(v, -0) ? '-0' : String(v) })
+    : typeof v === 'string' && !v.isWellFormed() ? { $utf16: Array.from({ length: v.length }, (_, i) => v.charCodeAt(i)) }
+    : v
+}
+const encode = v => JSON.stringify(v, replacer)
 const single = (v, key) => Object.keys(v).length === 1 && key in v
-const looksLikeMarker = v => {
-  const keys = Object.keys(v)
-  return keys.length === 1 && MARKERS.includes(keys[0])
-}
-const enc = (v, key = '', skipToJson = false) => {
-  if (v === undefined) return { $undefined: true }
-  if (typeof v === 'bigint') return { $bigint: String(v) }
-  if (typeof v === 'number') return Number.isFinite(v) && !Object.is(v, -0) ? v : { $num: Object.is(v, -0) ? '-0' : String(v) }
-  if (typeof v === 'string' && !v.isWellFormed()) return { $utf16: Array.from({ length: v.length }, (_, i) => v.charCodeAt(i)) }
-  if (v === null || typeof v !== 'object') return v
-  if (Array.isArray(v)) return v.map((x, i) => enc(x, String(i)))
-  if (v instanceof Date) return { $date: Number.isNaN(v.getTime()) ? 'Invalid' : v.toISOString() }
-  if (typeof Buffer !== 'undefined' && Buffer.isBuffer(v)) return { $buffer: Array.from(v) }
-  if (v instanceof Uint8Array) return { $bytes: Array.from(v) }
-  if (v instanceof Map) return { $map: [...v].map(([k, x]) => [enc(k), enc(x)]) }
-  if (v instanceof Set) return { $set: [...v].map(x => enc(x)) }
-  if (!skipToJson && typeof v.toJSON === 'function') return enc(v.toJSON(key), key, true)
-  const plain = Object.fromEntries(
-    Object.entries(v)
-      .filter(([, x]) => typeof x !== 'function')
-      .map(([k, x]) => [k, enc(x, k)])
-  )
-  return looksLikeMarker(plain) ? { $object: plain } : plain
-}
-const encode = v => JSON.stringify(enc(v))
 const revive = v => Array.isArray(v) ? v.map(revive)
   : v !== null && typeof v === 'object'
-    ? (single(v, '$object') && v.$object !== null && typeof v.$object === 'object' && !Array.isArray(v.$object)
-        ? Object.fromEntries(Object.entries(v.$object).map(([k, x]) => [k, revive(x)]))
-      : single(v, '$undefined') ? undefined
+    ? (single(v, '$undefined') ? undefined
       : single(v, '$utf16') ? fromUnits(v.$utf16)
       : single(v, '$num') ? Number(v.$num)
       : single(v, '$bigint') ? BigInt(v.$bigint)
@@ -62,7 +48,6 @@ const fromUnits = (units) => {
 module.exports = { ...native }
 const specs = {
   OPTIONS: [[], 'json', true],
-  GET: [[], 'json', true],
 }
 const classes = {
 
@@ -90,7 +75,7 @@ for (const [name, [ctor, methods]] of Object.entries(classes)) {
   module.exports[name] = Wrapped
 }
 const effects = {
-
+  GET: [[], [], true],
 }
 const kindOf = v => Array.isArray(v) ? 'array' : v instanceof Map ? 'map' : v instanceof Set ? 'set'
   : v instanceof Date ? 'date' : ArrayBuffer.isView(v) ? 'typed'
