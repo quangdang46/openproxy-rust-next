@@ -152,12 +152,11 @@ pub fn extract_user_token(credentials: serde_json::Value) -> Result<serde_json::
         return Ok(Value::Null);
     }
     // Handle JSON-wrapped tokens: {"value":"..."}
-    if let Ok(parsed) = serde_json::from_str::<Value>(&raw_text) {
-        if let Some(v) = prop(&parsed, "value") {
-            if js_is_string(v) {
-                return Ok(v.clone());
-            }
-        }
+    if let Ok(parsed) = serde_json::from_str::<Value>(&raw_text)
+        && let Some(v) = prop(&parsed, "value")
+        && js_is_string(v)
+    {
+        return Ok(v.clone());
     }
     // Return the original string value (preserves $utf16 markers).
     Ok(raw.clone())
@@ -175,7 +174,7 @@ fn extract_message_text(content: &Value) -> Result<String, String> {
                     "TypeError: Cannot read properties of {kind} (reading 'type')"
                 ));
             }
-            if prop(item, "type").and_then(|t| string_text(t)).as_deref() == Some("text") {
+            if prop(item, "type").and_then(string_text).as_deref() == Some("text") {
                 // .map(item => item.text).join("\n") — join applies ToString,
                 // with null/undefined → "".
                 let t = prop(item, "text");
@@ -260,7 +259,7 @@ pub fn messages_to_prompt(
         }
         let content = prop(m, "content").cloned().unwrap_or(Value::Null);
         let text = js_trim(&extract_message_text(&content)?);
-        let role = prop(m, "role").and_then(|r| string_text(r));
+        let role = prop(m, "role").and_then(string_text);
 
         match role.as_deref() {
             Some("system") => {
@@ -280,43 +279,41 @@ pub fn messages_to_prompt(
                     for c in calls {
                         let cid = prop(c, "id");
                         let fname = prop(c, "function").and_then(|f| prop(f, "name"));
-                        if let (Some(id), Some(name)) = (cid, fname) {
-                            if js_truthy(id) && js_is_string(name) {
-                                let name_text = string_text(name).unwrap_or_default();
-                                // Map.set — overwrite existing key.
-                                if let Some(entry) =
-                                    call_name_by_id.iter_mut().find(|(k, _)| same_value_zero(k, id))
-                                {
-                                    entry.1 = name_text;
-                                } else {
-                                    call_name_by_id.push((id.clone(), name_text));
-                                }
+                        if let (Some(id), Some(name)) = (cid, fname)
+                            && js_truthy(id)
+                            && js_is_string(name)
+                        {
+                            let name_text = string_text(name).unwrap_or_default();
+                            // Map.set — overwrite existing key.
+                            if let Some(entry) = call_name_by_id
+                                .iter_mut()
+                                .find(|(k, _)| same_value_zero(k, id))
+                            {
+                                entry.1 = name_text;
+                            } else {
+                                call_name_by_id.push((id.clone(), name_text));
                             }
                         }
                     }
                 }
             }
-            Some("tool") => {
-                if !text.is_empty() {
-                    // (m.tool_call_id && callNameById.get(m.tool_call_id)) || m.name || "tool"
-                    let tcid = prop(m, "tool_call_id");
-                    let mut name: Option<String> = None;
-                    if let Some(id) = tcid {
-                        if js_truthy(id) {
-                            name = call_name_by_id
-                                .iter()
-                                .find(|(k, _)| same_value_zero(k, id))
-                                .map(|(_, v)| v.clone());
-                        }
-                    }
-                    if name.is_none() {
-                        name = prop(m, "name")
-                            .filter(|v| js_truthy(v))
-                            .map(js_to_string);
-                    }
-                    let name = name.unwrap_or_else(|| "tool".to_string());
-                    conversation.push(("tool".to_string(), format!("({name}) {text}")));
+            Some("tool") if !text.is_empty() => {
+                // (m.tool_call_id && callNameById.get(m.tool_call_id)) || m.name || "tool"
+                let tcid = prop(m, "tool_call_id");
+                let mut name: Option<String> = None;
+                if let Some(id) = tcid
+                    && js_truthy(id)
+                {
+                    name = call_name_by_id
+                        .iter()
+                        .find(|(k, _)| same_value_zero(k, id))
+                        .map(|(_, v)| v.clone());
                 }
+                if name.is_none() {
+                    name = prop(m, "name").filter(|v| js_truthy(v)).map(js_to_string);
+                }
+                let name = name.unwrap_or_else(|| "tool".to_string());
+                conversation.push(("tool".to_string(), format!("({name}) {text}")));
             }
             _ => {}
         }

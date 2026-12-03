@@ -1,14 +1,14 @@
 {
   "schema": "rust-anything/bridge@1",
   "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
-  "unit": "src/cli/utils/",
+  "unit": "cli/src/cli/utils/",
   "language": "ts",
   "kind": "napi",
   "crate_name": "cli-utils",
   "exports": [
     {
       "name": "comboModelId",
-      "file": "src/cli/utils/comboModelId.js",
+      "file": "cli/src/cli/utils/comboModelId.js",
       "line": 1,
       "params": [
         {
@@ -26,7 +26,7 @@
     },
     {
       "name": "showBox",
-      "file": "src/cli/utils/display.js",
+      "file": "cli/src/cli/utils/display.js",
       "line": 32,
       "params": [
         {
@@ -57,7 +57,7 @@
     },
     {
       "name": "showMenu",
-      "file": "src/cli/utils/display.js",
+      "file": "cli/src/cli/utils/display.js",
       "line": 64,
       "params": [
         {
@@ -88,7 +88,7 @@
     },
     {
       "name": "showTable",
-      "file": "src/cli/utils/display.js",
+      "file": "cli/src/cli/utils/display.js",
       "line": 83,
       "params": [
         {
@@ -113,7 +113,7 @@
     },
     {
       "name": "showStatus",
-      "file": "src/cli/utils/display.js",
+      "file": "cli/src/cli/utils/display.js",
       "line": 114,
       "params": [
         {
@@ -138,7 +138,7 @@
     },
     {
       "name": "showHeader",
-      "file": "src/cli/utils/display.js",
+      "file": "cli/src/cli/utils/display.js",
       "line": 140,
       "params": [
         {
@@ -163,7 +163,7 @@
     },
     {
       "name": "truncate",
-      "file": "src/cli/utils/format.js",
+      "file": "cli/src/cli/utils/format.js",
       "line": 7,
       "params": [
         {
@@ -187,7 +187,7 @@
     },
     {
       "name": "maskKey",
-      "file": "src/cli/utils/format.js",
+      "file": "cli/src/cli/utils/format.js",
       "line": 19,
       "params": [
         {
@@ -205,7 +205,7 @@
     },
     {
       "name": "formatDate",
-      "file": "src/cli/utils/format.js",
+      "file": "cli/src/cli/utils/format.js",
       "line": 33,
       "params": [
         {
@@ -223,7 +223,7 @@
     },
     {
       "name": "formatNumber",
-      "file": "src/cli/utils/format.js",
+      "file": "cli/src/cli/utils/format.js",
       "line": 54,
       "params": [
         {
@@ -241,7 +241,7 @@
     },
     {
       "name": "formatBytes",
-      "file": "src/cli/utils/format.js",
+      "file": "cli/src/cli/utils/format.js",
       "line": 66,
       "params": [
         {
@@ -259,7 +259,7 @@
     },
     {
       "name": "getRelativeTime",
-      "file": "src/cli/utils/format.js",
+      "file": "cli/src/cli/utils/format.js",
       "line": 88,
       "params": [
         {
@@ -277,7 +277,7 @@
     },
     {
       "name": "getPidFilePath",
-      "file": "src/cli/utils/launcherProcess.js",
+      "file": "cli/src/cli/utils/launcherProcess.js",
       "line": 19,
       "params": [
         {
@@ -298,37 +298,37 @@
   "js_only": [
     {
       "name": "clearScreen",
-      "file": "src/cli/utils/display.js",
+      "file": "cli/src/cli/utils/display.js",
       "line": 131,
       "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
     },
     {
       "name": "writePidRecord",
-      "file": "src/cli/utils/launcherProcess.js",
+      "file": "cli/src/cli/utils/launcherProcess.js",
       "line": 31,
       "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
     },
     {
       "name": "removePidRecordIfOwner",
-      "file": "src/cli/utils/launcherProcess.js",
+      "file": "cli/src/cli/utils/launcherProcess.js",
       "line": 57,
       "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
     },
     {
       "name": "showMenuWithBack",
-      "file": "src/cli/utils/menuHelper.js",
+      "file": "cli/src/cli/utils/menuHelper.js",
       "line": 15,
       "reason": "takes or returns a function"
     },
     {
       "name": "showListMenu",
-      "file": "src/cli/utils/menuHelper.js",
+      "file": "cli/src/cli/utils/menuHelper.js",
       "line": 92,
       "reason": "takes or returns a function"
     },
     {
       "name": "copyToClipboard",
-      "file": "src/cli/utils/clipboard.js",
+      "file": "cli/src/cli/utils/clipboard.js",
       "line": 8,
       "params": [
         {
@@ -347,7 +347,7 @@
     },
     {
       "name": "getEndpoint",
-      "file": "src/cli/utils/endpoint.js",
+      "file": "cli/src/cli/utils/endpoint.js",
       "line": 13,
       "params": [
         {
@@ -366,7 +366,7 @@
     },
     {
       "name": "getEndpointColored",
-      "file": "src/cli/utils/endpoint.js",
+      "file": "cli/src/cli/utils/endpoint.js",
       "line": 27,
       "params": [
         {
@@ -385,7 +385,7 @@
     },
     {
       "name": "prompt",
-      "file": "src/cli/utils/input.js",
+      "file": "cli/src/cli/utils/input.js",
       "line": 49,
       "params": [
         {
@@ -404,7 +404,7 @@
     },
     {
       "name": "select",
-      "file": "src/cli/utils/input.js",
+      "file": "cli/src/cli/utils/input.js",
       "line": 59,
       "params": [
         {
@@ -430,7 +430,7 @@
     },
     {
       "name": "confirm",
-      "file": "src/cli/utils/input.js",
+      "file": "cli/src/cli/utils/input.js",
       "line": 70,
       "params": [
         {
@@ -450,7 +450,7 @@
     },
     {
       "name": "pause",
-      "file": "src/cli/utils/input.js",
+      "file": "cli/src/cli/utils/input.js",
       "line": 80,
       "params": [
         {
@@ -469,7 +469,7 @@
     },
     {
       "name": "selectMenu",
-      "file": "src/cli/utils/input.js",
+      "file": "cli/src/cli/utils/input.js",
       "line": 92,
       "params": [
         {
@@ -519,7 +519,7 @@
     },
     {
       "name": "readPidRecord",
-      "file": "src/cli/utils/launcherProcess.js",
+      "file": "cli/src/cli/utils/launcherProcess.js",
       "line": 39,
       "params": [
         {
@@ -538,7 +538,7 @@
     },
     {
       "name": "isPidAlive",
-      "file": "src/cli/utils/launcherProcess.js",
+      "file": "cli/src/cli/utils/launcherProcess.js",
       "line": 63,
       "params": [
         {
@@ -563,7 +563,7 @@
     },
     {
       "name": "processMatchesExe",
-      "file": "src/cli/utils/launcherProcess.js",
+      "file": "cli/src/cli/utils/launcherProcess.js",
       "line": 100,
       "params": [
         {
@@ -588,7 +588,7 @@
     },
     {
       "name": "stopRecordedInstance",
-      "file": "src/cli/utils/launcherProcess.js",
+      "file": "cli/src/cli/utils/launcherProcess.js",
       "line": 126,
       "params": [
         {
@@ -613,7 +613,7 @@
     },
     {
       "name": "isPortInUse",
-      "file": "src/cli/utils/launcherProcess.js",
+      "file": "cli/src/cli/utils/launcherProcess.js",
       "line": 145,
       "params": [
         {
@@ -644,7 +644,7 @@
     },
     {
       "name": "waitForPortFree",
-      "file": "src/cli/utils/launcherProcess.js",
+      "file": "cli/src/cli/utils/launcherProcess.js",
       "line": 167,
       "params": [
         {
@@ -669,7 +669,7 @@
     },
     {
       "name": "waitForPidsExit",
-      "file": "src/cli/utils/launcherProcess.js",
+      "file": "cli/src/cli/utils/launcherProcess.js",
       "line": 171,
       "params": [
         {
@@ -694,7 +694,7 @@
     },
     {
       "name": "selectModelFromList",
-      "file": "src/cli/utils/modelSelector.js",
+      "file": "cli/src/cli/utils/modelSelector.js",
       "line": 114,
       "params": [
         {
@@ -726,7 +726,7 @@
     },
     {
       "name": "getAvailableModelsGrouped",
-      "file": "src/cli/utils/modelSelector.js",
+      "file": "cli/src/cli/utils/modelSelector.js",
       "line": 66,
       "params": [],
       "returns": "Promise<{combos: Array, groups: object}>",

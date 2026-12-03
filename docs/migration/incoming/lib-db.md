@@ -3,7 +3,8 @@
 |--------|------|----|-------------|-------|--------|
 | `src/lib/db/` (`buildCreateTableSql`) | behavioral-spec/05-data-behavior/database-schema.md | local | no (pending enable) | diff 120/120, gate pass | PARTIAL |
 
-Notes: Root files only — `adapters/`, `helpers/`, `migrations/`, `repos/` are
+Notes: Windows re-verify: fingerprint refreshed via `record` + restored
+curated cases.jsonl (120 kept); diff 120/120, gate all-pass. Root files only — `adapters/`, `helpers/`, `migrations/`, `repos/` are
 separate units (other crates/agents). 120 recorded cases (31 hand-written
 `--inputs` covering real TABLES-shaped defs + edge shapes; the generated
 cases all hit the `columns`-missing error path). Ported the one pure export

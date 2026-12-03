@@ -123,12 +123,17 @@ fn js_pad_end(s: &str, target: f64) -> String {
     format!("{}{}", s, " ".repeat(pad))
 }
 
-/// JS `String.prototype.repeat(count)`: count is `ToIntegerOrInfinity`; negative
-/// or non-finite throws `RangeError: Invalid count value`; V8 also throws
+/// JS `String.prototype.repeat(count)`: count is `ToIntegerOrInfinity` (NaN → +0,
+/// so `repeat(NaN)` is `""`); negative or non-finite throws
+/// `RangeError: Invalid count value`; V8 also throws
 /// `RangeError: Invalid string length` past its max string length — approximated
 /// by a 1 GiB cap (inputs that large cannot be produced by these callers anyway).
 fn js_repeat(unit: &str, count: f64) -> Result<String, String> {
-    if count.is_nan() || count < 0.0 || count.is_infinite() {
+    if count.is_nan() {
+        // ToIntegerOrInfinity(NaN) → +0.
+        return Ok(String::new());
+    }
+    if count < 0.0 || count.is_infinite() {
         return Err("RangeError: Invalid count value".to_string());
     }
     let n = count.trunc() as u64;
@@ -191,12 +196,11 @@ pub fn combo_model_id(model: serde_json::Value) -> Result<serde_json::Value, Str
         return Ok(Value::String(s.clone()));
     }
     // `model?.fullModel` — string and truthy (non-empty).
-    if let Some(v) = model.as_object().and_then(|m| m.get("fullModel")) {
-        if let Value::String(s) = v
-            && !s.is_empty()
-        {
-            return Ok(Value::String(s.clone()));
-        }
+    if let Some(v) = model.as_object().and_then(|m| m.get("fullModel"))
+        && let Value::String(s) = v
+        && !s.is_empty()
+    {
+        return Ok(Value::String(s.clone()));
     }
     // `typeof model?.provider === "string" && typeof model?.model === "string"`.
     if let Some(obj) = model.as_object() {
@@ -275,33 +279,91 @@ pub fn show_menu(
     Ok(())
 }
 
-/// Port of `showTable` (`src/cli/utils/display.js:83`).
+/// JS `rows.length` for the `!headers.length || !rows.length` guard: arrays and
+/// strings have a magic length, objects read the `length` property, `null` /
+/// `undefined` throw a TypeError, and other primitives yield `undefined`
+/// (falsy → early return).
+fn js_length_prop(v: &Value) -> Result<Option<Value>, String> {
+    if is_undef(v) {
+        return Err(
+            "TypeError: Cannot read properties of undefined (reading 'length')".to_string(),
+        );
+    }
+    match v {
+        Value::Null => {
+            Err("TypeError: Cannot read properties of null (reading 'length')".to_string())
+        }
+        Value::Array(a) => Ok(Some(Value::from(a.len()))),
+        Value::String(s) => Ok(Some(Value::from(utf16_len(s)))),
+        Value::Object(o) => Ok(o.get("length").cloned()),
+        _ => Ok(None),
+    }
+}
+
+/// JS `row[i]`: strings index UTF-16 code units (plain or `$utf16` marker),
+/// arrays index, objects read the decimal key, primitives give `undefined`;
+/// `null`/`undefined` throw `TypeError: Cannot read properties of …`.
+fn js_index(row: &Value, i: usize) -> Result<Option<Value>, String> {
+    if is_undef(row) {
+        return Err(format!(
+            "TypeError: Cannot read properties of undefined (reading '{i}')"
+        ));
+    }
+    if let Some(units) = crate::js::string_units(row) {
+        return Ok(units.get(i).map(|&u| crate::js::utf16_string(&[u])));
+    }
+    match row {
+        Value::Null => Err(format!(
+            "TypeError: Cannot read properties of null (reading '{i}')"
+        )),
+        Value::Array(a) => Ok(a.get(i).cloned()),
+        Value::Object(o) => Ok(o.get(&i.to_string()).cloned()),
+        _ => Ok(None),
+    }
+}
+
+/// `String(x || "")` — falsy → `""`, truthy → JS `ToString`.
+fn cell_text(v: Option<Value>) -> String {
+    match v {
+        Some(x) if js_truthy(&x) => js_to_string(&x),
+        _ => String::new(),
+    }
+}
+
+/// Port of `showTable` (`src/cli/utils/display.js:83`). `rows` stays a `Value`
+/// because JS reads `rows.length` and calls `rows.map`/`rows.forEach` — non-array
+/// values either early-return (falsy `length`) or throw TypeErrors.
 pub fn show_table(
     headers: Vec<String>,
-    rows: Vec<Vec<serde_json::Value>>,
+    rows: Value,
     stdout: &mut String,
 ) -> Result<serde_json::Value, String> {
-    if headers.is_empty() || rows.is_empty() {
+    // `if (!headers.length || !rows.length) return;` — headers is always an
+    // array here; `rows.length` follows JS property semantics.
+    if headers.is_empty() {
         return Ok(undef());
     }
-    // `String(row[i] || "")` — falsy → "", truthy → ToString. `.length` = UTF-16 units.
-    let cell_str = |v: Option<&Value>| -> String {
-        match v {
-            Some(x) if js_truthy(x) => js_to_string(x),
-            _ => String::new(),
-        }
+    let rows_len = js_length_prop(&rows)?;
+    match rows_len {
+        Some(l) if js_truthy(&l) => {}
+        _ => return Ok(undef()),
+    }
+    // Past the guard `rows.map`/`rows.forEach` run — only arrays have them.
+    let Value::Array(rows_arr) = &rows else {
+        return Err("TypeError: rows.map is not a function".to_string());
     };
-    let col_widths: Vec<f64> = headers
-        .iter()
-        .enumerate()
-        .map(|(i, h)| {
-            let data_max = rows
-                .iter()
-                .map(|row| utf16_len(&cell_str(row.get(i))) as f64)
-                .fold(0.0f64, f64::max);
-            (utf16_len(h) as f64).max(data_max)
-        })
-        .collect();
+
+    // `String(row[i] || "").length` per cell — UTF-16 units. `row[i]` throws on
+    // null/undefined rows; other non-arrays index as objects/primitives.
+    let mut col_widths: Vec<f64> = Vec::with_capacity(headers.len());
+    for (i, h) in headers.iter().enumerate() {
+        let mut data_max = f64::NEG_INFINITY;
+        for row in rows_arr {
+            let s = cell_text(js_index(row, i)?);
+            data_max = data_max.max(utf16_len(&s) as f64);
+        }
+        col_widths.push((utf16_len(h) as f64).max(data_max));
+    }
 
     let header_row = headers
         .iter()
@@ -318,15 +380,27 @@ pub fn show_table(
         .join("─┼─");
     console_line(stdout, &format!("{C_DIM}{separator}{C_RESET}"));
 
-    for row in &rows {
-        let row_str = row
+    // `rows.forEach(row => row.map(...))` — `row.map` throws on non-arrays.
+    for row in rows_arr {
+        if is_undef(row) {
+            return Err(
+                "TypeError: Cannot read properties of undefined (reading 'map')".to_string(),
+            );
+        }
+        let Value::Array(cells) = row else {
+            if matches!(row, Value::Null) {
+                return Err("TypeError: Cannot read properties of null (reading 'map')".to_string());
+            }
+            return Err("TypeError: row.map is not a function".to_string());
+        };
+        let row_str = cells
             .iter()
             .enumerate()
             .map(|(i, cell)| {
-                let s = cell_str(Some(cell));
+                let s = cell_text(Some(cell.clone()));
                 // JS `colWidths[i]` is `undefined` for cells past the header
                 // count → `padEnd(undefined)` leaves the string unchanged.
-                js_pad_end(&s, col_widths.get(i).copied().unwrap_or(0.0))
+                js_pad_end(&s, col_widths.get(i).copied().unwrap_or(f64::NAN))
             })
             .collect::<Vec<_>>()
             .join(" │ ");
@@ -390,16 +464,20 @@ pub fn truncate(text: String, max_length: f64) -> Result<String, String> {
     ))
 }
 
-/// Port of `maskKey` (`src/cli/utils/format.js:19`).
-pub fn mask_key(key: String) -> Result<String, String> {
+/// Port of `maskKey` (`src/cli/utils/format.js:19`). Returns the result as UTF-16
+/// code units: `substring` can split a surrogate pair, so the JS string may be
+/// ill-formed — a Rust `String` cannot hold it (the wire path emits tag 4).
+pub fn mask_key(key: String) -> Result<Vec<u16>, String> {
     let units = crate::utf16::units(&key);
     if units.is_empty() || units.len() < 8 {
-        return Ok("***".to_string());
+        return Ok("***".encode_utf16().collect());
     }
     let len = units.len();
-    let first = String::from_utf16_lossy(crate::utf16::slice_units(&units, 0, 4));
-    let last = String::from_utf16_lossy(crate::utf16::slice_units(&units, len - 4, len));
-    Ok(format!("{}{}{}", first, "*".repeat(len - 8), last))
+    let mut out = Vec::with_capacity(len);
+    out.extend_from_slice(&units[..4]);
+    out.extend(std::iter::repeat_n(b'*' as u16, len - 8));
+    out.extend_from_slice(&units[len - 4..]);
+    Ok(out)
 }
 
 // ---------- JS Date ----------
@@ -734,7 +812,7 @@ fn parse_month_name(s: &str) -> Option<f64> {
             .map(|i| i as i64 + 1)
     };
     let tokens: Vec<&str> = s
-        .split(|ch: char| ch == ' ' || ch == ',' || ch == '\t')
+        .split([' ', ',', '\t'])
         .filter(|t| !t.is_empty())
         .collect();
     if tokens.len() != 3 {
@@ -745,13 +823,12 @@ fn parse_month_name(s: &str) -> Option<f64> {
         let d: i64 = tokens[1].parse().ok()?;
         let y: i64 = tokens[2].parse().ok()?;
         (m, d, y)
-    } else if let Some(m) = month_of(tokens[1]) {
+    } else {
+        let m = month_of(tokens[1])?;
         // "D Mon YYYY"
         let d: i64 = tokens[0].parse().ok()?;
         let y: i64 = tokens[2].parse().ok()?;
         (m, d, y)
-    } else {
-        return None;
     };
     let year = if (0..100).contains(&year) {
         year + if year < 50 { 2000 } else { 1900 }
@@ -768,13 +845,61 @@ fn parse_month_name(s: &str) -> Option<f64> {
     Some(ms as f64)
 }
 
+/// V8's legacy `Date.parse` fallback, narrowed to the forms the recordings
+/// exercise: a trailing `-N`, `,N`, ` N` (or a bare 1–2 digit string) with
+/// `1 <= N <= 12` is a *month*; day defaults to 1 and the year to 2001.
+/// Verified against Node: `"key_name-1"`, `"a,1"`, `"foo-12"` →
+/// `2001-01-01`/`2001-02-01`/`2001-12-01` local; `"key_name-13"` → Invalid.
+/// Other legacy forms (`"1/2"` M/D, `"dec-25"`, `"n-32"` → 2032, `"123"`) are
+/// NOT covered — documented UNKNOWN.
+fn parse_v8_legacy(s: &str) -> Option<f64> {
+    let bytes = s.as_bytes();
+    // Exactly one ASCII-digit run in the whole string, at the end, 1–2 digits:
+    // `"key_name-1key_name-1"` has two runs and V8 rejects it.
+    let mut runs = 0usize;
+    let mut run_start = 0usize;
+    let mut i = 0usize;
+    while i < bytes.len() {
+        if bytes[i].is_ascii_digit() {
+            if runs == 0 {
+                run_start = i;
+            }
+            runs += 1;
+            while i < bytes.len() && bytes[i].is_ascii_digit() {
+                i += 1;
+            }
+        } else {
+            i += 1;
+        }
+    }
+    if runs != 1 {
+        return None;
+    }
+    let digits = &s[run_start..];
+    if digits.len() > 2 || run_start + digits.len() != bytes.len() {
+        return None;
+    }
+    let n: i64 = digits.parse().ok()?;
+    if !(1..=12).contains(&n) {
+        return None;
+    }
+    if run_start > 0 && !matches!(bytes[run_start - 1], b'-' | b',' | b' ') {
+        return None;
+    }
+    // Local components → UTC ms (recorder runs `TZ=UTC` semantics in the port).
+    let ms = days_from_civil(2001, n, 1) * 86_400_000;
+    Some(ms as f64)
+}
+
 /// `Date.parse` subset — see module docs for the uncovered V8 fallback forms.
 fn parse_js_date_str(s: &str) -> Option<f64> {
     let s = s.trim();
     if s.is_empty() {
         return None;
     }
-    parse_iso_like(s).or_else(|| parse_month_name(s))
+    parse_iso_like(s)
+        .or_else(|| parse_month_name(s))
+        .or_else(|| parse_v8_legacy(s))
 }
 
 /// `formatDate` (`src/cli/utils/format.js:33`): local `YYYY-MM-DD HH:mm:ss`.
@@ -898,7 +1023,7 @@ fn js_to_locale_enus(x: f64) -> String {
     } else {
         let mut g = String::new();
         for (i, ch) in int_str.chars().enumerate() {
-            if i > 0 && (int_str.len() - i) % 3 == 0 {
+            if i > 0 && (int_str.len() - i).is_multiple_of(3) {
                 g.push(',');
             }
             g.push(ch);
@@ -963,7 +1088,9 @@ fn js_to_fixed(x: f64, f: usize) -> String {
     if x.abs() >= 1e21 {
         return crate::js::number_to_string(x);
     }
-    let neg = x < 0.0 || (x == 0.0 && x.is_sign_negative());
+    // toFixed keeps the sign only when `x < 0` — `(-0).toFixed(2)` is `"0.00"`
+    // while `(-0.001).toFixed(2)` is `"-0.00"`.
+    let neg = x < 0.0;
     let ax = x.abs();
     let bits = ax.to_bits();
     let raw_exp = ((bits >> 52) & 0x7ff) as i64;
@@ -1082,7 +1209,7 @@ pub async fn select_menu(
 }
 
 /// Port of `getPidFilePath` (`src/cli/utils/launcherProcess.js:19`):
-/// `path.join(dataDir, "launcher.pid")` with POSIX join semantics.
+/// `path.join(dataDir, "launcher.pid")` — platform path semantics.
 pub fn get_pid_file_path(data_dir: serde_json::Value) -> Result<serde_json::Value, String> {
     let Some(dir) = js_string_arg(&data_dir) else {
         return Err("TypeError: path must be of type string".to_string());
@@ -1092,17 +1219,68 @@ pub fn get_pid_file_path(data_dir: serde_json::Value) -> Result<serde_json::Valu
             return Err("TypeError: Path must be a string without null bytes".to_string());
         }
     }
-    // `path.join(dataDir, "launcher.pid")` — `join("", "x")` → `"x"`,
-    // `join("/", "x")` → `"/x"`; trailing slashes collapse.
+    // `path.join` uses the platform separator and collapses `.`/`..`/repeated
+    // separators; `join("", "x")` → `"x"`.
+    #[cfg(windows)]
     let joined = if dir.is_empty() {
         "launcher.pid".to_string()
     } else {
-        format!("{}/launcher.pid", dir.trim_end_matches('/'))
+        normalize_win_path(&format!("{dir}\\launcher.pid"))
     };
-    Ok(Value::String(normalize_posix_path(&joined)))
+    #[cfg(not(windows))]
+    let joined = if dir.is_empty() {
+        "launcher.pid".to_string()
+    } else {
+        normalize_posix_path(&format!("{dir}/launcher.pid"))
+    };
+    Ok(Value::String(joined))
+}
+
+/// `path.win32.normalize` approximation used by `path.join` on Windows:
+/// `\` and `/` are separators, `.`/`..` resolve, leading `\\`, `\` or `X:`
+/// prefixes are preserved. UNC/share edge cases beyond the recordings are
+/// UNKNOWN.
+#[cfg(windows)]
+fn normalize_win_path(p: &str) -> String {
+    let (prefix, rest) = if let Some(stripped) = p.strip_prefix("\\\\") {
+        ("\\\\", stripped)
+    } else if let Some(stripped) = p.strip_prefix('\\') {
+        ("\\", stripped)
+    } else if p.len() >= 2 && p.as_bytes()[1] == b':' && p.as_bytes()[0].is_ascii_alphabetic() {
+        p.split_at(2)
+    } else {
+        ("", p)
+    };
+    let mut out: Vec<&str> = Vec::new();
+    for seg in rest.split(['/', '\\']) {
+        match seg {
+            "" | "." => {}
+            ".." => {
+                if out.last().is_some_and(|&l| l != "..") {
+                    out.pop();
+                } else if prefix.is_empty() {
+                    out.push("..");
+                }
+            }
+            s => out.push(s),
+        }
+    }
+    let body = out.join("\\");
+    if prefix.is_empty() {
+        if body.is_empty() {
+            ".".to_string()
+        } else {
+            body
+        }
+    } else if body.is_empty() {
+        prefix.trim_end_matches('\\').to_string()
+    } else {
+        format!("{prefix}{body}")
+    }
 }
 
 /// `path.join`/`path.normalize` on POSIX: collapse `//`, resolve `.` and `..`.
+#[cfg(not(windows))]
 fn normalize_posix_path(p: &str) -> String {
     let absolute = p.starts_with('/');
     let mut out: Vec<&str> = Vec::new();

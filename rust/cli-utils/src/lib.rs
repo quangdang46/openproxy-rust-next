@@ -71,7 +71,7 @@ pub fn show_box(title: String, content: String, width: Option<f64>) -> napi::Res
                 Ok(_) => (crate::js::undefined(), None),
                 Err(e) => (crate::js::undefined(), Some(e)),
             };
-        let mut after = serde_json::Map::new();
+        let after = serde_json::Map::new();
         crate::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
         )
@@ -92,7 +92,7 @@ pub fn show_menu(
                 Ok(_) => (crate::js::undefined(), None),
                 Err(e) => (crate::js::undefined(), Some(e)),
             };
-        let mut after = serde_json::Map::new();
+        let after = serde_json::Map::new();
         crate::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
         )
@@ -103,14 +103,14 @@ pub fn show_menu(
 #[napi(js_name = "showTable")]
 pub fn show_table(headers: Vec<String>, rows: String) -> napi::Result<String> {
     run(move || {
-        let rows = crate::js::from_json(&rows)?;
+        let rows: serde_json::Value = crate::js::from_json(&rows)?;
         let mut stdout = String::new();
         let (ret, error): (serde_json::Value, Option<String>) =
             match port::show_table(headers, rows, &mut stdout) {
                 Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
                 Err(e) => (crate::js::undefined(), Some(e)),
             };
-        let mut after = serde_json::Map::new();
+        let after = serde_json::Map::new();
         crate::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
         )
@@ -127,7 +127,7 @@ pub fn show_status(message: String, r#type: Option<String>) -> napi::Result<Stri
                 Ok(_) => (crate::js::undefined(), None),
                 Err(e) => (crate::js::undefined(), Some(e)),
             };
-        let mut after = serde_json::Map::new();
+        let after = serde_json::Map::new();
         crate::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
         )
@@ -144,7 +144,7 @@ pub fn show_header(title: String, subtitle: String) -> napi::Result<String> {
                 Ok(_) => (crate::js::undefined(), None),
                 Err(e) => (crate::js::undefined(), Some(e)),
             };
-        let mut after = serde_json::Map::new();
+        let after = serde_json::Map::new();
         crate::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
         )
@@ -184,8 +184,10 @@ pub fn truncate(text: String, max_length: f64) -> napi::Result<String> {
 #[napi(js_name = "maskKey")]
 pub fn mask_key(key: String) -> napi::Result<String> {
     run(move || {
-        let out = port::mask_key(key)?;
-        Ok(out)
+        let units = port::mask_key(key)?;
+        // The JSON path cannot carry lone surrogates; the wire path (`maskKeyWire`)
+        // is the one recordings exercise for string inputs.
+        Ok(String::from_utf16(&units).unwrap_or_else(|_| String::from_utf16_lossy(&units)))
     })
 }
 
@@ -412,7 +414,7 @@ pub async fn select_model_from_list(
         let _options = crate::js::from_json(&_options)?;
         let mut _stdout = _stdout;
         let (ret, error): (serde_json::Value, Option<String>) = match port::select_model_from_list(_title, _current_value, _options, &mut _stdout).await {
-            Ok(out) => (match &out { Some(v) => serde_json::to_value(&(*v)).map_err(|e| e.to_string())?, None => crate::js::undefined() }, None),
+            Ok(out) => (match &out { Some(v) => serde_json::to_value(v).map_err(|e| e.to_string())?, None => crate::js::undefined() }, None),
             Err(e) => (crate::js::undefined(), Some(e)),
         };
         let mut after = serde_json::Map::new();
@@ -568,8 +570,8 @@ pub fn truncate_wire() -> napi::Result<f64> {
 pub fn mask_key_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
         let key: String = r.string16()?;
-        let out = &port::mask_key(key)?;
-        w.string16(out);
+        let out = port::mask_key(key)?;
+        w.units(&out);
         Ok(())
     })
 }

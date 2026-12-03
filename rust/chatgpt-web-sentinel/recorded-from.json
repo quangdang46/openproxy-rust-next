@@ -1,27 +1,5 @@
 {
   "unit": "open-sse/executors/chatgpt-web/sentinel.js",
   "files": 1,
-  "fingerprint": "bffa49ed83d9dbc6",
-  "loosened": {
-    "float_tolerance": null,
-    "ignore_key_order": false,
-    "messages": false
-  },
-  "cases": 20,
-  "cases_hash": "9456a6532a266c7e",
-  "coverage": {
-    "lines": 157,
-    "reached": 66,
-    "files": [
-      {
-        "file": "open-sse/executors/chatgpt-web/sentinel.js",
-        "lines": 157,
-        "reached": 66,
-        "missed": "57-80, 84-88, 95-107, 111-115, 118-136, 145-152, 154-170"
-      }
-    ]
-  },
-  "generated": 20,
-  "dropped": 0,
-  "inapplicable": 0
+  "fingerprint": "2390d6db6ec69802"
 }

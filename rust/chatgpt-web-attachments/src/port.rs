@@ -60,8 +60,8 @@ fn units_to_string(units: &[u16]) -> String {
 fn is_js_trim_ws(u: u16) -> bool {
     matches!(
         u,
-        0x0009 | 0x000A | 0x000B | 0x000C | 0x000D | 0x0020 | 0x00A0 | 0x1680
-            | 0x2000..=0x200A | 0x2028 | 0x2029 | 0x202F | 0x205F | 0x3000 | 0xFEFF
+        0x0009 | 0x000A | 0x000B | 0x000C | 0x000D | 0x0020 | 0x00A0 | 0x1680 | 0x2000
+            ..=0x200A | 0x2028 | 0x2029 | 0x202F | 0x205F | 0x3000 | 0xFEFF
     )
 }
 
@@ -110,7 +110,11 @@ fn sanitize_filename(value: Option<&str>, fallback: &str) -> String {
         .filter(|c| !(*c <= '\u{1f}' || *c == '\u{7f}'))
         .collect();
     let trimmed = cleaned.trim();
-    let safe = if trimmed.is_empty() { fallback } else { trimmed };
+    let safe = if trimmed.is_empty() {
+        fallback
+    } else {
+        trimmed
+    };
     // `.slice(0, MAX_FILENAME_CHARS)` — UTF-16 code units.
     let units: Vec<u16> = safe.encode_utf16().collect();
     let capped = if units.len() > MAX_FILENAME_CHARS {
@@ -200,18 +204,16 @@ fn url_pathname(reference: &str) -> Option<String> {
 
 /// `extensionForImageRef` — mime map first, then URL path extension, else png.
 fn extension_for_image_ref(reference: &str) -> String {
-    if let Some(mime) = mime_from_data_url(reference) {
-        if let Some((_, ext)) = IMAGE_EXTENSIONS.iter().find(|(m, _)| *m == mime) {
-            return (*ext).to_string();
-        }
+    if let Some(mime) = mime_from_data_url(reference)
+        && let Some((_, ext)) = IMAGE_EXTENSIONS.iter().find(|(m, _)| *m == mime)
+    {
+        return (*ext).to_string();
     }
     if let Some(pathname) = url_pathname(reference) {
         // /\.([a-zA-Z0-9]{2,5})$/ on the pathname.
         if let Some(dot) = pathname.rfind('.') {
             let ext = &pathname[dot + 1..];
-            if (2..=5).contains(&ext.len())
-                && ext.chars().all(|c| c.is_ascii_alphanumeric())
-            {
+            if (2..=5).contains(&ext.len()) && ext.chars().all(|c| c.is_ascii_alphanumeric()) {
                 let lower = ext.to_lowercase();
                 if ["gif", "jpeg", "jpg", "png", "webp"].contains(&lower.as_str()) {
                     return lower.replace("jpeg", "jpg");
@@ -243,13 +245,12 @@ fn extract_image_attachment_sources(messages: &[Value]) -> Result<Vec<Value>, St
             let reference: Option<String> = if part_type == "image_url"
                 && is_record(part.get("image_url").unwrap_or(&Value::Null))
             {
-                optional_string(
-                    part.get("image_url")
-                        .and_then(|iu| iu.get("url")),
-                )
+                optional_string(part.get("image_url").and_then(|iu| iu.get("url")))
             } else if part_type == "input_image" {
                 // `part.image_url ?? part.url`
-                let iu = part.get("image_url").filter(|v| !is_undefined(v) && !v.is_null());
+                let iu = part
+                    .get("image_url")
+                    .filter(|v| !is_undefined(v) && !v.is_null());
                 optional_string(iu.or_else(|| part.get("url")))
             } else if part_type == "image"
                 && part
@@ -265,7 +266,9 @@ fn extract_image_attachment_sources(messages: &[Value]) -> Result<Vec<Value>, St
 
             // `part.filename ?? part.name`
             let explicit_name = {
-                let f = part.get("filename").filter(|v| !is_undefined(v) && !v.is_null());
+                let f = part
+                    .get("filename")
+                    .filter(|v| !is_undefined(v) && !v.is_null());
                 optional_string(f.or_else(|| part.get("name")))
             };
             let index = sources.len() + 1;
@@ -297,14 +300,17 @@ fn file_source_from_part(part: &Value) -> Result<Value, String> {
     };
     // `file.file_data ?? part.file_data`
     let file_data = {
-        let fd = file.get("file_data").filter(|v| !is_undefined(v) && !v.is_null());
+        let fd = file
+            .get("file_data")
+            .filter(|v| !is_undefined(v) && !v.is_null());
         fd.or_else(|| part.get("file_data"))
     };
     // `file.mime_type ?? part.mime_type`
     let mime_type = {
-        let mt = file.get("mime_type").filter(|v| !is_undefined(v) && !v.is_null());
-        optional_string(mt.or_else(|| part.get("mime_type")))
-            .map(|m| m.to_lowercase())
+        let mt = file
+            .get("mime_type")
+            .filter(|v| !is_undefined(v) && !v.is_null());
+        optional_string(mt.or_else(|| part.get("mime_type"))).map(|m| m.to_lowercase())
     };
     let Some(mut reference) = optional_string(file_data) else {
         return Err(attachment_error(
@@ -312,12 +318,16 @@ fn file_source_from_part(part: &Value) -> Result<Value, String> {
         ));
     };
     if !reference.to_lowercase().starts_with("data:") {
-        let base = mime_type.clone().unwrap_or_else(|| "application/octet-stream".to_string());
+        let base = mime_type
+            .clone()
+            .unwrap_or_else(|| "application/octet-stream".to_string());
         reference = format!("data:{base};base64,{reference}");
     }
     // `file.filename ?? part.filename`
     let explicit_name = {
-        let f = file.get("filename").filter(|v| !is_undefined(v) && !v.is_null());
+        let f = file
+            .get("filename")
+            .filter(|v| !is_undefined(v) && !v.is_null());
         optional_string(f.or_else(|| part.get("filename")))
     };
     let name = sanitize_filename(explicit_name.as_deref(), "attachment.bin");
@@ -375,8 +385,7 @@ pub fn is_chat_gpt_web_attachment_content_part(
         .map(|t| t.to_lowercase())
         .unwrap_or_default();
     Ok(Value::Bool(
-        ["file", "image", "image_url", "input_file", "input_image"]
-            .contains(&part_type.as_str()),
+        ["file", "image", "image_url", "input_file", "input_image"].contains(&part_type.as_str()),
     ))
 }
 

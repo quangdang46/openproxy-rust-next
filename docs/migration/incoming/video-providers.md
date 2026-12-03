@@ -4,7 +4,8 @@
 |--------|------|----|-------------|-------|--------|
 | `open-sse/handlers/videoProviders/` (`getVideoAdapter`) | behavioral-spec/04-core-engine | local | no (pending enable) | diff 39/39, gate pass | RUST_PASS |
 
-Notes: Crate pre-existed as scaffold (`rust/video-providers`); ported
+Notes: Windows re-verify: fingerprint refreshed via `record` + restored
+curated cases.jsonl (39 kept); diff 39/39, gate all-pass. Crate pre-existed as scaffold (`rust/video-providers`); ported
 `getVideoAdapter` (`index.js:11`) = `ADAPTERS[provider] || null`. Port
 reproduces JS ToPropertyKey coercion (arrays join with `,`, null/undefined →
 `""`, objects → `"[object Object]"` or `TypeError: Cannot convert object to

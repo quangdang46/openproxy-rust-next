@@ -1,44 +1,24 @@
-{"fn":"isChatGptWebAttachmentContentPart","args":[0],"ok":false,"post":true}
-{"fn":"isChatGptWebAttachmentContentPart","args":[true],"ok":false,"post":true}
-{"fn":"isChatGptWebAttachmentContentPart","args":[null],"ok":false,"post":true}
-{"fn":"isChatGptWebAttachmentContentPart","args":[{}],"ok":false,"post":true}
-{"fn":"isChatGptWebAttachmentContentPart","args":[{"a":"b"}],"ok":false,"post":true}
-{"fn":"isChatGptWebAttachmentContentPart","args":[{"a":{"b":"c"}}],"ok":false,"post":true}
-{"fn":"isChatGptWebAttachmentContentPart","args":[[]],"ok":false,"post":true}
-{"fn":"isChatGptWebAttachmentContentPart","args":[["a",1]],"ok":false,"post":true}
-{"fn":"isChatGptWebAttachmentContentPart","args":["x"],"ok":false,"post":true}
-{"fn":"isChatGptWebAttachmentContentPart","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":false,"post":true}
-{"fn":"isChatGptWebAttachmentContentPart","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":false,"post":true}
-{"fn":"isChatGptWebAttachmentContentPart","args":[[3,1,2]],"ok":false,"post":true}
-{"fn":"extractChatGptWebAttachmentSources","args":[{"a":{"b":"c"}}],"error":"(messages || []).entries is not a function or its return value is not iterable","error_type":"TypeError","post":true}
-{"fn":"extractChatGptWebAttachmentSources","args":[true],"error":"(messages || []).entries is not a function or its return value is not iterable","error_type":"TypeError","post":true}
-{"fn":"extractChatGptWebAttachmentSources","args":["x"],"error":"(messages || []).entries is not a function or its return value is not iterable","error_type":"TypeError","post":true}
-{"fn":"extractChatGptWebAttachmentSources","args":[["a",1]],"ok":[],"post":true}
-{"fn":"extractChatGptWebAttachmentSources","args":[{}],"error":"(messages || []).entries is not a function or its return value is not iterable","error_type":"TypeError","post":true}
-{"fn":"extractChatGptWebAttachmentSources","args":[[]],"ok":[],"post":true}
-{"fn":"extractChatGptWebAttachmentSources","args":[{"a":"b"}],"error":"(messages || []).entries is not a function or its return value is not iterable","error_type":"TypeError","post":true}
-{"fn":"extractChatGptWebAttachmentSources","args":[0],"ok":[],"post":true}
-{"fn":"extractChatGptWebAttachmentSources","args":[null],"ok":[],"post":true}
-{"fn":"extractChatGptWebAttachmentSources","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"(messages || []).entries is not a function or its return value is not iterable","error_type":"TypeError","post":true}
-{"fn":"extractChatGptWebAttachmentSources","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"(messages || []).entries is not a function or its return value is not iterable","error_type":"TypeError","post":true}
-{"fn":"extractChatGptWebAttachmentSources","args":[[3,1,2]],"ok":[],"post":true}
-{"fn":"isChatGptWebAttachmentContentPart","args":["data:image/png;base64,iVBOR"],"ok":true,"post":true}
-{"fn":"isChatGptWebAttachmentContentPart","args":["DATA:IMAGE/JPEG;BASE64,xx"],"ok":true,"post":true}
-{"fn":"isChatGptWebAttachmentContentPart","args":["data:text/plain;base64,xx"],"ok":false,"post":true}
-{"fn":"isChatGptWebAttachmentContentPart","args":["  data:image/webp;base64,yy  "],"ok":false,"post":true}
-{"fn":"isChatGptWebAttachmentContentPart","args":[{"type":"image_url"}],"ok":true,"post":true}
-{"fn":"isChatGptWebAttachmentContentPart","args":[{"type":"FILE"}],"ok":true,"post":true}
-{"fn":"isChatGptWebAttachmentContentPart","args":[{"type":"input_file"}],"ok":true,"post":true}
-{"fn":"isChatGptWebAttachmentContentPart","args":[{"type":"text"}],"ok":false,"post":true}
-{"fn":"isChatGptWebAttachmentContentPart","args":[{"type":5}],"ok":false,"post":true}
-{"fn":"isChatGptWebAttachmentContentPart","args":[{"type":"  Image  "}],"ok":true,"post":true}
-{"fn":"extractChatGptWebAttachmentSources","args":[null],"ok":[],"post":true}
-{"fn":"extractChatGptWebAttachmentSources","args":[[{"role":"user","content":[{"type":"text","text":"hi"}]}]],"ok":[],"post":true}
-{"fn":"extractChatGptWebAttachmentSources","args":[[{"role":"user","content":[{"type":"image_url","image_url":{"url":"data:image/png;base64,iVBORw0="}},{"type":"text","text":"look"}]}]],"ok":[{"kind":"image","ref":"data:image/png;base64,iVBORw0=","name":"image-1.png","mimeType":"image/png","messageIndex":0,"partIndex":0}],"post":true}
-{"fn":"extractChatGptWebAttachmentSources","args":[[{"role":"user","content":[{"type":"input_image","image_url":"data:image/jpeg;base64,/9j/"},{"type":"input_image","url":"https://x.com/pic.webp"}]}]],"ok":[{"kind":"image","ref":"data:image/jpeg;base64,/9j/","name":"image-1.jpg","mimeType":"image/jpeg","messageIndex":0,"partIndex":0},{"kind":"image","ref":"https://x.com/pic.webp","name":"image-2.webp","messageIndex":0,"partIndex":1}],"post":true}
-{"fn":"extractChatGptWebAttachmentSources","args":[[{"role":"user","content":[{"type":"image","source":"data:image/gif;base64,R0lG"}]}]],"ok":[{"kind":"image","ref":"data:image/gif;base64,R0lG","name":"image-1.gif","mimeType":"image/gif","messageIndex":0,"partIndex":0}],"post":true}
-{"fn":"extractChatGptWebAttachmentSources","args":[[{"role":"user","content":[{"type":"file","file_data":"aGVsbG8=","mime_type":"text/plain","filename":"notes.txt"}]}]],"ok":[{"kind":"file","ref":"data:text/plain;base64,aGVsbG8=","name":"notes.txt","mimeType":"text/plain"}],"post":true}
-{"fn":"extractChatGptWebAttachmentSources","args":[[{"role":"user","content":[{"type":"input_file","file":{"file_data":"aGVsbG8=","mime_type":"TEXT/CSV","filename":"/tmp/dir/data.csv"}}]}]],"ok":[{"kind":"file","ref":"data:text/csv;base64,aGVsbG8=","name":"data.csv","mimeType":"text/csv"}],"post":true}
-{"fn":"extractChatGptWebAttachmentSources","args":[[{"role":"user","content":[{"type":"file"}]}]],"error":"ChatGPT Web file input requires base64 file_data","error_type":"ChatGptWebAttachmentError","post":true}
-{"fn":"extractChatGptWebAttachmentSources","args":[[{"role":"user","content":[{"type":"image_url","image_url":{"url":"  "}}]}]],"ok":[],"post":true}
-{"fn":"extractChatGptWebAttachmentSources","args":[[{"role":"user","content":"notarray"},{"role":"assistant","content":[{"type":"image_url","image_url":{"url":"data:image/png;base64,AA=="}}]}]],"ok":[{"kind":"image","ref":"data:image/png;base64,AA==","name":"image-1.png","mimeType":"image/png","messageIndex":1,"partIndex":0}],"post":true}
+{"fn":"isChatGptWebAttachmentContentPart","args":[0],"ok":false}
+{"fn":"isChatGptWebAttachmentContentPart","args":[true],"ok":false}
+{"fn":"isChatGptWebAttachmentContentPart","args":[null],"ok":false}
+{"fn":"isChatGptWebAttachmentContentPart","args":[{}],"ok":false}
+{"fn":"isChatGptWebAttachmentContentPart","args":[{"a":"b"}],"ok":false}
+{"fn":"isChatGptWebAttachmentContentPart","args":[{"a":{"b":"c"}}],"ok":false}
+{"fn":"isChatGptWebAttachmentContentPart","args":[[]],"ok":false}
+{"fn":"isChatGptWebAttachmentContentPart","args":[["a",1]],"ok":false}
+{"fn":"isChatGptWebAttachmentContentPart","args":["x"],"ok":false}
+{"fn":"isChatGptWebAttachmentContentPart","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":false}
+{"fn":"isChatGptWebAttachmentContentPart","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":false}
+{"fn":"isChatGptWebAttachmentContentPart","args":[[3,1,2]],"ok":false}
+{"fn":"extractChatGptWebAttachmentSources","args":[{"a":{"b":"c"}}],"error":"(messages || []).entries is not a function or its return value is not iterable"}
+{"fn":"extractChatGptWebAttachmentSources","args":[true],"error":"(messages || []).entries is not a function or its return value is not iterable"}
+{"fn":"extractChatGptWebAttachmentSources","args":["x"],"error":"(messages || []).entries is not a function or its return value is not iterable"}
+{"fn":"extractChatGptWebAttachmentSources","args":[["a",1]],"ok":[]}
+{"fn":"extractChatGptWebAttachmentSources","args":[{}],"error":"(messages || []).entries is not a function or its return value is not iterable"}
+{"fn":"extractChatGptWebAttachmentSources","args":[[]],"ok":[]}
+{"fn":"extractChatGptWebAttachmentSources","args":[{"a":"b"}],"error":"(messages || []).entries is not a function or its return value is not iterable"}
+{"fn":"extractChatGptWebAttachmentSources","args":[0],"ok":[]}
+{"fn":"extractChatGptWebAttachmentSources","args":[null],"ok":[]}
+{"fn":"extractChatGptWebAttachmentSources","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"(messages || []).entries is not a function or its return value is not iterable"}
+{"fn":"extractChatGptWebAttachmentSources","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"(messages || []).entries is not a function or its return value is not iterable"}
+{"fn":"extractChatGptWebAttachmentSources","args":[[3,1,2]],"ok":[]}

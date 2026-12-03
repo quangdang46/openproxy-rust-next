@@ -1,27 +1,5 @@
 {
   "unit": "open-sse/translator/formats.js",
   "files": 1,
-  "fingerprint": "3081f49a3bfe4a03",
-  "loosened": {
-    "float_tolerance": null,
-    "ignore_key_order": false,
-    "messages": false
-  },
-  "cases": 88,
-  "cases_hash": "d4fac3d96ed6dcfe",
-  "coverage": {
-    "lines": 31,
-    "reached": 29,
-    "files": [
-      {
-        "file": "open-sse/translator/formats.js",
-        "lines": 31,
-        "reached": 29,
-        "missed": "31-32"
-      }
-    ]
-  },
-  "generated": 88,
-  "dropped": 0,
-  "inapplicable": 0
+  "fingerprint": "baed6bdb429dc75f"
 }

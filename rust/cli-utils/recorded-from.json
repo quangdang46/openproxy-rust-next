@@ -1,45 +1,5 @@
 {
-  "unit": "src/cli/utils/",
-  "files": 10,
-  "fingerprint": "cd34ca721d7fccc6",
-  "loosened": {
-    "float_tolerance": null,
-    "ignore_key_order": false,
-    "messages": false
-  },
-  "cases": 2056,
-  "cases_hash": "6bd419bfaebd9b31",
-  "coverage": {
-    "lines": 423,
-    "reached": 285,
-    "files": [
-      {
-        "file": "src/cli/utils/comboModelId.js",
-        "lines": 9,
-        "reached": 7,
-        "missed": "5-6"
-      },
-      {
-        "file": "src/cli/utils/display.js",
-        "lines": 134,
-        "reached": 131,
-        "missed": "131-133"
-      },
-      {
-        "file": "src/cli/utils/format.js",
-        "lines": 112,
-        "reached": 107,
-        "missed": "104, 106, 108, 110, 112"
-      },
-      {
-        "file": "src/cli/utils/launcherProcess.js",
-        "lines": 168,
-        "reached": 40,
-        "missed": "23-25, 31-36, 39-55, 57-61, 63-71, 73-75, 77-97, 100-108, 110-120, 126-143, 145-156, 158-165, 167-169, 171-173"
-      }
-    ]
-  },
-  "generated": 2056,
-  "dropped": 0,
-  "inapplicable": 0
+  "unit": "cli/src/cli/utils/",
+  "files": 9,
+  "fingerprint": "8e175d11e854c9e2"
 }
