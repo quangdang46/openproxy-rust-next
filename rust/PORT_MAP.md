@@ -1,10 +1,15 @@
 # Port map: openproxy-rust-next
 
-0 of 304 units have a Rust port.
+4 of 308 units have a Rust port; no original changed since it was recorded.
 
 ## Ports
 
-None yet: `rust-anything bridge` starts one.
+| Unit | Crate | In Rust | Kept in the original | Cases | Last diff | Original |
+| --- | --- | --- | --- | ---: | ---: | --- |
+| `rust/claude-to-kiro-request/oracle.mjs` | `rust/claude-to-kiro-request` | `claudeToKiroRequest` | - | 253 | 253/253 | unchanged |
+| `rust/openai-to-gemini-request/oracle.mjs` | `rust/openai-to-gemini-request` | `openaiToGeminiRequest`, `openaiToGeminiCLIRequest`, `openaiToAntigravityRequest` | - | 104 | 104/104 | unchanged |
+| `rust/openai-to-kiro-request/oracle.mjs` | `rust/openai-to-kiro-request` | `openaiToKiroRequest` | - | 202 | 202/202 | unchanged |
+| `rust/openai-to-vertex/oracle.mjs` | `rust/openai-to-vertex` | `openaiToVertexRequest` | - | 273 | 273/273 | unchanged |
 
 ## Not ported yet
 
@@ -34,10 +39,10 @@ In the order `analyze` suggests.
 | `js/9router/src/app/api/v1/audio/voices/` | 68 | 2 | 99 |
 | `js/9router/src/lib/modelCatalog/` | 171 | 4 | 87 |
 | `js/9router/custom-server.js` | 132 | 0 | 91 |
+| `js/9router/open-sse/translator/schema/` | 153 | 0 | 94 |
 | `js/9router/src/app/api/oauth/cursor/auto-import/` | 233 | 1 | 85 |
 | `js/9router/src/app/api/providers/` | 185 | 2 | 92 |
 | `js/9router/src/lib/oauth/constants/` | 289 | 2 | 94 |
-| `js/9router/open-sse/translator/schema/` | 153 | 0 | 92 |
 | `js/9router/src/app/api/providers/[id]/` | 159 | 3 | 93 |
 | `js/9router/src/proxy.js` | 69 | 0 | 86 |
 | `js/9router/open-sse/providers/models/` | 122 | 13 | 83 |
@@ -255,6 +260,7 @@ In the order `analyze` suggests.
 | `js/9router/src/app/api/providers/[id]/models/` | 680 | 1 | 68 |
 | `js/9router/cli/src/cli/` | 111 | 0 | 82 |
 | `js/9router/gitbook/app/[lang]/[...slug]/` | 30 | 0 | 99 |
+| `js/9router/open-sse/translator/response/` | 1003 | 13 | 61 |
 | `js/9router/src/app/api/cli-tools/omp-settings/` | 159 | 3 | 72 |
 | `js/9router/src/app/api/v1/models/` | 641 | 3 | 53 |
 | `js/9router/gitbook/app/[lang]/` | 21 | 0 | 99 |
@@ -265,6 +271,7 @@ In the order `analyze` suggests.
 | `js/9router/src/app/(dashboard)/dashboard/token-saver/` | 1041 | 0 | 78 |
 | `js/9router/src/app/api/providers/validate/` | 647 | 1 | 60 |
 | `js/9router/src/mitm/handlers/` | 781 | 0 | 46 |
+| `js/9router/open-sse/translator/request/` | 949 | 16 | 59 |
 | `js/9router/src/app/(dashboard)/dashboard/proxy-pools/` | 1129 | 0 | 76 |
 | `js/9router/src/lib/auth/` | 570 | 35 | 48 |
 | `js/9router/src/lib/db/` | 789 | 15 | 36 |
@@ -274,27 +281,26 @@ In the order `analyze` suggests.
 | `js/9router/scripts/` | 692 | 0 | 39 |
 | `js/9router/src/app/(dashboard)/dashboard/providers/components/` | 1440 | 0 | 68 |
 | `js/9router/src/shared/services/` | 745 | 15 | 48 |
+| `js/9router/open-sse/shared/qoder/` | 925 | 33 | 47 |
+| `js/9router/open-sse/translator/` | 708 | 25 | 45 |
 | `js/9router/cli/src/cli/utils/` | 1049 | 0 | 41 |
 | `js/9router/open-sse/handlers/ttsProviders/` | 1017 | 10 | 42 |
 | `js/9router/src/app/(dashboard)/dashboard/endpoint/` | 1316 | 2 | 66 |
 | `js/9router/src/app/(dashboard)/dashboard/profile/` | 1576 | 0 | 65 |
 | `js/9router/cli/hooks/` | 411 | 0 | 64 |
-| `js/9router/open-sse/shared/qoder/` | 1070 | 33 | 38 |
-| `js/9router/open-sse/translator/formats/` | 1519 | 24 | 29 |
+| `js/9router/open-sse/translator/formats/` | 1434 | 24 | 28 |
 | `js/9router/cli/src/cli/api/` | 491 | 0 | 61 |
 | `js/9router/open-sse/handlers/search/` | 1469 | 8 | 35 |
 | `js/9router/src/shared/constants/` | 1390 | 14 | 39 |
+| `js/9router/open-sse/shared/` | 708 | 23 | 33 |
 | `js/9router/src/app/(dashboard)/dashboard/media-providers/[kind]/[id]/components/` | 1968 | 0 | 55 |
 | `js/9router/src/lib/tunnel/tailscale/` | 920 | 23 | 49 |
 | `js/9router/open-sse/config/` | 1574 | 43 | 29 |
 | `js/9router/open-sse/handlers/imageProviders/` | 1358 | 6 | 19 |
-| `js/9router/open-sse/translator/response/` | 2005 | 13 | 24 |
 | `js/9router/cli/src/cli/tray/` | 713 | 0 | 56 |
 | `js/9router/src/sse/services/` | 1461 | 46 | 19 |
 | `js/9router/cli/src/cli/commands/` | 1257 | 0 | 13 |
-| `js/9router/open-sse/shared/` | 1083 | 31 | 17 |
 | `js/9router/cli/cli.js` | 847 | 0 | 45 |
-| `js/9router/open-sse/translator/` | 1911 | 26 | 0 |
 | `js/9router/src/lib/db/repos/` | 1893 | 66 | 3 |
 | `js/9router/src/sse/handlers/` | 1693 | 10 | 16 |
 | `js/9router/src/lib/` | 1493 | 42 | 0 |
@@ -302,9 +308,8 @@ In the order `analyze` suggests.
 | `js/9router/src/shared/utils/` | 1329 | 39 | 7 |
 | `js/9router/open-sse/executors/` | 15743 | 99 | 0 |
 | `js/9router/open-sse/handlers/` | 2121 | 18 | 7 |
-| `js/9router/open-sse/translator/request/` | 3249 | 16 | 0 |
 | `js/9router/src/app/(dashboard)/dashboard/usage/components/ProviderLimits/` | 3019 | 28 | 8 |
-| `js/9router/open-sse/services/` | 5843 | 0 | 0 |
+| `js/9router/open-sse/services/` | 5871 | 0 | 0 |
 | `js/9router/open-sse/utils/` | 3852 | 129 | 0 |
 | `js/9router/open-sse/services/usage/` | 3966 | 48 | 0 |
 | `js/9router/src/lib/oauth/providers/` | 2953 | 14 | 0 |
