@@ -30,18 +30,6 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
     }
 }
 
-#[allow(dead_code)]
-async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -> napi::Result<T> {
-    use futures::FutureExt as _;
-    match std::panic::AssertUnwindSafe(f).catch_unwind().await {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
-}
-
 /// `parseWeeklyQuotaSummary`.
 #[napi(js_name = "parseWeeklyQuotaSummary")]
 pub fn parse_weekly_quota_summary(data: String) -> napi::Result<String> {
@@ -50,41 +38,6 @@ pub fn parse_weekly_quota_summary(data: String) -> napi::Result<String> {
         let out = port::parse_weekly_quota_summary(data)?;
         crate::js::to_json(&out)
     })
-}
-
-/// `fetchAntigravityWeeklyQuota`.
-#[napi(js_name = "fetchAntigravityWeeklyQuota")]
-pub async fn fetch_antigravity_weekly_quota(
-    access_token: String,
-    project_id: String,
-    proxy_options: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let access_token = crate::js::from_json(&access_token)?;
-        let project_id = crate::js::from_json(&project_id)?;
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let out =
-            port::fetch_antigravity_weekly_quota(access_token, project_id, proxy_options).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `getClaudeUsage`.
-#[napi(js_name = "getClaudeUsage")]
-pub async fn get_claude_usage(
-    access_token: String,
-    proxy_options: String,
-    options: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let access_token = crate::js::from_json(&access_token)?;
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let options = crate::js::from_json(&options)?;
-        let out = port::get_claude_usage(access_token, proxy_options, options).await?;
-        crate::js::to_json(&out)
-    })
-    .await
 }
 
 /// `parseClaudeResetGrants`.
@@ -97,251 +50,14 @@ pub fn parse_claude_reset_grants(block: String) -> napi::Result<String> {
     })
 }
 
-/// `consumeClaudeResetGrant`.
-#[napi(js_name = "consumeClaudeResetGrant")]
-pub async fn consume_claude_reset_grant(
-    access_token: String,
-    grant_id: String,
-    proxy_options: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let access_token = crate::js::from_json(&access_token)?;
-        let grant_id = crate::js::from_json(&grant_id)?;
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let out = port::consume_claude_reset_grant(access_token, grant_id, proxy_options).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `getClinepassUsage`.
-#[napi(js_name = "getClinepassUsage")]
-pub async fn get_clinepass_usage(
-    access_token: Option<String>,
-    api_key: Option<String>,
-    proxy_options: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let out = port::get_clinepass_usage(access_token, api_key, proxy_options).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `getCodeBuddyCnUsage`.
-#[napi(js_name = "getCodeBuddyCnUsage")]
-pub async fn get_code_buddy_cn_usage(
-    access_token: String,
-    api_key: String,
-    provider_specific_data: String,
-    proxy_options: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let access_token = crate::js::from_json(&access_token)?;
-        let api_key = crate::js::from_json(&api_key)?;
-        let provider_specific_data = crate::js::from_json(&provider_specific_data)?;
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let out = port::get_code_buddy_cn_usage(
-            access_token,
-            api_key,
-            provider_specific_data,
-            proxy_options,
-        )
-        .await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `getCodeBuddyIntlUsage`.
-#[napi(js_name = "getCodeBuddyIntlUsage")]
-pub async fn get_code_buddy_intl_usage(
-    access_token: String,
-    api_key: String,
-    provider_specific_data: String,
-    proxy_options: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let access_token = crate::js::from_json(&access_token)?;
-        let api_key = crate::js::from_json(&api_key)?;
-        let provider_specific_data = crate::js::from_json(&provider_specific_data)?;
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let out = port::get_code_buddy_intl_usage(
-            access_token,
-            api_key,
-            provider_specific_data,
-            proxy_options,
-        )
-        .await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `getCodexUsage`.
-#[napi(js_name = "getCodexUsage")]
-pub async fn get_codex_usage(access_token: String, proxy_options: String) -> napi::Result<String> {
-    run_async(async move {
-        let access_token = crate::js::from_json(&access_token)?;
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let out = port::get_codex_usage(access_token, proxy_options).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `getCodexRateLimitResetCredits`.
-#[napi(js_name = "getCodexRateLimitResetCredits")]
-pub async fn get_codex_rate_limit_reset_credits(
-    access_token: String,
-    proxy_options: String,
-    provider_specific_data: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let access_token = crate::js::from_json(&access_token)?;
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let provider_specific_data = crate::js::from_json(&provider_specific_data)?;
-        let out = port::get_codex_rate_limit_reset_credits(
-            access_token,
-            proxy_options,
-            provider_specific_data,
-        )
-        .await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `consumeCodexRateLimitResetCredit`.
-#[napi(js_name = "consumeCodexRateLimitResetCredit")]
-pub async fn consume_codex_rate_limit_reset_credit(
-    access_token: String,
-    redeem_request_id: String,
-    proxy_options: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let access_token = crate::js::from_json(&access_token)?;
-        let redeem_request_id = crate::js::from_json(&redeem_request_id)?;
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let out = port::consume_codex_rate_limit_reset_credit(
-            access_token,
-            redeem_request_id,
-            proxy_options,
-        )
-        .await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `getCommandCodeUsage`.
-#[napi(js_name = "getCommandCodeUsage")]
-pub async fn get_command_code_usage(
-    api_key: Option<String>,
-    proxy_options: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let out = port::get_command_code_usage(api_key, proxy_options).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `getCursorUsage`.
-#[napi(js_name = "getCursorUsage")]
-pub async fn get_cursor_usage(
-    access_token: String,
-    provider_specific_data: String,
-    proxy_options: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let access_token = crate::js::from_json(&access_token)?;
-        let provider_specific_data = crate::js::from_json(&provider_specific_data)?;
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let out =
-            port::get_cursor_usage(access_token, provider_specific_data, proxy_options).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `getDeepseekUsage`.
-#[napi(js_name = "getDeepseekUsage")]
-pub async fn get_deepseek_usage(
-    api_key: Option<String>,
-    proxy_options: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let out = port::get_deepseek_usage(api_key, proxy_options).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `getGitHubUsage`.
-#[napi(js_name = "getGitHubUsage")]
-pub async fn get_git_hub_usage(
-    access_token: String,
-    provider_specific_data: String,
-    proxy_options: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let access_token = crate::js::from_json(&access_token)?;
-        let provider_specific_data = crate::js::from_json(&provider_specific_data)?;
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let out =
-            port::get_git_hub_usage(access_token, provider_specific_data, proxy_options).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
 /// `parseGlmQuotaResponse`.
 #[napi(js_name = "parseGlmQuotaResponse")]
-pub fn parse_glm_quota_response(json: String) -> napi::Result<String> {
+pub fn parse_glm_quota_response(json_in: String) -> napi::Result<String> {
     run(move || {
-        let json = crate::js::from_json(&json)?;
-        let out = port::parse_glm_quota_response(json)?;
+        let json_in = crate::js::from_json(&json_in)?;
+        let out = port::parse_glm_quota_response(json_in)?;
         crate::js::to_json(&out)
     })
-}
-
-/// `getGlmUsage`.
-#[napi(js_name = "getGlmUsage")]
-pub async fn get_glm_usage(
-    api_key: String,
-    provider: String,
-    proxy_options: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let api_key = crate::js::from_json(&api_key)?;
-        let provider = crate::js::from_json(&provider)?;
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let out = port::get_glm_usage(api_key, provider, proxy_options).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `getGeminiUsage`.
-#[napi(js_name = "getGeminiUsage")]
-pub async fn get_gemini_usage(
-    access_token: String,
-    provider_specific_data: String,
-    proxy_options: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let access_token = crate::js::from_json(&access_token)?;
-        let provider_specific_data = crate::js::from_json(&provider_specific_data)?;
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let out =
-            port::get_gemini_usage(access_token, provider_specific_data, proxy_options).await?;
-        crate::js::to_json(&out)
-    })
-    .await
 }
 
 /// `parseGrokCliBilling`.
@@ -353,38 +69,6 @@ pub fn parse_grok_cli_billing(billing: String, user: String) -> napi::Result<Str
         let out = port::parse_grok_cli_billing(billing, user)?;
         crate::js::to_json(&out)
     })
-}
-
-/// `fetchGrokCliCreditsConfig`.
-#[napi(js_name = "fetchGrokCliCreditsConfig")]
-pub async fn fetch_grok_cli_credits_config(
-    access_token: String,
-    proxy_options: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let access_token = crate::js::from_json(&access_token)?;
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let out = port::fetch_grok_cli_credits_config(access_token, proxy_options).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `getGrokCliUsage`.
-#[napi(js_name = "getGrokCliUsage")]
-pub async fn get_grok_cli_usage(
-    access_token: String,
-    provider_specific_data: String,
-    proxy_options: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let provider_specific_data = crate::js::from_json(&provider_specific_data)?;
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let out =
-            port::get_grok_cli_usage(access_token, provider_specific_data, proxy_options).await?;
-        crate::js::to_json(&out)
-    })
-    .await
 }
 
 /// `probeFrameHeader`.
@@ -407,20 +91,6 @@ pub fn decode_grok_credits_frame(buffer: String) -> napi::Result<String> {
     })
 }
 
-/// `getGroqUsage`.
-#[napi(js_name = "getGroqUsage")]
-pub async fn get_groq_usage(
-    api_key: Option<String>,
-    proxy_options: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let out = port::get_groq_usage(api_key, proxy_options).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
 /// `formatKimiUsageError`.
 #[napi(js_name = "formatKimiUsageError")]
 pub fn format_kimi_usage_error(status: String, response_text: String) -> napi::Result<String> {
@@ -430,148 +100,6 @@ pub fn format_kimi_usage_error(status: String, response_text: String) -> napi::R
         let out = port::format_kimi_usage_error(status, response_text)?;
         crate::js::to_json(&out)
     })
-}
-
-/// `getKimiUsage`.
-#[napi(js_name = "getKimiUsage")]
-pub async fn get_kimi_usage(
-    access_token: Option<String>,
-    api_key: Option<String>,
-    proxy_options: String,
-    provider_specific_data: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let provider_specific_data = crate::js::from_json(&provider_specific_data)?;
-        let out =
-            port::get_kimi_usage(access_token, api_key, proxy_options, provider_specific_data)
-                .await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `getKiroUsage`.
-#[napi(js_name = "getKiroUsage")]
-pub async fn get_kiro_usage(
-    access_token: String,
-    provider_specific_data: String,
-    proxy_options: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let access_token = crate::js::from_json(&access_token)?;
-        let provider_specific_data = crate::js::from_json(&provider_specific_data)?;
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let out = port::get_kiro_usage(access_token, provider_specific_data, proxy_options).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `getMiniMaxUsage`.
-#[napi(js_name = "getMiniMaxUsage")]
-pub async fn get_mini_max_usage(
-    api_key: String,
-    provider: String,
-    proxy_options: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let api_key = crate::js::from_json(&api_key)?;
-        let provider = crate::js::from_json(&provider)?;
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let out = port::get_mini_max_usage(api_key, provider, proxy_options).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `getIflowUsage`.
-#[napi(js_name = "getIflowUsage")]
-pub async fn get_iflow_usage(access_token: String) -> napi::Result<String> {
-    run_async(async move {
-        let access_token = crate::js::from_json(&access_token)?;
-        let out = port::get_iflow_usage(access_token).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `getOllamaUsage`.
-#[napi(js_name = "getOllamaUsage")]
-pub async fn get_ollama_usage(
-    api_key: String,
-    provider_specific_data: String,
-    proxy_options: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let api_key = crate::js::from_json(&api_key)?;
-        let provider_specific_data = crate::js::from_json(&provider_specific_data)?;
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let out = port::get_ollama_usage(api_key, provider_specific_data, proxy_options).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `getVercelAiGatewayUsage`.
-#[napi(js_name = "getVercelAiGatewayUsage")]
-pub async fn get_vercel_ai_gateway_usage(
-    api_key: String,
-    proxy_options: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let api_key = crate::js::from_json(&api_key)?;
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let out = port::get_vercel_ai_gateway_usage(api_key, proxy_options).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `getQoderUsage`.
-#[napi(js_name = "getQoderUsage")]
-pub async fn get_qoder_usage(
-    access_token: String,
-    proxy_options: String,
-    provider_id: Option<String>,
-) -> napi::Result<String> {
-    run_async(async move {
-        let access_token = crate::js::from_json(&access_token)?;
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let out = port::get_qoder_usage(access_token, proxy_options, provider_id).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `getOpenCodeGoUsage`.
-#[napi(js_name = "getOpenCodeGoUsage")]
-pub async fn get_open_code_go_usage(
-    api_key: String,
-    proxy_options: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let api_key = crate::js::from_json(&api_key)?;
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let out = port::get_open_code_go_usage(api_key, proxy_options).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `getOpenCodeZenUsage`.
-#[napi(js_name = "getOpenCodeZenUsage")]
-pub async fn get_open_code_zen_usage(
-    api_key: String,
-    proxy_options: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let api_key = crate::js::from_json(&api_key)?;
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let out = port::get_open_code_zen_usage(api_key, proxy_options).await?;
-        crate::js::to_json(&out)
-    })
-    .await
 }
 
 /// `U`.
@@ -602,55 +130,6 @@ pub fn normalize_cloud_code_project_id(project: String) -> napi::Result<String> 
         let out = port::normalize_cloud_code_project_id(project)?;
         crate::js::to_json(&out)
     })
-}
-
-/// `fetchWithTimeout`.
-#[napi(js_name = "fetchWithTimeout")]
-pub async fn fetch_with_timeout(
-    url: String,
-    opts: String,
-    ms: Option<f64>,
-    proxy_options: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let url = crate::js::from_json(&url)?;
-        let opts = crate::js::from_json(&opts)?;
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let out = port::fetch_with_timeout(url, opts, ms, proxy_options).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `getSyntheticUsage`.
-#[napi(js_name = "getSyntheticUsage")]
-pub async fn get_synthetic_usage(
-    api_key: Option<String>,
-    proxy_options: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let out = port::get_synthetic_usage(api_key, proxy_options).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `getXiaomiMimoUsage`.
-#[napi(js_name = "getXiaomiMimoUsage")]
-pub async fn get_xiaomi_mimo_usage(
-    access_token: Option<String>,
-    provider_specific_data: String,
-    proxy_options: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let provider_specific_data = crate::js::from_json(&provider_specific_data)?;
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let out = port::get_xiaomi_mimo_usage(access_token, provider_specific_data, proxy_options)
-            .await?;
-        crate::js::to_json(&out)
-    })
-    .await
 }
 
 /// `formatZedPlanLabel`.
@@ -693,22 +172,6 @@ pub fn parse_zed_authenticated_user_usage(user_info: String) -> napi::Result<Str
     })
 }
 
-/// `getZedUsage`.
-#[napi(js_name = "getZedUsage")]
-pub async fn get_zed_usage(
-    access_token: Option<String>,
-    provider_specific_data: String,
-    proxy_options: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let provider_specific_data = crate::js::from_json(&provider_specific_data)?;
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let out = port::get_zed_usage(access_token, provider_specific_data, proxy_options).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
 // ---- the binary wire ------------------------------------------------------------------------
 
 type WireBuffers = (
@@ -728,23 +191,9 @@ thread_local! {
 pub fn rust_anything_wire_init(
     input: napi::bindgen_prelude::Uint8Array,
     output: napi::bindgen_prelude::Uint8Array,
-    mut len: napi::bindgen_prelude::Uint32Array,
+    len: napi::bindgen_prelude::Uint32Array,
 ) {
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        if let Some((_, _, old)) = w.as_mut() {
-            // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-            let old = unsafe { old.as_mut() };
-            if let Some(owner) = old.get_mut(1) {
-                *owner = 0;
-            }
-        }
-        // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-        if let Some(owner) = unsafe { len.as_mut() }.get_mut(1) {
-            *owner = 1;
-        }
-        *w = Some((input, output, len));
-    });
+    WIRE.with(|w| *w.borrow_mut() = Some((input, output, len)));
 }
 
 /// Copies a result that did not fit into the (now larger) result buffer.
@@ -848,8 +297,8 @@ static S_PARSE_GLM_QUOTA_RESPONSE_OUT: wire::Schema = wire::Schema::Dyn;
 #[napi(js_name = "parseGlmQuotaResponseWire")]
 pub fn parse_glm_quota_response_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let json: serde_json::Value = wire::read_value(r, &S_PARSE_GLM_QUOTA_RESPONSE_0)?;
-        let out = &port::parse_glm_quota_response(json)?;
+        let json_in: serde_json::Value = wire::read_value(r, &S_PARSE_GLM_QUOTA_RESPONSE_0)?;
+        let out = &port::parse_glm_quota_response(json_in)?;
         wire::write_value(w, out, &S_PARSE_GLM_QUOTA_RESPONSE_OUT)?;
         Ok(())
     })

@@ -4,39 +4,25 @@ const native = require('./src_lib.node')
 // Structured values cross as JSON text. JSON has no `undefined`, NaN, -0, bigint, Date, Map, Set
 // or bytes, and Rust strings no lone surrogates: those travel as one-key marker objects
 // (`{"$undefined": true}`, `{"$num": "NaN"}`, `{"$map": [[k, v]]}`, `{"$bytes": [...]}`, ...),
-// the same markers recordings use. Plain marker-shaped objects are escaped under `$object`.
-const MARKERS = ['$undefined', '$utf16', '$num', '$bigint', '$date', '$bytes', '$buffer', '$map', '$set', '$object']
+// the same markers recordings use.
+const replacer = function (k, v) {
+  const raw = this[k]
+  if (raw instanceof Date) return { $date: Number.isNaN(raw.getTime()) ? 'Invalid' : raw.toISOString() }
+  if (typeof Buffer !== 'undefined' && Buffer.isBuffer(raw)) return { $buffer: Array.from(raw) }
+  if (raw instanceof Uint8Array) return { $bytes: Array.from(raw) }
+  if (raw instanceof Map) return { $map: [...raw] }
+  if (raw instanceof Set) return { $set: [...raw] }
+  return v === undefined ? { $undefined: true }
+    : typeof v === 'bigint' ? { $bigint: String(v) }
+    : typeof v === 'number' ? (Number.isFinite(v) && !Object.is(v, -0) ? v : { $num: Object.is(v, -0) ? '-0' : String(v) })
+    : typeof v === 'string' && !v.isWellFormed() ? { $utf16: Array.from({ length: v.length }, (_, i) => v.charCodeAt(i)) }
+    : v
+}
+const encode = v => JSON.stringify(v, replacer)
 const single = (v, key) => Object.keys(v).length === 1 && key in v
-const looksLikeMarker = v => {
-  const keys = Object.keys(v)
-  return keys.length === 1 && MARKERS.includes(keys[0])
-}
-const enc = (v, key = '', skipToJson = false) => {
-  if (v === undefined) return { $undefined: true }
-  if (typeof v === 'bigint') return { $bigint: String(v) }
-  if (typeof v === 'number') return Number.isFinite(v) && !Object.is(v, -0) ? v : { $num: Object.is(v, -0) ? '-0' : String(v) }
-  if (typeof v === 'string' && !v.isWellFormed()) return { $utf16: Array.from({ length: v.length }, (_, i) => v.charCodeAt(i)) }
-  if (v === null || typeof v !== 'object') return v
-  if (Array.isArray(v)) return v.map((x, i) => enc(x, String(i)))
-  if (v instanceof Date) return { $date: Number.isNaN(v.getTime()) ? 'Invalid' : v.toISOString() }
-  if (typeof Buffer !== 'undefined' && Buffer.isBuffer(v)) return { $buffer: Array.from(v) }
-  if (v instanceof Uint8Array) return { $bytes: Array.from(v) }
-  if (v instanceof Map) return { $map: [...v].map(([k, x]) => [enc(k), enc(x)]) }
-  if (v instanceof Set) return { $set: [...v].map(x => enc(x)) }
-  if (!skipToJson && typeof v.toJSON === 'function') return enc(v.toJSON(key), key, true)
-  const plain = Object.fromEntries(
-    Object.entries(v)
-      .filter(([, x]) => typeof x !== 'function')
-      .map(([k, x]) => [k, enc(x, k)])
-  )
-  return looksLikeMarker(plain) ? { $object: plain } : plain
-}
-const encode = v => JSON.stringify(enc(v))
 const revive = v => Array.isArray(v) ? v.map(revive)
   : v !== null && typeof v === 'object'
-    ? (single(v, '$object') && v.$object !== null && typeof v.$object === 'object' && !Array.isArray(v.$object)
-        ? Object.fromEntries(Object.entries(v.$object).map(([k, x]) => [k, revive(x)]))
-      : single(v, '$undefined') ? undefined
+    ? (single(v, '$undefined') ? undefined
       : single(v, '$utf16') ? fromUnits(v.$utf16)
       : single(v, '$num') ? Number(v.$num)
       : single(v, '$bigint') ? BigInt(v.$bigint)
@@ -61,34 +47,23 @@ const fromUnits = (units) => {
 
 module.exports = { ...native }
 const specs = {
-  buildCursorPresetItems: [[1], 'json', false],
-  buildClaudePresetItems: [[], 'json', false],
-  getConsoleLogs: [[], 'json', false],
-  getConsoleEmitter: [[], 'json', false],
+  normalizeProviderSpecificData: [[1, 1, 1], 'json', false],
   parseGrokBuildConfig: [[1], 'json', false],
   applyGrokBuildConfig: [[1, 1], 'json', false],
   resetGrokBuildConfig: [[1], 'json', false],
   getGrokSubagentSlot: [[1], 'json', false],
   resolveMimoRegionBase: [[1], 'json', false],
   originOf: [[1], 'json', false],
-  beginSession: [[1], 'json', false],
+  clearedSessionCookie: [[], 'json', false],
   encodeSessionCookie: [[1], 'json', false],
   decodeSessionCookie: [[1], 'json', false],
   sessionFromRequest: [[1], 'json', false],
-  attachSessionCookie: [[1, 1], 'json', false],
-  clearedSessionCookie: [[], 'json', false],
   readSessionIdentity: [[1], 'json', false],
   rewriteMimoBases: [[1, 1, 1, 1], 'json', false],
   deRewriteUrl: [[1, 1, 1], 'json', false],
   isAccountProxyPath: [[1], 'json', false],
   isMimoTakeoverPath: [[1], 'json', false],
   takeoverUpstreamPath: [[1], 'json', false],
-  loginUpstreamFetch: [[1, 1, 1], 'json', false],
-  usesAwsCredentialForm: [[1], 'json', false],
-  toProviderConnectionResponse: [[1], 'json', false],
-  normalizeProviderId: [[1], 'json', false],
-  normalizeProviderSpecificData: [[1, 1, 1], 'json', false],
-  listTtsVoices: [[1, 1, 1], 'json', true],
 }
 const classes = {
 
@@ -115,77 +90,16 @@ for (const [name, [ctor, methods]] of Object.entries(classes)) {
   }
   module.exports[name] = Wrapped
 }
-const effects = {
-  ensureServiceSession: [[1], [], true],
-  proxyAccountRequest: [[1, 1, 1], [], true],
-  runTakeover: [[1, 1, 1], [0], true],
-  syncToJson: [[], [], true],
-  writeAliasForTool: [[1, 1], [], false],
-}
-const kindOf = v => Array.isArray(v) ? 'array' : v instanceof Map ? 'map' : v instanceof Set ? 'set'
-  : v instanceof Date ? 'date' : ArrayBuffer.isView(v) ? 'typed'
-  : v !== null && typeof v === 'object' ? 'object' : 'value'
-const merge = (old, fresh) => kindOf(old) !== 'value' && kindOf(old) === kindOf(fresh) && copyBack(old, fresh) ? old : fresh
-const copyBack = (target, source) => {
-  switch (kindOf(target)) {
-    case 'array':
-      target.length = source.length
-      for (let i = 0; i < source.length; i++) target[i] = merge(target[i], source[i])
-      return true
-    case 'object': {
-      const keys = Object.keys(source)
-      const same = Object.keys(target).length === keys.length && Object.keys(target).every((k, i) => k === keys[i])
-      const old = { ...target }
-      if (!same) for (const k of Object.keys(target)) delete target[k]
-      for (const k of keys) target[k] = merge(old[k], source[k])
-      return true
-    }
-    case 'map': {
-      const old = new Map(target)
-      target.clear()
-      for (const [k, v] of source) target.set(k, merge(old.get(k), v))
-      return true
-    }
-    case 'set':
-      target.clear()
-      for (const v of source) target.add(v)
-      return true
-    case 'date':
-      target.setTime(source.getTime())
-      return true
-    case 'typed':
-      if (target.length !== source.length) return false
-      for (let i = 0; i < source.length; i++) target[i] = source[i]
-      return true
-  }
-  return false
-}
-for (const [name, [structured, changed, isAsync]] of Object.entries(effects)) {
-  const call = native[name]
-  const finish = (a, text) => {
-    const r = decode(text)
-    for (const i of changed) if (r.after[i] !== undefined || String(i) in r.after) copyBack(a[i], r.after[i])
-    if (r.stdout) process.stdout.write(r.stdout)
-    if (r.error !== null) throw new Error(r.error)
-    return r.ret
-  }
-  module.exports[name] = isAsync
-    ? async (...a) => finish(a, await call(...prepare(a, structured)))
-    : (...a) => finish(a, call(...prepare(a, structured)))
-}
 
 // The binary wire (see rust-anything's `wire.rs`): arguments are written into `wIn`, results read
 // from `wOut`; both are registered with the native module once.
 let wIn = new Uint8Array(1 << 16), wOut = new Uint8Array(1 << 16)
-// Its own ArrayBuffer: Bun (JavaScriptCore) may relocate a small typed array whose `.buffer`
-// nobody read, and Rust then reads a length of 0 and reports `wire data ended early`.
-const wLen = new Uint32Array(new ArrayBuffer(8))
+const wLen = new Uint32Array(1)
 let iv = new DataView(wIn.buffer), ov = new DataView(wOut.buffer), at = 0, p = 0
 native.rustAnythingWireInit(wIn, wOut, wLen)
 const regrow = () => native.rustAnythingWireInit(wIn, wOut, wLen)
 // Runs a wire function; a result larger than `wOut` is fetched once `wOut` has grown.
 const wireCall = fn => {
-  if (wLen[1] !== 1) regrow()
   wLen[0] = at
   const n = fn()
   if (Number.isNaN(n)) return false
@@ -203,7 +117,6 @@ const wireCall = fn => {
   return true
 }
 
-let busy = false
 const need = n => {
   if (at + n <= wIn.length) return
   const grown = new Uint8Array(Math.max(wIn.length * 2, at + n))
@@ -272,12 +185,8 @@ const rDyn = () => {
     case 4: return rF64()
     case 5: return rUnits(false)
     case 6: { const n = rU32(); const a = new Array(n); for (let i = 0; i < n; i++) a[i] = rDyn(); return a }
-    case 7: { const n = rU32(); const o = {}; for (let i = 0; i < n; i++) { const k = rUnits(false); put(o, k, rDyn()) } return o }
+    case 7: { const n = rU32(); const o = {}; for (let i = 0; i < n; i++) { const k = rUnits(false); o[k] = rDyn() } return o }
   }
-}
-const put = (o, k, v) => {
-  if (k === '__proto__') Object.defineProperty(o, k, { value: v, writable: true, enumerable: true, configurable: true })
-  else o[k] = v
 }
 
 // `isValidComboPresetName`: binary wire; the JSON version handles inputs of other shapes.
@@ -298,14 +207,7 @@ return t
 module.exports.isValidComboPresetName = function isValidComboPresetName (a0) {
   if (illFormed(a0)) throw new TypeError('argument 1 of isValidComboPresetName has a lone surrogate, which a Rust String cannot hold')
   try {
-    if (arguments.length <= 1 && !busy) {
-      busy = true
-      try {
-        if (encode(a0) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
+    if (arguments.length <= 1 && encode(a0) && wireCall(call)) return decode()
     return json(...arguments)
   } catch (e) {
     throw jsError(e)
@@ -313,161 +215,41 @@ module.exports.isValidComboPresetName = function isValidComboPresetName (a0) {
 }
 }
 
-// `buildCursorPresetItems`: binary wire; the JSON version handles inputs of other shapes.
+// `isXaiModel`: binary wire; the JSON version handles inputs of other shapes.
 {
-const json = module.exports.buildCursorPresetItems
-const call = native.buildCursorPresetItemsWire
+const json = module.exports.isXaiModel
+const call = native.isXaiModelWire
 const encode = (a0) => {
 at = 0
+if (typeof a0 !== 'string') return false
+wStr(a0)
+return true
+}
+const decode = () => {
+let t
+t = rU8() === 1
+return t
+}
+module.exports.isXaiModel = function isXaiModel (a0) {
+  if (illFormed(a0)) throw new TypeError('argument 1 of isXaiModel has a lone surrogate, which a Rust String cannot hold')
+  try {
+    if (arguments.length <= 1 && encode(a0) && wireCall(call)) return decode()
+    return json(...arguments)
+  } catch (e) {
+    throw jsError(e)
+  }
+}
+}
+
+// `normalizeProviderSpecificData`: binary wire; the JSON version handles inputs of other shapes.
+{
+const json = module.exports.normalizeProviderSpecificData
+const call = native.normalizeProviderSpecificDataWire
+const encode = (a0, a1, a2) => {
+at = 0
 if (!wDyn(a0)) return false
-return true
-}
-const decode = () => {
-let t
-if (rU8() === 0) t = null
-else {
-const n0 = rU32()
-const a0 = new Array(n0)
-for (let i0 = 0; i0 < n0; i0++) {
-let v0
-{
-const o1 = {}
-const n1 = rU8()
-for (let j1 = 0; j1 < n1; j1++) {
-switch (rU8()) {
-case 0: {
-let v1
-v1 = rStr()
-o1["name"] = v1
-break
-}
-case 1: {
-let v1
-if (rU8() === 0) v1 = null
-else {
-const n2 = rU32()
-const a2 = new Array(n2)
-for (let i2 = 0; i2 < n2; i2++) {
-let v2
-v2 = rStr()
-a2[i2] = v2
-}
-v1 = a2
-}
-o1["models"] = v1
-break
-}
-default: {
-const k1 = rStr()
-put(o1, k1, rDyn())
-}
-}
-}
-v0 = o1
-}
-a0[i0] = v0
-}
-t = a0
-}
-return t
-}
-module.exports.buildCursorPresetItems = function buildCursorPresetItems (a0) {
-  try {
-    if (arguments.length <= 1 && !busy) {
-      busy = true
-      try {
-        if (encode(a0) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
-    return json(...arguments)
-  } catch (e) {
-    throw jsError(e)
-  }
-}
-}
-
-// `buildClaudePresetItems`: binary wire; the JSON version handles inputs of other shapes.
-{
-const json = module.exports.buildClaudePresetItems
-const call = native.buildClaudePresetItemsWire
-const encode = () => {
-at = 0
-return true
-}
-const decode = () => {
-let t
-if (rU8() === 0) t = null
-else {
-const n0 = rU32()
-const a0 = new Array(n0)
-for (let i0 = 0; i0 < n0; i0++) {
-let v0
-{
-const o1 = {}
-const n1 = rU8()
-for (let j1 = 0; j1 < n1; j1++) {
-switch (rU8()) {
-case 0: {
-let v1
-v1 = rStr()
-o1["name"] = v1
-break
-}
-case 1: {
-let v1
-if (rU8() === 0) v1 = null
-else {
-const n2 = rU32()
-const a2 = new Array(n2)
-for (let i2 = 0; i2 < n2; i2++) {
-let v2
-v2 = rStr()
-a2[i2] = v2
-}
-v1 = a2
-}
-o1["models"] = v1
-break
-}
-default: {
-const k1 = rStr()
-put(o1, k1, rDyn())
-}
-}
-}
-v0 = o1
-}
-a0[i0] = v0
-}
-t = a0
-}
-return t
-}
-module.exports.buildClaudePresetItems = function buildClaudePresetItems () {
-  try {
-    if (arguments.length <= 0 && !busy) {
-      busy = true
-      try {
-        if (encode() && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
-    return json(...arguments)
-  } catch (e) {
-    throw jsError(e)
-  }
-}
-}
-
-// `getConsoleLogs`: binary wire; the JSON version handles inputs of other shapes.
-{
-const json = module.exports.getConsoleLogs
-const call = native.getConsoleLogsWire
-const encode = () => {
-at = 0
+if (!wDyn(a1)) return false
+if (!wDyn(a2)) return false
 return true
 }
 const decode = () => {
@@ -475,46 +257,9 @@ let t
 t = rDyn()
 return t
 }
-module.exports.getConsoleLogs = function getConsoleLogs () {
+module.exports.normalizeProviderSpecificData = function normalizeProviderSpecificData (a0, a1, a2) {
   try {
-    if (arguments.length <= 0 && !busy) {
-      busy = true
-      try {
-        if (encode() && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
-    return json(...arguments)
-  } catch (e) {
-    throw jsError(e)
-  }
-}
-}
-
-// `getConsoleEmitter`: binary wire; the JSON version handles inputs of other shapes.
-{
-const json = module.exports.getConsoleEmitter
-const call = native.getConsoleEmitterWire
-const encode = () => {
-at = 0
-return true
-}
-const decode = () => {
-let t
-t = rDyn()
-return t
-}
-module.exports.getConsoleEmitter = function getConsoleEmitter () {
-  try {
-    if (arguments.length <= 0 && !busy) {
-      busy = true
-      try {
-        if (encode() && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
+    if (arguments.length <= 3 && encode(a0, a1, a2) && wireCall(call)) return decode()
     return json(...arguments)
   } catch (e) {
     throw jsError(e)
@@ -538,14 +283,7 @@ return t
 }
 module.exports.parseGrokBuildConfig = function parseGrokBuildConfig (a0) {
   try {
-    if (arguments.length <= 1 && !busy) {
-      busy = true
-      try {
-        if (encode(a0) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
+    if (arguments.length <= 1 && encode(a0) && wireCall(call)) return decode()
     return json(...arguments)
   } catch (e) {
     throw jsError(e)
@@ -570,14 +308,7 @@ return t
 }
 module.exports.applyGrokBuildConfig = function applyGrokBuildConfig (a0, a1) {
   try {
-    if (arguments.length <= 2 && !busy) {
-      busy = true
-      try {
-        if (encode(a0, a1) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
+    if (arguments.length <= 2 && encode(a0, a1) && wireCall(call)) return decode()
     return json(...arguments)
   } catch (e) {
     throw jsError(e)
@@ -601,14 +332,7 @@ return t
 }
 module.exports.resetGrokBuildConfig = function resetGrokBuildConfig (a0) {
   try {
-    if (arguments.length <= 1 && !busy) {
-      busy = true
-      try {
-        if (encode(a0) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
+    if (arguments.length <= 1 && encode(a0) && wireCall(call)) return decode()
     return json(...arguments)
   } catch (e) {
     throw jsError(e)
@@ -632,14 +356,7 @@ return t
 }
 module.exports.getGrokSubagentSlot = function getGrokSubagentSlot (a0) {
   try {
-    if (arguments.length <= 1 && !busy) {
-      busy = true
-      try {
-        if (encode(a0) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
+    if (arguments.length <= 1 && encode(a0) && wireCall(call)) return decode()
     return json(...arguments)
   } catch (e) {
     throw jsError(e)
@@ -663,14 +380,7 @@ return t
 }
 module.exports.resolveMimoRegionBase = function resolveMimoRegionBase (a0) {
   try {
-    if (arguments.length <= 1 && !busy) {
-      busy = true
-      try {
-        if (encode(a0) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
+    if (arguments.length <= 1 && encode(a0) && wireCall(call)) return decode()
     return json(...arguments)
   } catch (e) {
     throw jsError(e)
@@ -694,14 +404,7 @@ return t
 }
 module.exports.originOf = function originOf (a0) {
   try {
-    if (arguments.length <= 1 && !busy) {
-      busy = true
-      try {
-        if (encode(a0) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
+    if (arguments.length <= 1 && encode(a0) && wireCall(call)) return decode()
     return json(...arguments)
   } catch (e) {
     throw jsError(e)
@@ -709,13 +412,12 @@ module.exports.originOf = function originOf (a0) {
 }
 }
 
-// `beginSession`: binary wire; the JSON version handles inputs of other shapes.
+// `clearedSessionCookie`: binary wire; the JSON version handles inputs of other shapes.
 {
-const json = module.exports.beginSession
-const call = native.beginSessionWire
-const encode = (a0) => {
+const json = module.exports.clearedSessionCookie
+const call = native.clearedSessionCookieWire
+const encode = () => {
 at = 0
-if (!wDyn(a0)) return false
 return true
 }
 const decode = () => {
@@ -723,16 +425,9 @@ let t
 t = rDyn()
 return t
 }
-module.exports.beginSession = function beginSession (a0) {
+module.exports.clearedSessionCookie = function clearedSessionCookie () {
   try {
-    if (arguments.length <= 1 && !busy) {
-      busy = true
-      try {
-        if (encode(a0) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
+    if (arguments.length <= 0 && encode() && wireCall(call)) return decode()
     return json(...arguments)
   } catch (e) {
     throw jsError(e)
@@ -756,14 +451,7 @@ return t
 }
 module.exports.encodeSessionCookie = function encodeSessionCookie (a0) {
   try {
-    if (arguments.length <= 1 && !busy) {
-      busy = true
-      try {
-        if (encode(a0) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
+    if (arguments.length <= 1 && encode(a0) && wireCall(call)) return decode()
     return json(...arguments)
   } catch (e) {
     throw jsError(e)
@@ -787,14 +475,7 @@ return t
 }
 module.exports.decodeSessionCookie = function decodeSessionCookie (a0) {
   try {
-    if (arguments.length <= 1 && !busy) {
-      busy = true
-      try {
-        if (encode(a0) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
+    if (arguments.length <= 1 && encode(a0) && wireCall(call)) return decode()
     return json(...arguments)
   } catch (e) {
     throw jsError(e)
@@ -818,76 +499,7 @@ return t
 }
 module.exports.sessionFromRequest = function sessionFromRequest (a0) {
   try {
-    if (arguments.length <= 1 && !busy) {
-      busy = true
-      try {
-        if (encode(a0) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
-    return json(...arguments)
-  } catch (e) {
-    throw jsError(e)
-  }
-}
-}
-
-// `attachSessionCookie`: binary wire; the JSON version handles inputs of other shapes.
-{
-const json = module.exports.attachSessionCookie
-const call = native.attachSessionCookieWire
-const encode = (a0, a1) => {
-at = 0
-if (!wDyn(a0)) return false
-if (!wDyn(a1)) return false
-return true
-}
-const decode = () => {
-let t
-t = rDyn()
-return t
-}
-module.exports.attachSessionCookie = function attachSessionCookie (a0, a1) {
-  try {
-    if (arguments.length <= 2 && !busy) {
-      busy = true
-      try {
-        if (encode(a0, a1) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
-    return json(...arguments)
-  } catch (e) {
-    throw jsError(e)
-  }
-}
-}
-
-// `clearedSessionCookie`: binary wire; the JSON version handles inputs of other shapes.
-{
-const json = module.exports.clearedSessionCookie
-const call = native.clearedSessionCookieWire
-const encode = () => {
-at = 0
-return true
-}
-const decode = () => {
-let t
-t = rDyn()
-return t
-}
-module.exports.clearedSessionCookie = function clearedSessionCookie () {
-  try {
-    if (arguments.length <= 0 && !busy) {
-      busy = true
-      try {
-        if (encode() && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
+    if (arguments.length <= 1 && encode(a0) && wireCall(call)) return decode()
     return json(...arguments)
   } catch (e) {
     throw jsError(e)
@@ -911,14 +523,7 @@ return t
 }
 module.exports.readSessionIdentity = function readSessionIdentity (a0) {
   try {
-    if (arguments.length <= 1 && !busy) {
-      busy = true
-      try {
-        if (encode(a0) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
+    if (arguments.length <= 1 && encode(a0) && wireCall(call)) return decode()
     return json(...arguments)
   } catch (e) {
     throw jsError(e)
@@ -945,14 +550,7 @@ return t
 }
 module.exports.rewriteMimoBases = function rewriteMimoBases (a0, a1, a2, a3) {
   try {
-    if (arguments.length <= 4 && !busy) {
-      busy = true
-      try {
-        if (encode(a0, a1, a2, a3) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
+    if (arguments.length <= 4 && encode(a0, a1, a2, a3) && wireCall(call)) return decode()
     return json(...arguments)
   } catch (e) {
     throw jsError(e)
@@ -978,14 +576,7 @@ return t
 }
 module.exports.deRewriteUrl = function deRewriteUrl (a0, a1, a2) {
   try {
-    if (arguments.length <= 3 && !busy) {
-      busy = true
-      try {
-        if (encode(a0, a1, a2) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
+    if (arguments.length <= 3 && encode(a0, a1, a2) && wireCall(call)) return decode()
     return json(...arguments)
   } catch (e) {
     throw jsError(e)
@@ -1009,14 +600,7 @@ return t
 }
 module.exports.isAccountProxyPath = function isAccountProxyPath (a0) {
   try {
-    if (arguments.length <= 1 && !busy) {
-      busy = true
-      try {
-        if (encode(a0) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
+    if (arguments.length <= 1 && encode(a0) && wireCall(call)) return decode()
     return json(...arguments)
   } catch (e) {
     throw jsError(e)
@@ -1040,14 +624,7 @@ return t
 }
 module.exports.isMimoTakeoverPath = function isMimoTakeoverPath (a0) {
   try {
-    if (arguments.length <= 1 && !busy) {
-      busy = true
-      try {
-        if (encode(a0) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
+    if (arguments.length <= 1 && encode(a0) && wireCall(call)) return decode()
     return json(...arguments)
   } catch (e) {
     throw jsError(e)
@@ -1071,206 +648,7 @@ return t
 }
 module.exports.takeoverUpstreamPath = function takeoverUpstreamPath (a0) {
   try {
-    if (arguments.length <= 1 && !busy) {
-      busy = true
-      try {
-        if (encode(a0) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
-    return json(...arguments)
-  } catch (e) {
-    throw jsError(e)
-  }
-}
-}
-
-// `loginUpstreamFetch`: binary wire; the JSON version handles inputs of other shapes.
-{
-const json = module.exports.loginUpstreamFetch
-const call = native.loginUpstreamFetchWire
-const encode = (a0, a1, a2) => {
-at = 0
-if (!wDyn(a0)) return false
-if (!wDyn(a1)) return false
-if (!wDyn(a2)) return false
-return true
-}
-const decode = () => {
-let t
-t = rDyn()
-return t
-}
-module.exports.loginUpstreamFetch = function loginUpstreamFetch (a0, a1, a2) {
-  try {
-    if (arguments.length <= 3 && !busy) {
-      busy = true
-      try {
-        if (encode(a0, a1, a2) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
-    return json(...arguments)
-  } catch (e) {
-    throw jsError(e)
-  }
-}
-}
-
-// `usesAwsCredentialForm`: binary wire; the JSON version handles inputs of other shapes.
-{
-const json = module.exports.usesAwsCredentialForm
-const call = native.usesAwsCredentialFormWire
-const encode = (a0) => {
-at = 0
-if (!wDyn(a0)) return false
-return true
-}
-const decode = () => {
-let t
-t = rDyn()
-return t
-}
-module.exports.usesAwsCredentialForm = function usesAwsCredentialForm (a0) {
-  try {
-    if (arguments.length <= 1 && !busy) {
-      busy = true
-      try {
-        if (encode(a0) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
-    return json(...arguments)
-  } catch (e) {
-    throw jsError(e)
-  }
-}
-}
-
-// `toProviderConnectionResponse`: binary wire; the JSON version handles inputs of other shapes.
-{
-const json = module.exports.toProviderConnectionResponse
-const call = native.toProviderConnectionResponseWire
-const encode = (a0) => {
-at = 0
-if (!wDyn(a0)) return false
-return true
-}
-const decode = () => {
-let t
-t = rDyn()
-return t
-}
-module.exports.toProviderConnectionResponse = function toProviderConnectionResponse (a0) {
-  try {
-    if (arguments.length <= 1 && !busy) {
-      busy = true
-      try {
-        if (encode(a0) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
-    return json(...arguments)
-  } catch (e) {
-    throw jsError(e)
-  }
-}
-}
-
-// `isXaiModel`: binary wire; the JSON version handles inputs of other shapes.
-{
-const json = module.exports.isXaiModel
-const call = native.isXaiModelWire
-const encode = (a0) => {
-at = 0
-if (typeof a0 !== 'string') return false
-wStr(a0)
-return true
-}
-const decode = () => {
-let t
-t = rU8() === 1
-return t
-}
-module.exports.isXaiModel = function isXaiModel (a0) {
-  if (illFormed(a0)) throw new TypeError('argument 1 of isXaiModel has a lone surrogate, which a Rust String cannot hold')
-  try {
-    if (arguments.length <= 1 && !busy) {
-      busy = true
-      try {
-        if (encode(a0) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
-    return json(...arguments)
-  } catch (e) {
-    throw jsError(e)
-  }
-}
-}
-
-// `normalizeProviderId`: binary wire; the JSON version handles inputs of other shapes.
-{
-const json = module.exports.normalizeProviderId
-const call = native.normalizeProviderIdWire
-const encode = (a0) => {
-at = 0
-if (!wDyn(a0)) return false
-return true
-}
-const decode = () => {
-let t
-t = rDyn()
-return t
-}
-module.exports.normalizeProviderId = function normalizeProviderId (a0) {
-  try {
-    if (arguments.length <= 1 && !busy) {
-      busy = true
-      try {
-        if (encode(a0) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
-    return json(...arguments)
-  } catch (e) {
-    throw jsError(e)
-  }
-}
-}
-
-// `normalizeProviderSpecificData`: binary wire; the JSON version handles inputs of other shapes.
-{
-const json = module.exports.normalizeProviderSpecificData
-const call = native.normalizeProviderSpecificDataWire
-const encode = (a0, a1, a2) => {
-at = 0
-if (!wDyn(a0)) return false
-if (!wDyn(a1)) return false
-if (!wDyn(a2)) return false
-return true
-}
-const decode = () => {
-let t
-t = rDyn()
-return t
-}
-module.exports.normalizeProviderSpecificData = function normalizeProviderSpecificData (a0, a1, a2) {
-  try {
-    if (arguments.length <= 3 && !busy) {
-      busy = true
-      try {
-        if (encode(a0, a1, a2) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
+    if (arguments.length <= 1 && encode(a0) && wireCall(call)) return decode()
     return json(...arguments)
   } catch (e) {
     throw jsError(e)
@@ -1278,12 +656,7 @@ module.exports.normalizeProviderSpecificData = function normalizeProviderSpecifi
 }
 }
 const guards = {
-  ensureServiceSession: [true, []],
-  proxyAccountRequest: [true, []],
-  runTakeover: [true, []],
-  syncToJson: [true, []],
-  writeAliasForTool: [false, []],
-  listTtsVoices: [true, []],
+
 }
 const JS_ERRORS = /^(TypeError|RangeError|SyntaxError|ReferenceError|URIError|EvalError): ([\s\S]*)$/
 const jsError = e => {

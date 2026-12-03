@@ -25,57 +25,6 @@
       "uses_instanceof": false
     },
     {
-      "name": "buildCursorPresetItems",
-      "file": "src/lib/comboPresets.js",
-      "line": 67,
-      "params": [
-        {
-          "name": "opts",
-          "ts_type": "{ liveModels?: Array<{id: string}|string> }",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "{ name: string, models: string[] }[]",
-      "is_async": false,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "buildClaudePresetItems",
-      "file": "src/lib/comboPresets.js",
-      "line": 80,
-      "params": [],
-      "returns": "{ name: string, models: string[] }[]",
-      "is_async": false,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "getConsoleLogs",
-      "file": "src/lib/consoleLogBuffer.js",
-      "line": 97,
-      "params": [],
-      "returns": "unknown",
-      "is_async": false,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "getConsoleEmitter",
-      "file": "src/lib/consoleLogBuffer.js",
-      "line": 106,
-      "params": [],
-      "returns": "unknown",
-      "is_async": false,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
       "name": "parseGrokBuildConfig",
       "file": "src/lib/grokBuildConfig.js",
       "line": 171,
@@ -190,24 +139,6 @@
       "uses_instanceof": false
     },
     {
-      "name": "beginSession",
-      "file": "src/lib/mimoLoginSession.js",
-      "line": 80,
-      "params": [
-        {
-          "name": "region",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": false,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
       "name": "encodeSessionCookie",
       "file": "src/lib/mimoLoginSession.js",
       "line": 112,
@@ -262,30 +193,6 @@
       "uses_instanceof": false
     },
     {
-      "name": "attachSessionCookie",
-      "file": "src/lib/mimoLoginSession.js",
-      "line": 175,
-      "params": [
-        {
-          "name": "response",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "sess",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": false,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
       "name": "clearedSessionCookie",
       "file": "src/lib/mimoLoginSession.js",
       "line": 188,
@@ -313,25 +220,6 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false
-    },
-    {
-      "name": "ensureServiceSession",
-      "file": "src/lib/mimoLoginSession.js",
-      "line": 280,
-      "params": [
-        {
-          "name": "sess",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        }
-      ],
-      "returns": "Promise<boolean>",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false,
-      "prints": true
     },
     {
       "name": "rewriteMimoBases",
@@ -454,174 +342,6 @@
       "uses_instanceof": false
     },
     {
-      "name": "loginUpstreamFetch",
-      "file": "src/lib/mimoLoginSession.js",
-      "line": 520,
-      "params": [
-        {
-          "name": "url",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "init",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "sess",
-          "ts_type": "unknown",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": false,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "proxyAccountRequest",
-      "file": "src/lib/mimoLoginSession.js",
-      "line": 547,
-      "params": [
-        {
-          "name": "sess",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "req",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "origin",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false,
-      "prints": true
-    },
-    {
-      "name": "runTakeover",
-      "file": "src/lib/mimoLoginSession.js",
-      "line": 686,
-      "params": [
-        {
-          "name": "sess",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "upstreamUrl",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "origin",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false,
-      "mutates": [
-        "sess"
-      ],
-      "prints": true
-    },
-    {
-      "name": "syncToJson",
-      "file": "src/lib/mitmAliasCache.js",
-      "line": 24,
-      "params": [],
-      "returns": "void",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false,
-      "prints": true
-    },
-    {
-      "name": "writeAliasForTool",
-      "file": "src/lib/mitmAliasCache.js",
-      "line": 35,
-      "params": [
-        {
-          "name": "tool",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "mappings",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        }
-      ],
-      "returns": "void",
-      "is_async": false,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false,
-      "prints": true
-    },
-    {
-      "name": "usesAwsCredentialForm",
-      "file": "src/lib/providerConnectionResponse.js",
-      "line": 3,
-      "params": [
-        {
-          "name": "provider",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": false,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "toProviderConnectionResponse",
-      "file": "src/lib/providerConnectionResponse.js",
-      "line": 7,
-      "params": [
-        {
-          "name": "connection",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": false,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
       "name": "isXaiModel",
       "file": "src/lib/providerNormalization.js",
       "line": 8,
@@ -634,24 +354,6 @@
         }
       ],
       "returns": "boolean",
-      "is_async": false,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "normalizeProviderId",
-      "file": "src/lib/providerNormalization.js",
-      "line": 12,
-      "params": [
-        {
-          "name": "provider",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
       "is_async": false,
       "is_generator": false,
       "type_params": [],
@@ -683,36 +385,6 @@
       ],
       "returns": "unknown",
       "is_async": false,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "listTtsVoices",
-      "file": "src/lib/ttsVoices.js",
-      "line": 15,
-      "params": [
-        {
-          "name": "provider",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "langFilter",
-          "ts_type": "unknown",
-          "optional": true,
-          "rest": false
-        },
-        {
-          "name": "apiKey",
-          "ts_type": "unknown",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false
@@ -761,6 +433,102 @@
       "file": "src/lib/mimoLoginSession.js",
       "line": 238,
       "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "buildCursorPresetItems",
+      "file": "src/lib/comboPresets.js",
+      "line": 67,
+      "reason": "reads the provider model registry at call time \u2014 module state the recording cannot supply"
+    },
+    {
+      "name": "buildClaudePresetItems",
+      "file": "src/lib/comboPresets.js",
+      "line": 80,
+      "reason": "reads the CLI tools registry at call time \u2014 module state the recording cannot supply"
+    },
+    {
+      "name": "getConsoleLogs",
+      "file": "src/lib/consoleLogBuffer.js",
+      "line": 97,
+      "reason": "mutable module state (console log buffer): the recording only compares return values"
+    },
+    {
+      "name": "getConsoleEmitter",
+      "file": "src/lib/consoleLogBuffer.js",
+      "line": 106,
+      "reason": "mutable module state (console emitter): the recording only compares return values"
+    },
+    {
+      "name": "beginSession",
+      "file": "src/lib/mimoLoginSession.js",
+      "line": 80,
+      "reason": "network/session IO: performs fetch against the upstream"
+    },
+    {
+      "name": "attachSessionCookie",
+      "file": "src/lib/mimoLoginSession.js",
+      "line": 175,
+      "reason": "mutates a live Response object \u2014 the recording cannot observe it"
+    },
+    {
+      "name": "ensureServiceSession",
+      "file": "src/lib/mimoLoginSession.js",
+      "line": 280,
+      "reason": "network/session IO with process stdout side effects"
+    },
+    {
+      "name": "loginUpstreamFetch",
+      "file": "src/lib/mimoLoginSession.js",
+      "line": 520,
+      "reason": "network IO: performs fetch against the upstream"
+    },
+    {
+      "name": "proxyAccountRequest",
+      "file": "src/lib/mimoLoginSession.js",
+      "line": 547,
+      "reason": "network IO: performs fetch against the upstream"
+    },
+    {
+      "name": "runTakeover",
+      "file": "src/lib/mimoLoginSession.js",
+      "line": 686,
+      "reason": "network/process IO: performs fetch and may spawn helpers"
+    },
+    {
+      "name": "syncToJson",
+      "file": "src/lib/mitmAliasCache.js",
+      "line": 24,
+      "reason": "writes the filesystem (syncs state to disk)"
+    },
+    {
+      "name": "writeAliasForTool",
+      "file": "src/lib/mitmAliasCache.js",
+      "line": 35,
+      "reason": "writes the filesystem (alias files)"
+    },
+    {
+      "name": "usesAwsCredentialForm",
+      "file": "src/lib/providerConnectionResponse.js",
+      "line": 3,
+      "reason": "reads the provider registry at call time \u2014 module state the recording cannot supply"
+    },
+    {
+      "name": "toProviderConnectionResponse",
+      "file": "src/lib/providerConnectionResponse.js",
+      "line": 7,
+      "reason": "reads the provider registry at call time \u2014 module state the recording cannot supply"
+    },
+    {
+      "name": "normalizeProviderId",
+      "file": "src/lib/providerNormalization.js",
+      "line": 12,
+      "reason": "reads the provider registry (AI_PROVIDERS) at call time \u2014 module state the recording cannot supply"
+    },
+    {
+      "name": "listTtsVoices",
+      "file": "src/lib/ttsVoices.js",
+      "line": 15,
+      "reason": "network IO: performs fetch against the upstream"
     }
   ]
 }
