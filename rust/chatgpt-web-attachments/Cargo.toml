@@ -9,6 +9,10 @@ description = "Rust port of `open-sse/executors/chatgpt-web/attachments.js`, gen
 [lib]
 crate-type = ["cdylib", "rlib"]
 
+[features]
+default = ["napi"]
+napi = []
+
 [dependencies]
 napi = { version = "3", features = ["async"] }
 napi-derive = "3"

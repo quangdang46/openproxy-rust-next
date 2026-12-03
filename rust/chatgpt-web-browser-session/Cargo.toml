@@ -15,6 +15,7 @@ napi-derive = "3"
 futures = "0.3"
 serde = "1"
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "unbounded_depth"] }
+chatgpt-web-delta-rs = { path = "../chatgpt-web-delta" }
 
 [build-dependencies]
 napi-build = "2"
