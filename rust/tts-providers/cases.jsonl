@@ -1,0 +1,292 @@
+{"fn":"parseModelVoice","args":[{},"straße","a:b:cİstanbul",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[[],"a.b.c",{"$undefined":true},{"a":"b"}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[true,"ns:key.path","é",[]],"error":"model.lastIndexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{"a":"b"},"asrc/a/b.ts","/a/b.ts",null],"error":"Cannot read properties of null (reading 'map')","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[[],"{name} has {count} items","é",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[0,"a",{"$undefined":true},{}],"ok":{"modelId":"a","voiceId":""},"post":true}
+{"fn":"parseModelVoice","args":[{},"Hello Worlda","hello",{"$undefined":true}],"error":"model.lastIndexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[null,"emoji 👍🏽 mix","a",null],"ok":{"modelId":"emoji 👍🏽 mix","voiceId":"a"},"post":true}
+{"fn":"parseModelVoice","args":[true,"﻿bom",{"$undefined":true},0],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[["a",1],{"$undefined":true},"{name} has {count} items",{"a":{"b":"c"}}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[null,"  padded  "],"ok":{"modelId":"  padded  ","voiceId":""},"post":true}
+{"fn":"parseModelVoice","args":[null,":",":","x"],"ok":{"modelId":":","voiceId":":"},"post":true}
+{"fn":"parseModelVoice","args":[true,".leading","HELLO",true],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[true,"  padded  ","HELLOünïcödé",{}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[0,"ara","atab\tseparated",{"a":"b"}],"ok":{"modelId":"ara","voiceId":"atab\tseparated"},"post":true}
+{"fn":"parseModelVoice","args":["x",{"$undefined":true},"{name} has {count} items",{"$undefined":true}],"ok":{"modelId":"x","voiceId":"{name} has {count} items"},"post":true}
+{"fn":"parseModelVoice","args":[0,"a.b.c日本語のテキスト","trailing.",null],"ok":{"modelId":"a.b.c日本語のテキスト","voiceId":"trailing."},"post":true}
+{"fn":"parseModelVoice","args":[true,"  padded  ","﻿bom",{"$undefined":true}],"error":"model.lastIndexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[0,"ab","straße","x"],"ok":{"modelId":"ab","voiceId":"straße"},"post":true}
+{"fn":"parseModelVoice","args":["x",{"$undefined":true},"a😀b😀c",{"a":"b"}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{"a":"b"},"a.b.c","HELLO",[]],"error":"model.lastIndexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":["x","HELLO","a..b"],"ok":{"modelId":"HELLO","voiceId":"a..b"},"post":true}
+{"fn":"parseModelVoice","args":[[],"Hello Worldİstanbul","trailing.",true],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{"a":{"b":"c"}},"İstanbul",{"$undefined":true},"x"],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},{"$undefined":true},"ns:key.path",{"a":{"b":"c"}}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},{"$undefined":true},{"$undefined":true},null],"error":"Cannot read properties of null (reading 'map')","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[[],"a:b:c","tab\tseparated",0],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{"a":{"b":"c"}},{"$undefined":true},"",{}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[[],"src/a/b.ts","a:b:cİstanbul",{"$undefined":true}],"ok":{"modelId":"src/a/b.ts","voiceId":"a:b:cİstanbul"},"post":true}
+{"fn":"parseModelVoice","args":[[],{"$undefined":true},{"$undefined":true},"x"],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[["a",1],"́","é",null],"error":"Cannot read properties of null (reading 'map')","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{"a":{"b":"c"}},"e","tab\tseparated",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":["x",{"$undefined":true},"  padded  ",0],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"","ΣΊΣΥΦΟΣ",null],"error":"Cannot read properties of null (reading 'map')","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},{"$undefined":true},{"$undefined":true},[]],"error":"model.lastIndexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{"a":"b"},"a:b:c",{"$undefined":true},null],"error":"Cannot read properties of null (reading 'map')","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[["a",1],"İstanbul"],"ok":{"modelId":"İstanbul","voiceId":["a",1]},"post":true}
+{"fn":"parseModelVoice","args":[[],"a.b.cİstanbul","ünïcödé",null],"error":"Cannot read properties of null (reading 'map')","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[0,"a:b:c","a:",["a",1]],"ok":{"modelId":"a:b:c","voiceId":"a:"},"post":true}
+{"fn":"parseModelVoice","args":[["a",1],{"$undefined":true},{"$undefined":true},{"$undefined":true}],"ok":{"modelId":["a",1],"voiceId":["a",1]},"post":true}
+{"fn":"parseModelVoice","args":[null,{"$undefined":true},"straße","x"],"ok":{"modelId":"","voiceId":"straße"},"post":true}
+{"fn":"parseModelVoice","args":["x","src/a/b.ts","src/a/b.ts",["a",1]],"ok":{"modelId":"src/a/b.ts","voiceId":"src/a/b.ts"},"post":true}
+{"fn":"parseModelVoice","args":[null,"ns:key.path:","{name} has {count} itemsa",{}],"ok":{"modelId":"ns:key.path:","voiceId":"{name} has {count} itemsa"},"post":true}
+{"fn":"parseModelVoice","args":[["a",1],"./x/**/*.json","﻿bomΣΊΣΥΦΟΣ",null],"error":"Cannot read properties of null (reading 'map')","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[["a",1],"a😀b😀c",{"$undefined":true},{"a":"b"}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},{"$undefined":true},{"$undefined":true},"x"],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[["a",1],{"$undefined":true},"İstanbul﻿bom",null],"error":"Cannot read properties of null (reading 'map')","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[true,"a:b:c.leading","src/a/b.ts﻿bom",{"$undefined":true}],"error":"model.lastIndexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"lead",".leading",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[true,"{name} has {count} items","a:b:c"],"error":"model.lastIndexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},{"$undefined":true},":"],"error":"model.lastIndexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{"a":{"b":"c"}},{"$undefined":true},{"$undefined":true},0],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[null,"tab\tseparated",".leadingline1\nline2",{"$undefined":true}],"ok":{"modelId":"tab\tseparated","voiceId":".leadingline1\nline2"},"post":true}
+{"fn":"parseModelVoice","args":[{"a":"b"},{"$undefined":true},"ns:key.path",[]],"error":"model.lastIndexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[true,"abc","key_name-1",null],"error":"Cannot read properties of null (reading 'map')","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[["a",1],{"$undefined":true},"{name} has {count} items",{"$undefined":true}],"ok":{"modelId":["a",1],"voiceId":"{name} has {count} items"},"post":true}
+{"fn":"parseModelVoice","args":[{"a":{"b":"c"}},{"$undefined":true},"emoji 👍🏽 mix",true],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[true,{"$undefined":true},{"$undefined":true},{"a":{"b":"c"}}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[[],"日本語のテキスト{name} has {count} items",{"$undefined":true},null],"error":"Cannot read properties of null (reading 'map')","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[true,{"$undefined":true},"tab\tseparated",true],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[0,{"$undefined":true},{"$undefined":true},["a",1]],"ok":{"modelId":"","voiceId":""},"post":true}
+{"fn":"parseModelVoice","args":[true,"./x/**/*.json","tab\tseparated","x"],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"{name} has {count} items",{"$undefined":true},{"a":{"b":"c"}}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[[],"é","abünïcödé",{}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{"a":"b"},"E","line1\nline2",{"a":{"b":"c"}}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[null,"﻿bom",{"$undefined":true}],"ok":{"modelId":"﻿bom","voiceId":""},"post":true}
+{"fn":"parseModelVoice","args":[{},"ns:key.path","HELLO"],"error":"model.lastIndexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[0,{"$undefined":true},{"$undefined":true},true],"ok":{"modelId":"","voiceId":""},"post":true}
+{"fn":"parseModelVoice","args":[["a",1],"İstanbul","key_name-1İstanbul"],"ok":{"modelId":"İstanbul","voiceId":"key_name-1İstanbul"},"post":true}
+{"fn":"parseModelVoice","args":[null,"a","straße",true],"ok":{"modelId":"a","voiceId":"straße"},"post":true}
+{"fn":"parseModelVoice","args":["x",{"$undefined":true},"line1\nline2",{}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{"a":"b"},"straße",{"$undefined":true},{"a":"b"}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},{"$undefined":true},"a.b.c","x"],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[null,{"$undefined":true},"ab","x"],"ok":{"modelId":"","voiceId":"ab"},"post":true}
+{"fn":"parseModelVoice","args":[{"a":{"b":"c"}},{"$undefined":true},"ab",{"$undefined":true}],"error":"model.lastIndexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"﻿bom",{"$undefined":true},{"$undefined":true}],"error":"model.lastIndexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[null,"HELLOkey_name-1",{"$undefined":true},[]],"ok":{"modelId":"HELLOkey_name-1","voiceId":""},"post":true}
+{"fn":"parseModelVoice","args":[{"a":"b"},"abc","﻿bom",[]],"error":"model.lastIndexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{"a":"b"},"ns:key.path","s",{"$undefined":true}],"error":"model.lastIndexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{"a":"b"},{"$undefined":true},"a.b.c","x"],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"trailing.","a.b.csrc/a/b.ts",{}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[["a",1],"  padded  ","abHELLO",{}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[null,".leading","e",{}],"ok":{"modelId":".leading","voiceId":"e"},"post":true}
+{"fn":"parseModelVoice","args":[{},{"$undefined":true},"😀",true],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[null,{"$undefined":true},"﻿bom","x"],"ok":{"modelId":"","voiceId":"﻿bom"},"post":true}
+{"fn":"parseModelVoice","args":[null,"hello","emoji 👍🏽 mixhello","x"],"ok":{"modelId":"hello","voiceId":"emoji 👍🏽 mixhello"},"post":true}
+{"fn":"parseModelVoice","args":[0,"a:b:c","日本語のテキスト",{}],"ok":{"modelId":"a:b:c","voiceId":"日本語のテキスト"},"post":true}
+{"fn":"parseModelVoice","args":[null,"tab\tseparated",{"$undefined":true},{"$undefined":true}],"ok":{"modelId":"tab\tseparated","voiceId":""},"post":true}
+{"fn":"parseModelVoice","args":[{"a":"b"},"a:b:ckey_name-1","./x/**/*.json  padded  ",[]],"error":"model.lastIndexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[0,{"$undefined":true},"a"],"ok":{"modelId":"","voiceId":"a"},"post":true}
+{"fn":"parseModelVoice","args":[["a",1],"hello","abİstanbul",{}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"aline1\nline2","key_name-1"],"error":"model.lastIndexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":["x",{"$undefined":true},"key_name-1.leading",{"a":"b"}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"ünïcödé","hello world",{}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":["x","Hello World","emoji 👍🏽 mixé"],"ok":{"modelId":"Hello World","voiceId":"emoji 👍🏽 mixé"},"post":true}
+{"fn":"parseModelVoice","args":[true,"a😀b😀c",{"$undefined":true},"x"],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{"a":"b"},"mix","emoji 👍🏽 mixab"],"error":"model.lastIndexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[true,"abc","Hello World",0],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[[],"a.b.c",".","x"],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"é","",[]],"error":"model.lastIndexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[0,"src/a/b.ts","日本語のテキスト",{}],"ok":{"modelId":"src/a/b.ts","voiceId":"日本語のテキスト"},"post":true}
+{"fn":"parseModelVoice","args":[0,"","HELLO",{"a":{"b":"c"}}],"ok":{"modelId":"","voiceId":"HELLO"},"post":true}
+{"fn":"parseModelVoice","args":[{"a":"b"},"aa😀b😀c",".leading",0],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":["x","ünïcödé","ünïcödé",[]],"ok":{"modelId":"ünïcödé","voiceId":"ünïcödé"},"post":true}
+{"fn":"parseModelVoice","args":[{},{"$undefined":true},"x","x"],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[0,".leading",{"$undefined":true},0],"ok":{"modelId":".leading","voiceId":""},"post":true}
+{"fn":"parseModelVoice","args":["x","a",":",{"a":{"b":"c"}}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[true,{"$undefined":true},"é",true],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":["x","😀","",{"$undefined":true}],"ok":{"modelId":"😀","voiceId":"x"},"post":true}
+{"fn":"parseModelVoice","args":[["a",1],{"$undefined":true},"tab\tseparated",{}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[null,"ns:key.path","日本語のテキスト",0],"ok":{"modelId":"ns:key.path","voiceId":"日本語のテキスト"},"post":true}
+{"fn":"parseModelVoice","args":[0,{"$undefined":true},"trailing.hello world",["a",1]],"ok":{"modelId":"","voiceId":"trailing.hello world"},"post":true}
+{"fn":"parseModelVoice","args":[{},"abc",":",{"$undefined":true}],"error":"model.lastIndexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},{"$undefined":true},"a..b",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":["x","{name} has {count} items","a:b:c",0],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":["x","İstanbulhello","İstanbulHello World",{"$undefined":true}],"ok":{"modelId":"İstanbulhello","voiceId":"İstanbulHello World"},"post":true}
+{"fn":"parseModelVoice","args":[{"a":"b"},"{name} has {count} items","src/a/b.ts","src/a"],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"é",{"$undefined":true},["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[true,"R","src/a/b.ts"],"error":"model.lastIndexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[null,"line1\nline2","{name} has {count} itemsa:b:c",{}],"ok":{"modelId":"line1\nline2","voiceId":"{name} has {count} itemsa:b:c"},"post":true}
+{"fn":"parseModelVoice","args":[{"a":{"b":"c"}},"a.b.c","ns:key.path"],"error":"model.lastIndexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[null,"ünïcödéline1\nline2","ÏCÖDÉLINE1\nLINE2",{"a":"b"}],"ok":{"modelId":"ünïcödéline1\nline2","voiceId":"ÏCÖDÉLINE1\nLINE2"},"post":true}
+{"fn":"parseModelVoice","args":[0,{"$undefined":true},{"$undefined":true},{"$undefined":true}],"ok":{"modelId":"","voiceId":""},"post":true}
+{"fn":"parseModelVoice","args":[true,"İstanbulsrc/a/b.ts","./x/**/*.json",{"$undefined":true}],"error":"model.lastIndexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[null,{"$undefined":true},"a😀b😀c",0],"ok":{"modelId":"","voiceId":"a😀b😀c"},"post":true}
+{"fn":"parseModelVoice","args":[{"a":"b"},"日本語のテキスト","ス",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[true,{"$undefined":true},{"$undefined":true}],"error":"model.lastIndexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"key_name-1","ab"],"error":"model.lastIndexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[null,"  padded  ","./x/**/*.json",true],"ok":{"modelId":"  padded  ","voiceId":"./x/**/*.json"},"post":true}
+{"fn":"parseModelVoice","args":[{},"hello world","é",{"a":{"b":"c"}}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[[],"abc","İstanbul",0],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[["a",1],"ünïcödé","d",{}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[0,"./x/**/*.json","x/**/*."],"ok":{"modelId":"./x/**/*.json","voiceId":"x/**/*."},"post":true}
+{"fn":"parseModelVoice","args":["x","a:b:c","src/a/b.tssrc/a/b.ts",{"a":"b"}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[[],{"$undefined":true},"  padded  é",{}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[true,{"$undefined":true},"src/a/b.ts"],"error":"model.lastIndexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[[],"ΣΊΣΥΦΟΣ","日本語のテキスト",[]],"ok":{"modelId":"ΣΊΣΥΦΟΣ","voiceId":"日本語のテキスト"},"post":true}
+{"fn":"parseModelVoice","args":[{"a":{"b":"c"}},"日本語のテキスト"],"error":"model.lastIndexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},{"$undefined":true},{"$undefined":true},0],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[null,"key_name-1","ns:key.path",[]],"ok":{"modelId":"key_name-1","voiceId":"ns:key.path"},"post":true}
+{"fn":"parseModelVoice","args":[0,"./x/**/*.json",{"$undefined":true},{"a":{"b":"c"}}],"ok":{"modelId":"./x/**/*.json","voiceId":""},"post":true}
+{"fn":"parseModelVoice","args":[{"a":"b"},"a","a",null],"error":"Cannot read properties of null (reading 'map')","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[["a",1],"a.b.c","straßea.b.c"],"ok":{"modelId":"a.b.c","voiceId":"straßea.b.c"},"post":true}
+{"fn":"parseModelVoice","args":[0,"İstanbul","hello",0],"ok":{"modelId":"İstanbul","voiceId":"hello"},"post":true}
+{"fn":"parseModelVoice","args":[{},{"$undefined":true},":",true],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":["x","trailing.","hello world",{}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[[],{"$undefined":true},"{name} has {count} items",{}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[0,{"$undefined":true},{"$undefined":true},null],"ok":{"modelId":"","voiceId":""},"post":true}
+{"fn":"parseModelVoice","args":[["a",1],"a😀b😀c","./x/**/*.json",null],"error":"Cannot read properties of null (reading 'map')","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[0,"  padded  hello world","straßehello",["a",1]],"ok":{"modelId":"  padded  hello world","voiceId":"straßehello"},"post":true}
+{"fn":"parseModelVoice","args":["İstanbu","İstanbul","{name} has {count} items",[]],"ok":{"modelId":"İstanbul","voiceId":"{name} has {count} items"},"post":true}
+{"fn":"parseModelVoice","args":[[],"key_name-1","emoji 👍🏽 mix",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[true,"straße","ße",{"$undefined":true}],"error":"model.lastIndexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[["a",1],"a😀b😀c",{"$undefined":true},"x"],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"trailing.",".leading",{}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"abc","tab\tseparated  padded  ",true],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[null,"key_name-1","1",0],"ok":{"modelId":"key_name-1","voiceId":"1"},"post":true}
+{"fn":"parseModelVoice","args":["x",{"$undefined":true},"a:b:c",null],"error":"Cannot read properties of null (reading 'map')","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{"a":"b"},"日本語のテキストab","tab\tseparated",null],"error":"Cannot read properties of null (reading 'map')","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[true,"hello","emoji 👍🏽 mix",0],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{"a":"b"},{"$undefined":true},"{name} has {count} items","x"],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[null,{"$undefined":true},{"$undefined":true},{"a":"b"}],"ok":{"modelId":"","voiceId":""},"post":true}
+{"fn":"parseModelVoice","args":[{"a":"b"},"tab\tseparated","hello world",null],"error":"Cannot read properties of null (reading 'map')","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[null,"a:b:c"],"ok":{"modelId":"a:b:c","voiceId":""},"post":true}
+{"fn":"parseModelVoice","args":[null,"ΣΊΣΥΦΟΣ","HELLO",true],"ok":{"modelId":"ΣΊΣΥΦΟΣ","voiceId":"HELLO"},"post":true}
+{"fn":"parseModelVoice","args":[null,"eadi","ab.leading",[]],"ok":{"modelId":"eadi","voiceId":"ab.leading"},"post":true}
+{"fn":"parseModelVoice","args":[[],"İstanbulabc","trailing.",{"a":{"b":"c"}}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[null,{"$undefined":true},"helloa😀b😀c",{"a":"b"}],"ok":{"modelId":"","voiceId":"helloa😀b😀c"},"post":true}
+{"fn":"parseModelVoice","args":["x","ns:key.patha",{"$undefined":true},{"a":{"b":"c"}}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{"a":"b"},"  padded  ΣΊΣΥΦΟΣ",{"$undefined":true},"x"],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[["a",1],"日本語のテキスト","hello"],"ok":{"modelId":"日本語のテキスト","voiceId":"hello"},"post":true}
+{"fn":"parseModelVoice","args":[0,"key_name-1","y_name-",["a",1]],"ok":{"modelId":"key_name-1","voiceId":"y_name-"},"post":true}
+{"fn":"parseModelVoice","args":[true,"ünïcödéa😀b😀c","line1\nline2",[]],"error":"model.lastIndexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{"a":"b"},{"$undefined":true},{"$undefined":true},["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":["x","emoji 👍🏽 mix","İstanbul",null],"error":"Cannot read properties of null (reading 'map')","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[null,"tems","{name} has {count} items.leading",null],"ok":{"modelId":"tems","voiceId":"{name} has {count} items.leading"},"post":true}
+{"fn":"parseModelVoice","args":[0,"{name} has {count} items",".leading  padded  ",true],"ok":{"modelId":"{name} has {count} items","voiceId":".leading  padded  "},"post":true}
+{"fn":"parseModelVoice","args":["x","x","😀",null],"error":"Cannot read properties of null (reading 'map')","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":["x",{"$undefined":true},{"$undefined":true},{"$undefined":true}],"ok":{"modelId":"x","voiceId":"x"},"post":true}
+{"fn":"parseModelVoice","args":[0,"ünïcödékey_name-1","😀","x"],"ok":{"modelId":"ünïcödékey_name-1","voiceId":"😀"},"post":true}
+{"fn":"parseModelVoice","args":[null,"a..b",{"$undefined":true},{}],"ok":{"modelId":"a..b","voiceId":""},"post":true}
+{"fn":"parseModelVoice","args":[{},"HELLO","ΣΊΣΥΦΟΣ",true],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[true,"emoji 👍🏽 mix  padded  ","a:b:c😀",{"a":{"b":"c"}}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{"a":{"b":"c"}},{"$undefined":true},"key_name-1",{}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":["x","hello",{"$undefined":true},{"$undefined":true}],"ok":{"modelId":"hello","voiceId":"x"},"post":true}
+{"fn":"parseModelVoice","args":[0,{"$undefined":true},":",{"a":"b"}],"ok":{"modelId":"","voiceId":":"},"post":true}
+{"fn":"parseModelVoice","args":[[],{"$undefined":true},"emoji 👍🏽 mix",0],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[0,"ab",{"$undefined":true},{}],"ok":{"modelId":"ab","voiceId":""},"post":true}
+{"fn":"parseModelVoice","args":[{},{"$undefined":true},{"$undefined":true},["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[".","{name} has {count} items","a.b.c",null],"error":"Cannot read properties of null (reading 'map')","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[0,"日本語のテキスト",{"$undefined":true},{}],"ok":{"modelId":"日本語のテキスト","voiceId":""},"post":true}
+{"fn":"parseModelVoice","args":[["a",1],{"$undefined":true},"tab\tseparated",{"$undefined":true}],"ok":{"modelId":["a",1],"voiceId":"tab\tseparated"},"post":true}
+{"fn":"parseModelVoice","args":[{},"😀","ns:key.path",0],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":["x","tab\tseparatedab","\tse",["a",1]],"ok":{"modelId":"tab\tseparatedab","voiceId":"\tse"},"post":true}
+{"fn":"parseModelVoice","args":[[],"İstanbul","ünïcödéa:b:c",{"$undefined":true}],"ok":{"modelId":"İstanbul","voiceId":"ünïcödéa:b:c"},"post":true}
+{"fn":"parseModelVoice","args":[{"a":"b"},"{name} has {count} itemsHELLO","./x/**/*.json",{}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[["a",1],"items","{name} has {count} items",[]],"ok":{"modelId":"items","voiceId":"{name} has {count} items"},"post":true}
+{"fn":"parseModelVoice","args":[[],"HELL","hello",{"a":{"b":"c"}}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[["a",1],"hello","abc",[]],"ok":{"modelId":"hello","voiceId":"abc"},"post":true}
+{"fn":"parseModelVoice","args":["OR","hello world",{"$undefined":true},true],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},"straße","a:b:cİstanbul",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},"straße","a:b:cİstanbul",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[[3,1,2],"straße","a:b:cİstanbul",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},{"$undefined":true},"a:b:cİstanbul",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"héllo wörld","a:b:cİstanbul",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"👍🏽 thumbs","a:b:cİstanbul",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"日本語","a:b:cİstanbul",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"","a:b:cİstanbul",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"é","a:b:cİstanbul",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"İstanbul","a:b:cİstanbul",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"ılık ırmak","a:b:cİstanbul",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"👨‍👩‍👧 family","a:b:cİstanbul",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"a b","a:b:cİstanbul",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"ΣΊΣΥΦΟΣ","a:b:cİstanbul",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"a😀b","a:b:cİstanbul",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"﻿bom","a:b:cİstanbul",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"a²b x½ y①","a:b:cİstanbul",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"aⅠb Ⅻ","a:b:cİstanbul",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"a𐐀b 𝐀bc","a:b:cİstanbul",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"कि ٣٤","a:b:cİstanbul",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"straße",{"$undefined":true},["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"straße","héllo wörld",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"straße","👍🏽 thumbs",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"straße","日本語",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"straße","",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"straße","é",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"straße","İstanbul",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"straße","straße",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"straße","ılık ırmak",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"straße","👨‍👩‍👧 family",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"straße","a b",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"straße","ΣΊΣΥΦΟΣ",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"straße","a😀b",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"straße","﻿bom",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"straße","a²b x½ y①",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"straße","aⅠb Ⅻ",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"straße","a𐐀b 𝐀bc",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[{},"straße","कि ٣٤",["a",1]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"getTtsAdapter","args":[{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"getTtsAdapter","args":["x"],"ok":null,"post":true}
+{"fn":"getTtsAdapter","args":[{}],"ok":null,"post":true}
+{"fn":"getTtsAdapter","args":[true],"ok":null,"post":true}
+{"fn":"getTtsAdapter","args":[0],"ok":null,"post":true}
+{"fn":"getTtsAdapter","args":[null],"ok":null,"post":true}
+{"fn":"getTtsAdapter","args":[{"a":"b"}],"ok":null,"post":true}
+{"fn":"getTtsAdapter","args":[["a",1]],"ok":null,"post":true}
+{"fn":"getTtsAdapter","args":[[]],"ok":null,"post":true}
+{"fn":"getTtsAdapter","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":null,"post":true}
+{"fn":"getTtsAdapter","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":null,"post":true}
+{"fn":"getTtsAdapter","args":[[3,1,2]],"ok":null,"post":true}
+{"fn":"fetchGeminiVoices","args":[],"ok":[{"voice_id":"Zephyr","name":"Zephyr","labels":{"language":"en","gender":"Female"}},{"voice_id":"Puck","name":"Puck","labels":{"language":"en","gender":"Male"}},{"voice_id":"Charon","name":"Charon","labels":{"language":"en","gender":"Male"}},{"voice_id":"Kore","name":"Kore","labels":{"language":"en","gender":"Female"}},{"voice_id":"Fenrir","name":"Fenrir","labels":{"language":"en","gender":"Male"}},{"voice_id":"Leda","name":"Leda","labels":{"language":"en","gender":"Female"}},{"voice_id":"Orus","name":"Orus","labels":{"language":"en","gender":"Male"}},{"voice_id":"Aoede","name":"Aoede","labels":{"language":"en","gender":"Female"}},{"voice_id":"Callirrhoe","name":"Callirrhoe","labels":{"language":"en","gender":"Female"}},{"voice_id":"Autonoe","name":"Autonoe","labels":{"language":"en","gender":"Female"}},{"voice_id":"Enceladus","name":"Enceladus","labels":{"language":"en","gender":"Male"}},{"voice_id":"Iapetus","name":"Iapetus","labels":{"language":"en","gender":"Male"}},{"voice_id":"Umbriel","name":"Umbriel","labels":{"language":"en","gender":"Male"}},{"voice_id":"Algieba","name":"Algieba","labels":{"language":"en","gender":"Male"}},{"voice_id":"Despina","name":"Despina","labels":{"language":"en","gender":"Female"}},{"voice_id":"Erinome","name":"Erinome","labels":{"language":"en","gender":"Female"}},{"voice_id":"Algenib","name":"Algenib","labels":{"language":"en","gender":"Male"}},{"voice_id":"Rasalgethi","name":"Rasalgethi","labels":{"language":"en","gender":"Male"}},{"voice_id":"Laomedeia","name":"Laomedeia","labels":{"language":"en","gender":"Female"}},{"voice_id":"Achernar","name":"Achernar","labels":{"language":"en","gender":"Female"}},{"voice_id":"Alnilam","name":"Alnilam","labels":{"language":"en","gender":"Male"}},{"voice_id":"Schedar","name":"Schedar","labels":{"language":"en","gender":"Male"}},{"voice_id":"Gacrux","name":"Gacrux","labels":{"language":"en","gender":"Female"}},{"voice_id":"Pulcherrima","name":"Pulcherrima","labels":{"language":"en","gender":"Female"}},{"voice_id":"Achird","name":"Achird","labels":{"language":"en","gender":"Male"}},{"voice_id":"Zubenelgenubi","name":"Zubenelgenubi","labels":{"language":"en","gender":"Male"}},{"voice_id":"Vindemiatrix","name":"Vindemiatrix","labels":{"language":"en","gender":"Female"}},{"voice_id":"Sadachbia","name":"Sadachbia","labels":{"language":"en","gender":"Male"}},{"voice_id":"Sadaltager","name":"Sadaltager","labels":{"language":"en","gender":"Male"}},{"voice_id":"Sulafat","name":"Sulafat","labels":{"language":"en","gender":"Female"}}],"post":true}
+{"fn":"getTtsAdapter","args":["openai"],"ok":{"synthesize":{"$function":"synthesize"}},"post":true}
+{"fn":"getTtsAdapter","args":["openrouter"],"ok":{"synthesize":{"$function":"synthesize"}},"post":true}
+{"fn":"getTtsAdapter","args":["gemini"],"ok":{"synthesize":{"$function":"synthesize"}},"post":true}
+{"fn":"getTtsAdapter","args":["elevenlabs"],"ok":{"synthesize":{"$function":"synthesize"}},"post":true}
+{"fn":"getTtsAdapter","args":["xiaomi-mimo"],"ok":{"synthesize":{"$function":"synthesize"}},"post":true}
+{"fn":"getTtsAdapter","args":["selfhosted-tts"],"ok":{"synthesize":{"$function":"synthesize"}},"post":true}
+{"fn":"getTtsAdapter","args":["ollama-local"],"ok":{"synthesize":{"$function":"synthesize"}},"post":true}
+{"fn":"getTtsAdapter","args":["google-tts"],"ok":{"noAuth":true,"synthesize":{"$function":"synthesize"}},"post":true}
+{"fn":"getTtsAdapter","args":["edge-tts"],"ok":{"noAuth":true,"synthesize":{"$function":"synthesize"}},"post":true}
+{"fn":"getTtsAdapter","args":["local-device"],"ok":{"noAuth":true,"synthesize":{"$function":"synthesize"}},"post":true}
+{"fn":"getTtsAdapter","args":["toString"],"ok":{"$function":"toString"},"post":true}
+{"fn":"getTtsAdapter","args":["constructor"],"ok":{"$function":"Object"},"post":true}
+{"fn":"getTtsAdapter","args":["__proto__"],"ok":{},"post":true}
+{"fn":"getTtsAdapter","args":["hasOwnProperty"],"ok":{"$function":"hasOwnProperty"},"post":true}
+{"fn":"getTtsAdapter","args":["valueOf"],"ok":{"$function":"valueOf"},"post":true}
+{"fn":"getTtsAdapter","args":["minimax-tts"],"ok":null,"post":true}
+{"fn":"getTtsAdapter","args":["bogus"],"ok":null,"post":true}
+{"fn":"getTtsAdapter","args":[""],"ok":null,"post":true}
+{"fn":"getTtsAdapter","args":["OPENAI"],"ok":null,"post":true}
+{"fn":"getTtsAdapter","args":[["openai"]],"ok":{"synthesize":{"$function":"synthesize"}},"post":true}
+{"fn":"getTtsAdapter","args":[{"a":1}],"ok":null,"post":true}
+{"fn":"getTtsAdapter","args":[0],"ok":null,"post":true}
+{"fn":"getTtsAdapter","args":[null],"ok":null,"post":true}
+{"fn":"getTtsAdapter","args":[true],"ok":null,"post":true}
+{"fn":"parseModelVoice","args":["gpt-4o/voice1","gpt-4o",null,["gpt-4o","gpt-4o-mini"]],"ok":{"modelId":"gpt-4o","voiceId":"voice1"},"post":true}
+{"fn":"parseModelVoice","args":["gpt-4o-mini/voice2","","",["gpt-4o","gpt-4o-mini"]],"ok":{"modelId":"gpt-4o-mini","voiceId":"voice2"},"post":true}
+{"fn":"parseModelVoice","args":["model/with/slashes","d","v",[]],"ok":{"modelId":"model/with","voiceId":"slashes"},"post":true}
+{"fn":"parseModelVoice","args":["abc/def","d","v",["abc"]],"ok":{"modelId":"abc","voiceId":"def"},"post":true}
+{"fn":"parseModelVoice","args":["x","d","v",[{"id":"m1"},{"id":"m2"}]],"ok":{"modelId":"d","voiceId":"v"},"post":true}
+{"fn":"parseModelVoice","args":["m1/v","d","v",[{"id":"m1"},{"id":"m2"}]],"ok":{"modelId":"m1","voiceId":"v"},"post":true}
+{"fn":"parseModelVoice","args":["a/b/c","d","v",["a/b","a"]],"ok":{"modelId":"a/b","voiceId":"c"},"post":true}
+{"fn":"parseModelVoice","args":[5,"d","v",[5]],"ok":{"modelId":5,"voiceId":"v"},"post":true}
+{"fn":"parseModelVoice","args":[5,"d","v",[4,5]],"error":"model.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":["","d","v",["x"]],"ok":{"modelId":"d","voiceId":"v"},"post":true}
+{"fn":"parseModelVoice","args":[null,"dm","dv","x"],"ok":{"modelId":"dm","voiceId":"dv"},"post":true}
+{"fn":"parseModelVoice","args":["model","dm","dv",null],"error":"Cannot read properties of null (reading 'map')","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":["model","dm","dv",{"a":1}],"error":"knownModels.map is not a function","error_type":"TypeError","post":true}
+{"fn":"parseModelVoice","args":[["/","x"],"dm","dv",[]],"ok":{"modelId":"dm","voiceId":"dv"},"post":true}
+{"fn":"parseModelVoice","args":[["x","/","y"],"dm","dv",[]],"ok":{"modelId":["x"],"voiceId":["y"]},"post":true}
+{"fn":"parseModelVoice","args":["😀/voice","dm","dv",[]],"ok":{"modelId":"😀","voiceId":"voice"},"post":true}
+{"fn":"parseModelVoice","args":["prefix😀/v","prefix😀","dv",["prefix😀"]],"ok":{"modelId":"prefix😀","voiceId":"v"},"post":true}

@@ -1,83 +1,88 @@
-{"fn":"isQoderPat","args":[null],"ok":false}
-{"fn":"isQoderPat","args":[["a",1]],"ok":false}
-{"fn":"isQoderPat","args":[{"a":"b"}],"ok":false}
-{"fn":"isQoderPat","args":[{"a":{"b":"c"}}],"ok":false}
-{"fn":"isQoderPat","args":[[]],"ok":false}
-{"fn":"isQoderPat","args":["x"],"ok":false}
-{"fn":"isQoderPat","args":[0],"ok":false}
-{"fn":"isQoderPat","args":[{}],"ok":false}
-{"fn":"isQoderPat","args":[true],"ok":false}
-{"fn":"isQoderPat","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":false}
-{"fn":"isQoderPat","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":false}
-{"fn":"isQoderPat","args":[[3,1,2]],"ok":false}
-{"fn":"routableQoderModels","args":[0],"ok":[]}
-{"fn":"routableQoderModels","args":[{"a":{"b":"c"}}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}]}
-{"fn":"routableQoderModels","args":[{}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}]}
-{"fn":"routableQoderModels","args":[null],"ok":[]}
-{"fn":"routableQoderModels","args":["x"],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}]}
-{"fn":"routableQoderModels","args":[[]],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}]}
-{"fn":"routableQoderModels","args":[true],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}]}
-{"fn":"routableQoderModels","args":[["a",1]],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}]}
-{"fn":"routableQoderModels","args":[{"a":"b"}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}]}
-{"fn":"routableQoderModels","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}]}
-{"fn":"routableQoderModels","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}]}
-{"fn":"routableQoderModels","args":[[3,1,2]],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}]}
-{"fn":"isQoderPat","args":[{"$undefined":true}],"ok":false}
-{"fn":"isQoderPat","args":[null],"ok":false}
-{"fn":"isQoderPat","args":[""],"ok":false}
-{"fn":"isQoderPat","args":["pt-"],"ok":true}
-{"fn":"isQoderPat","args":["pt-x"],"ok":true}
-{"fn":"isQoderPat","args":["pt-abc"],"ok":true}
-{"fn":"isQoderPat","args":["PT-x"],"ok":false}
-{"fn":"isQoderPat","args":["xpt-"],"ok":false}
-{"fn":"isQoderPat","args":[5],"ok":false}
-{"fn":"isQoderPat","args":[true],"ok":false}
-{"fn":"isQoderPat","args":[{}],"ok":false}
-{"fn":"isQoderPat","args":[[]],"ok":false}
-{"fn":"isQoderPat","args":[" pt-x"],"ok":false}
-{"fn":"isQoderPat","args":[{"$utf16":[55296]}],"ok":false}
-{"fn":"isQoderPat","args":["pt‑x"],"ok":false}
-{"fn":"routableQoderModels","args":[{"$undefined":true}],"ok":[]}
-{"fn":"routableQoderModels","args":[null],"ok":[]}
-{"fn":"routableQoderModels","args":[0],"ok":[]}
-{"fn":"routableQoderModels","args":[""],"ok":[]}
-{"fn":"routableQoderModels","args":[false],"ok":[]}
-{"fn":"routableQoderModels","args":[{"$num":"NaN"}],"ok":[]}
-{"fn":"routableQoderModels","args":[5],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}]}
-{"fn":"routableQoderModels","args":["x"],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}]}
-{"fn":"routableQoderModels","args":[true],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}]}
-{"fn":"routableQoderModels","args":[{}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}]}
-{"fn":"routableQoderModels","args":[[]],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}]}
-{"fn":"routableQoderModels","args":[{"models":[]}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}]}
-{"fn":"routableQoderModels","args":[{"models":null}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}]}
-{"fn":"routableQoderModels","args":[{"models":0}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}]}
-{"fn":"routableQoderModels","args":[{"models":""}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}]}
-{"fn":"routableQoderModels","args":[{"models":"ab"}],"error":"(catalog.models || []).map is not a function or its return value is not iterable"}
-{"fn":"routableQoderModels","args":[{"models":{"$utf16":[55296]}}],"error":"(catalog.models || []).map is not a function or its return value is not iterable"}
-{"fn":"routableQoderModels","args":[{"models":[null,{"$undefined":true},5,"x",true,{},[],{"id":"a"},{"id":"a","name":"A"},{"id":5,"name":"N"},{"id":"","name":"E"},{"id":0},{"id":null},{"id":"smodel"},{"id":"cmodel"},{"name":"noname"}]}],"ok":[{"id":"a","name":"a","hidden":false},{"id":5,"name":"N","hidden":false},{"id":"smodel","name":"smodel","hidden":false},{"id":"cmodel","name":"cmodel","hidden":false}]}
-{"fn":"routableQoderModels","args":[{"models":{"$set":[{"id":"s1"},{"id":"s2","name":"S2"}]}}],"error":"(catalog.models || []).map is not a function or its return value is not iterable"}
-{"fn":"routableQoderModels","args":[{"models":{"$map":[["k",{"id":"m1"}]]}}],"error":"(catalog.models || []).map is not a function or its return value is not iterable"}
-{"fn":"routableQoderModels","args":[{"models":{"$bytes":[1,2,3]}}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}]}
-{"fn":"routableQoderModels","args":[{"models":{"$buffer":[9]}}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}]}
-{"fn":"routableQoderModels","args":[{"models":{}}],"error":"(catalog.models || []).map is not a function or its return value is not iterable"}
-{"fn":"routableQoderModels","args":[{"models":5}],"error":"(catalog.models || []).map is not a function or its return value is not iterable"}
-{"fn":"routableQoderModels","args":[{"models":true}],"error":"(catalog.models || []).map is not a function or its return value is not iterable"}
-{"fn":"routableQoderModels","args":[{"models":{"$date":"1970-01-01T00:00:00.000Z"}}],"error":"(catalog.models || []).map is not a function or its return value is not iterable"}
-{"fn":"routableQoderModels","args":[{"models":[1,2,3]}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}]}
-{"fn":"routableQoderModels","args":[{"rawConfigs":null}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}]}
-{"fn":"routableQoderModels","args":[{"rawConfigs":{"$map":[]}}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}]}
-{"fn":"routableQoderModels","args":[{"rawConfigs":{"$map":[["k1",{"display_name":"K1"}],["k2",{}],["k3",{"display_name":""}],["k4",{"display_name":0}],["k5",null],["k6","str"],[5,{"display_name":"N5"}],["",{"display_name":"EMPTY"}],[0,{}],[null,{}],["smodel",{}],["cmodel",{}]]}}],"ok":[{"id":"k1","name":"K1","hidden":true},{"id":"k2","name":"k2","hidden":true},{"id":"k3","name":"k3","hidden":true},{"id":"k4","name":"k4","hidden":true},{"id":"k5","name":"k5","hidden":true},{"id":"k6","name":"k6","hidden":true},{"id":5,"name":"N5","hidden":true},{"id":"smodel","name":"smodel","hidden":true},{"id":"cmodel","name":"cmodel","hidden":true}]}
-{"fn":"routableQoderModels","args":[{"rawConfigs":[["a",{"display_name":"A"}],["b"],["c",null,"extra"],"xy",[5],null,[null,{}],[{},{}]]}],"error":".for is not iterable"}
-{"fn":"routableQoderModels","args":[{"rawConfigs":{"$set":[["s1",{"display_name":"S1"}],"xy",[5]]}}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false},{"id":"s1","name":"S1","hidden":true},{"id":"x","name":"x","hidden":true},{"id":5,"name":5,"hidden":true}]}
-{"fn":"routableQoderModels","args":[{"rawConfigs":"ab"}],"error":"catalog.rawConfigs.keys is not a function or its return value is not iterable"}
-{"fn":"routableQoderModels","args":[{"rawConfigs":{"$utf16":[55296]}}],"error":"catalog.rawConfigs.keys is not a function or its return value is not iterable"}
-{"fn":"routableQoderModels","args":[{"rawConfigs":5}],"error":"catalog.rawConfigs.keys is not a function or its return value is not iterable"}
-{"fn":"routableQoderModels","args":[{"rawConfigs":true}],"error":"catalog.rawConfigs.keys is not a function or its return value is not iterable"}
-{"fn":"routableQoderModels","args":[{"rawConfigs":{}}],"error":"catalog.rawConfigs.keys is not a function or its return value is not iterable"}
-{"fn":"routableQoderModels","args":[{"rawConfigs":{"$bytes":[1,2]}}],"error":".for is not iterable"}
-{"fn":"routableQoderModels","args":[{"rawConfigs":{"$date":"1970-01-01T00:00:00.000Z"}}],"error":"catalog.rawConfigs.keys is not a function or its return value is not iterable"}
-{"fn":"routableQoderModels","args":[{"models":[{"id":"m"}],"rawConfigs":{"$map":[["m",{"display_name":"M"}],["n",{"display_name":"N"}]]}}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false},{"id":"m","name":"m","hidden":false},{"id":"n","name":"N","hidden":true}]}
-{"fn":"routableQoderModels","args":[{"models":[{"id":"smodel","name":"SM"}],"rawConfigs":{"$map":[["smodel",{"display_name":"RC"}]]}}],"ok":[{"id":"cmodel","name":"Cantus","hidden":false},{"id":"smodel","name":"SM","hidden":false}]}
-{"fn":"routableQoderModels","args":[{"models":"str","rawConfigs":"xy"}],"error":"(catalog.models || []).map is not a function or its return value is not iterable"}
-{"fn":"routableQoderModels","args":[{"models":5,"rawConfigs":{}}],"error":"(catalog.models || []).map is not a function or its return value is not iterable"}
-{"fn":"routableQoderModels","args":[{"models":{"$map":[[["kk"],{"id":"mi"}]]},"rawConfigs":{"$map":[[["rk"],{"display_name":"RD"}]]}}],"error":"(catalog.models || []).map is not a function or its return value is not iterable"}
+{"fn":"isQoderPat","args":[null],"ok":false,"post":true}
+{"fn":"isQoderPat","args":[["a",1]],"ok":false,"post":true}
+{"fn":"isQoderPat","args":[{"a":"b"}],"ok":false,"post":true}
+{"fn":"isQoderPat","args":[{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"isQoderPat","args":[[]],"ok":false,"post":true}
+{"fn":"isQoderPat","args":["x"],"ok":false,"post":true}
+{"fn":"isQoderPat","args":[0],"ok":false,"post":true}
+{"fn":"isQoderPat","args":[{}],"ok":false,"post":true}
+{"fn":"isQoderPat","args":[true],"ok":false,"post":true}
+{"fn":"isQoderPat","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":false,"post":true}
+{"fn":"isQoderPat","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":false,"post":true}
+{"fn":"isQoderPat","args":[[3,1,2]],"ok":false,"post":true}
+{"fn":"routableQoderModels","args":[0],"ok":[],"post":true}
+{"fn":"routableQoderModels","args":[{"a":{"b":"c"}}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}],"post":true}
+{"fn":"routableQoderModels","args":[{}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}],"post":true}
+{"fn":"routableQoderModels","args":[null],"ok":[],"post":true}
+{"fn":"routableQoderModels","args":["x"],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}],"post":true}
+{"fn":"routableQoderModels","args":[[]],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}],"post":true}
+{"fn":"routableQoderModels","args":[true],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}],"post":true}
+{"fn":"routableQoderModels","args":[["a",1]],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}],"post":true}
+{"fn":"routableQoderModels","args":[{"a":"b"}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}],"post":true}
+{"fn":"routableQoderModels","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}],"post":true}
+{"fn":"routableQoderModels","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}],"post":true}
+{"fn":"routableQoderModels","args":[[3,1,2]],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}],"post":true}
+{"fn":"isQoderPat","args":[{"$undefined":true}],"ok":false,"post":true}
+{"fn":"isQoderPat","args":[null],"ok":false,"post":true}
+{"fn":"isQoderPat","args":[""],"ok":false,"post":true}
+{"fn":"isQoderPat","args":["pt-"],"ok":true,"post":true}
+{"fn":"isQoderPat","args":["pt-x"],"ok":true,"post":true}
+{"fn":"isQoderPat","args":["pt-abc"],"ok":true,"post":true}
+{"fn":"isQoderPat","args":["PT-x"],"ok":false,"post":true}
+{"fn":"isQoderPat","args":["xpt-"],"ok":false,"post":true}
+{"fn":"isQoderPat","args":[5],"ok":false,"post":true}
+{"fn":"isQoderPat","args":[true],"ok":false,"post":true}
+{"fn":"isQoderPat","args":[{}],"ok":false,"post":true}
+{"fn":"isQoderPat","args":[[]],"ok":false,"post":true}
+{"fn":"isQoderPat","args":[" pt-x"],"ok":false,"post":true}
+{"fn":"isQoderPat","args":[{"$utf16":[55296]}],"ok":false,"post":true}
+{"fn":"isQoderPat","args":["pt‑x"],"ok":false,"post":true}
+{"fn":"routableQoderModels","args":[{"$undefined":true}],"ok":[],"post":true}
+{"fn":"routableQoderModels","args":[null],"ok":[],"post":true}
+{"fn":"routableQoderModels","args":[0],"ok":[],"post":true}
+{"fn":"routableQoderModels","args":[""],"ok":[],"post":true}
+{"fn":"routableQoderModels","args":[false],"ok":[],"post":true}
+{"fn":"routableQoderModels","args":[{"$num":"NaN"}],"ok":[],"post":true}
+{"fn":"routableQoderModels","args":[5],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}],"post":true}
+{"fn":"routableQoderModels","args":["x"],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}],"post":true}
+{"fn":"routableQoderModels","args":[true],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}],"post":true}
+{"fn":"routableQoderModels","args":[{}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}],"post":true}
+{"fn":"routableQoderModels","args":[[]],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}],"post":true}
+{"fn":"routableQoderModels","args":[{"models":[]}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}],"post":true}
+{"fn":"routableQoderModels","args":[{"models":null}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}],"post":true}
+{"fn":"routableQoderModels","args":[{"models":0}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}],"post":true}
+{"fn":"routableQoderModels","args":[{"models":""}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}],"post":true}
+{"fn":"routableQoderModels","args":[{"models":"ab"}],"error":"(catalog.models || []).map is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"routableQoderModels","args":[{"models":{"$utf16":[55296]}}],"error":"(catalog.models || []).map is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"routableQoderModels","args":[{"models":[null,{"$undefined":true},5,"x",true,{},[],{"id":"a"},{"id":"a","name":"A"},{"id":5,"name":"N"},{"id":"","name":"E"},{"id":0},{"id":null},{"id":"smodel"},{"id":"cmodel"},{"name":"noname"}]}],"ok":[{"id":"a","name":"a","hidden":false},{"id":5,"name":"N","hidden":false},{"id":"smodel","name":"smodel","hidden":false},{"id":"cmodel","name":"cmodel","hidden":false}],"post":true}
+{"fn":"routableQoderModels","args":[{"models":{"$set":[{"id":"s1"},{"id":"s2","name":"S2"}]}}],"error":"(catalog.models || []).map is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"routableQoderModels","args":[{"models":{"$map":[["k",{"id":"m1"}]]}}],"error":"(catalog.models || []).map is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"routableQoderModels","args":[{"models":{"$bytes":[1,2,3]}}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}],"post":true}
+{"fn":"routableQoderModels","args":[{"models":{"$buffer":[9]}}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}],"post":true}
+{"fn":"routableQoderModels","args":[{"models":{}}],"error":"(catalog.models || []).map is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"routableQoderModels","args":[{"models":5}],"error":"(catalog.models || []).map is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"routableQoderModels","args":[{"models":true}],"error":"(catalog.models || []).map is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"routableQoderModels","args":[{"models":{"$date":"1970-01-01T00:00:00.000Z"}}],"error":"(catalog.models || []).map is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"routableQoderModels","args":[{"models":[1,2,3]}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}],"post":true}
+{"fn":"routableQoderModels","args":[{"rawConfigs":null}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}],"post":true}
+{"fn":"routableQoderModels","args":[{"rawConfigs":{"$map":[]}}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false}],"post":true}
+{"fn":"routableQoderModels","args":[{"rawConfigs":{"$map":[["k1",{"display_name":"K1"}],["k2",{}],["k3",{"display_name":""}],["k4",{"display_name":0}],["k5",null],["k6","str"],[5,{"display_name":"N5"}],["",{"display_name":"EMPTY"}],[0,{}],[null,{}],["smodel",{}],["cmodel",{}]]}}],"ok":[{"id":"k1","name":"K1","hidden":true},{"id":"k2","name":"k2","hidden":true},{"id":"k3","name":"k3","hidden":true},{"id":"k4","name":"k4","hidden":true},{"id":"k5","name":"k5","hidden":true},{"id":"k6","name":"k6","hidden":true},{"id":5,"name":"N5","hidden":true},{"id":"smodel","name":"smodel","hidden":true},{"id":"cmodel","name":"cmodel","hidden":true}],"post":true}
+{"fn":"routableQoderModels","args":[{"rawConfigs":[["a",{"display_name":"A"}],["b"],["c",null,"extra"],"xy",[5],null,[null,{}],[{},{}]]}],"error":".for is not iterable","error_type":"TypeError","post":true}
+{"fn":"routableQoderModels","args":[{"rawConfigs":{"$set":[["s1",{"display_name":"S1"}],"xy",[5]]}}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false},{"id":"s1","name":"S1","hidden":true},{"id":"x","name":"x","hidden":true},{"id":5,"name":5,"hidden":true}],"post":true}
+{"fn":"routableQoderModels","args":[{"rawConfigs":"ab"}],"error":"catalog.rawConfigs.keys is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"routableQoderModels","args":[{"rawConfigs":{"$utf16":[55296]}}],"error":"catalog.rawConfigs.keys is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"routableQoderModels","args":[{"rawConfigs":5}],"error":"catalog.rawConfigs.keys is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"routableQoderModels","args":[{"rawConfigs":true}],"error":"catalog.rawConfigs.keys is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"routableQoderModels","args":[{"rawConfigs":{}}],"error":"catalog.rawConfigs.keys is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"routableQoderModels","args":[{"rawConfigs":{"$bytes":[1,2]}}],"error":".for is not iterable","error_type":"TypeError","post":true}
+{"fn":"routableQoderModels","args":[{"rawConfigs":{"$date":"1970-01-01T00:00:00.000Z"}}],"error":"catalog.rawConfigs.keys is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"routableQoderModels","args":[{"models":[{"id":"m"}],"rawConfigs":{"$map":[["m",{"display_name":"M"}],["n",{"display_name":"N"}]]}}],"ok":[{"id":"smodel","name":"Sonus","hidden":false},{"id":"cmodel","name":"Cantus","hidden":false},{"id":"m","name":"m","hidden":false},{"id":"n","name":"N","hidden":true}],"post":true}
+{"fn":"routableQoderModels","args":[{"models":[{"id":"smodel","name":"SM"}],"rawConfigs":{"$map":[["smodel",{"display_name":"RC"}]]}}],"ok":[{"id":"cmodel","name":"Cantus","hidden":false},{"id":"smodel","name":"SM","hidden":false}],"post":true}
+{"fn":"routableQoderModels","args":[{"models":"str","rawConfigs":"xy"}],"error":"(catalog.models || []).map is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"routableQoderModels","args":[{"models":5,"rawConfigs":{}}],"error":"(catalog.models || []).map is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"routableQoderModels","args":[{"models":{"$map":[[["kk"],{"id":"mi"}]]},"rawConfigs":{"$map":[[["rk"],{"display_name":"RD"}]]}}],"error":"(catalog.models || []).map is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"routableQoderModels","args":[{"models":5}],"error":"(catalog.models || []).map is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"routableQoderModels","args":[{"models":"abc"}],"error":"(catalog.models || []).map is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"routableQoderModels","args":[{"models":[],"rawConfigs":5}],"error":"catalog.rawConfigs.keys is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"routableQoderModels","args":[{"models":true}],"error":"(catalog.models || []).map is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"routableQoderModels","args":[{"rawConfigs":"xy"}],"error":"catalog.rawConfigs.keys is not a function or its return value is not iterable","error_type":"TypeError","post":true}

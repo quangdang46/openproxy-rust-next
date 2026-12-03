@@ -57,3 +57,8 @@
 {"fn":"routableQoderModels","args":[{"models":"str","rawConfigs":"xy"}]}
 {"fn":"routableQoderModels","args":[{"models":5,"rawConfigs":{}}]}
 {"fn":"routableQoderModels","args":[{"models":{"$map":[[["kk"],{"id":"mi"}]]},"rawConfigs":{"$map":[[["rk"],{"display_name":"RD"}]]}}]}
+{"fn":"routableQoderModels","args":[{"models":5}]}
+{"fn":"routableQoderModels","args":[{"models":"abc"}]}
+{"fn":"routableQoderModels","args":[{"models":[],"rawConfigs":5}]}
+{"fn":"routableQoderModels","args":[{"models":true}]}
+{"fn":"routableQoderModels","args":[{"rawConfigs":"xy"}]}

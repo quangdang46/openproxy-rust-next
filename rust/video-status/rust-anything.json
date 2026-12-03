@@ -1,0 +1,49 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "unit": "src/app/api/v1/videos/[id]/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "video-status",
+  "exports": [],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "OPTIONS",
+      "file": "src/app/api/v1/videos/[id]/route.js",
+      "line": 3,
+      "params": [],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "returns a Response object with CORS headers \u2014 cannot cross the JSON wire"
+    },
+    {
+      "name": "GET",
+      "file": "src/app/api/v1/videos/[id]/route.js",
+      "line": 14,
+      "params": [
+        {
+          "name": "request",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "arg1",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "awaits Next.js params then delegates to handleVideoGet (provider/DB IO + Response)"
+    }
+  ]
+}

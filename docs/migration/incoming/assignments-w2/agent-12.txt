@@ -1,0 +1,5 @@
+# Wave-2 Agent 12 — 3 units, ~3270 LOC
+
+open-sse/translator/request/  (wave 1, loc 1501, readiness 36, status caution)
+src/sse/services/  (wave 3, loc 1133, readiness 0, status caution)
+open-sse/shared/qoder/  (wave 1, loc 636, readiness 38, status caution)

@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
   "unit": "open-sse/services/emptyFailover.js",
   "language": "ts",
   "kind": "napi",
@@ -11,7 +11,12 @@
       "file": "open-sse/services/emptyFailover.js",
       "line": 36,
       "params": [
-        { "name": "delta", "ts_type": "unknown", "optional": false, "rest": false }
+        {
+          "name": "delta",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
       ],
       "returns": "unknown",
       "is_async": false,
@@ -24,7 +29,12 @@
       "file": "open-sse/services/emptyFailover.js",
       "line": 111,
       "params": [
-        { "name": "line", "ts_type": "unknown", "optional": false, "rest": false }
+        {
+          "name": "line",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
       ],
       "returns": "unknown",
       "is_async": false,
@@ -37,8 +47,18 @@
       "file": "open-sse/services/emptyFailover.js",
       "line": 128,
       "params": [
-        { "name": "text", "ts_type": "unknown", "optional": false, "rest": false },
-        { "name": "state", "ts_type": "unknown", "optional": true, "rest": false }
+        {
+          "name": "text",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "state",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
       ],
       "returns": "unknown",
       "is_async": false,
@@ -51,7 +71,12 @@
       "file": "open-sse/services/emptyFailover.js",
       "line": 142,
       "params": [
-        { "name": "finishReason", "ts_type": "unknown", "optional": false, "rest": false }
+        {
+          "name": "finishReason",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
       ],
       "returns": "unknown",
       "is_async": false,
@@ -66,13 +91,13 @@
       "name": "peekStreamForContent",
       "file": "open-sse/services/emptyFailover.js",
       "line": 152,
-      "reason": "async ReadableStream reader + deadline race — adapter keeps the stream orchestration and calls the ported scanSSEBuffer"
+      "reason": "async ReadableStream reader + deadline race \u2014 adapter keeps the stream orchestration and calls the ported scanSSEBuffer"
     },
     {
       "name": "reconstructStream",
       "file": "open-sse/services/emptyFailover.js",
       "line": 202,
-      "reason": "ReadableStream reconstruction — pure stream plumbing, no portable logic"
+      "reason": "ReadableStream reconstruction \u2014 pure stream plumbing, no portable logic"
     }
   ]
 }

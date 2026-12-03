@@ -1,0 +1,39 @@
+{"fn":"getVideoAdapter","args":[{"a":"b"}],"ok":null,"post":true}
+{"fn":"getVideoAdapter","args":[{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"getVideoAdapter","args":["x"],"ok":null,"post":true}
+{"fn":"getVideoAdapter","args":[0],"ok":null,"post":true}
+{"fn":"getVideoAdapter","args":[["a",1]],"ok":null,"post":true}
+{"fn":"getVideoAdapter","args":[[]],"ok":null,"post":true}
+{"fn":"getVideoAdapter","args":[{}],"ok":null,"post":true}
+{"fn":"getVideoAdapter","args":[true],"ok":null,"post":true}
+{"fn":"getVideoAdapter","args":[null],"ok":null,"post":true}
+{"fn":"getVideoAdapter","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":null,"post":true}
+{"fn":"getVideoAdapter","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":null,"post":true}
+{"fn":"getVideoAdapter","args":[[3,1,2]],"ok":null,"post":true}
+{"fn":"getVideoAdapter","args":["openrouter"],"ok":{"buildRequest":{"$function":"buildRequest"}},"post":true}
+{"fn":"getVideoAdapter","args":["vertex"],"ok":{"buildRequest":{"$function":"buildRequest"},"transformResponse":{"$function":"fromVertexOperation"}},"post":true}
+{"fn":"getVideoAdapter","args":["OPENROUTER"],"ok":null,"post":true}
+{"fn":"getVideoAdapter","args":["openrouter "],"ok":null,"post":true}
+{"fn":"getVideoAdapter","args":["constructor"],"ok":{"$function":"Object"},"post":true}
+{"fn":"getVideoAdapter","args":["__proto__"],"ok":{},"post":true}
+{"fn":"getVideoAdapter","args":["toString"],"ok":{"$function":"toString"},"post":true}
+{"fn":"getVideoAdapter","args":["valueOf"],"ok":{"$function":"valueOf"},"post":true}
+{"fn":"getVideoAdapter","args":["hasOwnProperty"],"ok":{"$function":"hasOwnProperty"},"post":true}
+{"fn":"getVideoAdapter","args":["prototype"],"ok":null,"post":true}
+{"fn":"getVideoAdapter","args":[["openrouter"]],"ok":{"buildRequest":{"$function":"buildRequest"}},"post":true}
+{"fn":"getVideoAdapter","args":[["toString"]],"ok":{"$function":"toString"},"post":true}
+{"fn":"getVideoAdapter","args":[["__proto__"]],"ok":{},"post":true}
+{"fn":"getVideoAdapter","args":[["a","b"]],"ok":null,"post":true}
+{"fn":"getVideoAdapter","args":[[null]],"ok":null,"post":true}
+{"fn":"getVideoAdapter","args":[[1,2]],"ok":null,"post":true}
+{"fn":"getVideoAdapter","args":[{}],"ok":null,"post":true}
+{"fn":"getVideoAdapter","args":[{"toString":"openrouter"}],"error":"Cannot convert object to primitive value","error_type":"TypeError","post":true}
+{"fn":"getVideoAdapter","args":[1e+21],"ok":null,"post":true}
+{"fn":"getVideoAdapter","args":[0],"ok":null,"post":true}
+{"fn":"getVideoAdapter","args":[9007199254740992],"ok":null,"post":true}
+{"fn":"getVideoAdapter","args":[{"valueOf":"x","extra":1}],"ok":null,"post":true}
+{"fn":"getVideoAdapter","args":[{"toString":null}],"error":"Cannot convert object to primitive value","error_type":"TypeError","post":true}
+{"fn":"getVideoAdapter","args":[[{}]],"ok":null,"post":true}
+{"fn":"getVideoAdapter","args":[[{"toString":"x"}]],"error":"Cannot convert object to primitive value","error_type":"TypeError","post":true}
+{"fn":"getVideoAdapter","args":[true],"ok":null,"post":true}
+{"fn":"getVideoAdapter","args":[false],"ok":null,"post":true}

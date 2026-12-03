@@ -1,0 +1,5 @@
+# Wave-2 Agent 14 — 3 units, ~3351 LOC
+
+open-sse/handlers/search/  (wave 2, loc 1303, readiness 15, status caution)
+src/lib/oauth/utils/  (wave 1, loc 1214, readiness 0, status caution)
+src/lib/tunnel/tailscale/  (wave 3, loc 834, readiness 33, status caution)

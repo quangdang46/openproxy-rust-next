@@ -1,0 +1,17 @@
+{"fn":"cookieHeader","args":[{}],"ok":"","post":true}
+{"fn":"cookieHeader","args":[[]],"ok":"","post":true}
+{"fn":"cookieHeader","args":[{"a":{"b":"c"}}],"ok":"","post":true}
+{"fn":"cookieHeader","args":[{"a":"b"}],"ok":"","post":true}
+{"fn":"cookieHeader","args":["x"],"ok":"","post":true}
+{"fn":"cookieHeader","args":[0],"ok":"","post":true}
+{"fn":"cookieHeader","args":[true],"ok":"","post":true}
+{"fn":"cookieHeader","args":[null],"ok":"","post":true}
+{"fn":"cookieHeader","args":[["a",1]],"ok":"","post":true}
+{"fn":"cookieHeader","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":"","post":true}
+{"fn":"cookieHeader","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":"","post":true}
+{"fn":"cookieHeader","args":[[3,1,2]],"ok":"","post":true}
+{"fn":"cookieHeader","args":[{"cookies":[{"name":"a","value":"1"},{"name":"b","value":"2"}]}],"ok":"a=1; b=2","post":true}
+{"fn":"cookieHeader","args":[{"cookies":[{"name":"","value":"x"},{"name":"n","value":5},{"name":0,"value":"v"},{"name":"ok","value":"s"}]}],"ok":"ok=s","post":true}
+{"fn":"cookieHeader","args":[{"cookies":"notarray"}],"ok":"","post":true}
+{"fn":"cookieHeader","args":[{"cookies":[null,{"name":"x"},{"name":"s","value":"v"},5,"str"]}],"ok":"s=v","post":true}
+{"fn":"cookieHeader","args":[{"cookies":[{"name":"n","value":""}]}],"ok":"n=","post":true}

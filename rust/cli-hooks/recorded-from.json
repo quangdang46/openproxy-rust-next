@@ -1,0 +1,27 @@
+{
+  "unit": "hooks/",
+  "files": 3,
+  "fingerprint": "4df7a91d5c060986",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 211,
+  "cases_hash": "b4a8d3026d73406b",
+  "coverage": {
+    "lines": 161,
+    "reached": 44,
+    "files": [
+      {
+        "file": "hooks/sqliteRuntime.js",
+        "lines": 161,
+        "reached": 44,
+        "missed": "18-23, 25-27, 29-31, 33-35, 37-48, 50-52, 54-56, 59-66, 68-82, 98-110, 112-125, 132-137, 139-140, 142-146, 148-152, 154-162, 166-172"
+      }
+    ]
+  },
+  "generated": 211,
+  "dropped": 0,
+  "inapplicable": 0
+}

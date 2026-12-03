@@ -1,5 +1,33 @@
 {
   "unit": "open-sse/executors/chatgpt-web/deltaV1.js",
-  "files": 1,
-  "fingerprint": "b403d6821064002d"
+  "files": 3,
+  "fingerprint": "759565456680bf73",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 12,
+  "cases_hash": "7f69ae28e5226d13",
+  "coverage": {
+    "lines": 110,
+    "reached": 68,
+    "files": [
+      {
+        "file": "open-sse/executors/chatgpt-web/deltaV1.js",
+        "lines": 30,
+        "reached": 11,
+        "missed": "13-15, 17-19, 21-33"
+      },
+      {
+        "file": "/Users/tranquangdang21/Projects/openproxy-rust-next/rust/chatgpt-web-delta/index.cjs",
+        "lines": 80,
+        "reached": 57,
+        "missed": "22-27, 29-42, 56-57, 80"
+      }
+    ]
+  },
+  "generated": 12,
+  "dropped": 0,
+  "inapplicable": 0
 }

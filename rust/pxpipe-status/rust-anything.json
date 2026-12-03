@@ -1,0 +1,24 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "unit": "src/app/api/pxpipe/status/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "pxpipe-status",
+  "exports": [],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "GET",
+      "file": "src/app/api/pxpipe/status/route.js",
+      "line": 7,
+      "params": [],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "Next.js route handler: getSettings/getPxpipeStatus IO + NextResponse stays JS"
+    }
+  ]
+}

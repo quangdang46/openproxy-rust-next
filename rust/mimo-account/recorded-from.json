@@ -1,0 +1,57 @@
+{
+  "unit": "open-sse/shared/mimoAccount.js",
+  "files": 6,
+  "fingerprint": "a5bc6544ca260c8e",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 25,
+  "cases_hash": "327d05148ef3d69a",
+  "coverage": {
+    "lines": 1131,
+    "reached": 505,
+    "files": [
+      {
+        "file": "open-sse/config/errorConfig.js",
+        "lines": 86,
+        "reached": 86,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/config/runtimeConfig.js",
+        "lines": 125,
+        "reached": 111,
+        "missed": "38, 74-76, 81-83, 137-143"
+      },
+      {
+        "file": "open-sse/shared/mimoAccount.js",
+        "lines": 301,
+        "reached": 98,
+        "missed": "42-45, 58-67, 75-100, 109-116, 118-121, 123-128, 130-135, 156-164, 166-168, 170-176, 178-190, 192-200, 202-206, 208-221, 223-226, 228-238, 244-249, 251-253, 255-258, 260-266, 268-278, 280-284, 288-289, 300-307, 314-331"
+      },
+      {
+        "file": "open-sse/utils/claudeCliVersion.js",
+        "lines": 76,
+        "reached": 27,
+        "missed": "23, 26-31, 34-35, 38-40, 42-58, 62-66, 71-85"
+      },
+      {
+        "file": "open-sse/utils/debugLog.js",
+        "lines": 11,
+        "reached": 5,
+        "missed": "5-7, 10-12"
+      },
+      {
+        "file": "open-sse/utils/proxyFetch.js",
+        "lines": 532,
+        "reached": 178,
+        "missed": "15-19, 25-27, 30-36, 42-45, 151-154, 168-171, 174-181, 184-190, 195-197, 199-212, 217-222, 224-226, 228-230, 232-237, 242-244, 246-247, 249-252, 254-256, 261-263, 265, 267-273, 275-277, 279-280, 282-283, 285-286, 298-300, 302-306, 308-320, 328-331, 338-345, 352-356, 358-371, 373-374, 376-378, 380-397, 399-415, 420-425, 427-428, 430-446, 448-463, 465-470, 472-474, 477-484, 486-499, 501-504, 506-524, 526-547, 549-560, 562-578, 580-583, 588-590"
+      }
+    ]
+  },
+  "generated": 25,
+  "dropped": 0,
+  "inapplicable": 0
+}

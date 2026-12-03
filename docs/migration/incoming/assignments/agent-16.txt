@@ -1,0 +1,6 @@
+# Agent 16 — 4 units, ~867 LOC
+
+open-sse/rtk/filters/  (wave 0, loc 86, readiness 100)
+src/app/api/health/  (wave 0, loc 12, readiness 96)
+src/app/api/init/  (wave 0, loc 3, readiness 100)
+open-sse/services/tokenRefresh/  (wave 1, loc 766, readiness 53)

@@ -1,0 +1,27 @@
+{
+  "unit": "src/i18n/",
+  "files": 3,
+  "fingerprint": "1d60a77652a6027d",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 96,
+  "cases_hash": "453b24d9d9e70dd7",
+  "coverage": {
+    "lines": 187,
+    "reached": 187,
+    "files": [
+      {
+        "file": "src/i18n/config.js",
+        "lines": 187,
+        "reached": 187,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 96,
+  "dropped": 0,
+  "inapplicable": 0
+}

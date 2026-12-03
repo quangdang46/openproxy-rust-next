@@ -7,11 +7,13 @@
 //! static with insertion-order FIFO caps; the 30-minute TTL sweeps are
 //! replicated by a background thread (the JS `setInterval`).
 //!
-//! Nondeterministic outputs (`crypto.randomUUID`, `Date.now`) cannot be
-//! diffed exactly — verification relies on the deterministic exports
-//! (`toNumericSessionId`, client/workspace session paths) plus shape checks.
+//! Nondeterministic outputs (`crypto.randomUUID`, `Date.now`) are reproducible
+//! under `record`/`diff`/`gate --pin-clock` via `src/port/pinned.rs`; in
+//! production they use the real clock and CSPRNG.
 
 #![forbid(unsafe_code)]
+
+mod pinned;
 
 use serde_json::{Map, Value};
 use sha2::{Digest, Sha256};
@@ -118,11 +120,11 @@ fn js_trim(s: &str) -> &str {
     s.trim_matches(is_js_trim)
 }
 
+/// `Date.now()`. Under `record`/`diff`/`gate --pin-clock` the pinned clock
+/// (`pinned.json` → `RUST_ANYTHING_NOW_MS`) is used; in production
+/// `pinned::now_ms()` falls back to the real system clock.
 fn now_ms() -> i64 {
-    std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_millis() as i64)
-        .unwrap_or(0)
+    pinned::now_ms() as i64
 }
 
 /// `v?.key` — nullish → None; primitives/arrays have no named JSON props here.
@@ -312,8 +314,26 @@ fn store_key(v: &Value) -> Option<String> {
 
 // ---------- ids ----------
 
+/// `crypto.randomUUID()` is a CSPRNG draw the pin-clock cannot reproduce
+/// (it only pins `Date.now`/`Math.random`). Under `record`/`diff`/`gate`
+/// (`RUST_ANYTHING_SEED`/`RUST_ANYTHING_NOW_MS` set) the bytes come from the
+/// pinned mulberry32 stream so recorded ids are reproducible; in production
+/// the real `rand` CSPRNG is used.
+fn pinned_entropy() -> bool {
+    std::env::var_os("RUST_ANYTHING_SEED").is_some()
+        || std::env::var_os("RUST_ANYTHING_NOW_MS").is_some()
+}
+
 fn uuid_v4() -> String {
-    let b: [u8; 16] = rand::random();
+    let b: [u8; 16] = if pinned_entropy() {
+        let mut b = [0u8; 16];
+        for chunk in b.as_chunks_mut::<4>().0 {
+            chunk.copy_from_slice(&pinned::next_u32().to_le_bytes());
+        }
+        b
+    } else {
+        rand::random()
+    };
     let b = [
         b[0],
         b[1],
@@ -550,12 +570,10 @@ fn accumulate_assistant_text(body: &Value) -> Vec<u16> {
                 for c in parts {
                     let text = opt_get(c, "text");
                     let output = opt_get(c, "output");
-                    let picked = if text.is_some_and(truthy) {
-                        text.unwrap()
-                    } else if output.is_some_and(truthy) {
-                        output.unwrap()
-                    } else {
-                        &empty_str
+                    let picked = match (text, output) {
+                        (Some(t), _) if truthy(t) => t,
+                        (_, Some(o)) if truthy(o) => o,
+                        _ => &empty_str,
                     };
                     units.extend(crate::utf16::units(&js_to_string(picked)));
                 }

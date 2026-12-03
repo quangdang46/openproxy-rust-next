@@ -1,0 +1,41 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "unit": "open-sse/executors/uc-web.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "executors-uc-web",
+  "exports": [
+    {
+      "name": "listUcImageModels",
+      "file": "open-sse/executors/uc-web.js",
+      "line": 109,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "listUcVideoModels",
+      "file": "open-sse/executors/uc-web.js",
+      "line": 113,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "UcWebExecutor",
+      "file": "open-sse/executors/uc-web.js",
+      "line": 319,
+      "reason": "class: extends another class, async or generator method `execute`, async or generator method `generateMedia`"
+    }
+  ]
+}

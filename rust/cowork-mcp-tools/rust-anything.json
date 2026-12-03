@@ -1,0 +1,31 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "unit": "src/app/api/cli-tools/cowork-mcp-tools/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "cowork-mcp-tools",
+  "exports": [],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "POST",
+      "file": "src/app/api/cli-tools/cowork-mcp-tools/route.js",
+      "line": 86,
+      "params": [
+        {
+          "name": "request",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "Next.js route handler: SSRF guard + probeMcp fetch handshake + NextResponse \u2014 IO-bound; next/server unresolvable outside Next bundler"
+    }
+  ]
+}

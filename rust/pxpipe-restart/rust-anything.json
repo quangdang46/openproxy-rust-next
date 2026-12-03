@@ -1,0 +1,25 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "unit": "src/app/api/pxpipe/restart/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "pxpipe-restart",
+  "exports": [],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "POST",
+      "file": "src/app/api/pxpipe/restart/route.js",
+      "line": 8,
+      "params": [],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "Next.js route handler: pxpipe module unload/load (dynamic import) + NextResponse \u2014 stays JS-side"
+    }
+  ],
+  "notes": "POST calls unloadPxpipe()+loadPxpipe() then returns getPxpipeStatus() \u2014 dynamic module IO only. record impossible: module imports next/server (ERR_MODULE_NOT_FOUND under plain Node)."
+}

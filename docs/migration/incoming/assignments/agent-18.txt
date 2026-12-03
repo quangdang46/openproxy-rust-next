@@ -1,0 +1,12 @@
+# Agent 18 — 10 units, ~1218 LOC
+
+src/app/api/v1/messages/count_tokens/  (wave 0, loc 75, readiness 97)
+gitbook/lib/  (wave 0, loc 34, readiness 99)
+open-sse/providers/  (wave 1, loc 319, readiness 63)
+src/lib/tunnel/shared/  (wave 2, loc 73, readiness 81)
+src/app/api/combos/[id]/  (wave 2, loc 58, readiness 89)
+src/app/api/oauth/kiro/social-authorize/  (wave 2, loc 32, readiness 94)
+src/app/api/cli-tools/deepseek-tui-settings/  (wave 3, loc 134, readiness 78)
+src/app/api/headroom/restart/  (wave 3, loc 32, readiness 91)
+src/app/api/auth/saml/metadata/  (wave 3, loc 23, readiness 97)
+src/app/api/v1beta/models/[...path]/  (wave 5, loc 438, readiness 66)

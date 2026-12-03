@@ -1,0 +1,11 @@
+# Agent 06 — 9 units, ~1341 LOC
+
+src/app/api/cli-tools/openclaw-settings/  (wave 0, loc 221, readiness 63)
+src/app/api/providers/  (wave 2, loc 171, readiness 93)
+src/app/api/oauth/xiaomi-mimo/auto-import/  (wave 2, loc 96, readiness 88)
+src/app/api/translator/console-logs/stream/  (wave 2, loc 71, readiness 95)
+src/app/api/keys/  (wave 2, loc 33, readiness 92)
+src/app/api/cli-tools/crush-settings/  (wave 3, loc 132, readiness 77)
+src/app/api/settings/database/  (wave 3, loc 43, readiness 91)
+src/app/api/headroom/stop/  (wave 3, loc 12, readiness 97)
+src/app/api/v1/models/  (wave 4, loc 562, readiness 55)

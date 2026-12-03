@@ -1,0 +1,419 @@
+{"fn":"parseChatGptWebFirstPartyModuleContract","args":[{"a":"b"}],"error":"source.match is not a function","error_type":"TypeError","post":true}
+{"fn":"parseChatGptWebFirstPartyModuleContract","args":[true],"error":"source.match is not a function","error_type":"TypeError","post":true}
+{"fn":"parseChatGptWebFirstPartyModuleContract","args":["x"],"error":"ChatGPT Web first-party module contract was not found","error_type":"Error","post":true}
+{"fn":"parseChatGptWebFirstPartyModuleContract","args":[0],"error":"source.match is not a function","error_type":"TypeError","post":true}
+{"fn":"parseChatGptWebFirstPartyModuleContract","args":[{}],"error":"source.match is not a function","error_type":"TypeError","post":true}
+{"fn":"parseChatGptWebFirstPartyModuleContract","args":[null],"error":"Cannot read properties of null (reading 'match')","error_type":"TypeError","post":true}
+{"fn":"parseChatGptWebFirstPartyModuleContract","args":[["a",1]],"error":"source.match is not a function","error_type":"TypeError","post":true}
+{"fn":"parseChatGptWebFirstPartyModuleContract","args":[{"a":{"b":"c"}}],"error":"source.match is not a function","error_type":"TypeError","post":true}
+{"fn":"parseChatGptWebFirstPartyModuleContract","args":[[]],"error":"source.match is not a function","error_type":"TypeError","post":true}
+{"fn":"parseChatGptWebFirstPartyModuleContract","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"source.match is not a function","error_type":"TypeError","post":true}
+{"fn":"parseChatGptWebFirstPartyModuleContract","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"source.match is not a function","error_type":"TypeError","post":true}
+{"fn":"parseChatGptWebFirstPartyModuleContract","args":[[3,1,2]],"error":"source.match is not a function","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":["x","x"],"ok":[],"post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[[],["a",1]],"ok":[],"post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[true,null],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":["x",["a",1]],"ok":[],"post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[{},"x"],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[["a",1],{"a":{"b":"c"}}],"error":"modulePreloadUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[true,{"a":{"b":"c"}}],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[{},0],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[null,{"a":{"b":"c"}}],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[["a",1],0],"error":"modulePreloadUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[["a",1],null],"error":"modulePreloadUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[{"a":"b"},0],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[null,{"a":"b"}],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[[],true],"error":"modulePreloadUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[{"a":"b"},{"a":"b"}],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":["x",true],"error":"modulePreloadUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[{"a":"b"},[]],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[null,[]],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[{},null],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[true,[]],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[{"a":{"b":"c"}},[]],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[{"a":"b"},null],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[true,["a",1]],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[["a",1],{}],"error":"modulePreloadUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[{"a":"b"},true],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[{},["a",1]],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[{"a":{"b":"c"}},{}],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[[],null],"error":"modulePreloadUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[{"a":{"b":"c"}},{"a":"b"}],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":["x",{}],"error":"modulePreloadUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[[],0],"error":"modulePreloadUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[["a",1],true],"error":"modulePreloadUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[0,"x"],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[true,"x"],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[["a",1],["a",1]],"ok":[],"post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":["x",{"a":"b"}],"error":"modulePreloadUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[true,0],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[{"a":{"b":"c"}},true],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[{"a":{"b":"c"}},null],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[{},[]],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[{},{"a":{"b":"c"}}],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[null,["a",1]],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[[],{"a":"b"}],"error":"modulePreloadUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[{},{"a":"b"}],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[[],{}],"error":"modulePreloadUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[0,["a",1]],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[0,{}],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[null,null],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[null,0],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[{"a":"b"},["a",1]],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[["a",1],{"a":"b"}],"error":"modulePreloadUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[{},true],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":["x",{"a":{"b":"c"}}],"error":"modulePreloadUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[true,true],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[0,{"a":{"b":"c"}}],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[null,{}],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[0,null],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[0,[]],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[{"a":"b"},{}],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[["a",1],"x"],"ok":[],"post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[{"a":{"b":"c"}},0],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[null,true],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[{},{}],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[["a",1],[]],"ok":[],"post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[{"a":{"b":"c"}},["a",1]],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[[],{"a":{"b":"c"}}],"error":"modulePreloadUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[true,{}],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":["x",[]],"ok":[],"post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[{"a":"b"},"x"],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":["x",0],"error":"modulePreloadUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[{"a":{"b":"c"}},"x"],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[null,"x"],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[0,true],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[true,{"a":"b"}],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[{"a":"b"},{"a":{"b":"c"}}],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[[],"x"],"ok":[],"post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":["x",null],"error":"modulePreloadUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[0,0],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[0,{"a":"b"}],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[[],[]],"ok":[],"post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":["x","X"],"ok":[],"post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},"x"],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},"x"],"error":"resourceUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":[[3,1,2],"x"],"ok":[],"post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":["x",{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"modulePreloadUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":["x",{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"modulePreloadUrls is not iterable","error_type":"TypeError","post":true}
+{"fn":"collectChatGptWebFirstPartyAssetCandidates","args":["x",[3,1,2]],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":["x",[]],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[[],[]],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[0,{}],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[null,null],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[0,[]],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[true,{}],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[{"a":"b"},{"a":"b"}],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[true,null],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[{"a":"b"},0],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[{},["a",1]],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[null,[]],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[{},true],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[{},"x"],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[0,["a",1]],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[{"a":"b"},true],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[[],["a",1]],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[[],0],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[true,{"a":"b"}],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[{"a":"b"},{}],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[null,"x"],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[{"a":{"b":"c"}},true],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":["x",{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":["x",true],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[{"a":{"b":"c"}},null],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[{"a":"b"},null],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[{"a":{"b":"c"}},["a",1]],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[{"a":{"b":"c"}},0],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[[],true],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[null,{}],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[["a",1],{}],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[0,true],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[{"a":"b"},["a",1]],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[["a",1],true],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[{"a":"b"},"x"],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[{},null],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[null,["a",1]],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[0,0],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":["x",["a",1]],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[[],null],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[["a",1],{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[{"a":{"b":"c"}},"x"],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[0,"x"],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[["a",1],"x"],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[true,0],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[[],{}],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[true,true],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[{"a":{"b":"c"}},[]],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[["a",1],[]],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[{"a":{"b":"c"}},{}],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[["a",1],["a",1]],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[{},0],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[null,{"a":"b"}],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[0,{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[["a",1],{"a":"b"}],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[true,{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[true,"x"],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":["x",{"a":"b"}],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[null,true],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":["x","x"],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":["x",null],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[null,0],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[{"a":"b"},[]],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[0,null],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[[],{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[{},[]],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":["x",0],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[true,["a",1]],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[[],{"a":"b"}],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[{},{}],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[["a",1],null],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[["a",1],0],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[true,[]],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[0,{"a":"b"}],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[[],"x"],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":["x",{}],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[null,{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[{},{"a":"b"}],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[{},{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":["x","X"],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},[]],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},[]],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":[[3,1,2],[]],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":["x",{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":["x",{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":[],"post":true}
+{"fn":"extractChatGptWebFirstPartyAssetReferences","args":["x",[3,1,2]],"ok":[],"post":true}
+{"fn":"describeBridgeLoadFailure","args":[0],"error":"signals.find is not a function","error_type":"TypeError","post":true}
+{"fn":"describeBridgeLoadFailure","args":[null],"error":"Cannot read properties of null (reading 'length')","error_type":"TypeError","post":true}
+{"fn":"describeBridgeLoadFailure","args":["x"],"error":"signals.find is not a function","error_type":"TypeError","post":true}
+{"fn":"describeBridgeLoadFailure","args":[{"a":"b"}],"error":"signals.find is not a function","error_type":"TypeError","post":true}
+{"fn":"describeBridgeLoadFailure","args":[true],"error":"signals.find is not a function","error_type":"TypeError","post":true}
+{"fn":"describeBridgeLoadFailure","args":[[]],"ok":"ChatGPT Web first-party bridge module failed to load (no CSP violation, failed request or page error was captured)","post":true}
+{"fn":"describeBridgeLoadFailure","args":[{}],"error":"signals.find is not a function","error_type":"TypeError","post":true}
+{"fn":"describeBridgeLoadFailure","args":[["a",1]],"ok":"ChatGPT Web first-party bridge module failed to load: undefined: undefined","post":true}
+{"fn":"describeBridgeLoadFailure","args":[{"a":{"b":"c"}}],"error":"signals.find is not a function","error_type":"TypeError","post":true}
+{"fn":"describeBridgeLoadFailure","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"signals.find is not a function","error_type":"TypeError","post":true}
+{"fn":"describeBridgeLoadFailure","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"signals.find is not a function","error_type":"TypeError","post":true}
+{"fn":"describeBridgeLoadFailure","args":[[3,1,2]],"ok":"ChatGPT Web first-party bridge module failed to load: undefined: undefined","post":true}
+{"fn":"directModel","args":[{}],"ok":{"model":"gpt-5-5","reason":false},"post":true}
+{"fn":"directModel","args":[["a",1]],"ok":{"model":"gpt-5-5","reason":false},"post":true}
+{"fn":"directModel","args":[0],"ok":{"model":"gpt-5-5","reason":false},"post":true}
+{"fn":"directModel","args":[true],"ok":{"model":"gpt-5-5","reason":false},"post":true}
+{"fn":"directModel","args":[[]],"ok":{"model":"gpt-5-5","reason":false},"post":true}
+{"fn":"directModel","args":["x"],"ok":{"model":"gpt-5-5","reason":false},"post":true}
+{"fn":"directModel","args":[{"a":{"b":"c"}}],"ok":{"model":"gpt-5-5","reason":false},"post":true}
+{"fn":"directModel","args":[null],"error":"Cannot read properties of null (reading 'kind')","error_type":"TypeError","post":true}
+{"fn":"directModel","args":[{"a":"b"}],"ok":{"model":"gpt-5-5","reason":false},"post":true}
+{"fn":"directModel","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"model":"gpt-5-5","reason":false},"post":true}
+{"fn":"directModel","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"model":"gpt-5-5","reason":false},"post":true}
+{"fn":"directModel","args":[[3,1,2]],"ok":{"model":"gpt-5-5","reason":false},"post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,{},{"a":{"b":"c"}}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,{"a":{"b":"c"}},["a",1]],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":"b"},{"a":{"b":"c"}}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,[],0],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[[],true,0],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[[],"x",true],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":["x",null,{"a":"b"}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":"b"},{"a":"b"},{}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":"b"},0,{"a":"b"}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[["a",1],[],{"a":{"b":"c"}}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":{"b":"c"}},"x",["a",1]],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":["x",[],{"$undefined":true}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[0,{},null],"error":"Cannot read properties of null (reading 'requestId')","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[true,true,[]],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":"b"},[],"x"],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[true,true,"x"],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[["a",1],0,{}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[0,null,0],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":"b"},"x",[]],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[0,{"a":{"b":"c"}},"x"],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[["a",1],"x",{"$undefined":true}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":{"b":"c"}},"x",{"a":"b"}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":["x",0,{"a":"b"}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[true,"x",["a",1]],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[true,null,{"a":"b"}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[[],{},null],"error":"Cannot read properties of null (reading 'requestId')","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[["a",1],{},{"$undefined":true}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":["x",null,null],"error":"Cannot read properties of null (reading 'requestId')","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{},{"a":"b"}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,{"a":"b"},0],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":["x",{"a":{"b":"c"}},{}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[0,["a",1],true],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":{"b":"c"}},true,{}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":["x",{"a":"b"},0],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{},[],{"$undefined":true}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[[],true,[]],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{},null,null],"error":"Cannot read properties of null (reading 'requestId')","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{},"x",{"$undefined":true}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":"b"},[],null],"error":"Cannot read properties of null (reading 'requestId')","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":["x",null,{}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,null],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[0,{"a":"b"},0],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[["a",1],true,{}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[0,["a",1],"x"],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[[],{},{"a":"b"}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[true,{"a":"b"},{}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":"b"},{"a":{"b":"c"}},{"$undefined":true}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,["a",1],[]],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{},{"a":{"b":"c"}},["a",1]],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[true,"x",null],"error":"Cannot read properties of null (reading 'requestId')","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":{"b":"c"}},["a",1],0],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[true,[]],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":["x",{"a":{"b":"c"}},{"$undefined":true}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{},{"a":{"b":"c"}},true],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[[],0,"x"],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":["x",0,{}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":["x",["a",1],["a",1]],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":["x",{"a":{"b":"c"}},null],"error":"Cannot read properties of null (reading 'requestId')","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[0,[],0],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":{"b":"c"}},{"a":"b"},true],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[0,null,{}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[["a",1],["a",1],{"$undefined":true}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":["x","x",["a",1]],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":{"b":"c"}},null,true],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[["a",1],0,true],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,{},0],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[true,[],true],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":["x",[],0],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":{"b":"c"}},{"a":"b"},{"$undefined":true}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":{"b":"c"}},[],{"a":"b"}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":{"b":"c"}},null,{}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[true,{"a":"b"},{"a":"b"}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,[],true],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,[],{"$undefined":true}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[true,[],null],"error":"Cannot read properties of null (reading 'requestId')","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,{},[]],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[0,0,[]],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[0,{"a":"b"},"x"],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{},{"a":{"b":"c"}},{"a":"b"}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":["x",true],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[[],[],"x"],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[["a",1],{},{"a":"b"}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":["x",null,{"$undefined":true}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{},{},[]],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[0,{"a":"b"},true],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[true,{"a":{"b":"c"}},null],"error":"Cannot read properties of null (reading 'requestId')","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{},{"a":"b"},["a",1]],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":"b"},["a",1],true],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,{"a":{"b":"c"}},0],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":{"b":"c"}},null,null],"error":"Cannot read properties of null (reading 'requestId')","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[["a",1],{"a":{"b":"c"}},0],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,0,{"$undefined":true}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":"b"},{}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[true,{"a":{"b":"c"}},{}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":["X",[],"x"],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,["a",1],{"a":"b"}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[true,"x",{}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[true,{"a":"b"},{"a":{"b":"c"}}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[true,true,["a",1]],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,{},{"$undefined":true}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[["a",1],null,0],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":["x",[],"x"],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[[],{"a":"b"},{"a":{"b":"c"}}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[0,[]],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{},{},null],"error":"Cannot read properties of null (reading 'requestId')","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":{"b":"c"}},["a",1],{"$undefined":true}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,[],{"a":{"b":"c"}}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":"b"},"x",{}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[[],{"a":"b"}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,{"a":"b"},["a",1]],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":["x","x",null],"error":"Cannot read properties of null (reading 'requestId')","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{},"x",{"a":"b"}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":["x",0,"x"],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[true,["a",1],{}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":{"b":"c"}},{},[]],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[[],[],{}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":"b"},["a",1],"x"],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":["x",null,"x"],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[[],[],{"a":"b"}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,{}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":"b"},null,"x"],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[true,null,[]],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":["x",[],{"a":"b"}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":"b"},0,["a",1]],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,0],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{},true,{"$undefined":true}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":{"b":"c"}},["a",1],{"a":"b"}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":["x",["a",1],"x"],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[[],{"a":"b"},[]],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,{"a":"b"},true],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,"x",true],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{},null,{"a":{"b":"c"}}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{},[],"x"],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[["a",1],0,{"a":{"b":"c"}}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":{"b":"c"}},null],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[true,true,null],"error":"Cannot read properties of null (reading 'requestId')","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":"b"},[],["a",1]],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":"b"},{},0],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,{},["a",1]],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{},0,null],"error":"Cannot read properties of null (reading 'requestId')","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[[],{"a":{"b":"c"}},"x"],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[0,0,"x"],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":"b"},true,{"a":"b"}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[[],true,{}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,[],{}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[0,true,0],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":{"b":"c"}},0,{"a":{"b":"c"}}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":"b"},null,{"$undefined":true}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{},"x",{}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[["a",1],[]],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[["a",1],"x",{"a":{"b":"c"}}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{},0,true],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{},{"a":{"b":"c"}}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[["a",1],[],0],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{},{"a":{"b":"c"}},"x"],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,{},{}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[["a",1],null,{"a":{"b":"c"}}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[true,["a",1],{"a":"b"}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[true,0,[]],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,null,null],"error":"Cannot read properties of null (reading 'requestId')","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{},true,{"a":"b"}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[["a",1],{},0],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,{},true],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[true,{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[[],{"a":"b"},["a",1]],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[[],{},"x"],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":["x",true,"x"],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{},["a",1],["a",1]],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[["a",1],null,true],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,0,["a",1]],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{},{},{"a":"b"}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[["a",1],true,true],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[["a",1],"x",true],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[0,{}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[["a",1],true,null],"error":"Cannot read properties of null (reading 'requestId')","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":["x","x",{}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":["x",{"a":"b"},null],"error":"Cannot read properties of null (reading 'requestId')","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[0,[],{"a":{"b":"c"}}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[["a",1],{},{"a":{"b":"c"}}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[[],{"a":{"b":"c"}},{"$undefined":true}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[[],null,{}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[0,"x",{"$undefined":true}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":["x",["a",1],{"a":"b"}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[true,{"a":"b"},null],"error":"Cannot read properties of null (reading 'requestId')","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":"b"},0,"x"],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[0,["a",1],0],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":{"b":"c"}},{"a":"b"},{}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":{"b":"c"}},[]],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{},["a",1],{"a":"b"}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{},{},["a",1]],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,{},null],"error":"Cannot read properties of null (reading 'requestId')","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":{"b":"c"}},0],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[["a",1],["a",1],["a",1]],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[["a",1],{"a":{"b":"c"}},[]],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{},0,{"a":"b"}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"a":"b"},"x",{"$undefined":true}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[0,{"a":"b"},[]],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,"x",[]],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":["x",[],true],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[0,0,["a",1]],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{},{"a":{"b":"c"}}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{},{"a":{"b":"c"}}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[[3,1,2],{},{"a":{"b":"c"}}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[{},{},{"a":{"b":"c"}}],"error":"page.evaluate is not a function","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":{"b":"c"}}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":{"b":"c"}}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}
+{"fn":"executeChatGptWebFirstPartyTurn","args":[null,[3,1,2],{"a":{"b":"c"}}],"error":"Invalid value used as weak map key","error_type":"TypeError","post":true}

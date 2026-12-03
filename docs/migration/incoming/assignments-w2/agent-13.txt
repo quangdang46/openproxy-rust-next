@@ -1,0 +1,5 @@
+# Wave-2 Agent 13 — 3 units, ~3300 LOC
+
+src/mitm/  (wave 2, loc 1452, readiness 0, status caution)
+cli/src/cli/commands/  (wave 0, loc 1163, readiness 5, status caution)
+src/shared/services/  (wave 5, loc 685, readiness 15, status caution)

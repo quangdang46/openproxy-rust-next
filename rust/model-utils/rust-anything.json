@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
   "unit": "open-sse/services/model.js",
   "language": "ts",
   "kind": "napi",
@@ -11,7 +11,12 @@
       "file": "open-sse/services/model.js",
       "line": 27,
       "params": [
-        { "name": "aliasOrId", "ts_type": "unknown", "optional": false, "rest": false }
+        {
+          "name": "aliasOrId",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
       ],
       "returns": "unknown",
       "is_async": false,
@@ -24,7 +29,12 @@
       "file": "open-sse/services/model.js",
       "line": 34,
       "params": [
-        { "name": "modelStr", "ts_type": "unknown", "optional": false, "rest": false }
+        {
+          "name": "modelStr",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
       ],
       "returns": "unknown",
       "is_async": false,
@@ -37,8 +47,18 @@
       "file": "open-sse/services/model.js",
       "line": 61,
       "params": [
-        { "name": "alias", "ts_type": "unknown", "optional": false, "rest": false },
-        { "name": "aliases", "ts_type": "unknown", "optional": false, "rest": false }
+        {
+          "name": "alias",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "aliases",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
       ],
       "returns": "unknown",
       "is_async": false,
@@ -51,8 +71,18 @@
       "file": "open-sse/services/model.js",
       "line": 94,
       "params": [
-        { "name": "modelStr", "ts_type": "unknown", "optional": false, "rest": false },
-        { "name": "aliasesOrGetter", "ts_type": "unknown", "optional": false, "rest": false }
+        {
+          "name": "modelStr",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "aliasesOrGetter",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
       ],
       "returns": "unknown",
       "is_async": true,
@@ -67,7 +97,7 @@
       "name": "getModelInfoCore",
       "file": "open-sse/services/model.js",
       "line": 94,
-      "reason": "async aliases getter — adapter keeps the JS orchestration and calls the ported primitives"
+      "reason": "async aliases getter \u2014 adapter keeps the JS orchestration and calls the ported primitives"
     }
   ]
 }

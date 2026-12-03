@@ -1,0 +1,50 @@
+{
+ "schema": "rust-anything/bridge@1",
+ "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+ "unit": "open-sse/executors/index.js",
+ "language": "ts",
+ "kind": "napi",
+ "crate_name": "executors-index",
+ "exports": [
+  {
+   "name": "hasSpecializedExecutor",
+   "file": "open-sse/executors/index.js",
+   "line": 100,
+   "params": [
+    {
+     "name": "provider",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false
+  }
+ ],
+ "classes": [],
+ "js_only": [
+  {
+   "name": "getExecutor",
+   "file": "open-sse/executors/index.js",
+   "line": 94,
+   "params": [
+    {
+     "name": "provider",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "returns executor class instances and mutates defaultCache Map \u2014 object identity/module state cannot cross bridge; the executors map itself stays JS-side"
+  }
+ ]
+}

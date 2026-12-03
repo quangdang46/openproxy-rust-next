@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
   "unit": "open-sse/executors/deepseek-web/stream-format.js",
   "language": "ts",
   "kind": "napi",
@@ -11,7 +11,14 @@
       "name": "isThinkingModel",
       "file": "open-sse/executors/deepseek-web/stream-format.js",
       "line": 3,
-      "params": [{ "name": "model", "ts_type": "any", "optional": false, "rest": false }],
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        }
+      ],
       "returns": "boolean",
       "is_async": false,
       "is_generator": false,
@@ -22,7 +29,14 @@
       "name": "isSearchModel",
       "file": "open-sse/executors/deepseek-web/stream-format.js",
       "line": 8,
-      "params": [{ "name": "model", "ts_type": "any", "optional": false, "rest": false }],
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        }
+      ],
       "returns": "boolean",
       "is_async": false,
       "is_generator": false,
@@ -33,7 +47,14 @@
       "name": "cleanDeepSeekToken",
       "file": "open-sse/executors/deepseek-web/stream-format.js",
       "line": 13,
-      "params": [{ "name": "text", "ts_type": "any", "optional": false, "rest": false }],
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        }
+      ],
       "returns": "string",
       "is_async": false,
       "is_generator": false,
@@ -45,8 +66,18 @@
       "file": "open-sse/executors/deepseek-web/stream-format.js",
       "line": 17,
       "params": [
-        { "name": "raw", "ts_type": "any", "optional": false, "rest": false },
-        { "name": "model", "ts_type": "any", "optional": false, "rest": false }
+        {
+          "name": "raw",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "model",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        }
       ],
       "returns": "string",
       "is_async": false,
@@ -59,8 +90,18 @@
       "file": "open-sse/executors/deepseek-web/stream-format.js",
       "line": 26,
       "params": [
-        { "name": "searchResults", "ts_type": "any", "optional": false, "rest": false },
-        { "name": "model", "ts_type": "any", "optional": false, "rest": false }
+        {
+          "name": "searchResults",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "model",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        }
       ],
       "returns": "string",
       "is_async": false,

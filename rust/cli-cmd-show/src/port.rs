@@ -1,0 +1,19 @@
+//! The Rust port of `cli/src/cli/commands/show.js`.
+//!
+//! Replace each `unimplemented!` with the port of the source function. Return `Err` where
+//! the source throws or raises: the caller gets an error there too. After changing a
+//! signature, run `rust-anything refresh` to regenerate the bindings. `rust-anything diff` checks
+//! behavior against what the source recorded.
+
+#![forbid(unsafe_code)]
+
+/// Port of `run` (`cli/src/cli/commands/show.js:85`).
+///
+/// The original prints: write what it prints to `stdout`, which the caller then prints. `record` keeps the arguments after each call and the output; `diff` compares both.
+pub async fn run(
+    argv: serde_json::Value,
+    stdout: &mut String,
+) -> Result<serde_json::Value, String> {
+    let _ = (&argv, &stdout);
+    unimplemented!("port `run` from cli/src/cli/commands/show.js")
+}

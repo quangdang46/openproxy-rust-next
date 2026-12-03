@@ -1,5 +1,39 @@
 {
   "unit": "src/lib/db/helpers/",
-  "files": 4,
-  "fingerprint": "c8306b3e97cad759"
+  "files": 1486,
+  "fingerprint": "3a39c64e459cdb3e",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 127,
+  "cases_hash": "6787ee6374600af5",
+  "coverage": {
+    "lines": 305,
+    "reached": 217,
+    "files": [
+      {
+        "file": "src/lib/db/helpers/jsonCol.js",
+        "lines": 10,
+        "reached": 10,
+        "missed": ""
+      },
+      {
+        "file": "src/lib/db/helpers/nullBytes.js",
+        "lines": 30,
+        "reached": 30,
+        "missed": ""
+      },
+      {
+        "file": "/Users/tranquangdang21/Projects/openproxy-rust-next/rust/db-helpers/index.cjs",
+        "lines": 265,
+        "reached": 177,
+        "missed": "9-20, 24-35, 38-40, 42-46, 65, 71-78, 93-95, 97-101, 108-112, 126, 145, 167, 169, 196-199, 220-223, 244-247, 255-261, 264-274"
+      }
+    ]
+  },
+  "generated": 127,
+  "dropped": 0,
+  "inapplicable": 0
 }

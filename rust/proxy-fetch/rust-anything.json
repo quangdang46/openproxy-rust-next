@@ -1,0 +1,81 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "unit": "open-sse/utils/proxyFetch.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "proxy-fetch",
+  "exports": [
+    {
+      "name": "isStaleSocketError",
+      "file": "open-sse/utils/proxyFetch.js",
+      "line": 29,
+      "params": [
+        {
+          "name": "error",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "resetDirectDispatchersForTests",
+      "file": "open-sse/utils/proxyFetch.js",
+      "line": 24,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "proxyAwareFetch",
+      "file": "open-sse/utils/proxyFetch.js",
+      "line": 476,
+      "reason": "prints (`console.warn`): the recording only compares return values, not output"
+    },
+    {
+      "name": "getDirectDispatcher",
+      "file": "open-sse/utils/proxyFetch.js",
+      "line": 327,
+      "params": [
+        {
+          "name": "insecure",
+          "ts_type": "boolean",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "constructs/caches undici Agents keyed by proxy+TLS config \u2014 dispatcher objects and module-level Maps cannot cross the bridge; stays JS"
+    },
+    {
+      "name": "getFreshRetryDispatcher",
+      "file": "open-sse/utils/proxyFetch.js",
+      "line": 337,
+      "params": [
+        {
+          "name": "insecure",
+          "ts_type": "boolean",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "constructs/caches undici Agents keyed by proxy+TLS config \u2014 dispatcher objects and module-level Maps cannot cross the bridge; stays JS"
+    }
+  ]
+}

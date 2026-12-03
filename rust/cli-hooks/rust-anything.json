@@ -1,0 +1,73 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router/cli",
+  "unit": "hooks/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "cli-hooks",
+  "exports": [
+    {
+      "name": "summarizeNpmError",
+      "file": "hooks/sqliteRuntime.js",
+      "line": 85,
+      "params": [
+        {
+          "name": "stderr",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "ensureSqliteRuntime",
+      "file": "hooks/sqliteRuntime.js",
+      "line": 139,
+      "reason": "fs + child_process npm spawn + console output — IO-bound, stays JS"
+    },
+    {
+      "name": "buildEnvWithRuntime",
+      "file": "hooks/sqliteRuntime.js",
+      "line": 166,
+      "reason": "reads the environment (`process.env`): the recording would hold this machine's value"
+    },
+    {
+      "name": "getRuntimeDir",
+      "file": "hooks/sqliteRuntime.js",
+      "line": 25,
+      "reason": "reads process.env/os.homedir — machine-dependent path"
+    },
+    {
+      "name": "getRuntimeNodeModules",
+      "file": "hooks/sqliteRuntime.js",
+      "line": 29,
+      "reason": "reads process.env/os.homedir — machine-dependent path"
+    },
+    {
+      "name": "runNpmInstall",
+      "file": "hooks/sqliteRuntime.js",
+      "line": 98,
+      "reason": "child_process spawnSync npm install — IO-bound, stays JS"
+    },
+    {
+      "name": "ensureTrayRuntime",
+      "file": "hooks/trayRuntime.js",
+      "line": 228,
+      "reason": "fs + curl download + npm spawn + console output — IO-bound, stays JS"
+    },
+    {
+      "name": "ensureArm64TrayBin",
+      "file": "hooks/trayRuntime.js",
+      "line": 177,
+      "reason": "prints (`console.warn`): the recording only compares return values, not output"
+    }
+  ]
+}

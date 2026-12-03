@@ -1,5 +1,33 @@
 {
   "unit": "src/lib/modelCatalog/",
-  "files": 1,
-  "fingerprint": "05ff74920036835b"
+  "files": 3,
+  "fingerprint": "0e7c9650db6b137e",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 88,
+  "cases_hash": "17f9ce323f0630fa",
+  "coverage": {
+    "lines": 388,
+    "reached": 202,
+    "files": [
+      {
+        "file": "src/lib/modelCatalog/sync.js",
+        "lines": 171,
+        "reached": 57,
+        "missed": "46-47, 49-53, 57-72, 86-91, 93-105, 109-116, 118-130, 132-133, 135-146, 148-161, 165-175, 179-181, 183-191"
+      },
+      {
+        "file": "/Users/tranquangdang21/Projects/openproxy-rust-next/rust/model-catalog/index.cjs",
+        "lines": 217,
+        "reached": 145,
+        "missed": "9-20, 24-35, 38-40, 42-46, 63, 69-76, 95-99, 106-110, 124, 143, 165-171, 194, 214-224"
+      }
+    ]
+  },
+  "generated": 88,
+  "dropped": 0,
+  "inapplicable": 0
 }

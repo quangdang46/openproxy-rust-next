@@ -440,6 +440,7 @@ fn as_dinput(v: &Value) -> Result<DInput, String> {
         return Ok(DInput::Units(units));
     }
     match v {
+        // INFALLIBLE: string_units returns Some for every Value::String.
         Value::String(_) => unreachable!("string_units covers plain strings"),
         Value::Array(items) => Ok(DInput::Ints(items.iter().map(js_to_int32).collect())),
         // Numbers, booleans, $num, $map/$set/$date/$bigint, plain objects:
@@ -542,7 +543,10 @@ pub fn merge_cursor_model_flags(models: Value, payload: Value) -> Result<Value, 
             flags_by_id.push((id.clone(), m.clone()));
         }
     }
-    let items = models.as_array().unwrap();
+    // Guarded above: non-array `models` already returned.
+    let Value::Array(items) = &models else {
+        return Ok(models);
+    };
     let mut out = Vec::with_capacity(items.len());
     for model in items {
         // `flagsById.get(model.id)` — `model.id` throws on null/undefined.

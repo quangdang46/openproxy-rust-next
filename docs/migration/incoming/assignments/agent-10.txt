@@ -1,0 +1,9 @@
+# Agent 10 — 7 units, ~870 LOC
+
+src/app/api/cli-tools/codex-settings/  (wave 0, loc 170, readiness 67)
+src/models/  (wave 1, loc 37, readiness 94)
+src/lib/headroom/  (wave 2, loc 360, readiness 51)
+src/app/api/media-providers/tts/voices/  (wave 2, loc 12, readiness 100)
+src/app/api/cli-tools/pi-settings/  (wave 3, loc 180, readiness 76)
+src/app/api/settings/proxy-test/  (wave 3, loc 20, readiness 95)
+src/app/api/cli-tools/cowork-mcp-tools/  (wave 4, loc 91, readiness 89)

@@ -1,0 +1,453 @@
+{
+ "schema": "rust-anything/bridge@1",
+ "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+ "unit": "open-sse/providers/",
+ "language": "ts",
+ "kind": "napi",
+ "crate_name": "provider-registry",
+ "exports": [
+  {
+   "name": "resolveProvider",
+   "file": "open-sse/providers/schema.js",
+   "line": 73,
+   "params": [
+    {
+     "name": "entry",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false
+  },
+  {
+   "name": "wantsThinkingSummaries",
+   "file": "open-sse/providers/shared.js",
+   "line": 74,
+   "params": [
+    {
+     "name": "body",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false
+  },
+  {
+   "name": "selectAnthropicBeta",
+   "file": "open-sse/providers/shared.js",
+   "line": 78,
+   "params": [
+    {
+     "name": "model",
+     "ts_type": "string",
+     "optional": true,
+     "rest": false
+    },
+    {
+     "name": "body",
+     "ts_type": "unknown",
+     "optional": true,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false
+  }
+ ],
+ "classes": [],
+ "js_only": [
+  {
+   "name": "setCatalogSource",
+   "file": "open-sse/providers/capabilities.js",
+   "line": 98,
+   "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+  },
+  {
+   "name": "invalidateCatalog",
+   "file": "open-sse/providers/catalogOverride.js",
+   "line": 73,
+   "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+  },
+  {
+   "name": "installCatalogSource",
+   "file": "open-sse/providers/catalogOverride.js",
+   "line": 79,
+   "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+  },
+  {
+   "name": "capabilitiesFromServiceKind",
+   "file": "open-sse/providers/capabilities.js",
+   "line": 22,
+   "params": [
+    {
+     "name": "kind",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "already RUST_PASS in rust/provider-capabilities"
+  },
+  {
+   "name": "getCapabilitiesForModel",
+   "file": "open-sse/providers/capabilities.js",
+   "line": 26,
+   "params": [
+    {
+     "name": "provider",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    },
+    {
+     "name": "model",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "already RUST_PASS in rust/provider-capabilities"
+  },
+  {
+   "name": "isGemini4Model",
+   "file": "open-sse/providers/capabilities.js",
+   "line": 30,
+   "params": [
+    {
+     "name": "model",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "already RUST_PASS in rust/provider-capabilities"
+  },
+  {
+   "name": "aggregateComboCapabilities",
+   "file": "open-sse/providers/capabilities.js",
+   "line": 48,
+   "params": [
+    {
+     "name": "comboModels",
+     "ts_type": "string[]",
+     "optional": false,
+     "rest": false
+    },
+    {
+     "name": "comboLookup",
+     "ts_type": "object|null",
+     "optional": true,
+     "rest": false
+    },
+    {
+     "name": "resolveCaps",
+     "ts_type": "function|null",
+     "optional": true,
+     "rest": false
+    },
+    {
+     "name": "_depth",
+     "ts_type": "number",
+     "optional": true,
+     "rest": false
+    }
+   ],
+   "returns": "object|null",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "already RUST_PASS in rust/provider-capabilities (js_only there: callback param cannot cross N-API)"
+  },
+  {
+   "name": "getCatalogModalities",
+   "file": "open-sse/providers/catalogOverride.js",
+   "line": 59,
+   "params": [
+    {
+     "name": "provider",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    },
+    {
+     "name": "model",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "fs-backed catalog cache (statSync/readFileSync on DATA_DIR/model-catalog.json) \u2014 IO stays JS"
+  },
+  {
+   "name": "getCatalogLimits",
+   "file": "open-sse/providers/catalogOverride.js",
+   "line": 66,
+   "params": [
+    {
+     "name": "provider",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    },
+    {
+     "name": "model",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "fs-backed catalog cache \u2014 IO stays JS"
+  },
+  {
+   "name": "isFreeModel",
+   "file": "open-sse/providers/pricing.js",
+   "line": 27,
+   "params": [
+    {
+     "name": "model",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "already RUST_PASS in rust/provider-pricing"
+  },
+  {
+   "name": "matchPattern",
+   "file": "open-sse/providers/pricing.js",
+   "line": 35,
+   "params": [
+    {
+     "name": "pattern",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    },
+    {
+     "name": "model",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "already RUST_PASS in rust/provider-pricing"
+  },
+  {
+   "name": "getPricingForModel",
+   "file": "open-sse/providers/pricing.js",
+   "line": 46,
+   "params": [
+    {
+     "name": "provider",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    },
+    {
+     "name": "model",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "already RUST_PASS in rust/provider-pricing"
+  },
+  {
+   "name": "getDefaultPricing",
+   "file": "open-sse/providers/pricing.js",
+   "line": 54,
+   "params": [],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "already RUST_PASS in rust/provider-pricing"
+  },
+  {
+   "name": "formatCost",
+   "file": "open-sse/providers/pricing.js",
+   "line": 59,
+   "params": [
+    {
+     "name": "cost",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "already RUST_PASS in rust/provider-pricing"
+  },
+  {
+   "name": "calculateCostFromTokens",
+   "file": "open-sse/providers/pricing.js",
+   "line": 64,
+   "params": [
+    {
+     "name": "tokens",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    },
+    {
+     "name": "pricing",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "already RUST_PASS in rust/provider-pricing"
+  },
+  {
+   "name": "mapStainlessOs",
+   "file": "open-sse/providers/shared.js",
+   "line": 5,
+   "params": [],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "reads os.platform() \u2014 process env stays JS"
+  },
+  {
+   "name": "mapStainlessArch",
+   "file": "open-sse/providers/shared.js",
+   "line": 15,
+   "params": [],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "reads os.arch() \u2014 process env stays JS"
+  },
+  {
+   "name": "getThinkingLevels",
+   "file": "open-sse/providers/thinkingLevels.js",
+   "line": 15,
+   "params": [
+    {
+     "name": "provider",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    },
+    {
+     "name": "model",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "already RUST_PASS in rust/thinking-levels"
+  },
+  {
+   "name": "looksLikeVisionModel",
+   "file": "open-sse/providers/visionPatterns.js",
+   "line": 13,
+   "params": [
+    {
+     "name": "modelId",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "already delegates to rust/provider-capabilities .node \u2014 no Rust work left"
+  },
+  {
+   "name": "mergeAnthropicBeta",
+   "file": "open-sse/providers/shared.js",
+   "line": 84,
+   "params": [
+    {
+     "name": "values",
+     "ts_type": "unknown",
+     "optional": true,
+     "rest": true
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "variadic `...values` rest param cannot cross the N-API boundary: the generated binding collapses the JS argument list (multi-arg calls fail deserialization); stays JS"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{"fn":"resolveTools","args":[0],"error":"list is not iterable","error_type":"TypeError","post":true}
+{"fn":"resolveTools","args":[[]],"ok":[],"post":true}
+{"fn":"resolveTools","args":[["a",1]],"error":"Unknown tool \"a\". Supported: claude, codex, opencode, droid, crush, kilo, cline, pi, omp, all","error_type":"Error","post":true}
+{"fn":"resolveTools","args":[{"a":{"b":"c"}}],"error":"list is not iterable","error_type":"TypeError","post":true}
+{"fn":"resolveTools","args":[null],"error":"list is not iterable","error_type":"TypeError","post":true}
+{"fn":"resolveTools","args":[{}],"error":"list is not iterable","error_type":"TypeError","post":true}
+{"fn":"resolveTools","args":["x"],"error":"Unknown tool \"x\". Supported: claude, codex, opencode, droid, crush, kilo, cline, pi, omp, all","error_type":"Error","post":true}
+{"fn":"resolveTools","args":[true],"error":"list is not iterable","error_type":"TypeError","post":true}
+{"fn":"resolveTools","args":[{"a":"b"}],"error":"list is not iterable","error_type":"TypeError","post":true}
+{"fn":"resolveTools","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"list is not iterable","error_type":"TypeError","post":true}
+{"fn":"resolveTools","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"list is not iterable","error_type":"TypeError","post":true}
+{"fn":"resolveTools","args":[[3,1,2]],"error":"Unknown tool \"3\". Supported: claude, codex, opencode, droid, crush, kilo, cline, pi, omp, all","error_type":"Error","post":true}

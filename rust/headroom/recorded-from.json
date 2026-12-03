@@ -1,0 +1,27 @@
+{
+  "unit": "src/lib/headroom/",
+  "files": 2,
+  "fingerprint": "ac6fc3ec25af360e",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 38,
+  "cases_hash": "6ca739edf258d26b",
+  "coverage": {
+    "lines": 178,
+    "reached": 65,
+    "files": [
+      {
+        "file": "src/lib/headroom/detect.js",
+        "lines": 178,
+        "reached": 65,
+        "missed": "24-30, 53-64, 75-89, 92-121, 125-133, 146-162, 170-192"
+      }
+    ]
+  },
+  "generated": 38,
+  "dropped": 0,
+  "inapplicable": 0
+}

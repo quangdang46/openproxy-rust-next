@@ -1,5 +1,51 @@
 {
   "unit": "open-sse/providers/models/",
-  "files": 3,
-  "fingerprint": "94d0f3088ebb0885"
+  "files": 6,
+  "fingerprint": "f7431dc7319273c5",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 156,
+  "cases_hash": "6c7c39993ecc4ea1",
+  "coverage": {
+    "lines": 657,
+    "reached": 530,
+    "files": [
+      {
+        "file": "open-sse/providers/models/helpers.js",
+        "lines": 43,
+        "reached": 43,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/providers/models/namePatterns.js",
+        "lines": 29,
+        "reached": 22,
+        "missed": "10-16"
+      },
+      {
+        "file": "open-sse/providers/models/schema.js",
+        "lines": 50,
+        "reached": 50,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/translator/formats.js",
+        "lines": 31,
+        "reached": 21,
+        "missed": "23-24, 26-27, 29-32, 34-35"
+      },
+      {
+        "file": "/Users/tranquangdang21/Projects/openproxy-rust-next/rust/provider-models/index.cjs",
+        "lines": 504,
+        "reached": 394,
+        "missed": "9-20, 24-35, 38-40, 42-46, 75, 81-88, 107-111, 118-122, 136, 155, 205, 229-232, 253-256, 277-280, 301-304, 325-328, 349-352, 373, 397-400, 421-424, 445-448, 469-472, 493-496, 513-523"
+      }
+    ]
+  },
+  "generated": 156,
+  "dropped": 0,
+  "inapplicable": 0
 }

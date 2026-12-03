@@ -1,0 +1,5 @@
+# Wave-2 Agent 07 — 3 units, ~3224 LOC
+
+src/lib/oauth/services/  (wave 1, loc 1907, readiness 0, status caution)
+cli/src/cli/utils/  (wave 1, loc 878, readiness 20, status caution)
+cli/scripts/  (wave 0, loc 439, readiness 65, status caution)

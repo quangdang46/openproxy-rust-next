@@ -1,0 +1,740 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router/cli",
+  "unit": "src/cli/utils/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "cli-utils",
+  "exports": [
+    {
+      "name": "comboModelId",
+      "file": "src/cli/utils/comboModelId.js",
+      "line": 1,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "showBox",
+      "file": "src/cli/utils/display.js",
+      "line": 32,
+      "params": [
+        {
+          "name": "title",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "content",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "width",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "void",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "prints": true
+    },
+    {
+      "name": "showMenu",
+      "file": "src/cli/utils/display.js",
+      "line": 64,
+      "params": [
+        {
+          "name": "title",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "items",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "footer",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "void",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "prints": true
+    },
+    {
+      "name": "showTable",
+      "file": "src/cli/utils/display.js",
+      "line": 83,
+      "params": [
+        {
+          "name": "headers",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "rows",
+          "ts_type": "Array<Array<string|number>>",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "prints": true
+    },
+    {
+      "name": "showStatus",
+      "file": "src/cli/utils/display.js",
+      "line": 114,
+      "params": [
+        {
+          "name": "message",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "type",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "void",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "prints": true
+    },
+    {
+      "name": "showHeader",
+      "file": "src/cli/utils/display.js",
+      "line": 140,
+      "params": [
+        {
+          "name": "title",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "subtitle",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "void",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "prints": true
+    },
+    {
+      "name": "truncate",
+      "file": "src/cli/utils/format.js",
+      "line": 7,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "maxLength",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "maskKey",
+      "file": "src/cli/utils/format.js",
+      "line": 19,
+      "params": [
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "formatDate",
+      "file": "src/cli/utils/format.js",
+      "line": 33,
+      "params": [
+        {
+          "name": "date",
+          "ts_type": "Date|string|number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "formatNumber",
+      "file": "src/cli/utils/format.js",
+      "line": 54,
+      "params": [
+        {
+          "name": "num",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "formatBytes",
+      "file": "src/cli/utils/format.js",
+      "line": 66,
+      "params": [
+        {
+          "name": "bytes",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getRelativeTime",
+      "file": "src/cli/utils/format.js",
+      "line": 88,
+      "params": [
+        {
+          "name": "date",
+          "ts_type": "Date|string|number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getPidFilePath",
+      "file": "src/cli/utils/launcherProcess.js",
+      "line": 19,
+      "params": [
+        {
+          "name": "dataDir",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "clearScreen",
+      "file": "src/cli/utils/display.js",
+      "line": 131,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "writePidRecord",
+      "file": "src/cli/utils/launcherProcess.js",
+      "line": 31,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "removePidRecordIfOwner",
+      "file": "src/cli/utils/launcherProcess.js",
+      "line": 57,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "showMenuWithBack",
+      "file": "src/cli/utils/menuHelper.js",
+      "line": 15,
+      "reason": "takes or returns a function"
+    },
+    {
+      "name": "showListMenu",
+      "file": "src/cli/utils/menuHelper.js",
+      "line": 92,
+      "reason": "takes or returns a function"
+    },
+    {
+      "name": "copyToClipboard",
+      "file": "src/cli/utils/clipboard.js",
+      "line": 8,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "execSync pbcopy/clip/xclip \u2014 child_process IO stays JS"
+    },
+    {
+      "name": "getEndpoint",
+      "file": "src/cli/utils/endpoint.js",
+      "line": 13,
+      "params": [
+        {
+          "name": "port",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "Promise<{endpoint: string, tunnelEnabled: boolean}>",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "await api.getTunnelStatus() \u2014 HTTP client IO stays JS"
+    },
+    {
+      "name": "getEndpointColored",
+      "file": "src/cli/utils/endpoint.js",
+      "line": 27,
+      "params": [
+        {
+          "name": "port",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "Promise<string>",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "await api.getTunnelStatus() via getEndpoint \u2014 IO stays JS"
+    },
+    {
+      "name": "prompt",
+      "file": "src/cli/utils/input.js",
+      "line": 49,
+      "params": [
+        {
+          "name": "question",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "readline.createInterface on process.stdin \u2014 TTY IO stays JS"
+    },
+    {
+      "name": "select",
+      "file": "src/cli/utils/input.js",
+      "line": 59,
+      "params": [
+        {
+          "name": "question",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "options",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "prints": true,
+      "reason": "readline loop on process.stdin \u2014 TTY IO stays JS"
+    },
+    {
+      "name": "confirm",
+      "file": "src/cli/utils/input.js",
+      "line": 70,
+      "params": [
+        {
+          "name": "question",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "prints": true,
+      "reason": "readline loop on process.stdin \u2014 TTY IO stays JS"
+    },
+    {
+      "name": "pause",
+      "file": "src/cli/utils/input.js",
+      "line": 80,
+      "params": [
+        {
+          "name": "message",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "readline.createInterface on process.stdin \u2014 TTY IO stays JS"
+    },
+    {
+      "name": "selectMenu",
+      "file": "src/cli/utils/input.js",
+      "line": 92,
+      "params": [
+        {
+          "name": "title",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "items",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "defaultIndex",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        },
+        {
+          "name": "subtitle",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false
+        },
+        {
+          "name": "headerContent",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false
+        },
+        {
+          "name": "breadcrumb",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "prints": true,
+      "reason": "readline keypress + raw TTY mode + process.exit \u2014 TTY IO stays JS"
+    },
+    {
+      "name": "readPidRecord",
+      "file": "src/cli/utils/launcherProcess.js",
+      "line": 39,
+      "params": [
+        {
+          "name": "file",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "{ cliPid: number, serverPid: number|null, port: number|null, exe: string } | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "fs.readFileSync + JSON.parse \u2014 fs IO stays JS"
+    },
+    {
+      "name": "isPidAlive",
+      "file": "src/cli/utils/launcherProcess.js",
+      "line": 63,
+      "params": [
+        {
+          "name": "pid",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "arg1",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "process.kill(pid,0) \u2014 process IO stays JS"
+    },
+    {
+      "name": "processMatchesExe",
+      "file": "src/cli/utils/launcherProcess.js",
+      "line": 100,
+      "params": [
+        {
+          "name": "pid",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "exe",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "execFileSync tasklist/ps + fs.readlinkSync \u2014 process/fs IO stays JS"
+    },
+    {
+      "name": "stopRecordedInstance",
+      "file": "src/cli/utils/launcherProcess.js",
+      "line": 126,
+      "params": [
+        {
+          "name": "record",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "arg1",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "orchestrates isAlive/matchesExe/killPid (process.kill/taskkill) \u2014 IO stays JS; fn-valued options cannot cross the bridge"
+    },
+    {
+      "name": "isPortInUse",
+      "file": "src/cli/utils/launcherProcess.js",
+      "line": 145,
+      "params": [
+        {
+          "name": "port",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "host",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false
+        },
+        {
+          "name": "timeoutMs",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "net.connect TCP probe \u2014 socket IO stays JS"
+    },
+    {
+      "name": "waitForPortFree",
+      "file": "src/cli/utils/launcherProcess.js",
+      "line": 167,
+      "params": [
+        {
+          "name": "port",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "opts",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "setTimeout polling loop + isPortInUse \u2014 timers + IO stay JS"
+    },
+    {
+      "name": "waitForPidsExit",
+      "file": "src/cli/utils/launcherProcess.js",
+      "line": 171,
+      "params": [
+        {
+          "name": "pids",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "arg1",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "setTimeout polling loop + isPidAlive \u2014 timers + IO stay JS"
+    },
+    {
+      "name": "selectModelFromList",
+      "file": "src/cli/utils/modelSelector.js",
+      "line": 114,
+      "params": [
+        {
+          "name": "title",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "currentValue",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false
+        },
+        {
+          "name": "options",
+          "ts_type": "object",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "Promise<string|null>",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "prints": true,
+      "reason": "api.getAvailableModels/getProviders + interactive prompt loop \u2014 IO stays JS"
+    },
+    {
+      "name": "getAvailableModelsGrouped",
+      "file": "src/cli/utils/modelSelector.js",
+      "line": 66,
+      "params": [],
+      "returns": "Promise<{combos: Array, groups: object}>",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "api.getAvailableModels/getProviders \u2014 HTTP client IO stays JS"
+    }
+  ]
+}

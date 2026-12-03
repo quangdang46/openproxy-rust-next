@@ -1,0 +1,11 @@
+# Agent 04 — 9 units, ~1422 LOC
+
+cli/src/cli/api/  (wave 0, loc 278, readiness 60)
+src/app/api/oauth/xiaomi-mimo/api-key/  (wave 2, loc 123, readiness 84)
+src/app/api/media-providers/tts/minimax/voices/  (wave 2, loc 91, readiness 86)
+src/app/api/providers/suggested-models/  (wave 2, loc 70, readiness 90)
+src/app/api/settings/require-login/  (wave 2, loc 14, readiness 96)
+src/app/api/version/shutdown/  (wave 2, loc 10, readiness 96)
+src/app/api/cli-tools/antigravity-mitm/  (wave 3, loc 174, readiness 80)
+src/app/api/pxpipe/status/  (wave 3, loc 19, readiness 96)
+src/app/api/providers/[id]/models/  (wave 4, loc 643, readiness 69)

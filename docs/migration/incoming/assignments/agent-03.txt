@@ -1,0 +1,11 @@
+# Agent 03 — 9 units, ~825 LOC
+
+open-sse/executors/gemini-web/  (wave 0, loc 299, readiness 50)
+src/app/api/proxy-pools/vercel-deploy/  (wave 2, loc 119, readiness 84)
+src/app/api/oauth/grok-cli/bulk-import/  (wave 2, loc 87, readiness 87)
+src/app/api/media-providers/tts/elevenlabs/voices/  (wave 2, loc 51, readiness 83)
+src/app/api/v1beta/models/  (wave 2, loc 49, readiness 100)
+cli/src/cli/  (wave 3, loc 102, readiness 78)
+src/app/api/auth/oidc/callback/  (wave 3, loc 76, readiness 85)
+src/app/api/v1/responses/compact/  (wave 5, loc 29, readiness 94)
+src/app/api/v1/videos/extensions/  (wave 5, loc 13, readiness 100)

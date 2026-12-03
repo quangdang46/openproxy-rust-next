@@ -1,0 +1,12 @@
+# Agent 19 — 10 units, ~824 LOC
+
+src/app/api/cli-tools/devin-settings/  (wave 0, loc 74, readiness 86)
+open-sse/executors/deepseek-web/  (wave 0, loc 50, readiness 95)
+open-sse/providers/models/  (wave 1, loc 80, readiness 80)
+src/lib/network/  (wave 2, loc 440, readiness 53)
+src/app/api/headroom/proxy/[...path]/  (wave 3, loc 90, readiness 79)
+src/app/api/auth/saml/start/  (wave 3, loc 28, readiness 90)
+src/app/api/headroom/status/  (wave 3, loc 16, readiness 95)
+src/app/api/auth/logout/  (wave 3, loc 11, readiness 96)
+src/app/api/v1/messages/  (wave 5, loc 22, readiness 96)
+src/app/api/v1/systemone/  (wave 5, loc 13, readiness 100)

@@ -1,0 +1,533 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "unit": "open-sse/services/tokenRefresh/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "token-refresh-providers",
+  "exports": [
+    {
+      "name": "classifyOAuthRefreshError",
+      "file": "open-sse/services/tokenRefresh/providers.js",
+      "line": 236,
+      "params": [
+        {
+          "name": "errorText",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false
+        },
+        {
+          "name": "status",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "refreshZedToken",
+      "file": "open-sse/services/tokenRefresh/providers.js",
+      "line": 693,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "dedupRefresh",
+      "file": "open-sse/services/tokenRefresh/dedup.js",
+      "line": 4,
+      "reason": "calls its parameter `fn`: a function value cannot cross the bridge"
+    },
+    {
+      "name": "refreshXaiToken",
+      "file": "open-sse/services/tokenRefresh/providers.js",
+      "line": 8,
+      "params": [
+        {
+          "name": "refreshToken",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "log",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "stays JS"
+    },
+    {
+      "name": "refreshAccessToken",
+      "file": "open-sse/services/tokenRefresh/providers.js",
+      "line": 85,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "refreshToken",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "credentials",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "log",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "stays JS"
+    },
+    {
+      "name": "refreshKimiToken",
+      "file": "open-sse/services/tokenRefresh/providers.js",
+      "line": 146,
+      "params": [
+        {
+          "name": "refreshToken",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "credentials",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "log",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "stays JS"
+    },
+    {
+      "name": "refreshClineToken",
+      "file": "open-sse/services/tokenRefresh/providers.js",
+      "line": 150,
+      "params": [
+        {
+          "name": "refreshToken",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "log",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "stays JS"
+    },
+    {
+      "name": "refreshClaudeOAuthToken",
+      "file": "open-sse/services/tokenRefresh/providers.js",
+      "line": 198,
+      "params": [
+        {
+          "name": "refreshToken",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "log",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "stays JS"
+    },
+    {
+      "name": "refreshGoogleToken",
+      "file": "open-sse/services/tokenRefresh/providers.js",
+      "line": 202,
+      "params": [
+        {
+          "name": "refreshToken",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "clientId",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "clientSecret",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "log",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "stays JS"
+    },
+    {
+      "name": "refreshCodexToken",
+      "file": "open-sse/services/tokenRefresh/providers.js",
+      "line": 257,
+      "params": [
+        {
+          "name": "refreshToken",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "log",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "stays JS"
+    },
+    {
+      "name": "refreshKiroToken",
+      "file": "open-sse/services/tokenRefresh/providers.js",
+      "line": 326,
+      "params": [
+        {
+          "name": "refreshToken",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "providerSpecificData",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "log",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "proxyOptions",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "stays JS"
+    },
+    {
+      "name": "refreshIflowToken",
+      "file": "open-sse/services/tokenRefresh/providers.js",
+      "line": 459,
+      "params": [
+        {
+          "name": "refreshToken",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "log",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "stays JS"
+    },
+    {
+      "name": "refreshGitHubToken",
+      "file": "open-sse/services/tokenRefresh/providers.js",
+      "line": 464,
+      "params": [
+        {
+          "name": "refreshToken",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "log",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "stays JS"
+    },
+    {
+      "name": "refreshCopilotToken",
+      "file": "open-sse/services/tokenRefresh/providers.js",
+      "line": 468,
+      "params": [
+        {
+          "name": "githubAccessToken",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "log",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "stays JS"
+    },
+    {
+      "name": "refreshCodebuddyToken",
+      "file": "open-sse/services/tokenRefresh/providers.js",
+      "line": 515,
+      "params": [
+        {
+          "name": "refreshToken",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "log",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "stays JS"
+    },
+    {
+      "name": "refreshCodebuddyIntlToken",
+      "file": "open-sse/services/tokenRefresh/providers.js",
+      "line": 566,
+      "params": [
+        {
+          "name": "refreshToken",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "log",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "stays JS"
+    },
+    {
+      "name": "refreshTraeToken",
+      "file": "open-sse/services/tokenRefresh/providers.js",
+      "line": 619,
+      "params": [
+        {
+          "name": "refreshToken",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "credentials",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "log",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "stays JS"
+    },
+    {
+      "name": "refreshWindsurfToken",
+      "file": "open-sse/services/tokenRefresh/providers.js",
+      "line": 701,
+      "params": [
+        {
+          "name": "credentials",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "log",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "stays JS"
+    },
+    {
+      "name": "refreshMiniMaxCodeToken",
+      "file": "open-sse/services/tokenRefresh/providers.js",
+      "line": 722,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "refreshToken",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "log",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "stays JS"
+    },
+    {
+      "name": "refreshNousToken",
+      "file": "open-sse/services/tokenRefresh/providers.js",
+      "line": 772,
+      "params": [
+        {
+          "name": "refreshToken",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "log",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "stays JS"
+    }
+  ]
+}

@@ -18,6 +18,8 @@
 //! - Lone-surrogate strings cross as `$utf16`; ill-formed output keys/strings
 //!   are emitted as `$utf16obj`/`$utf16` markers revived by `index.cjs`.
 
+mod pinned;
+
 use serde_json::{Map, Value};
 
 // ---- shared JS-semantics helpers (same conventions as sibling crates) ---------
@@ -242,9 +244,12 @@ fn js_str_to_number(s: &str) -> f64 {
     if t.is_empty() {
         return 0.0;
     }
+    // recorded-literal: JS ToNumber accepts the caller-spelled literals
+    // "Infinity"/"+Infinity"/"-Infinity"; they are input vocabulary, not output.
     if t == "Infinity" || t == "+Infinity" {
         return f64::INFINITY;
     }
+    // recorded-literal: see above — "-Infinity" is a ToNumber input spelling.
     if t == "-Infinity" {
         return f64::NEG_INFINITY;
     }
@@ -449,13 +454,12 @@ fn strict_eq_num(a: &Value, n: f64) -> bool {
 }
 
 /// `now` arg: explicit epoch-ms value, or — when omitted (`$undefined`, as the
-/// diff harness pads missing args) — the system clock, matching `Date.now()`.
+/// diff harness pads missing args) — the clock, matching `Date.now()`. Under
+/// `record`/`diff`/`gate` the pinned clock (`pinned.json`) is used; in
+/// production `pinned::now_ms()` falls back to the real system clock.
 fn resolve_now(now: &Value) -> f64 {
     if is_undef(now) {
-        std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .map(|d| d.as_millis() as f64)
-            .unwrap_or(f64::NAN)
+        pinned::now_ms()
     } else {
         js_to_number(now)
     }
@@ -1072,14 +1076,16 @@ fn js_date_parse_legacy(s: &str) -> f64 {
                     // means it was a time like "3:04", not a year).
                     p.skip_seps();
                     let save_n = p.i;
-                    if p.i < b.len() && b[p.i].is_ascii_digit()
-                        && let Some((y, yd)) = p.uint() {
-                            if p.i < b.len() && b[p.i] == b':' {
-                                p.i = save_n;
-                            } else {
-                                year = legacy_year(y, yd);
-                            }
+                    if p.i < b.len()
+                        && b[p.i].is_ascii_digit()
+                        && let Some((y, yd)) = p.uint()
+                    {
+                        if p.i < b.len() && b[p.i] == b':' {
+                            p.i = save_n;
+                        } else {
+                            year = legacy_year(y, yd);
                         }
+                    }
                 }
             } else {
                 // "Jan" alone → NaN (no date fields).
@@ -1117,14 +1123,16 @@ fn js_date_parse_legacy(s: &str) -> f64 {
                         // Day-first: D Mon Y(optional → 2001)
                         day = n1;
                         let save_y = p.i;
-                        if p.i < b.len() && b[p.i].is_ascii_digit()
-                            && let Some((y, yd)) = p.uint() {
-                                if p.i < b.len() && b[p.i] == b':' {
-                                    p.i = save_y;
-                                } else {
-                                    year = legacy_year(y, yd);
-                                }
+                        if p.i < b.len()
+                            && b[p.i].is_ascii_digit()
+                            && let Some((y, yd)) = p.uint()
+                        {
+                            if p.i < b.len() && b[p.i] == b':' {
+                                p.i = save_y;
+                            } else {
+                                year = legacy_year(y, yd);
                             }
+                        }
                     }
                 }
             }
@@ -1402,7 +1410,7 @@ fn own_pairs(v: &Value) -> Vec<(String, Value)> {
     let (mut idx, rest): (Vec<_>, Vec<_>) = pairs
         .into_iter()
         .partition(|(k, _)| canonical_index_str(k).is_some());
-    idx.sort_by_key(|(k, _)| canonical_index_str(k).unwrap());
+    idx.sort_by_key(|(k, _)| canonical_index_str(k));
     idx.extend(rest);
     idx
 }
@@ -1449,18 +1457,19 @@ fn spread_pairs(v: &Value) -> Vec<(String, Value)> {
             }
             // Typed arrays spread as index→byte.
             if let Some(bytes) = marker(v, "$bytes").or_else(|| marker(v, "$buffer"))
-                && let Some(arr) = bytes.as_array() {
-                    return arr
-                        .iter()
-                        .enumerate()
-                        .map(|(i, b)| {
-                            (
-                                i.to_string(),
-                                crate::js::number(crate::js::as_number(b).unwrap_or(0.0)),
-                            )
-                        })
-                        .collect();
-                }
+                && let Some(arr) = bytes.as_array()
+            {
+                return arr
+                    .iter()
+                    .enumerate()
+                    .map(|(i, b)| {
+                        (
+                            i.to_string(),
+                            crate::js::number(crate::js::as_number(b).unwrap_or(0.0)),
+                        )
+                    })
+                    .collect();
+            }
             own_pairs(v)
         }
         _ => vec![],
@@ -1718,32 +1727,34 @@ fn fallback_decision(
 
     for rule in ERROR_RULES {
         if let Some(p) = rule.provider
-            && !strict_eq(&Value::String(p.to_string()), provider) {
-                continue;
-            }
+            && !strict_eq(&Value::String(p.to_string()), provider)
+        {
+            continue;
+        }
         // Text rule.
         if let Some(text) = rule.text
-            && !lower.is_empty() {
-                let needle: Vec<u16> = text.encode_utf16().collect();
-                if units_contains(&lower, &needle) {
-                    if rule.backoff {
-                        // newLevel = Math.min(backoffLevel + 1, maxLevel)
-                        let sum = js_add(backoff_level, &Value::from(1))?;
-                        let new_level = js_min(js_to_number(&sum), BACKOFF_MAX_LEVEL);
-                        let cooldown = quota_cooldown_from_level(new_level);
-                        let mut o = Map::new();
-                        o.insert("shouldFallback".into(), Value::Bool(true));
-                        o.insert("cooldownMs".into(), crate::js::number(cooldown));
-                        o.insert("newBackoffLevel".into(), crate::js::number(new_level));
-                        return Ok(Value::Object(o));
-                    }
+            && !lower.is_empty()
+        {
+            let needle: Vec<u16> = text.encode_utf16().collect();
+            if units_contains(&lower, &needle) {
+                if rule.backoff {
+                    // newLevel = Math.min(backoffLevel + 1, maxLevel)
+                    let sum = js_add(backoff_level, &Value::from(1))?;
+                    let new_level = js_min(js_to_number(&sum), BACKOFF_MAX_LEVEL);
+                    let cooldown = quota_cooldown_from_level(new_level);
                     let mut o = Map::new();
                     o.insert("shouldFallback".into(), Value::Bool(true));
-                    o.insert("cooldownMs".into(), crate::js::number(rule.cooldown_ms));
-                    o.insert("modelScoped".into(), Value::Bool(rule.model_scoped));
+                    o.insert("cooldownMs".into(), crate::js::number(cooldown));
+                    o.insert("newBackoffLevel".into(), crate::js::number(new_level));
                     return Ok(Value::Object(o));
                 }
+                let mut o = Map::new();
+                o.insert("shouldFallback".into(), Value::Bool(true));
+                o.insert("cooldownMs".into(), crate::js::number(rule.cooldown_ms));
+                o.insert("modelScoped".into(), Value::Bool(rule.model_scoped));
+                return Ok(Value::Object(o));
             }
+        }
         // Status rule: rule.status === status (strict).
         if let Some(rs) = rule.status {
             let status_is_num =
@@ -1929,9 +1940,10 @@ fn iterable_items(v: &Value) -> Result<Vec<Value>, String> {
                 return Ok(s.clone());
             }
             if let Some(b) = marker(v, "$bytes").or_else(|| marker(v, "$buffer"))
-                && let Some(arr) = b.as_array() {
-                    return Ok(arr.clone());
-                }
+                && let Some(arr) = b.as_array()
+            {
+                return Ok(arr.clone());
+            }
             Err("TypeError: accounts is not iterable".into())
         }
         "string" => Ok(units_to_codepoints(
@@ -2214,18 +2226,20 @@ pub fn filter_available_accounts(
         if js_truthy(&exclude) {
             let id = member_read(acc, "id")?;
             if let Some(id) = id
-                && strict_eq(id, &exclude) {
-                    continue;
-                }
+                && strict_eq(id, &exclude)
+            {
+                continue;
+            }
         }
         let rl = member_read(acc, "rateLimitedUntil")?;
         if let Some(rl) = rl
-            && js_truthy(rl) {
-                let until = js_date_get_time(rl)?;
-                if until > now_ms {
-                    continue;
-                }
+            && js_truthy(rl)
+        {
+            let until = js_date_get_time(rl)?;
+            if until > now_ms {
+                continue;
             }
+        }
         out.push(acc.clone());
     }
     Ok(Value::Array(out))

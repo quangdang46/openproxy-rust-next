@@ -1,0 +1,12 @@
+# Agent 13 — 10 units, ~835 LOC
+
+open-sse/translator/schema/  (wave 0, loc 121, readiness 93)
+open-sse/handlers/videoProviders/  (wave 1, loc 151, readiness 77)
+src/lib/modelCatalog/  (wave 2, loc 143, readiness 84)
+src/app/api/models/  (wave 2, loc 90, readiness 92)
+src/app/api/oauth/kiro/social-exchange/  (wave 2, loc 51, readiness 82)
+src/app/api/models/disabled/  (wave 2, loc 43, readiness 88)
+src/app/api/cli-tools/forge-settings/  (wave 3, loc 121, readiness 78)
+src/app/api/cli-tools/antigravity-mitm/alias/  (wave 3, loc 43, readiness 88)
+src/app/api/pxpipe/install/  (wave 3, loc 16, readiness 95)
+src/app/api/cli-tools/all-statuses/  (wave 4, loc 56, readiness 89)

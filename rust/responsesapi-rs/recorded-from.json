@@ -1,5 +1,75 @@
 {
-  "unit": "js/9router/open-sse/translator/formats/responsesApi.js",
-  "files": 1,
-  "fingerprint": "89ba5ad261dc87dc"
+  "unit": "open-sse/translator/formats/responsesApi.js",
+  "files": 10,
+  "fingerprint": "34d1cf1ff6e549b6",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 339,
+  "cases_hash": "ba3d35057b6522d5",
+  "coverage": {
+    "lines": 738,
+    "reached": 503,
+    "files": [
+      {
+        "file": "open-sse/translator/formats/.responsesApi.orig.js",
+        "lines": 177,
+        "reached": 29,
+        "missed": "12-24, 35-37, 43-57, 61-77, 85, 87-88, 90-93, 95-98, 100-101, 103-106, 108-120, 122-173, 175-183, 185-191, 193-194"
+      },
+      {
+        "file": "open-sse/translator/formats/responsesApi.js",
+        "lines": 95,
+        "reached": 93,
+        "missed": "28, 49"
+      },
+      {
+        "file": "open-sse/translator/schema/blocks.js",
+        "lines": 51,
+        "reached": 51,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/translator/schema/defaults.js",
+        "lines": 5,
+        "reached": 5,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/translator/schema/finishReasons.js",
+        "lines": 48,
+        "reached": 48,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/translator/schema/index.js",
+        "lines": 9,
+        "reached": 9,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/translator/schema/roles.js",
+        "lines": 14,
+        "reached": 14,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/translator/schema/streamEvents.js",
+        "lines": 26,
+        "reached": 26,
+        "missed": ""
+      },
+      {
+        "file": "/Users/tranquangdang21/Projects/openproxy-rust-next/rust/responsesapi-rs/index.cjs",
+        "lines": 313,
+        "reached": 228,
+        "missed": "9-20, 24-35, 38-40, 42-46, 67, 73-80, 99-103, 110-114, 128, 147, 169, 171, 197-200, 222-225, 246-249, 270-273, 294, 309-310, 314-324"
+      }
+    ]
+  },
+  "generated": 339,
+  "dropped": 0,
+  "inapplicable": 0
 }

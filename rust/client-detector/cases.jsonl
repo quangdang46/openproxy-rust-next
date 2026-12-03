@@ -1,344 +1,344 @@
-{"fn":"detectClientTool","args":[["a",1],{"a":"b"}],"ok":null}
-{"fn":"detectClientTool","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":null}
-{"fn":"detectClientTool","args":[{"a":"b"},0],"ok":null}
-{"fn":"detectClientTool","args":[true,[]],"ok":null}
-{"fn":"detectClientTool","args":[{"a":"b"},["a",1]],"ok":null}
-{"fn":"detectClientTool","args":[{"a":"b"},{}],"ok":null}
-{"fn":"detectClientTool","args":[null,{"a":"b"}],"error":"Cannot read properties of null (reading 'user-agent')"}
-{"fn":"detectClientTool","args":[null,{"$undefined":true}],"error":"Cannot read properties of null (reading 'user-agent')"}
-{"fn":"detectClientTool","args":[0,[]],"ok":null}
-{"fn":"detectClientTool","args":[[],0],"ok":null}
-{"fn":"detectClientTool","args":[["a",1]],"ok":null}
-{"fn":"detectClientTool","args":[{"a":{"b":"c"}},"x"],"ok":null}
-{"fn":"detectClientTool","args":[{"$undefined":true},{"a":"b"}],"ok":null}
-{"fn":"detectClientTool","args":[{"$undefined":true},true],"ok":null}
-{"fn":"detectClientTool","args":[["a",1],{}],"ok":null}
-{"fn":"detectClientTool","args":[{"$undefined":true}],"ok":null}
-{"fn":"detectClientTool","args":[["a",1],true],"ok":null}
-{"fn":"detectClientTool","args":[{},{"$undefined":true}],"ok":null}
-{"fn":"detectClientTool","args":[[]],"ok":null}
-{"fn":"detectClientTool","args":[{"a":"b"},{"$undefined":true}],"ok":null}
-{"fn":"detectClientTool","args":[true],"ok":null}
-{"fn":"detectClientTool","args":[[],{}],"ok":null}
-{"fn":"detectClientTool","args":[{"$undefined":true},0],"ok":null}
-{"fn":"detectClientTool","args":[{"$undefined":true},["a",1]],"ok":null}
-{"fn":"detectClientTool","args":[0,{"a":{"b":"c"}}],"ok":null}
-{"fn":"detectClientTool","args":[true,null],"error":"Cannot read properties of null (reading 'userAgent')"}
-{"fn":"detectClientTool","args":[{"a":"b"}],"ok":null}
-{"fn":"detectClientTool","args":[null,[]],"error":"Cannot read properties of null (reading 'user-agent')"}
-{"fn":"detectClientTool","args":[{"$undefined":true},{}],"ok":null}
-{"fn":"detectClientTool","args":[true,true],"ok":null}
-{"fn":"detectClientTool","args":[null,["a",1]],"error":"Cannot read properties of null (reading 'user-agent')"}
-{"fn":"detectClientTool","args":[{"$undefined":true},{"a":{"b":"c"}}],"ok":null}
-{"fn":"detectClientTool","args":[null,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'user-agent')"}
-{"fn":"detectClientTool","args":["x",{"$undefined":true}],"ok":null}
-{"fn":"detectClientTool","args":[0,["a",1]],"ok":null}
-{"fn":"detectClientTool","args":["x"],"ok":null}
-{"fn":"detectClientTool","args":[{"$undefined":true},"x"],"ok":null}
-{"fn":"detectClientTool","args":[null,{}],"error":"Cannot read properties of null (reading 'user-agent')"}
-{"fn":"detectClientTool","args":[{"a":{"b":"c"}},[]],"ok":null}
-{"fn":"detectClientTool","args":[null,null],"error":"Cannot read properties of null (reading 'user-agent')"}
-{"fn":"detectClientTool","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":null}
-{"fn":"detectClientTool","args":[{"a":"b"},true],"ok":null}
-{"fn":"detectClientTool","args":[true,"x"],"ok":null}
-{"fn":"detectClientTool","args":["x",{}],"ok":null}
-{"fn":"detectClientTool","args":[["a",1],["a",1]],"ok":null}
-{"fn":"detectClientTool","args":[{},{}],"ok":null}
-{"fn":"detectClientTool","args":[["a",1],null],"error":"Cannot read properties of null (reading 'userAgent')"}
-{"fn":"detectClientTool","args":["x",true],"ok":null}
-{"fn":"detectClientTool","args":[["a",1],{"a":{"b":"c"}}],"ok":null}
-{"fn":"detectClientTool","args":[{},"x"],"ok":null}
-{"fn":"detectClientTool","args":[{"$undefined":true},null],"error":"Cannot read properties of null (reading 'userAgent')"}
-{"fn":"detectClientTool","args":[true,{"a":{"b":"c"}}],"ok":null}
-{"fn":"detectClientTool","args":[{},[]],"ok":null}
-{"fn":"detectClientTool","args":[{"$undefined":true},{"$undefined":true}],"ok":null}
-{"fn":"detectClientTool","args":[[],true],"ok":null}
-{"fn":"detectClientTool","args":[{"a":{"b":"c"}},null],"error":"Cannot read properties of null (reading 'userAgent')"}
-{"fn":"detectClientTool","args":[{},true],"ok":null}
-{"fn":"detectClientTool","args":[0,"x"],"ok":null}
-{"fn":"detectClientTool","args":[{},{"a":{"b":"c"}}],"ok":null}
-{"fn":"detectClientTool","args":[["a",1],[]],"ok":null}
-{"fn":"detectClientTool","args":[{"a":"b"},[]],"ok":null}
-{"fn":"detectClientTool","args":[[],["a",1]],"ok":null}
-{"fn":"detectClientTool","args":[0,{"$undefined":true}],"ok":null}
-{"fn":"detectClientTool","args":[null],"error":"Cannot read properties of null (reading 'user-agent')"}
-{"fn":"detectClientTool","args":[0,0],"ok":null}
-{"fn":"detectClientTool","args":[{"a":{"b":"c"}},0],"ok":null}
-{"fn":"detectClientTool","args":[[],{"a":{"b":"c"}}],"ok":null}
-{"fn":"detectClientTool","args":["x","x"],"ok":null}
-{"fn":"detectClientTool","args":[true,0],"ok":null}
-{"fn":"detectClientTool","args":[[],[]],"ok":null}
-{"fn":"detectClientTool","args":[0],"ok":null}
-{"fn":"detectClientTool","args":[{}],"ok":null}
-{"fn":"detectClientTool","args":["x",0],"ok":null}
-{"fn":"detectClientTool","args":[0,true],"ok":null}
-{"fn":"detectClientTool","args":[null,"x"],"error":"Cannot read properties of null (reading 'user-agent')"}
-{"fn":"detectClientTool","args":[true,{}],"ok":null}
-{"fn":"detectClientTool","args":[{},{"a":"b"}],"ok":null}
-{"fn":"detectClientTool","args":[["a",1],"x"],"ok":null}
-{"fn":"detectClientTool","args":[0,null],"error":"Cannot read properties of null (reading 'userAgent')"}
-{"fn":"detectClientTool","args":[[],{"a":"b"}],"ok":null}
-{"fn":"detectClientTool","args":["x",[]],"ok":null}
-{"fn":"detectClientTool","args":[{"a":{"b":"c"}}],"ok":null}
-{"fn":"detectClientTool","args":[["a",1],{"$undefined":true}],"ok":null}
-{"fn":"detectClientTool","args":[[],"x"],"ok":null}
-{"fn":"detectClientTool","args":[{},null],"error":"Cannot read properties of null (reading 'userAgent')"}
-{"fn":"detectClientTool","args":[[],null],"error":"Cannot read properties of null (reading 'userAgent')"}
-{"fn":"detectClientTool","args":[{},["a",1]],"ok":null}
-{"fn":"detectClientTool","args":[{"$undefined":true},[]],"ok":null}
-{"fn":"detectClientTool","args":[true,{"$undefined":true}],"ok":null}
-{"fn":"detectClientTool","args":["x",{"a":{"b":"c"}}],"ok":null}
-{"fn":"detectClientTool","args":[["a",1],0],"ok":null}
-{"fn":"detectClientTool","args":[{"a":{"b":"c"}},["a",1]],"ok":null}
-{"fn":"detectClientTool","args":[true,{"a":"b"}],"ok":null}
-{"fn":"detectClientTool","args":[{"a":{"b":"c"}},{}],"ok":null}
-{"fn":"detectClientTool","args":[],"ok":null}
-{"fn":"detectClientTool","args":[{"a":{"b":"c"}},{"$undefined":true}],"ok":null}
-{"fn":"detectClientTool","args":[0,{}],"ok":null}
-{"fn":"detectClientTool","args":[null,true],"error":"Cannot read properties of null (reading 'user-agent')"}
-{"fn":"detectClientTool","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":null}
-{"fn":"detectClientTool","args":[null,0],"error":"Cannot read properties of null (reading 'user-agent')"}
-{"fn":"detectClientTool","args":[{"a":{"b":"c"}},true],"ok":null}
-{"fn":"detectClientTool","args":[[],{"$undefined":true}],"ok":null}
-{"fn":"detectClientTool","args":["x",{"a":"b"}],"ok":null}
-{"fn":"detectClientTool","args":[{"a":"b"},"x"],"ok":null}
-{"fn":"detectClientTool","args":[{"a":"b"},{"a":"b"}],"ok":null}
-{"fn":"detectClientTool","args":["x",null],"error":"Cannot read properties of null (reading 'userAgent')"}
-{"fn":"detectClientTool","args":[{"a":"b"},null],"error":"Cannot read properties of null (reading 'userAgent')"}
-{"fn":"detectClientTool","args":["x",["a",1]],"ok":null}
-{"fn":"detectClientTool","args":[true,["a",1]],"ok":null}
-{"fn":"detectClientTool","args":[{},0],"ok":null}
-{"fn":"detectClientTool","args":[0,{"a":"b"}],"ok":null}
-{"fn":"isNativePassthrough","args":["İstanbul","a.b.c"],"ok":false}
-{"fn":"isNativePassthrough","args":["{name} has {count} items"," {COUNT} ITE"],"ok":false}
-{"fn":"isNativePassthrough","args":["tab\tseparated{name} has {count} items","EM"],"ok":false}
-{"fn":"isNativePassthrough","args":["emoji 👍🏽 mix","ΣΊΣΥΦΟΣtab\tseparated"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"HELLO"],"ok":false}
-{"fn":"isNativePassthrough","args":["ΊΣΥ","ΣΊΣΥΦΟΣ"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"ünïcödé"],"ok":false}
-{"fn":"isNativePassthrough","args":["HE","HELLO"],"ok":false}
-{"fn":"isNativePassthrough","args":["a.b.c","a..b"],"ok":false}
-{"fn":"isNativePassthrough","args":[".leading","abc"],"ok":false}
-{"fn":"isNativePassthrough","args":["src/a/b.ts",""],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"a:b:c"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},":HELLO"],"ok":false}
-{"fn":"isNativePassthrough","args":["src/a/b.ts","trailing.{name} has {count} items"],"ok":false}
-{"fn":"isNativePassthrough","args":["ab","emoji 👍🏽 mix"],"ok":false}
-{"fn":"isNativePassthrough","args":[":","ΣΊΣΥΦΟΣ"],"ok":false}
-{"fn":"isNativePassthrough","args":["key_name-1","a..ba..b"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"é"],"ok":false}
-{"fn":"isNativePassthrough","args":["ix","emoji 👍🏽 mix"],"ok":false}
-{"fn":"isNativePassthrough","args":["line1\nline2","a.b.c"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"Hello World"],"ok":false}
-{"fn":"isNativePassthrough","args":["src/a/b.tsa.b.c","c/a/b."],"ok":false}
-{"fn":"isNativePassthrough","args":["ünïcödé","tab\tseparated"],"ok":false}
-{"fn":"isNativePassthrough","args":["﻿bom","tab\tseparated"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"a😀b😀cabc"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"﻿bomsrc/a/b.ts"],"ok":false}
-{"fn":"isNativePassthrough","args":["trailing.","aili"],"ok":false}
-{"fn":"isNativePassthrough","args":["src/a/b.ts","abc"],"ok":false}
-{"fn":"isNativePassthrough","args":["straße","İstanbul"],"ok":false}
-{"fn":"isNativePassthrough","args":["hello world","ll"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"a"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"{name} has {count} items"],"ok":false}
-{"fn":"isNativePassthrough","args":["İstanbul","ab"],"ok":false}
-{"fn":"isNativePassthrough","args":["a😀b😀c","a.b.c"],"ok":false}
-{"fn":"isNativePassthrough","args":["Hello World","ns:key.pathline1\nline2"],"ok":false}
-{"fn":"isNativePassthrough","args":["straße","a..b"],"ok":false}
-{"fn":"isNativePassthrough","args":["straße","straße"],"ok":false}
-{"fn":"isNativePassthrough","args":["﻿bomsrc/a/b.ts",".leadinghello world"],"ok":false}
-{"fn":"isNativePassthrough","args":["{name} has {count} items",""],"ok":false}
-{"fn":"isNativePassthrough","args":["é","é"],"ok":false}
-{"fn":"isNativePassthrough","args":["日本語のテキスト","ΣΊΣΥΦΟΣ"],"ok":false}
-{"fn":"isNativePassthrough","args":["a..b","b"],"ok":false}
-{"fn":"isNativePassthrough","args":["{name} has {count} items","hello"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},""],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"./x/**/*.json"],"ok":false}
-{"fn":"isNativePassthrough","args":[":","Hello World"],"ok":false}
-{"fn":"isNativePassthrough","args":["a./x/**/*.json","./x/**/*.json"],"ok":false}
-{"fn":"isNativePassthrough","args":["hello","./x/**/*.json"],"ok":false}
-{"fn":"isNativePassthrough","args":["a😀b😀c  padded  ","😀"],"ok":false}
-{"fn":"isNativePassthrough","args":["ΣΊΣΥΦΟΣ","src/a/b.ts"],"ok":false}
-{"fn":"isNativePassthrough","args":["😀ünïcödé","abc"],"ok":false}
-{"fn":"isNativePassthrough","args":["abc","tab\tseparatedline1\nline2"],"ok":false}
-{"fn":"isNativePassthrough","args":["😀","😀"],"ok":false}
-{"fn":"isNativePassthrough","args":["m","﻿bom"],"ok":false}
-{"fn":"isNativePassthrough","args":["a..b","./x/**/*.json"],"ok":false}
-{"fn":"isNativePassthrough","args":[".leading","a.b.c"],"ok":false}
-{"fn":"isNativePassthrough","args":["./x/**/*.json日本語のテキスト","HELLO"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"hello world"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"ns:key.path"],"ok":false}
-{"fn":"isNativePassthrough","args":["a.b.c","tab\tseparated:"],"ok":false}
-{"fn":"isNativePassthrough","args":["é","a"],"ok":false}
-{"fn":"isNativePassthrough","args":["abc","HELLOünïcödé"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"aa..b"],"ok":false}
-{"fn":"isNativePassthrough","args":["é","😀"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"tab\tseparated.leading"],"ok":false}
-{"fn":"isNativePassthrough","args":["a.b.c","helloline1\nline2"],"ok":false}
-{"fn":"isNativePassthrough","args":["ab","tab\tseparated"],"ok":false}
-{"fn":"isNativePassthrough","args":["tab\tseparated","B\t"],"ok":false}
-{"fn":"isNativePassthrough","args":["ns:key.path","İstanbul  padded  "],"ok":false}
-{"fn":"isNativePassthrough","args":["ünïcödé{","ünïcödé{name} has {count} items"],"ok":false}
-{"fn":"isNativePassthrough","args":["tab\tseparated","İstanbul"],"ok":false}
-{"fn":"isNativePassthrough","args":["ns:key.path","./x/**/*.json"],"ok":false}
-{"fn":"isNativePassthrough","args":["İstanb","İstanbul"],"ok":false}
-{"fn":"isNativePassthrough","args":["","HELLO"],"ok":false}
-{"fn":"isNativePassthrough","args":["É","é"],"ok":false}
-{"fn":"isNativePassthrough","args":["y_name-","key_name-1"],"ok":false}
-{"fn":"isNativePassthrough","args":["İstanbul",""],"ok":false}
-{"fn":"isNativePassthrough","args":["a.b.c","tab\tseparated"],"ok":false}
-{"fn":"isNativePassthrough","args":[":HELLO","HEL"],"ok":false}
-{"fn":"isNativePassthrough","args":["﻿bom","日本語のテキスト"],"ok":false}
-{"fn":"isNativePassthrough","args":["日本語のテキスト","a..b"],"ok":false}
-{"fn":"isNativePassthrough","args":["straße",":"],"ok":false}
-{"fn":"isNativePassthrough","args":["é","a😀b😀c"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"a.b.ctrailing."],"ok":false}
-{"fn":"isNativePassthrough","args":["key_name-1","_nam"],"ok":false}
-{"fn":"isNativePassthrough","args":["tab\tseparated","arated"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"key_name-1"],"ok":false}
-{"fn":"isNativePassthrough","args":["tab\tseparatedstraße","İstanbul"],"ok":false}
-{"fn":"isNativePassthrough","args":["","﻿bom  padded  "],"ok":false}
-{"fn":"isNativePassthrough","args":["Hello World","İstanbul"],"ok":false}
-{"fn":"isNativePassthrough","args":["  padded  ns:key.path","﻿bom"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"src/a/b.tsa.b.c"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"  padded  "],"ok":false}
-{"fn":"isNativePassthrough","args":["  padded  a..b","straße"],"ok":false}
-{"fn":"isNativePassthrough","args":["BUL","./x/**/*.jsonİstanbul"],"ok":false}
-{"fn":"isNativePassthrough","args":["a:b:cabc","日本語のテキスト"],"ok":false}
-{"fn":"isNativePassthrough","args":["İstanbul","./x/**/*.json"],"ok":false}
-{"fn":"isNativePassthrough","args":["İstanbul","日本語のテキスト"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},".leading"],"ok":false}
-{"fn":"isNativePassthrough","args":["ΣΊΣΥΦΟΣΣΊΣΥΦΟΣ","ünïcödéline1\nline2"],"ok":false}
-{"fn":"isNativePassthrough","args":["Hello World","ns:key.path"],"ok":false}
-{"fn":"isNativePassthrough","args":["ab","HELLO"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"{name} has {count} itemsns:key.path"],"ok":false}
-{"fn":"isNativePassthrough","args":["ΣΊΣΥΦΟΣ","ΣΊΣΥΦΟΣ"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"a  padded  "],"ok":false}
-{"fn":"isNativePassthrough","args":["日本語のテキストHELLO","{name} has {count} items﻿bom"],"ok":false}
-{"fn":"isNativePassthrough","args":["key_name-1","ünïcödé"],"ok":false}
-{"fn":"isNativePassthrough","args":["./x/**/*.json","trailing."],"ok":false}
-{"fn":"isNativePassthrough","args":["ailing../","trailing../x/**/*.json"],"ok":false}
-{"fn":"isNativePassthrough","args":["Hello World","rld"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"src/a/b.ts"],"ok":false}
-{"fn":"isNativePassthrough","args":["emoji 👍🏽 mix",""],"ok":false}
-{"fn":"isNativePassthrough","args":["./x/**/*.json","abc"],"ok":false}
-{"fn":"isNativePassthrough","args":["abca","ΣΊΣΥΦΟΣ"],"ok":false}
-{"fn":"isNativePassthrough","args":["ΣΊΣΥΦΟΣ","key_name-1日本語のテキスト"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"abc"],"ok":false}
-{"fn":"isNativePassthrough","args":[".leading","日本語のテキスト"],"ok":false}
-{"fn":"isNativePassthrough","args":["HELLO","trailing."],"ok":false}
-{"fn":"isNativePassthrough","args":["hello😀",".leadingkey_name-1"],"ok":false}
-{"fn":"isNativePassthrough","args":[".leadinga.b.c","  padded  "],"ok":false}
-{"fn":"isNativePassthrough","args":["a😀b😀c","abc"],"ok":false}
-{"fn":"isNativePassthrough","args":["ab","ΣΊΣΥΦΟΣ"],"ok":false}
-{"fn":"isNativePassthrough","args":["Hello World","Hello World"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"日本語のテキスト"],"ok":false}
-{"fn":"isNativePassthrough","args":["日本語のテキスト","tab\tseparated:"],"ok":false}
-{"fn":"isNativePassthrough","args":["İstanbul","{name} has {count} items﻿bom"],"ok":false}
-{"fn":"isNativePassthrough","args":["ΣΊΣΥΦΟΣ","abc"],"ok":false}
-{"fn":"isNativePassthrough","args":["key_name-1","a:b:c"],"ok":false}
-{"fn":"isNativePassthrough","args":[" has {count} items","{name} has {count} items"],"ok":false}
-{"fn":"isNativePassthrough","args":["﻿bom","﻿"],"ok":false}
-{"fn":"isNativePassthrough","args":["u","{name} has {count} items"],"ok":false}
-{"fn":"isNativePassthrough","args":["key_name-1","line1\nline2"],"ok":false}
-{"fn":"isNativePassthrough","args":["a..b",""],"ok":false}
-{"fn":"isNativePassthrough","args":[":","a"],"ok":false}
-{"fn":"isNativePassthrough","args":["日本語のテキスト","a:b:c"],"ok":false}
-{"fn":"isNativePassthrough","args":["key_name-1","😀"],"ok":false}
-{"fn":"isNativePassthrough","args":["日本語のテキスト","HELLO"],"ok":false}
-{"fn":"isNativePassthrough","args":["src/a/b.ts","B.T"],"ok":false}
-{"fn":"isNativePassthrough","args":["Hello Worldhello","a..b"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"😀"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"abcé"],"ok":false}
-{"fn":"isNativePassthrough","args":["key_name-1","key_name-1"],"ok":false}
-{"fn":"isNativePassthrough","args":["HELL","HELLO"],"ok":false}
-{"fn":"isNativePassthrough","args":["line1\nline2","e1\nline"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"key_name-1ünïcödé"],"ok":false}
-{"fn":"isNativePassthrough","args":["a😀b😀c","hello"],"ok":false}
-{"fn":"isNativePassthrough","args":[".leading","key_name-1"],"ok":false}
-{"fn":"isNativePassthrough","args":["日本語のテキスト","a"],"ok":false}
-{"fn":"isNativePassthrough","args":["a..b","key_name-1"],"ok":false}
-{"fn":"isNativePassthrough","args":["ünïcödé","abc"],"ok":false}
-{"fn":"isNativePassthrough","args":["{name} has {count} items","﻿bom"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"line1\nline2ünïcödé"],"ok":false}
-{"fn":"isNativePassthrough","args":["SRC/","src/a/b.ts"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"trailing."],"ok":false}
-{"fn":"isNativePassthrough","args":["ns:key.path","a:b:c"],"ok":false}
-{"fn":"isNativePassthrough","args":["ΣΊΣΥΦΟΣ","straße"],"ok":false}
-{"fn":"isNativePassthrough","args":["HEL","HELLO"],"ok":false}
-{"fn":"isNativePassthrough","args":["ns:key.path",""],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"hello worlda..b"],"ok":false}
-{"fn":"isNativePassthrough","args":["line1\nline2","{name} has {count} items"],"ok":false}
-{"fn":"isNativePassthrough","args":[":a.b.c","hello world"],"ok":false}
-{"fn":"isNativePassthrough","args":["src/a/b.ts﻿bom","😀abc"],"ok":false}
-{"fn":"isNativePassthrough","args":["日本語のテキスト","  padded  "],"ok":false}
-{"fn":"isNativePassthrough","args":["İstanbul","  padded  "],"ok":false}
-{"fn":"isNativePassthrough","args":["hello","ns:key.pathline1\nline2"],"ok":false}
-{"fn":"isNativePassthrough","args":["emoji 👍🏽 mix",".leading"],"ok":false}
-{"fn":"isNativePassthrough","args":["trailing.:","straße"],"ok":false}
-{"fn":"isNativePassthrough","args":["src/a/b.ts",".leading"],"ok":false}
-{"fn":"isNativePassthrough","args":["HELLO","﻿boma:b:c"],"ok":false}
-{"fn":"isNativePassthrough","args":["é","src/a/b.ts"],"ok":false}
-{"fn":"isNativePassthrough","args":["{name} has {count} itemsstraße","{"],"ok":false}
-{"fn":"isNativePassthrough","args":[":",":"],"ok":false}
-{"fn":"isNativePassthrough","args":["HELLO",".leading"],"ok":false}
-{"fn":"isNativePassthrough","args":[".","a.b.c"],"ok":false}
-{"fn":"isNativePassthrough","args":["a:b:c","C"],"ok":false}
-{"fn":"isNativePassthrough","args":["a","a.b.cstraße"],"ok":false}
-{"fn":"isNativePassthrough","args":["ab","ns:key.path"],"ok":false}
-{"fn":"isNativePassthrough","args":["a","a"],"ok":false}
-{"fn":"isNativePassthrough","args":["straße","é"],"ok":false}
-{"fn":"isNativePassthrough","args":["hello","a.b.c"],"ok":false}
-{"fn":"isNativePassthrough","args":["src/a/b.ts","日本語のテキスト"],"ok":false}
-{"fn":"isNativePassthrough","args":["İstanbul﻿bom","bom"],"ok":false}
-{"fn":"isNativePassthrough","args":["a😀b😀c","src/a/b.ts"],"ok":false}
-{"fn":"isNativePassthrough","args":["emoji 👍🏽 mix","ix"],"ok":false}
-{"fn":"isNativePassthrough","args":["a","a..b"],"ok":false}
-{"fn":"isNativePassthrough","args":["emoji 👍🏽 mix","key_name-1a"],"ok":false}
-{"fn":"isNativePassthrough","args":["/b.","src/a/b.ts:"],"ok":false}
-{"fn":"isNativePassthrough","args":["日本語のテキストtab\tseparated","語のテキストtab\tsepa"],"ok":false}
-{"fn":"isNativePassthrough","args":["trailing.","tab\tseparated"],"ok":false}
-{"fn":"isNativePassthrough","args":["Hello World","﻿bom"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"hello"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"İstanbul"],"ok":false}
-{"fn":"isNativePassthrough","args":["HELLO","﻿bom"],"ok":false}
-{"fn":"isNativePassthrough","args":["日本語のテキスト","のテキスト"],"ok":false}
-{"fn":"isNativePassthrough","args":["Hello World",".leading"],"ok":false}
-{"fn":"isNativePassthrough","args":["trailing.hello world","./x/**/*.json"],"ok":false}
-{"fn":"isNativePassthrough","args":[":","straße"],"ok":false}
-{"fn":"isNativePassthrough","args":["a","ns:key.path"],"ok":false}
-{"fn":"isNativePassthrough","args":["hello world","日本語のテキスト"],"ok":false}
-{"fn":"isNativePassthrough","args":["abkey_name-1","😀İstanbul"],"ok":false}
-{"fn":"isNativePassthrough","args":[{"$undefined":true},"a.b.c"],"ok":false}
-{"fn":"isNativePassthrough","args":["héllo wörld","a.b.c"],"ok":false}
-{"fn":"isNativePassthrough","args":["👍🏽 thumbs","a.b.c"],"ok":false}
-{"fn":"isNativePassthrough","args":["日本語","a.b.c"],"ok":false}
-{"fn":"isNativePassthrough","args":["","a.b.c"],"ok":false}
-{"fn":"isNativePassthrough","args":["é","a.b.c"],"ok":false}
-{"fn":"isNativePassthrough","args":["straße","a.b.c"],"ok":false}
-{"fn":"isNativePassthrough","args":["ılık ırmak","a.b.c"],"ok":false}
-{"fn":"isNativePassthrough","args":["👨‍👩‍👧 family","a.b.c"],"ok":false}
-{"fn":"isNativePassthrough","args":["a b","a.b.c"],"ok":false}
-{"fn":"isNativePassthrough","args":["ΣΊΣΥΦΟΣ","a.b.c"],"ok":false}
-{"fn":"isNativePassthrough","args":["a😀b","a.b.c"],"ok":false}
-{"fn":"isNativePassthrough","args":["﻿bom","a.b.c"],"ok":false}
-{"fn":"isNativePassthrough","args":["a²b x½ y①","a.b.c"],"ok":false}
-{"fn":"isNativePassthrough","args":["aⅠb Ⅻ","a.b.c"],"ok":false}
-{"fn":"isNativePassthrough","args":["a𐐀b 𝐀bc","a.b.c"],"ok":false}
-{"fn":"isNativePassthrough","args":["कि ٣٤","a.b.c"],"ok":false}
-{"fn":"isNativePassthrough","args":["İstanbul","héllo wörld"],"ok":false}
-{"fn":"isNativePassthrough","args":["İstanbul","👍🏽 thumbs"],"ok":false}
-{"fn":"isNativePassthrough","args":["İstanbul","日本語"],"ok":false}
-{"fn":"isNativePassthrough","args":["İstanbul","é"],"ok":false}
-{"fn":"isNativePassthrough","args":["İstanbul","İstanbul"],"ok":false}
-{"fn":"isNativePassthrough","args":["İstanbul","straße"],"ok":false}
-{"fn":"isNativePassthrough","args":["İstanbul","ılık ırmak"],"ok":false}
-{"fn":"isNativePassthrough","args":["İstanbul","👨‍👩‍👧 family"],"ok":false}
-{"fn":"isNativePassthrough","args":["İstanbul","a b"],"ok":false}
-{"fn":"isNativePassthrough","args":["İstanbul","ΣΊΣΥΦΟΣ"],"ok":false}
-{"fn":"isNativePassthrough","args":["İstanbul","a😀b"],"ok":false}
-{"fn":"isNativePassthrough","args":["İstanbul","﻿bom"],"ok":false}
-{"fn":"isNativePassthrough","args":["İstanbul","a²b x½ y①"],"ok":false}
-{"fn":"isNativePassthrough","args":["İstanbul","aⅠb Ⅻ"],"ok":false}
-{"fn":"isNativePassthrough","args":["İstanbul","a𐐀b 𝐀bc"],"ok":false}
-{"fn":"isNativePassthrough","args":["İstanbul","कि ٣٤"],"ok":false}
+{"fn":"detectClientTool","args":[["a",1],{"a":"b"}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{"a":"b"},0],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[true,[]],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{"a":"b"},["a",1]],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{"a":"b"},{}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[null,{"a":"b"}],"error":"Cannot read properties of null (reading 'user-agent')","error_type":"TypeError","post":true}
+{"fn":"detectClientTool","args":[null,{"$undefined":true}],"error":"Cannot read properties of null (reading 'user-agent')","error_type":"TypeError","post":true}
+{"fn":"detectClientTool","args":[0,[]],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[[],0],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[["a",1]],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{"a":{"b":"c"}},"x"],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{"$undefined":true},{"a":"b"}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{"$undefined":true},true],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[["a",1],{}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{"$undefined":true}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[["a",1],true],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{},{"$undefined":true}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[[]],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{"a":"b"},{"$undefined":true}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[true],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[[],{}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{"$undefined":true},0],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{"$undefined":true},["a",1]],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[0,{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[true,null],"error":"Cannot read properties of null (reading 'userAgent')","error_type":"TypeError","post":true}
+{"fn":"detectClientTool","args":[{"a":"b"}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[null,[]],"error":"Cannot read properties of null (reading 'user-agent')","error_type":"TypeError","post":true}
+{"fn":"detectClientTool","args":[{"$undefined":true},{}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[true,true],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[null,["a",1]],"error":"Cannot read properties of null (reading 'user-agent')","error_type":"TypeError","post":true}
+{"fn":"detectClientTool","args":[{"$undefined":true},{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[null,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'user-agent')","error_type":"TypeError","post":true}
+{"fn":"detectClientTool","args":["x",{"$undefined":true}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[0,["a",1]],"ok":null,"post":true}
+{"fn":"detectClientTool","args":["x"],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{"$undefined":true},"x"],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[null,{}],"error":"Cannot read properties of null (reading 'user-agent')","error_type":"TypeError","post":true}
+{"fn":"detectClientTool","args":[{"a":{"b":"c"}},[]],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[null,null],"error":"Cannot read properties of null (reading 'user-agent')","error_type":"TypeError","post":true}
+{"fn":"detectClientTool","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{"a":"b"},true],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[true,"x"],"ok":null,"post":true}
+{"fn":"detectClientTool","args":["x",{}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[["a",1],["a",1]],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{},{}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[["a",1],null],"error":"Cannot read properties of null (reading 'userAgent')","error_type":"TypeError","post":true}
+{"fn":"detectClientTool","args":["x",true],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[["a",1],{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{},"x"],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{"$undefined":true},null],"error":"Cannot read properties of null (reading 'userAgent')","error_type":"TypeError","post":true}
+{"fn":"detectClientTool","args":[true,{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{},[]],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{"$undefined":true},{"$undefined":true}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[[],true],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{"a":{"b":"c"}},null],"error":"Cannot read properties of null (reading 'userAgent')","error_type":"TypeError","post":true}
+{"fn":"detectClientTool","args":[{},true],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[0,"x"],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{},{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[["a",1],[]],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{"a":"b"},[]],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[[],["a",1]],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[0,{"$undefined":true}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[null],"error":"Cannot read properties of null (reading 'user-agent')","error_type":"TypeError","post":true}
+{"fn":"detectClientTool","args":[0,0],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{"a":{"b":"c"}},0],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[[],{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":["x","x"],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[true,0],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[[],[]],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[0],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":["x",0],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[0,true],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[null,"x"],"error":"Cannot read properties of null (reading 'user-agent')","error_type":"TypeError","post":true}
+{"fn":"detectClientTool","args":[true,{}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{},{"a":"b"}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[["a",1],"x"],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[0,null],"error":"Cannot read properties of null (reading 'userAgent')","error_type":"TypeError","post":true}
+{"fn":"detectClientTool","args":[[],{"a":"b"}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":["x",[]],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[["a",1],{"$undefined":true}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[[],"x"],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{},null],"error":"Cannot read properties of null (reading 'userAgent')","error_type":"TypeError","post":true}
+{"fn":"detectClientTool","args":[[],null],"error":"Cannot read properties of null (reading 'userAgent')","error_type":"TypeError","post":true}
+{"fn":"detectClientTool","args":[{},["a",1]],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{"$undefined":true},[]],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[true,{"$undefined":true}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":["x",{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[["a",1],0],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{"a":{"b":"c"}},["a",1]],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[true,{"a":"b"}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{"a":{"b":"c"}},{}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{"a":{"b":"c"}},{"$undefined":true}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[0,{}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[null,true],"error":"Cannot read properties of null (reading 'user-agent')","error_type":"TypeError","post":true}
+{"fn":"detectClientTool","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[null,0],"error":"Cannot read properties of null (reading 'user-agent')","error_type":"TypeError","post":true}
+{"fn":"detectClientTool","args":[{"a":{"b":"c"}},true],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[[],{"$undefined":true}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":["x",{"a":"b"}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{"a":"b"},"x"],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{"a":"b"},{"a":"b"}],"ok":null,"post":true}
+{"fn":"detectClientTool","args":["x",null],"error":"Cannot read properties of null (reading 'userAgent')","error_type":"TypeError","post":true}
+{"fn":"detectClientTool","args":[{"a":"b"},null],"error":"Cannot read properties of null (reading 'userAgent')","error_type":"TypeError","post":true}
+{"fn":"detectClientTool","args":["x",["a",1]],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[true,["a",1]],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[{},0],"ok":null,"post":true}
+{"fn":"detectClientTool","args":[0,{"a":"b"}],"ok":null,"post":true}
+{"fn":"isNativePassthrough","args":["İstanbul","a.b.c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["{name} has {count} items"," {COUNT} ITE"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["tab\tseparated{name} has {count} items","EM"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["emoji 👍🏽 mix","ΣΊΣΥΦΟΣtab\tseparated"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"HELLO"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["ΊΣΥ","ΣΊΣΥΦΟΣ"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"ünïcödé"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["HE","HELLO"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["a.b.c","a..b"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[".leading","abc"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["src/a/b.ts",""],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"a:b:c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},":HELLO"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["src/a/b.ts","trailing.{name} has {count} items"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["ab","emoji 👍🏽 mix"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[":","ΣΊΣΥΦΟΣ"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["key_name-1","a..ba..b"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"é"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["ix","emoji 👍🏽 mix"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["line1\nline2","a.b.c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"Hello World"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["src/a/b.tsa.b.c","c/a/b."],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["ünïcödé","tab\tseparated"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["﻿bom","tab\tseparated"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"a😀b😀cabc"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"﻿bomsrc/a/b.ts"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["trailing.","aili"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["src/a/b.ts","abc"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["straße","İstanbul"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["hello world","ll"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"a"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"{name} has {count} items"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["İstanbul","ab"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["a😀b😀c","a.b.c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["Hello World","ns:key.pathline1\nline2"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["straße","a..b"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["straße","straße"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["﻿bomsrc/a/b.ts",".leadinghello world"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["{name} has {count} items",""],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["é","é"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["日本語のテキスト","ΣΊΣΥΦΟΣ"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["a..b","b"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["{name} has {count} items","hello"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},""],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"./x/**/*.json"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[":","Hello World"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["a./x/**/*.json","./x/**/*.json"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["hello","./x/**/*.json"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["a😀b😀c  padded  ","😀"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["ΣΊΣΥΦΟΣ","src/a/b.ts"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["😀ünïcödé","abc"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["abc","tab\tseparatedline1\nline2"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["😀","😀"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["m","﻿bom"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["a..b","./x/**/*.json"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[".leading","a.b.c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["./x/**/*.json日本語のテキスト","HELLO"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"hello world"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"ns:key.path"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["a.b.c","tab\tseparated:"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["é","a"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["abc","HELLOünïcödé"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"aa..b"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["é","😀"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"tab\tseparated.leading"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["a.b.c","helloline1\nline2"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["ab","tab\tseparated"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["tab\tseparated","B\t"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["ns:key.path","İstanbul  padded  "],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["ünïcödé{","ünïcödé{name} has {count} items"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["tab\tseparated","İstanbul"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["ns:key.path","./x/**/*.json"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["İstanb","İstanbul"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["","HELLO"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["É","é"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["y_name-","key_name-1"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["İstanbul",""],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["a.b.c","tab\tseparated"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[":HELLO","HEL"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["﻿bom","日本語のテキスト"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["日本語のテキスト","a..b"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["straße",":"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["é","a😀b😀c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"a.b.ctrailing."],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["key_name-1","_nam"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["tab\tseparated","arated"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"key_name-1"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["tab\tseparatedstraße","İstanbul"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["","﻿bom  padded  "],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["Hello World","İstanbul"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["  padded  ns:key.path","﻿bom"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"src/a/b.tsa.b.c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"  padded  "],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["  padded  a..b","straße"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["BUL","./x/**/*.jsonİstanbul"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["a:b:cabc","日本語のテキスト"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["İstanbul","./x/**/*.json"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["İstanbul","日本語のテキスト"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},".leading"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["ΣΊΣΥΦΟΣΣΊΣΥΦΟΣ","ünïcödéline1\nline2"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["Hello World","ns:key.path"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["ab","HELLO"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"{name} has {count} itemsns:key.path"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["ΣΊΣΥΦΟΣ","ΣΊΣΥΦΟΣ"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"a  padded  "],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["日本語のテキストHELLO","{name} has {count} items﻿bom"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["key_name-1","ünïcödé"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["./x/**/*.json","trailing."],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["ailing../","trailing../x/**/*.json"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["Hello World","rld"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"src/a/b.ts"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["emoji 👍🏽 mix",""],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["./x/**/*.json","abc"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["abca","ΣΊΣΥΦΟΣ"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["ΣΊΣΥΦΟΣ","key_name-1日本語のテキスト"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"abc"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[".leading","日本語のテキスト"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["HELLO","trailing."],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["hello😀",".leadingkey_name-1"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[".leadinga.b.c","  padded  "],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["a😀b😀c","abc"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["ab","ΣΊΣΥΦΟΣ"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["Hello World","Hello World"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"日本語のテキスト"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["日本語のテキスト","tab\tseparated:"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["İstanbul","{name} has {count} items﻿bom"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["ΣΊΣΥΦΟΣ","abc"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["key_name-1","a:b:c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[" has {count} items","{name} has {count} items"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["﻿bom","﻿"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["u","{name} has {count} items"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["key_name-1","line1\nline2"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["a..b",""],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[":","a"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["日本語のテキスト","a:b:c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["key_name-1","😀"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["日本語のテキスト","HELLO"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["src/a/b.ts","B.T"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["Hello Worldhello","a..b"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"😀"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"abcé"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["key_name-1","key_name-1"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["HELL","HELLO"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["line1\nline2","e1\nline"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"key_name-1ünïcödé"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["a😀b😀c","hello"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[".leading","key_name-1"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["日本語のテキスト","a"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["a..b","key_name-1"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["ünïcödé","abc"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["{name} has {count} items","﻿bom"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"line1\nline2ünïcödé"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["SRC/","src/a/b.ts"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"trailing."],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["ns:key.path","a:b:c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["ΣΊΣΥΦΟΣ","straße"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["HEL","HELLO"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["ns:key.path",""],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"hello worlda..b"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["line1\nline2","{name} has {count} items"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[":a.b.c","hello world"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["src/a/b.ts﻿bom","😀abc"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["日本語のテキスト","  padded  "],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["İstanbul","  padded  "],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["hello","ns:key.pathline1\nline2"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["emoji 👍🏽 mix",".leading"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["trailing.:","straße"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["src/a/b.ts",".leading"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["HELLO","﻿boma:b:c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["é","src/a/b.ts"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["{name} has {count} itemsstraße","{"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[":",":"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["HELLO",".leading"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[".","a.b.c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["a:b:c","C"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["a","a.b.cstraße"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["ab","ns:key.path"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["a","a"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["straße","é"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["hello","a.b.c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["src/a/b.ts","日本語のテキスト"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["İstanbul﻿bom","bom"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["a😀b😀c","src/a/b.ts"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["emoji 👍🏽 mix","ix"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["a","a..b"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["emoji 👍🏽 mix","key_name-1a"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["/b.","src/a/b.ts:"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["日本語のテキストtab\tseparated","語のテキストtab\tsepa"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["trailing.","tab\tseparated"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["Hello World","﻿bom"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"hello"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"İstanbul"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["HELLO","﻿bom"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["日本語のテキスト","のテキスト"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["Hello World",".leading"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["trailing.hello world","./x/**/*.json"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[":","straße"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["a","ns:key.path"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["hello world","日本語のテキスト"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["abkey_name-1","😀İstanbul"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":[{"$undefined":true},"a.b.c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["héllo wörld","a.b.c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["👍🏽 thumbs","a.b.c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["日本語","a.b.c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["","a.b.c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["é","a.b.c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["straße","a.b.c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["ılık ırmak","a.b.c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["👨‍👩‍👧 family","a.b.c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["a b","a.b.c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["ΣΊΣΥΦΟΣ","a.b.c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["a😀b","a.b.c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["﻿bom","a.b.c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["a²b x½ y①","a.b.c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["aⅠb Ⅻ","a.b.c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["a𐐀b 𝐀bc","a.b.c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["कि ٣٤","a.b.c"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["İstanbul","héllo wörld"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["İstanbul","👍🏽 thumbs"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["İstanbul","日本語"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["İstanbul","é"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["İstanbul","İstanbul"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["İstanbul","straße"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["İstanbul","ılık ırmak"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["İstanbul","👨‍👩‍👧 family"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["İstanbul","a b"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["İstanbul","ΣΊΣΥΦΟΣ"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["İstanbul","a😀b"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["İstanbul","﻿bom"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["İstanbul","a²b x½ y①"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["İstanbul","aⅠb Ⅻ"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["İstanbul","a𐐀b 𝐀bc"],"ok":false,"post":true}
+{"fn":"isNativePassthrough","args":["İstanbul","कि ٣٤"],"ok":false,"post":true}

@@ -1,0 +1,279 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "unit": "open-sse/rtk/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "rtk",
+  "exports": [
+    {
+      "name": "formatHeadroomLog",
+      "file": "open-sse/rtk/headroom.js",
+      "line": 526,
+      "params": [
+        {
+          "name": "stats",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "formatHeadroomSizeLog",
+      "file": "open-sse/rtk/headroom.js",
+      "line": 535,
+      "params": [
+        {
+          "name": "diagnostics",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isHeadroomPhantomSavings",
+      "file": "open-sse/rtk/headroom.js",
+      "line": 545,
+      "params": [
+        {
+          "name": "stats",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "diagnostics",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "minShrinkRatio",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "formatRtkLog",
+      "file": "open-sse/rtk/index.js",
+      "line": 149,
+      "params": [
+        {
+          "name": "stats",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "formatPxpipeLog",
+      "file": "open-sse/rtk/pxpipe.js",
+      "line": 100,
+      "params": [
+        {
+          "name": "summary",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "safeApply",
+      "file": "open-sse/rtk/applyFilter.js",
+      "line": 3,
+      "reason": "calls its parameter `fn`: a function value cannot cross the bridge"
+    },
+    {
+      "name": "injectCaveman",
+      "file": "open-sse/rtk/caveman.js",
+      "line": 7,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "compressMessages",
+      "file": "open-sse/rtk/index.js",
+      "line": 8,
+      "reason": "prints (`console.warn`): the recording only compares return values, not output"
+    },
+    {
+      "name": "injectPonytail",
+      "file": "open-sse/rtk/ponytail.js",
+      "line": 7,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "injectSystemPrompt",
+      "file": "open-sse/rtk/systemInject.js",
+      "line": 14,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "autoDetectFilter",
+      "file": "open-sse/rtk/autodetect.js",
+      "line": 42,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "returns a JS filter function (BY_NAME map); the name detection itself is already ported in rust/rtk-autodetect"
+    },
+    {
+      "name": "injectCustomPrompt",
+      "file": "open-sse/rtk/customPrompt.js",
+      "line": 9,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "format",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "text",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "mutates `body` in place through injectSystemPrompt (edit replay is JS-side)"
+    },
+    {
+      "name": "compressWithHeadroom",
+      "file": "open-sse/rtk/headroom.js",
+      "line": 404,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "arg1",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "mutates": [
+        "body"
+      ],
+      "reason": "async fetch() to the Headroom proxy plus in-place body mutation"
+    },
+    {
+      "name": "compressWithPxpipe",
+      "file": "open-sse/rtk/pxpipe.js",
+      "line": 32,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "arg1",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "async injected transform + setTimeout race + body replacement"
+    },
+    {
+      "name": "resolveFilter",
+      "file": "open-sse/rtk/registry.js",
+      "line": 34,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "returns a function reference from the filters/ registry"
+    },
+    {
+      "name": "allFilters",
+      "file": "open-sse/rtk/registry.js",
+      "line": 38,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "returns the REGISTRY object of function references"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "unit": "src/app/api/oauth/kiro/import/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "kiro-oauth-import",
+  "exports": [],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "POST",
+      "file": "src/app/api/oauth/kiro/import/route.js",
+      "line": 11,
+      "params": [
+        {
+          "name": "request",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "prints": true,
+      "reason": "Next.js route handler: KiroService.refreshToken live network + createProviderConnection DB write + NextResponse \u2014 stays JS-side"
+    }
+  ],
+  "notes": "POST validates refreshToken, branches IDC vs social via KiroService.refreshToken, extracts email via JWT, persists via createProviderConnection. All IO-bound. record impossible: module imports next/server (ERR_MODULE_NOT_FOUND under plain Node)."
+}

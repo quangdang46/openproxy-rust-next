@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next",
   "unit": "rust/openai-to-cursor-request/oracle.mjs",
   "language": "ts",
   "kind": "napi",
@@ -11,10 +11,30 @@
       "file": "rust/openai-to-cursor-request/oracle.mjs",
       "line": 33,
       "params": [
-        { "name": "model", "ts_type": "unknown", "optional": false, "rest": false },
-        { "name": "body", "ts_type": "unknown", "optional": false, "rest": false },
-        { "name": "stream", "ts_type": "unknown", "optional": false, "rest": false },
-        { "name": "credentials", "ts_type": "unknown", "optional": false, "rest": false }
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "stream",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "credentials",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
       ],
       "returns": "unknown",
       "is_async": false,

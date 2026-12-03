@@ -1,5 +1,27 @@
 {
   "unit": "rust/commandcode-to-openai/oracle.mjs",
   "files": 1,
-  "fingerprint": "939525bc968635f9"
+  "fingerprint": "e668acd0d498ef28",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 210,
+  "cases_hash": "d63f62a0f22efb2b",
+  "coverage": {
+    "lines": 228,
+    "reached": 45,
+    "files": [
+      {
+        "file": "rust/commandcode-to-openai/oracle.mjs",
+        "lines": 228,
+        "reached": 45,
+        "missed": "15-26, 29-47, 50-63, 66-70, 73-81, 84-86, 88-101, 103-109, 118-119, 138-139, 141-234, 237-238"
+      }
+    ]
+  },
+  "generated": 210,
+  "dropped": 0,
+  "inapplicable": 0
 }

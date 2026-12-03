@@ -1,5 +1,27 @@
 {
   "unit": "rust/antigravity-to-openai-request/oracle.mjs",
   "files": 1,
-  "fingerprint": "ade90880ea759bc3"
+  "fingerprint": "84e81dda87d17b06",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 211,
+  "cases_hash": "bbcbc264811cdcce",
+  "coverage": {
+    "lines": 243,
+    "reached": 40,
+    "files": [
+      {
+        "file": "rust/antigravity-to-openai-request/oracle.mjs",
+        "lines": 243,
+        "reached": 40,
+        "missed": "16-18, 21-24, 27-39, 43-47, 61-74, 76-81, 85-89, 93-103, 107-122, 129-130, 132, 135-137, 139-140, 143-149, 151-153, 155-156, 160-161, 163-165, 167-170, 172-177, 179-185, 187-190, 192-200, 202-213, 215-223, 225-242, 244-255, 257-267, 269-270, 273-279"
+      }
+    ]
+  },
+  "generated": 211,
+  "dropped": 0,
+  "inapplicable": 0
 }

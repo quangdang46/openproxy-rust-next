@@ -1,0 +1,128 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "unit": "src/mitm/dns/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "mitm-dns",
+  "exports": [],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "addDNSEntry",
+      "file": "src/mitm/dns/dnsConfig.js",
+      "line": 146,
+      "reason": "fs.readFileSync/write + execWithPassword/atomicWriteHostsWin/runElevatedPowerShell \u2014 fs/process IO"
+    },
+    {
+      "name": "removeDNSEntry",
+      "file": "src/mitm/dns/dnsConfig.js",
+      "line": 185,
+      "reason": "fs.readFileSync/write + execWithPassword/atomicWriteHostsWin/runElevatedPowerShell \u2014 fs/process IO"
+    },
+    {
+      "name": "removeAllDNSEntries",
+      "file": "src/mitm/dns/dnsConfig.js",
+      "line": 220,
+      "reason": "loops removeDNSEntry \u2014 fs/process IO"
+    },
+    {
+      "name": "removeAllDNSEntriesSync",
+      "file": "src/mitm/dns/dnsConfig.js",
+      "line": 234,
+      "reason": "fs.existsSync/readFileSync/writeFileSync + execSync DNS flush \u2014 fs/process IO"
+    },
+    {
+      "name": "execWithPassword",
+      "file": "src/mitm/dns/dnsConfig.js",
+      "line": 69,
+      "params": [
+        {
+          "name": "command",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "password",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "spawns sudo/sh via child_process and pipes the sudo password on stdin \u2014 process IO"
+    },
+    {
+      "name": "isSudoAvailable",
+      "file": "src/mitm/dns/dnsConfig.js",
+      "line": 41,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "execSync(\"command -v sudo\") \u2014 process IO + IS_WIN env"
+    },
+    {
+      "name": "canRunSudoWithoutPassword",
+      "file": "src/mitm/dns/dnsConfig.js",
+      "line": 51,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "execSync(\"sudo -n true\") \u2014 process IO"
+    },
+    {
+      "name": "isSudoPasswordRequired",
+      "file": "src/mitm/dns/dnsConfig.js",
+      "line": 61,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "composes isSudoAvailable/canRunSudoWithoutPassword (process IO)"
+    },
+    {
+      "name": "checkDNSEntry",
+      "file": "src/mitm/dns/dnsConfig.js",
+      "line": 116,
+      "params": [
+        {
+          "name": "host",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "fs.readFileSync(HOSTS_FILE) \u2014 fs IO + env-derived HOSTS_FILE"
+    },
+    {
+      "name": "checkAllDNSStatus",
+      "file": "src/mitm/dns/dnsConfig.js",
+      "line": 130,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "fs.readFileSync(HOSTS_FILE) \u2014 fs IO + env-derived HOSTS_FILE"
+    }
+  ]
+}

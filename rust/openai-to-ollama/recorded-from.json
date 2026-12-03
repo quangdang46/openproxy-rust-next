@@ -1,5 +1,27 @@
 {
   "unit": "rust/openai-to-ollama/oracle.mjs",
   "files": 1,
-  "fingerprint": "feb17b78920dfcc1"
+  "fingerprint": "c099546c5c40be10",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 209,
+  "cases_hash": "dc8e2555ad7c424f",
+  "coverage": {
+    "lines": 158,
+    "reached": 46,
+    "files": [
+      {
+        "file": "rust/openai-to-ollama/oracle.mjs",
+        "lines": 158,
+        "reached": 46,
+        "missed": "10-18, 29-31, 35-37, 41-43, 47-48, 52-53, 67-68, 70-79, 81-86, 88-89, 91-97, 99-101, 103-113, 115-121, 123-126, 128-129, 131-134, 136-138, 140-141, 143, 150-153, 155-159, 161-162, 164-165, 173-174, 176, 178-179, 181-182, 184-185, 187-188, 190-191"
+      }
+    ]
+  },
+  "generated": 209,
+  "dropped": 0,
+  "inapplicable": 0
 }

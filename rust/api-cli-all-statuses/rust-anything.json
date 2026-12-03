@@ -1,0 +1,24 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "unit": "src/app/api/cli-tools/all-statuses/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "api-cli-all-statuses",
+  "exports": [],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "GET",
+      "file": "src/app/api/cli-tools/all-statuses/route.js",
+      "line": 47,
+      "params": [],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "Next.js route handler: Promise.all fan-out to 21 cli-tools/*-settings GET route handlers + NextResponse \u2014 stays JS-side"
+    }
+  ]
+}

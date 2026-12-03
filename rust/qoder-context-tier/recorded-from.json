@@ -1,5 +1,33 @@
 {
   "unit": "open-sse/shared/qoder/contextTier.js",
-  "files": 1,
-  "fingerprint": "4d51ffe3bb00805d"
+  "files": 3,
+  "fingerprint": "e56487d6222ef916",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 239,
+  "cases_hash": "058458729b34853e",
+  "coverage": {
+    "lines": 435,
+    "reached": 271,
+    "files": [
+      {
+        "file": "open-sse/shared/qoder/contextTier.js",
+        "lines": 78,
+        "reached": 63,
+        "missed": "71-85"
+      },
+      {
+        "file": "/Users/tranquangdang21/Projects/openproxy-rust-next/rust/qoder-context-tier/index.cjs",
+        "lines": 357,
+        "reached": 208,
+        "missed": "9-20, 24-35, 38-40, 42-46, 66, 72-79, 98-102, 109-113, 146, 157-160, 168-171, 173, 175, 196-199, 220-223, 244, 268-330, 337-340, 357-367"
+      }
+    ]
+  },
+  "generated": 239,
+  "dropped": 0,
+  "inapplicable": 0
 }

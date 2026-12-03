@@ -1,0 +1,55 @@
+{
+ "schema": "rust-anything/bridge@1",
+ "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+ "unit": "open-sse/executors/chatgpt-web/sentinel.js",
+ "language": "ts",
+ "kind": "napi",
+ "crate_name": "chatgpt-web-sentinel",
+ "exports": [
+  {
+   "name": "sentinelHash",
+   "file": "open-sse/executors/chatgpt-web/sentinel.js",
+   "line": 28,
+   "params": [
+    {
+     "name": "input",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false
+  }
+ ],
+ "classes": [],
+ "js_only": [
+  {
+   "name": "TurnstileRequiredError",
+   "file": "open-sse/executors/chatgpt-web/sentinel.js",
+   "line": 110,
+   "reason": "class: extends another class"
+  },
+  {
+   "name": "buildPrepareToken",
+   "file": "open-sse/executors/chatgpt-web/sentinel.js",
+   "line": 83,
+   "reason": "Math.random picks + new Date() + crypto.randomUUID make output nondeterministic; recording cannot pin it"
+  },
+  {
+   "name": "solveProofOfWork",
+   "file": "open-sse/executors/chatgpt-web/sentinel.js",
+   "line": 94,
+   "reason": "buildFingerprint uses Math.random/Date/performance.now/randomUUID + up to 500k iterations; nondeterministic"
+  },
+  {
+   "name": "fetchSentinelHeaders",
+   "file": "open-sse/executors/chatgpt-web/sentinel.js",
+   "line": 144,
+   "reason": "fetch() network IO to chatgpt.com sentinel endpoints"
+  }
+ ]
+}

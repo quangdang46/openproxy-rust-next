@@ -1,200 +1,200 @@
-{"fn":"qoderEncodeBody","args":["İstanbul"],"ok":"#EFrJHgh%Gd^"}
-{"fn":"qoderEncodeBody","args":[[]],"ok":""}
-{"fn":"qoderEncodeBody","args":[{}],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received an instance of Object"}
-{"fn":"qoderEncodeBody","args":["key_name-1./x/**/*.json"],"ok":"qsGO)^u(I$atV,Ibmoqsc*P(FQx(QiuS"}
-{"fn":"qoderEncodeBody","args":[null],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received null"}
-{"fn":"qoderEncodeBody","args":[true],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received type boolean (true)"}
-{"fn":"qoderEncodeBody","args":["emoji 👍🏽 mix"],"ok":"MXw&uSLIqKACMeoeDS.bPOz&"}
-{"fn":"qoderEncodeBody","args":["x"],"ok":"$_$m"}
-{"fn":"qoderEncodeBody","args":["a"],"ok":"$p$#"}
-{"fn":"qoderEncodeBody","args":["日本語のテキスト"],"ok":"ctIIcQIIlBsmIIHhIIlHIIQ)mLQ)Yryc"}
-{"fn":"qoderEncodeBody","args":[{"a":"b"}],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received an instance of Object"}
-{"fn":"qoderEncodeBody","args":["Hello World"],"ok":"YuHp$Hq&F(W,HFru"}
-{"fn":"qoderEncodeBody","args":["abc"],"ok":"MSK#"}
-{"fn":"qoderEncodeBody","args":[":日本語のテキスト"],"ok":"UmlohmlR*_$$EhldUhlRihlolhPx)mPNUl*s"}
-{"fn":"qoderEncodeBody","args":[0],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received type number (0)"}
-{"fn":"qoderEncodeBody","args":["  padded  HELLO"],"ok":"ig@T%vCzDSp&BTBodf#S"}
-{"fn":"qoderEncodeBody","args":[{"a":{"b":"c"}}],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received an instance of Object"}
-{"fn":"qoderEncodeBody","args":[["a",1]],"ok":"$_T_"}
-{"fn":"qoderEncodeBody","args":["./x/**/*.json  padded  "],"ok":"gzDHFzBo_$nhPEjbu*_&NHG*WIGYnsGY"}
-{"fn":"qoderEncodeBody","args":["a..bns:key.path"],"ok":"Qf#xCnQ^lOtLm,#,Ih#O"}
-{"fn":"qoderEncodeBody","args":["﻿bom"],"ok":"Wth!#OXX"}
-{"fn":"qoderEncodeBody","args":["a😀b😀c"],"ok":"#&HV$Bd*qKA#eoeO"}
-{"fn":"qoderEncodeBody","args":["a..b:"],"ok":"n$Ih#M#,"}
-{"fn":"qoderEncodeBody","args":[".leading"],"ok":"uON$#SC)GO%L"}
-{"fn":"qoderEncodeBody","args":["HELLO  padded  "],"ok":"CLDo_&q&BZdiDH,TFV@T"}
-{"fn":"qoderEncodeBody","args":["ünïcödéa😀b😀c"],"ok":"GfEQ*_#f$$DzfyLiqKA#&HfX%hfyWMfX"}
-{"fn":"qoderEncodeBody","args":["{name} has {count} items"],"ok":"CWBHLwDS.^iiNYdX#(W.uEm(QiuSFWBH"}
-{"fn":"qoderEncodeBody","args":["hello world"],"ok":"YuHp$Hq&J(WPHFru"}
-{"fn":"qoderEncodeBody","args":["a:b:c"],"ok":"V$)*lO#@"}
-{"fn":"qoderEncodeBody","args":["trailing."],"ok":"uONhPS%)JZKi"}
-{"fn":"qoderEncodeBody","args":["src/a/b.ts"],"ok":"wNf$$(Tb#*QNkKMG"}
-{"fn":"qoderEncodeBody","args":["line1\nline2a:b:c"],"ok":"lOBy#f$$uHLhD@KiuHLhD@Tc"}
-{"fn":"qoderEncodeBody","args":["ünïcödé"],"ok":"zfyz$yWMfXDfX%hf"}
-{"fn":"qoderEncodeBody","args":["line1\nline2"],"ok":"hD@B$@TcuHLuHLhD"}
-{"fn":"qoderEncodeBody","args":["key_name-1"],"ok":"tVp$$(QiuSaP(FQx"}
-{"fn":"qoderEncodeBody","args":["日本語のテキスト日本語のテキスト"],"ok":"mIIHhIIlHIIctIIcQIIlBIctIIcQIIlBQ)mLQ)YrycsQ)mLQ)YrycsmIIHhIIlHI"}
-{"fn":"qoderEncodeBody","args":["a😀b😀cünïcödé"],"ok":"vRtO@Rsp$$A#&HvRbHXRU(#eoeOBd*qK"}
-{"fn":"qoderEncodeBody","args":[":"],"ok":"$&$l"}
-{"fn":"qoderEncodeBody","args":["a.b.c"],"ok":"V$Q*GO#,"}
-{"fn":"qoderEncodeBody","args":["ΣΊΣΥΦΟΣ"],"ok":"ye^sV$yM^sxl)r^svl*r"}
-{"fn":"qoderEncodeBody","args":["ünïcödéΣΊΣΥΦΟΣ"],"ok":")NyO^)!lnf$$fyElnqyc^svlfX%hfyWMfXDz"}
-{"fn":"qoderEncodeBody","args":["aa😀b😀c"],"ok":"eOBdMQ*_#bo#SZfE"}
-{"fn":"qoderEncodeBody","args":["HELLO"],"ok":"q$FV@T,T"}
-{"fn":"qoderEncodeBody","args":["tab\tseparated"],"ok":"CLD_$$jLNHgY#xJHg*ox"}
-{"fn":"qoderEncodeBody","args":["ns:key.path"],"ok":"iJH&$(FQGEduEVyP"}
-{"fn":"qoderEncodeBody","args":["key_name-1straße"],"ok":"NOZRE(a$uSatVxjwP(FQx(Qi"}
-{"fn":"qoderEncodeBody","args":["a..b"],"ok":"$$Ih#&#,"}
-{"fn":"qoderEncodeBody","args":["abc./x/**/*.json"],"ok":"PEjbu&$$GYnsGYnh#SKMG*WI"}
-{"fn":"qoderEncodeBody","args":["straße"],"ok":"Dp$$#NleNkCY"}
-{"fn":"qoderEncodeBody","args":["  padded    padded  "],"ok":"zDHFzBo_$Sp&Bo_&NHgBodf#SCzD"}
-{"fn":"qoderEncodeBody","args":["  padded  "],"ok":"&B_$$SCzDSpBodf#"}
-{"fn":"qoderEncodeBody","args":[""],"ok":""}
-{"fn":"qoderEncodeBody","args":["İstanbulns:key.path"],"ok":"QGEdiJH&$EFruEVyP(F%Gd^JHgh#"}
-{"fn":"qoderEncodeBody","args":["hello"],"ok":"q$FruHPH"}
-{"fn":"qoderEncodeBody","args":["abca😀b😀c"],"ok":"A#&HV$oeOBd*qK#SKM#e"}
-{"fn":"qoderEncodeBody","args":["ab"],"ok":"$SB#"}
-{"fn":"qoderEncodeBody","args":["é"],"ok":"dNYD"}
-{"fn":"qoderEncodeBody","args":["./x/**/*.jsoné"],"ok":"uOxV&p$$GYnhPEjbG*WIGYns"}
-{"fn":"qoderEncodeBody","args":["hello.leading"],"ok":"LhDf$$qhuHFiDHPHFruH"}
-{"fn":"qoderEncodeBody","args":["😀"],"ok":"$$A#&_qK"}
-{"fn":"qoderEncodeBody","args":[".leadingemoji 👍🏽 mix"],"ok":"qKAvb,dtPx&$uSWsP,RfEQHjGO%L#SC)uOJL"}
-{"fn":"qoderEncodeBody","args":["hello worldstraße"],"ok":"JZKifQWLJ(WYuHC^PHFruHq&"}
-{"fn":"qoderEncodeBody","args":["日本語のテキスト.leading"],"ok":"lBGO%L#SC)uON$HhIIlHIIctIIcQIIQ)mLQ)YrycsmII"}
-{"fn":"qoderEncodeBody","args":["straße{name} has {count} items"],"ok":"Qwe,d)JHFtNf$$.Le,dn#xV&m(jbJSNkCY#NleDxth#S"}
-{"fn":"qoderEncodeBody","args":["  padded  {name} has {count} items"],"ok":"JSQwe,d)JHFtNf$$#S.Le,dn#xV&m(jbBodf#SCzDSp&BZth"}
-{"fn":"qoderEncodeBody","args":["key_name-1é"],"ok":"xV&p$$QiuSatVSP(FQx("}
-{"fn":"qoderEncodeBody","args":["emoji 👍🏽 mixtrailing."],"ok":"JZKiPS%)uONhMeoeMXw&uSLIDS.bPOz&qKAC"}
-{"fn":"qoderEncodeBody","args":["hello  padded  "],"ok":"CLDo_&q&BZdiDHPHFruH"}
-{"fn":"qoderEncodeBody","args":["İstanbulHello World"],"ok":"&F(WYuHp$EFr,HFruHq%Gd^JHgh#"}
-{"fn":"qoderEncodeBody","args":["ΣΊΣΥΦΟΣtab\tseparated"],"ok":"N(Ff#xKiJHFz)rye^sjw#SBK^svl*ryM^sxl"}
-{"fn":"qoderEncodeBody","args":["./x/**/*.json"],"ok":"jbu&$$nsGYnhPEG*WIGY"}
-{"fn":"qoderEncodeBody","args":["tab\tseparatedİstanbul"],"ok":"CiuOK.u_$$gY#xCLDV,fNkJHg*oxjLNH"}
-{"fn":"qoderEncodeBody","args":["ns:key.pathHELLO"],"ok":"Ca%V@f$$GEdiJHiBuEVyP(FQ"}
-{"fn":"qoderEncodeBody","args":["straßeİstanbul"],"ok":"uOK.u_$$DN,fNkCiNkCY#Nle"}
-{"fn":"qoderEncodeBody","args":["key_name-1😀"],"ok":"oeOB_$QiuSatVeP(FQx("}
-{"fn":"qoderEncodeBody","args":["key_name-1src/a/b.ts"],"ok":"iG(BhJZV$SatVxjY#YWP(FQx(Qiu"}
-{"fn":"qoderEncodeBody","args":["hello worldhello"],"ok":"DS%ruf$$J(WYuHCnPHFruHq&"}
-{"fn":"qoderEncodeBody","args":["éHello World"],"ok":"WYuHp$FruHq&F(DNYd,H"}
-{"fn":"qoderEncodeBody","args":["😀a"],"ok":"T$A#&HqK"}
-{"fn":"qoderEncodeBody","args":["﻿boma:b:c"],"ok":"*lOV$OWt#@)XXh!#"}
-{"fn":"qoderEncodeBody","args":["HELLOHELLO"],"ok":"V@f$$TWBCa%,TFV@"}
-{"fn":"qoderEncodeBody","args":["a.b.c:"],"ok":"VyQ*GO#,"}
-{"fn":"qoderEncodeBody","args":["a.b.ctrailing."],"ok":"LhDYI$jwNOg)uH#,Q*GO"}
-{"fn":"qoderEncodeBody","args":["İstanbula"],"ok":"r#p$$Hgh#EF%Gd^J"}
-{"fn":"qoderEncodeBody","args":["é:"],"ok":"$$Ydl&DN"}
-{"fn":"qoderEncodeBody","args":["éhello"],"ok":"uHq$PHFrDNYd"}
-{"fn":"qoderEncodeBody","args":["﻿bomtrailing."],"ok":"%)uONhWtJZKiPSXXh!#O"}
-{"fn":"qoderEncodeBody","args":["trailing.﻿bom"],"ok":"h!#OWt%)uONhXXJZKiPS"}
-{"fn":"qoderEncodeBody","args":["abé"],"ok":"T$KL^B#S"}
-{"fn":"qoderEncodeBody","args":[".leadingΣΊΣΥΦΟΣ"],"ok":"yO^)!lnf$$elnqyc^svl)NGO%L#SC)uO"}
-{"fn":"qoderEncodeBody","args":["emoji 👍🏽 mixhello world"],"ok":"ruHq&J(WYuHp$eoeMXw&uSLIPHFDS.bPOz&qKACM"}
-{"fn":"qoderEncodeBody","args":["ünïcödétrailing."],"ok":")uHLhDYI$XDzfyLwNOgfX%hfyWMf"}
-{"fn":"qoderEncodeBody","args":["é﻿bom"],"ok":"#OWtXXh!DNYd"}
-{"fn":"qoderEncodeBody","args":["aba..b"],"ok":"Q*KiG*#S"}
-{"fn":"qoderEncodeBody","args":["tab\tseparatedtab\tseparated"],"ok":"DxdiNOgwDSp$#xCLDZCi#&L^JHg*oxjLNHgY"}
-{"fn":"qoderEncodeBody","args":["hello worldHELLO"],"ok":"Ca%V@f$$J(WYuHCBPHFruHq&"}
-{"fn":"qoderEncodeBody","args":["  padded  a😀b😀c"],"ok":"_#boeOBdMSp&BHZfEQ*Bodf#SCzD"}
-{"fn":"qoderEncodeBody","args":["abctrailing."],"ok":")uONhZKiPS%#SKMJ"}
-{"fn":"qoderEncodeBody","args":[":a"],"ok":"$OTl"}
-{"fn":"qoderEncodeBody","args":["emoji 👍🏽 mixsrc/a/b.ts"],"ok":"MG(Tb#*QwNf$$eoeMXw&uSLINkKDS.bPOz&qKACM"}
-{"fn":"qoderEncodeBody","args":["a..ba😀b😀c"],"ok":"oeOBdMZfEQ*_#b#,Ih#O"}
-{"fn":"qoderEncodeBody","args":["HELLOline1\nline2"],"ok":"PSQLV&$$PSQLVp)r,TFV@TWr"}
-{"fn":"qoderEncodeBody","args":["a..b.leading"],"ok":"zPSQE*QrDSg#,Ih#"}
-{"fn":"qoderEncodeBody","args":["{name} has {count} itemstrailing."],"ok":".^JZKiPS%)uONhdX#(W.uECWBHLwDSm(QiuSFWBHiiNY"}
-{"fn":"qoderEncodeBody","args":["straßeHello World"],"ok":"BgJbNO%zDaiLuH%bNkCY#Nle"}
-{"fn":"qoderEncodeBody","args":["key_name-1Hello World"],"ok":"bBgJbNO%zSatVaiLuH%P(FQx(Qiu"}
-{"fn":"qoderEncodeBody","args":["src/a/b.tsé"],"ok":"xV&p$$Tb#*QwN(NkKMG("}
-{"fn":"qoderEncodeBody","args":["{name} has {count} itemskey_name-1"],"ok":"P(FQx(QiuSatVp$$#(W.uECWBHLwDS.^m(QiuSFWBHiiNYdX"}
-{"fn":"qoderEncodeBody","args":["İstanbul{name} has {count} items"],"ok":"W.uECWBHLwDS.^QiuSFWBHiiNYdX#(%Gd^JHgh#EFrm("}
-{"fn":"qoderEncodeBody","args":["a😀b😀csrc/a/b.ts"],"ok":"b#,W*GEC^KA#&Hj^NOV#eoeOBd*q"}
-{"fn":"qoderEncodeBody","args":["é{name} has {count} items"],"ok":"uECWBHLwDS.^BHiiNYdX#(W.DNYdm(QiuSFW"}
-{"fn":"qoderEncodeBody","args":["😀a😀b😀c"],"ok":"oeOBdMZfEQ*_#bqKA#&H"}
-{"fn":"qoderEncodeBody","args":["atrailing."],"ok":"EG&$$SLrPSQ#xCY#"}
-{"fn":"qoderEncodeBody","args":["İstanbulemoji 👍🏽 mix"],"ok":"MeoeMXw&uSLIDS.bPOz&qKAC%Gd^JHgh#EFr"}
-{"fn":"qoderEncodeBody","args":["{name} has {count} itemsΣΊΣΥΦΟΣ"],"ok":"l*ryM^sxl)rye^sV$(W.uECWBHLwDS.^^svm(QiuSFWBHiiNYdX#"}
-{"fn":"qoderEncodeBody","args":["tab\tseparateda😀b😀c"],"ok":"*_#boeOBdMgY#xCLDHZfEQJHg*oxjLNH"}
-{"fn":"qoderEncodeBody","args":["a..bline1\nline2"],"ok":"%)uOaY%)uOa%oO#,Ih#O"}
-{"fn":"qoderEncodeBody","args":["HELLOa"],"ok":"WiFV@T,T"}
-{"fn":"qoderEncodeBody","args":["İstanbulab"],"ok":"r#SB$Hgh#EF%Gd^J"}
-{"fn":"qoderEncodeBody","args":["ünïcödé  padded  "],"ok":"iDHCLDo_&XDzfyz&BZdfX%hfyWMf"}
-{"fn":"qoderEncodeBody","args":["aemoji 👍🏽 mix"],"ok":"WBH.)m_$$voez#kfEIA#SFtu())B"}
-{"fn":"qoderEncodeBody","args":["abns:key.path"],"ok":"gwP_$$)UDxzhNH#SKhN^"}
-{"fn":"qoderEncodeBody","args":["éİstanbul"],"ok":"h#EFrGd^JHgDNYd%"}
-{"fn":"qoderEncodeBody","args":["{name} has {count} itemsünïcödé"],"ok":"fX%hfyWMfXDzfyz$#(W.uECWBHLwDS.^m(QiuSFWBHiiNYdX"}
-{"fn":"qoderEncodeBody","args":[":hello world"],"ok":"bNO%zH%bBZJlOiLu"}
-{"fn":"qoderEncodeBody","args":[".leadingabc"],"ok":"i#OV$SC)uOJGO%L#"}
-{"fn":"qoderEncodeBody","args":["éhello world"],"ok":"WYuHp$FruHq&J(DNYdPH"}
-{"fn":"qoderEncodeBody","args":["tab\tseparatedline1\nline2"],"ok":"a%oO%)uOaYgY#xCLDH%)uOJHg*oxjLNH"}
-{"fn":"qoderEncodeBody","args":["Hello Worlda😀b😀c"],"ok":"GfEQ*_#f$$WYuHCiqKA#&H,HFruHq&F("}
-{"fn":"qoderEncodeBody","args":[":a😀b😀c"],"ok":"eOBdMQ*_#bolOZfE"}
-{"fn":"qoderEncodeBody","args":["ünïcödéns:key.path"],"ok":"zhNHgwP_$$DzfyLhN^)UDxfX%hfyWMfX"}
-{"fn":"qoderEncodeBody","args":["HELLOstraße"],"ok":"ifQWLTW^JZK,TFV@"}
-{"fn":"qoderEncodeBody","args":["HELLO:"],"ok":"qyFV@T,T"}
-{"fn":"qoderEncodeBody","args":["./x/**/*.json﻿bom"],"ok":"Xb(Kbup$$YnhPEjbuhAG*WIGYnsG"}
-{"fn":"qoderEncodeBody","args":["abchello"],"ok":"uHq$PHFr#SKM"}
-{"fn":"qoderEncodeBody","args":[":tab\tseparated"],"ok":"gwDSp$L^DxdiNOlECi#&"}
-{"fn":"qoderEncodeBody","args":["src/a/b.ts日本語のテキスト"],"ok":"ihloUmlohmlR*_$$)mPNUl*sEhldUhlRNkKMG(Tb#*QwNAPx"}
-{"fn":"qoderEncodeBody","args":["hello world  padded  "],"ok":"iDHCLDo_&(WYuHp&BZdPHFruHq&J"}
-{"fn":"qoderEncodeBody","args":["aİstanbul"],"ok":".u_$$kCiuOK#N,fN"}
-{"fn":"qoderEncodeBody","args":[".leadingns:key.path"],"ok":"hNHgwP_$$OJhN^)UDxzGO%L#SC)u"}
-{"fn":"qoderEncodeBody","args":["./x/**/*.jsonHello World"],"ok":"%bBgJbNO%znhPEjbuziLuHG*WIGYnsGY"}
-{"fn":"qoderEncodeBody","args":["HELLO{name} has {count} items"],"ok":"hJZw&PxCLuxV$xw&PHg^BZtMukF,TFV@TWXuOgtD"}
-{"fn":"qoderEncodeBody","args":["ans:key.path"],"ok":"f#xCnOtLm,Q#SQ^l"}
-{"fn":"qoderEncodeBody","args":["HELLOhello"],"ok":"ruf$$TWnDS%,TFV@"}
-{"fn":"qoderEncodeBody","args":["abc  padded  "],"ok":"p&B_$$df#SCzDS#SKMBo"}
-{"fn":"qoderEncodeBody","args":["ΣΊΣΥΦΟΣabc"],"ok":"^sji#OV$^sxl)rye^svl*ryM"}
-{"fn":"qoderEncodeBody","args":["./x/**/*.jsonΣΊΣΥΦΟΣ"],"ok":"nqyL^sulEqyMPEjburyM^nUlG*WIGYnsGYnh"}
-{"fn":"qoderEncodeBody","args":["hellotrailing."],"ok":"LhDYI$WwNOg)uHPHFruH"}
-{"fn":"qoderEncodeBody","args":["trailing.日本語のテキスト"],"ok":"lHIIctIIcQIIlBmLQ)YrycsmIIHhIIJZKiPS%)uONhQ)"}
-{"fn":"qoderEncodeBody","args":["emoji 👍🏽 mixünïcödé"],"ok":"hfyWMfXDzfyz$eoeMXw&uSLIfX%DS.bPOz&qKACM"}
-{"fn":"qoderEncodeBody","args":["hello worldline1\nline2"],"ok":")rPSQLV&$$WYuHCrPSQLVpPHFruHq&J("}
-{"fn":"qoderEncodeBody","args":["ns:key.pathHello World"],"ok":"dxukKrD_$$diJHiBDS%ruYuEVyP(FQGE"}
-{"fn":"qoderEncodeBody","args":["HELLOünïcödé"],"ok":"tO@Rsp$$bHXRU(vR,TFV@T!R"}
-{"fn":"qoderEncodeBody","args":[".leading./x/**/*.json"],"ok":"bc*QsN(WhONhGk&bc*nGO%L#SC)u"}
-{"fn":"qoderEncodeBody","args":["src/a/b.ts:"],"ok":"wN^n$(Tb#*QNkKMG"}
-{"fn":"qoderEncodeBody","args":["hello worlda"],"ok":"YuHCiHq&J(WPHFru"}
-{"fn":"qoderEncodeBody","args":["😀😀"],"ok":"OB_$&voeqKA#"}
-{"fn":"qoderEncodeBody","args":["ünïcödéab"],"ok":"Li#&$$WMfXDzfyfX%hfy"}
-{"fn":"qoderEncodeBody","args":["aé"],"ok":"$$xV&p#S"}
-{"fn":"qoderEncodeBody","args":["tab\tseparatedkey_name-1"],"ok":"Wh#S.LG@T$gY#xCLDHtLmFJHg*oxjLNH"}
-{"fn":"qoderEncodeBody","args":["😀﻿bom"],"ok":"bup$$lAXb(KqKA#&"}
-{"fn":"qoderEncodeBody","args":["﻿bomab"],"ok":"#SB$#OWtXXh!"}
-{"fn":"qoderEncodeBody","args":[".leading{name} has {count} items"],"ok":"FhJZw&PxCLuxV$gtDxw&PHg^BZtMukGO%L#SC)uOJXuO"}
-{"fn":"qoderEncodeBody","args":["emoji 👍🏽 mixΣΊΣΥΦΟΣ"],"ok":"yM^sxl)rye^sV$oeMXw&uSLI^svl*rDS.bPOz&qKACMe"}
-{"fn":"qoderEncodeBody","args":["a.b.ca:b:c"],"ok":"y#f$$OjilOB#,Q*G"}
-{"fn":"qoderEncodeBody","args":["a:b:ca:b:c"],"ok":"y#f$$OjilOB#@)*l"}
-{"fn":"qoderEncodeBody","args":["trailing.{name} has {count} items"],"ok":"W.uECWBHLwDS.^QiuSFWBHiiNYdX#(JZKiPS%)uONhm("}
-{"fn":"qoderEncodeBody","args":["a:b:c:"],"ok":"Vy)*lO#@"}
-{"fn":"qoderEncodeBody","args":["key_name-1abc"],"ok":"g*#f$$QiuSatVSP(FQx("}
-{"fn":"qoderEncodeBody","args":["a😀b😀c😀"],"ok":"vfEQ*_d*qKA#&H#eoeOB"}
-{"fn":"qoderEncodeBody","args":["emoji 👍🏽 mixab"],"ok":"&uSLI#SB$KACMeoeMXwDS.bPOz&q"}
-{"fn":"qoderEncodeBody","args":["abcabc"],"ok":"KMKM#S#S"}
-{"fn":"qoderEncodeBody","args":["a😀b😀cns:key.path"],"ok":"zhNHgwP_$$A#&HjhN^)UDx#eoeOBd*qK"}
-{"fn":"qoderEncodeBody","args":["Hello Worldab"],"ok":"Ci#&$$q&F(WYuH,HFruH"}
-{"fn":"qoderEncodeBody","args":["日本語のテキストkey_name-1"],"ok":"P(FQx(QiuSatVp$$IIlHIIctIIcQIIlBQ)mLQ)YrycsmIIHh"}
-{"fn":"qoderEncodeBody","args":["straße😀"],"ok":"eOB_$NleDeoNkCY#"}
-{"fn":"qoderEncodeBody","args":["ns:key.patha"],"ok":"iJHii(FQGEduEVyP"}
-{"fn":"qoderEncodeBody","args":["ab./x/**/*.json"],"ok":"QsN(Wh&bc*nbc*#SBhGk"}
-{"fn":"qoderEncodeBody","args":["straßeünïcödé"],"ok":"#ql(DVl)DNlqurlbNkCY#Nle"}
-{"fn":"qoderEncodeBody","args":["abc﻿bom"],"ok":"#OWtXXh!#SKM"}
-{"fn":"qoderEncodeBody","args":["tab\tseparatedemoji 👍🏽 mix"],"ok":"kfEIAWBH.)m_$$CLDHFtu())Bvoez#JHg*oxjLNHgY#x"}
-{"fn":"qoderEncodeBody","args":["{name} has {count} itemssrc/a/b.ts"],"ok":"NkKMG(Tb#*QwNf$$#(W.uECWBHLwDS.^m(QiuSFWBHiiNYdX"}
-{"fn":"qoderEncodeBody","args":["日本語のテキスト  padded  "],"ok":"Bodf#SCzDSp&B_$$IIlHIIctIIcQIIlBQ)mLQ)YrycsmIIHh"}
-{"fn":"qoderEncodeBody","args":["étrailing."],"ok":")uONhZKiPS%DNYdJ"}
-{"fn":"qoderEncodeBody","args":["HELLO😀"],"ok":"EQ*_@T!f,TFV"}
-{"fn":"qoderEncodeBody","args":["abhello world"],"ok":"KrD_$$%ruYdkuk#SKnDS"}
-{"fn":"qoderEncodeBody","args":["a😀b😀cabc"],"ok":"ji#OV$d*qKA#&H#eoeOB"}
-{"fn":"qoderEncodeBody","args":["  padded  hello world"],"ok":"bBZJbNO%zSp&BHiLuH%Bodf#SCzD"}
-{"fn":"qoderEncodeBody","args":["./x/**/*.json😀"],"ok":"uboeOB_$GYnhPEjbG*WIGYns"}
-{"fn":"qoderEncodeBody","args":["Hello Worldns:key.path"],"ok":"zhNHgwP_$$WYuHChN^)UDx,HFruHq&F("}
-{"fn":"qoderEncodeBody","args":["Hello Worldtab\tseparated"],"ok":"Ff#xKiJHFzWYuHCw#SBKN(,HFruHq&F("}
-{"fn":"qoderEncodeBody","args":["HELLOemoji 👍🏽 mix"],"ok":"Avb,dtPx&$WsP,RfEQHjqK,TFV@TWLuS"}
-{"fn":"qoderEncodeBody","args":["日本語のテキストé"],"ok":"IIcQIIlBDNYdIIHhIIlHIIctQ)mLQ)Yrycsm"}
-{"fn":"qoderEncodeBody","args":["src/a/b.tsa..b"],"ok":"ThGOB$Tb#*QwN(NkKMG("}
-{"fn":"qoderEncodeBody","args":["a..bkey_name-1"],"ok":".LG@T$tLmFWh#S#,Ih#O"}
-{"fn":"qoderEncodeBody","args":["ns:key.pathΣΊΣΥΦΟΣ"],"ok":")NyO^)!lnf$$JHMlnqyc^svluEVyP(FQGEdi"}
-{"fn":"qoderEncodeBody","args":["a:b:ca..b"],"ok":"G*Q*lOji#@)*"}
-{"fn":"qoderEncodeBody","args":["straßeab"],"ok":"DSg*#NleNkCY"}
-{"fn":"qoderEncodeBody","args":["a..bünïcödé"],"ok":"l(DVl)lqurlb#q#,Ih#r"}
-{"fn":"qoderEncodeBody","args":["😀  padded  "],"ok":"FzBo_$_&NHgzDHqKA#&o"}
+{"fn":"qoderEncodeBody","args":["İstanbul"],"ok":"#EFrJHgh%Gd^","post":true}
+{"fn":"qoderEncodeBody","args":[[]],"ok":"","post":true}
+{"fn":"qoderEncodeBody","args":[{}],"error":"The first argument must be of type string or an instance of Buffer","error_type":"Error","post":true}
+{"fn":"qoderEncodeBody","args":["key_name-1./x/**/*.json"],"ok":"qsGO)^u(I$atV,Ibmoqsc*P(FQx(QiuS","post":true}
+{"fn":"qoderEncodeBody","args":[null],"error":"The first argument must be of type string or an instance of Buffer","error_type":"Error","post":true}
+{"fn":"qoderEncodeBody","args":[true],"error":"The first argument must be of type string or an instance of Buffer","error_type":"Error","post":true}
+{"fn":"qoderEncodeBody","args":["emoji 👍🏽 mix"],"ok":"MXw&uSLIqKACMeoeDS.bPOz&","post":true}
+{"fn":"qoderEncodeBody","args":["x"],"ok":"$_$m","post":true}
+{"fn":"qoderEncodeBody","args":["a"],"ok":"$p$#","post":true}
+{"fn":"qoderEncodeBody","args":["日本語のテキスト"],"ok":"ctIIcQIIlBsmIIHhIIlHIIQ)mLQ)Yryc","post":true}
+{"fn":"qoderEncodeBody","args":[{"a":"b"}],"error":"The first argument must be of type string or an instance of Buffer","error_type":"Error","post":true}
+{"fn":"qoderEncodeBody","args":["Hello World"],"ok":"YuHp$Hq&F(W,HFru","post":true}
+{"fn":"qoderEncodeBody","args":["abc"],"ok":"MSK#","post":true}
+{"fn":"qoderEncodeBody","args":[":日本語のテキスト"],"ok":"UmlohmlR*_$$EhldUhlRihlolhPx)mPNUl*s","post":true}
+{"fn":"qoderEncodeBody","args":[0],"error":"The first argument must be of type string or an instance of Buffer","error_type":"Error","post":true}
+{"fn":"qoderEncodeBody","args":["  padded  HELLO"],"ok":"ig@T%vCzDSp&BTBodf#S","post":true}
+{"fn":"qoderEncodeBody","args":[{"a":{"b":"c"}}],"error":"The first argument must be of type string or an instance of Buffer","error_type":"Error","post":true}
+{"fn":"qoderEncodeBody","args":[["a",1]],"ok":"$_T_","post":true}
+{"fn":"qoderEncodeBody","args":["./x/**/*.json  padded  "],"ok":"gzDHFzBo_$nhPEjbu*_&NHG*WIGYnsGY","post":true}
+{"fn":"qoderEncodeBody","args":["a..bns:key.path"],"ok":"Qf#xCnQ^lOtLm,#,Ih#O","post":true}
+{"fn":"qoderEncodeBody","args":["﻿bom"],"ok":"Wth!#OXX","post":true}
+{"fn":"qoderEncodeBody","args":["a😀b😀c"],"ok":"#&HV$Bd*qKA#eoeO","post":true}
+{"fn":"qoderEncodeBody","args":["a..b:"],"ok":"n$Ih#M#,","post":true}
+{"fn":"qoderEncodeBody","args":[".leading"],"ok":"uON$#SC)GO%L","post":true}
+{"fn":"qoderEncodeBody","args":["HELLO  padded  "],"ok":"CLDo_&q&BZdiDH,TFV@T","post":true}
+{"fn":"qoderEncodeBody","args":["ünïcödéa😀b😀c"],"ok":"GfEQ*_#f$$DzfyLiqKA#&HfX%hfyWMfX","post":true}
+{"fn":"qoderEncodeBody","args":["{name} has {count} items"],"ok":"CWBHLwDS.^iiNYdX#(W.uEm(QiuSFWBH","post":true}
+{"fn":"qoderEncodeBody","args":["hello world"],"ok":"YuHp$Hq&J(WPHFru","post":true}
+{"fn":"qoderEncodeBody","args":["a:b:c"],"ok":"V$)*lO#@","post":true}
+{"fn":"qoderEncodeBody","args":["trailing."],"ok":"uONhPS%)JZKi","post":true}
+{"fn":"qoderEncodeBody","args":["src/a/b.ts"],"ok":"wNf$$(Tb#*QNkKMG","post":true}
+{"fn":"qoderEncodeBody","args":["line1\nline2a:b:c"],"ok":"lOBy#f$$uHLhD@KiuHLhD@Tc","post":true}
+{"fn":"qoderEncodeBody","args":["ünïcödé"],"ok":"zfyz$yWMfXDfX%hf","post":true}
+{"fn":"qoderEncodeBody","args":["line1\nline2"],"ok":"hD@B$@TcuHLuHLhD","post":true}
+{"fn":"qoderEncodeBody","args":["key_name-1"],"ok":"tVp$$(QiuSaP(FQx","post":true}
+{"fn":"qoderEncodeBody","args":["日本語のテキスト日本語のテキスト"],"ok":"mIIHhIIlHIIctIIcQIIlBIctIIcQIIlBQ)mLQ)YrycsQ)mLQ)YrycsmIIHhIIlHI","post":true}
+{"fn":"qoderEncodeBody","args":["a😀b😀cünïcödé"],"ok":"vRtO@Rsp$$A#&HvRbHXRU(#eoeOBd*qK","post":true}
+{"fn":"qoderEncodeBody","args":[":"],"ok":"$&$l","post":true}
+{"fn":"qoderEncodeBody","args":["a.b.c"],"ok":"V$Q*GO#,","post":true}
+{"fn":"qoderEncodeBody","args":["ΣΊΣΥΦΟΣ"],"ok":"ye^sV$yM^sxl)r^svl*r","post":true}
+{"fn":"qoderEncodeBody","args":["ünïcödéΣΊΣΥΦΟΣ"],"ok":")NyO^)!lnf$$fyElnqyc^svlfX%hfyWMfXDz","post":true}
+{"fn":"qoderEncodeBody","args":["aa😀b😀c"],"ok":"eOBdMQ*_#bo#SZfE","post":true}
+{"fn":"qoderEncodeBody","args":["HELLO"],"ok":"q$FV@T,T","post":true}
+{"fn":"qoderEncodeBody","args":["tab\tseparated"],"ok":"CLD_$$jLNHgY#xJHg*ox","post":true}
+{"fn":"qoderEncodeBody","args":["ns:key.path"],"ok":"iJH&$(FQGEduEVyP","post":true}
+{"fn":"qoderEncodeBody","args":["key_name-1straße"],"ok":"NOZRE(a$uSatVxjwP(FQx(Qi","post":true}
+{"fn":"qoderEncodeBody","args":["a..b"],"ok":"$$Ih#&#,","post":true}
+{"fn":"qoderEncodeBody","args":["abc./x/**/*.json"],"ok":"PEjbu&$$GYnsGYnh#SKMG*WI","post":true}
+{"fn":"qoderEncodeBody","args":["straße"],"ok":"Dp$$#NleNkCY","post":true}
+{"fn":"qoderEncodeBody","args":["  padded    padded  "],"ok":"zDHFzBo_$Sp&Bo_&NHgBodf#SCzD","post":true}
+{"fn":"qoderEncodeBody","args":["  padded  "],"ok":"&B_$$SCzDSpBodf#","post":true}
+{"fn":"qoderEncodeBody","args":[""],"ok":"","post":true}
+{"fn":"qoderEncodeBody","args":["İstanbulns:key.path"],"ok":"QGEdiJH&$EFruEVyP(F%Gd^JHgh#","post":true}
+{"fn":"qoderEncodeBody","args":["hello"],"ok":"q$FruHPH","post":true}
+{"fn":"qoderEncodeBody","args":["abca😀b😀c"],"ok":"A#&HV$oeOBd*qK#SKM#e","post":true}
+{"fn":"qoderEncodeBody","args":["ab"],"ok":"$SB#","post":true}
+{"fn":"qoderEncodeBody","args":["é"],"ok":"dNYD","post":true}
+{"fn":"qoderEncodeBody","args":["./x/**/*.jsoné"],"ok":"uOxV&p$$GYnhPEjbG*WIGYns","post":true}
+{"fn":"qoderEncodeBody","args":["hello.leading"],"ok":"LhDf$$qhuHFiDHPHFruH","post":true}
+{"fn":"qoderEncodeBody","args":["😀"],"ok":"$$A#&_qK","post":true}
+{"fn":"qoderEncodeBody","args":[".leadingemoji 👍🏽 mix"],"ok":"qKAvb,dtPx&$uSWsP,RfEQHjGO%L#SC)uOJL","post":true}
+{"fn":"qoderEncodeBody","args":["hello worldstraße"],"ok":"JZKifQWLJ(WYuHC^PHFruHq&","post":true}
+{"fn":"qoderEncodeBody","args":["日本語のテキスト.leading"],"ok":"lBGO%L#SC)uON$HhIIlHIIctIIcQIIQ)mLQ)YrycsmII","post":true}
+{"fn":"qoderEncodeBody","args":["straße{name} has {count} items"],"ok":"Qwe,d)JHFtNf$$.Le,dn#xV&m(jbJSNkCY#NleDxth#S","post":true}
+{"fn":"qoderEncodeBody","args":["  padded  {name} has {count} items"],"ok":"JSQwe,d)JHFtNf$$#S.Le,dn#xV&m(jbBodf#SCzDSp&BZth","post":true}
+{"fn":"qoderEncodeBody","args":["key_name-1é"],"ok":"xV&p$$QiuSatVSP(FQx(","post":true}
+{"fn":"qoderEncodeBody","args":["emoji 👍🏽 mixtrailing."],"ok":"JZKiPS%)uONhMeoeMXw&uSLIDS.bPOz&qKAC","post":true}
+{"fn":"qoderEncodeBody","args":["hello  padded  "],"ok":"CLDo_&q&BZdiDHPHFruH","post":true}
+{"fn":"qoderEncodeBody","args":["İstanbulHello World"],"ok":"&F(WYuHp$EFr,HFruHq%Gd^JHgh#","post":true}
+{"fn":"qoderEncodeBody","args":["ΣΊΣΥΦΟΣtab\tseparated"],"ok":"N(Ff#xKiJHFz)rye^sjw#SBK^svl*ryM^sxl","post":true}
+{"fn":"qoderEncodeBody","args":["./x/**/*.json"],"ok":"jbu&$$nsGYnhPEG*WIGY","post":true}
+{"fn":"qoderEncodeBody","args":["tab\tseparatedİstanbul"],"ok":"CiuOK.u_$$gY#xCLDV,fNkJHg*oxjLNH","post":true}
+{"fn":"qoderEncodeBody","args":["ns:key.pathHELLO"],"ok":"Ca%V@f$$GEdiJHiBuEVyP(FQ","post":true}
+{"fn":"qoderEncodeBody","args":["straßeİstanbul"],"ok":"uOK.u_$$DN,fNkCiNkCY#Nle","post":true}
+{"fn":"qoderEncodeBody","args":["key_name-1😀"],"ok":"oeOB_$QiuSatVeP(FQx(","post":true}
+{"fn":"qoderEncodeBody","args":["key_name-1src/a/b.ts"],"ok":"iG(BhJZV$SatVxjY#YWP(FQx(Qiu","post":true}
+{"fn":"qoderEncodeBody","args":["hello worldhello"],"ok":"DS%ruf$$J(WYuHCnPHFruHq&","post":true}
+{"fn":"qoderEncodeBody","args":["éHello World"],"ok":"WYuHp$FruHq&F(DNYd,H","post":true}
+{"fn":"qoderEncodeBody","args":["😀a"],"ok":"T$A#&HqK","post":true}
+{"fn":"qoderEncodeBody","args":["﻿boma:b:c"],"ok":"*lOV$OWt#@)XXh!#","post":true}
+{"fn":"qoderEncodeBody","args":["HELLOHELLO"],"ok":"V@f$$TWBCa%,TFV@","post":true}
+{"fn":"qoderEncodeBody","args":["a.b.c:"],"ok":"VyQ*GO#,","post":true}
+{"fn":"qoderEncodeBody","args":["a.b.ctrailing."],"ok":"LhDYI$jwNOg)uH#,Q*GO","post":true}
+{"fn":"qoderEncodeBody","args":["İstanbula"],"ok":"r#p$$Hgh#EF%Gd^J","post":true}
+{"fn":"qoderEncodeBody","args":["é:"],"ok":"$$Ydl&DN","post":true}
+{"fn":"qoderEncodeBody","args":["éhello"],"ok":"uHq$PHFrDNYd","post":true}
+{"fn":"qoderEncodeBody","args":["﻿bomtrailing."],"ok":"%)uONhWtJZKiPSXXh!#O","post":true}
+{"fn":"qoderEncodeBody","args":["trailing.﻿bom"],"ok":"h!#OWt%)uONhXXJZKiPS","post":true}
+{"fn":"qoderEncodeBody","args":["abé"],"ok":"T$KL^B#S","post":true}
+{"fn":"qoderEncodeBody","args":[".leadingΣΊΣΥΦΟΣ"],"ok":"yO^)!lnf$$elnqyc^svl)NGO%L#SC)uO","post":true}
+{"fn":"qoderEncodeBody","args":["emoji 👍🏽 mixhello world"],"ok":"ruHq&J(WYuHp$eoeMXw&uSLIPHFDS.bPOz&qKACM","post":true}
+{"fn":"qoderEncodeBody","args":["ünïcödétrailing."],"ok":")uHLhDYI$XDzfyLwNOgfX%hfyWMf","post":true}
+{"fn":"qoderEncodeBody","args":["é﻿bom"],"ok":"#OWtXXh!DNYd","post":true}
+{"fn":"qoderEncodeBody","args":["aba..b"],"ok":"Q*KiG*#S","post":true}
+{"fn":"qoderEncodeBody","args":["tab\tseparatedtab\tseparated"],"ok":"DxdiNOgwDSp$#xCLDZCi#&L^JHg*oxjLNHgY","post":true}
+{"fn":"qoderEncodeBody","args":["hello worldHELLO"],"ok":"Ca%V@f$$J(WYuHCBPHFruHq&","post":true}
+{"fn":"qoderEncodeBody","args":["  padded  a😀b😀c"],"ok":"_#boeOBdMSp&BHZfEQ*Bodf#SCzD","post":true}
+{"fn":"qoderEncodeBody","args":["abctrailing."],"ok":")uONhZKiPS%#SKMJ","post":true}
+{"fn":"qoderEncodeBody","args":[":a"],"ok":"$OTl","post":true}
+{"fn":"qoderEncodeBody","args":["emoji 👍🏽 mixsrc/a/b.ts"],"ok":"MG(Tb#*QwNf$$eoeMXw&uSLINkKDS.bPOz&qKACM","post":true}
+{"fn":"qoderEncodeBody","args":["a..ba😀b😀c"],"ok":"oeOBdMZfEQ*_#b#,Ih#O","post":true}
+{"fn":"qoderEncodeBody","args":["HELLOline1\nline2"],"ok":"PSQLV&$$PSQLVp)r,TFV@TWr","post":true}
+{"fn":"qoderEncodeBody","args":["a..b.leading"],"ok":"zPSQE*QrDSg#,Ih#","post":true}
+{"fn":"qoderEncodeBody","args":["{name} has {count} itemstrailing."],"ok":".^JZKiPS%)uONhdX#(W.uECWBHLwDSm(QiuSFWBHiiNY","post":true}
+{"fn":"qoderEncodeBody","args":["straßeHello World"],"ok":"BgJbNO%zDaiLuH%bNkCY#Nle","post":true}
+{"fn":"qoderEncodeBody","args":["key_name-1Hello World"],"ok":"bBgJbNO%zSatVaiLuH%P(FQx(Qiu","post":true}
+{"fn":"qoderEncodeBody","args":["src/a/b.tsé"],"ok":"xV&p$$Tb#*QwN(NkKMG(","post":true}
+{"fn":"qoderEncodeBody","args":["{name} has {count} itemskey_name-1"],"ok":"P(FQx(QiuSatVp$$#(W.uECWBHLwDS.^m(QiuSFWBHiiNYdX","post":true}
+{"fn":"qoderEncodeBody","args":["İstanbul{name} has {count} items"],"ok":"W.uECWBHLwDS.^QiuSFWBHiiNYdX#(%Gd^JHgh#EFrm(","post":true}
+{"fn":"qoderEncodeBody","args":["a😀b😀csrc/a/b.ts"],"ok":"b#,W*GEC^KA#&Hj^NOV#eoeOBd*q","post":true}
+{"fn":"qoderEncodeBody","args":["é{name} has {count} items"],"ok":"uECWBHLwDS.^BHiiNYdX#(W.DNYdm(QiuSFW","post":true}
+{"fn":"qoderEncodeBody","args":["😀a😀b😀c"],"ok":"oeOBdMZfEQ*_#bqKA#&H","post":true}
+{"fn":"qoderEncodeBody","args":["atrailing."],"ok":"EG&$$SLrPSQ#xCY#","post":true}
+{"fn":"qoderEncodeBody","args":["İstanbulemoji 👍🏽 mix"],"ok":"MeoeMXw&uSLIDS.bPOz&qKAC%Gd^JHgh#EFr","post":true}
+{"fn":"qoderEncodeBody","args":["{name} has {count} itemsΣΊΣΥΦΟΣ"],"ok":"l*ryM^sxl)rye^sV$(W.uECWBHLwDS.^^svm(QiuSFWBHiiNYdX#","post":true}
+{"fn":"qoderEncodeBody","args":["tab\tseparateda😀b😀c"],"ok":"*_#boeOBdMgY#xCLDHZfEQJHg*oxjLNH","post":true}
+{"fn":"qoderEncodeBody","args":["a..bline1\nline2"],"ok":"%)uOaY%)uOa%oO#,Ih#O","post":true}
+{"fn":"qoderEncodeBody","args":["HELLOa"],"ok":"WiFV@T,T","post":true}
+{"fn":"qoderEncodeBody","args":["İstanbulab"],"ok":"r#SB$Hgh#EF%Gd^J","post":true}
+{"fn":"qoderEncodeBody","args":["ünïcödé  padded  "],"ok":"iDHCLDo_&XDzfyz&BZdfX%hfyWMf","post":true}
+{"fn":"qoderEncodeBody","args":["aemoji 👍🏽 mix"],"ok":"WBH.)m_$$voez#kfEIA#SFtu())B","post":true}
+{"fn":"qoderEncodeBody","args":["abns:key.path"],"ok":"gwP_$$)UDxzhNH#SKhN^","post":true}
+{"fn":"qoderEncodeBody","args":["éİstanbul"],"ok":"h#EFrGd^JHgDNYd%","post":true}
+{"fn":"qoderEncodeBody","args":["{name} has {count} itemsünïcödé"],"ok":"fX%hfyWMfXDzfyz$#(W.uECWBHLwDS.^m(QiuSFWBHiiNYdX","post":true}
+{"fn":"qoderEncodeBody","args":[":hello world"],"ok":"bNO%zH%bBZJlOiLu","post":true}
+{"fn":"qoderEncodeBody","args":[".leadingabc"],"ok":"i#OV$SC)uOJGO%L#","post":true}
+{"fn":"qoderEncodeBody","args":["éhello world"],"ok":"WYuHp$FruHq&J(DNYdPH","post":true}
+{"fn":"qoderEncodeBody","args":["tab\tseparatedline1\nline2"],"ok":"a%oO%)uOaYgY#xCLDH%)uOJHg*oxjLNH","post":true}
+{"fn":"qoderEncodeBody","args":["Hello Worlda😀b😀c"],"ok":"GfEQ*_#f$$WYuHCiqKA#&H,HFruHq&F(","post":true}
+{"fn":"qoderEncodeBody","args":[":a😀b😀c"],"ok":"eOBdMQ*_#bolOZfE","post":true}
+{"fn":"qoderEncodeBody","args":["ünïcödéns:key.path"],"ok":"zhNHgwP_$$DzfyLhN^)UDxfX%hfyWMfX","post":true}
+{"fn":"qoderEncodeBody","args":["HELLOstraße"],"ok":"ifQWLTW^JZK,TFV@","post":true}
+{"fn":"qoderEncodeBody","args":["HELLO:"],"ok":"qyFV@T,T","post":true}
+{"fn":"qoderEncodeBody","args":["./x/**/*.json﻿bom"],"ok":"Xb(Kbup$$YnhPEjbuhAG*WIGYnsG","post":true}
+{"fn":"qoderEncodeBody","args":["abchello"],"ok":"uHq$PHFr#SKM","post":true}
+{"fn":"qoderEncodeBody","args":[":tab\tseparated"],"ok":"gwDSp$L^DxdiNOlECi#&","post":true}
+{"fn":"qoderEncodeBody","args":["src/a/b.ts日本語のテキスト"],"ok":"ihloUmlohmlR*_$$)mPNUl*sEhldUhlRNkKMG(Tb#*QwNAPx","post":true}
+{"fn":"qoderEncodeBody","args":["hello world  padded  "],"ok":"iDHCLDo_&(WYuHp&BZdPHFruHq&J","post":true}
+{"fn":"qoderEncodeBody","args":["aİstanbul"],"ok":".u_$$kCiuOK#N,fN","post":true}
+{"fn":"qoderEncodeBody","args":[".leadingns:key.path"],"ok":"hNHgwP_$$OJhN^)UDxzGO%L#SC)u","post":true}
+{"fn":"qoderEncodeBody","args":["./x/**/*.jsonHello World"],"ok":"%bBgJbNO%znhPEjbuziLuHG*WIGYnsGY","post":true}
+{"fn":"qoderEncodeBody","args":["HELLO{name} has {count} items"],"ok":"hJZw&PxCLuxV$xw&PHg^BZtMukF,TFV@TWXuOgtD","post":true}
+{"fn":"qoderEncodeBody","args":["ans:key.path"],"ok":"f#xCnOtLm,Q#SQ^l","post":true}
+{"fn":"qoderEncodeBody","args":["HELLOhello"],"ok":"ruf$$TWnDS%,TFV@","post":true}
+{"fn":"qoderEncodeBody","args":["abc  padded  "],"ok":"p&B_$$df#SCzDS#SKMBo","post":true}
+{"fn":"qoderEncodeBody","args":["ΣΊΣΥΦΟΣabc"],"ok":"^sji#OV$^sxl)rye^svl*ryM","post":true}
+{"fn":"qoderEncodeBody","args":["./x/**/*.jsonΣΊΣΥΦΟΣ"],"ok":"nqyL^sulEqyMPEjburyM^nUlG*WIGYnsGYnh","post":true}
+{"fn":"qoderEncodeBody","args":["hellotrailing."],"ok":"LhDYI$WwNOg)uHPHFruH","post":true}
+{"fn":"qoderEncodeBody","args":["trailing.日本語のテキスト"],"ok":"lHIIctIIcQIIlBmLQ)YrycsmIIHhIIJZKiPS%)uONhQ)","post":true}
+{"fn":"qoderEncodeBody","args":["emoji 👍🏽 mixünïcödé"],"ok":"hfyWMfXDzfyz$eoeMXw&uSLIfX%DS.bPOz&qKACM","post":true}
+{"fn":"qoderEncodeBody","args":["hello worldline1\nline2"],"ok":")rPSQLV&$$WYuHCrPSQLVpPHFruHq&J(","post":true}
+{"fn":"qoderEncodeBody","args":["ns:key.pathHello World"],"ok":"dxukKrD_$$diJHiBDS%ruYuEVyP(FQGE","post":true}
+{"fn":"qoderEncodeBody","args":["HELLOünïcödé"],"ok":"tO@Rsp$$bHXRU(vR,TFV@T!R","post":true}
+{"fn":"qoderEncodeBody","args":[".leading./x/**/*.json"],"ok":"bc*QsN(WhONhGk&bc*nGO%L#SC)u","post":true}
+{"fn":"qoderEncodeBody","args":["src/a/b.ts:"],"ok":"wN^n$(Tb#*QNkKMG","post":true}
+{"fn":"qoderEncodeBody","args":["hello worlda"],"ok":"YuHCiHq&J(WPHFru","post":true}
+{"fn":"qoderEncodeBody","args":["😀😀"],"ok":"OB_$&voeqKA#","post":true}
+{"fn":"qoderEncodeBody","args":["ünïcödéab"],"ok":"Li#&$$WMfXDzfyfX%hfy","post":true}
+{"fn":"qoderEncodeBody","args":["aé"],"ok":"$$xV&p#S","post":true}
+{"fn":"qoderEncodeBody","args":["tab\tseparatedkey_name-1"],"ok":"Wh#S.LG@T$gY#xCLDHtLmFJHg*oxjLNH","post":true}
+{"fn":"qoderEncodeBody","args":["😀﻿bom"],"ok":"bup$$lAXb(KqKA#&","post":true}
+{"fn":"qoderEncodeBody","args":["﻿bomab"],"ok":"#SB$#OWtXXh!","post":true}
+{"fn":"qoderEncodeBody","args":[".leading{name} has {count} items"],"ok":"FhJZw&PxCLuxV$gtDxw&PHg^BZtMukGO%L#SC)uOJXuO","post":true}
+{"fn":"qoderEncodeBody","args":["emoji 👍🏽 mixΣΊΣΥΦΟΣ"],"ok":"yM^sxl)rye^sV$oeMXw&uSLI^svl*rDS.bPOz&qKACMe","post":true}
+{"fn":"qoderEncodeBody","args":["a.b.ca:b:c"],"ok":"y#f$$OjilOB#,Q*G","post":true}
+{"fn":"qoderEncodeBody","args":["a:b:ca:b:c"],"ok":"y#f$$OjilOB#@)*l","post":true}
+{"fn":"qoderEncodeBody","args":["trailing.{name} has {count} items"],"ok":"W.uECWBHLwDS.^QiuSFWBHiiNYdX#(JZKiPS%)uONhm(","post":true}
+{"fn":"qoderEncodeBody","args":["a:b:c:"],"ok":"Vy)*lO#@","post":true}
+{"fn":"qoderEncodeBody","args":["key_name-1abc"],"ok":"g*#f$$QiuSatVSP(FQx(","post":true}
+{"fn":"qoderEncodeBody","args":["a😀b😀c😀"],"ok":"vfEQ*_d*qKA#&H#eoeOB","post":true}
+{"fn":"qoderEncodeBody","args":["emoji 👍🏽 mixab"],"ok":"&uSLI#SB$KACMeoeMXwDS.bPOz&q","post":true}
+{"fn":"qoderEncodeBody","args":["abcabc"],"ok":"KMKM#S#S","post":true}
+{"fn":"qoderEncodeBody","args":["a😀b😀cns:key.path"],"ok":"zhNHgwP_$$A#&HjhN^)UDx#eoeOBd*qK","post":true}
+{"fn":"qoderEncodeBody","args":["Hello Worldab"],"ok":"Ci#&$$q&F(WYuH,HFruH","post":true}
+{"fn":"qoderEncodeBody","args":["日本語のテキストkey_name-1"],"ok":"P(FQx(QiuSatVp$$IIlHIIctIIcQIIlBQ)mLQ)YrycsmIIHh","post":true}
+{"fn":"qoderEncodeBody","args":["straße😀"],"ok":"eOB_$NleDeoNkCY#","post":true}
+{"fn":"qoderEncodeBody","args":["ns:key.patha"],"ok":"iJHii(FQGEduEVyP","post":true}
+{"fn":"qoderEncodeBody","args":["ab./x/**/*.json"],"ok":"QsN(Wh&bc*nbc*#SBhGk","post":true}
+{"fn":"qoderEncodeBody","args":["straßeünïcödé"],"ok":"#ql(DVl)DNlqurlbNkCY#Nle","post":true}
+{"fn":"qoderEncodeBody","args":["abc﻿bom"],"ok":"#OWtXXh!#SKM","post":true}
+{"fn":"qoderEncodeBody","args":["tab\tseparatedemoji 👍🏽 mix"],"ok":"kfEIAWBH.)m_$$CLDHFtu())Bvoez#JHg*oxjLNHgY#x","post":true}
+{"fn":"qoderEncodeBody","args":["{name} has {count} itemssrc/a/b.ts"],"ok":"NkKMG(Tb#*QwNf$$#(W.uECWBHLwDS.^m(QiuSFWBHiiNYdX","post":true}
+{"fn":"qoderEncodeBody","args":["日本語のテキスト  padded  "],"ok":"Bodf#SCzDSp&B_$$IIlHIIctIIcQIIlBQ)mLQ)YrycsmIIHh","post":true}
+{"fn":"qoderEncodeBody","args":["étrailing."],"ok":")uONhZKiPS%DNYdJ","post":true}
+{"fn":"qoderEncodeBody","args":["HELLO😀"],"ok":"EQ*_@T!f,TFV","post":true}
+{"fn":"qoderEncodeBody","args":["abhello world"],"ok":"KrD_$$%ruYdkuk#SKnDS","post":true}
+{"fn":"qoderEncodeBody","args":["a😀b😀cabc"],"ok":"ji#OV$d*qKA#&H#eoeOB","post":true}
+{"fn":"qoderEncodeBody","args":["  padded  hello world"],"ok":"bBZJbNO%zSp&BHiLuH%Bodf#SCzD","post":true}
+{"fn":"qoderEncodeBody","args":["./x/**/*.json😀"],"ok":"uboeOB_$GYnhPEjbG*WIGYns","post":true}
+{"fn":"qoderEncodeBody","args":["Hello Worldns:key.path"],"ok":"zhNHgwP_$$WYuHChN^)UDx,HFruHq&F(","post":true}
+{"fn":"qoderEncodeBody","args":["Hello Worldtab\tseparated"],"ok":"Ff#xKiJHFzWYuHCw#SBKN(,HFruHq&F(","post":true}
+{"fn":"qoderEncodeBody","args":["HELLOemoji 👍🏽 mix"],"ok":"Avb,dtPx&$WsP,RfEQHjqK,TFV@TWLuS","post":true}
+{"fn":"qoderEncodeBody","args":["日本語のテキストé"],"ok":"IIcQIIlBDNYdIIHhIIlHIIctQ)mLQ)Yrycsm","post":true}
+{"fn":"qoderEncodeBody","args":["src/a/b.tsa..b"],"ok":"ThGOB$Tb#*QwN(NkKMG(","post":true}
+{"fn":"qoderEncodeBody","args":["a..bkey_name-1"],"ok":".LG@T$tLmFWh#S#,Ih#O","post":true}
+{"fn":"qoderEncodeBody","args":["ns:key.pathΣΊΣΥΦΟΣ"],"ok":")NyO^)!lnf$$JHMlnqyc^svluEVyP(FQGEdi","post":true}
+{"fn":"qoderEncodeBody","args":["a:b:ca..b"],"ok":"G*Q*lOji#@)*","post":true}
+{"fn":"qoderEncodeBody","args":["straßeab"],"ok":"DSg*#NleNkCY","post":true}
+{"fn":"qoderEncodeBody","args":["a..bünïcödé"],"ok":"l(DVl)lqurlb#q#,Ih#r","post":true}
+{"fn":"qoderEncodeBody","args":["😀  padded  "],"ok":"FzBo_$_&NHgzDHqKA#&o","post":true}

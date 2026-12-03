@@ -1,0 +1,11 @@
+{"fn":"estimateAnthropicInputTokens","args":[null],"error":"Cannot read properties of null (reading 'messages')","error_type":"TypeError","post":true}
+{"fn":"estimateAnthropicInputTokens","args":["x"],"ok":0,"post":true}
+{"fn":"estimateAnthropicInputTokens","args":[],"ok":0,"post":true}
+{"fn":"estimateAnthropicInputTokens","args":[true],"ok":0,"post":true}
+{"fn":"estimateAnthropicInputTokens","args":[{"$undefined":true}],"ok":0,"post":true}
+{"fn":"estimateAnthropicInputTokens","args":[{"a":{"b":"c"}}],"ok":0,"post":true}
+{"fn":"estimateAnthropicInputTokens","args":[0],"ok":0,"post":true}
+{"fn":"estimateAnthropicInputTokens","args":[{}],"ok":0,"post":true}
+{"fn":"estimateAnthropicInputTokens","args":[{"a":"b"}],"ok":0,"post":true}
+{"fn":"estimateAnthropicInputTokens","args":[["a",1]],"ok":0,"post":true}
+{"fn":"estimateAnthropicInputTokens","args":[[]],"ok":0,"post":true}

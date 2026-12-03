@@ -1,0 +1,13 @@
+# Agent 15 — 11 units, ~824 LOC
+
+src/app/api/cli-tools/kilo-settings/  (wave 0, loc 114, readiness 71)
+src/lib/oauth/constants/  (wave 1, loc 192, readiness 88)
+src/app/api/providers/web-login/  (wave 2, loc 113, readiness 78)
+src/app/api/providers/[id]/overrides/  (wave 2, loc 85, readiness 83)
+src/app/api/keys/[id]/  (wave 2, loc 52, readiness 90)
+src/app/api/models/alias/  (wave 2, loc 40, readiness 89)
+src/app/api/cli-tools/codewhale-settings/  (wave 3, loc 121, readiness 78)
+src/app/api/auth/oidc/start/  (wave 3, loc 48, readiness 90)
+src/app/api/pxpipe/logs/  (wave 3, loc 16, readiness 95)
+src/app/api/v1/api/chat/  (wave 5, loc 30, readiness 94)
+src/app/api/v1/search/  (wave 5, loc 13, readiness 100)

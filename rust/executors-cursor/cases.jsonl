@@ -1,0 +1,447 @@
+{"fn":"isAgentCapableRequest","args":[0],"ok":false,"post":true}
+{"fn":"isAgentCapableRequest","args":[{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"isAgentCapableRequest","args":[true],"ok":false,"post":true}
+{"fn":"isAgentCapableRequest","args":["x"],"ok":false,"post":true}
+{"fn":"isAgentCapableRequest","args":[["a",1]],"ok":false,"post":true}
+{"fn":"isAgentCapableRequest","args":[{}],"ok":false,"post":true}
+{"fn":"isAgentCapableRequest","args":[[]],"ok":false,"post":true}
+{"fn":"isAgentCapableRequest","args":[{"a":"b"}],"ok":false,"post":true}
+{"fn":"isAgentCapableRequest","args":[null],"ok":false,"post":true}
+{"fn":"isAgentCapableRequest","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":false,"post":true}
+{"fn":"isAgentCapableRequest","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":false,"post":true}
+{"fn":"isAgentCapableRequest","args":[[3,1,2]],"ok":false,"post":true}
+{"fn":"buildAgentRunFrame","args":[0,{"a":"b"},{"a":"b"},{"$undefined":true}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[[],true,[],0],"ok":{"$bytes":[0,0,0,0,77,10,75,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,97,101,48,54,97,53,49,51,45,54,56,102,102,45,52,51,51,53,45,97,99,98,100,45,100,52,98,51,56,48,50,100,48,49,49,48,26,0,32,1,26,6,10,0,26,0,34,0,74,4,10,0,56,1]},"post":true}
+{"fn":"buildAgentRunFrame","args":[[],true,[],{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,0,104,10,102,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,102,55,53,56,102,98,100,102,45,100,56,48,102,45,52,97,102,52,45,56,52,100,100,45,48,53,97,49,50,99,97,56,57,54,52,52,26,0,32,1,26,6,10,0,26,0,34,0,74,31,10,0,56,1,26,25,10,6,101,102,102,111,114,116,18,15,91,111,98,106,101,99,116,32,111,98,106,101,99,116,93]},"post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":{"b":"c"}},true,"x",{}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{},{"a":"b"},{"$undefined":true},[]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":{"b":"c"}},[],"x",true],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":"b"},{"a":"b"},{"a":{"b":"c"}},null],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[null,[],null,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'filter')","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{},["a",1],"x",{"$undefined":true}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{},["a",1],null,0],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[[],0,"x"],"error":"tools.map is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":{"b":"c"}},0,"x",[]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":["x","x",{"a":"b"},{}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[null,"x",{"a":"b"},null],"error":"Cannot read properties of null (reading 'filter')","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[true,0,{"$undefined":true},true],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[0,{"a":"b"},{"$undefined":true},["a",1]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[["a",1],[],[]],"ok":{"$bytes":[0,0,0,0,77,10,75,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,52,100,101,51,51,48,49,101,45,101,102,101,53,45,52,53,97,102,45,57,48,50,52,45,50,52,98,49,101,48,98,55,97,55,51,57,26,0,32,1,26,6,10,0,26,0,34,0,74,4,10,0,56,1]},"post":true}
+{"fn":"buildAgentRunFrame","args":["x",{"a":{"b":"c"}},["a",1]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":{"b":"c"}},["a",1],{},{"a":{"b":"c"}}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":["x",{},{},["a",1]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[[],{"a":{"b":"c"}},{"a":{"b":"c"}},true],"ok":{"$bytes":[0,0,0,0,93,10,91,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,53,48,53,99,56,53,57,50,45,102,50,54,101,45,52,97,102,97,45,56,101,100,97,45,101,57,97,51,50,98,98,56,50,52,52,102,26,0,32,1,26,6,10,0,26,0,34,0,74,20,10,0,56,1,26,14,10,6,101,102,102,111,114,116,18,4,116,114,117,101]},"post":true}
+{"fn":"buildAgentRunFrame","args":["x","x",[],0],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[[],["a",1],0,null],"ok":{"$bytes":[0,0,0,0,77,10,75,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,48,50,97,49,55,54,51,52,45,102,56,100,101,45,52,102,53,56,45,56,55,101,48,45,56,49,97,51,54,98,56,48,55,99,52,52,26,0,32,1,26,6,10,0,26,0,34,0,74,4,10,0,56,1]},"post":true}
+{"fn":"buildAgentRunFrame","args":[{},true,{},{"$undefined":true}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":{"b":"c"}},[],{"$undefined":true},[]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[null,0,{"$undefined":true},null],"error":"Cannot read properties of null (reading 'filter')","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[0,true,true,null],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[null,{"a":"b"},"x",{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'filter')","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":{"b":"c"}},0,["a",1],{}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[null,0,true,true],"error":"Cannot read properties of null (reading 'filter')","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":["x",null,[],null],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[0,{"a":{"b":"c"}},{"a":{"b":"c"}},{"a":"b"}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":["x","x",{},true],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[true,0,true,true],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":"b"},0,{},{"a":"b"}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":"b"},["a",1],{},{}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[0,{},[],0],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[["a",1],{"a":{"b":"c"}},{"a":{"b":"c"}},["a",1]],"ok":{"$bytes":[0,0,0,0,92,10,90,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,57,49,97,102,99,101,99,101,45,97,49,49,57,45,52,100,52,101,45,56,98,49,97,45,101,54,51,49,98,56,98,50,51,98,99,49,26,0,32,1,26,6,10,0,26,0,34,0,74,19,10,0,56,1,26,13,10,6,101,102,102,111,114,116,18,3,97,44,49]},"post":true}
+{"fn":"buildAgentRunFrame","args":[null,true,{"$undefined":true},[]],"error":"Cannot read properties of null (reading 'filter')","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{},"x",{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{},{"a":{"b":"c"}},[],{}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":{"b":"c"}},0,{},true],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":{"b":"c"}},0,{},null],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[null,{"a":{"b":"c"}},[],0],"error":"Cannot read properties of null (reading 'filter')","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":["x",true,{"$undefined":true},{"a":"b"}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[true,{"a":{"b":"c"}},{},null],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":{"b":"c"}},{},{"$undefined":true},0],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[[],["a",1],0,{"a":"b"}],"ok":{"$bytes":[0,0,0,0,104,10,102,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,50,51,102,99,98,99,101,50,45,98,97,52,100,45,52,49,55,49,45,56,55,98,98,45,55,56,101,97,97,98,52,50,56,101,57,98,26,0,32,1,26,6,10,0,26,0,34,0,74,31,10,0,56,1,26,25,10,6,101,102,102,111,114,116,18,15,91,111,98,106,101,99,116,32,111,98,106,101,99,116,93]},"post":true}
+{"fn":"buildAgentRunFrame","args":["x",["a",1],[],{"$undefined":true}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[0,null,["a",1],{}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[null,["a",1],{"$undefined":true},{}],"error":"Cannot read properties of null (reading 'filter')","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":["x","x",{"$undefined":true}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":["x",{"a":{"b":"c"}},{"$undefined":true},[]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[[],"x","x",0],"error":"tools.map is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[[],0,["a",1],0],"ok":{"$bytes":[0,0,0,0,121,10,119,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,102,53,97,50,101,53,97,57,45,56,101,101,55,45,52,98,49,50,45,57,52,102,98,45,50,100,53,50,97,102,102,54,57,101,100,102,26,0,32,1,26,6,10,0,26,0,34,0,34,42,10,19,10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0,10,19,10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0,74,4,10,0,56,1]},"post":true}
+{"fn":"buildAgentRunFrame","args":["x",{},{},[]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[true,0,{},{"a":"b"}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[["a",1],[],{"a":"b"},{}],"ok":{"$bytes":[0,0,0,0,104,10,102,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,98,50,48,55,100,98,55,99,45,99,49,54,57,45,52,52,97,97,45,97,57,55,48,45,102,56,102,57,48,51,56,101,100,56,99,56,26,0,32,1,26,6,10,0,26,0,34,0,74,31,10,0,56,1,26,25,10,6,101,102,102,111,114,116,18,15,91,111,98,106,101,99,116,32,111,98,106,101,99,116,93]},"post":true}
+{"fn":"buildAgentRunFrame","args":[null,"x","x",{}],"error":"Cannot read properties of null (reading 'filter')","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[null,{"a":{"b":"c"}},"x",{"a":"b"}],"error":"Cannot read properties of null (reading 'filter')","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[[],{"a":{"b":"c"}},["a",1],"x"],"ok":{"$bytes":[0,0,0,0,135,10,132,1,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,98,102,53,99,101,49,48,55,45,100,53,51,101,45,52,98,48,48,45,56,56,57,49,45,52,101,99,97,57,97,54,54,54,101,56,50,26,0,32,1,26,6,10,0,26,0,34,0,34,42,10,19,10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0,10,19,10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0,74,17,10,0,56,1,26,11,10,6,101,102,102,111,114,116,18,1,120]},"post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":"b"},[],["a",1],{}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":"b"},true,{"a":{"b":"c"}},"x"],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[[],["a",1],{"$undefined":true},0],"ok":{"$bytes":[0,0,0,0,77,10,75,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,97,102,97,99,55,51,52,102,45,102,48,52,52,45,52,57,48,97,45,97,99,99,102,45,48,50,99,98,55,52,53,102,49,51,54,102,26,0,32,1,26,6,10,0,26,0,34,0,74,4,10,0,56,1]},"post":true}
+{"fn":"buildAgentRunFrame","args":[null,["a",1],{"a":"b"},{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'filter')","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[true,["a",1],{"$undefined":true},[]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":"b"},{},0,null],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[true,{"a":{"b":"c"}},true,[]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":{"b":"c"}},{"a":"b"},{"$undefined":true},{"$undefined":true}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[["a",1],true,{"$undefined":true},{"$undefined":true}],"ok":{"$bytes":[0,0,0,0,77,10,75,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,99,56,57,49,53,98,101,101,45,52,52,51,100,45,52,98,50,100,45,57,52,53,57,45,101,50,51,54,55,49,97,97,53,56,52,97,26,0,32,1,26,6,10,0,26,0,34,0,74,4,10,0,56,1]},"post":true}
+{"fn":"buildAgentRunFrame","args":["x",[],{"a":"b"},{"a":"b"}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[null,["a",1],[],["a",1]],"error":"Cannot read properties of null (reading 'filter')","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":["x","x","x",null],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":["x",null,{"$undefined":true},{"$undefined":true}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{},{"a":{"b":"c"}},0,["a",1]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[0,[],"x",0],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":{"b":"c"}},{},[],null],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[[],{"a":{"b":"c"}},null,[]],"ok":{"$bytes":[0,0,0,0,77,10,75,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,54,100,54,48,102,53,101,55,45,48,48,99,97,45,52,102,52,97,45,57,48,49,48,45,55,51,52,54,51,52,57,48,50,54,57,48,26,0,32,1,26,6,10,0,26,0,34,0,74,4,10,0,56,1]},"post":true}
+{"fn":"buildAgentRunFrame","args":[[],{"a":{"b":"c"}},["a",1],{}],"ok":{"$bytes":[0,0,0,0,149,10,146,1,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,53,52,48,102,50,54,100,55,45,97,51,99,102,45,52,51,56,99,45,98,48,52,50,45,53,53,98,53,50,55,55,54,102,99,57,53,26,0,32,1,26,6,10,0,26,0,34,0,34,42,10,19,10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0,10,19,10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0,74,31,10,0,56,1,26,25,10,6,101,102,102,111,114,116,18,15,91,111,98,106,101,99,116,32,111,98,106,101,99,116,93]},"post":true}
+{"fn":"buildAgentRunFrame","args":[["a",1],0,null,{}],"ok":{"$bytes":[0,0,0,0,104,10,102,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,102,51,53,102,99,50,99,102,45,50,49,98,57,45,52,102,97,99,45,57,48,101,50,45,97,101,54,55,53,48,101,54,102,56,97,101,26,0,32,1,26,6,10,0,26,0,34,0,74,31,10,0,56,1,26,25,10,6,101,102,102,111,114,116,18,15,91,111,98,106,101,99,116,32,111,98,106,101,99,116,93]},"post":true}
+{"fn":"buildAgentRunFrame","args":[true,[]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[["a",1],{"a":"b"},true,[]],"ok":{"$bytes":[0,0,0,0,77,10,75,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,102,99,49,49,98,55,49,54,45,52,100,97,53,45,52,49,52,55,45,57,97,102,98,45,97,100,102,53,101,57,49,101,55,97,98,48,26,0,32,1,26,6,10,0,26,0,34,0,74,4,10,0,56,1]},"post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":"b"},"x",0,{"a":{"b":"c"}}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[null,{"a":{"b":"c"}},{"a":"b"},null],"error":"Cannot read properties of null (reading 'filter')","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[[],"x",{"$undefined":true},true],"ok":{"$bytes":[0,0,0,0,97,10,95,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,97,98,99,51,97,53,50,98,45,48,99,97,56,45,52,100,48,52,45,98,50,49,48,45,48,54,50,53,102,49,99,98,55,55,102,56,26,0,32,1,26,9,10,1,120,26,1,120,34,1,120,74,21,10,1,120,56,1,26,14,10,6,101,102,102,111,114,116,18,4,116,114,117,101]},"post":true}
+{"fn":"buildAgentRunFrame","args":["x",{"a":{"b":"c"}},null,[]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[null,{"a":"b"},{"a":{"b":"c"}},{"a":"b"}],"error":"Cannot read properties of null (reading 'filter')","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[null,{"a":"b"},0,["a",1]],"error":"Cannot read properties of null (reading 'filter')","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":["x","x","x","x"],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[true,[],{"$undefined":true},true],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[true,null,["a",1],{"$undefined":true}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":["X",0,"x",[]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[[],{"a":"b"},0,"x"],"ok":{"$bytes":[0,0,0,0,90,10,88,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,49,97,98,102,50,51,48,48,45,54,51,101,98,45,52,49,55,102,45,57,55,48,102,45,50,98,57,57,99,99,55,102,51,57,102,98,26,0,32,1,26,6,10,0,26,0,34,0,74,17,10,0,56,1,26,11,10,6,101,102,102,111,114,116,18,1,120]},"post":true}
+{"fn":"buildAgentRunFrame","args":[null,{"a":"b"},true,null],"error":"Cannot read properties of null (reading 'filter')","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[0,["a",1],[],{"a":{"b":"c"}}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[null,null,{"$undefined":true},0],"error":"Cannot read properties of null (reading 'filter')","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[["a",1],["a",1],["a",1],[]],"ok":{"$bytes":[0,0,0,0,121,10,119,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,48,97,102,101,99,49,57,101,45,54,53,55,99,45,52,54,54,97,45,57,52,52,51,45,48,102,102,98,50,98,102,97,57,56,57,98,26,0,32,1,26,6,10,0,26,0,34,0,34,42,10,19,10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0,10,19,10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0,74,4,10,0,56,1]},"post":true}
+{"fn":"buildAgentRunFrame","args":[null,null,null,["a",1]],"error":"Cannot read properties of null (reading 'filter')","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[[],true,{"a":{"b":"c"}},"x"],"ok":{"$bytes":[0,0,0,0,90,10,88,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,98,97,102,100,100,101,48,51,45,97,49,54,101,45,52,97,53,100,45,98,49,49,98,45,99,102,50,53,54,97,100,51,56,56,50,54,26,0,32,1,26,6,10,0,26,0,34,0,74,17,10,0,56,1,26,11,10,6,101,102,102,111,114,116,18,1,120]},"post":true}
+{"fn":"buildAgentRunFrame","args":[["a",1],"x","x",true],"error":"tools.map is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[0,[],{"a":"b"},"x"],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":{"b":"c"}},"x",["a",1],"x"],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[0,{"a":"b"},null,{"a":{"b":"c"}}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[[],0,["a",1]],"ok":{"$bytes":[0,0,0,0,121,10,119,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,51,57,53,101,97,51,55,98,45,50,98,101,54,45,52,55,56,99,45,56,57,53,102,45,98,102,101,55,97,52,51,48,54,51,52,54,26,0,32,1,26,6,10,0,26,0,34,0,34,42,10,19,10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0,10,19,10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0,74,4,10,0,56,1]},"post":true}
+{"fn":"buildAgentRunFrame","args":[0,["a",1],"x",null],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[0,null,{"a":"b"},["a",1]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":"b"},[],{"$undefined":true},null],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[[],null,{"$undefined":true},{"a":"b"}],"ok":{"$bytes":[0,0,0,0,104,10,102,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,101,97,54,48,56,57,97,97,45,50,54,56,97,45,52,100,56,57,45,97,52,49,48,45,49,56,50,54,98,54,48,53,55,97,48,54,26,0,32,1,26,6,10,0,26,0,34,0,74,31,10,0,56,1,26,25,10,6,101,102,102,111,114,116,18,15,91,111,98,106,101,99,116,32,111,98,106,101,99,116,93]},"post":true}
+{"fn":"buildAgentRunFrame","args":[true,{"a":"b"},{"$undefined":true},{}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[[],0,0,["a",1]],"ok":{"$bytes":[0,0,0,0,92,10,90,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,53,52,51,51,99,51,56,52,45,49,98,56,99,45,52,50,101,48,45,98,57,52,48,45,53,99,52,49,54,98,55,98,55,49,102,101,26,0,32,1,26,6,10,0,26,0,34,0,74,19,10,0,56,1,26,13,10,6,101,102,102,111,114,116,18,3,97,44,49]},"post":true}
+{"fn":"buildAgentRunFrame","args":[{},["a",1],{},{"$undefined":true}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[true,null,{"$undefined":true},{}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[null,true,{},{}],"error":"Cannot read properties of null (reading 'filter')","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[0,null,{"$undefined":true},{}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},0,[]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":{"b":"c"}},"x",{"$undefined":true},{"$undefined":true}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[["a",1],{"a":{"b":"c"}},{"$undefined":true},{"a":"b"}],"ok":{"$bytes":[0,0,0,0,104,10,102,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,52,57,99,57,99,56,55,55,45,49,102,56,49,45,52,99,56,101,45,98,54,57,101,45,48,54,49,50,49,55,48,54,57,57,51,102,26,0,32,1,26,6,10,0,26,0,34,0,74,31,10,0,56,1,26,25,10,6,101,102,102,111,114,116,18,15,91,111,98,106,101,99,116,32,111,98,106,101,99,116,93]},"post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":"b"},{"a":{"b":"c"}},{"$undefined":true},["a",1]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[["a",1],null,true,[]],"ok":{"$bytes":[0,0,0,0,77,10,75,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,57,53,101,57,56,99,50,98,45,52,54,99,56,45,52,102,51,54,45,56,52,50,102,45,50,97,102,57,50,57,56,56,99,98,99,101,26,0,32,1,26,6,10,0,26,0,34,0,74,4,10,0,56,1]},"post":true}
+{"fn":"buildAgentRunFrame","args":[0,{"a":"b"},[],["a",1]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[0,null,null,["a",1]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[["a",1],[],{"$undefined":true},{"$undefined":true}],"ok":{"$bytes":[0,0,0,0,77,10,75,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,102,98,55,51,99,50,101,97,45,54,101,101,51,45,52,56,55,99,45,57,51,50,52,45,100,56,48,99,49,55,52,51,56,55,54,50,26,0,32,1,26,6,10,0,26,0,34,0,74,4,10,0,56,1]},"post":true}
+{"fn":"buildAgentRunFrame","args":["x",[],"x","x"],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":{"b":"c"}},true,0,{"a":{"b":"c"}}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":["x",{"a":{"b":"c"}},{},{"$undefined":true}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[true,null,{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[0,["a",1],[],0],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[0,{},{},true],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[true,[],{"a":{"b":"c"}},[]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{},["a",1],"x",[]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[["a",1],["a",1],true,{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,0,104,10,102,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,57,101,54,49,51,98,102,101,45,53,57,52,101,45,52,99,99,50,45,57,54,53,98,45,49,52,102,100,54,48,55,50,55,48,51,101,26,0,32,1,26,6,10,0,26,0,34,0,74,31,10,0,56,1,26,25,10,6,101,102,102,111,114,116,18,15,91,111,98,106,101,99,116,32,111,98,106,101,99,116,93]},"post":true}
+{"fn":"buildAgentRunFrame","args":[["a",1],true,{},true],"ok":{"$bytes":[0,0,0,0,93,10,91,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,99,57,54,101,54,57,101,56,45,98,53,99,48,45,52,52,52,57,45,57,51,57,102,45,102,50,55,50,54,100,53,102,101,55,48,102,26,0,32,1,26,6,10,0,26,0,34,0,74,20,10,0,56,1,26,14,10,6,101,102,102,111,114,116,18,4,116,114,117,101]},"post":true}
+{"fn":"buildAgentRunFrame","args":["x","x",{"$undefined":true},{"a":"b"}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[0,"x",0,[]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[["a",1],{"a":{"b":"c"}},"x",["a",1]],"error":"tools.map is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":{"b":"c"}},{"a":"b"},{"a":"b"},null],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":"b"},["a",1],{"a":{"b":"c"}},0],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":"b"},null,{"a":{"b":"c"}}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":"b"},0,true,{"a":{"b":"c"}}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[true,{"a":"b"},["a",1],"x"],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":"b"},"x","x",null],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[true,{},{},null],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[0,{"a":"b"},{"$undefined":true},{"a":{"b":"c"}}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[["a",1],null,[],["a",1]],"ok":{"$bytes":[0,0,0,0,92,10,90,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,101,101,53,51,55,99,49,48,45,54,98,54,50,45,52,98,101,51,45,56,48,51,99,45,99,97,51,51,102,52,57,53,100,97,99,102,26,0,32,1,26,6,10,0,26,0,34,0,74,19,10,0,56,1,26,13,10,6,101,102,102,111,114,116,18,3,97,44,49]},"post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":{"b":"c"}},true,{"a":{"b":"c"}}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":"b"},{"a":"b"},["a",1],true],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":["x",{"a":{"b":"c"}},true,{"$undefined":true}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[true,[],{"a":"b"},[]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{},{"a":"b"},["a",1],0],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":{"b":"c"}},true,{"a":"b"},{"a":{"b":"c"}}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[["a",1],["a",1],{"a":"b"},null],"ok":{"$bytes":[0,0,0,0,77,10,75,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,99,100,49,50,51,55,98,52,45,50,99,52,99,45,52,53,51,51,45,98,97,55,49,45,49,49,48,50,53,99,50,102,52,97,51,97,26,0,32,1,26,6,10,0,26,0,34,0,74,4,10,0,56,1]},"post":true}
+{"fn":"buildAgentRunFrame","args":[{},["a",1],null,[]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":["x",["a",1],"x"],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[[],{"a":{"b":"c"}},{},null],"ok":{"$bytes":[0,0,0,0,77,10,75,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,102,48,99,54,99,51,49,99,45,54,57,57,49,45,52,53,97,54,45,97,55,52,98,45,101,53,100,97,49,51,52,48,102,48,102,53,26,0,32,1,26,6,10,0,26,0,34,0,74,4,10,0,56,1]},"post":true}
+{"fn":"buildAgentRunFrame","args":[0,[],"x"],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[0,{"a":{"b":"c"}},{},{"a":{"b":"c"}}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[0,["a",1],{"$undefined":true},{"a":"b"}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[[],"x",true,{"$undefined":true}],"ok":{"$bytes":[0,0,0,0,81,10,79,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,56,51,48,49,98,101,55,50,45,97,55,55,99,45,52,97,51,55,45,56,49,57,98,45,51,98,51,57,102,56,51,102,56,53,57,54,26,0,32,1,26,9,10,1,120,26,1,120,34,1,120,74,5,10,1,120,56,1]},"post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},{},null],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":"b"},0,{"$undefined":true},true],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":"b"},0,true,{"a":"b"}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[null,{},{},true],"error":"Cannot read properties of null (reading 'filter')","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{},{},true,true],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{},0,{"$undefined":true},[]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":["x",{"a":{"b":"c"}},null,null],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[[],{},{"$undefined":true},0],"ok":{"$bytes":[0,0,0,0,77,10,75,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,49,99,48,52,48,50,97,97,45,52,57,50,99,45,52,55,102,101,45,98,52,57,102,45,49,57,54,102,102,50,51,102,54,57,51,102,26,0,32,1,26,6,10,0,26,0,34,0,74,4,10,0,56,1]},"post":true}
+{"fn":"buildAgentRunFrame","args":[null,{"a":{"b":"c"}},{"a":"b"},{}],"error":"Cannot read properties of null (reading 'filter')","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":["x",0,{},[]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[true,null,{"$undefined":true},0],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[["a",1],true],"ok":{"$bytes":[0,0,0,0,77,10,75,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,53,48,55,100,101,52,100,99,45,100,54,100,55,45,52,97,54,97,45,57,97,51,57,45,101,97,51,101,49,53,100,98,50,55,49,49,26,0,32,1,26,6,10,0,26,0,34,0,74,4,10,0,56,1]},"post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":{"b":"c"}},{"a":"b"},{"$undefined":true},null],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[0,{"a":"b"},{"$undefined":true},0],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[[],true,null,{"$undefined":true}],"ok":{"$bytes":[0,0,0,0,77,10,75,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,56,98,54,52,98,50,51,97,45,54,48,52,97,45,52,97,100,51,45,97,101,52,53,45,51,100,97,99,97,50,98,53,57,51,55,56,26,0,32,1,26,6,10,0,26,0,34,0,74,4,10,0,56,1]},"post":true}
+{"fn":"buildAgentRunFrame","args":[true,["a",1],{"$undefined":true},true],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[["a",1],["a",1],{"$undefined":true},["a",1]],"ok":{"$bytes":[0,0,0,0,92,10,90,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,57,97,57,101,57,53,53,55,45,48,57,51,101,45,52,54,101,101,45,98,51,53,55,45,55,99,54,52,51,55,49,55,49,57,49,49,26,0,32,1,26,6,10,0,26,0,34,0,74,19,10,0,56,1,26,13,10,6,101,102,102,111,114,116,18,3,97,44,49]},"post":true}
+{"fn":"buildAgentRunFrame","args":["x",null,"x","x"],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[0,null,{"$undefined":true},[]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[[],{"a":{"b":"c"}},true,0],"ok":{"$bytes":[0,0,0,0,77,10,75,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,102,55,99,54,51,100,100,54,45,55,54,53,99,45,52,57,99,55,45,98,56,54,56,45,50,49,56,48,48,98,100,54,99,55,55,99,26,0,32,1,26,6,10,0,26,0,34,0,74,4,10,0,56,1]},"post":true}
+{"fn":"buildAgentRunFrame","args":[["a",1],null,["a",1],[]],"ok":{"$bytes":[0,0,0,0,121,10,119,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,98,54,98,98,100,51,54,55,45,102,101,99,49,45,52,97,99,51,45,57,97,52,52,45,99,55,97,97,48,97,97,101,98,54,100,52,26,0,32,1,26,6,10,0,26,0,34,0,34,42,10,19,10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0,10,19,10,0,18,0,26,2,42,0,34,7,57,114,111,117,116,101,114,42,0,74,4,10,0,56,1]},"post":true}
+{"fn":"buildAgentRunFrame","args":["x",null,true,0],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":{"b":"c"}},[],true,"x"],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[true,true,{"$undefined":true},{"$undefined":true}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":["x",{"a":{"b":"c"}},{"$undefined":true},true],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[null,{"a":"b"},{"$undefined":true},"x"],"error":"Cannot read properties of null (reading 'filter')","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[0,true,null,["a",1]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[["a",1],null,[],"x"],"ok":{"$bytes":[0,0,0,0,90,10,88,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,49,57,53,48,102,52,57,51,45,54,99,100,54,45,52,54,57,48,45,57,98,102,102,45,48,57,55,51,100,57,49,98,57,97,50,98,26,0,32,1,26,6,10,0,26,0,34,0,74,17,10,0,56,1,26,11,10,6,101,102,102,111,114,116,18,1,120]},"post":true}
+{"fn":"buildAgentRunFrame","args":[{},0,{"$undefined":true},0],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":["x",["a",1],{},{}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[0,{},{"$undefined":true},{"a":"b"}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[[],{"a":"b"},[],"x"],"ok":{"$bytes":[0,0,0,0,90,10,88,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,49,57,101,57,98,48,51,56,45,100,50,54,53,45,52,100,52,102,45,56,100,48,102,45,55,101,101,56,57,49,53,51,97,97,57,98,26,0,32,1,26,6,10,0,26,0,34,0,74,17,10,0,56,1,26,11,10,6,101,102,102,111,114,116,18,1,120]},"post":true}
+{"fn":"buildAgentRunFrame","args":[0,["a",1],{"a":"b"},{"a":{"b":"c"}}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":{"b":"c"}},true,{}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":["x",["a",1],["a",1],["a",1]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":"b"},null,0,{"$undefined":true}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":["x",{},null,["a",1]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[["a",1],"x","x"],"error":"tools.map is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":["x",["a",1],[],[]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":["x",0,["a",1],["a",1]],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"a":"b"},{"a":{"b":"c"}},"x"],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":"b"},{"a":"b"},{"$undefined":true}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":"b"},{"a":"b"},{"$undefined":true}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[[3,1,2],{"a":"b"},{"a":"b"},{"$undefined":true}],"ok":{"$bytes":[0,0,0,0,77,10,75,10,0,18,57,10,55,10,53,10,9,67,111,110,116,105,110,117,101,46,18,36,54,53,99,53,51,55,57,101,45,97,53,53,57,45,52,55,53,51,45,56,102,98,49,45,52,53,54,100,101,53,101,57,97,102,57,101,26,0,32,1,26,6,10,0,26,0,34,0,74,4,10,0,56,1]},"post":true}
+{"fn":"buildAgentRunFrame","args":[{},{"a":"b"},{"a":"b"},{"$undefined":true}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[0,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":"b"},{"$undefined":true}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[0,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":"b"},{"$undefined":true}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[0,[3,1,2],{"a":"b"},{"$undefined":true}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"buildAgentRunFrame","args":[0,{},{"a":"b"},{"$undefined":true}],"error":"messages.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},0,{"a":"b"},{}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},[],[],{}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[[],null,null,{"a":"b"}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{},{},["a",1],{}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[null,{"a":"b"},true,{}],"ok":{"$bytes":[0,0,0,0,4,26,2,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[null,"x",{},{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,0,4,26,2,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[true,{},[],0],"ok":{"$bytes":[0,0,0,0,6,26,4,8,1,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[["a",1],{},"x",{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,0,7,26,5,8,0,2,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":"b"},true,{"a":"b"},{}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,10,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[null,{"a":{"b":"c"}},0,[]],"ok":{"$bytes":[0,0,0,0,4,26,2,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[[],null,{"a":{"b":"c"}},["a",1]],"ok":{"$bytes":[0,0,0,0,8,26,6,8,0,2,0,34,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":"b"},{},0,[]],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[true,{},{"a":"b"},{}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,1,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[["a",1],null,true,{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":"b"},[],true,{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{},0,true,true],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[0,{"a":"b"},{"a":"b"},["a",1]],"ok":{"$bytes":[0,0,0,0,6,26,4,2,0,34,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[["a",1],[],"x",{}],"ok":{"$bytes":[0,0,0,0,7,26,5,8,0,2,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[0,["a",1],[],0],"ok":{"$bytes":[0,0,0,0,4,26,2,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[null,true,true,"x"],"ok":{"$bytes":[0,0,0,0,7,26,5,10,0,34,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[null,null,["a",1],"x"],"ok":{"$bytes":[0,0,0,0,7,26,5,2,0,34,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{},["a",1],0,[]],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":"b"},0,true,{"a":"b"}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":["x",null,[],null],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":"b"},{"a":{"b":"c"}},["a",1],{"a":"b"}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[0,[],{"a":"b"},true],"ok":{"$bytes":[0,0,0,0,4,26,2,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[["a",1],true,[],"x"],"ok":{"$bytes":[0,0,0,0,9,26,7,8,0,10,0,34,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":"b"},{"a":"b"},[],["a",1]],"ok":{"$bytes":[0,0,0,0,8,26,6,8,0,2,0,34,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[true,"x",0,null],"ok":{"$bytes":[0,0,0,0,6,26,4,8,1,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[true,{"a":{"b":"c"}},["a",1],0],"ok":{"$bytes":[0,0,0,0,6,26,4,8,1,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[null,["a",1],{},"x"],"ok":{"$bytes":[0,0,0,0,7,26,5,2,0,34,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{},[],{},{}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[0,{},true,{}],"ok":{"$bytes":[0,0,0,0,4,26,2,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[true,{},0,["a",1]],"ok":{"$bytes":[0,0,0,0,8,26,6,8,1,2,0,34,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[["a",1],true,{},"x"],"ok":{"$bytes":[0,0,0,0,9,26,7,8,0,10,0,34,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},null,{"a":{"b":"c"}},null],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[true,0,"x",0],"ok":{"$bytes":[0,0,0,0,7,26,5,8,1,2,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{},0,{"a":{"b":"c"}},"x"],"ok":{"$bytes":[0,0,0,0,9,26,7,8,0,2,0,34,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":"b"},["a",1],0,{"a":"b"}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":["x",{"a":"b"},{"a":{"b":"c"}},["a",1]],"ok":{"$bytes":[0,0,0,0,8,26,6,8,0,2,0,34,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[true,{},true,[]],"ok":{"$bytes":[0,0,0,0,6,26,4,8,1,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[null,"x",[],["a",1]],"ok":{"$bytes":[0,0,0,0,6,26,4,2,0,34,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[true,0,null,"x"],"ok":{"$bytes":[0,0,0,0,9,26,7,8,1,2,0,34,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},"x",0,["a",1]],"ok":{"$bytes":[0,0,0,0,8,26,6,8,0,2,0,34,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{},true,{},{"a":"b"}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,10,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[null,"x",{},0],"ok":{"$bytes":[0,0,0,0,4,26,2,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[0,0,{},null],"ok":{"$bytes":[0,0,0,0,4,26,2,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":"b"},{},null,{"a":"b"}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[null,{},[],["a",1]],"ok":{"$bytes":[0,0,0,0,6,26,4,2,0,34,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},{},{},"x"],"ok":{"$bytes":[0,0,0,0,9,26,7,8,0,2,0,34,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[["a",1],{},true,["a",1]],"ok":{"$bytes":[0,0,0,0,8,26,6,8,0,2,0,34,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":["x",{},[],0],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[[],{"a":{"b":"c"}},0,"x"],"ok":{"$bytes":[0,0,0,0,9,26,7,8,0,2,0,34,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":"b"},[],"x",{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,0,7,26,5,8,0,2,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[true,["a",1],0,0],"ok":{"$bytes":[0,0,0,0,6,26,4,8,1,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":["x",[],{"a":"b"},{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},{},{},[]],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[0,"x",0,[]],"ok":{"$bytes":[0,0,0,0,4,26,2,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},{},[],[]],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{},0,0,"x"],"ok":{"$bytes":[0,0,0,0,9,26,7,8,0,2,0,34,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":"b"},[],{},true],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[null,["a",1],["a",1],0],"ok":{"$bytes":[0,0,0,0,4,26,2,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[["a",1],null,true,"x"],"ok":{"$bytes":[0,0,0,0,9,26,7,8,0,2,0,34,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},"x",{"a":"b"},{"a":"b"}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[true,null,{"a":{"b":"c"}},true],"ok":{"$bytes":[0,0,0,0,6,26,4,8,1,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},"x",{},{"a":"b"}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},{},["a",1],{}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":"b"},["a",1],"x",null],"ok":{"$bytes":[0,0,0,0,7,26,5,8,0,2,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[null,{"a":"b"},["a",1],"x"],"ok":{"$bytes":[0,0,0,0,7,26,5,2,0,34,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[true,{"a":{"b":"c"}},{},{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,1,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[["a",1],[],["a",1],"x"],"ok":{"$bytes":[0,0,0,0,9,26,7,8,0,2,0,34,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":"b"},{},["a",1],[]],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[0,0,["a",1],[]],"ok":{"$bytes":[0,0,0,0,4,26,2,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},[],{},["a",1]],"ok":{"$bytes":[0,0,0,0,8,26,6,8,0,2,0,34,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[[],{"a":"b"},{"a":"b"},null],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[0,0,true,"x"],"ok":{"$bytes":[0,0,0,0,7,26,5,2,0,34,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[0,{"a":"b"},{},["a",1]],"ok":{"$bytes":[0,0,0,0,6,26,4,2,0,34,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[[],{"a":"b"},true,"x"],"ok":{"$bytes":[0,0,0,0,9,26,7,8,0,2,0,34,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[[],["a",1],null,[]],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[[],"x","x",{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,0,7,26,5,8,0,2,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[true,true,{"a":"b"},0],"ok":{"$bytes":[0,0,0,0,6,26,4,8,1,10,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":["x",[],["a",1],{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[true,[],{"a":"b"},0],"ok":{"$bytes":[0,0,0,0,6,26,4,8,1,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[["a",1],["a",1],true,0],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{},true,{"a":"b"},null],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,10,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":"b"},0,{"a":"b"},"x"],"ok":{"$bytes":[0,0,0,0,9,26,7,8,0,2,0,34,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":"b"},true,[],{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,10,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":"b"},0,true,{}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":["x",[],"x",["a",1]],"ok":{"$bytes":[0,0,0,0,9,26,7,8,0,2,1,120,34,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{},null,{"a":{"b":"c"}},"x"],"ok":{"$bytes":[0,0,0,0,9,26,7,8,0,2,0,34,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[["a",1],"x",["a",1],["a",1]],"ok":{"$bytes":[0,0,0,0,8,26,6,8,0,2,0,34,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[[],true,[],{}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,10,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[[],true,{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,10,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":"b"},{},{},0],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[0,["a",1],"x",true],"ok":{"$bytes":[0,0,0,0,5,26,3,2,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[null,{},0,{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,0,4,26,2,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},0,["a",1],null],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{},true,{},"x"],"ok":{"$bytes":[0,0,0,0,9,26,7,8,0,10,0,34,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":["x",[],{"a":{"b":"c"}},["a",1]],"ok":{"$bytes":[0,0,0,0,8,26,6,8,0,2,0,34,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[null,"x",{},{}],"ok":{"$bytes":[0,0,0,0,4,26,2,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},null,0,{}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[["a",1],{"a":{"b":"c"}},{"a":{"b":"c"}},true],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[null,true,{},{}],"ok":{"$bytes":[0,0,0,0,4,26,2,10,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[0,{},null,null],"ok":{"$bytes":[0,0,0,0,4,26,2,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[0,["a",1],["a",1],null],"ok":{"$bytes":[0,0,0,0,4,26,2,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[[],true,["a",1],["a",1]],"ok":{"$bytes":[0,0,0,0,8,26,6,8,0,10,0,34,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[true,{},"x",0],"ok":{"$bytes":[0,0,0,0,7,26,5,8,1,2,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[true,null,"x",true],"ok":{"$bytes":[0,0,0,0,7,26,5,8,1,2,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":["x",[],[],0],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":["x",true,0,0],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,10,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[[],[],{"a":"b"},{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[null,null,true,0],"ok":{"$bytes":[0,0,0,0,4,26,2,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[true,"x",{"a":"b"},["a",1]],"ok":{"$bytes":[0,0,0,0,8,26,6,8,1,2,0,34,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},null,["a",1],{"a":"b"}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[null,null,true,"x"],"ok":{"$bytes":[0,0,0,0,7,26,5,2,0,34,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[[],{},0,0],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[true,{"a":{"b":"c"}},{"a":{"b":"c"}},null],"ok":{"$bytes":[0,0,0,0,6,26,4,8,1,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[["a",1],"x",{"a":{"b":"c"}},null],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[[],["a",1],{"a":{"b":"c"}},"x"],"ok":{"$bytes":[0,0,0,0,9,26,7,8,0,2,0,34,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[0,{"a":{"b":"c"}},["a",1],["a",1]],"ok":{"$bytes":[0,0,0,0,6,26,4,2,0,34,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[true,{},{},[]],"ok":{"$bytes":[0,0,0,0,6,26,4,8,1,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[[],{},{"a":{"b":"c"}},true],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},["a",1],[],{"a":"b"}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[null,{"a":{"b":"c"}},null,{}],"ok":{"$bytes":[0,0,0,0,4,26,2,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":["x",0,{},[]],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[[],{"a":{"b":"c"}},["a",1],[]],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":"b"},["a",1],{},{"a":"b"}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},{},0,[]],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":["x",["a",1],{"a":{"b":"c"}},{"a":"b"}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[[],null,0,{"a":"b"}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":["x",{"a":{"b":"c"}},{"a":{"b":"c"}},{}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{},null,[],{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":"b"},0,[],["a",1]],"ok":{"$bytes":[0,0,0,0,8,26,6,8,0,2,0,34,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":["x","x",{},{"a":"b"}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[0,true,["a",1],true],"ok":{"$bytes":[0,0,0,0,4,26,2,10,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[[],{},[],{"a":"b"}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{},{"a":"b"},{"a":"b"},{}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[0,[],[],{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,0,4,26,2,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[[],[],{},{}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[true,null,{"a":{"b":"c"}},[]],"ok":{"$bytes":[0,0,0,0,6,26,4,8,1,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[["a",1],{"a":"b"},["a",1],["a",1]],"ok":{"$bytes":[0,0,0,0,8,26,6,8,0,2,0,34,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":["x","x",null,[]],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[null,"x",["a",1],{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,0,4,26,2,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[["a",1],{"a":"b"},0,0],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{},null,0,["a",1]],"ok":{"$bytes":[0,0,0,0,8,26,6,8,0,2,0,34,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[null,0,{},{}],"ok":{"$bytes":[0,0,0,0,4,26,2,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":["x",0,null,{"a":"b"}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":"b"},[],0,{}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":["x",null,{},"x"],"ok":{"$bytes":[0,0,0,0,9,26,7,8,0,2,0,34,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{},null,true,[]],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[null,0,{"a":"b"},["a",1]],"ok":{"$bytes":[0,0,0,0,6,26,4,2,0,34,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{},true,[],{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,10,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[0,true,[],["a",1]],"ok":{"$bytes":[0,0,0,0,6,26,4,10,0,34,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":["x",0,[],null],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":"b"},{"a":{"b":"c"}},[],["a",1]],"ok":{"$bytes":[0,0,0,0,8,26,6,8,0,2,0,34,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{},null,"x",0],"ok":{"$bytes":[0,0,0,0,7,26,5,8,0,2,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":["x",{"a":"b"},{},true],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[true,{"a":"b"},true,true],"ok":{"$bytes":[0,0,0,0,6,26,4,8,1,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},[],[],["a",1]],"ok":{"$bytes":[0,0,0,0,8,26,6,8,0,2,0,34,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[null,"x","x",[]],"ok":{"$bytes":[0,0,0,0,5,26,3,2,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},true,{},true],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,10,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[true,null,[],["a",1]],"ok":{"$bytes":[0,0,0,0,8,26,6,8,1,2,0,34,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[0,true,"x",0],"ok":{"$bytes":[0,0,0,0,5,26,3,10,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[true,"x",{},[]],"ok":{"$bytes":[0,0,0,0,6,26,4,8,1,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[null,{"a":{"b":"c"}},{},{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,0,4,26,2,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[["a",1],"x",{},["a",1]],"ok":{"$bytes":[0,0,0,0,8,26,6,8,0,2,0,34,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":["x",true,["a",1],0],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,10,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":["x",0,null,[]],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[true,[],null,{"a":"b"}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,1,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},"x",{"a":{"b":"c"}},null],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[["a",1],true,"x",0],"ok":{"$bytes":[0,0,0,0,7,26,5,8,0,10,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},[],{"a":{"b":"c"}},{}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[[],{"a":{"b":"c"}},true,null],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":["x",true,{"a":{"b":"c"}},[]],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,10,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":["x",0,{"a":{"b":"c"}},{}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[["a",1],{"a":"b"},null,null],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[null,{"a":{"b":"c"}},["a",1],"x"],"ok":{"$bytes":[0,0,0,0,7,26,5,2,0,34,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},true,0,0],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,10,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[0,{},{"a":"b"},["a",1]],"ok":{"$bytes":[0,0,0,0,6,26,4,2,0,34,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[[],["a",1],{"a":{"b":"c"}},null],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},null,[]],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":"b"},[],["a",1],null],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[0,{"a":{"b":"c"}},true,{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,0,4,26,2,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":"b"},[],{},"x"],"ok":{"$bytes":[0,0,0,0,9,26,7,8,0,2,0,34,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[[],[],0,["a",1]],"ok":{"$bytes":[0,0,0,0,8,26,6,8,0,2,0,34,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":["x",{"a":{"b":"c"}},{"a":"b"},{"a":"b"}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[0,0,{"a":"b"},"x"],"ok":{"$bytes":[0,0,0,0,7,26,5,2,0,34,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[true,null,[],true],"ok":{"$bytes":[0,0,0,0,6,26,4,8,1,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[true,[],{},0],"ok":{"$bytes":[0,0,0,0,6,26,4,8,1,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[null,true,true,{"a":"b"}],"ok":{"$bytes":[0,0,0,0,4,26,2,10,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[null,true,"x",0],"ok":{"$bytes":[0,0,0,0,5,26,3,10,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[null,true,{},0],"ok":{"$bytes":[0,0,0,0,4,26,2,10,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[null,{},[],[]],"ok":{"$bytes":[0,0,0,0,4,26,2,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{},{},[],true],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[["a",1],{"a":"b"},true,true],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[null,{},{},null],"ok":{"$bytes":[0,0,0,0,4,26,2,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[null,[],[],{}],"ok":{"$bytes":[0,0,0,0,4,26,2,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[["a",1],{},{"a":{"b":"c"}},"x"],"ok":{"$bytes":[0,0,0,0,9,26,7,8,0,2,0,34,1,120]},"post":true}
+{"fn":"encodeKvClientMessage","args":[0,[],true,true],"ok":{"$bytes":[0,0,0,0,4,26,2,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[0,["a",1],[],{"a":"b"}],"ok":{"$bytes":[0,0,0,0,4,26,2,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},0,{"a":"b"},{}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},0,{"a":"b"},{}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[[3,1,2],0,{"a":"b"},{}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{},0,{"a":"b"},{}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":"b"},{}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":"b"},{}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},[3,1,2],{"a":"b"},{}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},{},{"a":"b"},{}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},0,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},0,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},0,[3,1,2],{}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},0,{},{}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},0,{"a":"b"},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},0,{"a":"b"},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$bytes":[0,0,0,0,6,26,4,8,0,2,0]},"post":true}
+{"fn":"encodeKvClientMessage","args":[{"a":{"b":"c"}},0,{"a":"b"},[3,1,2]],"ok":{"$bytes":[0,0,0,0,8,26,6,8,0,2,0,34,0]},"post":true}
+{"fn":"tailOnlyCursorMessages","args":["x"],"ok":"x","post":true}
+{"fn":"tailOnlyCursorMessages","args":[{}],"ok":{},"post":true}
+{"fn":"tailOnlyCursorMessages","args":[[]],"ok":[],"post":true}
+{"fn":"tailOnlyCursorMessages","args":[{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"tailOnlyCursorMessages","args":[["a",1]],"ok":[{"role":"system","content":"[9router] Long session: 2 messages trimmed to the latest turn. Answer the current request; re-read files if needed."},1],"post":true}
+{"fn":"tailOnlyCursorMessages","args":[{"a":"b"}],"ok":{"a":"b"},"post":true}
+{"fn":"tailOnlyCursorMessages","args":[0],"ok":[],"post":true}
+{"fn":"tailOnlyCursorMessages","args":[null],"ok":[],"post":true}
+{"fn":"tailOnlyCursorMessages","args":[true],"ok":true,"post":true}
+{"fn":"tailOnlyCursorMessages","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},"post":true}
+{"fn":"tailOnlyCursorMessages","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},"post":true}
+{"fn":"tailOnlyCursorMessages","args":[[3,1,2]],"ok":[{"role":"system","content":"[9router] Long session: 3 messages trimmed to the latest turn. Answer the current request; re-read files if needed."},2],"post":true}

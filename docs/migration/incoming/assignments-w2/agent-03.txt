@@ -1,0 +1,3 @@
+# Wave-2 Agent 03 — 1 units, ~3466 LOC
+
+open-sse/services/usage/  (wave 1, loc 3466, readiness 0, status caution)

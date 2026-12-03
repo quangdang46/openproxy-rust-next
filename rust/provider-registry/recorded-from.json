@@ -1,0 +1,51 @@
+{
+  "unit": "open-sse/providers/",
+  "files": 189,
+  "fingerprint": "12d4b2b942f13da2",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 238,
+  "cases_hash": "eae4ab0b5c80862d",
+  "coverage": {
+    "lines": 464,
+    "reached": 399,
+    "files": [
+      {
+        "file": "open-sse/config/errorConfig.js",
+        "lines": 86,
+        "reached": 86,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/config/runtimeConfig.js",
+        "lines": 125,
+        "reached": 111,
+        "missed": "38, 74-76, 81-83, 137-143"
+      },
+      {
+        "file": "open-sse/providers/schema.js",
+        "lines": 79,
+        "reached": 79,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/providers/shared.js",
+        "lines": 98,
+        "reached": 88,
+        "missed": "8-11, 17, 19-20, 85-87"
+      },
+      {
+        "file": "open-sse/utils/claudeCliVersion.js",
+        "lines": 76,
+        "reached": 35,
+        "missed": "23, 38-40, 42-58, 62-66, 71-85"
+      }
+    ]
+  },
+  "generated": 238,
+  "dropped": 0,
+  "inapplicable": 0
+}

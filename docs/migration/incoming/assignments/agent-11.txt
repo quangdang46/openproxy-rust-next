@@ -1,0 +1,11 @@
+# Agent 11 — 9 units, ~822 LOC
+
+src/app/api/cli-tools/droid-settings/  (wave 0, loc 157, readiness 66)
+open-sse/  (wave 1, loc 61, readiness 92)
+src/store/  (wave 2, loc 190, readiness 78)
+src/app/api/combos/presets/  (wave 2, loc 90, readiness 87)
+src/app/api/usage/stream/  (wave 2, loc 66, readiness 91)
+src/app/api/tags/  (wave 2, loc 14, readiness 100)
+src/app/api/cli-tools/opencode-settings/  (wave 3, loc 217, readiness 58)
+src/app/api/v1/audio/transcriptions/  (wave 5, loc 14, readiness 100)
+src/app/api/v1/images/generations/  (wave 5, loc 13, readiness 100)

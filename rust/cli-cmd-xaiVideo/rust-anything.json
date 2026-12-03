@@ -1,0 +1,109 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "unit": "cli/src/cli/commands/xaiVideo.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "cli-cmd-xaiVideo",
+  "exports": [
+    {
+      "name": "pollUntilDone",
+      "file": "cli/src/cli/commands/xaiVideo.js",
+      "line": 128,
+      "params": [
+        {
+          "name": "arg0",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "Promise<object>",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "downloadToFile",
+      "file": "cli/src/cli/commands/xaiVideo.js",
+      "line": 178,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "outputPath",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "arg2",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "imageInputToUrl",
+      "file": "cli/src/cli/commands/xaiVideo.js",
+      "line": 84,
+      "params": [
+        {
+          "name": "input",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "sanitizeText",
+      "file": "cli/src/cli/commands/xaiVideo.js",
+      "line": 46,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "run",
+      "file": "cli/src/cli/commands/xaiVideo.js",
+      "line": 209,
+      "reason": "prints (`console.error`): the recording only compares return values, not output"
+    },
+    {
+      "name": "parseArgs",
+      "file": "cli/src/cli/commands/xaiVideo.js",
+      "line": 50,
+      "reason": "reads the environment (`process.env`): the recording would hold this machine's value"
+    }
+  ]
+}

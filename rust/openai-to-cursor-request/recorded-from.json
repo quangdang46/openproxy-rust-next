@@ -1,5 +1,27 @@
 {
   "unit": "rust/openai-to-cursor-request/oracle.mjs",
   "files": 1,
-  "fingerprint": "29d4dfb760e144ca"
+  "fingerprint": "8e566e7823413fcf",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 215,
+  "cases_hash": "8089ea99c34a729b",
+  "coverage": {
+    "lines": 161,
+    "reached": 28,
+    "files": [
+      {
+        "file": "rust/openai-to-cursor-request/oracle.mjs",
+        "lines": 161,
+        "reached": 28,
+        "missed": "12-24, 26-29, 31-33, 35-44, 46-48, 56-62, 66-77, 80, 82-88, 90-100, 102-126, 128, 130-148, 150-165, 167"
+      }
+    ]
+  },
+  "generated": 215,
+  "dropped": 0,
+  "inapplicable": 0
 }

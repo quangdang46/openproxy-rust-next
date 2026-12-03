@@ -100,7 +100,125 @@ for (const [name, [structured, result, isAsync]] of Object.entries(specs)) {
   const out = convert(result)
   module.exports[name] = isAsync
     ? async (...a) => out(await call(...prepare(a, structured)))
-    : (...a) => out(call(...prepare(a, structured)))
+    : (...a) => {
+        try {
+          return out(call(...prepare(a, structured)))
+        } catch (e) {
+          throw jsError(e)
+        }
+      }
+}
+// ---------------------------------------------------------------------------
+// Hand-maintained fidelity wrappers (keep in sync with
+// js/9router/open-sse/translator/concerns/{thinkingUnified,paramSupport,
+// modality}.js — the JS sources compute capability deps in JS and replay the
+// port's ordered edits onto the caller's body; N-API cannot mutate arguments,
+// so these exports mirror that contract for callers and for the diff's
+// args_after check). `jsError`/`JS_ERRORS` are defined at the bottom of this
+// file; they are only referenced inside call-time closures.
+// ---------------------------------------------------------------------------
+{
+  const rustDataError = text => {
+    const m = JS_ERRORS.exec(text ?? '')
+    if (m) return new globalThis[m[1]](m[2])
+    return new Error(text)
+  }
+  // paramSupport.js / thinkingUnified.js replay: `{op:"delete"|"set", path,
+  // value}` — `set` assigns `e.value` at the path.
+  const replayValueEdits = (body, edits) => {
+    for (const e of edits) {
+      let o = body
+      for (let k = 0; k < e.path.length - 1; k++) o = o[e.path[k]]
+      const key = e.path[e.path.length - 1]
+      if (e.op === 'delete') {
+        delete o[key]
+        continue
+      }
+      o[key] = e.value
+    }
+  }
+  // modality.js replay: `set` edits carry `items`; a single-key `{"$ref": i}`
+  // item resolves against the array being replaced.
+  const replayItemEdits = (body, edits) => {
+    for (const e of edits) {
+      let o = body
+      for (let k = 0; k < e.path.length - 1; k++) o = o[e.path[k]]
+      const key = e.path[e.path.length - 1]
+      if (e.op === 'delete') {
+        delete o[key]
+        continue
+      }
+      const old = o[key]
+      o[key] = e.items.map(it =>
+        it !== null && typeof it === 'object' && Object.keys(it).length === 1 && '$ref' in it
+          ? old[it.$ref]
+          : it
+      )
+    }
+  }
+
+  // thinkingUnified.js `applyThinking`: the JS wrapper resolves
+  // caps/supportedLevels/transportFmt/providerFmt from the capability and
+  // provider tables, then replays `applyThinkingEdits` onto `body`. A recorded
+  // 6th `deps` arg is ignored by the JS original — deps are always computed
+  // here from (provider, cleanModel) exactly like the wrapper.
+  const providerCapabilities = require('../provider-capabilities/index.cjs')
+  const thinkingLevels = require('../thinking-levels/index.cjs')
+  let PROVIDERS_CACHE
+  const providersTable = () => {
+    if (PROVIDERS_CACHE === undefined) {
+      PROVIDERS_CACHE = require('../../js/9router/open-sse/providers/index.js').PROVIDERS
+    }
+    return PROVIDERS_CACHE
+  }
+  const jsonApplyThinkingEdits = module.exports.applyThinkingEdits
+  const jsonParseSuffix = module.exports.parseSuffix
+  module.exports.applyThinking = function applyThinking (targetFormat, model, body, provider, intent) {
+    if (!body || typeof body !== 'object') return body
+    const prov = provider === undefined ? null : provider
+    const { cleanModel } = jsonParseSuffix(model)
+    const caps = providerCapabilities.getCapabilitiesForModel(prov, cleanModel)
+    const supportedLevels = thinkingLevels.getThinkingLevels(prov, cleanModel)
+    const providerRec = prov ? providersTable()[prov] : null
+    const transportFmt =
+      providerRec?.transports?.find(t => t.format === targetFormat)?.thinkingFormat ?? null
+    const providerFmt = providerRec?.thinkingFormat ?? null
+    const res = jsonApplyThinkingEdits(targetFormat, model, body, prov, intent ?? null, {
+      caps,
+      supportedLevels,
+      transportFmt,
+      providerFmt,
+    })
+    replayValueEdits(body, res.edits)
+    return body
+  }
+
+  // modality.js `stripUnsupportedModalities`: `{result, edits}` or
+  // `{edits, error}` — partial edits replay before the data-carried error.
+  const jsonStripModalitiesEdits = module.exports.stripUnsupportedModalitiesEdits
+  module.exports.stripUnsupportedModalities = function stripUnsupportedModalities (body, sourceFormat, caps) {
+    const res = jsonStripModalitiesEdits(body, sourceFormat, caps)
+    replayItemEdits(body, res.edits)
+    if (res.error) throw rustDataError(res.error)
+    return res.result
+  }
+
+  // paramSupport.js `stripUnsupportedParams`: the only capability read
+  // (`getCapabilitiesForModel().maxOutput`) stays lazy under the same gate as
+  // the JS source (volcengine-ark glm-5/kimi clamp), then edits replay.
+  const jsonStripParamsEdits = module.exports.stripUnsupportedParamsEdits
+  const modelMaxOutput = (provider, model) => {
+    if (provider === 'volcengine-ark' && /glm-5|kimi/i.test(String(model))) {
+      const v = providerCapabilities.getCapabilitiesForModel(provider, model).maxOutput
+      return v === undefined ? null : v
+    }
+    return null
+  }
+  module.exports.stripUnsupportedParams = function stripUnsupportedParams (provider, model, body) {
+    const res = jsonStripParamsEdits(provider, model, body, modelMaxOutput(provider, model))
+    replayValueEdits(body, res.edits)
+    return body
+  }
 }
 // Classes: a JS class around the native one, converting arguments and results.
 const INNER = Symbol('native')

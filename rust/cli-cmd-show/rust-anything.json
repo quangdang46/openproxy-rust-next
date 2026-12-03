@@ -1,0 +1,31 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "unit": "cli/src/cli/commands/show.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "cli-cmd-show",
+  "exports": [
+    {
+      "name": "run",
+      "file": "cli/src/cli/commands/show.js",
+      "line": 85,
+      "params": [
+        {
+          "name": "argv",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "prints": true
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

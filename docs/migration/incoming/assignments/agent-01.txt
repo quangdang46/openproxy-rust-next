@@ -1,0 +1,13 @@
+# Agent 01 — 11 units, ~825 LOC
+
+cli/hooks/  (wave 0, loc 316, readiness 60)
+src/app/api/oauth/xiaomi-mimo/login/start/  (wave 2, loc 103, readiness 80)
+src/app/api/oauth/codex/bulk-import/  (wave 2, loc 86, readiness 85)
+src/app/api/media-providers/tts/deepgram/voices/  (wave 2, loc 52, readiness 81)
+src/app/api/combos/  (wave 2, loc 34, readiness 92)
+src/app/api/cli-tools/grok-build-settings/  (wave 3, loc 138, readiness 76)
+src/app/api/headroom/start/  (wave 3, loc 32, readiness 91)
+src/app/api/mcp/[plugin]/message/  (wave 3, loc 17, readiness 95)
+src/app/api/pxpipe/stop/  (wave 3, loc 12, readiness 97)
+src/app/api/v1/responses/  (wave 5, loc 22, readiness 96)
+src/app/api/v1/videos/edits/  (wave 5, loc 13, readiness 100)

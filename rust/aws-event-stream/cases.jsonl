@@ -1,123 +1,123 @@
-{"fn":"crc32","args":[true],"error":"bytes is not iterable"}
-{"fn":"crc32","args":[null],"error":"bytes is not iterable"}
-{"fn":"crc32","args":[{"a":"b"}],"error":"bytes is not iterable"}
-{"fn":"crc32","args":[["a",1]],"ok":920527465}
-{"fn":"crc32","args":[0],"error":"bytes is not iterable"}
-{"fn":"crc32","args":[{}],"error":"bytes is not iterable"}
-{"fn":"crc32","args":[[]],"ok":0}
-{"fn":"crc32","args":[{"a":{"b":"c"}}],"error":"bytes is not iterable"}
-{"fn":"crc32","args":["x"],"ok":3523407757}
-{"fn":"crc32","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"bytes is not iterable"}
-{"fn":"crc32","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"bytes is not iterable"}
-{"fn":"crc32","args":[[3,1,2]],"ok":168965926}
-{"fn":"encodeEventFrame","args":[{},{"$undefined":true}],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]}}
-{"fn":"encodeEventFrame","args":[true,null],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]}}
-{"fn":"encodeEventFrame","args":[[]],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]}}
-{"fn":"encodeEventFrame","args":[{"a":"b"},"x"],"ok":{"$bytes":[0,0,0,25,0,0,0,6,225,177,143,175,1,97,7,0,1,98,34,120,34,36,245,213,206]}}
-{"fn":"encodeEventFrame","args":[true,"x"],"ok":{"$bytes":[0,0,0,19,0,0,0,0,66,98,50,59,34,120,34,207,121,66,56]}}
-{"fn":"encodeEventFrame","args":[{"$undefined":true},[]],"ok":{"$bytes":[0,0,0,18,0,0,0,0,127,2,27,139,91,93,129,120,101,144]}}
-{"fn":"encodeEventFrame","args":[{"a":"b"},null],"ok":{"$bytes":[0,0,0,22,0,0,0,6,99,225,24,126,1,97,7,0,1,98,165,220,97,84]}}
-{"fn":"encodeEventFrame","args":[{"$undefined":true},{}],"ok":{"$bytes":[0,0,0,18,0,0,0,0,127,2,27,139,123,125,47,146,97,250]}}
-{"fn":"encodeEventFrame","args":[{"$undefined":true},["a",1]],"ok":{"$bytes":[0,0,0,23,0,0,0,0,183,226,148,251,91,34,97,34,44,49,93,150,6,23,161]}}
-{"fn":"encodeEventFrame","args":[[],{"$undefined":true}],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]}}
-{"fn":"encodeEventFrame","args":[[],true],"ok":{"$bytes":[0,0,0,20,0,0,0,0,240,66,238,43,116,114,117,101,242,29,0,117]}}
-{"fn":"encodeEventFrame","args":[],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]}}
-{"fn":"encodeEventFrame","args":[{"a":{"b":"c"}},null],"ok":{"$bytes":[0,0,0,36,0,0,0,20,75,185,130,208,1,97,7,0,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93,11,119,254,125]}}
-{"fn":"encodeEventFrame","args":[{"a":"b"},{"a":"b"}],"ok":{"$bytes":[0,0,0,31,0,0,0,6,110,241,122,15,1,97,7,0,1,98,123,34,97,34,58,34,98,34,125,225,204,117,80]}}
-{"fn":"encodeEventFrame","args":[0,null],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]}}
-{"fn":"encodeEventFrame","args":[{"$undefined":true},0],"ok":{"$bytes":[0,0,0,17,0,0,0,0,56,162,97,91,48,135,168,155,185]}}
-{"fn":"encodeEventFrame","args":[[],null],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]}}
-{"fn":"encodeEventFrame","args":[{"$undefined":true},null],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]}}
-{"fn":"encodeEventFrame","args":[["a",1],null],"ok":{"$bytes":[0,0,0,28,0,0,0,12,201,132,233,193,1,48,7,0,1,97,1,49,7,0,1,49,114,203,223,126]}}
-{"fn":"encodeEventFrame","args":[{},[]],"ok":{"$bytes":[0,0,0,18,0,0,0,0,127,2,27,139,91,93,129,120,101,144]}}
-{"fn":"encodeEventFrame","args":[["a",1]],"ok":{"$bytes":[0,0,0,28,0,0,0,12,201,132,233,193,1,48,7,0,1,97,1,49,7,0,1,49,114,203,223,126]}}
-{"fn":"encodeEventFrame","args":[{"a":{"b":"c"}},["a",1]],"ok":{"$bytes":[0,0,0,43,0,0,0,20,201,233,21,1,1,97,7,0,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93,91,34,97,34,44,49,93,247,210,252,84]}}
-{"fn":"encodeEventFrame","args":[{"a":"b"}],"ok":{"$bytes":[0,0,0,22,0,0,0,6,99,225,24,126,1,97,7,0,1,98,165,220,97,84]}}
-{"fn":"encodeEventFrame","args":[[],0],"ok":{"$bytes":[0,0,0,17,0,0,0,0,56,162,97,91,48,135,168,155,185]}}
-{"fn":"encodeEventFrame","args":[[],"x"],"ok":{"$bytes":[0,0,0,19,0,0,0,0,66,98,50,59,34,120,34,207,121,66,56]}}
-{"fn":"encodeEventFrame","args":[{"a":{"b":"c"}},0],"ok":{"$bytes":[0,0,0,37,0,0,0,20,118,217,171,96,1,97,7,0,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93,48,83,160,94,78]}}
-{"fn":"encodeEventFrame","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,51,0,0,0,20,153,121,201,66,1,97,7,0,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93,123,34,97,34,58,123,34,98,34,58,34,99,34,125,125,123,117,26,254]}}
-{"fn":"encodeEventFrame","args":[{},null],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]}}
-{"fn":"encodeEventFrame","args":[[],{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,31,0,0,0,0,135,146,223,58,123,34,97,34,58,123,34,98,34,58,34,99,34,125,125,41,80,9,241]}}
-{"fn":"encodeEventFrame","args":[{"a":{"b":"c"}},"x"],"ok":{"$bytes":[0,0,0,39,0,0,0,20,12,25,248,0,1,97,7,0,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93,34,120,34,113,119,128,251]}}
-{"fn":"encodeEventFrame","args":[["a",1],{"$undefined":true}],"ok":{"$bytes":[0,0,0,28,0,0,0,12,201,132,233,193,1,48,7,0,1,97,1,49,7,0,1,49,114,203,223,126]}}
-{"fn":"encodeEventFrame","args":["x",true],"ok":{"$bytes":[0,0,0,26,0,0,0,6,166,17,245,127,1,48,7,0,1,120,116,114,117,101,159,68,144,65]}}
-{"fn":"encodeEventFrame","args":["x",{}],"ok":{"$bytes":[0,0,0,24,0,0,0,6,220,209,166,31,1,48,7,0,1,120,123,125,103,196,76,214]}}
-{"fn":"encodeEventFrame","args":[{"$undefined":true},{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,31,0,0,0,0,135,146,223,58,123,34,97,34,58,123,34,98,34,58,34,99,34,125,125,41,80,9,241]}}
-{"fn":"encodeEventFrame","args":[["a",1],{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,43,0,0,0,12,218,133,141,87,1,48,7,0,1,97,1,49,7,0,1,49,123,34,97,34,58,123,34,98,34,58,34,99,34,125,125,99,140,214,251]}}
-{"fn":"encodeEventFrame","args":[["a",1],0],"ok":{"$bytes":[0,0,0,29,0,0,0,12,244,228,192,113,1,48,7,0,1,97,1,49,7,0,1,49,48,144,35,43,176]}}
-{"fn":"encodeEventFrame","args":["x"],"ok":{"$bytes":[0,0,0,22,0,0,0,6,99,225,24,126,1,48,7,0,1,120,93,205,126,85]}}
-{"fn":"encodeEventFrame","args":[true,{"$undefined":true}],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]}}
-{"fn":"encodeEventFrame","args":[{"$undefined":true},{"$undefined":true}],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]}}
-{"fn":"encodeEventFrame","args":[["a",1],true],"ok":{"$bytes":[0,0,0,32,0,0,0,12,173,85,188,70,1,48,7,0,1,97,1,49,7,0,1,49,116,114,117,101,193,217,41,22]}}
-{"fn":"encodeEventFrame","args":[null,null],"error":"Cannot convert undefined or null to object"}
-{"fn":"encodeEventFrame","args":[null,[]],"error":"Cannot convert undefined or null to object"}
-{"fn":"encodeEventFrame","args":[{"a":"b"},{}],"ok":{"$bytes":[0,0,0,24,0,0,0,6,220,209,166,31,1,97,7,0,1,98,123,125,243,215,136,115]}}
-{"fn":"encodeEventFrame","args":["x",null],"ok":{"$bytes":[0,0,0,22,0,0,0,6,99,225,24,126,1,48,7,0,1,120,93,205,126,85]}}
-{"fn":"encodeEventFrame","args":[[],{"a":"b"}],"ok":{"$bytes":[0,0,0,25,0,0,0,0,8,210,42,154,123,34,97,34,58,34,98,34,125,66,101,126,33]}}
-{"fn":"encodeEventFrame","args":[{"a":{"b":"c"}},true],"ok":{"$bytes":[0,0,0,40,0,0,0,20,142,73,111,209,1,97,7,0,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93,116,114,117,101,209,122,202,252]}}
-{"fn":"encodeEventFrame","args":[["a",1],{}],"ok":{"$bytes":[0,0,0,30,0,0,0,12,179,68,186,161,1,48,7,0,1,97,1,49,7,0,1,49,123,125,118,104,67,242]}}
-{"fn":"encodeEventFrame","args":[["a",1],[]],"ok":{"$bytes":[0,0,0,30,0,0,0,12,179,68,186,161,1,48,7,0,1,97,1,49,7,0,1,49,91,93,216,130,71,152]}}
-{"fn":"encodeEventFrame","args":[true,{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,31,0,0,0,0,135,146,223,58,123,34,97,34,58,123,34,98,34,58,34,99,34,125,125,41,80,9,241]}}
-{"fn":"encodeEventFrame","args":[null,{"$undefined":true}],"error":"Cannot convert undefined or null to object"}
-{"fn":"encodeEventFrame","args":[null,{}],"error":"Cannot convert undefined or null to object"}
-{"fn":"encodeEventFrame","args":[{"a":"b"},[]],"ok":{"$bytes":[0,0,0,24,0,0,0,6,220,209,166,31,1,97,7,0,1,98,91,93,93,61,140,25]}}
-{"fn":"encodeEventFrame","args":[{},{}],"ok":{"$bytes":[0,0,0,18,0,0,0,0,127,2,27,139,123,125,47,146,97,250]}}
-{"fn":"encodeEventFrame","args":[["a",1],{"a":"b"}],"ok":{"$bytes":[0,0,0,37,0,0,0,12,101,181,51,54,1,48,7,0,1,97,1,49,7,0,1,49,123,34,97,34,58,34,98,34,125,120,67,5,133]}}
-{"fn":"encodeEventFrame","args":[{"a":{"b":"c"}},{"$undefined":true}],"ok":{"$bytes":[0,0,0,36,0,0,0,20,75,185,130,208,1,97,7,0,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93,11,119,254,125]}}
-{"fn":"encodeEventFrame","args":[0,{"$undefined":true}],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]}}
-{"fn":"encodeEventFrame","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":{"$bytes":[0,0,0,45,0,0,0,20,70,169,224,161,1,97,7,0,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93,123,34,97,34,58,34,98,34,125,197,80,255,61]}}
-{"fn":"encodeEventFrame","args":[0,{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,31,0,0,0,0,135,146,223,58,123,34,97,34,58,123,34,98,34,58,34,99,34,125,125,41,80,9,241]}}
-{"fn":"encodeEventFrame","args":["x",{"$undefined":true}],"ok":{"$bytes":[0,0,0,22,0,0,0,6,99,225,24,126,1,48,7,0,1,120,93,205,126,85]}}
-{"fn":"encodeEventFrame","args":[0,{}],"ok":{"$bytes":[0,0,0,18,0,0,0,0,127,2,27,139,123,125,47,146,97,250]}}
-{"fn":"encodeEventFrame","args":[true,{}],"ok":{"$bytes":[0,0,0,18,0,0,0,0,127,2,27,139,123,125,47,146,97,250]}}
-{"fn":"encodeEventFrame","args":[{},"x"],"ok":{"$bytes":[0,0,0,19,0,0,0,0,66,98,50,59,34,120,34,207,121,66,56]}}
-{"fn":"encodeEventFrame","args":[null,{"a":"b"}],"error":"Cannot convert undefined or null to object"}
-{"fn":"encodeEventFrame","args":[{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,36,0,0,0,20,75,185,130,208,1,97,7,0,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93,11,119,254,125]}}
-{"fn":"encodeEventFrame","args":[{"$undefined":true},true],"ok":{"$bytes":[0,0,0,20,0,0,0,0,240,66,238,43,116,114,117,101,242,29,0,117]}}
-{"fn":"encodeEventFrame","args":[{"a":"b"},0],"ok":{"$bytes":[0,0,0,23,0,0,0,6,94,129,49,206,1,97,7,0,1,98,48,252,173,231,8]}}
-{"fn":"encodeEventFrame","args":[0,{"a":"b"}],"ok":{"$bytes":[0,0,0,25,0,0,0,0,8,210,42,154,123,34,97,34,58,34,98,34,125,66,101,126,33]}}
-{"fn":"encodeEventFrame","args":[null,true],"error":"Cannot convert undefined or null to object"}
-{"fn":"encodeEventFrame","args":[{"$undefined":true}],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]}}
-{"fn":"encodeEventFrame","args":[{"a":{"b":"c"}},{}],"ok":{"$bytes":[0,0,0,38,0,0,0,20,49,121,209,176,1,97,7,0,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93,123,125,207,66,196,77]}}
-{"fn":"encodeEventFrame","args":[0,0],"ok":{"$bytes":[0,0,0,17,0,0,0,0,56,162,97,91,48,135,168,155,185]}}
-{"fn":"encodeEventFrame","args":[[],["a",1]],"ok":{"$bytes":[0,0,0,23,0,0,0,0,183,226,148,251,91,34,97,34,44,49,93,150,6,23,161]}}
-{"fn":"encodeEventFrame","args":[true,0],"ok":{"$bytes":[0,0,0,17,0,0,0,0,56,162,97,91,48,135,168,155,185]}}
-{"fn":"encodeEventFrame","args":[{"$undefined":true},{"a":"b"}],"ok":{"$bytes":[0,0,0,25,0,0,0,0,8,210,42,154,123,34,97,34,58,34,98,34,125,66,101,126,33]}}
-{"fn":"encodeEventFrame","args":[null,{"a":{"b":"c"}}],"error":"Cannot convert undefined or null to object"}
-{"fn":"encodeEventFrame","args":[0,"x"],"ok":{"$bytes":[0,0,0,19,0,0,0,0,66,98,50,59,34,120,34,207,121,66,56]}}
-{"fn":"encodeEventFrame","args":[{},{"a":"b"}],"ok":{"$bytes":[0,0,0,25,0,0,0,0,8,210,42,154,123,34,97,34,58,34,98,34,125,66,101,126,33]}}
-{"fn":"encodeEventFrame","args":[true],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]}}
-{"fn":"encodeEventFrame","args":[null],"error":"Cannot convert undefined or null to object"}
-{"fn":"encodeEventFrame","args":[true,[]],"ok":{"$bytes":[0,0,0,18,0,0,0,0,127,2,27,139,91,93,129,120,101,144]}}
-{"fn":"encodeEventFrame","args":[{},["a",1]],"ok":{"$bytes":[0,0,0,23,0,0,0,0,183,226,148,251,91,34,97,34,44,49,93,150,6,23,161]}}
-{"fn":"encodeEventFrame","args":[{"a":{"b":"c"}},[]],"ok":{"$bytes":[0,0,0,38,0,0,0,20,49,121,209,176,1,97,7,0,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93,91,93,97,168,192,39]}}
-{"fn":"encodeEventFrame","args":[{"a":"b"},{"$undefined":true}],"ok":{"$bytes":[0,0,0,22,0,0,0,6,99,225,24,126,1,97,7,0,1,98,165,220,97,84]}}
-{"fn":"encodeEventFrame","args":["x",{"a":"b"}],"ok":{"$bytes":[0,0,0,31,0,0,0,6,110,241,122,15,1,48,7,0,1,120,123,34,97,34,58,34,98,34,125,107,68,78,154]}}
-{"fn":"encodeEventFrame","args":["x",0],"ok":{"$bytes":[0,0,0,23,0,0,0,6,94,129,49,206,1,48,7,0,1,120,48,139,82,198,129]}}
-{"fn":"encodeEventFrame","args":[true,true],"ok":{"$bytes":[0,0,0,20,0,0,0,0,240,66,238,43,116,114,117,101,242,29,0,117]}}
-{"fn":"encodeEventFrame","args":[{"a":"b"},["a",1]],"ok":{"$bytes":[0,0,0,29,0,0,0,6,20,49,41,111,1,97,7,0,1,98,91,34,97,34,44,49,93,70,185,187,198]}}
-{"fn":"encodeEventFrame","args":[{"a":"b"},true],"ok":{"$bytes":[0,0,0,26,0,0,0,6,166,17,245,127,1,97,7,0,1,98,116,114,117,101,208,61,74,87]}}
-{"fn":"encodeEventFrame","args":[{"$undefined":true},"x"],"ok":{"$bytes":[0,0,0,19,0,0,0,0,66,98,50,59,34,120,34,207,121,66,56]}}
-{"fn":"encodeEventFrame","args":[0],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]}}
-{"fn":"encodeEventFrame","args":[null,"x"],"error":"Cannot convert undefined or null to object"}
-{"fn":"encodeEventFrame","args":[0,true],"ok":{"$bytes":[0,0,0,20,0,0,0,0,240,66,238,43,116,114,117,101,242,29,0,117]}}
-{"fn":"encodeEventFrame","args":[["a",1],["a",1]],"ok":{"$bytes":[0,0,0,35,0,0,0,12,234,245,198,150,1,48,7,0,1,97,1,49,7,0,1,49,91,34,97,34,44,49,93,249,64,26,213]}}
-{"fn":"encodeEventFrame","args":[0,["a",1]],"ok":{"$bytes":[0,0,0,23,0,0,0,0,183,226,148,251,91,34,97,34,44,49,93,150,6,23,161]}}
-{"fn":"encodeEventFrame","args":["x",[]],"ok":{"$bytes":[0,0,0,24,0,0,0,6,220,209,166,31,1,48,7,0,1,120,91,93,201,46,72,188]}}
-{"fn":"encodeEventFrame","args":[0,[]],"ok":{"$bytes":[0,0,0,18,0,0,0,0,127,2,27,139,91,93,129,120,101,144]}}
-{"fn":"encodeEventFrame","args":[{},{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,31,0,0,0,0,135,146,223,58,123,34,97,34,58,123,34,98,34,58,34,99,34,125,125,41,80,9,241]}}
-{"fn":"encodeEventFrame","args":["x",{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,37,0,0,0,6,133,96,218,40,1,48,7,0,1,120,123,34,97,34,58,123,34,98,34,58,34,99,34,125,125,92,136,212,171]}}
-{"fn":"encodeEventFrame","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,37,0,0,0,6,133,96,218,40,1,97,7,0,1,98,123,34,97,34,58,123,34,98,34,58,34,99,34,125,125,254,69,96,108]}}
-{"fn":"encodeEventFrame","args":[null,0],"error":"Cannot convert undefined or null to object"}
-{"fn":"encodeEventFrame","args":["x","x"],"ok":{"$bytes":[0,0,0,25,0,0,0,6,225,177,143,175,1,48,7,0,1,120,34,120,34,130,221,145,109]}}
-{"fn":"encodeEventFrame","args":[[],{}],"ok":{"$bytes":[0,0,0,18,0,0,0,0,127,2,27,139,123,125,47,146,97,250]}}
-{"fn":"encodeEventFrame","args":[{},0],"ok":{"$bytes":[0,0,0,17,0,0,0,0,56,162,97,91,48,135,168,155,185]}}
-{"fn":"encodeEventFrame","args":[{}],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]}}
-{"fn":"encodeEventFrame","args":[[],[]],"ok":{"$bytes":[0,0,0,18,0,0,0,0,127,2,27,139,91,93,129,120,101,144]}}
-{"fn":"encodeEventFrame","args":[{},true],"ok":{"$bytes":[0,0,0,20,0,0,0,0,240,66,238,43,116,114,117,101,242,29,0,117]}}
-{"fn":"encodeEventFrame","args":[null,["a",1]],"error":"Cannot convert undefined or null to object"}
-{"fn":"encodeEventFrame","args":[true,{"a":"b"}],"ok":{"$bytes":[0,0,0,25,0,0,0,0,8,210,42,154,123,34,97,34,58,34,98,34,125,66,101,126,33]}}
-{"fn":"encodeEventFrame","args":["x",["a",1]],"ok":{"$bytes":[0,0,0,29,0,0,0,6,20,49,41,111,1,48,7,0,1,120,91,34,97,34,44,49,93,12,28,128,70]}}
-{"fn":"encodeEventFrame","args":[true,["a",1]],"ok":{"$bytes":[0,0,0,23,0,0,0,0,183,226,148,251,91,34,97,34,44,49,93,150,6,23,161]}}
-{"fn":"encodeEventFrame","args":[["a",1],"x"],"ok":{"$bytes":[0,0,0,31,0,0,0,12,142,36,147,17,1,48,7,0,1,97,1,49,7,0,1,49,34,120,34,204,78,218,6]}}
+{"fn":"crc32","args":[true],"error":"bytes is not iterable","error_type":"TypeError","post":true}
+{"fn":"crc32","args":[null],"error":"bytes is not iterable","error_type":"TypeError","post":true}
+{"fn":"crc32","args":[{"a":"b"}],"error":"bytes is not iterable","error_type":"TypeError","post":true}
+{"fn":"crc32","args":[["a",1]],"ok":920527465,"post":true}
+{"fn":"crc32","args":[0],"error":"bytes is not iterable","error_type":"TypeError","post":true}
+{"fn":"crc32","args":[{}],"error":"bytes is not iterable","error_type":"TypeError","post":true}
+{"fn":"crc32","args":[[]],"ok":0,"post":true}
+{"fn":"crc32","args":[{"a":{"b":"c"}}],"error":"bytes is not iterable","error_type":"TypeError","post":true}
+{"fn":"crc32","args":["x"],"ok":3523407757,"post":true}
+{"fn":"crc32","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"bytes is not iterable","error_type":"TypeError","post":true}
+{"fn":"crc32","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"bytes is not iterable","error_type":"TypeError","post":true}
+{"fn":"crc32","args":[[3,1,2]],"ok":168965926,"post":true}
+{"fn":"encodeEventFrame","args":[{},{"$undefined":true}],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]},"post":true}
+{"fn":"encodeEventFrame","args":[true,null],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]},"post":true}
+{"fn":"encodeEventFrame","args":[[]],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]},"post":true}
+{"fn":"encodeEventFrame","args":[{"a":"b"},"x"],"ok":{"$bytes":[0,0,0,25,0,0,0,6,225,177,143,175,1,97,7,0,1,98,34,120,34,36,245,213,206]},"post":true}
+{"fn":"encodeEventFrame","args":[true,"x"],"ok":{"$bytes":[0,0,0,19,0,0,0,0,66,98,50,59,34,120,34,207,121,66,56]},"post":true}
+{"fn":"encodeEventFrame","args":[{"$undefined":true},[]],"ok":{"$bytes":[0,0,0,18,0,0,0,0,127,2,27,139,91,93,129,120,101,144]},"post":true}
+{"fn":"encodeEventFrame","args":[{"a":"b"},null],"ok":{"$bytes":[0,0,0,22,0,0,0,6,99,225,24,126,1,97,7,0,1,98,165,220,97,84]},"post":true}
+{"fn":"encodeEventFrame","args":[{"$undefined":true},{}],"ok":{"$bytes":[0,0,0,18,0,0,0,0,127,2,27,139,123,125,47,146,97,250]},"post":true}
+{"fn":"encodeEventFrame","args":[{"$undefined":true},["a",1]],"ok":{"$bytes":[0,0,0,23,0,0,0,0,183,226,148,251,91,34,97,34,44,49,93,150,6,23,161]},"post":true}
+{"fn":"encodeEventFrame","args":[[],{"$undefined":true}],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]},"post":true}
+{"fn":"encodeEventFrame","args":[[],true],"ok":{"$bytes":[0,0,0,20,0,0,0,0,240,66,238,43,116,114,117,101,242,29,0,117]},"post":true}
+{"fn":"encodeEventFrame","args":[],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]},"post":true}
+{"fn":"encodeEventFrame","args":[{"a":{"b":"c"}},null],"ok":{"$bytes":[0,0,0,36,0,0,0,20,75,185,130,208,1,97,7,0,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93,11,119,254,125]},"post":true}
+{"fn":"encodeEventFrame","args":[{"a":"b"},{"a":"b"}],"ok":{"$bytes":[0,0,0,31,0,0,0,6,110,241,122,15,1,97,7,0,1,98,123,34,97,34,58,34,98,34,125,225,204,117,80]},"post":true}
+{"fn":"encodeEventFrame","args":[0,null],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]},"post":true}
+{"fn":"encodeEventFrame","args":[{"$undefined":true},0],"ok":{"$bytes":[0,0,0,17,0,0,0,0,56,162,97,91,48,135,168,155,185]},"post":true}
+{"fn":"encodeEventFrame","args":[[],null],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]},"post":true}
+{"fn":"encodeEventFrame","args":[{"$undefined":true},null],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]},"post":true}
+{"fn":"encodeEventFrame","args":[["a",1],null],"ok":{"$bytes":[0,0,0,28,0,0,0,12,201,132,233,193,1,48,7,0,1,97,1,49,7,0,1,49,114,203,223,126]},"post":true}
+{"fn":"encodeEventFrame","args":[{},[]],"ok":{"$bytes":[0,0,0,18,0,0,0,0,127,2,27,139,91,93,129,120,101,144]},"post":true}
+{"fn":"encodeEventFrame","args":[["a",1]],"ok":{"$bytes":[0,0,0,28,0,0,0,12,201,132,233,193,1,48,7,0,1,97,1,49,7,0,1,49,114,203,223,126]},"post":true}
+{"fn":"encodeEventFrame","args":[{"a":{"b":"c"}},["a",1]],"ok":{"$bytes":[0,0,0,43,0,0,0,20,201,233,21,1,1,97,7,0,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93,91,34,97,34,44,49,93,247,210,252,84]},"post":true}
+{"fn":"encodeEventFrame","args":[{"a":"b"}],"ok":{"$bytes":[0,0,0,22,0,0,0,6,99,225,24,126,1,97,7,0,1,98,165,220,97,84]},"post":true}
+{"fn":"encodeEventFrame","args":[[],0],"ok":{"$bytes":[0,0,0,17,0,0,0,0,56,162,97,91,48,135,168,155,185]},"post":true}
+{"fn":"encodeEventFrame","args":[[],"x"],"ok":{"$bytes":[0,0,0,19,0,0,0,0,66,98,50,59,34,120,34,207,121,66,56]},"post":true}
+{"fn":"encodeEventFrame","args":[{"a":{"b":"c"}},0],"ok":{"$bytes":[0,0,0,37,0,0,0,20,118,217,171,96,1,97,7,0,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93,48,83,160,94,78]},"post":true}
+{"fn":"encodeEventFrame","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,51,0,0,0,20,153,121,201,66,1,97,7,0,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93,123,34,97,34,58,123,34,98,34,58,34,99,34,125,125,123,117,26,254]},"post":true}
+{"fn":"encodeEventFrame","args":[{},null],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]},"post":true}
+{"fn":"encodeEventFrame","args":[[],{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,31,0,0,0,0,135,146,223,58,123,34,97,34,58,123,34,98,34,58,34,99,34,125,125,41,80,9,241]},"post":true}
+{"fn":"encodeEventFrame","args":[{"a":{"b":"c"}},"x"],"ok":{"$bytes":[0,0,0,39,0,0,0,20,12,25,248,0,1,97,7,0,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93,34,120,34,113,119,128,251]},"post":true}
+{"fn":"encodeEventFrame","args":[["a",1],{"$undefined":true}],"ok":{"$bytes":[0,0,0,28,0,0,0,12,201,132,233,193,1,48,7,0,1,97,1,49,7,0,1,49,114,203,223,126]},"post":true}
+{"fn":"encodeEventFrame","args":["x",true],"ok":{"$bytes":[0,0,0,26,0,0,0,6,166,17,245,127,1,48,7,0,1,120,116,114,117,101,159,68,144,65]},"post":true}
+{"fn":"encodeEventFrame","args":["x",{}],"ok":{"$bytes":[0,0,0,24,0,0,0,6,220,209,166,31,1,48,7,0,1,120,123,125,103,196,76,214]},"post":true}
+{"fn":"encodeEventFrame","args":[{"$undefined":true},{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,31,0,0,0,0,135,146,223,58,123,34,97,34,58,123,34,98,34,58,34,99,34,125,125,41,80,9,241]},"post":true}
+{"fn":"encodeEventFrame","args":[["a",1],{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,43,0,0,0,12,218,133,141,87,1,48,7,0,1,97,1,49,7,0,1,49,123,34,97,34,58,123,34,98,34,58,34,99,34,125,125,99,140,214,251]},"post":true}
+{"fn":"encodeEventFrame","args":[["a",1],0],"ok":{"$bytes":[0,0,0,29,0,0,0,12,244,228,192,113,1,48,7,0,1,97,1,49,7,0,1,49,48,144,35,43,176]},"post":true}
+{"fn":"encodeEventFrame","args":["x"],"ok":{"$bytes":[0,0,0,22,0,0,0,6,99,225,24,126,1,48,7,0,1,120,93,205,126,85]},"post":true}
+{"fn":"encodeEventFrame","args":[true,{"$undefined":true}],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]},"post":true}
+{"fn":"encodeEventFrame","args":[{"$undefined":true},{"$undefined":true}],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]},"post":true}
+{"fn":"encodeEventFrame","args":[["a",1],true],"ok":{"$bytes":[0,0,0,32,0,0,0,12,173,85,188,70,1,48,7,0,1,97,1,49,7,0,1,49,116,114,117,101,193,217,41,22]},"post":true}
+{"fn":"encodeEventFrame","args":[null,null],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"encodeEventFrame","args":[null,[]],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"encodeEventFrame","args":[{"a":"b"},{}],"ok":{"$bytes":[0,0,0,24,0,0,0,6,220,209,166,31,1,97,7,0,1,98,123,125,243,215,136,115]},"post":true}
+{"fn":"encodeEventFrame","args":["x",null],"ok":{"$bytes":[0,0,0,22,0,0,0,6,99,225,24,126,1,48,7,0,1,120,93,205,126,85]},"post":true}
+{"fn":"encodeEventFrame","args":[[],{"a":"b"}],"ok":{"$bytes":[0,0,0,25,0,0,0,0,8,210,42,154,123,34,97,34,58,34,98,34,125,66,101,126,33]},"post":true}
+{"fn":"encodeEventFrame","args":[{"a":{"b":"c"}},true],"ok":{"$bytes":[0,0,0,40,0,0,0,20,142,73,111,209,1,97,7,0,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93,116,114,117,101,209,122,202,252]},"post":true}
+{"fn":"encodeEventFrame","args":[["a",1],{}],"ok":{"$bytes":[0,0,0,30,0,0,0,12,179,68,186,161,1,48,7,0,1,97,1,49,7,0,1,49,123,125,118,104,67,242]},"post":true}
+{"fn":"encodeEventFrame","args":[["a",1],[]],"ok":{"$bytes":[0,0,0,30,0,0,0,12,179,68,186,161,1,48,7,0,1,97,1,49,7,0,1,49,91,93,216,130,71,152]},"post":true}
+{"fn":"encodeEventFrame","args":[true,{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,31,0,0,0,0,135,146,223,58,123,34,97,34,58,123,34,98,34,58,34,99,34,125,125,41,80,9,241]},"post":true}
+{"fn":"encodeEventFrame","args":[null,{"$undefined":true}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"encodeEventFrame","args":[null,{}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"encodeEventFrame","args":[{"a":"b"},[]],"ok":{"$bytes":[0,0,0,24,0,0,0,6,220,209,166,31,1,97,7,0,1,98,91,93,93,61,140,25]},"post":true}
+{"fn":"encodeEventFrame","args":[{},{}],"ok":{"$bytes":[0,0,0,18,0,0,0,0,127,2,27,139,123,125,47,146,97,250]},"post":true}
+{"fn":"encodeEventFrame","args":[["a",1],{"a":"b"}],"ok":{"$bytes":[0,0,0,37,0,0,0,12,101,181,51,54,1,48,7,0,1,97,1,49,7,0,1,49,123,34,97,34,58,34,98,34,125,120,67,5,133]},"post":true}
+{"fn":"encodeEventFrame","args":[{"a":{"b":"c"}},{"$undefined":true}],"ok":{"$bytes":[0,0,0,36,0,0,0,20,75,185,130,208,1,97,7,0,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93,11,119,254,125]},"post":true}
+{"fn":"encodeEventFrame","args":[0,{"$undefined":true}],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]},"post":true}
+{"fn":"encodeEventFrame","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":{"$bytes":[0,0,0,45,0,0,0,20,70,169,224,161,1,97,7,0,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93,123,34,97,34,58,34,98,34,125,197,80,255,61]},"post":true}
+{"fn":"encodeEventFrame","args":[0,{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,31,0,0,0,0,135,146,223,58,123,34,97,34,58,123,34,98,34,58,34,99,34,125,125,41,80,9,241]},"post":true}
+{"fn":"encodeEventFrame","args":["x",{"$undefined":true}],"ok":{"$bytes":[0,0,0,22,0,0,0,6,99,225,24,126,1,48,7,0,1,120,93,205,126,85]},"post":true}
+{"fn":"encodeEventFrame","args":[0,{}],"ok":{"$bytes":[0,0,0,18,0,0,0,0,127,2,27,139,123,125,47,146,97,250]},"post":true}
+{"fn":"encodeEventFrame","args":[true,{}],"ok":{"$bytes":[0,0,0,18,0,0,0,0,127,2,27,139,123,125,47,146,97,250]},"post":true}
+{"fn":"encodeEventFrame","args":[{},"x"],"ok":{"$bytes":[0,0,0,19,0,0,0,0,66,98,50,59,34,120,34,207,121,66,56]},"post":true}
+{"fn":"encodeEventFrame","args":[null,{"a":"b"}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"encodeEventFrame","args":[{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,36,0,0,0,20,75,185,130,208,1,97,7,0,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93,11,119,254,125]},"post":true}
+{"fn":"encodeEventFrame","args":[{"$undefined":true},true],"ok":{"$bytes":[0,0,0,20,0,0,0,0,240,66,238,43,116,114,117,101,242,29,0,117]},"post":true}
+{"fn":"encodeEventFrame","args":[{"a":"b"},0],"ok":{"$bytes":[0,0,0,23,0,0,0,6,94,129,49,206,1,97,7,0,1,98,48,252,173,231,8]},"post":true}
+{"fn":"encodeEventFrame","args":[0,{"a":"b"}],"ok":{"$bytes":[0,0,0,25,0,0,0,0,8,210,42,154,123,34,97,34,58,34,98,34,125,66,101,126,33]},"post":true}
+{"fn":"encodeEventFrame","args":[null,true],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"encodeEventFrame","args":[{"$undefined":true}],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]},"post":true}
+{"fn":"encodeEventFrame","args":[{"a":{"b":"c"}},{}],"ok":{"$bytes":[0,0,0,38,0,0,0,20,49,121,209,176,1,97,7,0,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93,123,125,207,66,196,77]},"post":true}
+{"fn":"encodeEventFrame","args":[0,0],"ok":{"$bytes":[0,0,0,17,0,0,0,0,56,162,97,91,48,135,168,155,185]},"post":true}
+{"fn":"encodeEventFrame","args":[[],["a",1]],"ok":{"$bytes":[0,0,0,23,0,0,0,0,183,226,148,251,91,34,97,34,44,49,93,150,6,23,161]},"post":true}
+{"fn":"encodeEventFrame","args":[true,0],"ok":{"$bytes":[0,0,0,17,0,0,0,0,56,162,97,91,48,135,168,155,185]},"post":true}
+{"fn":"encodeEventFrame","args":[{"$undefined":true},{"a":"b"}],"ok":{"$bytes":[0,0,0,25,0,0,0,0,8,210,42,154,123,34,97,34,58,34,98,34,125,66,101,126,33]},"post":true}
+{"fn":"encodeEventFrame","args":[null,{"a":{"b":"c"}}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"encodeEventFrame","args":[0,"x"],"ok":{"$bytes":[0,0,0,19,0,0,0,0,66,98,50,59,34,120,34,207,121,66,56]},"post":true}
+{"fn":"encodeEventFrame","args":[{},{"a":"b"}],"ok":{"$bytes":[0,0,0,25,0,0,0,0,8,210,42,154,123,34,97,34,58,34,98,34,125,66,101,126,33]},"post":true}
+{"fn":"encodeEventFrame","args":[true],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]},"post":true}
+{"fn":"encodeEventFrame","args":[null],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"encodeEventFrame","args":[true,[]],"ok":{"$bytes":[0,0,0,18,0,0,0,0,127,2,27,139,91,93,129,120,101,144]},"post":true}
+{"fn":"encodeEventFrame","args":[{},["a",1]],"ok":{"$bytes":[0,0,0,23,0,0,0,0,183,226,148,251,91,34,97,34,44,49,93,150,6,23,161]},"post":true}
+{"fn":"encodeEventFrame","args":[{"a":{"b":"c"}},[]],"ok":{"$bytes":[0,0,0,38,0,0,0,20,49,121,209,176,1,97,7,0,15,91,111,98,106,101,99,116,32,79,98,106,101,99,116,93,91,93,97,168,192,39]},"post":true}
+{"fn":"encodeEventFrame","args":[{"a":"b"},{"$undefined":true}],"ok":{"$bytes":[0,0,0,22,0,0,0,6,99,225,24,126,1,97,7,0,1,98,165,220,97,84]},"post":true}
+{"fn":"encodeEventFrame","args":["x",{"a":"b"}],"ok":{"$bytes":[0,0,0,31,0,0,0,6,110,241,122,15,1,48,7,0,1,120,123,34,97,34,58,34,98,34,125,107,68,78,154]},"post":true}
+{"fn":"encodeEventFrame","args":["x",0],"ok":{"$bytes":[0,0,0,23,0,0,0,6,94,129,49,206,1,48,7,0,1,120,48,139,82,198,129]},"post":true}
+{"fn":"encodeEventFrame","args":[true,true],"ok":{"$bytes":[0,0,0,20,0,0,0,0,240,66,238,43,116,114,117,101,242,29,0,117]},"post":true}
+{"fn":"encodeEventFrame","args":[{"a":"b"},["a",1]],"ok":{"$bytes":[0,0,0,29,0,0,0,6,20,49,41,111,1,97,7,0,1,98,91,34,97,34,44,49,93,70,185,187,198]},"post":true}
+{"fn":"encodeEventFrame","args":[{"a":"b"},true],"ok":{"$bytes":[0,0,0,26,0,0,0,6,166,17,245,127,1,97,7,0,1,98,116,114,117,101,208,61,74,87]},"post":true}
+{"fn":"encodeEventFrame","args":[{"$undefined":true},"x"],"ok":{"$bytes":[0,0,0,19,0,0,0,0,66,98,50,59,34,120,34,207,121,66,56]},"post":true}
+{"fn":"encodeEventFrame","args":[0],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]},"post":true}
+{"fn":"encodeEventFrame","args":[null,"x"],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"encodeEventFrame","args":[0,true],"ok":{"$bytes":[0,0,0,20,0,0,0,0,240,66,238,43,116,114,117,101,242,29,0,117]},"post":true}
+{"fn":"encodeEventFrame","args":[["a",1],["a",1]],"ok":{"$bytes":[0,0,0,35,0,0,0,12,234,245,198,150,1,48,7,0,1,97,1,49,7,0,1,49,91,34,97,34,44,49,93,249,64,26,213]},"post":true}
+{"fn":"encodeEventFrame","args":[0,["a",1]],"ok":{"$bytes":[0,0,0,23,0,0,0,0,183,226,148,251,91,34,97,34,44,49,93,150,6,23,161]},"post":true}
+{"fn":"encodeEventFrame","args":["x",[]],"ok":{"$bytes":[0,0,0,24,0,0,0,6,220,209,166,31,1,48,7,0,1,120,91,93,201,46,72,188]},"post":true}
+{"fn":"encodeEventFrame","args":[0,[]],"ok":{"$bytes":[0,0,0,18,0,0,0,0,127,2,27,139,91,93,129,120,101,144]},"post":true}
+{"fn":"encodeEventFrame","args":[{},{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,31,0,0,0,0,135,146,223,58,123,34,97,34,58,123,34,98,34,58,34,99,34,125,125,41,80,9,241]},"post":true}
+{"fn":"encodeEventFrame","args":["x",{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,37,0,0,0,6,133,96,218,40,1,48,7,0,1,120,123,34,97,34,58,123,34,98,34,58,34,99,34,125,125,92,136,212,171]},"post":true}
+{"fn":"encodeEventFrame","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":{"$bytes":[0,0,0,37,0,0,0,6,133,96,218,40,1,97,7,0,1,98,123,34,97,34,58,123,34,98,34,58,34,99,34,125,125,254,69,96,108]},"post":true}
+{"fn":"encodeEventFrame","args":[null,0],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"encodeEventFrame","args":["x","x"],"ok":{"$bytes":[0,0,0,25,0,0,0,6,225,177,143,175,1,48,7,0,1,120,34,120,34,130,221,145,109]},"post":true}
+{"fn":"encodeEventFrame","args":[[],{}],"ok":{"$bytes":[0,0,0,18,0,0,0,0,127,2,27,139,123,125,47,146,97,250]},"post":true}
+{"fn":"encodeEventFrame","args":[{},0],"ok":{"$bytes":[0,0,0,17,0,0,0,0,56,162,97,91,48,135,168,155,185]},"post":true}
+{"fn":"encodeEventFrame","args":[{}],"ok":{"$bytes":[0,0,0,16,0,0,0,0,5,194,72,235,125,152,200,255]},"post":true}
+{"fn":"encodeEventFrame","args":[[],[]],"ok":{"$bytes":[0,0,0,18,0,0,0,0,127,2,27,139,91,93,129,120,101,144]},"post":true}
+{"fn":"encodeEventFrame","args":[{},true],"ok":{"$bytes":[0,0,0,20,0,0,0,0,240,66,238,43,116,114,117,101,242,29,0,117]},"post":true}
+{"fn":"encodeEventFrame","args":[null,["a",1]],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"encodeEventFrame","args":[true,{"a":"b"}],"ok":{"$bytes":[0,0,0,25,0,0,0,0,8,210,42,154,123,34,97,34,58,34,98,34,125,66,101,126,33]},"post":true}
+{"fn":"encodeEventFrame","args":["x",["a",1]],"ok":{"$bytes":[0,0,0,29,0,0,0,6,20,49,41,111,1,48,7,0,1,120,91,34,97,34,44,49,93,12,28,128,70]},"post":true}
+{"fn":"encodeEventFrame","args":[true,["a",1]],"ok":{"$bytes":[0,0,0,23,0,0,0,0,183,226,148,251,91,34,97,34,44,49,93,150,6,23,161]},"post":true}
+{"fn":"encodeEventFrame","args":[["a",1],"x"],"ok":{"$bytes":[0,0,0,31,0,0,0,12,142,36,147,17,1,48,7,0,1,97,1,49,7,0,1,49,34,120,34,204,78,218,6]},"post":true}

@@ -1,12 +1,12 @@
-{"fn":"parseChatGptWebEncodedItem","args":[{}],"error":"encodedItem.replace is not a function"}
-{"fn":"parseChatGptWebEncodedItem","args":[0],"error":"encodedItem.replace is not a function"}
-{"fn":"parseChatGptWebEncodedItem","args":[["a",1]],"error":"encodedItem.replace is not a function"}
-{"fn":"parseChatGptWebEncodedItem","args":[{"a":{"b":"c"}}],"error":"encodedItem.replace is not a function"}
-{"fn":"parseChatGptWebEncodedItem","args":[null],"error":"Cannot read properties of null (reading 'replace')"}
-{"fn":"parseChatGptWebEncodedItem","args":[[]],"error":"encodedItem.replace is not a function"}
-{"fn":"parseChatGptWebEncodedItem","args":[{"a":"b"}],"error":"encodedItem.replace is not a function"}
-{"fn":"parseChatGptWebEncodedItem","args":[true],"error":"encodedItem.replace is not a function"}
-{"fn":"parseChatGptWebEncodedItem","args":["x"],"ok":[]}
-{"fn":"parseChatGptWebEncodedItem","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"encodedItem.replace is not a function"}
-{"fn":"parseChatGptWebEncodedItem","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"encodedItem.replace is not a function"}
-{"fn":"parseChatGptWebEncodedItem","args":[[3,1,2]],"error":"encodedItem.replace is not a function"}
+{"fn":"parseChatGptWebEncodedItem","args":[{}],"error":"encodedItem.replace is not a function","error_type":"TypeError","post":true}
+{"fn":"parseChatGptWebEncodedItem","args":[0],"error":"encodedItem.replace is not a function","error_type":"TypeError","post":true}
+{"fn":"parseChatGptWebEncodedItem","args":[["a",1]],"error":"encodedItem.replace is not a function","error_type":"TypeError","post":true}
+{"fn":"parseChatGptWebEncodedItem","args":[{"a":{"b":"c"}}],"error":"encodedItem.replace is not a function","error_type":"TypeError","post":true}
+{"fn":"parseChatGptWebEncodedItem","args":[null],"error":"Cannot read properties of null (reading 'replace')","error_type":"TypeError","post":true}
+{"fn":"parseChatGptWebEncodedItem","args":[[]],"error":"encodedItem.replace is not a function","error_type":"TypeError","post":true}
+{"fn":"parseChatGptWebEncodedItem","args":[{"a":"b"}],"error":"encodedItem.replace is not a function","error_type":"TypeError","post":true}
+{"fn":"parseChatGptWebEncodedItem","args":[true],"error":"encodedItem.replace is not a function","error_type":"TypeError","post":true}
+{"fn":"parseChatGptWebEncodedItem","args":["x"],"ok":[],"post":true}
+{"fn":"parseChatGptWebEncodedItem","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"encodedItem.replace is not a function","error_type":"TypeError","post":true}
+{"fn":"parseChatGptWebEncodedItem","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"encodedItem.replace is not a function","error_type":"TypeError","post":true}
+{"fn":"parseChatGptWebEncodedItem","args":[[3,1,2]],"error":"encodedItem.replace is not a function","error_type":"TypeError","post":true}

@@ -7,6 +7,8 @@
 
 #![forbid(unsafe_code)]
 
+mod pinned;
+
 use serde_json::{Map, Value};
 use std::sync::atomic::{AtomicU64, Ordering};
 
@@ -28,11 +30,10 @@ const KNOWN_MARKERS: [&str; 9] = [
 fn marker(v: &Value) -> Option<(&str, &Value)> {
     if let Value::Object(m) = v
         && m.len() == 1
+        && let Some((k, val)) = m.iter().next()
+        && KNOWN_MARKERS.contains(&k.as_str())
     {
-        let (k, val) = m.iter().next().unwrap();
-        if KNOWN_MARKERS.contains(&k.as_str()) {
-            return Some((k.as_str(), val));
-        }
+        return Some((k.as_str(), val));
     }
     None
 }
@@ -481,12 +482,9 @@ fn entropy_now(entropy: &Option<Value>) -> f64 {
         .and_then(|e| js_prop_read(e, "now").ok().flatten())
         .map(js_number_value)
         .filter(|n| n.is_finite())
-        .unwrap_or_else(|| {
-            std::time::SystemTime::now()
-                .duration_since(std::time::UNIX_EPOCH)
-                .map(|d| d.as_millis() as f64)
-                .unwrap_or(0.0)
-        })
+        // `Date.now()` fallback: pinned clock under `record`/`diff`/`gate
+        // (`pinned.json` → `RUST_ANYTHING_NOW_MS`); real clock in production.
+        .unwrap_or_else(pinned::now_ms)
 }
 
 static RESPONSES_CALL_ID_SEQ: AtomicU64 = AtomicU64::new(0);

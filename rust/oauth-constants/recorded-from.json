@@ -1,0 +1,27 @@
+{
+  "unit": "src/lib/oauth/constants/",
+  "files": 2,
+  "fingerprint": "700b3aa91f87ec2d",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 30,
+  "cases_hash": "7f1e5e125e83a709",
+  "coverage": {
+    "lines": 236,
+    "reached": 233,
+    "files": [
+      {
+        "file": "src/lib/oauth/constants/oauth.js",
+        "lines": 236,
+        "reached": 233,
+        "missed": "16-18"
+      }
+    ]
+  },
+  "generated": 30,
+  "dropped": 0,
+  "inapplicable": 0
+}

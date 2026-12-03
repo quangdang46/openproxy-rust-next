@@ -1,0 +1,39 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "unit": "src/app/api/settings/database/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "settings-database",
+  "exports": [],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "POST",
+      "file": "src/app/api/settings/database/route.js",
+      "line": 27,
+      "reason": "prints (`console.warn`): the recording only compares return values, not output"
+    },
+    {
+      "name": "GET",
+      "file": "src/app/api/settings/database/route.js",
+      "line": 14,
+      "params": [
+        {
+          "name": "request",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "prints": true,
+      "reason": "Next.js route handler: verifyDashboardPassword auth + exportDb() SQLite dump + NextResponse.json"
+    }
+  ],
+  "notes": "All exports are IO-bound Next.js route handlers (fs/DB/child_process/network/Response); nothing portable. `rust-anything record` cannot import the module: `next/server` is unresolvable under plain Node (ERR_MODULE_NOT_FOUND), so 0 cases can be recorded and gate cannot pass \u2014 expected. Crate retained as js_only marker; enable must keep JS handlers."
+}

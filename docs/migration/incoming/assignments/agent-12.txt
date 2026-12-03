@@ -1,0 +1,14 @@
+# Agent 12 — 12 units, ~832 LOC
+
+open-sse/lib/  (wave 0, loc 151, readiness 87)
+src/lib/db/helpers/  (wave 1, loc 70, readiness 93)
+src/app/api/providers/[id]/  (wave 2, loc 154, readiness 93)
+src/app/api/proxy-pools/[id]/  (wave 2, loc 98, readiness 88)
+src/app/api/proxy-pools/  (wave 2, loc 71, readiness 87)
+src/app/api/media-providers/tts/inworld/voices/  (wave 2, loc 49, readiness 82)
+src/app/api/cli-tools/smelt-settings/  (wave 3, loc 123, readiness 80)
+src/app/api/auth/saml/acs/  (wave 3, loc 56, readiness 87)
+src/app/api/pxpipe/stats/  (wave 3, loc 12, readiness 95)
+src/app/api/v1/chat/completions/  (wave 5, loc 22, readiness 96)
+src/app/api/v1/audio/speech/  (wave 5, loc 13, readiness 100)
+src/app/api/v1/web/fetch/  (wave 5, loc 13, readiness 100)

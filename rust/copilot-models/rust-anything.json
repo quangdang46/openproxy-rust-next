@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
   "unit": "open-sse/services/copilotModels.js",
   "language": "ts",
   "kind": "napi",
@@ -11,8 +11,18 @@
       "file": "open-sse/services/copilotModels.js",
       "line": 107,
       "params": [
-        { "name": "credentials", "ts_type": "unknown", "optional": false, "rest": false },
-        { "name": "options", "ts_type": "unknown", "optional": true, "rest": false }
+        {
+          "name": "credentials",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "options",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
       ],
       "returns": "unknown",
       "is_async": true,
@@ -38,7 +48,7 @@
       "name": "resolveCopilotModels",
       "file": "open-sse/services/copilotModels.js",
       "line": 107,
-      "reason": "async fetch + 401/403 token-refresh retry + per-credential TTL cache — adapter keeps orchestration and calls the ported private expandCatalog"
+      "reason": "async fetch + 401/403 token-refresh retry + per-credential TTL cache \u2014 adapter keeps orchestration and calls the ported private expandCatalog"
     },
     {
       "name": "clearCopilotModelCache",
@@ -47,5 +57,5 @@
       "reason": "clears the JS-side catalogCache populated by the js_only fetch path"
     }
   ],
-  "notes": "Private expandCatalog is ported in rust/copilot-models but intentionally absent from exports — the recorder can only see module exports (same convention as model-utils inferProviderFromModelName). Its evidence is parity-manual.mjs (4036 cases)."
+  "notes": "Private expandCatalog is ported in rust/copilot-models but intentionally absent from exports \u2014 the recorder can only see module exports (same convention as model-utils inferProviderFromModelName). Its evidence is parity-manual.mjs (4036 cases)."
 }

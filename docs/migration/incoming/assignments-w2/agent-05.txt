@@ -1,0 +1,4 @@
+# Wave-2 Agent 05 — 2 units, ~3271 LOC
+
+open-sse/executors/chatgpt-web/  (wave 1, loc 2754, readiness 0, status caution)
+open-sse/shared/  (wave 1, loc 517, readiness 18, status caution)

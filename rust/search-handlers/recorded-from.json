@@ -1,0 +1,39 @@
+{
+  "unit": "open-sse/handlers/search/",
+  "files": 175,
+  "fingerprint": "f74dbe327029e2af",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 630,
+  "cases_hash": "00fac01f572b9b29",
+  "coverage": {
+    "lines": 953,
+    "reached": 202,
+    "files": [
+      {
+        "file": "open-sse/handlers/search/callers.js",
+        "lines": 453,
+        "reached": 107,
+        "missed": "55-64, 79-94, 109-122, 124-136, 138-151, 153-173, 175-193, 195-224, 226-228, 230-235, 237-255, 257-265, 267-269, 271-277, 279-280, 282-289, 291-293, 295-299, 301-308, 310-316, 318-325, 327-336, 338-339, 341-348, 350-352, 354-357, 359-366, 368-375, 377-398, 403-418, 425-446, 475-476, 478-493"
+      },
+      {
+        "file": "open-sse/handlers/search/normalizers.js",
+        "lines": 304,
+        "reached": 30,
+        "missed": "8-31, 33-42, 44-59, 61-69, 71-90, 92-108, 110-121, 123-137, 139-154, 156-173, 175-197, 199-213, 215-231, 233-254, 256-271, 273-296"
+      },
+      {
+        "file": "src/shared/utils/ssrfGuard.js",
+        "lines": 196,
+        "reached": 65,
+        "missed": "51-56, 58-62, 64-73, 81-82, 84-97, 99-100, 102-117, 119-140, 142-147, 149-158, 163-166, 173-175, 177-180, 182-195, 203-215"
+      }
+    ]
+  },
+  "generated": 630,
+  "dropped": 0,
+  "inapplicable": 0
+}

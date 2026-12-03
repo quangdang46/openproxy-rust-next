@@ -190,10 +190,25 @@ let t
 t = rDyn()
 return t
 }
+// The staged contract returns `{ response, state }`; the JS original mutates
+// the `state` argument in place (state.ollama init, accumulatedContent /
+// accumulatedThinking / hadToolCalls). Mirror the returned state onto a
+// plain-object argument so callers (and the diff's args_after check) observe
+// the same mutation. Arrays/primitives are skipped: array named props are
+// wire-invisible, and primitives throw inside the port before mutating.
+const writeBack = (r, a1) => {
+  if (r !== null && typeof r === 'object' && !Array.isArray(r)
+      && 'state' in r && r.state !== null && typeof r.state === 'object' && !Array.isArray(r.state)
+      && a1 !== null && typeof a1 === 'object' && !Array.isArray(a1)
+      && (Object.getPrototypeOf(a1) === Object.prototype || Object.getPrototypeOf(a1) === null)) {
+    for (const k of Object.keys(r.state)) a1[k] = r.state[k]
+  }
+  return r
+}
 module.exports.ollamaToOpenAIResponse = function ollamaToOpenAIResponse (a0, a1, a2) {
   try {
-    if (arguments.length <= 3 && encode(a0, a1, a2) && wireCall(call)) return decode()
-    return json(...arguments)
+    if (arguments.length <= 3 && encode(a0, a1, a2) && wireCall(call)) return writeBack(decode(), a1)
+    return writeBack(json(...arguments), a1)
   } catch (e) {
     throw jsError(e)
   }

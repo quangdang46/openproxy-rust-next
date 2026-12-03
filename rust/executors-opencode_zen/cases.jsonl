@@ -1,0 +1,220 @@
+{"fn":"translateSessionId","args":[{"a":"b"},"key_name-1"],"ok":"ses_debb9066dffevl34eg9JpW7VpB","post":true}
+{"fn":"translateSessionId","args":[[],"./x/**/*.jsona.b.c"],"ok":"ses_d268cf614ffeDQl4fVxp4OcQBY","post":true}
+{"fn":"translateSessionId","args":["x","x"],"ok":"ses_7aba1be0bffeNdMExQzZ3FkKTn","post":true}
+{"fn":"translateSessionId","args":[{},"./x/**/*.json"],"ok":"ses_49ca7528affeN8VBZm5uROF3wv","post":true}
+{"fn":"translateSessionId","args":[{"a":{"b":"c"}},{"$undefined":true}],"ok":"ses_cdadd7a51ffeyOLp51fBpAV03o","post":true}
+{"fn":"translateSessionId","args":[[]],"ok":"ses_8068fd424ffe5CgHPQUAk1uIqH","post":true}
+{"fn":"translateSessionId","args":[null,"😀"],"ok":"ses_412da6855ffes3SABkx3fA52G9","post":true}
+{"fn":"translateSessionId","args":["ΣΥΦΟ","ΣΊΣΥΦΟΣ"],"ok":"ses_7de51d138ffedYpPdNw1cLNWrz","post":true}
+{"fn":"translateSessionId","args":[[],{"$undefined":true}],"ok":"ses_8068fd424ffe5CgHPQUAk1uIqH","post":true}
+{"fn":"translateSessionId","args":[["a",1],"İstanbul"],"ok":"ses_45ac1d56affeEPSPRSN5yp54M6","post":true}
+{"fn":"translateSessionId","args":[["a",1],".leading"],"ok":"ses_d9c03a121ffei63Yeo19O4LGY0","post":true}
+{"fn":"translateSessionId","args":[null],"ok":"ses_8068fd424ffe5CgHPQUAk1uIqH","post":true}
+{"fn":"translateSessionId","args":[true],"ok":"ses_61b6ed997ffe54wzcQjnX88hgj","post":true}
+{"fn":"translateSessionId","args":[{},"a"],"ok":"ses_896ea049fffesXlYBfpF9BpyIY","post":true}
+{"fn":"translateSessionId","args":[null,{"$undefined":true}],"ok":"ses_8068fd424ffe5CgHPQUAk1uIqH","post":true}
+{"fn":"translateSessionId","args":[true,"src/a/b.ts"],"ok":"ses_e5c3099bfffeob1bsM2BVuDCFW","post":true}
+{"fn":"translateSessionId","args":[{}],"ok":"ses_cdadd7a51ffeyOLp51fBpAV03o","post":true}
+{"fn":"translateSessionId","args":[null,"tab\tseparatedHello World"],"ok":"ses_e8316d652ffeEH0HAS2S5U788V","post":true}
+{"fn":"translateSessionId","args":[{"a":{"b":"c"}},"emoji 👍🏽 mix"],"ok":"ses_fc302c935ffecQqVICKYM7lqie","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"},"日本語のテキスト"],"ok":"ses_528cf0c94ffefq7xBzHFOBYs6B","post":true}
+{"fn":"translateSessionId","args":["x"],"ok":"ses_52d5457c2ffeB7W8mEKcwLGKNJ","post":true}
+{"fn":"translateSessionId","args":["x","ünïcödé😀"],"ok":"ses_2bc9bb07fffeq8CbuVCnqAVlWJ","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"},"abc"],"ok":"ses_454706f31ffekADXUFG662KKR7","post":true}
+{"fn":"translateSessionId","args":[{"a":{"b":"c"}},"a.b.c"],"ok":"ses_768b4ac96ffeoVxQ14sg8WoKzU","post":true}
+{"fn":"translateSessionId","args":[true,"HELLO"],"ok":"ses_1bb05a1ccffeE6rxWjFqEMq7jG","post":true}
+{"fn":"translateSessionId","args":[[],"﻿bomé"],"ok":"ses_9354316ffffemG2YTagaHlIUGF","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"},":"],"ok":"ses_d746d636cffebODGVvFksGPdqi","post":true}
+{"fn":"translateSessionId","args":[["a",1],"HELLO"],"ok":"ses_4ae29a114ffe5hw9pPSYrfIm3M","post":true}
+{"fn":"translateSessionId","args":["x",{"$undefined":true}],"ok":"ses_52d5457c2ffeB7W8mEKcwLGKNJ","post":true}
+{"fn":"translateSessionId","args":[true,"trailing..leading"],"ok":"ses_04d475a32ffeN5XOX0LjQQZUIZ","post":true}
+{"fn":"translateSessionId","args":[0,"./x/**/*.json.leading"],"ok":"ses_324319439ffePp7Hz4MdAOMGaL","post":true}
+{"fn":"translateSessionId","args":[["a",1],"a😀b😀c"],"ok":"ses_2159fe044ffe6heHIodvwKP7w6","post":true}
+{"fn":"translateSessionId","args":[null,"straße"],"ok":"ses_9b75c6b4bffe4nkGShCSeOpMi6","post":true}
+{"fn":"translateSessionId","args":[0,"ünïcödéline1\nline2"],"ok":"ses_bb7ec7a3effeuJPTng45wvIoDj","post":true}
+{"fn":"translateSessionId","args":[{"a":{"b":"c"}},"﻿bom"],"ok":"ses_308b1754affedEeLLx6cVx8zB6","post":true}
+{"fn":"translateSessionId","args":[[],"a..b:"],"ok":"ses_f2666f5eeffeq19e7A2vvFiU3z","post":true}
+{"fn":"translateSessionId","args":[{"a":{"b":"c"}}],"ok":"ses_cdadd7a51ffeyOLp51fBpAV03o","post":true}
+{"fn":"translateSessionId","args":[["a",1],"abc"],"ok":"ses_aed0dc3a7ffemgOYKjSg4IxQDa","post":true}
+{"fn":"translateSessionId","args":[{},"😀"],"ok":"ses_743237a9fffeOvQAMR4Ugn7rJo","post":true}
+{"fn":"translateSessionId","args":[["a",1]],"ok":"ses_ce5cf160fffebNyhGf4GftXvFw","post":true}
+{"fn":"translateSessionId","args":[{},"﻿bom"],"ok":"ses_308b1754affedEeLLx6cVx8zB6","post":true}
+{"fn":"translateSessionId","args":[null,"./x/**/*.jsonstraße"],"ok":"ses_185c78859ffencex0iETHfMS6x","post":true}
+{"fn":"translateSessionId","args":[true,"a:b:c"],"ok":"ses_770c01a53ffeqHwQDECrUfUzqS","post":true}
+{"fn":"translateSessionId","args":[0,"key_name-1src/a/b.ts"],"ok":"ses_953993202ffeTpSqd4rKnuRp1P","post":true}
+{"fn":"translateSessionId","args":[[],"a:b:c"],"ok":"ses_26ebc520affe8f8Jc4ZBtS15FK","post":true}
+{"fn":"translateSessionId","args":[["a",1],"emoji 👍🏽 mixstraße"],"ok":"ses_65708b137ffe0ppwLnbL47hgcM","post":true}
+{"fn":"translateSessionId","args":[{"a":{"b":"c"}},"{name} has {count} items"],"ok":"ses_344db2954ffeJSxZlzvznrBp9a","post":true}
+{"fn":"translateSessionId","args":[{"a":{"b":"c"}},"Hello World"],"ok":"ses_9351ae126ffekY4QjsG6SWUCP5","post":true}
+{"fn":"translateSessionId","args":[{"a":{"b":"c"}},".leadingé"],"ok":"ses_b7021e589ffefGbQTFHaDSuph8","post":true}
+{"fn":"translateSessionId","args":[0,"😀"],"ok":"ses_412da6855ffes3SABkx3fA52G9","post":true}
+{"fn":"translateSessionId","args":[{"a":{"b":"c"}},"trailing.日本語のテキスト"],"ok":"ses_de588b162fferJW0mLDh8kqgsn","post":true}
+{"fn":"translateSessionId","args":[[],"straße😀"],"ok":"ses_32da0edd0ffefry1lFWaP80f6f","post":true}
+{"fn":"translateSessionId","args":[["a",1],{"$undefined":true}],"ok":"ses_ce5cf160fffebNyhGf4GftXvFw","post":true}
+{"fn":"translateSessionId","args":[true,"hello worldé"],"ok":"ses_b56f061e6ffe3kvhevLwSRvpoa","post":true}
+{"fn":"translateSessionId","args":[0,"ababc"],"ok":"ses_5d5fa7eb4ffekrFvzZYPk0vAwl","post":true}
+{"fn":"translateSessionId","args":[[],"😀"],"ok":"ses_412da6855ffes3SABkx3fA52G9","post":true}
+{"fn":"translateSessionId","args":[0,{"$undefined":true}],"ok":"ses_8068fd424ffe5CgHPQUAk1uIqH","post":true}
+{"fn":"translateSessionId","args":[true,{"$undefined":true}],"ok":"ses_61b6ed997ffe54wzcQjnX88hgj","post":true}
+{"fn":"translateSessionId","args":["x","hello"],"ok":"ses_10a86d9afffeKhNkVUBkppiF6A","post":true}
+{"fn":"translateSessionId","args":["x",""],"ok":"ses_52d5457c2ffeB7W8mEKcwLGKNJ","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"},".leading"],"ok":"ses_6a48b7788ffeEe7OBEDNjHwKZn","post":true}
+{"fn":"translateSessionId","args":[null,"ünïcödé"],"ok":"ses_493ba9650ffeIbp5wI6kAKvzYT","post":true}
+{"fn":"translateSessionId","args":[true,":.leading"],"ok":"ses_6d778cca9ffet7x2zArC2Yv14v","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"},"straße"],"ok":"ses_b2adaf637ffevSIzM3RscdWr5a","post":true}
+{"fn":"translateSessionId","args":[{"a":{"b":"c"}},"a😀b😀c"],"ok":"ses_aa456fee3ffed6z1HKbwHZGhu8","post":true}
+{"fn":"translateSessionId","args":[["a",1],"./x/**/*.json"],"ok":"ses_fd051d93dffevmdpx5gtfsWlMP","post":true}
+{"fn":"translateSessionId","args":[true,"key_name-1"],"ok":"ses_955ce7739ffeyFgyuQLJVkNYTV","post":true}
+{"fn":"translateSessionId","args":["x","a😀b😀c"],"ok":"ses_8ad93a0e1ffeCNJJaH0VdAQPdx","post":true}
+{"fn":"translateSessionId","args":["x","😀"],"ok":"ses_bab0c9e4cffe01wW7IrJkMrLiF","post":true}
+{"fn":"translateSessionId","args":[0,"./x/**/*.json"],"ok":"ses_1711a627fffeZcB40HADZ1FkxQ","post":true}
+{"fn":"translateSessionId","args":[{"a":{"b":"c"}},"abhello"],"ok":"ses_40b98cc27ffeUUMHB0Bhmr1Ssv","post":true}
+{"fn":"translateSessionId","args":[[],"hello"],"ok":"ses_431c554e8ffeBYNR2Gpu3KvHch","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"}],"ok":"ses_cdadd7a51ffeyOLp51fBpAV03o","post":true}
+{"fn":"translateSessionId","args":[0,"hello world"],"ok":"ses_576560ffcffeNGuRo5PGThzqbL","post":true}
+{"fn":"translateSessionId","args":[{"a":{"b":"c"}},"ab"],"ok":"ses_f02e83561ffeViI13dWzhHGikx","post":true}
+{"fn":"translateSessionId","args":[0],"ok":"ses_8068fd424ffe5CgHPQUAk1uIqH","post":true}
+{"fn":"translateSessionId","args":[true,"ünïcödé.leading"],"ok":"ses_035fcabfcffe86EHVEKdI5Z52d","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"},{"$undefined":true}],"ok":"ses_cdadd7a51ffeyOLp51fBpAV03o","post":true}
+{"fn":"translateSessionId","args":[true,".leading"],"ok":"ses_aa2a686a9ffebSwoZzHCLfDZRS","post":true}
+{"fn":"translateSessionId","args":[{"a":{"b":"c"}},"日本語のテキスト"],"ok":"ses_528cf0c94ffefq7xBzHFOBYs6B","post":true}
+{"fn":"translateSessionId","args":[[],""],"ok":"ses_8068fd424ffe5CgHPQUAk1uIqH","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"},"a.b.c"],"ok":"ses_768b4ac96ffeoVxQ14sg8WoKzU","post":true}
+{"fn":"translateSessionId","args":[true,"a😀b😀c"],"ok":"ses_cb4573efaffe1ujVRAJWzIpbeG","post":true}
+{"fn":"translateSessionId","args":["ab\ts","tab\tseparated"],"ok":"ses_cd73a6106ffe4G6Krg0eDKrT8n","post":true}
+{"fn":"translateSessionId","args":[{},"éΣΊΣΥΦΟΣ"],"ok":"ses_0f4637110ffeA6YEd57tMioUBF","post":true}
+{"fn":"translateSessionId","args":[true,"trailing."],"ok":"ses_22257bad5ffe26Du6MkX0hryGN","post":true}
+{"fn":"translateSessionId","args":[{"a":{"b":"c"}},"a.b.ca..b"],"ok":"ses_734ace727ffea2QMtGhuRlT7S3","post":true}
+{"fn":"translateSessionId","args":[true,"line1\nline2hello"],"ok":"ses_8b131dc98ffe1Wzq2kQosM5RXv","post":true}
+{"fn":"translateSessionId","args":[0,"a.b.c"],"ok":"ses_b73a48685ffeWGhSGRTi5JwbX6","post":true}
+{"fn":"translateSessionId","args":["a😀b","abca😀b😀c"],"ok":"ses_e825854cfffelbPIHjjWz14cEc","post":true}
+{"fn":"translateSessionId","args":[0,".leading"],"ok":"ses_711491e06ffeaS2OEDsNMVDfFH","post":true}
+{"fn":"translateSessionId","args":[[],"ünïcödéns:key.path"],"ok":"ses_e0d357173ffeqFBykx22Ly8LMb","post":true}
+{"fn":"translateSessionId","args":[{"a":{"b":"c"}},"./x/**/*.json"],"ok":"ses_49ca7528affeN8VBZm5uROF3wv","post":true}
+{"fn":"translateSessionId","args":[["a",1],"日本語のテキストa😀b😀c"],"ok":"ses_d6ded3ee4ffeXWg0QIrfLzhD5Q","post":true}
+{"fn":"translateSessionId","args":["x","X"],"ok":"ses_073d1268fffe8iu7H0P5IB9ICN","post":true}
+{"fn":"translateSessionId","args":[["a",1],"étrailing."],"ok":"ses_f5581f610ffeyv7jYCuo2Mrv8N","post":true}
+{"fn":"translateSessionId","args":["x","ns:key.path"],"ok":"ses_d0a9960f9ffeFacDkBUVrZ0EXa","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"},"  padded  "],"ok":"ses_1a1f8bdfdffedb30vlfwAL2Lhs","post":true}
+{"fn":"translateSessionId","args":[{"a":{"b":"c"}},""],"ok":"ses_cdadd7a51ffeyOLp51fBpAV03o","post":true}
+{"fn":"translateSessionId","args":[0,"{name} has {count} itemsünïcödé"],"ok":"ses_de0d2c8a5ffefr0TXpnxy12rDT","post":true}
+{"fn":"translateSessionId","args":[[],"é"],"ok":"ses_0c3b6933effegpIFGoTfq9XRAV","post":true}
+{"fn":"translateSessionId","args":[[],"tab\tseparated"],"ok":"ses_e576288daffesRkXoBHCga7pj0","post":true}
+{"fn":"translateSessionId","args":[{},"日本語のテキスト"],"ok":"ses_528cf0c94ffefq7xBzHFOBYs6B","post":true}
+{"fn":"translateSessionId","args":[{"a":{"b":"c"}},"straße"],"ok":"ses_b2adaf637ffevSIzM3RscdWr5a","post":true}
+{"fn":"translateSessionId","args":[[],".leading"],"ok":"ses_711491e06ffeaS2OEDsNMVDfFH","post":true}
+{"fn":"translateSessionId","args":[true,"ns:key.path"],"ok":"ses_73ff8966cffeKMFWBQEVy4wvKn","post":true}
+{"fn":"translateSessionId","args":[true,"abc"],"ok":"ses_fb490dfecffezvc72xRy9ueuak","post":true}
+{"fn":"translateSessionId","args":[{"a":{"b":"c"}},":.leading"],"ok":"ses_5c21e7815ffe1AMrXDTbwQj5Jg","post":true}
+{"fn":"translateSessionId","args":[true,"é"],"ok":"ses_5ac0ce38bffeaRe42JIGOnY3Xq","post":true}
+{"fn":"translateSessionId","args":[true,"a.b.c"],"ok":"ses_89fe7b522ffecdh765OqSEVn8c","post":true}
+{"fn":"translateSessionId","args":[{},{"$undefined":true}],"ok":"ses_cdadd7a51ffeyOLp51fBpAV03o","post":true}
+{"fn":"translateSessionId","args":[0,":"],"ok":"ses_52f5b21f9ffe9m4dvfc3Ow2ogb","post":true}
+{"fn":"translateSessionId","args":[null,"﻿bom"],"ok":"ses_21dd90eeaffeKE02M0OuD0b3r4","post":true}
+{"fn":"translateSessionId","args":[null,"ns:key.path"],"ok":"ses_c6ac0bba6ffeVnDtASv82246ak","post":true}
+{"fn":"translateSessionId","args":[0,"line1\nline2ab"],"ok":"ses_d5318e3d4ffeesI017RvyT3d7K","post":true}
+{"fn":"translateSessionId","args":[{},"é"],"ok":"ses_1c3bf8c45ffeW9ePB6DfT95wqG","post":true}
+{"fn":"translateSessionId","args":[{"a":{"b":"c"}},"trailing."],"ok":"ses_a66a34d7bffeXp7C4a4IMFXt6O","post":true}
+{"fn":"translateSessionId","args":[{},"  padded  "],"ok":"ses_1a1f8bdfdffedb30vlfwAL2Lhs","post":true}
+{"fn":"translateSessionId","args":[["a",1],"key_name-1"],"ok":"ses_5922a509effeAXT1PHXaP7AM8i","post":true}
+{"fn":"translateSessionId","args":[{"a":{"b":"c"}},"abc"],"ok":"ses_454706f31ffekADXUFG662KKR7","post":true}
+{"fn":"translateSessionId","args":[0,"İstanbul"],"ok":"ses_71d8593feffeqoAxHx1gk29APT","post":true}
+{"fn":"translateSessionId","args":[null,"tab\tseparated"],"ok":"ses_e576288daffesRkXoBHCga7pj0","post":true}
+{"fn":"translateSessionId","args":[{"a":{"b":"c"}},"a..b"],"ok":"ses_e71d12f38ffeIfUtlVORoMpesY","post":true}
+{"fn":"translateSessionId","args":[["a",1],"abcHello World"],"ok":"ses_5ee5a7182ffeNjS24z43X83q4J","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"},"line1\nline2"],"ok":"ses_6b4537058ffeQjh3cD6vqydEB9","post":true}
+{"fn":"translateSessionId","args":[["a",1],"line1\nline2"],"ok":"ses_24f590095ffe230KRymInK5FeU","post":true}
+{"fn":"translateSessionId","args":[{"a":{"b":"c"}},"tab\tseparated"],"ok":"ses_b8e81ad5bffe2FCvPnclu4zA7u","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"},"hello./x/**/*.json"],"ok":"ses_61c9cfc73ffe2UzxQeeI09fkeJ","post":true}
+{"fn":"translateSessionId","args":[[],"ns:key.path"],"ok":"ses_c6ac0bba6ffeVnDtASv82246ak","post":true}
+{"fn":"translateSessionId","args":[["a",1],"a:b:c"],"ok":"ses_4fcb0a3c8ffeiSjuqF8DL1ICj9","post":true}
+{"fn":"translateSessionId","args":[true,"atrailing."],"ok":"ses_4f62e2235ffe0sIMPDK9DlrCIR","post":true}
+{"fn":"translateSessionId","args":[null,"  padded  "],"ok":"ses_f87d5805fffeojNfQVJj1yIhO3","post":true}
+{"fn":"translateSessionId","args":[0,"./x/**/*.json😀"],"ok":"ses_64c281588ffe9BsaMUx4UxtF4B","post":true}
+{"fn":"translateSessionId","args":[[],"hello world"],"ok":"ses_576560ffcffeNGuRo5PGThzqbL","post":true}
+{"fn":"translateSessionId","args":[{"a":{"b":"c"}},"./x/**/*.json.leading"],"ok":"ses_7aefb9599ffedchouw25Q9ad3T","post":true}
+{"fn":"translateSessionId","args":[0,"a..b"],"ok":"ses_b6eee26e7ffetLFfCuEU0RTDES","post":true}
+{"fn":"translateSessionId","args":[{},"a.b.c"],"ok":"ses_768b4ac96ffeoVxQ14sg8WoKzU","post":true}
+{"fn":"translateSessionId","args":[{},"ns:key.path"],"ok":"ses_274c9d612ffeuK4fAj6E3LA1uX","post":true}
+{"fn":"translateSessionId","args":["x","src/a/b.ts"],"ok":"ses_f3a30ba7effeYgE8ZXjVDWm8ay","post":true}
+{"fn":"translateSessionId","args":[null,"trailing."],"ok":"ses_26abbbe76ffeRanCFHYmRaUh5R","post":true}
+{"fn":"translateSessionId","args":[{},".leading"],"ok":"ses_6a48b7788ffeEe7OBEDNjHwKZn","post":true}
+{"fn":"translateSessionId","args":[{},"trailing."],"ok":"ses_a66a34d7bffeXp7C4a4IMFXt6O","post":true}
+{"fn":"translateSessionId","args":[null,"abc"],"ok":"ses_12f47fdb5ffeoTWSNRfR8Ud9Wy","post":true}
+{"fn":"translateSessionId","args":[{},"日本語のテキストa:b:c"],"ok":"ses_54b1fa62bffe5bsoxWvaE3XyBf","post":true}
+{"fn":"translateSessionId","args":[["a",1],"ab"],"ok":"ses_e63a35cc3ffeZILCLUqq3VEGV2","post":true}
+{"fn":"translateSessionId","args":["x","  padded  ns:key.path"],"ok":"ses_a912345bdffe3mXG6c2MpjaBCe","post":true}
+{"fn":"translateSessionId","args":[{},"ünïcödéHello World"],"ok":"ses_549165d7effe5FO5F3m2uI8hNA","post":true}
+{"fn":"translateSessionId","args":[["a",1],"ΣΊΣΥΦΟΣünïcödé"],"ok":"ses_14383d773ffeOQ0Wbcsc1f7YAT","post":true}
+{"fn":"translateSessionId","args":[null,"Hello World"],"ok":"ses_b6a70e291ffe2btGfZPQAeRGx6","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"},"a😀b😀c"],"ok":"ses_aa456fee3ffed6z1HKbwHZGhu8","post":true}
+{"fn":"translateSessionId","args":[0,"line1\nline2a😀b😀c"],"ok":"ses_48dcbeed0ffeOHw34vJmpdekMq","post":true}
+{"fn":"translateSessionId","args":[true,"line1\nline2"],"ok":"ses_03657079dffe5jtlZOeZTvOz5p","post":true}
+{"fn":"translateSessionId","args":[0,"./x/**/*.jsonab"],"ok":"ses_61347abbbffeZz3Dh4oA58oaSe","post":true}
+{"fn":"translateSessionId","args":[["a",1],"  padded  tab\tseparated"],"ok":"ses_f1ad7a2deffeUbCIec5dk6ytgv","post":true}
+{"fn":"translateSessionId","args":[{"a":{"b":"c"}},"HELLOhello world"],"ok":"ses_77d285af0ffec3plj0n6to7w7K","post":true}
+{"fn":"translateSessionId","args":[{"a":{"b":"c"}},"a.b.cns:key.path"],"ok":"ses_2c30d15d9ffe5pKVRnRUZ48UZ8","post":true}
+{"fn":"translateSessionId","args":[0,"hello"],"ok":"ses_431c554e8ffeBYNR2Gpu3KvHch","post":true}
+{"fn":"translateSessionId","args":[["a",1],"a.b.c"],"ok":"ses_c81755b54ffehNtXe17l3uG4vA","post":true}
+{"fn":"translateSessionId","args":[true,"Hello World"],"ok":"ses_d9f78f377ffeWJp5jzN8P39cWS","post":true}
+{"fn":"translateSessionId","args":[{"a":{"b":"c"}},"ünïcödé"],"ok":"ses_a6e0c7b03ffe6KnzpjesyMZFPK","post":true}
+{"fn":"translateSessionId","args":[0,"ab"],"ok":"ses_8cb8cc194ffej5vw0xoYAO4VIU","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"},"emoji 👍🏽 mixns:key.path"],"ok":"ses_c39b1a9eeffetsQ7LrwO7Lgg3g","post":true}
+{"fn":"translateSessionId","args":[{"a":{"b":"c"}},"😀"],"ok":"ses_743237a9fffeOvQAMR4Ugn7rJo","post":true}
+{"fn":"translateSessionId","args":[0,"é"],"ok":"ses_0c3b6933effegpIFGoTfq9XRAV","post":true}
+{"fn":"translateSessionId","args":[["a",1],"﻿bom"],"ok":"ses_5d2bdac89ffeg061uLFzFcr1Ik","post":true}
+{"fn":"translateSessionId","args":[0,"src/a/b.ts"],"ok":"ses_b7c7a5963ffee39oK4IwO802XD","post":true}
+{"fn":"translateSessionId","args":[true,"ab"],"ok":"ses_b0feac399ffe3Dt9HoOYVS8Dt5","post":true}
+{"fn":"translateSessionId","args":[0,"{name} has {count} items"],"ok":"ses_06008e678ffeUxowDFSPfgJ6j2","post":true}
+{"fn":"translateSessionId","args":[["a",1],"é"],"ok":"ses_98fe406caffeVKHwDNZ7oHppOU","post":true}
+{"fn":"translateSessionId","args":["x","a:b:c"],"ok":"ses_ba420a168ffeQy2AJiUxW3ZGX6","post":true}
+{"fn":"translateSessionId","args":[["a",1],""],"ok":"ses_ce5cf160fffebNyhGf4GftXvFw","post":true}
+{"fn":"translateSessionId","args":[{},".leadingns:key.path"],"ok":"ses_f67ff96b5ffeVh9LqYMKygqjDY","post":true}
+{"fn":"translateSessionId","args":["x",".leading"],"ok":"ses_bb72270bfffeMebdKTjolYJWD3","post":true}
+{"fn":"translateSessionId","args":[{"a":{"b":"c"}},"ns:key.path"],"ok":"ses_274c9d612ffeuK4fAj6E3LA1uX","post":true}
+{"fn":"translateSessionId","args":["x","emoji 👍🏽 mix"],"ok":"ses_94c1ea3d7ffeDk5e5Y00biZYw5","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"},"emoji 👍🏽 mix"],"ok":"ses_fc302c935ffecQqVICKYM7lqie","post":true}
+{"fn":"translateSessionId","args":[["a",1],"😀"],"ok":"ses_249768fc5ffeBVAS1Xaulp7gP4","post":true}
+{"fn":"translateSessionId","args":[[],"{name} has {count} items"],"ok":"ses_06008e678ffeUxowDFSPfgJ6j2","post":true}
+{"fn":"translateSessionId","args":[null,"HELLO./x/**/*.json"],"ok":"ses_ba5b196a7ffeIiXIH7koTgTLcB","post":true}
+{"fn":"translateSessionId","args":[["a",1],"a..b"],"ok":"ses_bc23c786affeT10VJVNi51uQb6","post":true}
+{"fn":"translateSessionId","args":[null,"日本語のテキスト"],"ok":"ses_0332758c4ffeyRWnNNuEPz93hm","post":true}
+{"fn":"translateSessionId","args":[null,"HELLO"],"ok":"ses_e7fefb481ffes1WQeSdRPYIR88","post":true}
+{"fn":"translateSessionId","args":[{"a":{"b":"c"}},"a"],"ok":"ses_896ea049fffesXlYBfpF9BpyIY","post":true}
+{"fn":"translateSessionId","args":[null,"  padded  a:b:c"],"ok":"ses_195f630e7ffee5Rse2yMVWtPy0","post":true}
+{"fn":"translateSessionId","args":[{},"tab\tseparated"],"ok":"ses_b8e81ad5bffe2FCvPnclu4zA7u","post":true}
+{"fn":"translateSessionId","args":[{},"日本語のテキストns:key.path"],"ok":"ses_696dcd011ffe1Jp2plDRYVtqss","post":true}
+{"fn":"translateSessionId","args":[0,"  padded  "],"ok":"ses_f87d5805fffeojNfQVJj1yIhO3","post":true}
+{"fn":"translateSessionId","args":[[],"HELLO"],"ok":"ses_e7fefb481ffes1WQeSdRPYIR88","post":true}
+{"fn":"translateSessionId","args":[["a",1],"straßea😀b😀c"],"ok":"ses_66e0a58a3ffeokENgFNHwtCsIM","post":true}
+{"fn":"translateSessionId","args":[{},":"],"ok":"ses_d746d636cffebODGVvFksGPdqi","post":true}
+{"fn":"translateSessionId","args":[["a",1],"a"],"ok":"ses_017f69859ffe2tSc7RMZRwOXIR","post":true}
+{"fn":"translateSessionId","args":[["a",1],"{name} has {count} items"],"ok":"ses_79bc1569bffe9Gv1zQXQBnZTwc","post":true}
+{"fn":"translateSessionId","args":[[],"HELLOstraße"],"ok":"ses_54762e6a3ffeFW3UzkdvJEveDz","post":true}
+{"fn":"translateSessionId","args":[{},"é  padded  "],"ok":"ses_cd36d2893ffeRrMKIBMla2VKiE","post":true}
+{"fn":"translateSessionId","args":[["a",1],"Hello World"],"ok":"ses_bc2ba0e35ffeAtMcSZonoKlspX","post":true}
+{"fn":"translateSessionId","args":["x","tab\tseparated"],"ok":"ses_3ee299b60ffeennIdPX76gnozx","post":true}
+{"fn":"translateSessionId","args":[0,"HELLO"],"ok":"ses_e7fefb481ffes1WQeSdRPYIR88","post":true}
+{"fn":"translateSessionId","args":["a","ab"],"ok":"ses_f6ec68572ffevwPnvB7ii0viNn","post":true}
+{"fn":"translateSessionId","args":[true,"😀"],"ok":"ses_b7665d838ffepZGXGjbiPLAkCQ","post":true}
+{"fn":"translateSessionId","args":["x","key_name-1abc"],"ok":"ses_e643ab44dffe8AEQEptc4W8uzb","post":true}
+{"fn":"translateSessionId","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},"key_name-1"],"ok":"ses_debb9066dffevl34eg9JpW7VpB","post":true}
+{"fn":"translateSessionId","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},"key_name-1"],"ok":"ses_debb9066dffevl34eg9JpW7VpB","post":true}
+{"fn":"translateSessionId","args":[[3,1,2],"key_name-1"],"ok":"ses_17fedd0d4ffeaeXafOYjS8JhBh","post":true}
+{"fn":"translateSessionId","args":[{},"key_name-1"],"ok":"ses_debb9066dffevl34eg9JpW7VpB","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"},"héllo wörld"],"ok":"ses_3f6fbc38effe97lY0T8hVX7iYk","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"},"👍🏽 thumbs"],"ok":"ses_9d1594265ffeKn3BESfEWsbIgh","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"},"日本語"],"ok":"ses_b977082f9ffec5cwdLsYWwMC0p","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"},""],"ok":"ses_cdadd7a51ffeyOLp51fBpAV03o","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"},"é"],"ok":"ses_1c3bf8c45ffeW9ePB6DfT95wqG","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"},"İstanbul"],"ok":"ses_a549c38d5ffebj2nrQYoUhajeu","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"},"ılık ırmak"],"ok":"ses_87fe0c840ffeRmY9Cm9ruHvUyX","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"},"👨‍👩‍👧 family"],"ok":"ses_5e8f0c9a0ffeZrLxuSDaIISQ6I","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"},"a b"],"ok":"ses_80f2c0cf6ffe60sCNcveXS0HSu","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"},"ΣΊΣΥΦΟΣ"],"ok":"ses_ebd4b4c54ffejcPeM1tePtPA9t","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"},"a😀b"],"ok":"ses_ab1bfecf3ffed76fC4M5hnaljS","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"},"﻿bom"],"ok":"ses_308b1754affedEeLLx6cVx8zB6","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"},"a²b x½ y①"],"ok":"ses_6f1c53090ffeApaaw1u8j5KGHU","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"},"aⅠb Ⅻ"],"ok":"ses_55454ef60ffear0TGSWWFdKczW","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"},"a𐐀b 𝐀bc"],"ok":"ses_e969c79e7ffeqPSBQrgF7L8BDN","post":true}
+{"fn":"translateSessionId","args":[{"a":"b"},"कि ٣٤"],"ok":"ses_19570eaf5ffe5TIK9q2R1ZXxD1","post":true}

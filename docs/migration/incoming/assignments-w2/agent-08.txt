@@ -1,0 +1,6 @@
+# Wave-2 Agent 08 — 4 units, ~3462 LOC
+
+cli/src/cli/menus/  (wave 2, loc 1894, readiness 0, status caution)
+open-sse/handlers/ttsProviders/  (wave 1, loc 942, readiness 24, status caution)
+src/i18n/  (wave 0, loc 327, readiness 78, status caution)
+open-sse/handlers/fetch/  (wave 2, loc 299, readiness 67, status caution)

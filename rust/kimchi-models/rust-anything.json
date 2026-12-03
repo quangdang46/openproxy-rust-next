@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
   "unit": "open-sse/services/kimchiModels.js",
   "language": "ts",
   "kind": "napi",
@@ -11,7 +11,12 @@
       "file": "open-sse/services/kimchiModels.js",
       "line": 22,
       "params": [
-        { "name": "endpoint", "ts_type": "unknown", "optional": false, "rest": false }
+        {
+          "name": "endpoint",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
       ],
       "returns": "unknown",
       "is_async": false,
@@ -24,7 +29,12 @@
       "file": "open-sse/services/kimchiModels.js",
       "line": 49,
       "params": [
-        { "name": "item", "ts_type": "unknown", "optional": false, "rest": false }
+        {
+          "name": "item",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
       ],
       "returns": "unknown",
       "is_async": false,
@@ -37,7 +47,12 @@
       "file": "open-sse/services/kimchiModels.js",
       "line": 100,
       "params": [
-        { "name": "modelId", "ts_type": "unknown", "optional": false, "rest": false }
+        {
+          "name": "modelId",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
       ],
       "returns": "unknown",
       "is_async": false,
@@ -50,8 +65,18 @@
       "file": "open-sse/services/kimchiModels.js",
       "line": 140,
       "params": [
-        { "name": "credentials", "ts_type": "unknown", "optional": false, "rest": false },
-        { "name": "options", "ts_type": "unknown", "optional": true, "rest": false }
+        {
+          "name": "credentials",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "options",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
       ],
       "returns": "unknown",
       "is_async": true,
@@ -83,7 +108,7 @@
       "name": "resolveKimchiModels",
       "file": "open-sse/services/kimchiModels.js",
       "line": 140,
-      "reason": "async fetch + sha256 cache key + TTL cache — adapter keeps orchestration and calls the ported normalizeKimchiModel"
+      "reason": "async fetch + sha256 cache key + TTL cache \u2014 adapter keeps orchestration and calls the ported normalizeKimchiModel"
     },
     {
       "name": "clearKimchiCatalog",

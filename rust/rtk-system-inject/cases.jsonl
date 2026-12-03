@@ -1,48 +1,212 @@
-{"fn":"injectSystemPrompt","args":[{"messages":[{"role":"user","content":"hi"}]},"openai","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"messages":[{"role":"system","content":"old"}]},"openai","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"messages":[{"role":"system","content":"old"},{"role":"user","content":"u"}]},"openai","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"messages":[{"role":"developer","content":"d"}]},"openai","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"messages":[{"role":"system","content":[{"type":"text","text":"x"}]}]},"openai","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"messages":[]},"openai","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"instructions":"inst"},"openai","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"instructions":""},"openai","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"instructions":"has BE BRIEF inside"},"openai","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"input":[{"type":"message","role":"system","content":[{"type":"input_text","text":"x"}]}]},"responses","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"input":[{"type":"message","role":"user","content":"u"}]},"responses","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"input":[]},"responses","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"input":"string-input"},"openai","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"system":"sysstr"},"claude","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"system":""},"claude","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"system":[{"type":"text","text":"a"},{"type":"text","text":"b","cache_control":{"type":"ephemeral"}}]},"claude","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"system":[{"type":"text","text":"a"}]},"claude","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"system":[{"type":"text","text":"BE BRIEF"}]},"claude","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"system":null},"claude","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{},"claude","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"systemInstruction":{"parts":[{"text":"old"}]}},"gemini","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"system_instruction":{"parts":[]}},"gemini","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"request":{"systemInstruction":{"parts":[{"text":"r"}]}}},"antigravity","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"request":{"system_instruction":{"parts":[{"text":"r"}]}}},"vertex","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"request":null,"systemInstruction":{"parts":[{"text":"x"}]}},"gemini-cli","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"request":"str","systemInstruction":{"parts":[{"text":"x"}]}},"gemini","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"conversationState":{"history":[{"userInputMessage":{"content":"u1"},"assistantResponseMessage":{"content":"a"}},{"userInputMessage":{"content":"u2"}}],"currentMessage":{"userInputMessage":{"content":"cur"}}}},"kiro","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"conversationState":{"history":[{"assistantResponseMessage":{"content":"a"}}],"currentMessage":{"userInputMessage":{"content":"cur"}}}},"openai","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"conversationState":{"history":[],"currentMessage":{"userInputMessage":{"content":"cur"}}}},null,"BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"conversationState":{"history":[{"userInputMessage":{"content":"BE BRIEF"}}]}},"kiro","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"conversationState":{"currentMessage":{"userInputMessage":{"content":""}}}},"kiro","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"conversationState":{"currentMessage":{}}},"kiro","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{},"openai","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[null,"openai","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":["str","openai","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[5,"openai","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"messages":[{"role":"system","content":"old"}]},"openai",""],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"messages":[{"role":"system","content":"old"}]},"openai",null],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"messages":[{"role":"system","content":"a\n\nBE BRIEF"}]},"openai","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"messages":[{"role":"system","content":"BE\n\nBRIEF"}]},"openai","BE\n\nBRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"messages":[{"role":"system","content":"xBE BRIEFy"}]},"openai","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"system":"sys\n\nBE BRIEF"},"claude","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"systemInstruction":{"parts":[{"text":"BE BRIEF"}]}},"gemini","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"conversationState":{"history":[{"userInputMessage":{"content":"pre BE BRIEF"}}]}},"kiro","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"instructions":5,"messages":[{"role":"system","content":"s"}]},"openai","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"messages":"notarray","input":[{"type":"message","role":"system","content":"c"}]},"openai","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"request":[]},"gemini","BE BRIEF"],"ok":{"$undefined":true}}
-{"fn":"injectSystemPrompt","args":[{"system":[]},"claude","BE BRIEF"],"ok":{"$undefined":true}}
+{"fn":"injectSystemPrompt","args":["x",[],{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[[],"x",0],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,{"a":"b"},{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[[],true,["a",1]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{},true,{}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,{"a":"b"},"x"],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":["x",{"a":"b"},null],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,0,{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{},null,0],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[null,{"a":{"b":"c"}},{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[["a",1],"x",[]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{},0,[]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,{},true],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":{"b":"c"}},null,null],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[["a",1],{"a":{"b":"c"}},[]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[["a",1],[],["a",1]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[["a",1],null,null],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[null,[],[]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[[],true,[]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[0,[],null],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{},"x",0],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[0,true,0],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":["x",{"a":"b"},{}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[0,true,null],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":["x",{"a":"b"},{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,[],["a",1]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[["a",1],["a",1],{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[["a",1],[],true],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[null,"x",[]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[0,{"a":{"b":"c"}},null],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[[],{"a":{"b":"c"}},[]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":"b"},null,{}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{},{},["a",1]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,[],null],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[null,{"a":"b"},true],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[null,["a",1],{}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":"b"},{},["a",1]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,"x",["a",1]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":{"b":"c"}},["a",1],{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[["a",1],0,true],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[null,true,[]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[[],0,[]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[[],null,true],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[["a",1],["a",1],0],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[[],[],{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},null],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[null,"x",true],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,{"a":{"b":"c"}},true],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[null,["a",1],["a",1]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[null,[],true],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[null,["a",1],{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,{"a":"b"},null],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[0,{"a":{"b":"c"}},[]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":"b"},0,["a",1]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[[],{"a":"b"},{}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":["x",["a",1],null],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[[],["a",1],[]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[null,null,"x"],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[0,"x",true],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,null,{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,["a",1],"x"],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[["a",1],null,{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[[],{"a":{"b":"c"}},null],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":["x",null,{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[null,{"a":"b"},{}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[[],{"a":{"b":"c"}},"x"],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,["a",1],0],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":{"b":"c"}},0,[]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,null,{}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":{"b":"c"}},0,["a",1]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,true,"x"],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[["a",1],null,{}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[null,0,"x"],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":{"b":"c"}},[],{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":{"b":"c"}},null,["a",1]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[[],["a",1],{}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[0,null,{}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":{"b":"c"}},true,{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":"b"},0,"x"],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":"b"},{"a":{"b":"c"}},null],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":{"b":"c"}},null,[]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[null,{"a":"b"},[]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":{"b":"c"}},{},true],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[null,null,{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[null,null,true],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{},{},null],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,0,null],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{},{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,"x",[]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[[],null,0],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,null,null],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,{"a":{"b":"c"}},"x"],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,true,0],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[[],[],true],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{},true,[]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[null,{"a":"b"},["a",1]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[0,"x",{}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[["a",1],[],null],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[["a",1],[],{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":"b"},null,{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[0,0,{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{},{},{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,[],0],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[["a",1],"x",true],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[[],[],0],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":{"b":"c"}},{},{}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},[]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,["a",1],null],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,true,["a",1]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[null,[],"x"],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[["a",1],"x",null],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[["a",1],0,["a",1]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":{"b":"c"}},{},0],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{},{"a":"b"},null],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":{"b":"c"}},{},["a",1]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[0,["a",1],"x"],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[["a",1],true,true],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":["x","x",0],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":["x",{"a":"b"},["a",1]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,["a",1],{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":"b"},[],{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":["x",["a",1],0],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,"x",true],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":{"b":"c"}},0,{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,{},{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[null,"x",0],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,[],true],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":["x",0,true],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[0,[],true],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[null,true,"x"],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[0,{"a":{"b":"c"}},["a",1]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":["x",true,0],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":["x","x",true],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[0,0,{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":{"b":"c"}},true,["a",1]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[0,[],[]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[null,0,{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":{"b":"c"}},["a",1],{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[[],["a",1],["a",1]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[null,{},{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[0,0,["a",1]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{},["a",1],{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":{"b":"c"}},{},"x"],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[[],["a",1],{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":"b"},true,{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":"b"},null,true],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[["a",1],0,[]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{},"x",["a",1]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[[],{"a":{"b":"c"}},["a",1]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,null,"x"],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[0,{},[]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{},0,null],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":{"b":"c"}},null,0],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[null,["a",1],"x"],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[null,null,{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":"b"},["a",1],["a",1]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":"b"},{"a":{"b":"c"}},[]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[["a",1],["a",1],["a",1]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[["a",1],{},[]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[["a",1],{},null],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{},{"a":"b"},[]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{},{"a":"b"},{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":{"b":"c"}},[],{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{},0,["a",1]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{},{"a":"b"},["a",1]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[["a",1],null,{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[null,0,true],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[0,{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[[],{"a":"b"},0],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":["x",{"a":{"b":"c"}},{}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[0,0,0],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{},true,null],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":["x",0,["a",1]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":["x",[],[]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,"x",{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[0,"x","x"],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{},{"a":{"b":"c"}},true],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[0,null,0],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[0,"x",null],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,null,[]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[0,[],{}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{},0,0],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[null,{"a":{"b":"c"}},"x"],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":["x","x",null],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[0,["a",1],true],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":{"b":"c"}},{},{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[0,"x",0],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[null,null,0],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,0,"x"],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":{"b":"c"}},null,{}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":["x",null,"x"],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[["a",1],{"a":"b"},true],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[true,{"a":{"b":"c"}},{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":["x",true,"x"],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[null,{"a":{"b":"c"}},0],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":"b"},null,0],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"a":{"b":"c"}},{},[]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[[],"x",["a",1]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[null,null,["a",1]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},[],{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},[],{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[[3,1,2],[],{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":[{},[],{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":["x",{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":["x",{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":["x",[3,1,2],{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":["x",{},{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":["x",[],{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":["x",[],{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":["x",[],[3,1,2]],"ok":{"$undefined":true},"post":true}
+{"fn":"injectSystemPrompt","args":["x",[],{}],"ok":{"$undefined":true},"post":true}

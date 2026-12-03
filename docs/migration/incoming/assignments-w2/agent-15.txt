@@ -1,0 +1,5 @@
+# Wave-2 Agent 15 — 3 units, ~3316 LOC
+
+src/lib/  (wave 1, loc 1295, readiness 0, status caution)
+open-sse/config/  (wave 1, loc 1228, readiness 19, status caution)
+open-sse/handlers/chatCore/  (wave 1, loc 793, readiness 43, status caution)

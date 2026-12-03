@@ -1,5 +1,33 @@
 {
   "unit": "src/lib/oauth/kiroExternalIdp.js",
-  "files": 1,
-  "fingerprint": "fe9ecc2c5d4dc5e8"
+  "files": 3,
+  "fingerprint": "a98f36882c80fc7f",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 48,
+  "cases_hash": "9df06fb7b6bb27e5",
+  "coverage": {
+    "lines": 341,
+    "reached": 227,
+    "files": [
+      {
+        "file": "src/lib/oauth/kiroExternalIdp.js",
+        "lines": 53,
+        "reached": 27,
+        "missed": "15-17, 40-42, 44-46, 48-64"
+      },
+      {
+        "file": "/Users/tranquangdang21/Projects/openproxy-rust-next/rust/kiro-external-idp/index.cjs",
+        "lines": 288,
+        "reached": 200,
+        "missed": "9-20, 24-35, 38-40, 42-46, 66, 72-79, 98-102, 109-113, 127, 146, 168, 170-172, 174-175, 189-192, 196, 220-223, 244-247, 261-264, 268, 288-298"
+      }
+    ]
+  },
+  "generated": 48,
+  "dropped": 0,
+  "inapplicable": 0
 }

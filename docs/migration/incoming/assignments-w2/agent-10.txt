@@ -1,0 +1,5 @@
+# Wave-2 Agent 10 — 3 units, ~3274 LOC
+
+open-sse/handlers/  (wave 1, loc 1786, readiness 0, status caution)
+open-sse/rtk/  (wave 1, loc 996, readiness 47, status caution)
+src/lib/auth/  (wave 2, loc 492, readiness 43, status caution)

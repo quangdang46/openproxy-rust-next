@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
   "unit": "open-sse/services/systemoneRouter.js",
   "language": "ts",
   "kind": "napi",
@@ -11,8 +11,18 @@
       "file": "open-sse/services/systemoneRouter.js",
       "line": 27,
       "params": [
-        { "name": "body", "ts_type": "unknown", "optional": false, "rest": false },
-        { "name": "maxChars", "ts_type": "unknown", "optional": true, "rest": false }
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "maxChars",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
       ],
       "returns": "unknown",
       "is_async": false,
@@ -25,7 +35,12 @@
       "file": "open-sse/services/systemoneRouter.js",
       "line": 86,
       "params": [
-        { "name": "models", "ts_type": "unknown", "optional": false, "rest": false }
+        {
+          "name": "models",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
       ],
       "returns": "unknown",
       "is_async": false,
@@ -38,7 +53,12 @@
       "file": "open-sse/services/systemoneRouter.js",
       "line": 103,
       "params": [
-        { "name": "json", "ts_type": "unknown", "optional": false, "rest": false }
+        {
+          "name": "json",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
       ],
       "returns": "unknown",
       "is_async": false,
@@ -51,75 +71,19 @@
       "file": "open-sse/services/systemoneRouter.js",
       "line": 144,
       "params": [
-        { "name": "models", "ts_type": "unknown", "optional": false, "rest": false },
-        { "name": "choiceResult", "ts_type": "unknown", "optional": false, "rest": false }
+        {
+          "name": "models",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "choiceResult",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
       ],
-      "returns": "unknown",
-      "is_async": false,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "getStickyComboModel",
-      "file": "open-sse/services/systemoneRouter.js",
-      "line": 170,
-      "params": [
-        { "name": "comboName", "ts_type": "unknown", "optional": false, "rest": false },
-        { "name": "sessionId", "ts_type": "unknown", "optional": false, "rest": false },
-        { "name": "models", "ts_type": "unknown", "optional": false, "rest": false }
-      ],
-      "returns": "unknown",
-      "is_async": false,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "setStickyComboModel",
-      "file": "open-sse/services/systemoneRouter.js",
-      "line": 200,
-      "params": [
-        { "name": "comboName", "ts_type": "unknown", "optional": false, "rest": false },
-        { "name": "sessionId", "ts_type": "unknown", "optional": false, "rest": false },
-        { "name": "model", "ts_type": "unknown", "optional": false, "rest": false }
-      ],
-      "returns": "unknown",
-      "is_async": false,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "clearStickyComboSession",
-      "file": "open-sse/services/systemoneRouter.js",
-      "line": 214,
-      "params": [
-        { "name": "comboName", "ts_type": "unknown", "optional": false, "rest": false },
-        { "name": "sessionId", "ts_type": "unknown", "optional": true, "rest": false }
-      ],
-      "returns": "unknown",
-      "is_async": false,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "pruneStickyComboSessions",
-      "file": "open-sse/services/systemoneRouter.js",
-      "line": 233,
-      "params": [],
-      "returns": "unknown",
-      "is_async": false,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "resetStickyComboStore",
-      "file": "open-sse/services/systemoneRouter.js",
-      "line": 257,
-      "params": [],
       "returns": "unknown",
       "is_async": false,
       "is_generator": false,
@@ -133,32 +97,32 @@
       "name": "getStickyComboModel",
       "file": "open-sse/services/systemoneRouter.js",
       "line": 170,
-      "reason": "reads + mutates the JS-side comboSessionModelStore Map with Date.now() TTL — stateful, stays JS"
+      "reason": "reads + mutates the JS-side comboSessionModelStore Map with Date.now() TTL \u2014 stateful, stays JS"
     },
     {
       "name": "setStickyComboModel",
       "file": "open-sse/services/systemoneRouter.js",
       "line": 200,
-      "reason": "writes the JS-side comboSessionModelStore Map with Date.now() — stateful, stays JS"
+      "reason": "writes the JS-side comboSessionModelStore Map with Date.now() \u2014 stateful, stays JS"
     },
     {
       "name": "clearStickyComboSession",
       "file": "open-sse/services/systemoneRouter.js",
       "line": 214,
-      "reason": "deletes from the JS-side comboSessionModelStore Map — stateful, stays JS"
+      "reason": "deletes from the JS-side comboSessionModelStore Map \u2014 stateful, stays JS"
     },
     {
       "name": "pruneStickyComboSessions",
       "file": "open-sse/services/systemoneRouter.js",
       "line": 233,
-      "reason": "mutates the JS-side comboSessionModelStore Map — stateful, stays JS"
+      "reason": "mutates the JS-side comboSessionModelStore Map \u2014 stateful, stays JS"
     },
     {
       "name": "resetStickyComboStore",
       "file": "open-sse/services/systemoneRouter.js",
       "line": 257,
-      "reason": "clears the JS-side comboSessionModelStore Map — stateful, stays JS"
+      "reason": "clears the JS-side comboSessionModelStore Map \u2014 stateful, stays JS"
     }
   ],
-  "notes": "4 pure sync exports ported; 5 sticky-store fns + 6 consts stay JS-side. buildChoiceCriteria emits {$utf16obj} marker when trimmed keys contain lone surrogates (serde_json cannot hold them as object keys); index.cjs revives real JS keys. Lone-surrogate object KEYS cannot cross the wire as inputs (serde_json rejects \\ud800 escapes) — documented limitation."
+  "notes": "4 pure sync exports ported; 5 sticky-store fns + 6 consts stay JS-side. buildChoiceCriteria emits {$utf16obj} marker when trimmed keys contain lone surrogates (serde_json cannot hold them as object keys); index.cjs revives real JS keys. Lone-surrogate object KEYS cannot cross the wire as inputs (serde_json rejects \\ud800 escapes) \u2014 documented limitation."
 }

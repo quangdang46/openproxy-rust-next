@@ -1,37 +1,37 @@
 {
- "schema": "rust-anything/bridge@1",
- "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
- "unit": "open-sse/executors/chatgpt-web/deltaV1.js",
- "language": "ts",
- "kind": "napi",
- "crate_name": "chatgptwebdelta-rs",
- "classes": [],
- "exports": [
-  {
-   "name": "parseChatGptWebEncodedItem",
-   "file": "open-sse/executors/chatgpt-web/deltaV1.js",
-   "line": 37,
-   "params": [
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "unit": "open-sse/executors/chatgpt-web/deltaV1.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "chatgptwebdelta-rs",
+  "classes": [],
+  "exports": [
     {
-     "name": "encodedItem",
-     "ts_type": "any",
-     "optional": false,
-     "rest": false
+      "name": "parseChatGptWebEncodedItem",
+      "file": "open-sse/executors/chatgpt-web/deltaV1.js",
+      "line": 37,
+      "params": [
+        {
+          "name": "encodedItem",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "object",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
     }
-   ],
-   "returns": "object",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  }
- ],
- "js_only": [
-  {
-   "name": "ChatGptWebDeltaV1Decoder",
-   "file": "open-sse/executors/chatgpt-web/deltaV1.js",
-   "line": 140,
-   "reason": "stateful class boundary \u2014 decoder state machine ported as decoderInit/decoderSnapshot/decoderIngest; verified via parity-manual.mjs + fuzz-parity.mjs (30k cases)"
-  }
- ]
+  ],
+  "js_only": [
+    {
+      "name": "ChatGptWebDeltaV1Decoder",
+      "file": "open-sse/executors/chatgpt-web/deltaV1.js",
+      "line": 140,
+      "reason": "stateful class boundary \u2014 decoder state machine ported as decoderInit/decoderSnapshot/decoderIngest; verified via parity-manual.mjs + fuzz-parity.mjs (30k cases)"
+    }
+  ]
 }

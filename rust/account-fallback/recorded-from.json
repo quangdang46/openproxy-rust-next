@@ -1,5 +1,33 @@
 {
   "unit": "open-sse/services/accountFallback.js",
-  "files": 1,
-  "fingerprint": "61e761f9f0eeea04"
+  "files": 3,
+  "fingerprint": "9b0a0e38808ad7e0",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 1863,
+  "cases_hash": "25cd78d5b83939fb",
+  "coverage": {
+    "lines": 236,
+    "reached": 226,
+    "files": [
+      {
+        "file": "open-sse/services/accountFallback.js",
+        "lines": 136,
+        "reached": 132,
+        "missed": "17-20"
+      },
+      {
+        "file": "/Users/tranquangdang21/Projects/openproxy-rust-next/rust/account-fallback/index.cjs",
+        "lines": 100,
+        "reached": 94,
+        "missed": "56-57, 85-87, 100"
+      }
+    ]
+  },
+  "generated": 1863,
+  "dropped": 0,
+  "inapplicable": 0
 }

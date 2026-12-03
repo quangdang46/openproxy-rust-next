@@ -1,0 +1,8 @@
+# Agent 02 — 6 units, ~1119 LOC
+
+open-sse/executors/muse-web/  (wave 0, loc 312, readiness 56)
+src/app/api/providers/client/  (wave 2, loc 111, readiness 70)
+src/app/api/oauth/cursor/import/  (wave 2, loc 75, readiness 87)
+src/app/api/oauth/zed/import/  (wave 2, loc 67, readiness 90)
+src/app/api/cli-tools/  (wave 2, loc 13, readiness 85)
+src/lib/tunnel/cloudflare/  (wave 3, loc 541, readiness 52)

@@ -1,0 +1,558 @@
+{"fn":"extractJsonPath","args":[null,null],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[{"a":"b"},{}],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[true,"x"],"ok":null,"post":true}
+{"fn":"extractJsonPath","args":[["a",1],["a",1]],"error":"path is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[[],{"a":{"b":"c"}}],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[{},{}],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[[],{"a":"b"}],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[0,{"a":"b"}],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[{},0],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[["a",1],"x"],"ok":null,"post":true}
+{"fn":"extractJsonPath","args":[true,{"a":{"b":"c"}}],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[{},true],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[{},["a",1]],"error":"path is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[[],{}],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":["x","x"],"ok":null,"post":true}
+{"fn":"extractJsonPath","args":[0,true],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[true,[]],"ok":null,"post":true}
+{"fn":"extractJsonPath","args":[["a",1],true],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":["x",["a",1]],"error":"path is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[{"a":{"b":"c"}},0],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[true,null],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[true,0],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[{"a":"b"},null],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[["a",1],null],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[0,["a",1]],"error":"path is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":["x",[]],"ok":null,"post":true}
+{"fn":"extractJsonPath","args":[null,{"a":"b"}],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":["x",{"a":{"b":"c"}}],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[0,null],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[{"a":{"b":"c"}},"x"],"ok":null,"post":true}
+{"fn":"extractJsonPath","args":[{"a":"b"},"x"],"ok":null,"post":true}
+{"fn":"extractJsonPath","args":[{},{"a":"b"}],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[0,"x"],"ok":null,"post":true}
+{"fn":"extractJsonPath","args":[["a",1],{"a":"b"}],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[0,0],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[null,{}],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":["x",{}],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[true,{"a":"b"}],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[{"a":{"b":"c"}},["a",1]],"error":"path is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[true,["a",1]],"error":"path is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":["x",{"a":"b"}],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[{"a":"b"},["a",1]],"ok":"b","post":true}
+{"fn":"extractJsonPath","args":[[],["a",1]],"error":"path is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[{"a":{"b":"c"}},[]],"ok":null,"post":true}
+{"fn":"extractJsonPath","args":[0,{"a":{"b":"c"}}],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[[],true],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[{"a":"b"},true],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[{"a":"b"},[]],"ok":null,"post":true}
+{"fn":"extractJsonPath","args":[null,"x"],"ok":null,"post":true}
+{"fn":"extractJsonPath","args":[["a",1],{}],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[{"a":"b"},0],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[["a",1],0],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[null,0],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[0,[]],"ok":null,"post":true}
+{"fn":"extractJsonPath","args":[{"a":"b"},{"a":"b"}],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[{},{"a":{"b":"c"}}],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[{},[]],"ok":null,"post":true}
+{"fn":"extractJsonPath","args":[["a",1],[]],"ok":null,"post":true}
+{"fn":"extractJsonPath","args":[{"a":{"b":"c"}},null],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":["x",true],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[["a",1],{"a":{"b":"c"}}],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[null,{"a":{"b":"c"}}],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[{"a":{"b":"c"}},{"a":"b"}],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[[],null],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":["x",null],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[0,{}],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[null,["a",1]],"error":"path is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[{"a":{"b":"c"}},true],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[null,true],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[[],"x"],"ok":null,"post":true}
+{"fn":"extractJsonPath","args":[{},"x"],"ok":null,"post":true}
+{"fn":"extractJsonPath","args":[[],0],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[true,true],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[null,[]],"ok":null,"post":true}
+{"fn":"extractJsonPath","args":[{},null],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[{"a":{"b":"c"}},{}],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[{"a":"b"},{"a":{"b":"c"}}],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[true,{}],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":["x",0],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[[],[]],"ok":null,"post":true}
+{"fn":"extractJsonPath","args":["X","x"],"ok":null,"post":true}
+{"fn":"extractJsonPath","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},null],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},null],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[[3,1,2],null],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[null,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[null,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"paths is not iterable","error_type":"TypeError","post":true}
+{"fn":"extractJsonPath","args":[null,[3,1,2]],"error":"path is not iterable","error_type":"TypeError","post":true}
+{"fn":"decryptCallback","args":["x","trailing."],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":"b"},"key_name-1"],"error":"Encrypted payload too short: 7 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[[],"﻿bom"],"error":"Encrypted payload too short: 2 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":"b"},"./x/**/*.json"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[null,":"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[["a",1],"trailing."],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[[],".leading"],"error":"Encrypted payload too short: 5 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":{"b":"c"}},"İstanbulab"],"error":"Encrypted payload too short: 7 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x","tab\tseparatedé"],"error":"Encrypted payload too short: 9 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[null,"abc"],"error":"Encrypted payload too short: 2 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[["a",1],"abc"],"error":"Encrypted payload too short: 2 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[true,"tab\tseparatedkey_name-1"],"error":"Encrypted payload too short: 16 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[["a",1],"ΣΊΣΥΦΟΣ"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":"b"},"İstanbul"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":"b"},"a..ba.b.c"],"error":"Encrypted payload too short: 3 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[null,"./x/**/*.json"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x","straßetab\tseparated"],"error":"Encrypted payload too short: 12 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":"b"},"ab"],"error":"Encrypted payload too short: 1 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[0,"HELLO"],"error":"Encrypted payload too short: 3 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["ß","straße"],"error":"Encrypted payload too short: 3 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[["a",1],"😀"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[true,"hello"],"error":"Encrypted payload too short: 3 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":{"b":"c"}},":日本語のテキスト"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[null,"😀"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":"b"},"😀"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x","a.b.c"],"error":"Encrypted payload too short: 2 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[true,"ns:key.path"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{},"hello"],"error":"Encrypted payload too short: 3 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[[],"ab"],"error":"Encrypted payload too short: 1 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[[],"HELLO"],"error":"Encrypted payload too short: 3 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[["a",1],"hello"],"error":"Encrypted payload too short: 3 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[null,"a..b.leading"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[0,"hellotab\tseparated"],"error":"Encrypted payload too short: 12 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[true,"tab\tseparated"],"error":"Encrypted payload too short: 9 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[0,"a..b"],"error":"Encrypted payload too short: 1 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{},"ΣΊΣΥΦΟΣ"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{},"tab\tseparated"],"error":"Encrypted payload too short: 9 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[["a",1],"key_name-1"],"error":"Encrypted payload too short: 7 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[true,"İstanbul"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":{"b":"c"}},".leading"],"error":"Encrypted payload too short: 5 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{},"tab\tseparatedhello world"],"error":"Encrypted payload too short: 16 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":"b"},"trailing."],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{},"trailing.{name} has {count} items"],"error":"Encrypted payload too short: 18 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x","﻿bom"],"error":"Encrypted payload too short: 2 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[[],"src/a/b.ts"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{},"abc.leading"],"error":"Encrypted payload too short: 7 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{},".leading"],"error":"Encrypted payload too short: 5 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[null,"trailing."],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[["a",1],"tab\tseparated"],"error":"Encrypted payload too short: 9 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[["a",1],"İstanbulabc"],"error":"Encrypted payload too short: 8 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x","x"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{},"a.b.c😀"],"error":"Encrypted payload too short: 2 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[null,"a😀b😀c"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{},"straßeemoji 👍🏽 mix"],"error":"Encrypted payload too short: 7 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[[],"./x/**/*.json"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x","a😀b😀c"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{},"日本語のテキストtab\tseparated"],"error":"Encrypted payload too short: 9 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[["a",1],"a{name} has {count} items"],"error":"Encrypted payload too short: 13 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{},"trailing."],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[null,"straße"],"error":"Encrypted payload too short: 3 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":{"b":"c"}},"ns:key.path"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[null,"ns:key.path"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":{"b":"c"}},"straße"],"error":"Encrypted payload too short: 3 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{},"a..bé"],"error":"Encrypted payload too short: 2 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[true,"ns:key.pathhello"],"error":"Encrypted payload too short: 10 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[true,"a.b.c"],"error":"Encrypted payload too short: 2 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[true,"a.b.cns:key.path"],"error":"Encrypted payload too short: 9 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["/X/**/*.JSON","./x/**/*.json"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[["a",1],":"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":"b"},"hello world"],"error":"Encrypted payload too short: 7 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[[],"line1\nline2"],"error":"Encrypted payload too short: 7 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[["a",1],"  padded  a😀b😀c"],"error":"Encrypted payload too short: 5 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":"b"},"a.b.c"],"error":"Encrypted payload too short: 2 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":{"b":"c"}},"  padded  :"],"error":"Encrypted payload too short: 4 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[true,"abc"],"error":"Encrypted payload too short: 2 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[0,"key_name-1"],"error":"Encrypted payload too short: 7 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[null,"a:b:c"],"error":"Encrypted payload too short: 2 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[null,"tab\tseparated"],"error":"Encrypted payload too short: 9 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":{"b":"c"}},"./x/**/*.json"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[["a",1],"a.b.c"],"error":"Encrypted payload too short: 2 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{},"{name} has {count} items"],"error":"Encrypted payload too short: 12 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":"b"},"abc"],"error":"Encrypted payload too short: 2 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[["a",1],"HELLO"],"error":"Encrypted payload too short: 3 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[true,"src/a/b.ts日本語のテキスト"],"error":"Encrypted payload too short: 7 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":"b"},"ünïcödé"],"error":"Encrypted payload too short: 2 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{},"src/a/b.ts"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":"b"},"ns:key.path"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[true,"emoji 👍🏽 mix"],"error":"Encrypted payload too short: 3 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[true,"  padded  "],"error":"Encrypted payload too short: 4 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[0,"straße"],"error":"Encrypted payload too short: 3 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[null,"Hello World"],"error":"Encrypted payload too short: 7 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{},"😀"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[null,"a..b"],"error":"Encrypted payload too short: 1 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[null,"ünïcödé"],"error":"Encrypted payload too short: 2 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[null,"hello"],"error":"Encrypted payload too short: 3 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[true,"hello world"],"error":"Encrypted payload too short: 7 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{},"  padded  "],"error":"Encrypted payload too short: 4 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":{"b":"c"}},"  padded  "],"error":"Encrypted payload too short: 4 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":"b"},"  padded  "],"error":"Encrypted payload too short: 4 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[0,"hello world"],"error":"Encrypted payload too short: 7 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x","emoji 👍🏽 mix"],"error":"Encrypted payload too short: 3 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[["a",1],"a😀b😀c"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[["a",1],"Hello Worldkey_name-1"],"error":"Encrypted payload too short: 15 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[true,"trailing."],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[[],""],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[null,".leading"],"error":"Encrypted payload too short: 5 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[[],"a"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{},"ns:key.path"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":"b"},"tab\tseparatedsrc/a/b.ts"],"error":"Encrypted payload too short: 15 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[["a",1],"line1\nline2"],"error":"Encrypted payload too short: 7 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":"b"},".leading"],"error":"Encrypted payload too short: 5 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[[],"ünïcödé"],"error":"Encrypted payload too short: 2 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[0,"ΣΊΣΥΦΟΣ.leading"],"error":"Encrypted payload too short: 5 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[0,"ΣΊΣΥΦΟΣ"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[0,"a😀b😀c"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[null,"a"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[["a",1],"ΣΊΣΥΦΟΣns:key.path"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[true,".leading"],"error":"Encrypted payload too short: 5 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":"b"},"Hello World"],"error":"Encrypted payload too short: 7 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{},"a.b.c"],"error":"Encrypted payload too short: 2 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[true,"a"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x","tab\tseparated"],"error":"Encrypted payload too short: 9 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x","  padded  "],"error":"Encrypted payload too short: 4 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{},"straßeİstanbul"],"error":"Encrypted payload too short: 9 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{},""],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[null,"hello world"],"error":"Encrypted payload too short: 7 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{},"line1\nline2"],"error":"Encrypted payload too short: 7 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{},"﻿bom"],"error":"Encrypted payload too short: 2 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":{"b":"c"}},"a😀b😀c"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[true,"日本語のテキスト"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{},"Hello Worldns:key.path"],"error":"Encrypted payload too short: 14 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[0,"Hello World"],"error":"Encrypted payload too short: 7 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":{"b":"c"}},"ns:key.pathemoji 👍🏽 mix"],"error":"Encrypted payload too short: 10 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":{"b":"c"}},"hello worldstraße"],"error":"Encrypted payload too short: 11 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[["a",1],"é./x/**/*.json"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[0,"ns:key.path"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[0,"a..b./x/**/*.json"],"error":"Encrypted payload too short: 7 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x","ns:key.path"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[":",":"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[["a",1],"  padded  "],"error":"Encrypted payload too short: 4 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[null,"日本語のテキストab"],"error":"Encrypted payload too short: 2 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":"b"},"a:b:c"],"error":"Encrypted payload too short: 2 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":"b"},"a😀b😀c"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":{"b":"c"}},"ünïcödé"],"error":"Encrypted payload too short: 2 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[[],"trailing."],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":{"b":"c"}},"src/a/b.ts"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[true,"a😀b😀c"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[true,":"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":{"b":"c"}},"abc"],"error":"Encrypted payload too short: 2 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[0,"ünïcödé"],"error":"Encrypted payload too short: 2 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[[],"emoji 👍🏽 mix"],"error":"Encrypted payload too short: 3 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[[],"a..b"],"error":"Encrypted payload too short: 1 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":"b"},"tab\tseparated"],"error":"Encrypted payload too short: 9 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[true,"ab"],"error":"Encrypted payload too short: 1 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{},"Hello World😀"],"error":"Encrypted payload too short: 7 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[0,"helloé"],"error":"Encrypted payload too short: 4 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{},"./x/**/*.json"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x","a..b"],"error":"Encrypted payload too short: 1 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[0,"{name} has {count} items"],"error":"Encrypted payload too short: 12 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{},"ünïcödé"],"error":"Encrypted payload too short: 2 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[[],"  padded  "],"error":"Encrypted payload too short: 4 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[null,"{name} has {count} items"],"error":"Encrypted payload too short: 12 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[true,"é"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[true,"ΣΊΣΥΦΟΣ"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x",":é"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[["a",1],"ns:key.path"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[[],":  padded  "],"error":"Encrypted payload too short: 4 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":"b"},""],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["Ί","ΣΊΣΥΦΟΣ"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":{"b":"c"}},"emoji 👍🏽 mix"],"error":"Encrypted payload too short: 3 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":{"b":"c"}},""],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[true,"Hello Worldemoji 👍🏽 mix"],"error":"Encrypted payload too short: 11 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":{"b":"c"}},"ns:key.pathünïcödé"],"error":"Encrypted payload too short: 9 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[null,"emoji 👍🏽 mix日本語のテキスト"],"error":"Encrypted payload too short: 3 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[null,".leadingab"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":{"b":"c"}},"emoji 👍🏽 mixtrailing."],"error":"Encrypted payload too short: 3 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[true,"ns:key.path😀"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[null,"İstanbul"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":{"b":"c"}},"ab"],"error":"Encrypted payload too short: 1 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[null,"﻿bom"],"error":"Encrypted payload too short: 2 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[["a",1],"ab"],"error":"Encrypted payload too short: 1 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[true,"HELLO"],"error":"Encrypted payload too short: 3 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[true,"straßetrailing."],"error":"Encrypted payload too short: 9 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":{"b":"c"}},"ΣΊΣΥΦΟΣkey_name-1"],"error":"Encrypted payload too short: 7 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[[],"a.b.c"],"error":"Encrypted payload too short: 2 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[["a",1],"Hello World"],"error":"Encrypted payload too short: 7 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[true,"Hello World"],"error":"Encrypted payload too short: 7 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[[],"hello world"],"error":"Encrypted payload too short: 7 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[["a",1],"abΣΊΣΥΦΟΣ"],"error":"Encrypted payload too short: 1 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":{"b":"c"}},"Hello World"],"error":"Encrypted payload too short: 7 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[true,"a..b"],"error":"Encrypted payload too short: 1 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x","aa"],"error":"Encrypted payload too short: 1 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":"b"},":a:b:c"],"error":"Encrypted payload too short: 2 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x","a"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{},"a..b"],"error":"Encrypted payload too short: 1 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":{"b":"c"}},"日本語のテキストa😀b😀c"],"error":"Encrypted payload too short: 1 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[{"a":{"b":"c"}},"HELLO"],"error":"Encrypted payload too short: 3 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[0,"src/a/b.ts"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[[],"key_name-1ab"],"error":"Encrypted payload too short: 9 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":[null,"日本語のテキスト.leading"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x","héllo wörld"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x","👍🏽 thumbs"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x","日本語"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x",""],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x","é"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x","İstanbul"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x","straße"],"error":"Encrypted payload too short: 3 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x","ılık ırmak"],"error":"Encrypted payload too short: 6 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x","👨‍👩‍👧 family"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x","a b"],"error":"Encrypted payload too short: 1 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x","ΣΊΣΥΦΟΣ"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x","a😀b"],"error":"Encrypted payload too short: 0 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x","a²b x½ y①"],"error":"Encrypted payload too short: 3 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x","aⅠb Ⅻ"],"error":"Encrypted payload too short: 2 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x","a𐐀b 𝐀bc"],"error":"Encrypted payload too short: 3 bytes","error_type":"Error","post":true}
+{"fn":"decryptCallback","args":["x","कि ٣٤"],"error":"Encrypted payload too short: 1 bytes","error_type":"Error","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","ékey_name-1","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["﻿bom","hello world","o"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%EF%BB%BFbom&redirect_uri=hello+world&kn=mimocode&key_name=o","post":true}
+{"fn":"buildAuthorizeUrl","args":["ns:","a😀b😀c","ns:key.path"],"ok":"https://platform.xiaomimimo.com/authorize?pk=ns%3A&redirect_uri=a%F0%9F%98%80b%F0%9F%98%80c&kn=mimocode&key_name=ns%3Akey.path","post":true}
+{"fn":"buildAuthorizeUrl","args":["İstanbul","日本語のテキスト","line1\nline2a"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%C4%B0stanbul&redirect_uri=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&kn=mimocode&key_name=line1%0Aline2a","post":true}
+{"fn":"buildAuthorizeUrl","args":["aline1\nline2","c","a:b:c"],"ok":"https://platform.xiaomimimo.com/authorize?pk=aline1%0Aline2&redirect_uri=c&kn=mimocode&key_name=a%3Ab%3Ac","post":true}
+{"fn":"buildAuthorizeUrl","args":["ab","ΣΊΣΥΦΟΣ","tab\tseparateda"],"ok":"https://platform.xiaomimimo.com/authorize?pk=ab&redirect_uri=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3&kn=mimocode&key_name=tab%09separateda","post":true}
+{"fn":"buildAuthorizeUrl","args":["line1\nline2","日本語のテキスト","l"],"ok":"https://platform.xiaomimimo.com/authorize?pk=line1%0Aline2&redirect_uri=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&kn=mimocode&key_name=l","post":true}
+{"fn":"buildAuthorizeUrl","args":["a..b","İstanbul","b"],"ok":"https://platform.xiaomimimo.com/authorize?pk=a..b&redirect_uri=%C4%B0stanbul&kn=mimocode&key_name=b","post":true}
+{"fn":"buildAuthorizeUrl","args":["a","é","a"],"ok":"https://platform.xiaomimimo.com/authorize?pk=a&redirect_uri=e%CC%81&kn=mimocode&key_name=a","post":true}
+{"fn":"buildAuthorizeUrl","args":["﻿bom","trailing.ns:key.path","hello"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%EF%BB%BFbom&redirect_uri=trailing.ns%3Akey.path&kn=mimocode&key_name=hello","post":true}
+{"fn":"buildAuthorizeUrl","args":["","é","a:b:c"],"ok":"https://platform.xiaomimimo.com/authorize?pk=&redirect_uri=e%CC%81&kn=mimocode&key_name=a%3Ab%3Ac","post":true}
+{"fn":"buildAuthorizeUrl","args":["emoji 👍🏽 mixΣΊΣΥΦΟΣ","emo"],"ok":"https://platform.xiaomimimo.com/authorize?pk=emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3&redirect_uri=emo&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["hello world.leading","a😀b😀c","Hello World"],"ok":"https://platform.xiaomimimo.com/authorize?pk=hello+world.leading&redirect_uri=a%F0%9F%98%80b%F0%9F%98%80c&kn=mimocode&key_name=Hello+World","post":true}
+{"fn":"buildAuthorizeUrl","args":["HELLO","  padded  "],"ok":"https://platform.xiaomimimo.com/authorize?pk=HELLO&redirect_uri=++padded++&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["ΣΊΣΥΦΟΣ{name} has {count} items",":.leading","./x/**/*.jsonns:key.path"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3%7Bname%7D+has+%7Bcount%7D+items&redirect_uri=%3A.leading&kn=mimocode&key_name=.%2Fx%2F**%2F*.jsonns%3Akey.path","post":true}
+{"fn":"buildAuthorizeUrl","args":["a","a","abc"],"ok":"https://platform.xiaomimimo.com/authorize?pk=a&redirect_uri=a&kn=mimocode&key_name=abc","post":true}
+{"fn":"buildAuthorizeUrl","args":["ünïcödé  padded  ","日本語のテキストa😀b😀c"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%C3%BCn%C3%AFc%C3%B6d%C3%A9++padded++&redirect_uri=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88a%F0%9F%98%80b%F0%9F%98%80c&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["HELLO","hello world﻿bom","abc"],"ok":"https://platform.xiaomimimo.com/authorize?pk=HELLO&redirect_uri=hello+world%EF%BB%BFbom&kn=mimocode&key_name=abc","post":true}
+{"fn":"buildAuthorizeUrl","args":["ab",".leading",{"$undefined":true}],"ok":"https://platform.xiaomimimo.com/authorize?pk=ab&redirect_uri=.leading&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["😀line1\nline2","a.b.c",""],"ok":"https://platform.xiaomimimo.com/authorize?pk=%F0%9F%98%80line1%0Aline2&redirect_uri=a.b.c&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["/x/**/*.","./x/**/*.jsona"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%2Fx%2F**%2F*.&redirect_uri=.%2Fx%2F**%2F*.jsona&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["İstanbul",":","ns:key.path"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%C4%B0stanbul&redirect_uri=%3A&kn=mimocode&key_name=ns%3Akey.path","post":true}
+{"fn":"buildAuthorizeUrl","args":["ünïcödé","ÏCÖ",{"$undefined":true}],"ok":"https://platform.xiaomimimo.com/authorize?pk=%C3%BCn%C3%AFc%C3%B6d%C3%A9&redirect_uri=%C3%8FC%C3%96&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["a.b.c","line1\nline2",{"$undefined":true}],"ok":"https://platform.xiaomimimo.com/authorize?pk=a.b.c&redirect_uri=line1%0Aline2&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["é","./x/**/*.json.leading","straße"],"ok":"https://platform.xiaomimimo.com/authorize?pk=e%CC%81&redirect_uri=.%2Fx%2F**%2F*.json.leading&kn=mimocode&key_name=stra%C3%9Fe","post":true}
+{"fn":"buildAuthorizeUrl","args":["a:b:c","son","./x/**/*.json"],"ok":"https://platform.xiaomimimo.com/authorize?pk=a%3Ab%3Ac&redirect_uri=son&kn=mimocode&key_name=.%2Fx%2F**%2F*.json","post":true}
+{"fn":"buildAuthorizeUrl","args":[":","HELLO","😀"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%3A&redirect_uri=HELLO&kn=mimocode&key_name=%F0%9F%98%80","post":true}
+{"fn":"buildAuthorizeUrl","args":["key_name-1","{name} has {count} itemsa.b.c","﻿bom"],"ok":"https://platform.xiaomimimo.com/authorize?pk=key_name-1&redirect_uri=%7Bname%7D+has+%7Bcount%7D+itemsa.b.c&kn=mimocode&key_name=%EF%BB%BFbom","post":true}
+{"fn":"buildAuthorizeUrl","args":["abc","bc"],"ok":"https://platform.xiaomimimo.com/authorize?pk=abc&redirect_uri=bc&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["trailing.",":",""],"ok":"https://platform.xiaomimimo.com/authorize?pk=trailing.&redirect_uri=%3A&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["😀","ünïcödé","HELLO{name} has {count} items"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%F0%9F%98%80&redirect_uri=%C3%BCn%C3%AFc%C3%B6d%C3%A9&kn=mimocode&key_name=HELLO%7Bname%7D+has+%7Bcount%7D+items","post":true}
+{"fn":"buildAuthorizeUrl","args":[":","  padded  ",{"$undefined":true}],"ok":"https://platform.xiaomimimo.com/authorize?pk=%3A&redirect_uri=++padded++&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["a.b.c","ab","Hello World😀"],"ok":"https://platform.xiaomimimo.com/authorize?pk=a.b.c&redirect_uri=ab&kn=mimocode&key_name=Hello+World%F0%9F%98%80","post":true}
+{"fn":"buildAuthorizeUrl","args":["./x/**/*.json","a.b.c","ab"],"ok":"https://platform.xiaomimimo.com/authorize?pk=.%2Fx%2F**%2F*.json&redirect_uri=a.b.c&kn=mimocode&key_name=ab","post":true}
+{"fn":"buildAuthorizeUrl","args":["HELLO","a",{"$undefined":true}],"ok":"https://platform.xiaomimimo.com/authorize?pk=HELLO&redirect_uri=a&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["hello world","İstanbul",{"$undefined":true}],"ok":"https://platform.xiaomimimo.com/authorize?pk=hello+world&redirect_uri=%C4%B0stanbul&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["ab","ab",{"$undefined":true}],"ok":"https://platform.xiaomimimo.com/authorize?pk=ab&redirect_uri=ab&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["ünïcödé","ΣΊΣΥΦΟΣ","ΟΣ"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%C3%BCn%C3%AFc%C3%B6d%C3%A9&redirect_uri=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3&kn=mimocode&key_name=%CE%9F%CE%A3","post":true}
+{"fn":"buildAuthorizeUrl","args":["src/a/b.ts","a😀b😀c","straße"],"ok":"https://platform.xiaomimimo.com/authorize?pk=src%2Fa%2Fb.ts&redirect_uri=a%F0%9F%98%80b%F0%9F%98%80c&kn=mimocode&key_name=stra%C3%9Fe","post":true}
+{"fn":"buildAuthorizeUrl","args":["﻿bom","ünïcödé","日本語のテキスト"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%EF%BB%BFbom&redirect_uri=%C3%BCn%C3%AFc%C3%B6d%C3%A9&kn=mimocode&key_name=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88","post":true}
+{"fn":"buildAuthorizeUrl","args":["a..b","  padded  ","ünïcödéHELLO"],"ok":"https://platform.xiaomimimo.com/authorize?pk=a..b&redirect_uri=++padded++&kn=mimocode&key_name=%C3%BCn%C3%AFc%C3%B6d%C3%A9HELLO","post":true}
+{"fn":"buildAuthorizeUrl","args":["ΣΊΣΥΦΟΣ","a:b:c",":B:C"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3&redirect_uri=a%3Ab%3Ac&kn=mimocode&key_name=%3AB%3AC","post":true}
+{"fn":"buildAuthorizeUrl","args":["line1\nline2","ünïcödé","日本語のテキスト"],"ok":"https://platform.xiaomimimo.com/authorize?pk=line1%0Aline2&redirect_uri=%C3%BCn%C3%AFc%C3%B6d%C3%A9&kn=mimocode&key_name=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88","post":true}
+{"fn":"buildAuthorizeUrl","args":["ns:key.path","İstanbul"],"ok":"https://platform.xiaomimimo.com/authorize?pk=ns%3Akey.path&redirect_uri=%C4%B0stanbul&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":[":ünïcödé",":","ÏCÖD"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%3A%C3%BCn%C3%AFc%C3%B6d%C3%A9&redirect_uri=%3A&kn=mimocode&key_name=%C3%8FC%C3%96D","post":true}
+{"fn":"buildAuthorizeUrl","args":["日本語のテキスト","ünïcödé","a"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&redirect_uri=%C3%BCn%C3%AFc%C3%B6d%C3%A9&kn=mimocode&key_name=a","post":true}
+{"fn":"buildAuthorizeUrl","args":["trailing.a..b","emoji 👍🏽 mix","é"],"ok":"https://platform.xiaomimimo.com/authorize?pk=trailing.a..b&redirect_uri=emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix&kn=mimocode&key_name=e%CC%81","post":true}
+{"fn":"buildAuthorizeUrl","args":["ab","a.b.c","AB"],"ok":"https://platform.xiaomimimo.com/authorize?pk=ab&redirect_uri=a.b.c&kn=mimocode&key_name=AB","post":true}
+{"fn":"buildAuthorizeUrl","args":["hello","trailing.","hello"],"ok":"https://platform.xiaomimimo.com/authorize?pk=hello&redirect_uri=trailing.&kn=mimocode&key_name=hello","post":true}
+{"fn":"buildAuthorizeUrl","args":[":",":",{"$undefined":true}],"ok":"https://platform.xiaomimimo.com/authorize?pk=%3A&redirect_uri=%3A&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["İstanbul","ünïcöd","ünïcödé"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%C4%B0stanbul&redirect_uri=%C3%BCn%C3%AFc%C3%B6d&kn=mimocode&key_name=%C3%BCn%C3%AFc%C3%B6d%C3%A9","post":true}
+{"fn":"buildAuthorizeUrl","args":["本語のテキ","日本語のテキスト"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD&redirect_uri=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["a..b","hello world","ünïcödé"],"ok":"https://platform.xiaomimimo.com/authorize?pk=a..b&redirect_uri=hello+world&kn=mimocode&key_name=%C3%BCn%C3%AFc%C3%B6d%C3%A9","post":true}
+{"fn":"buildAuthorizeUrl","args":["😀","ab"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%F0%9F%98%80&redirect_uri=ab&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":[".leading","key_name-1","ey_n"],"ok":"https://platform.xiaomimimo.com/authorize?pk=.leading&redirect_uri=key_name-1&kn=mimocode&key_name=ey_n","post":true}
+{"fn":"buildAuthorizeUrl","args":["  padded  "," ","{name} has {count} items"],"ok":"https://platform.xiaomimimo.com/authorize?pk=++padded++&redirect_uri=+&kn=mimocode&key_name=%7Bname%7D+has+%7Bcount%7D+items","post":true}
+{"fn":"buildAuthorizeUrl","args":["ΣΊΣΥΦΟΣ","ünïcödé","trailing."],"ok":"https://platform.xiaomimimo.com/authorize?pk=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3&redirect_uri=%C3%BCn%C3%AFc%C3%B6d%C3%A9&kn=mimocode&key_name=trailing.","post":true}
+{"fn":"buildAuthorizeUrl","args":["trailing.","ab","a"],"ok":"https://platform.xiaomimimo.com/authorize?pk=trailing.&redirect_uri=ab&kn=mimocode&key_name=a","post":true}
+{"fn":"buildAuthorizeUrl","args":["trailing.","trailing.","tab\tseparated"],"ok":"https://platform.xiaomimimo.com/authorize?pk=trailing.&redirect_uri=trailing.&kn=mimocode&key_name=tab%09separated","post":true}
+{"fn":"buildAuthorizeUrl","args":["İstanbul","ns:key.path"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%C4%B0stanbul&redirect_uri=ns%3Akey.path&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["ΣΊΣΥΦΟΣstraße","trailing.","ΣΊΣΥΦΟΣ"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3stra%C3%9Fe&redirect_uri=trailing.&kn=mimocode&key_name=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","a:b:c","a"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=a%3Ab%3Ac&kn=mimocode&key_name=a","post":true}
+{"fn":"buildAuthorizeUrl","args":["hello","a😀b😀c","LO"],"ok":"https://platform.xiaomimimo.com/authorize?pk=hello&redirect_uri=a%F0%9F%98%80b%F0%9F%98%80c&kn=mimocode&key_name=LO","post":true}
+{"fn":"buildAuthorizeUrl","args":["﻿bom","b","src/a/b.ts"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%EF%BB%BFbom&redirect_uri=b&kn=mimocode&key_name=src%2Fa%2Fb.ts","post":true}
+{"fn":"buildAuthorizeUrl","args":["","straße",{"$undefined":true}],"ok":"https://platform.xiaomimimo.com/authorize?pk=&redirect_uri=stra%C3%9Fe&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["so","./x/**/*.json","hellohello"],"ok":"https://platform.xiaomimimo.com/authorize?pk=so&redirect_uri=.%2Fx%2F**%2F*.json&kn=mimocode&key_name=hellohello","post":true}
+{"fn":"buildAuthorizeUrl","args":[":","hello world"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%3A&redirect_uri=hello+world&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello","Hello World","key_name-1"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello&redirect_uri=Hello+World&kn=mimocode&key_name=key_name-1","post":true}
+{"fn":"buildAuthorizeUrl","args":["a..b","src/a/b.ts"],"ok":"https://platform.xiaomimimo.com/authorize?pk=a..b&redirect_uri=src%2Fa%2Fb.ts&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["tab\tseparated","ns:key.path","./x/**/*.json"],"ok":"https://platform.xiaomimimo.com/authorize?pk=tab%09separated&redirect_uri=ns%3Akey.path&kn=mimocode&key_name=.%2Fx%2F**%2F*.json","post":true}
+{"fn":"buildAuthorizeUrl","args":["line1\nline2a","om","﻿bom"],"ok":"https://platform.xiaomimimo.com/authorize?pk=line1%0Aline2a&redirect_uri=om&kn=mimocode&key_name=%EF%BB%BFbom","post":true}
+{"fn":"buildAuthorizeUrl","args":["ünïcödé","Ï",{"$undefined":true}],"ok":"https://platform.xiaomimimo.com/authorize?pk=%C3%BCn%C3%AFc%C3%B6d%C3%A9&redirect_uri=%C3%8F&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["a😀b😀c","a😀b😀c😀","emoji 👍🏽 mix"],"ok":"https://platform.xiaomimimo.com/authorize?pk=a%F0%9F%98%80b%F0%9F%98%80c&redirect_uri=a%F0%9F%98%80b%F0%9F%98%80c%F0%9F%98%80&kn=mimocode&key_name=emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix","post":true}
+{"fn":"buildAuthorizeUrl","args":["trailing.","﻿bom","a😀b😀c"],"ok":"https://platform.xiaomimimo.com/authorize?pk=trailing.&redirect_uri=%EF%BB%BFbom&kn=mimocode&key_name=a%F0%9F%98%80b%F0%9F%98%80c","post":true}
+{"fn":"buildAuthorizeUrl","args":[".leading","ab",{"$undefined":true}],"ok":"https://platform.xiaomimimo.com/authorize?pk=.leading&redirect_uri=ab&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["a:b:c","abc"],"ok":"https://platform.xiaomimimo.com/authorize?pk=a%3Ab%3Ac&redirect_uri=abc&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["  padded  ","hello worlda.b.c","Hello World"],"ok":"https://platform.xiaomimimo.com/authorize?pk=++padded++&redirect_uri=hello+worlda.b.c&kn=mimocode&key_name=Hello+World","post":true}
+{"fn":"buildAuthorizeUrl","args":[" padd","  padded  ",":"],"ok":"https://platform.xiaomimimo.com/authorize?pk=+padd&redirect_uri=++padded++&kn=mimocode&key_name=%3A","post":true}
+{"fn":"buildAuthorizeUrl","args":["aba😀b😀c","abcab","ünïcödé"],"ok":"https://platform.xiaomimimo.com/authorize?pk=aba%F0%9F%98%80b%F0%9F%98%80c&redirect_uri=abcab&kn=mimocode&key_name=%C3%BCn%C3%AFc%C3%B6d%C3%A9","post":true}
+{"fn":"buildAuthorizeUrl","args":["atab\tseparated","éa:b:c","HELLO"],"ok":"https://platform.xiaomimimo.com/authorize?pk=atab%09separated&redirect_uri=e%CC%81a%3Ab%3Ac&kn=mimocode&key_name=HELLO","post":true}
+{"fn":"buildAuthorizeUrl","args":["ELLO","abc","HELLO"],"ok":"https://platform.xiaomimimo.com/authorize?pk=ELLO&redirect_uri=abc&kn=mimocode&key_name=HELLO","post":true}
+{"fn":"buildAuthorizeUrl","args":["line1\nline2ünïcödé","ünïcödé","a"],"ok":"https://platform.xiaomimimo.com/authorize?pk=line1%0Aline2%C3%BCn%C3%AFc%C3%B6d%C3%A9&redirect_uri=%C3%BCn%C3%AFc%C3%B6d%C3%A9&kn=mimocode&key_name=a","post":true}
+{"fn":"buildAuthorizeUrl","args":["😀","😀","Hello World"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%F0%9F%98%80&redirect_uri=%F0%9F%98%80&kn=mimocode&key_name=Hello+World","post":true}
+{"fn":"buildAuthorizeUrl","args":["a","key_name-1"],"ok":"https://platform.xiaomimimo.com/authorize?pk=a&redirect_uri=key_name-1&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["ΣΊΣΥΦΟΣ","lo ","Hello World"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3&redirect_uri=lo+&kn=mimocode&key_name=Hello+World","post":true}
+{"fn":"buildAuthorizeUrl","args":["line1\nline2a.b.c","  padded  ","HELLO"],"ok":"https://platform.xiaomimimo.com/authorize?pk=line1%0Aline2a.b.c&redirect_uri=++padded++&kn=mimocode&key_name=HELLO","post":true}
+{"fn":"buildAuthorizeUrl","args":["﻿bom","Hello World"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%EF%BB%BFbom&redirect_uri=Hello+World&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["./x/**/*.json","hello","ΣΊΣΥΦΟΣ"],"ok":"https://platform.xiaomimimo.com/authorize?pk=.%2Fx%2F**%2F*.json&redirect_uri=hello&kn=mimocode&key_name=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3","post":true}
+{"fn":"buildAuthorizeUrl","args":["a..b","İstanbula😀b😀c","日本語のテキスト"],"ok":"https://platform.xiaomimimo.com/authorize?pk=a..b&redirect_uri=%C4%B0stanbula%F0%9F%98%80b%F0%9F%98%80c&kn=mimocode&key_name=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88","post":true}
+{"fn":"buildAuthorizeUrl","args":[":","ab",":"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%3A&redirect_uri=ab&kn=mimocode&key_name=%3A","post":true}
+{"fn":"buildAuthorizeUrl","args":["trailing.","  padded  ",".leading"],"ok":"https://platform.xiaomimimo.com/authorize?pk=trailing.&redirect_uri=++padded++&kn=mimocode&key_name=.leading","post":true}
+{"fn":"buildAuthorizeUrl","args":["m","emoji 👍🏽 mix",{"$undefined":true}],"ok":"https://platform.xiaomimimo.com/authorize?pk=m&redirect_uri=emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["ünïcödé","./x/**/*.json","ΣΊΣΥΦΟΣ😀"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%C3%BCn%C3%AFc%C3%B6d%C3%A9&redirect_uri=.%2Fx%2F**%2F*.json&kn=mimocode&key_name=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3%F0%9F%98%80","post":true}
+{"fn":"buildAuthorizeUrl","args":["a..b","İstanbulemoji 👍🏽 mix","HELLO"],"ok":"https://platform.xiaomimimo.com/authorize?pk=a..b&redirect_uri=%C4%B0stanbulemoji+%F0%9F%91%8D%F0%9F%8F%BD+mix&kn=mimocode&key_name=HELLO","post":true}
+{"fn":"buildAuthorizeUrl","args":["a:b:c","abc","hello"],"ok":"https://platform.xiaomimimo.com/authorize?pk=a%3Ab%3Ac&redirect_uri=abc&kn=mimocode&key_name=hello","post":true}
+{"fn":"buildAuthorizeUrl","args":["İstanbul","日本語のテキスト",{"$undefined":true}],"ok":"https://platform.xiaomimimo.com/authorize?pk=%C4%B0stanbul&redirect_uri=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["a.b.c",".b.",".leadingabc"],"ok":"https://platform.xiaomimimo.com/authorize?pk=a.b.c&redirect_uri=.b.&kn=mimocode&key_name=.leadingabc","post":true}
+{"fn":"buildAuthorizeUrl","args":["emoji 👍🏽 mix","./x/**/*.json{name} has {count} items","a..b"],"ok":"https://platform.xiaomimimo.com/authorize?pk=emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix&redirect_uri=.%2Fx%2F**%2F*.json%7Bname%7D+has+%7Bcount%7D+items&kn=mimocode&key_name=a..b","post":true}
+{"fn":"buildAuthorizeUrl","args":["😀","ünïcödé","tab\tseparated"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%F0%9F%98%80&redirect_uri=%C3%BCn%C3%AFc%C3%B6d%C3%A9&kn=mimocode&key_name=tab%09separated","post":true}
+{"fn":"buildAuthorizeUrl","args":["tab\tseparated./x/**/*.json","helloHELLO","./x/**/*.json"],"ok":"https://platform.xiaomimimo.com/authorize?pk=tab%09separated.%2Fx%2F**%2F*.json&redirect_uri=helloHELLO&kn=mimocode&key_name=.%2Fx%2F**%2F*.json","post":true}
+{"fn":"buildAuthorizeUrl","args":["hello world","{name} has {count} items","straße"],"ok":"https://platform.xiaomimimo.com/authorize?pk=hello+world&redirect_uri=%7Bname%7D+has+%7Bcount%7D+items&kn=mimocode&key_name=stra%C3%9Fe","post":true}
+{"fn":"buildAuthorizeUrl","args":["a.b.c","a.b.c"],"ok":"https://platform.xiaomimimo.com/authorize?pk=a.b.c&redirect_uri=a.b.c&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["./x/**/*.jsontab\tseparated","  padded  ",{"$undefined":true}],"ok":"https://platform.xiaomimimo.com/authorize?pk=.%2Fx%2F**%2F*.jsontab%09separated&redirect_uri=++padded++&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["İstanbul","straße"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%C4%B0stanbul&redirect_uri=stra%C3%9Fe&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["./x/**/*.json","  padded  ","﻿bom"],"ok":"https://platform.xiaomimimo.com/authorize?pk=.%2Fx%2F**%2F*.json&redirect_uri=++padded++&kn=mimocode&key_name=%EF%BB%BFbom","post":true}
+{"fn":"buildAuthorizeUrl","args":["hello","a..b"],"ok":"https://platform.xiaomimimo.com/authorize?pk=hello&redirect_uri=a..b&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["key_name-1","a😀b😀c","😀"],"ok":"https://platform.xiaomimimo.com/authorize?pk=key_name-1&redirect_uri=a%F0%9F%98%80b%F0%9F%98%80c&kn=mimocode&key_name=%F0%9F%98%80","post":true}
+{"fn":"buildAuthorizeUrl","args":[".leading","  padded  hello",{"$undefined":true}],"ok":"https://platform.xiaomimimo.com/authorize?pk=.leading&redirect_uri=++padded++hello&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":[".leading","ΣΊΣΥΦΟΣ.leading","﻿bomtrailing."],"ok":"https://platform.xiaomimimo.com/authorize?pk=.leading&redirect_uri=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3.leading&kn=mimocode&key_name=%EF%BB%BFbomtrailing.","post":true}
+{"fn":"buildAuthorizeUrl","args":["./x/**/*.json","/x/**/*.jso"],"ok":"https://platform.xiaomimimo.com/authorize?pk=.%2Fx%2F**%2F*.json&redirect_uri=%2Fx%2F**%2F*.jso&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["key_name-1",".leading","  padded  "],"ok":"https://platform.xiaomimimo.com/authorize?pk=key_name-1&redirect_uri=.leading&kn=mimocode&key_name=++padded++","post":true}
+{"fn":"buildAuthorizeUrl","args":["hello world","key_name-1","trailing."],"ok":"https://platform.xiaomimimo.com/authorize?pk=hello+world&redirect_uri=key_name-1&kn=mimocode&key_name=trailing.","post":true}
+{"fn":"buildAuthorizeUrl","args":["emoji 👍🏽 mix","src/a/b.tsHello World","ünïcödé"],"ok":"https://platform.xiaomimimo.com/authorize?pk=emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix&redirect_uri=src%2Fa%2Fb.tsHello+World&kn=mimocode&key_name=%C3%BCn%C3%AFc%C3%B6d%C3%A9","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","tab\tseparated","ΣΊΣΥΦΟΣ"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=tab%09separated&kn=mimocode&key_name=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3","post":true}
+{"fn":"buildAuthorizeUrl","args":["PARA","tab\tseparated"],"ok":"https://platform.xiaomimimo.com/authorize?pk=PARA&redirect_uri=tab%09separated&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["emoji 👍🏽 mix","{name} has {count} items","{name} has {count} items"],"ok":"https://platform.xiaomimimo.com/authorize?pk=emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix&redirect_uri=%7Bname%7D+has+%7Bcount%7D+items&kn=mimocode&key_name=%7Bname%7D+has+%7Bcount%7D+items","post":true}
+{"fn":"buildAuthorizeUrl","args":["","{name} has {count} items./x/**/*.json","{name} has {count} items"],"ok":"https://platform.xiaomimimo.com/authorize?pk=&redirect_uri=%7Bname%7D+has+%7Bcount%7D+items.%2Fx%2F**%2F*.json&kn=mimocode&key_name=%7Bname%7D+has+%7Bcount%7D+items","post":true}
+{"fn":"buildAuthorizeUrl","args":["a..b","src/a/b.ts","hello world"],"ok":"https://platform.xiaomimimo.com/authorize?pk=a..b&redirect_uri=src%2Fa%2Fb.ts&kn=mimocode&key_name=hello+world","post":true}
+{"fn":"buildAuthorizeUrl","args":["é","a:b:c","﻿bom"],"ok":"https://platform.xiaomimimo.com/authorize?pk=e%CC%81&redirect_uri=a%3Ab%3Ac&kn=mimocode&key_name=%EF%BB%BFbom","post":true}
+{"fn":"buildAuthorizeUrl","args":["a😀b😀c","./x/**/*.jsonline1\nline2","日本語のテキスト"],"ok":"https://platform.xiaomimimo.com/authorize?pk=a%F0%9F%98%80b%F0%9F%98%80c&redirect_uri=.%2Fx%2F**%2F*.jsonline1%0Aline2&kn=mimocode&key_name=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","﻿bom","straße"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=%EF%BB%BFbom&kn=mimocode&key_name=stra%C3%9Fe","post":true}
+{"fn":"buildAuthorizeUrl","args":["straße","a.b.c","ns:key.path"],"ok":"https://platform.xiaomimimo.com/authorize?pk=stra%C3%9Fe&redirect_uri=a.b.c&kn=mimocode&key_name=ns%3Akey.path","post":true}
+{"fn":"buildAuthorizeUrl","args":["key_name-1","﻿boma.b.c","tab\tseparated"],"ok":"https://platform.xiaomimimo.com/authorize?pk=key_name-1&redirect_uri=%EF%BB%BFboma.b.c&kn=mimocode&key_name=tab%09separated","post":true}
+{"fn":"buildAuthorizeUrl","args":["﻿bom","ns:key.path","abc"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%EF%BB%BFbom&redirect_uri=ns%3Akey.path&kn=mimocode&key_name=abc","post":true}
+{"fn":"buildAuthorizeUrl","args":["日本語のテキスト{name} has {count} items","a:b:c","hello world"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%7Bname%7D+has+%7Bcount%7D+items&redirect_uri=a%3Ab%3Ac&kn=mimocode&key_name=hello+world","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","emoji 👍🏽 mixİstanbul","trailing.a"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix%C4%B0stanbul&kn=mimocode&key_name=trailing.a","post":true}
+{"fn":"buildAuthorizeUrl","args":["key_name-1","hello world","a..btrailing."],"ok":"https://platform.xiaomimimo.com/authorize?pk=key_name-1&redirect_uri=hello+world&kn=mimocode&key_name=a..btrailing.","post":true}
+{"fn":"buildAuthorizeUrl","args":["  padded  ","ns:key.path","日本語のテキスト"],"ok":"https://platform.xiaomimimo.com/authorize?pk=++padded++&redirect_uri=ns%3Akey.path&kn=mimocode&key_name=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88","post":true}
+{"fn":"buildAuthorizeUrl","args":["{name} has {count} items","Hello World","t}"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%7Bname%7D+has+%7Bcount%7D+items&redirect_uri=Hello+World&kn=mimocode&key_name=t%7D","post":true}
+{"fn":"buildAuthorizeUrl","args":["﻿bomkey_name-1","ns:key.path","./x/**/*.json"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%EF%BB%BFbomkey_name-1&redirect_uri=ns%3Akey.path&kn=mimocode&key_name=.%2Fx%2F**%2F*.json","post":true}
+{"fn":"buildAuthorizeUrl","args":["emoji 👍🏽 mix","﻿bom😀","./x/**/*.json"],"ok":"https://platform.xiaomimimo.com/authorize?pk=emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix&redirect_uri=%EF%BB%BFbom%F0%9F%98%80&kn=mimocode&key_name=.%2Fx%2F**%2F*.json","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","日本語のテキスト","hello"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&kn=mimocode&key_name=hello","post":true}
+{"fn":"buildAuthorizeUrl","args":["straße","ünïcödé","a"],"ok":"https://platform.xiaomimimo.com/authorize?pk=stra%C3%9Fe&redirect_uri=%C3%BCn%C3%AFc%C3%B6d%C3%A9&kn=mimocode&key_name=a","post":true}
+{"fn":"buildAuthorizeUrl","args":["  padded  ","p","ünïcödétab\tseparated"],"ok":"https://platform.xiaomimimo.com/authorize?pk=++padded++&redirect_uri=p&kn=mimocode&key_name=%C3%BCn%C3%AFc%C3%B6d%C3%A9tab%09separated","post":true}
+{"fn":"buildAuthorizeUrl","args":["a:b:c","a😀b😀c","c"],"ok":"https://platform.xiaomimimo.com/authorize?pk=a%3Ab%3Ac&redirect_uri=a%F0%9F%98%80b%F0%9F%98%80c&kn=mimocode&key_name=c","post":true}
+{"fn":"buildAuthorizeUrl","args":["E","hello world","é"],"ok":"https://platform.xiaomimimo.com/authorize?pk=E&redirect_uri=hello+world&kn=mimocode&key_name=e%CC%81","post":true}
+{"fn":"buildAuthorizeUrl","args":["hello worldtrailing.","","abc"],"ok":"https://platform.xiaomimimo.com/authorize?pk=hello+worldtrailing.&redirect_uri=&kn=mimocode&key_name=abc","post":true}
+{"fn":"buildAuthorizeUrl","args":["./x/**/*.jsonabc","  padded  ","  "],"ok":"https://platform.xiaomimimo.com/authorize?pk=.%2Fx%2F**%2F*.jsonabc&redirect_uri=++padded++&kn=mimocode&key_name=++","post":true}
+{"fn":"buildAuthorizeUrl","args":["😀","src/a/b.ts",".leading"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%F0%9F%98%80&redirect_uri=src%2Fa%2Fb.ts&kn=mimocode&key_name=.leading","post":true}
+{"fn":"buildAuthorizeUrl","args":["  padded  ","ab"],"ok":"https://platform.xiaomimimo.com/authorize?pk=++padded++&redirect_uri=ab&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["hello","﻿bom","ΣΊΣΥΦΟΣns:key.path"],"ok":"https://platform.xiaomimimo.com/authorize?pk=hello&redirect_uri=%EF%BB%BFbom&kn=mimocode&key_name=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3ns%3Akey.path","post":true}
+{"fn":"buildAuthorizeUrl","args":["tab\tseparated","abc"],"ok":"https://platform.xiaomimimo.com/authorize?pk=tab%09separated&redirect_uri=abc&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["trailing.a.b.c","line1\nline2",":"],"ok":"https://platform.xiaomimimo.com/authorize?pk=trailing.a.b.c&redirect_uri=line1%0Aline2&kn=mimocode&key_name=%3A","post":true}
+{"fn":"buildAuthorizeUrl","args":["😀","ΣΊΣΥΦΟΣ","ab"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%F0%9F%98%80&redirect_uri=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3&kn=mimocode&key_name=ab","post":true}
+{"fn":"buildAuthorizeUrl","args":["me-1","key_name-1",{"$undefined":true}],"ok":"https://platform.xiaomimimo.com/authorize?pk=me-1&redirect_uri=key_name-1&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["a:b:c:","",".leading./x/**/*.json"],"ok":"https://platform.xiaomimimo.com/authorize?pk=a%3Ab%3Ac%3A&redirect_uri=&kn=mimocode&key_name=.leading.%2Fx%2F**%2F*.json","post":true}
+{"fn":"buildAuthorizeUrl","args":["{name} has {count} itemshello world","","a😀b😀c"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%7Bname%7D+has+%7Bcount%7D+itemshello+world&redirect_uri=&kn=mimocode&key_name=a%F0%9F%98%80b%F0%9F%98%80c","post":true}
+{"fn":"buildAuthorizeUrl","args":["é","﻿bom","HELLO"],"ok":"https://platform.xiaomimimo.com/authorize?pk=e%CC%81&redirect_uri=%EF%BB%BFbom&kn=mimocode&key_name=HELLO","post":true}
+{"fn":"buildAuthorizeUrl","args":["日本語のテキスト","straßeİstanbul","tab\tseparated"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&redirect_uri=stra%C3%9Fe%C4%B0stanbul&kn=mimocode&key_name=tab%09separated","post":true}
+{"fn":"buildAuthorizeUrl","args":["{name} has {count} items","tab\tseparated","é"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%7Bname%7D+has+%7Bcount%7D+items&redirect_uri=tab%09separated&kn=mimocode&key_name=e%CC%81","post":true}
+{"fn":"buildAuthorizeUrl","args":["o","abc﻿bom"],"ok":"https://platform.xiaomimimo.com/authorize?pk=o&redirect_uri=abc%EF%BB%BFbom&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["日本語のテキスト","a"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&redirect_uri=a&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":[":","a😀b😀c",":"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%3A&redirect_uri=a%F0%9F%98%80b%F0%9F%98%80c&kn=mimocode&key_name=%3A","post":true}
+{"fn":"buildAuthorizeUrl","args":["é","hello world","a..b"],"ok":"https://platform.xiaomimimo.com/authorize?pk=e%CC%81&redirect_uri=hello+world&kn=mimocode&key_name=a..b","post":true}
+{"fn":"buildAuthorizeUrl","args":["./x/**/*.json","line1\nline2","a:b:c"],"ok":"https://platform.xiaomimimo.com/authorize?pk=.%2Fx%2F**%2F*.json&redirect_uri=line1%0Aline2&kn=mimocode&key_name=a%3Ab%3Ac","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello Worldsrc/a/b.ts","abHello World","ünïcödé"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+Worldsrc%2Fa%2Fb.ts&redirect_uri=abHello+World&kn=mimocode&key_name=%C3%BCn%C3%AFc%C3%B6d%C3%A9","post":true}
+{"fn":"buildAuthorizeUrl","args":[":","line1\nline2","{name} has {count} items"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%3A&redirect_uri=line1%0Aline2&kn=mimocode&key_name=%7Bname%7D+has+%7Bcount%7D+items","post":true}
+{"fn":"buildAuthorizeUrl","args":["key_name-1","😀",{"$undefined":true}],"ok":"https://platform.xiaomimimo.com/authorize?pk=key_name-1&redirect_uri=%F0%9F%98%80&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["hellotab\tseparated","a.b.c","  padded  :"],"ok":"https://platform.xiaomimimo.com/authorize?pk=hellotab%09separated&redirect_uri=a.b.c&kn=mimocode&key_name=++padded++%3A","post":true}
+{"fn":"buildAuthorizeUrl","args":["😀","{name} has {count} items","  padded  "],"ok":"https://platform.xiaomimimo.com/authorize?pk=%F0%9F%98%80&redirect_uri=%7Bname%7D+has+%7Bcount%7D+items&kn=mimocode&key_name=++padded++","post":true}
+{"fn":"buildAuthorizeUrl","args":["a.b.c","emoji 👍🏽 mix","tab\tseparated"],"ok":"https://platform.xiaomimimo.com/authorize?pk=a.b.c&redirect_uri=emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix&kn=mimocode&key_name=tab%09separated","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","emoji 👍🏽 mix","ab"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix&kn=mimocode&key_name=ab","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","emoji 👍🏽 mixsrc/a/b.ts","HELLO"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=emoji+%F0%9F%91%8D%F0%9F%8F%BD+mixsrc%2Fa%2Fb.ts&kn=mimocode&key_name=HELLO","post":true}
+{"fn":"buildAuthorizeUrl","args":[".leading","😀","src/a/b.ts"],"ok":"https://platform.xiaomimimo.com/authorize?pk=.leading&redirect_uri=%F0%9F%98%80&kn=mimocode&key_name=src%2Fa%2Fb.ts","post":true}
+{"fn":"buildAuthorizeUrl","args":["abtab\tseparated","ab","a"],"ok":"https://platform.xiaomimimo.com/authorize?pk=abtab%09separated&redirect_uri=ab&kn=mimocode&key_name=a","post":true}
+{"fn":"buildAuthorizeUrl","args":["hello","line1\nline2é","ünïcödéé"],"ok":"https://platform.xiaomimimo.com/authorize?pk=hello&redirect_uri=line1%0Aline2e%CC%81&kn=mimocode&key_name=%C3%BCn%C3%AFc%C3%B6d%C3%A9e%CC%81","post":true}
+{"fn":"buildAuthorizeUrl","args":["a","emoji 👍🏽 mix"],"ok":"https://platform.xiaomimimo.com/authorize?pk=a&redirect_uri=emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["ns:key.path","y.pa",{"$undefined":true}],"ok":"https://platform.xiaomimimo.com/authorize?pk=ns%3Akey.path&redirect_uri=y.pa&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["src/a/b.ts",":","hello"],"ok":"https://platform.xiaomimimo.com/authorize?pk=src%2Fa%2Fb.ts&redirect_uri=%3A&kn=mimocode&key_name=hello","post":true}
+{"fn":"buildAuthorizeUrl","args":["line1\nline2","","straße"],"ok":"https://platform.xiaomimimo.com/authorize?pk=line1%0Aline2&redirect_uri=&kn=mimocode&key_name=stra%C3%9Fe","post":true}
+{"fn":"buildAuthorizeUrl","args":["tab\tseparated","😀",{"$undefined":true}],"ok":"https://platform.xiaomimimo.com/authorize?pk=tab%09separated&redirect_uri=%F0%9F%98%80&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["src/a/b.ts","C/A/B.TS"],"ok":"https://platform.xiaomimimo.com/authorize?pk=src%2Fa%2Fb.ts&redirect_uri=C%2FA%2FB.TS&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["src/a/b.ts.leading","ns:key.path","  padded  "],"ok":"https://platform.xiaomimimo.com/authorize?pk=src%2Fa%2Fb.ts.leading&redirect_uri=ns%3Akey.path&kn=mimocode&key_name=++padded++","post":true}
+{"fn":"buildAuthorizeUrl","args":["ine1\nl","line1\nline2","a"],"ok":"https://platform.xiaomimimo.com/authorize?pk=ine1%0Al&redirect_uri=line1%0Aline2&kn=mimocode&key_name=a","post":true}
+{"fn":"buildAuthorizeUrl","args":["./x/**/*.json","src/a/b.ts","emoji 👍🏽 mix"],"ok":"https://platform.xiaomimimo.com/authorize?pk=.%2Fx%2F**%2F*.json&redirect_uri=src%2Fa%2Fb.ts&kn=mimocode&key_name=emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix","post":true}
+{"fn":"buildAuthorizeUrl","args":["a","hello world",{"$undefined":true}],"ok":"https://platform.xiaomimimo.com/authorize?pk=a&redirect_uri=hello+world&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["emoji 👍🏽 mix","line1\nline2","line1\nline2line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix&redirect_uri=line1%0Aline2&kn=mimocode&key_name=line1%0Aline2line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["a","  padded  ",{"$undefined":true}],"ok":"https://platform.xiaomimimo.com/authorize?pk=a&redirect_uri=++padded++&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["é","a😀b😀c","Hello World"],"ok":"https://platform.xiaomimimo.com/authorize?pk=e%CC%81&redirect_uri=a%F0%9F%98%80b%F0%9F%98%80c&kn=mimocode&key_name=Hello+World","post":true}
+{"fn":"buildAuthorizeUrl","args":["trailing.","ORLD","Hello World"],"ok":"https://platform.xiaomimimo.com/authorize?pk=trailing.&redirect_uri=ORLD&kn=mimocode&key_name=Hello+World","post":true}
+{"fn":"buildAuthorizeUrl","args":["./x/**/*.json","İstanbul","İ"],"ok":"https://platform.xiaomimimo.com/authorize?pk=.%2Fx%2F**%2F*.json&redirect_uri=%C4%B0stanbul&kn=mimocode&key_name=%C4%B0","post":true}
+{"fn":"buildAuthorizeUrl","args":["{name} has {count} items","Hello Worldsrc/a/b.ts","B."],"ok":"https://platform.xiaomimimo.com/authorize?pk=%7Bname%7D+has+%7Bcount%7D+items&redirect_uri=Hello+Worldsrc%2Fa%2Fb.ts&kn=mimocode&key_name=B.","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","in",".leading"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=in&kn=mimocode&key_name=.leading","post":true}
+{"fn":"buildAuthorizeUrl","args":["ns:key.path","a:b:c","abchello"],"ok":"https://platform.xiaomimimo.com/authorize?pk=ns%3Akey.path&redirect_uri=a%3Ab%3Ac&kn=mimocode&key_name=abchello","post":true}
+{"fn":"buildAuthorizeUrl","args":[".leading",".L","ünïcödé"],"ok":"https://platform.xiaomimimo.com/authorize?pk=.leading&redirect_uri=.L&kn=mimocode&key_name=%C3%BCn%C3%AFc%C3%B6d%C3%A9","post":true}
+{"fn":"buildAuthorizeUrl","args":["src/a/b.tsa.b.c","key_name-1","日本語のテキスト"],"ok":"https://platform.xiaomimimo.com/authorize?pk=src%2Fa%2Fb.tsa.b.c&redirect_uri=key_name-1&kn=mimocode&key_name=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88","post":true}
+{"fn":"buildAuthorizeUrl","args":["ünïcödé","ab",{"$undefined":true}],"ok":"https://platform.xiaomimimo.com/authorize?pk=%C3%BCn%C3%AFc%C3%B6d%C3%A9&redirect_uri=ab&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["a..bΣΊΣΥΦΟΣ","a","a"],"ok":"https://platform.xiaomimimo.com/authorize?pk=a..b%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3&redirect_uri=a&kn=mimocode&key_name=a","post":true}
+{"fn":"buildAuthorizeUrl","args":["é",""],"ok":"https://platform.xiaomimimo.com/authorize?pk=e%CC%81&redirect_uri=&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["  padded  hello world","ΣΊΣΥΦΟΣ",{"$undefined":true}],"ok":"https://platform.xiaomimimo.com/authorize?pk=++padded++hello+world&redirect_uri=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["ns:key.path","straße","{name} has {count} itemstrailing."],"ok":"https://platform.xiaomimimo.com/authorize?pk=ns%3Akey.path&redirect_uri=stra%C3%9Fe&kn=mimocode&key_name=%7Bname%7D+has+%7Bcount%7D+itemstrailing.","post":true}
+{"fn":"buildAuthorizeUrl","args":["hello world","hello world","abc"],"ok":"https://platform.xiaomimimo.com/authorize?pk=hello+world&redirect_uri=hello+world&kn=mimocode&key_name=abc","post":true}
+{"fn":"buildAuthorizeUrl","args":[".leadingsrc/a/b.ts","a..b./x/**/*.json","src/a/b.ts"],"ok":"https://platform.xiaomimimo.com/authorize?pk=.leadingsrc%2Fa%2Fb.ts&redirect_uri=a..b.%2Fx%2F**%2F*.json&kn=mimocode&key_name=src%2Fa%2Fb.ts","post":true}
+{"fn":"buildAuthorizeUrl","args":["hellosrc/a/b.ts","a..b:","tab\tseparated"],"ok":"https://platform.xiaomimimo.com/authorize?pk=hellosrc%2Fa%2Fb.ts&redirect_uri=a..b%3A&kn=mimocode&key_name=tab%09separated","post":true}
+{"fn":"buildAuthorizeUrl","args":["é","ünïcödé","Hello Worldİstanbul"],"ok":"https://platform.xiaomimimo.com/authorize?pk=e%CC%81&redirect_uri=%C3%BCn%C3%AFc%C3%B6d%C3%A9&kn=mimocode&key_name=Hello+World%C4%B0stanbul","post":true}
+{"fn":"buildAuthorizeUrl","args":[".leading","hello"],"ok":"https://platform.xiaomimimo.com/authorize?pk=.leading&redirect_uri=hello&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["日本語のテキストline1\nline2","tab\tseparated",{"$undefined":true}],"ok":"https://platform.xiaomimimo.com/authorize?pk=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88line1%0Aline2&redirect_uri=tab%09separated&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["  padded  ","a..b"],"ok":"https://platform.xiaomimimo.com/authorize?pk=++padded++&redirect_uri=a..b&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["a..b","  padded  ","ns:key.path"],"ok":"https://platform.xiaomimimo.com/authorize?pk=a..b&redirect_uri=++padded++&kn=mimocode&key_name=ns%3Akey.path","post":true}
+{"fn":"buildAuthorizeUrl","args":["line1\nline2","B:","a:b:c"],"ok":"https://platform.xiaomimimo.com/authorize?pk=line1%0Aline2&redirect_uri=B%3A&kn=mimocode&key_name=a%3Ab%3Ac","post":true}
+{"fn":"buildAuthorizeUrl","args":["héllo wörld","ékey_name-1","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=h%C3%A9llo+w%C3%B6rld&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["👍🏽 thumbs","ékey_name-1","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%F0%9F%91%8D%F0%9F%8F%BD+thumbs&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["日本語","ékey_name-1","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%E6%97%A5%E6%9C%AC%E8%AA%9E&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["","ékey_name-1","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["é","ékey_name-1","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=e%CC%81&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["İstanbul","ékey_name-1","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%C4%B0stanbul&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["straße","ékey_name-1","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=stra%C3%9Fe&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["ılık ırmak","ékey_name-1","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%C4%B1l%C4%B1k+%C4%B1rmak&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["👨‍👩‍👧 family","ékey_name-1","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%F0%9F%91%A8%E2%80%8D%F0%9F%91%A9%E2%80%8D%F0%9F%91%A7+family&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["a b","ékey_name-1","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=a%C2%A0b&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["ΣΊΣΥΦΟΣ","ékey_name-1","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["a😀b","ékey_name-1","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=a%F0%9F%98%80b&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["﻿bom","ékey_name-1","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%EF%BB%BFbom&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["a²b x½ y①","ékey_name-1","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=a%C2%B2b+x%C2%BD+y%E2%91%A0&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["aⅠb Ⅻ","ékey_name-1","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=a%E2%85%A0b+%E2%85%AB&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["a𐐀b 𝐀bc","ékey_name-1","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=a%F0%90%90%80b+%F0%9D%90%80bc&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["कि ٣٤","ékey_name-1","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=%E0%A4%95%E0%A4%BF+%D9%A3%D9%A4&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","héllo wörld","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=h%C3%A9llo+w%C3%B6rld&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","👍🏽 thumbs","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=%F0%9F%91%8D%F0%9F%8F%BD+thumbs&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","日本語","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=%E6%97%A5%E6%9C%AC%E8%AA%9E&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","é","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=e%CC%81&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","İstanbul","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=%C4%B0stanbul&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","straße","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=stra%C3%9Fe&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","ılık ırmak","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=%C4%B1l%C4%B1k+%C4%B1rmak&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","👨‍👩‍👧 family","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=%F0%9F%91%A8%E2%80%8D%F0%9F%91%A9%E2%80%8D%F0%9F%91%A7+family&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","a b","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=a%C2%A0b&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","ΣΊΣΥΦΟΣ","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","a😀b","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=a%F0%9F%98%80b&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","﻿bom","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=%EF%BB%BFbom&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","a²b x½ y①","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=a%C2%B2b+x%C2%BD+y%E2%91%A0&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","aⅠb Ⅻ","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=a%E2%85%A0b+%E2%85%AB&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","a𐐀b 𝐀bc","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=a%F0%90%90%80b+%F0%9D%90%80bc&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","कि ٣٤","line1\nline2"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=%E0%A4%95%E0%A4%BF+%D9%A3%D9%A4&kn=mimocode&key_name=line1%0Aline2","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","ékey_name-1",{"$undefined":true}],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=e%CC%81key_name-1&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","ékey_name-1","héllo wörld"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=h%C3%A9llo+w%C3%B6rld","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","ékey_name-1","👍🏽 thumbs"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=%F0%9F%91%8D%F0%9F%8F%BD+thumbs","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","ékey_name-1","日本語"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=%E6%97%A5%E6%9C%AC%E8%AA%9E","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","ékey_name-1",""],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=e%CC%81key_name-1&kn=mimocode","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","ékey_name-1","é"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=e%CC%81","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","ékey_name-1","İstanbul"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=%C4%B0stanbul","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","ékey_name-1","straße"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=stra%C3%9Fe","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","ékey_name-1","ılık ırmak"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=%C4%B1l%C4%B1k+%C4%B1rmak","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","ékey_name-1","👨‍👩‍👧 family"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=%F0%9F%91%A8%E2%80%8D%F0%9F%91%A9%E2%80%8D%F0%9F%91%A7+family","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","ékey_name-1","a b"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=a%C2%A0b","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","ékey_name-1","ΣΊΣΥΦΟΣ"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","ékey_name-1","a😀b"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=a%F0%9F%98%80b","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","ékey_name-1","﻿bom"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=%EF%BB%BFbom","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","ékey_name-1","a²b x½ y①"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=a%C2%B2b+x%C2%BD+y%E2%91%A0","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","ékey_name-1","aⅠb Ⅻ"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=a%E2%85%A0b+%E2%85%AB","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","ékey_name-1","a𐐀b 𝐀bc"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=a%F0%90%90%80b+%F0%9D%90%80bc","post":true}
+{"fn":"buildAuthorizeUrl","args":["Hello World","ékey_name-1","कि ٣٤"],"ok":"https://platform.xiaomimimo.com/authorize?pk=Hello+World&redirect_uri=e%CC%81key_name-1&kn=mimocode&key_name=%E0%A4%95%E0%A4%BF+%D9%A3%D9%A4","post":true}
+{"fn":"decryptCallback","args":[{"$buffer":[48,46,2,1,0,48,5,6,3,43,101,110,4,34,4,32,176,176,99,83,91,113,129,204,114,132,207,227,99,121,69,23,197,109,119,98,216,54,234,170,176,30,253,88,123,131,149,71]},"Y3gdafDidc9DSkE8KyvF7O4+WDmV0e6/UgRzQHFZ00sH0Jd58Nj9hM/h6mtZy8WlHrv5g0nr4eqpAdPtwZLqnlEOsx/doNr8WFRqIqtw71rFe0zxEJSKTwBKifxaTlPCh4b+yp0rVz8Z/sv6sgQpLTChlwNBLztHCcQG79TVqUE="],"ok":{"uid":"user-1","sk":"sk-abc","url":"https://custom.example.com/v1"},"post":true}
+{"fn":"decryptCallback","args":[{"$bytes":[48,46,2,1,0,48,5,6,3,43,101,110,4,34,4,32,176,176,99,83,91,113,129,204,114,132,207,227,99,121,69,23,197,109,119,98,216,54,234,170,176,30,253,88,123,131,149,71]},"Y3gdafDidc9DSkE8KyvF7O4+WDmV0e6/UgRzQHFZ00sH0Jd58Nj9hM/h6mtZy8WlHrv5g0nr4eqpAdPtwZLqnlEOsx/doNr8WFRqIqtw71rFe0zxEJSKTwBKifxaTlPCh4b+yp0rVz8Z/sv6sgQpLTChlwNBLztHCcQG79TVqUE="],"ok":{"uid":"user-1","sk":"sk-abc","url":"https://custom.example.com/v1"},"post":true}

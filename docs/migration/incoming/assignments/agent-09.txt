@@ -1,0 +1,8 @@
+# Agent 09 — 6 units, ~821 LOC
+
+src/app/api/cli-tools/jcode-settings/  (wave 0, loc 174, readiness 62)
+src/app/api/locale/  (wave 1, loc 26, readiness 94)
+src/lib/qoder/  (wave 1, loc 3, readiness 100)
+src/app/api/providers/validate/  (wave 2, loc 604, readiness 55)
+src/app/api/v1/embeddings/  (wave 5, loc 13, readiness 100)
+src/app/api/v1/  (wave 5, loc 1, readiness 100)

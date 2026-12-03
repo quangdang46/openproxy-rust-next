@@ -1,0 +1,15 @@
+{
+  "unit": "src/mitm/dns/",
+  "files": 6,
+  "fingerprint": "3a9174b041644e38",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 0,
+  "cases_hash": "cbf29ce484222325",
+  "generated": 0,
+  "dropped": 0,
+  "inapplicable": 0
+}

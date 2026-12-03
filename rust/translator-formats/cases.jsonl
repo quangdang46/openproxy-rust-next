@@ -1,0 +1,88 @@
+{"fn":"detectFormatByEndpoint","args":[0,null],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[true,{"a":"b"}],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[[],"x"],"ok":null,"post":true}
+{"fn":"detectFormatByEndpoint","args":[true,0],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[{"a":"b"},{"a":{"b":"c"}}],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[0,0],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[{"a":{"b":"c"}},0],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[["a",1],[]],"ok":null,"post":true}
+{"fn":"detectFormatByEndpoint","args":[true,[]],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":["x",true],"ok":null,"post":true}
+{"fn":"detectFormatByEndpoint","args":["x",{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"detectFormatByEndpoint","args":[[],{}],"ok":null,"post":true}
+{"fn":"detectFormatByEndpoint","args":[["a",1],"x"],"ok":null,"post":true}
+{"fn":"detectFormatByEndpoint","args":[true,null],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[null,0],"error":"Cannot read properties of null (reading 'includes')","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[0,{}],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":["x",["a",1]],"ok":null,"post":true}
+{"fn":"detectFormatByEndpoint","args":[true,"x"],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[{},{"a":"b"}],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[["a",1],0],"ok":null,"post":true}
+{"fn":"detectFormatByEndpoint","args":[null,[]],"error":"Cannot read properties of null (reading 'includes')","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[[],true],"ok":null,"post":true}
+{"fn":"detectFormatByEndpoint","args":[["a",1],{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"detectFormatByEndpoint","args":[0,["a",1]],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":["x",{"a":"b"}],"ok":null,"post":true}
+{"fn":"detectFormatByEndpoint","args":[null,"x"],"error":"Cannot read properties of null (reading 'includes')","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[{"a":"b"},["a",1]],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[{"a":"b"},{}],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[["a",1],["a",1]],"ok":null,"post":true}
+{"fn":"detectFormatByEndpoint","args":[[],["a",1]],"ok":null,"post":true}
+{"fn":"detectFormatByEndpoint","args":[{"a":{"b":"c"}},true],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[[],0],"ok":null,"post":true}
+{"fn":"detectFormatByEndpoint","args":[0,{"a":"b"}],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[{},["a",1]],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[0,[]],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[{},null],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[{},[]],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[{},true],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[["a",1],{"a":"b"}],"ok":null,"post":true}
+{"fn":"detectFormatByEndpoint","args":[0,{"a":{"b":"c"}}],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":["x",[]],"ok":null,"post":true}
+{"fn":"detectFormatByEndpoint","args":[["a",1],{}],"ok":null,"post":true}
+{"fn":"detectFormatByEndpoint","args":[[],{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"detectFormatByEndpoint","args":[{"a":{"b":"c"}},{"a":"b"}],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[[],{"a":"b"}],"ok":null,"post":true}
+{"fn":"detectFormatByEndpoint","args":[null,["a",1]],"error":"Cannot read properties of null (reading 'includes')","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[null,{"a":"b"}],"error":"Cannot read properties of null (reading 'includes')","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[null,true],"error":"Cannot read properties of null (reading 'includes')","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[{"a":{"b":"c"}},"x"],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":["x",{}],"ok":null,"post":true}
+{"fn":"detectFormatByEndpoint","args":[null,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'includes')","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[{"a":"b"},true],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[{"a":{"b":"c"}},[]],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":["x","x"],"ok":null,"post":true}
+{"fn":"detectFormatByEndpoint","args":[0,"x"],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[{"a":{"b":"c"}},null],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[{"a":"b"},"x"],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[{},{"a":{"b":"c"}}],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[{"a":"b"},[]],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[true,true],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[{"a":"b"},0],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[{"a":{"b":"c"}},["a",1]],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[true,["a",1]],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[["a",1],null],"ok":null,"post":true}
+{"fn":"detectFormatByEndpoint","args":[{},0],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[{},{}],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[{"a":"b"},{"a":"b"}],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[0,true],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[{},"x"],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[{"a":{"b":"c"}},{}],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[true,{}],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[null,null],"error":"Cannot read properties of null (reading 'includes')","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":["x","X"],"ok":null,"post":true}
+{"fn":"detectFormatByEndpoint","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[true,{"a":{"b":"c"}}],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[{"a":"b"},null],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":["x",0],"ok":null,"post":true}
+{"fn":"detectFormatByEndpoint","args":[null,{}],"error":"Cannot read properties of null (reading 'includes')","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":["x",null],"ok":null,"post":true}
+{"fn":"detectFormatByEndpoint","args":[[],[]],"ok":null,"post":true}
+{"fn":"detectFormatByEndpoint","args":[[],null],"ok":null,"post":true}
+{"fn":"detectFormatByEndpoint","args":[["a",1],true],"ok":null,"post":true}
+{"fn":"detectFormatByEndpoint","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},null],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},null],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[[3,1,2],null],"ok":null,"post":true}
+{"fn":"detectFormatByEndpoint","args":[0,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[0,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"detectFormatByEndpoint","args":[0,[3,1,2]],"error":"pathname.includes is not a function","error_type":"TypeError","post":true}

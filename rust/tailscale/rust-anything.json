@@ -1,0 +1,297 @@
+{
+ "schema": "rust-anything/bridge@1",
+ "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+ "unit": "src/lib/tunnel/tailscale/",
+ "language": "ts",
+ "kind": "napi",
+ "crate_name": "tailscale",
+ "exports": [],
+ "classes": [],
+ "js_only": [
+  {
+   "name": "enableTailscale",
+   "file": "src/lib/tunnel/tailscale/manager.js",
+   "line": 24,
+   "reason": "prints (`console.error`): the recording only compares return values, not output"
+  },
+  {
+   "name": "getTailscaleBin",
+   "file": "src/lib/tunnel/tailscale/tailscale.js",
+   "line": 72,
+   "reason": "takes nothing and reads the clock or randomness (`Date.now`): one recorded case is one moment"
+  },
+  {
+   "name": "isTailscaleLoggedInStrict",
+   "file": "src/lib/tunnel/tailscale/tailscale.js",
+   "line": 96,
+   "reason": "takes nothing and reads the clock or randomness (`Date.now`): one recorded case is one moment"
+  },
+  {
+   "name": "isTailscaleLoggedIn",
+   "file": "src/lib/tunnel/tailscale/tailscale.js",
+   "line": 151,
+   "reason": "takes nothing and reads the clock or randomness (`Date.now`): one recorded case is one moment"
+  },
+  {
+   "name": "isTailscaleRunning",
+   "file": "src/lib/tunnel/tailscale/tailscale.js",
+   "line": 180,
+   "reason": "takes nothing and reads the clock or randomness (`Date.now`): one recorded case is one moment"
+  },
+  {
+   "name": "isTailscaleRunningStrict",
+   "file": "src/lib/tunnel/tailscale/tailscale.js",
+   "line": 187,
+   "reason": "takes nothing and reads the clock or randomness (`Date.now`): one recorded case is one moment"
+  },
+  {
+   "name": "startLogin",
+   "file": "src/lib/tunnel/tailscale/tailscale.js",
+   "line": 642,
+   "reason": "prints (`console.error`): the recording only compares return values, not output"
+  },
+  {
+   "name": "provisionCert",
+   "file": "src/lib/tunnel/tailscale/tailscale.js",
+   "line": 819,
+   "reason": "prints (`console.warn`): the recording only compares return values, not output"
+  },
+  {
+   "name": "stopFunnel",
+   "file": "src/lib/tunnel/tailscale/tailscale.js",
+   "line": 838,
+   "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+  },
+  {
+   "name": "stopDaemon",
+   "file": "src/lib/tunnel/tailscale/tailscale.js",
+   "line": 845,
+   "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+  },
+  {
+   "name": "probeUrlAlive",
+   "file": "src/lib/tunnel/tailscale/healthCheck.js",
+   "line": 4,
+   "params": [
+    {
+     "name": "url",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": true,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "fetch() + resolveDns + AbortSignal.timeout \u2014 network IO stays JS"
+  },
+  {
+   "name": "waitForHealth",
+   "file": "src/lib/tunnel/tailscale/healthCheck.js",
+   "line": 21,
+   "params": [
+    {
+     "name": "url",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    },
+    {
+     "name": "cancelToken",
+     "ts_type": "unknown",
+     "optional": true,
+     "rest": false
+    },
+    {
+     "name": "arg2",
+     "ts_type": "unknown",
+     "optional": true,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": true,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "setTimeout loop + fetch probes \u2014 timers/network IO stays JS"
+  },
+  {
+   "name": "getTailscaleService",
+   "file": "src/lib/tunnel/tailscale/manager.js",
+   "line": 17,
+   "params": [],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "returns the live module-level svc object (mutable shared state) \u2014 a Rust snapshot would fake behavior"
+  },
+  {
+   "name": "isTailscaleReconnecting",
+   "file": "src/lib/tunnel/tailscale/manager.js",
+   "line": 18,
+   "params": [],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "reads live module-level svc.spawnInProgress \u2014 module state stays JS"
+  },
+  {
+   "name": "disableTailscale",
+   "file": "src/lib/tunnel/tailscale/manager.js",
+   "line": 108,
+   "params": [],
+   "returns": "unknown",
+   "is_async": true,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "prints": true,
+   "reason": "console.log + stopFunnel() + updateSettings() (SQLite) \u2014 IO stays JS"
+  },
+  {
+   "name": "getTailscaleStatus",
+   "file": "src/lib/tunnel/tailscale/manager.js",
+   "line": 116,
+   "params": [],
+   "returns": "unknown",
+   "is_async": true,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "getSettings() (SQLite) + cached exec probes \u2014 IO stays JS"
+  },
+  {
+   "name": "isTailscaleInstalled",
+   "file": "src/lib/tunnel/tailscale/tailscale.js",
+   "line": 86,
+   "params": [],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "fs.existsSync via getTailscaleBin + Date.now probe cache \u2014 filesystem/clock IO stays JS"
+  },
+  {
+   "name": "isSystemDaemonRunning",
+   "file": "src/lib/tunnel/tailscale/tailscale.js",
+   "line": 206,
+   "params": [],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "execSync tailscale status --json \u2014 child_process IO stays JS"
+  },
+  {
+   "name": "getTailscaleFunnelUrl",
+   "file": "src/lib/tunnel/tailscale/tailscale.js",
+   "line": 259,
+   "params": [
+    {
+     "name": "port",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "Date.now cache TTL + bgRefreshFunnelUrl exec probe \u2014 clock/child_process IO stays JS"
+  },
+  {
+   "name": "installTailscale",
+   "file": "src/lib/tunnel/tailscale/tailscale.js",
+   "line": 273,
+   "params": [
+    {
+     "name": "sudoPassword",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    },
+    {
+     "name": "hostname",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    },
+    {
+     "name": "onProgress",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": true,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "brew/installer/child_process + onProgress callback \u2014 IO stays JS"
+  },
+  {
+   "name": "isDaemonAlive",
+   "file": "src/lib/tunnel/tailscale/tailscale.js",
+   "line": 523,
+   "params": [],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "isDaemonTunMode() socket/pid state probe \u2014 IO stays JS"
+  },
+  {
+   "name": "startDaemonWithPassword",
+   "file": "src/lib/tunnel/tailscale/tailscale.js",
+   "line": 533,
+   "params": [
+    {
+     "name": "sudoPassword",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "void",
+   "is_async": true,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "prints": true,
+   "reason": "spawn/execWithPassword sudo daemon launch \u2014 child_process IO stays JS"
+  },
+  {
+   "name": "startFunnel",
+   "file": "src/lib/tunnel/tailscale/tailscale.js",
+   "line": 741,
+   "params": [
+    {
+     "name": "port",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": true,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "prints": true,
+   "reason": "exec tailscale funnel --bg + socket state \u2014 child_process IO stays JS"
+  }
+ ]
+}

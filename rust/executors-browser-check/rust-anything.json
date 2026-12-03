@@ -1,0 +1,61 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "unit": "open-sse/executors/browserExecutableCheck.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "executors-browserExecutableCheck",
+  "exports": [
+    {
+      "name": "isMissingBrowserExecutable",
+      "file": "open-sse/executors/browserExecutableCheck.js",
+      "line": 9,
+      "params": [
+        {
+          "name": "message",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isMissingDisplay",
+      "file": "open-sse/executors/browserExecutableCheck.js",
+      "line": 61,
+      "params": [
+        {
+          "name": "message",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "resolveSystemChromeExecutable",
+      "file": "open-sse/executors/browserExecutableCheck.js",
+      "line": 24,
+      "reason": "reads the environment (`process.env`): the recording would hold this machine's value"
+    },
+    {
+      "name": "launchChromiumWithFallback",
+      "file": "open-sse/executors/browserExecutableCheck.js",
+      "line": 45,
+      "reason": "prints (`console.warn`): the recording only compares return values, not output"
+    }
+  ]
+}

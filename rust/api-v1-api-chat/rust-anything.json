@@ -1,0 +1,44 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "unit": "src/app/api/v1/api/chat/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "api-v1-api-chat",
+  "exports": [],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "OPTIONS",
+      "file": "src/app/api/v1/api/chat/route.js",
+      "line": 14,
+      "params": [],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "Next.js route handler: POST runs handleChat + transformToOllama (full chat pipeline, module-level init state); OPTIONS returns a web Response \u2014 stays JS-side"
+    },
+    {
+      "name": "POST",
+      "file": "src/app/api/v1/api/chat/route.js",
+      "line": 24,
+      "params": [
+        {
+          "name": "request",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "Next.js route handler: POST runs handleChat + transformToOllama (full chat pipeline, module-level init state); OPTIONS returns a web Response \u2014 stays JS-side"
+    }
+  ],
+  "notes": "All exports are IO-bound Next.js route handlers (fs/child_process/DB/network/Response); nothing portable. Crate kept as js_only marker; gate cannot pass with an empty recording \u2014 expected."
+}

@@ -1,0 +1,120 @@
+{"fn":"buildCreateTableSql","args":[[],{"a":{"b":"c"}}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[{},{"a":{"b":"c"}}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[{},0],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[{},["a",1]],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[null,0],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[[],null],"error":"Cannot read properties of null (reading 'columns')","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[null,true],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[{"a":{"b":"c"}},null],"error":"Cannot read properties of null (reading 'columns')","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[["a",1],["a",1]],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[true,{"a":"b"}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[{"a":{"b":"c"}},0],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[["a",1],{"a":"b"}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[["a",1],0],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[true,null],"error":"Cannot read properties of null (reading 'columns')","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[{"a":"b"},"x"],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[0,{"a":"b"}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[0,"x"],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[{"a":"b"},{"a":"b"}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[{},"x"],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[true,true],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[["a",1],null],"error":"Cannot read properties of null (reading 'columns')","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[{"a":"b"},null],"error":"Cannot read properties of null (reading 'columns')","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[null,"x"],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[{"a":"b"},[]],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":["x",0],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[{"a":"b"},{"a":{"b":"c"}}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":["x",[]],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[[],["a",1]],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[true,["a",1]],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[{"a":{"b":"c"}},{}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":["x",{"a":{"b":"c"}}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[null,{}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[0,true],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[0,null],"error":"Cannot read properties of null (reading 'columns')","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[["a",1],true],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[["a",1],[]],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":["x","x"],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[true,{"a":{"b":"c"}}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[0,["a",1]],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[null,{"a":{"b":"c"}}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[0,{}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[{"a":{"b":"c"}},{"a":"b"}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":["x",true],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[true,{}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[0,{"a":{"b":"c"}}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[{"a":{"b":"c"}},["a",1]],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[null,[]],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[0,[]],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[{"a":"b"},{}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":["x",{"a":"b"}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[{},[]],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[true,0],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[null,null],"error":"Cannot read properties of null (reading 'columns')","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[{},{"a":"b"}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[true,"x"],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[[],[]],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[{"a":"b"},["a",1]],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[[],"x"],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[{},{}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[[],0],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[{"a":{"b":"c"}},true],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":["x",{}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[{"a":{"b":"c"}},[]],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[["a",1],{"a":{"b":"c"}}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[0,0],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[null,["a",1]],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[[],{"a":"b"}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[[],true],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[{"a":"b"},true],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[{},true],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[["a",1],{}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":["x",["a",1]],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[["a",1],"x"],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[{},null],"error":"Cannot read properties of null (reading 'columns')","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[{"a":{"b":"c"}},"x"],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[true,[]],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":["x",null],"error":"Cannot read properties of null (reading 'columns')","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[[],{}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[null,{"a":"b"}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[{"a":"b"},0],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":["x","X"],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":["X","x"],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":{"b":"c"}}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":{"b":"c"}}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[[3,1,2],{"a":{"b":"c"}}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[[],{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[[],{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":[[],[3,1,2]],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":["t",{"columns":{"id":"TEXT PRIMARY KEY","data":"TEXT NOT NULL"}}],"ok":"CREATE TABLE IF NOT EXISTS t (id TEXT PRIMARY KEY, data TEXT NOT NULL)","post":true}
+{"fn":"buildCreateTableSql","args":["providerConnections",{"columns":{"id":"TEXT PRIMARY KEY","provider":"TEXT NOT NULL","authType":"TEXT NOT NULL","name":"TEXT","email":"TEXT","priority":"INTEGER","isActive":"INTEGER DEFAULT 1","data":"TEXT NOT NULL","createdAt":"TEXT NOT NULL","updatedAt":"TEXT NOT NULL"},"indexes":["CREATE INDEX IF NOT EXISTS idx ON t(c)"]}],"ok":"CREATE TABLE IF NOT EXISTS providerConnections (id TEXT PRIMARY KEY, provider TEXT NOT NULL, authType TEXT NOT NULL, name TEXT, email TEXT, priority INTEGER, isActive INTEGER DEFAULT 1, data TEXT NOT NULL, createdAt TEXT NOT NULL, updatedAt TEXT NOT NULL)","post":true}
+{"fn":"buildCreateTableSql","args":["kv",{"columns":{"scope":"TEXT NOT NULL","key":"TEXT NOT NULL","value":"TEXT NOT NULL"},"primaryKey":"PRIMARY KEY (scope, key)","indexes":["CREATE INDEX IF NOT EXISTS idx_kv_scope ON kv(scope)"]}],"ok":"CREATE TABLE IF NOT EXISTS kv (scope TEXT NOT NULL, key TEXT NOT NULL, value TEXT NOT NULL, PRIMARY KEY (scope, key))","post":true}
+{"fn":"buildCreateTableSql","args":["usageHistory",{"columns":{"id":"INTEGER PRIMARY KEY AUTOINCREMENT","timestamp":"TEXT NOT NULL","cost":"REAL DEFAULT 0"}}],"ok":"CREATE TABLE IF NOT EXISTS usageHistory (id INTEGER PRIMARY KEY AUTOINCREMENT, timestamp TEXT NOT NULL, cost REAL DEFAULT 0)","post":true}
+{"fn":"buildCreateTableSql","args":["_meta",{"columns":{"key":"TEXT PRIMARY KEY","value":"TEXT NOT NULL"}}],"ok":"CREATE TABLE IF NOT EXISTS _meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)","post":true}
+{"fn":"buildCreateTableSql","args":["t",{"columns":{}}],"ok":"CREATE TABLE IF NOT EXISTS t ()","post":true}
+{"fn":"buildCreateTableSql","args":["t",{"columns":{"a":"TEXT"},"primaryKey":"PRIMARY KEY (a)"}],"ok":"CREATE TABLE IF NOT EXISTS t (a TEXT, PRIMARY KEY (a))","post":true}
+{"fn":"buildCreateTableSql","args":["t",{"columns":{"0":"TEXT","2":"TEXT","10":"TEXT","b":"TEXT","a":"TEXT"}}],"ok":"CREATE TABLE IF NOT EXISTS t (0 TEXT, 2 TEXT, 10 TEXT, b TEXT, a TEXT)","post":true}
+{"fn":"buildCreateTableSql","args":["t",{"columns":["TEXT","INTEGER"]}],"ok":"CREATE TABLE IF NOT EXISTS t (0 TEXT, 1 INTEGER)","post":true}
+{"fn":"buildCreateTableSql","args":["t",{"columns":"ab"}],"ok":"CREATE TABLE IF NOT EXISTS t (0 a, 1 b)","post":true}
+{"fn":"buildCreateTableSql","args":["t",{"columns":{"a":5,"b":true,"c":null,"d":[1,2],"e":{"x":1}}}],"ok":"CREATE TABLE IF NOT EXISTS t (a 5, b true, c null, d 1,2, e [object Object])","post":true}
+{"fn":"buildCreateTableSql","args":["t",{"columns":{"a":"TEXT"},"primaryKey":0}],"ok":"CREATE TABLE IF NOT EXISTS t (a TEXT)","post":true}
+{"fn":"buildCreateTableSql","args":["t",{"columns":{"a":"TEXT"},"primaryKey":"X"}],"ok":"CREATE TABLE IF NOT EXISTS t (a TEXT, X)","post":true}
+{"fn":"buildCreateTableSql","args":["t",{"columns":{"a":"TEXT"},"primaryKey":{"$undefined":true}}],"ok":"CREATE TABLE IF NOT EXISTS t (a TEXT)","post":true}
+{"fn":"buildCreateTableSql","args":["t",{"columns":{"a":"TEXT"},"primaryKey":5}],"ok":"CREATE TABLE IF NOT EXISTS t (a TEXT, 5)","post":true}
+{"fn":"buildCreateTableSql","args":[{"$utf16":[116]},{"columns":{"a":"TEXT"}}],"ok":"CREATE TABLE IF NOT EXISTS t (a TEXT)","post":true}
+{"fn":"buildCreateTableSql","args":["t",{"columns":{"$utf16":[97,98]}}],"ok":"CREATE TABLE IF NOT EXISTS t (0 a, 1 b)","post":true}
+{"fn":"buildCreateTableSql","args":["t",{"columns":{"$bytes":[104,105]}}],"ok":"CREATE TABLE IF NOT EXISTS t (0 104, 1 105)","post":true}
+{"fn":"buildCreateTableSql","args":["t",{"columns":{"$undefined":true}}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":["t",{"columns":{"$num":"NaN"}}],"ok":"CREATE TABLE IF NOT EXISTS t ()","post":true}
+{"fn":"buildCreateTableSql","args":["t",{"columns":{"$map":[["a",1]]}}],"ok":"CREATE TABLE IF NOT EXISTS t ()","post":true}
+{"fn":"buildCreateTableSql","args":["t",null],"error":"Cannot read properties of null (reading 'columns')","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":["t",{"$utf16":[116]}],"error":"Cannot convert undefined or null to object","error_type":"TypeError","post":true}
+{"fn":"buildCreateTableSql","args":["t",{"columns":{"a":"TEXT"},"primaryKey":[]}],"ok":"CREATE TABLE IF NOT EXISTS t (a TEXT, )","post":true}
+{"fn":"buildCreateTableSql","args":["t",{"columns":{"a":"TEXT"},"primaryKey":[1,2]}],"ok":"CREATE TABLE IF NOT EXISTS t (a TEXT, 1,2)","post":true}
+{"fn":"buildCreateTableSql","args":["t",{"columns":{"a":"TEXT"},"primaryKey":{"x":1}}],"ok":"CREATE TABLE IF NOT EXISTS t (a TEXT, [object Object])","post":true}
+{"fn":"buildCreateTableSql","args":[5,{"columns":{"a":"TEXT"}}],"ok":"CREATE TABLE IF NOT EXISTS 5 (a TEXT)","post":true}
+{"fn":"buildCreateTableSql","args":[true,{"columns":{"a":"TEXT"}}],"ok":"CREATE TABLE IF NOT EXISTS true (a TEXT)","post":true}
+{"fn":"buildCreateTableSql","args":[["t"],{"columns":{"a":"TEXT"}}],"ok":"CREATE TABLE IF NOT EXISTS t (a TEXT)","post":true}
+{"fn":"buildCreateTableSql","args":["t",{"columns":{"a":"TEXT"},"primaryKey":"PRIMARY KEY (a)","extra":1}],"ok":"CREATE TABLE IF NOT EXISTS t (a TEXT, PRIMARY KEY (a))","post":true}
+{"fn":"buildCreateTableSql","args":["",{"columns":{}}],"ok":"CREATE TABLE IF NOT EXISTS  ()","post":true}

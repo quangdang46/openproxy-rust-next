@@ -1,0 +1,39 @@
+{
+  "unit": "src/lib/oauth/providers/",
+  "files": 38,
+  "fingerprint": "837d413832f87da2",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 558,
+  "cases_hash": "d05820dc81e1fb63",
+  "coverage": {
+    "lines": 355,
+    "reached": 326,
+    "files": [
+      {
+        "file": "src/lib/oauth/constants/oauth.js",
+        "lines": 236,
+        "reached": 226,
+        "missed": "16-18, 58-59, 75-79"
+      },
+      {
+        "file": "src/lib/oauth/providers/_shared.js",
+        "lines": 13,
+        "reached": 13,
+        "missed": ""
+      },
+      {
+        "file": "src/lib/oauth/providers/xiaomi-mimo.js",
+        "lines": 106,
+        "reached": 87,
+        "missed": "16, 18-21, 23, 25-26, 83-84, 115-123"
+      }
+    ]
+  },
+  "generated": 558,
+  "dropped": 0,
+  "inapplicable": 0
+}

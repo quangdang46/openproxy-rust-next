@@ -1,0 +1,20 @@
+{"fn":"sentinelHash","args":[{"a":"b"}],"ok":"ab3e7c0b","post":true}
+{"fn":"sentinelHash","args":[["a",1]],"error":"input.charCodeAt is not a function","error_type":"TypeError","post":true}
+{"fn":"sentinelHash","args":[null],"error":"Cannot read properties of null (reading 'length')","error_type":"TypeError","post":true}
+{"fn":"sentinelHash","args":[{}],"ok":"ab3e7c0b","post":true}
+{"fn":"sentinelHash","args":[{"a":{"b":"c"}}],"ok":"ab3e7c0b","post":true}
+{"fn":"sentinelHash","args":[true],"ok":"ab3e7c0b","post":true}
+{"fn":"sentinelHash","args":[0],"ok":"ab3e7c0b","post":true}
+{"fn":"sentinelHash","args":["x"],"ok":"2f5cf62c","post":true}
+{"fn":"sentinelHash","args":[[]],"ok":"ab3e7c0b","post":true}
+{"fn":"sentinelHash","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":"ab3e7c0b","post":true}
+{"fn":"sentinelHash","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":"ab3e7c0b","post":true}
+{"fn":"sentinelHash","args":[[3,1,2]],"error":"input.charCodeAt is not a function","error_type":"TypeError","post":true}
+{"fn":"sentinelHash","args":["hello"],"ok":"888d766e","post":true}
+{"fn":"sentinelHash","args":["héllo😀"],"ok":"dff44228","post":true}
+{"fn":"sentinelHash","args":[{"length":3}],"error":"input.charCodeAt is not a function","error_type":"TypeError","post":true}
+{"fn":"sentinelHash","args":[{"length":"2"}],"error":"input.charCodeAt is not a function","error_type":"TypeError","post":true}
+{"fn":"sentinelHash","args":[{"length":0}],"ok":"ab3e7c0b","post":true}
+{"fn":"sentinelHash","args":[{"length":-1}],"ok":"ab3e7c0b","post":true}
+{"fn":"sentinelHash","args":[{"length":null}],"ok":"ab3e7c0b","post":true}
+{"fn":"sentinelHash","args":[{"length":[2]}],"error":"input.charCodeAt is not a function","error_type":"TypeError","post":true}

@@ -1,0 +1,69 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "unit": "open-sse/utils/streamHandler.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "stream-handler",
+  "exports": [],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "pipeWithDisconnect",
+      "file": "open-sse/utils/streamHandler.js",
+      "line": 195,
+      "reason": "calls its parameter `onAbortTerminal`: a function value cannot cross the bridge"
+    },
+    {
+      "name": "createStreamController",
+      "file": "open-sse/utils/streamHandler.js",
+      "line": 18,
+      "params": [
+        {
+          "name": "arg0",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "prints": true,
+      "reason": "ReadableStream controller + abort/disconnect callbacks \u2014 streams cannot cross; stays JS"
+    },
+    {
+      "name": "createDisconnectAwareStream",
+      "file": "open-sse/utils/streamHandler.js",
+      "line": 102,
+      "params": [
+        {
+          "name": "transformStream",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "streamController",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "onAbortTerminal",
+          "ts_type": "function",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "pipeThrough/tee stream wiring \u2014 streams cannot cross; stays JS"
+    }
+  ]
+}

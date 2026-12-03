@@ -1,48 +1,48 @@
-{"fn":"validateMicrosoftTokenEndpoint","args":[{"a":"b"}],"error":"token_endpoint is required"}
-{"fn":"validateMicrosoftTokenEndpoint","args":[{"a":{"b":"c"}}],"error":"token_endpoint is required"}
-{"fn":"validateMicrosoftTokenEndpoint","args":["x"],"error":"token_endpoint must be a valid URL"}
-{"fn":"validateMicrosoftTokenEndpoint","args":[["a",1]],"error":"token_endpoint is required"}
-{"fn":"validateMicrosoftTokenEndpoint","args":[true],"error":"token_endpoint is required"}
-{"fn":"validateMicrosoftTokenEndpoint","args":[{}],"error":"token_endpoint is required"}
-{"fn":"validateMicrosoftTokenEndpoint","args":[null],"error":"token_endpoint is required"}
-{"fn":"validateMicrosoftTokenEndpoint","args":[0],"error":"token_endpoint is required"}
-{"fn":"validateMicrosoftTokenEndpoint","args":[[]],"error":"token_endpoint is required"}
-{"fn":"validateMicrosoftTokenEndpoint","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"token_endpoint is required"}
-{"fn":"validateMicrosoftTokenEndpoint","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"token_endpoint is required"}
-{"fn":"validateMicrosoftTokenEndpoint","args":[[3,1,2]],"error":"token_endpoint is required"}
-{"fn":"normalizeScope","args":[{"a":"b"}],"ok":""}
-{"fn":"normalizeScope","args":[0],"ok":""}
-{"fn":"normalizeScope","args":[true],"ok":""}
-{"fn":"normalizeScope","args":["x"],"ok":"x"}
-{"fn":"normalizeScope","args":[[]],"ok":""}
-{"fn":"normalizeScope","args":[null],"ok":""}
-{"fn":"normalizeScope","args":[["a",1]],"ok":"a"}
-{"fn":"normalizeScope","args":[{}],"ok":""}
-{"fn":"normalizeScope","args":[{"a":{"b":"c"}}],"ok":""}
-{"fn":"normalizeScope","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":""}
-{"fn":"normalizeScope","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":""}
-{"fn":"normalizeScope","args":[[3,1,2]],"ok":""}
-{"fn":"decodeJwtPayload","args":[null],"ok":null}
-{"fn":"decodeJwtPayload","args":[[]],"ok":null}
-{"fn":"decodeJwtPayload","args":[0],"ok":null}
-{"fn":"decodeJwtPayload","args":[{"a":"b"}],"ok":null}
-{"fn":"decodeJwtPayload","args":["x"],"ok":null}
-{"fn":"decodeJwtPayload","args":[{"a":{"b":"c"}}],"ok":null}
-{"fn":"decodeJwtPayload","args":[{}],"ok":null}
-{"fn":"decodeJwtPayload","args":[["a",1]],"ok":null}
-{"fn":"decodeJwtPayload","args":[true],"ok":null}
-{"fn":"decodeJwtPayload","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":null}
-{"fn":"decodeJwtPayload","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":null}
-{"fn":"decodeJwtPayload","args":[[3,1,2]],"ok":null}
-{"fn":"normalizeKiroExternalIdpAuth","args":[0],"error":"CLIProxyAPI auth JSON is required"}
-{"fn":"normalizeKiroExternalIdpAuth","args":[null],"error":"CLIProxyAPI auth JSON is required"}
-{"fn":"normalizeKiroExternalIdpAuth","args":[true],"error":"CLIProxyAPI auth JSON is required"}
-{"fn":"normalizeKiroExternalIdpAuth","args":["x"],"error":"CLIProxyAPI auth JSON is invalid"}
-{"fn":"normalizeKiroExternalIdpAuth","args":[{"a":{"b":"c"}}],"error":"token_endpoint is required"}
-{"fn":"normalizeKiroExternalIdpAuth","args":[{"a":"b"}],"error":"token_endpoint is required"}
-{"fn":"normalizeKiroExternalIdpAuth","args":[{}],"error":"token_endpoint is required"}
-{"fn":"normalizeKiroExternalIdpAuth","args":[[]],"error":"token_endpoint is required"}
-{"fn":"normalizeKiroExternalIdpAuth","args":[["a",1]],"error":"token_endpoint is required"}
-{"fn":"normalizeKiroExternalIdpAuth","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"token_endpoint is required"}
-{"fn":"normalizeKiroExternalIdpAuth","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"token_endpoint is required"}
-{"fn":"normalizeKiroExternalIdpAuth","args":[[3,1,2]],"error":"token_endpoint is required"}
+{"fn":"validateMicrosoftTokenEndpoint","args":[{"a":"b"}],"error":"token_endpoint is required","error_type":"Error","post":true}
+{"fn":"validateMicrosoftTokenEndpoint","args":[{"a":{"b":"c"}}],"error":"token_endpoint is required","error_type":"Error","post":true}
+{"fn":"validateMicrosoftTokenEndpoint","args":["x"],"error":"token_endpoint must be a valid URL","error_type":"Error","post":true}
+{"fn":"validateMicrosoftTokenEndpoint","args":[["a",1]],"error":"token_endpoint is required","error_type":"Error","post":true}
+{"fn":"validateMicrosoftTokenEndpoint","args":[true],"error":"token_endpoint is required","error_type":"Error","post":true}
+{"fn":"validateMicrosoftTokenEndpoint","args":[{}],"error":"token_endpoint is required","error_type":"Error","post":true}
+{"fn":"validateMicrosoftTokenEndpoint","args":[null],"error":"token_endpoint is required","error_type":"Error","post":true}
+{"fn":"validateMicrosoftTokenEndpoint","args":[0],"error":"token_endpoint is required","error_type":"Error","post":true}
+{"fn":"validateMicrosoftTokenEndpoint","args":[[]],"error":"token_endpoint is required","error_type":"Error","post":true}
+{"fn":"validateMicrosoftTokenEndpoint","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"token_endpoint is required","error_type":"Error","post":true}
+{"fn":"validateMicrosoftTokenEndpoint","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"token_endpoint is required","error_type":"Error","post":true}
+{"fn":"validateMicrosoftTokenEndpoint","args":[[3,1,2]],"error":"token_endpoint is required","error_type":"Error","post":true}
+{"fn":"normalizeScope","args":[{"a":"b"}],"ok":"","post":true}
+{"fn":"normalizeScope","args":[0],"ok":"","post":true}
+{"fn":"normalizeScope","args":[true],"ok":"","post":true}
+{"fn":"normalizeScope","args":["x"],"ok":"x","post":true}
+{"fn":"normalizeScope","args":[[]],"ok":"","post":true}
+{"fn":"normalizeScope","args":[null],"ok":"","post":true}
+{"fn":"normalizeScope","args":[["a",1]],"ok":"a","post":true}
+{"fn":"normalizeScope","args":[{}],"ok":"","post":true}
+{"fn":"normalizeScope","args":[{"a":{"b":"c"}}],"ok":"","post":true}
+{"fn":"normalizeScope","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":"","post":true}
+{"fn":"normalizeScope","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":"","post":true}
+{"fn":"normalizeScope","args":[[3,1,2]],"ok":"","post":true}
+{"fn":"decodeJwtPayload","args":[null],"ok":null,"post":true}
+{"fn":"decodeJwtPayload","args":[[]],"ok":null,"post":true}
+{"fn":"decodeJwtPayload","args":[0],"ok":null,"post":true}
+{"fn":"decodeJwtPayload","args":[{"a":"b"}],"ok":null,"post":true}
+{"fn":"decodeJwtPayload","args":["x"],"ok":null,"post":true}
+{"fn":"decodeJwtPayload","args":[{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"decodeJwtPayload","args":[{}],"ok":null,"post":true}
+{"fn":"decodeJwtPayload","args":[["a",1]],"ok":null,"post":true}
+{"fn":"decodeJwtPayload","args":[true],"ok":null,"post":true}
+{"fn":"decodeJwtPayload","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":null,"post":true}
+{"fn":"decodeJwtPayload","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":null,"post":true}
+{"fn":"decodeJwtPayload","args":[[3,1,2]],"ok":null,"post":true}
+{"fn":"normalizeKiroExternalIdpAuth","args":[0],"error":"CLIProxyAPI auth JSON is required","error_type":"Error","post":true}
+{"fn":"normalizeKiroExternalIdpAuth","args":[null],"error":"CLIProxyAPI auth JSON is required","error_type":"Error","post":true}
+{"fn":"normalizeKiroExternalIdpAuth","args":[true],"error":"CLIProxyAPI auth JSON is required","error_type":"Error","post":true}
+{"fn":"normalizeKiroExternalIdpAuth","args":["x"],"error":"CLIProxyAPI auth JSON is invalid","error_type":"Error","post":true}
+{"fn":"normalizeKiroExternalIdpAuth","args":[{"a":{"b":"c"}}],"error":"token_endpoint is required","error_type":"Error","post":true}
+{"fn":"normalizeKiroExternalIdpAuth","args":[{"a":"b"}],"error":"token_endpoint is required","error_type":"Error","post":true}
+{"fn":"normalizeKiroExternalIdpAuth","args":[{}],"error":"token_endpoint is required","error_type":"Error","post":true}
+{"fn":"normalizeKiroExternalIdpAuth","args":[[]],"error":"token_endpoint is required","error_type":"Error","post":true}
+{"fn":"normalizeKiroExternalIdpAuth","args":[["a",1]],"error":"token_endpoint is required","error_type":"Error","post":true}
+{"fn":"normalizeKiroExternalIdpAuth","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"token_endpoint is required","error_type":"Error","post":true}
+{"fn":"normalizeKiroExternalIdpAuth","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"token_endpoint is required","error_type":"Error","post":true}
+{"fn":"normalizeKiroExternalIdpAuth","args":[[3,1,2]],"error":"token_endpoint is required","error_type":"Error","post":true}

@@ -1,0 +1,45 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "unit": "src/app/api/models/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "api-models",
+  "exports": [],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "GET",
+      "file": "src/app/api/models/route.js",
+      "line": 9,
+      "params": [],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "prints": true,
+      "reason": "Next.js route handler: model-alias/disabled/custom-model DB (@/models, @/lib/disabledModelsDb) + AI_MODELS/ALIAS_TO_ID constants + open-sse capabilities + NextResponse/console.log \u2014 stays JS-side"
+    },
+    {
+      "name": "PUT",
+      "file": "src/app/api/models/route.js",
+      "line": 86,
+      "params": [
+        {
+          "name": "request",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "prints": true,
+      "reason": "Next.js route handler: model-alias/disabled/custom-model DB (@/models, @/lib/disabledModelsDb) + AI_MODELS/ALIAS_TO_ID constants + open-sse capabilities + NextResponse/console.log \u2014 stays JS-side"
+    }
+  ]
+}

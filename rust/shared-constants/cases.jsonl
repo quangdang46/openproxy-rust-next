@@ -1,0 +1,212 @@
+{"fn":"getProviderModelsForMapping","args":[0],"error":"providers.forEach is not a function","error_type":"TypeError","post":true}
+{"fn":"getProviderModelsForMapping","args":[null],"error":"Cannot read properties of null (reading 'forEach')","error_type":"TypeError","post":true}
+{"fn":"getProviderModelsForMapping","args":[[]],"ok":[],"post":true}
+{"fn":"getProviderModelsForMapping","args":[{}],"error":"providers.forEach is not a function","error_type":"TypeError","post":true}
+{"fn":"getProviderModelsForMapping","args":[{"a":{"b":"c"}}],"error":"providers.forEach is not a function","error_type":"TypeError","post":true}
+{"fn":"getProviderModelsForMapping","args":[true],"error":"providers.forEach is not a function","error_type":"TypeError","post":true}
+{"fn":"getProviderModelsForMapping","args":["x"],"error":"providers.forEach is not a function","error_type":"TypeError","post":true}
+{"fn":"getProviderModelsForMapping","args":[["a",1]],"ok":[],"post":true}
+{"fn":"getProviderModelsForMapping","args":[{"a":"b"}],"error":"providers.forEach is not a function","error_type":"TypeError","post":true}
+{"fn":"getProviderModelsForMapping","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"providers.forEach is not a function","error_type":"TypeError","post":true}
+{"fn":"getProviderModelsForMapping","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"providers.forEach is not a function","error_type":"TypeError","post":true}
+{"fn":"getProviderModelsForMapping","args":[[3,1,2]],"ok":[],"post":true}
+{"fn":"buildManagedMcpServers","args":[0],"ok":[],"post":true}
+{"fn":"buildManagedMcpServers","args":[true],"ok":[],"post":true}
+{"fn":"buildManagedMcpServers","args":[{}],"ok":[],"post":true}
+{"fn":"buildManagedMcpServers","args":[{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"buildManagedMcpServers","args":[{"a":"b"}],"ok":[],"post":true}
+{"fn":"buildManagedMcpServers","args":["x"],"ok":[],"post":true}
+{"fn":"buildManagedMcpServers","args":[null],"ok":[],"post":true}
+{"fn":"buildManagedMcpServers","args":[["a",1]],"ok":[],"post":true}
+{"fn":"buildManagedMcpServers","args":[[]],"ok":[],"post":true}
+{"fn":"buildManagedMcpServers","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":[],"post":true}
+{"fn":"buildManagedMcpServers","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":[],"post":true}
+{"fn":"buildManagedMcpServers","args":[[3,1,2]],"ok":[],"post":true}
+{"fn":"keyAccessDeniedMessage","args":[[]],"ok":"This API key is not allowed to use model \"\"","post":true}
+{"fn":"keyAccessDeniedMessage","args":["x"],"ok":"This API key is not allowed to use model \"x\"","post":true}
+{"fn":"keyAccessDeniedMessage","args":[["a",1]],"ok":"This API key is not allowed to use model \"a,1\"","post":true}
+{"fn":"keyAccessDeniedMessage","args":[{"a":{"b":"c"}}],"ok":"This API key is not allowed to use model \"[object Object]\"","post":true}
+{"fn":"keyAccessDeniedMessage","args":[true],"ok":"This API key is not allowed to use model \"true\"","post":true}
+{"fn":"keyAccessDeniedMessage","args":[{}],"ok":"This API key is not allowed to use model \"[object Object]\"","post":true}
+{"fn":"keyAccessDeniedMessage","args":[null],"ok":"This API key is not allowed to use model \"null\"","post":true}
+{"fn":"keyAccessDeniedMessage","args":[0],"ok":"This API key is not allowed to use model \"0\"","post":true}
+{"fn":"keyAccessDeniedMessage","args":[{"a":"b"}],"ok":"This API key is not allowed to use model \"[object Object]\"","post":true}
+{"fn":"keyAccessDeniedMessage","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":"This API key is not allowed to use model \"[object Object]\"","post":true}
+{"fn":"keyAccessDeniedMessage","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":"This API key is not allowed to use model \"[object Object]\"","post":true}
+{"fn":"keyAccessDeniedMessage","args":[[3,1,2]],"ok":"This API key is not allowed to use model \"3,1,2\"","post":true}
+{"fn":"getModelKind","args":[{},{"a":"b"}],"ok":{"a":"b"},"post":true}
+{"fn":"getModelKind","args":[{"a":{"b":"c"}},null],"ok":null,"post":true}
+{"fn":"getModelKind","args":[{"a":"b"},true],"ok":true,"post":true}
+{"fn":"getModelKind","args":["x",0],"ok":0,"post":true}
+{"fn":"getModelKind","args":[0,0],"ok":0,"post":true}
+{"fn":"getModelKind","args":[true,"x"],"ok":"x","post":true}
+{"fn":"getModelKind","args":[["a",1],"x"],"ok":"x","post":true}
+{"fn":"getModelKind","args":["x",{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"getModelKind","args":["x",["a",1]],"ok":["a",1],"post":true}
+{"fn":"getModelKind","args":[{},{}],"ok":{},"post":true}
+{"fn":"getModelKind","args":[{"a":"b"},["a",1]],"ok":["a",1],"post":true}
+{"fn":"getModelKind","args":[{"a":"b"},"x"],"ok":"x","post":true}
+{"fn":"getModelKind","args":[0,true],"ok":true,"post":true}
+{"fn":"getModelKind","args":["x",true],"ok":true,"post":true}
+{"fn":"getModelKind","args":[null,["a",1]],"ok":["a",1],"post":true}
+{"fn":"getModelKind","args":[0,{}],"ok":{},"post":true}
+{"fn":"getModelKind","args":[null,"x"],"ok":"x","post":true}
+{"fn":"getModelKind","args":[true,{"a":"b"}],"ok":{"a":"b"},"post":true}
+{"fn":"getModelKind","args":[true,null],"ok":null,"post":true}
+{"fn":"getModelKind","args":[["a",1],{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"getModelKind","args":[{"a":"b"},{"$undefined":true}],"ok":null,"post":true}
+{"fn":"getModelKind","args":[null],"ok":null,"post":true}
+{"fn":"getModelKind","args":[0],"ok":null,"post":true}
+{"fn":"getModelKind","args":[{},0],"ok":0,"post":true}
+{"fn":"getModelKind","args":[{"a":"b"},{"a":"b"}],"ok":{"a":"b"},"post":true}
+{"fn":"getModelKind","args":[0,"x"],"ok":"x","post":true}
+{"fn":"getModelKind","args":[{},{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"getModelKind","args":[[],{"a":"b"}],"ok":{"a":"b"},"post":true}
+{"fn":"getModelKind","args":[["a",1],true],"ok":true,"post":true}
+{"fn":"getModelKind","args":[[],["a",1]],"ok":["a",1],"post":true}
+{"fn":"getModelKind","args":[true,{}],"ok":{},"post":true}
+{"fn":"getModelKind","args":[[]],"ok":null,"post":true}
+{"fn":"getModelKind","args":[0,["a",1]],"ok":["a",1],"post":true}
+{"fn":"getModelKind","args":[[],null],"ok":null,"post":true}
+{"fn":"getModelKind","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"getModelKind","args":[["a",1],[]],"ok":[],"post":true}
+{"fn":"getModelKind","args":["x","x"],"ok":"x","post":true}
+{"fn":"getModelKind","args":[["a",1],{"a":"b"}],"ok":{"a":"b"},"post":true}
+{"fn":"getModelKind","args":[["a",1],{}],"ok":{},"post":true}
+{"fn":"getModelKind","args":[{"a":"b"},0],"ok":0,"post":true}
+{"fn":"getModelKind","args":[["a",1]],"ok":null,"post":true}
+{"fn":"getModelKind","args":[0,{"a":"b"}],"ok":{"a":"b"},"post":true}
+{"fn":"getModelKind","args":[{"a":{"b":"c"}},{"$undefined":true}],"ok":null,"post":true}
+{"fn":"getModelKind","args":[["a",1],0],"ok":0,"post":true}
+{"fn":"getModelKind","args":[{},null],"ok":null,"post":true}
+{"fn":"getModelKind","args":["x",null],"ok":null,"post":true}
+{"fn":"getModelKind","args":["x",{"$undefined":true}],"ok":null,"post":true}
+{"fn":"getModelKind","args":[{"a":"b"},[]],"ok":[],"post":true}
+{"fn":"getModelKind","args":[null,{"a":"b"}],"ok":{"a":"b"},"post":true}
+{"fn":"getModelKind","args":[{},["a",1]],"ok":["a",1],"post":true}
+{"fn":"getModelKind","args":[[],{}],"ok":{},"post":true}
+{"fn":"getModelKind","args":[true,["a",1]],"ok":["a",1],"post":true}
+{"fn":"getModelKind","args":[["a",1],null],"ok":null,"post":true}
+{"fn":"getModelKind","args":[{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"getModelKind","args":[null,null],"ok":null,"post":true}
+{"fn":"getModelKind","args":[[],{"$undefined":true}],"ok":null,"post":true}
+{"fn":"getModelKind","args":[{"a":{"b":"c"}},true],"ok":true,"post":true}
+{"fn":"getModelKind","args":[null,{"$undefined":true}],"ok":null,"post":true}
+{"fn":"getModelKind","args":[true,0],"ok":0,"post":true}
+{"fn":"getModelKind","args":[[],0],"ok":0,"post":true}
+{"fn":"getModelKind","args":["x",[]],"ok":[],"post":true}
+{"fn":"getModelKind","args":[[],true],"ok":true,"post":true}
+{"fn":"getModelKind","args":[0,{"$undefined":true}],"ok":null,"post":true}
+{"fn":"getModelKind","args":[{"a":{"b":"c"}},"x"],"ok":"x","post":true}
+{"fn":"getModelKind","args":["x",{}],"ok":{},"post":true}
+{"fn":"getModelKind","args":[true,{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"getModelKind","args":[true,true],"ok":true,"post":true}
+{"fn":"getModelKind","args":[null,{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"getModelKind","args":["x"],"ok":null,"post":true}
+{"fn":"getModelKind","args":[true,[]],"ok":[],"post":true}
+{"fn":"getModelKind","args":[{},true],"ok":true,"post":true}
+{"fn":"getModelKind","args":[["a",1],["a",1]],"ok":["a",1],"post":true}
+{"fn":"getModelKind","args":[{"a":{"b":"c"}},[]],"ok":[],"post":true}
+{"fn":"getModelKind","args":[{"a":{"b":"c"}},0],"ok":0,"post":true}
+{"fn":"getModelKind","args":[null,{}],"ok":{},"post":true}
+{"fn":"getModelKind","args":[[],"x"],"ok":"x","post":true}
+{"fn":"getModelKind","args":[{"a":"b"},null],"ok":null,"post":true}
+{"fn":"getModelKind","args":[true,{"$undefined":true}],"ok":null,"post":true}
+{"fn":"getModelKind","args":[true],"ok":null,"post":true}
+{"fn":"getModelKind","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"getModelKind","args":[{},{"$undefined":true}],"ok":null,"post":true}
+{"fn":"getModelKind","args":[null,0],"ok":0,"post":true}
+{"fn":"getModelKind","args":[{"a":{"b":"c"}},["a",1]],"ok":["a",1],"post":true}
+{"fn":"getModelKind","args":[{"a":"b"},{}],"ok":{},"post":true}
+{"fn":"getModelKind","args":[["a",1],{"$undefined":true}],"ok":null,"post":true}
+{"fn":"getModelKind","args":[{},[]],"ok":[],"post":true}
+{"fn":"getModelKind","args":[0,null],"ok":null,"post":true}
+{"fn":"getModelKind","args":[{"a":"b"}],"ok":null,"post":true}
+{"fn":"getModelKind","args":[[],[]],"ok":[],"post":true}
+{"fn":"getModelKind","args":[{"a":{"b":"c"}},{}],"ok":{},"post":true}
+{"fn":"getModelKind","args":[null,true],"ok":true,"post":true}
+{"fn":"getModelKind","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":{"a":"b"},"post":true}
+{"fn":"getModelKind","args":["x",{"a":"b"}],"ok":{"a":"b"},"post":true}
+{"fn":"getModelKind","args":[{},"x"],"ok":"x","post":true}
+{"fn":"getModelKind","args":[{}],"ok":null,"post":true}
+{"fn":"getModelKind","args":[null,[]],"ok":[],"post":true}
+{"fn":"getModelKind","args":[[],{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"getModelKind","args":[0,[]],"ok":[],"post":true}
+{"fn":"getModelKind","args":["x","X"],"ok":"X","post":true}
+{"fn":"getModelKind","args":[0,{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"getModelKind","args":["X","x"],"ok":"x","post":true}
+{"fn":"getModelKind","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":"b"}],"ok":{"a":"b"},"post":true}
+{"fn":"getModelKind","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":"b"}],"ok":{"a":"b"},"post":true}
+{"fn":"getModelKind","args":[[3,1,2],{"a":"b"}],"ok":{"a":"b"},"post":true}
+{"fn":"isSttTransport","args":[["a",1]],"ok":false,"post":true}
+{"fn":"isSttTransport","args":[true],"ok":false,"post":true}
+{"fn":"isSttTransport","args":[{"a":"b"}],"ok":false,"post":true}
+{"fn":"isSttTransport","args":[{}],"ok":false,"post":true}
+{"fn":"isSttTransport","args":[0],"ok":false,"post":true}
+{"fn":"isSttTransport","args":[[]],"ok":false,"post":true}
+{"fn":"isSttTransport","args":["x"],"ok":false,"post":true}
+{"fn":"isSttTransport","args":[{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"isSttTransport","args":[null],"ok":false,"post":true}
+{"fn":"isSttTransport","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":false,"post":true}
+{"fn":"isSttTransport","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":false,"post":true}
+{"fn":"isSttTransport","args":[[3,1,2]],"ok":false,"post":true}
+{"fn":"isOpenAICompatibleProvider","args":[["a",1]],"ok":false,"post":true}
+{"fn":"isOpenAICompatibleProvider","args":[{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"isOpenAICompatibleProvider","args":[null],"ok":false,"post":true}
+{"fn":"isOpenAICompatibleProvider","args":[{"a":"b"}],"ok":false,"post":true}
+{"fn":"isOpenAICompatibleProvider","args":["x"],"ok":false,"post":true}
+{"fn":"isOpenAICompatibleProvider","args":[{}],"ok":false,"post":true}
+{"fn":"isOpenAICompatibleProvider","args":[true],"ok":false,"post":true}
+{"fn":"isOpenAICompatibleProvider","args":[[]],"ok":false,"post":true}
+{"fn":"isOpenAICompatibleProvider","args":[0],"ok":false,"post":true}
+{"fn":"isOpenAICompatibleProvider","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":false,"post":true}
+{"fn":"isOpenAICompatibleProvider","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":false,"post":true}
+{"fn":"isOpenAICompatibleProvider","args":[[3,1,2]],"ok":false,"post":true}
+{"fn":"isAnthropicCompatibleProvider","args":[["a",1]],"ok":false,"post":true}
+{"fn":"isAnthropicCompatibleProvider","args":[0],"ok":false,"post":true}
+{"fn":"isAnthropicCompatibleProvider","args":[[]],"ok":false,"post":true}
+{"fn":"isAnthropicCompatibleProvider","args":[{}],"ok":false,"post":true}
+{"fn":"isAnthropicCompatibleProvider","args":[{"a":"b"}],"ok":false,"post":true}
+{"fn":"isAnthropicCompatibleProvider","args":["x"],"ok":false,"post":true}
+{"fn":"isAnthropicCompatibleProvider","args":[true],"ok":false,"post":true}
+{"fn":"isAnthropicCompatibleProvider","args":[{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"isAnthropicCompatibleProvider","args":[null],"ok":false,"post":true}
+{"fn":"isAnthropicCompatibleProvider","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":false,"post":true}
+{"fn":"isAnthropicCompatibleProvider","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":false,"post":true}
+{"fn":"isAnthropicCompatibleProvider","args":[[3,1,2]],"ok":false,"post":true}
+{"fn":"isCustomEmbeddingProvider","args":[true],"ok":false,"post":true}
+{"fn":"isCustomEmbeddingProvider","args":[[]],"ok":false,"post":true}
+{"fn":"isCustomEmbeddingProvider","args":[0],"ok":false,"post":true}
+{"fn":"isCustomEmbeddingProvider","args":[{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"isCustomEmbeddingProvider","args":[["a",1]],"ok":false,"post":true}
+{"fn":"isCustomEmbeddingProvider","args":[{"a":"b"}],"ok":false,"post":true}
+{"fn":"isCustomEmbeddingProvider","args":[null],"ok":false,"post":true}
+{"fn":"isCustomEmbeddingProvider","args":[{}],"ok":false,"post":true}
+{"fn":"isCustomEmbeddingProvider","args":["x"],"ok":false,"post":true}
+{"fn":"isCustomEmbeddingProvider","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":false,"post":true}
+{"fn":"isCustomEmbeddingProvider","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":false,"post":true}
+{"fn":"isCustomEmbeddingProvider","args":[[3,1,2]],"ok":false,"post":true}
+{"fn":"getSkillRawUrl","args":[[]],"ok":"https://raw.githubusercontent.com/decolua/9router/refs/heads/master/skills//SKILL.md","post":true}
+{"fn":"getSkillRawUrl","args":[{}],"ok":"https://raw.githubusercontent.com/decolua/9router/refs/heads/master/skills/[object Object]/SKILL.md","post":true}
+{"fn":"getSkillRawUrl","args":[null],"ok":"https://raw.githubusercontent.com/decolua/9router/refs/heads/master/skills/null/SKILL.md","post":true}
+{"fn":"getSkillRawUrl","args":[{"a":{"b":"c"}}],"ok":"https://raw.githubusercontent.com/decolua/9router/refs/heads/master/skills/[object Object]/SKILL.md","post":true}
+{"fn":"getSkillRawUrl","args":["x"],"ok":"https://raw.githubusercontent.com/decolua/9router/refs/heads/master/skills/x/SKILL.md","post":true}
+{"fn":"getSkillRawUrl","args":[{"a":"b"}],"ok":"https://raw.githubusercontent.com/decolua/9router/refs/heads/master/skills/[object Object]/SKILL.md","post":true}
+{"fn":"getSkillRawUrl","args":[["a",1]],"ok":"https://raw.githubusercontent.com/decolua/9router/refs/heads/master/skills/a,1/SKILL.md","post":true}
+{"fn":"getSkillRawUrl","args":[true],"ok":"https://raw.githubusercontent.com/decolua/9router/refs/heads/master/skills/true/SKILL.md","post":true}
+{"fn":"getSkillRawUrl","args":[0],"ok":"https://raw.githubusercontent.com/decolua/9router/refs/heads/master/skills/0/SKILL.md","post":true}
+{"fn":"getSkillRawUrl","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":"https://raw.githubusercontent.com/decolua/9router/refs/heads/master/skills/[object Object]/SKILL.md","post":true}
+{"fn":"getSkillRawUrl","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":"https://raw.githubusercontent.com/decolua/9router/refs/heads/master/skills/[object Object]/SKILL.md","post":true}
+{"fn":"getSkillRawUrl","args":[[3,1,2]],"ok":"https://raw.githubusercontent.com/decolua/9router/refs/heads/master/skills/3,1,2/SKILL.md","post":true}
+{"fn":"getSkillBlobUrl","args":[{}],"ok":"https://github.com/decolua/9router/blob/master/skills/[object Object]/SKILL.md","post":true}
+{"fn":"getSkillBlobUrl","args":[{"a":{"b":"c"}}],"ok":"https://github.com/decolua/9router/blob/master/skills/[object Object]/SKILL.md","post":true}
+{"fn":"getSkillBlobUrl","args":[["a",1]],"ok":"https://github.com/decolua/9router/blob/master/skills/a,1/SKILL.md","post":true}
+{"fn":"getSkillBlobUrl","args":[true],"ok":"https://github.com/decolua/9router/blob/master/skills/true/SKILL.md","post":true}
+{"fn":"getSkillBlobUrl","args":[{"a":"b"}],"ok":"https://github.com/decolua/9router/blob/master/skills/[object Object]/SKILL.md","post":true}
+{"fn":"getSkillBlobUrl","args":[[]],"ok":"https://github.com/decolua/9router/blob/master/skills//SKILL.md","post":true}
+{"fn":"getSkillBlobUrl","args":[0],"ok":"https://github.com/decolua/9router/blob/master/skills/0/SKILL.md","post":true}
+{"fn":"getSkillBlobUrl","args":["x"],"ok":"https://github.com/decolua/9router/blob/master/skills/x/SKILL.md","post":true}
+{"fn":"getSkillBlobUrl","args":[null],"ok":"https://github.com/decolua/9router/blob/master/skills/null/SKILL.md","post":true}
+{"fn":"getSkillBlobUrl","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":"https://github.com/decolua/9router/blob/master/skills/[object Object]/SKILL.md","post":true}
+{"fn":"getSkillBlobUrl","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":"https://github.com/decolua/9router/blob/master/skills/[object Object]/SKILL.md","post":true}
+{"fn":"getSkillBlobUrl","args":[[3,1,2]],"ok":"https://github.com/decolua/9router/blob/master/skills/3,1,2/SKILL.md","post":true}

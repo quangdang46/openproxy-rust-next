@@ -1,0 +1,24 @@
+{
+ "schema": "rust-anything/bridge@1",
+ "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+ "unit": "src/app/api/headroom/status/",
+ "language": "ts",
+ "kind": "napi",
+ "crate_name": "headroom-status",
+ "exports": [],
+ "classes": [],
+ "js_only": [
+  {
+   "name": "GET",
+   "file": "src/app/api/headroom/status/route.js",
+   "line": 8,
+   "params": [],
+   "returns": "unknown",
+   "is_async": true,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "Headroom status route: getSettings + getHeadroomStatus (HTTP probe) + getManagedPid (process state) + NextResponse \u2014 IO stays JS-side"
+  }
+ ]
+}

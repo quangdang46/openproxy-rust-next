@@ -7,6 +7,8 @@
 
 #![forbid(unsafe_code)]
 
+mod pinned;
+
 use regex::Regex;
 use serde_json::{Map, Value, json};
 use std::sync::LazyLock;
@@ -2810,10 +2812,8 @@ fn validate_kiro_conversation_inner(
 // ---------------------------------------------------------------------------
 
 fn now_millis() -> u64 {
-    std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_millis() as u64)
-        .unwrap_or(0)
+    // `Date.now()` — pinned while `record`/`diff`/`gate` run (pinned.json).
+    pinned::now_ms() as u64
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {

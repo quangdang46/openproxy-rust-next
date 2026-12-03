@@ -1,0 +1,11 @@
+# Agent 08 — 9 units, ~830 LOC
+
+src/lib/updater/  (wave 0, loc 198, readiness 71)
+src/lib/db/migrations/  (wave 1, loc 19, readiness 99)
+src/app/api/cli-tools/claude-settings/  (wave 2, loc 204, readiness 63)
+src/app/api/provider-nodes/  (wave 2, loc 82, readiness 84)
+src/app/api/models/custom/  (wave 2, loc 56, readiness 92)
+src/app/api/oauth/kiro/import-cli-proxy/  (wave 2, loc 33, readiness 100)
+src/app/api/cli-tools/copilot-settings/  (wave 3, loc 123, readiness 79)
+src/app/api/auth/status/  (wave 3, loc 66, readiness 99)
+src/app/api/tunnel/tailscale-check/  (wave 5, loc 49, readiness 85)

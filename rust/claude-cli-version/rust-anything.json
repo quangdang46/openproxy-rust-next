@@ -1,0 +1,42 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "unit": "open-sse/utils/claudeCliVersion.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "claude-cli-version",
+  "exports": [
+    {
+      "name": "getClaudeCliVersion",
+      "file": "open-sse/utils/claudeCliVersion.js",
+      "line": 37,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "setClaudeCliFallback",
+      "file": "open-sse/utils/claudeCliVersion.js",
+      "line": 33,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "applyClaudeCliVersion",
+      "file": "open-sse/utils/claudeCliVersion.js",
+      "line": 70,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    },
+    {
+      "name": "ensureClaudeCliVersion",
+      "file": "open-sse/utils/claudeCliVersion.js",
+      "line": 61,
+      "reason": "async network lookup via injectable fetchImpl + AbortController/setTimeout \u2014 a function value and timers cannot cross the bridge; stays JS (updates JS-side module state current/nextCheckAt/inflight)"
+    }
+  ]
+}

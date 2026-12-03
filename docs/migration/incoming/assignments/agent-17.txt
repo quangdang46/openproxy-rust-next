@@ -1,0 +1,5 @@
+# Agent 17 — 3 units, ~868 LOC
+
+src/sse/utils/  (wave 0, loc 85, readiness 84)
+public/  (wave 0, loc 21, readiness 100)
+open-sse/translator/response/  (wave 1, loc 762, readiness 64)

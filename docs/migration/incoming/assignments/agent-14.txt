@@ -1,0 +1,12 @@
+# Agent 14 — 10 units, ~834 LOC
+
+src/app/api/cli-tools/cline-settings/  (wave 0, loc 115, readiness 70)
+open-sse/handlers/embeddingProviders/  (wave 1, loc 184, readiness 96)
+src/app/api/providers/test-batch/  (wave 2, loc 117, readiness 90)
+gen-thinking-inputs.mjs  (wave 2, loc 89, readiness 100)
+src/app/api/oauth/kiro/import/  (wave 2, loc 50, readiness 88)
+src/app/api/oauth/kiro/api-key/  (wave 2, loc 49, readiness 88)
+src/app/api/proxy-pools/netlify-deploy/  (wave 3, loc 121, readiness 87)
+src/app/api/headroom/extras/  (wave 3, loc 41, readiness 89)
+src/app/api/pxpipe/restart/  (wave 3, loc 13, readiness 96)
+src/proxy.js  (wave 4, loc 55, readiness 85)

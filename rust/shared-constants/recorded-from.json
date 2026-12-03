@@ -1,0 +1,57 @@
+{
+  "unit": "src/shared/constants/",
+  "files": 15,
+  "fingerprint": "cdb93e90446d41ca",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 212,
+  "cases_hash": "45a076c0e448e460",
+  "coverage": {
+    "lines": 980,
+    "reached": 921,
+    "files": [
+      {
+        "file": "src/shared/constants/cliTools.js",
+        "lines": 615,
+        "reached": 608,
+        "missed": "614-620"
+      },
+      {
+        "file": "src/shared/constants/coworkPlugins.js",
+        "lines": 69,
+        "reached": 46,
+        "missed": "42-45, 50-68"
+      },
+      {
+        "file": "src/shared/constants/keyAccess.js",
+        "lines": 19,
+        "reached": 19,
+        "missed": ""
+      },
+      {
+        "file": "src/shared/constants/models.js",
+        "lines": 58,
+        "reached": 52,
+        "missed": "28-33"
+      },
+      {
+        "file": "src/shared/constants/providers.js",
+        "lines": 146,
+        "reached": 123,
+        "missed": "115-121, 125-127, 131-133, 150-159"
+      },
+      {
+        "file": "src/shared/constants/skills.js",
+        "lines": 73,
+        "reached": 73,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 212,
+  "dropped": 0,
+  "inapplicable": 0
+}

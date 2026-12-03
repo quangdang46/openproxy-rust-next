@@ -1,0 +1,31 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "unit": "src/app/api/cli-tools/cowork-mcp-registry/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "cowork-mcp-registry",
+  "exports": [],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "GET",
+      "file": "src/app/api/cli-tools/cowork-mcp-registry/route.js",
+      "line": 61,
+      "params": [
+        {
+          "name": "request",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "\"use server\" Next.js route handler: paginates https://api.anthropic.com/mcp-registry with fetch, keeps mutable globalThis 1h cache, returns NextResponse.json \u2014 network + mutable state; next/server unresolvable outside Next bundler"
+    }
+  ]
+}

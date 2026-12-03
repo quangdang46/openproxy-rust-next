@@ -1,5 +1,27 @@
 {
   "unit": "rust/gemini-to-openai/oracle.mjs",
   "files": 1,
-  "fingerprint": "2ef48ccfc12b5517"
+  "fingerprint": "e642b6c7a17a04b7",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 210,
+  "cases_hash": "412b905d5f471a96",
+  "coverage": {
+    "lines": 180,
+    "reached": 30,
+    "files": [
+      {
+        "file": "rust/gemini-to-openai/oracle.mjs",
+        "lines": 180,
+        "reached": 30,
+        "missed": "19-30, 32-53, 55-63, 65-67, 69-71, 73-75, 77-94, 96-104, 111-113, 115-121, 124-129, 131-147, 149-155, 157-161, 163-178, 184-193"
+      }
+    ]
+  },
+  "generated": 210,
+  "dropped": 0,
+  "inapplicable": 0
 }

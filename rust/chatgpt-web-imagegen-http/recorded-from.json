@@ -1,0 +1,33 @@
+{
+  "unit": "open-sse/executors/chatgpt-web/imageGenHttp.js",
+  "files": 2,
+  "fingerprint": "0d4d6676ea3a5858",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 17,
+  "cases_hash": "9704f52f5dbcaaf5",
+  "coverage": {
+    "lines": 449,
+    "reached": 104,
+    "files": [
+      {
+        "file": "open-sse/executors/chatgpt-web/imageGenHttp.js",
+        "lines": 292,
+        "reached": 50,
+        "missed": "26-30, 33-42, 54-74, 77-82, 85-92, 95-97, 99-126, 128-180, 182-187, 190-194, 196-198, 200-214, 216-234, 236-245, 248-249, 251-260, 262-275, 277-278, 294-304, 306-307, 309-315, 317-318"
+      },
+      {
+        "file": "open-sse/executors/chatgpt-web/sentinel.js",
+        "lines": 157,
+        "reached": 54,
+        "missed": "29-40, 57-80, 84-88, 95-107, 111-115, 118-136, 145-152, 154-170"
+      }
+    ]
+  },
+  "generated": 17,
+  "dropped": 0,
+  "inapplicable": 0
+}

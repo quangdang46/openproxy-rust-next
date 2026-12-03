@@ -1,0 +1,15 @@
+{
+  "unit": "src/app/api/v1/messages/",
+  "files": 2,
+  "fingerprint": "f5ee71f1ed93fe0d",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 0,
+  "cases_hash": "cbf29ce484222325",
+  "generated": 0,
+  "dropped": 0,
+  "inapplicable": 0
+}

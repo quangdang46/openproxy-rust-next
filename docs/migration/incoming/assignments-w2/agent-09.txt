@@ -1,0 +1,5 @@
+# Wave-2 Agent 09 — 3 units, ~3235 LOC
+
+src/lib/db/repos/  (wave 1, loc 1817, readiness 0, status caution)
+src/shared/utils/  (wave 1, loc 983, readiness 0, status caution)
+open-sse/transformer/  (wave 0, loc 435, readiness 58, status caution)

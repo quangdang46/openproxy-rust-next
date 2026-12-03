@@ -1,0 +1,523 @@
+{
+ "schema": "rust-anything/bridge@1",
+ "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+ "unit": "src/shared/utils/",
+ "language": "ts",
+ "kind": "napi",
+ "crate_name": "shared-utils",
+ "exports": [
+  {
+   "name": "parseApiKey",
+   "file": "src/shared/utils/apiKey.js",
+   "line": 49,
+   "params": [
+    {
+     "name": "apiKey",
+     "ts_type": "string",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "{ machineId: string, keyId: string, isNewFormat: boolean } | null",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false
+  },
+  {
+   "name": "verifyApiKeyCrc",
+   "file": "src/shared/utils/apiKey.js",
+   "line": 78,
+   "params": [
+    {
+     "name": "apiKey",
+     "ts_type": "string",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "boolean",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false
+  },
+  {
+   "name": "isNewFormatKey",
+   "file": "src/shared/utils/apiKey.js",
+   "line": 94,
+   "params": [
+    {
+     "name": "apiKey",
+     "ts_type": "string",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "boolean",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false
+  },
+  {
+   "name": "planBulkAdd",
+   "file": "src/shared/utils/bulkAdd.js",
+   "line": 65,
+   "params": [
+    {
+     "name": "lines",
+     "ts_type": "string[]",
+     "optional": false,
+     "rest": false
+    },
+    {
+     "name": "existingNames",
+     "ts_type": "string[]|null|undefined",
+     "optional": false,
+     "rest": false
+    },
+    {
+     "name": "opts",
+     "ts_type": "{isCloudflareAi?: boolean}",
+     "optional": true,
+     "rest": false
+    }
+   ],
+   "returns": "{name: string, apiKey: string, skipped: boolean, providerSpecificData?: object}[]",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false
+  },
+  {
+   "name": "cn",
+   "file": "src/shared/utils/cn.js",
+   "line": 4,
+   "params": [
+    {
+     "name": "classes",
+     "ts_type": "unknown",
+     "optional": true,
+     "rest": true
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false
+  },
+  {
+   "name": "getStatusVariant",
+   "file": "src/shared/utils/connectionStatus.js",
+   "line": 1,
+   "params": [
+    {
+     "name": "isActive",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    },
+    {
+     "name": "effectiveStatus",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false
+  },
+  {
+   "name": "getDeactivatedProviderIds",
+   "file": "src/shared/utils/connectionStatus.js",
+   "line": 14,
+   "params": [
+    {
+     "name": "connections",
+     "ts_type": "Array<{provider: string, isActive?: boolean}>",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "Set<string>",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false
+  },
+  {
+   "name": "getErrorCode",
+   "file": "src/shared/utils/index.js",
+   "line": 20,
+   "params": [
+    {
+     "name": "lastError",
+     "ts_type": "string",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "string|null",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false
+  },
+  {
+   "name": "normalizeAllowList",
+   "file": "src/shared/utils/keyAccess.js",
+   "line": 13,
+   "params": [
+    {
+     "name": "list",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false
+  },
+  {
+   "name": "keyAccessFromColumns",
+   "file": "src/shared/utils/keyAccess.js",
+   "line": 36,
+   "params": [
+    {
+     "name": "restrictedCol",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    },
+    {
+     "name": "allowCol",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false
+  },
+  {
+   "name": "keyAccessToColumns",
+   "file": "src/shared/utils/keyAccess.js",
+   "line": 47,
+   "params": [
+    {
+     "name": "access",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false
+  },
+  {
+   "name": "validateKeyAccessInput",
+   "file": "src/shared/utils/keyAccess.js",
+   "line": 60,
+   "params": [
+    {
+     "name": "input",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "{ ok: true, value: {restricted: boolean, allow: string[]} } | { ok: false, error: string }",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false
+  },
+  {
+   "name": "applyQoderModelNames",
+   "file": "src/shared/utils/providerCustomModels.js",
+   "line": 5,
+   "params": [
+    {
+     "name": "models",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    },
+    {
+     "name": "customModels",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    },
+    {
+     "name": "providerAlias",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false
+  },
+  {
+   "name": "getProviderCustomModelRows",
+   "file": "src/shared/utils/providerCustomModels.js",
+   "line": 13,
+   "params": [
+    {
+     "name": "arg0",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false
+  },
+  {
+   "name": "filterProxyPools",
+   "file": "src/shared/utils/proxyPoolSelection.js",
+   "line": 1,
+   "params": [
+    {
+     "name": "pools",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    },
+    {
+     "name": "status",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false
+  },
+  {
+   "name": "getVisibleProxyPoolSelection",
+   "file": "src/shared/utils/proxyPoolSelection.js",
+   "line": 8,
+   "params": [
+    {
+     "name": "pools",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    },
+    {
+     "name": "selectedIds",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false
+  },
+  {
+   "name": "updateProxyPoolSelection",
+   "file": "src/shared/utils/proxyPoolSelection.js",
+   "line": 13,
+   "params": [
+    {
+     "name": "pools",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    },
+    {
+     "name": "selectedIds",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    },
+    {
+     "name": "arg2",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false
+  },
+  {
+   "name": "collectModelValues",
+   "file": "src/shared/utils/selectableModels.js",
+   "line": 369,
+   "params": [
+    {
+     "name": "groups",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false
+  }
+ ],
+ "classes": [],
+ "js_only": [
+  {
+   "name": "getConsistentMachineId",
+   "file": "src/shared/utils/machineId.js",
+   "line": 49,
+   "reason": "reads the environment (`process.env`): the recording would hold this machine's value"
+  },
+  {
+   "name": "parseSearchQuery",
+   "file": "src/shared/utils/modelSearchFilter.js",
+   "line": 21,
+   "reason": "takes or returns a RegExp"
+  },
+  {
+   "name": "matchesSearch",
+   "file": "src/shared/utils/modelSearchFilter.js",
+   "line": 111,
+   "reason": "uses `ReturnType`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+  },
+  {
+   "name": "filterModelsByQuery",
+   "file": "src/shared/utils/modelSearchFilter.js",
+   "line": 181,
+   "reason": "uses `ReturnType`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+  },
+  {
+   "name": "markProviderIconMissing",
+   "file": "src/shared/utils/providerIcon.js",
+   "line": 46,
+   "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+  },
+  {
+   "name": "assertPublicUrl",
+   "file": "src/shared/utils/ssrfGuard.js",
+   "line": 162,
+   "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+  },
+  {
+   "name": "assertPublicUrlResolved",
+   "file": "src/shared/utils/ssrfGuard.js",
+   "line": 172,
+   "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+  },
+  {
+   "name": "get",
+   "file": "src/shared/utils/api.js",
+   "line": 15,
+   "reason": "fetch() wrapper: performs HTTP requests \u2014 IO-bound, stays in JS"
+  },
+  {
+   "name": "post",
+   "file": "src/shared/utils/api.js",
+   "line": 31,
+   "reason": "fetch() wrapper: performs HTTP requests \u2014 IO-bound, stays in JS"
+  },
+  {
+   "name": "put",
+   "file": "src/shared/utils/api.js",
+   "line": 48,
+   "reason": "fetch() wrapper: performs HTTP requests \u2014 IO-bound, stays in JS"
+  },
+  {
+   "name": "del",
+   "file": "src/shared/utils/api.js",
+   "line": 64,
+   "reason": "fetch() wrapper: performs HTTP requests \u2014 IO-bound, stays in JS"
+  },
+  {
+   "name": "generateApiKeyWithMachine",
+   "file": "src/shared/utils/apiKey.js",
+   "line": 34,
+   "reason": "Math.random keyId + API_KEY_SECRET env \u2014 one recorded case is one moment/secret"
+  },
+  {
+   "name": "getMachineId",
+   "file": "src/shared/utils/machine.js",
+   "line": 4,
+   "reason": "delegates to machineId fs/env-backed id \u2014 IO-bound, stays in JS"
+  },
+  {
+   "name": "getRawMachineId",
+   "file": "src/shared/utils/machineId.js",
+   "line": 56,
+   "reason": "reads machine-id file / node-machine-id / fs \u2014 IO-bound, stays in JS"
+  },
+  {
+   "name": "getRelativeTime",
+   "file": "src/shared/utils/index.js",
+   "line": 31,
+   "reason": "Date.now() clock read \u2014 one recorded case is one moment"
+  },
+  {
+   "name": "fetchSuggestedModels",
+   "file": "src/shared/utils/providerModelsFetcher.js",
+   "line": 13,
+   "reason": "fetch() + module-level cache + Date.now TTL \u2014 IO/state-bound, stays in JS"
+  },
+  {
+   "name": "fetchPublic",
+   "file": "src/shared/utils/ssrfGuard.js",
+   "line": 202,
+   "reason": "fetch() with DNS resolution and redirect loop \u2014 network IO, stays in JS"
+  },
+  {
+   "name": "resolveProviderIconId",
+   "file": "src/shared/utils/providerIcon.js",
+   "line": 30,
+   "reason": "reads module-level failedIds set mutated by markProviderIconMissing (js_only) \u2014 mutable module state, stays in JS"
+  },
+  {
+   "name": "getProviderIconSrc",
+   "file": "src/shared/utils/providerIcon.js",
+   "line": 40,
+   "reason": "depends on resolveProviderIconId module state (failedIds), stays in JS"
+  },
+  {
+   "name": "buildModelGroups",
+   "file": "src/shared/utils/selectableModels.js",
+   "line": 60,
+   "reason": "depends on unported constants units (@/shared/constants/providers, models) \u2014 provider catalogs are separate units"
+  },
+  {
+   "name": "isBrowser",
+   "file": "src/shared/utils/machineId.js",
+   "line": 64,
+   "reason": "module unimportable under Node 26 ESM (node-machine-id named-export break); also trivial env check"
+  }
+ ]
+}

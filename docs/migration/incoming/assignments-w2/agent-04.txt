@@ -1,0 +1,4 @@
+# Wave-2 Agent 04 — 2 units, ~3252 LOC
+
+open-sse/utils/  (wave 1, loc 2785, readiness 0, status caution)
+open-sse/translator/concerns/  (wave 1, loc 467, readiness 44, status caution)

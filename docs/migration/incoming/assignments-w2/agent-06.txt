@@ -1,0 +1,5 @@
+# Wave-2 Agent 06 — 3 units, ~3478 LOC
+
+src/lib/oauth/providers/  (wave 1, loc 2665, readiness 0, status caution)
+open-sse/translator/  (wave 1, loc 550, readiness 42, status caution)
+src/lib/db/adapters/  (wave 1, loc 263, readiness 50, status caution)

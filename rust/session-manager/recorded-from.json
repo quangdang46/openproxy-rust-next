@@ -1,5 +1,33 @@
 {
   "unit": "open-sse/utils/sessionManager.js",
-  "files": 1,
-  "fingerprint": "22fe78571ad34ef4"
+  "files": 3,
+  "fingerprint": "a408d8536f8ba403",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 487,
+  "cases_hash": "e26c5b812fa401a5",
+  "coverage": {
+    "lines": 492,
+    "reached": 392,
+    "files": [
+      {
+        "file": "open-sse/utils/sessionManager.js",
+        "lines": 73,
+        "reached": 73,
+        "missed": ""
+      },
+      {
+        "file": "/Users/tranquangdang21/Projects/openproxy-rust-next/rust/session-manager/index.cjs",
+        "lines": 419,
+        "reached": 319,
+        "missed": "9-20, 24-35, 38-40, 42-46, 68, 74-81, 100-104, 111-115, 148, 172-174, 176-177, 200-203, 223-226, 246-249, 281-284, 294, 318, 342, 359, 361-362, 379-382, 403-406, 418-419, 423-433"
+      }
+    ]
+  },
+  "generated": 487,
+  "dropped": 0,
+  "inapplicable": 0
 }

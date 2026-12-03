@@ -1,0 +1,229 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "unit": "src/shared/constants/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "shared-constants",
+  "exports": [
+    {
+      "name": "getProviderModelsForMapping",
+      "file": "src/shared/constants/cliTools.js",
+      "line": 610,
+      "params": [
+        {
+          "name": "providers",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "buildManagedMcpServers",
+      "file": "src/shared/constants/coworkPlugins.js",
+      "line": 36,
+      "params": [
+        {
+          "name": "plugins",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "keyAccessDeniedMessage",
+      "file": "src/shared/constants/keyAccess.js",
+      "line": 22,
+      "params": [
+        {
+          "name": "requested",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getModelKind",
+      "file": "src/shared/constants/models.js",
+      "line": 40,
+      "params": [
+        {
+          "name": "m",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "fallback",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isSttTransport",
+      "file": "src/shared/constants/models.js",
+      "line": 64,
+      "params": [
+        {
+          "name": "transport",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isOpenAICompatibleProvider",
+      "file": "src/shared/constants/providers.js",
+      "line": 91,
+      "params": [
+        {
+          "name": "providerId",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isAnthropicCompatibleProvider",
+      "file": "src/shared/constants/providers.js",
+      "line": 95,
+      "params": [
+        {
+          "name": "providerId",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isCustomEmbeddingProvider",
+      "file": "src/shared/constants/providers.js",
+      "line": 99,
+      "params": [
+        {
+          "name": "providerId",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getSkillRawUrl",
+      "file": "src/shared/constants/skills.js",
+      "line": 72,
+      "params": [
+        {
+          "name": "id",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getSkillBlobUrl",
+      "file": "src/shared/constants/skills.js",
+      "line": 76,
+      "params": [
+        {
+          "name": "id",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "isValidModel",
+      "file": "src/shared/constants/models.js",
+      "line": 27,
+      "reason": "closes over AI_PROVIDERS/MODELS derived from open-sse provider registry at module load"
+    },
+    {
+      "name": "getProviderByAlias",
+      "file": "src/shared/constants/providers.js",
+      "line": 114,
+      "reason": "closes over AI_PROVIDERS/MODELS derived from open-sse provider registry at module load"
+    },
+    {
+      "name": "resolveProviderId",
+      "file": "src/shared/constants/providers.js",
+      "line": 124,
+      "reason": "closes over AI_PROVIDERS/MODELS derived from open-sse provider registry at module load"
+    },
+    {
+      "name": "getProviderAlias",
+      "file": "src/shared/constants/providers.js",
+      "line": 130,
+      "reason": "closes over AI_PROVIDERS/MODELS derived from open-sse provider registry at module load"
+    },
+    {
+      "name": "getProvidersByKind",
+      "file": "src/shared/constants/providers.js",
+      "line": 149,
+      "reason": "closes over AI_PROVIDERS/MODELS derived from open-sse provider registry at module load"
+    }
+  ]
+}

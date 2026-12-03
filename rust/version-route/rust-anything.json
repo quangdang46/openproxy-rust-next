@@ -1,0 +1,24 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "unit": "src/app/api/version/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "version-route",
+  "exports": [],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "GET",
+      "file": "src/app/api/version/route.js",
+      "line": 55,
+      "params": [],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "network fetch (npm registry https.get) + mutable module-level versionCache + Response.json; only pure helper compareVersions is not exported"
+    }
+  ]
+}

@@ -151,9 +151,10 @@ fn to_int32(v: f64) -> i32 {
     }
     let t = v.trunc();
     let m = t - (t / 4294967296.0).trunc() * 4294967296.0;
-    let m = if m >= 2147483648.0 {
+    // ToInt32 wraps into [-2^31, 2^31).
+    let m = if m >= 2f64.powi(31) {
         m - 4294967296.0
-    } else if m < -2147483648.0 {
+    } else if m < -2f64.powi(31) {
         m + 4294967296.0
     } else {
         m
@@ -659,6 +660,7 @@ fn write_json(v: &Value, out: &mut String) -> Result<bool, String> {
                 let (mut idx, rest): (Vec<_>, Vec<_>) = pairs
                     .into_iter()
                     .partition(|(k, _)| canonical_index(k).is_some());
+                // INFALLIBLE: partition kept only keys where this is Some.
                 idx.sort_by_key(|(k, _)| canonical_index(k).unwrap());
                 let mut first = true;
                 out.push('{');
@@ -1030,11 +1032,7 @@ impl Indexable {
                 .map(|u| to_int32(js_str_to_number(&[u])))
                 .unwrap_or(0)),
             Indexable::Arr(items) => match canon_idx(pos) {
-                Some(i) => Ok(items
-                    .get(i)
-                    .map(js_bitor_int32)
-                    .transpose()?
-                    .unwrap_or(0)),
+                Some(i) => Ok(items.get(i).map(js_bitor_int32).transpose()?.unwrap_or(0)),
                 None => Ok(0),
             },
             Indexable::LenObj(v) => {
@@ -1188,11 +1186,13 @@ fn js_num(v: f64) -> Value {
     }
     if v == f64::INFINITY {
         let mut o = Map::new();
+        // recorded-literal: $num marker spelling shared with index.cjs replacer
         o.insert("$num".into(), Value::String("Infinity".into()));
         return Value::Object(o);
     }
     if v == f64::NEG_INFINITY {
         let mut o = Map::new();
+        // recorded-literal: $num marker spelling shared with index.cjs replacer
         o.insert("$num".into(), Value::String("-Infinity".into()));
         return Value::Object(o);
     }
@@ -1220,6 +1220,7 @@ fn decode_field_inner(
         }
     }
     let dv = decode_varint(buffer, offset)?;
+    // INFALLIBLE: decode_varint's Ok value is always a 2-element array.
     let dv_arr = dv.as_array().unwrap();
     let tag = dv_arr[0].as_f64().unwrap_or(0.0);
     let pos1 = dv_arr[1].clone();
@@ -1229,10 +1230,12 @@ fn decode_field_inner(
 
     let (value, pos): (DVal, Value) = if wire_type == WT_VARINT as i32 {
         let dv2 = decode_varint(buffer, &pos1)?;
+        // INFALLIBLE: decode_varint's Ok value is always a 2-element array.
         let a = dv2.as_array().unwrap();
         (DVal::Num(a[0].as_f64().unwrap_or(0.0)), a[1].clone())
     } else if wire_type == WT_LEN as i32 {
         let dv2 = decode_varint(buffer, &pos1)?;
+        // INFALLIBLE: decode_varint's Ok value is always a 2-element array.
         let a = dv2.as_array().unwrap();
         let length = a[0].as_f64().unwrap_or(0.0);
         let pos2 = a[1].clone();
@@ -1289,6 +1292,7 @@ fn decode_message_inner_buf(data: &[u8], as_buffer: bool) -> MsgFields {
         };
         let df = decode_field(&buf_val, &Value::from(pos));
         let Ok(arr) = df else { break };
+        // INFALLIBLE: decode_field's Ok value is always an array.
         let a = arr.as_array().unwrap();
         let field_num = a[0].as_f64();
         let Some(fnum) = field_num else { break }; // null fieldNum → break
@@ -1615,9 +1619,10 @@ fn extract_tool_call(data: &[u8]) -> Result<Option<Value>, String> {
         let _ = mcp;
     }
     if raw_args.is_empty()
-        && let Some(d) = field_first(&fields, FIELD_TOOL_RAW_ARGS) {
-            raw_args = text_of(d)?;
-        }
+        && let Some(d) = field_first(&fields, FIELD_TOOL_RAW_ARGS)
+    {
+        raw_args = text_of(d)?;
+    }
     if !tool_call_id.is_empty() && !tool_name.is_empty() {
         let mut fn_obj = Map::new();
         fn_obj.insert("name".into(), Value::String(tool_name));

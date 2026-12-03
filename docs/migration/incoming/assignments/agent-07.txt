@@ -1,0 +1,8 @@
+# Agent 07 — 6 units, ~832 LOC
+
+src/app/api/oauth/cursor/auto-import/  (wave 0, loc 207, readiness 86)
+src/mitm/cert/  (wave 2, loc 361, readiness 61)
+src/app/api/auth/reset-password/  (wave 2, loc 10, readiness 96)
+src/dashboardGuard.js  (wave 3, loc 227, readiness 57)
+src/app/api/v1/videos/[id]/  (wave 5, loc 14, readiness 99)
+src/app/api/v1/videos/generations/  (wave 5, loc 13, readiness 100)

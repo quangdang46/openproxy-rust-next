@@ -1,0 +1,93 @@
+{"fn":"bearerAuth","args":[{"a":"b"}],"ok":{"Authorization":"Bearer undefined"},"post":true}
+{"fn":"bearerAuth","args":["x"],"ok":{"Authorization":"Bearer undefined"},"post":true}
+{"fn":"bearerAuth","args":[[]],"ok":{"Authorization":"Bearer undefined"},"post":true}
+{"fn":"bearerAuth","args":[true],"ok":{"Authorization":"Bearer undefined"},"post":true}
+{"fn":"bearerAuth","args":[0],"ok":{"Authorization":"Bearer undefined"},"post":true}
+{"fn":"bearerAuth","args":[{"a":{"b":"c"}}],"ok":{"Authorization":"Bearer undefined"},"post":true}
+{"fn":"bearerAuth","args":[["a",1]],"ok":{"Authorization":"Bearer undefined"},"post":true}
+{"fn":"bearerAuth","args":[null],"error":"Cannot read properties of null (reading 'apiKey')","error_type":"TypeError","post":true}
+{"fn":"bearerAuth","args":[{}],"ok":{"Authorization":"Bearer undefined"},"post":true}
+{"fn":"bearerAuth","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"Authorization":"Bearer undefined"},"post":true}
+{"fn":"bearerAuth","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"Authorization":"Bearer undefined"},"post":true}
+{"fn":"bearerAuth","args":[[3,1,2]],"ok":{"Authorization":"Bearer undefined"},"post":true}
+{"fn":"getEmbeddingAdapter","args":[null],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":[0],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":["x"],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":[["a",1]],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":[{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":[{}],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":[[]],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":[{"a":"b"}],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":[true],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":[[3,1,2]],"ok":null,"post":true}
+{"fn":"bearerAuth","args":[{"apiKey":"k"}],"ok":{"Authorization":"Bearer k"},"post":true}
+{"fn":"bearerAuth","args":[{"accessToken":"t"}],"ok":{"Authorization":"Bearer t"},"post":true}
+{"fn":"bearerAuth","args":[{"apiKey":"","accessToken":"tok"}],"ok":{"Authorization":"Bearer tok"},"post":true}
+{"fn":"bearerAuth","args":[{"apiKey":0,"accessToken":null}],"ok":{"Authorization":"Bearer null"},"post":true}
+{"fn":"bearerAuth","args":[{"copilotToken":"c","providerSpecificData":{"copilotToken":"p"},"accessToken":"a"}],"ok":{"Authorization":"Bearer a"},"post":true}
+{"fn":"bearerAuth","args":[{"providerSpecificData":{"baseUrl":"http://x/v1/"}}],"ok":{"Authorization":"Bearer undefined"},"post":true}
+{"fn":"bearerAuth","args":[{"providerSpecificData":{"baseUrl":"  "}}],"ok":{"Authorization":"Bearer undefined"},"post":true}
+{"fn":"bearerAuth","args":[{"providerSpecificData":{"baseUrl":null}}],"ok":{"Authorization":"Bearer undefined"},"post":true}
+{"fn":"bearerAuth","args":[{"providerSpecificData":null}],"ok":{"Authorization":"Bearer undefined"},"post":true}
+{"fn":"bearerAuth","args":[null],"error":"Cannot read properties of null (reading 'apiKey')","error_type":"TypeError","post":true}
+{"fn":"bearerAuth","args":[{}],"ok":{"Authorization":"Bearer undefined"},"post":true}
+{"fn":"bearerAuth","args":[[]],"ok":{"Authorization":"Bearer undefined"},"post":true}
+{"fn":"bearerAuth","args":[{"apiKey":{"x":1}}],"ok":{"Authorization":"Bearer [object Object]"},"post":true}
+{"fn":"bearerAuth","args":[{"apiKey":["a"]}],"ok":{"Authorization":"Bearer a"},"post":true}
+{"fn":"bearerAuth","args":[{"apiKey":"","accessToken":null}],"ok":{"Authorization":"Bearer null"},"post":true}
+{"fn":"bearerAuth","args":[{"apiKey":0,"accessToken":false}],"ok":{"Authorization":"Bearer false"},"post":true}
+{"fn":"bearerAuth","args":[{"apiKey":{},"accessToken":"t"}],"ok":{"Authorization":"Bearer [object Object]"},"post":true}
+{"fn":"bearerAuth","args":[{"apiKey":["a","b"],"accessToken":"t"}],"ok":{"Authorization":"Bearer a,b"},"post":true}
+{"fn":"bearerAuth","args":[{"apiKey":5,"accessToken":"t"}],"ok":{"Authorization":"Bearer 5"},"post":true}
+{"fn":"bearerAuth","args":[{"apiKey":null,"accessToken":7}],"ok":{"Authorization":"Bearer 7"},"post":true}
+{"fn":"bearerAuth","args":[{"apiKey":null,"accessToken":null}],"ok":{"Authorization":"Bearer null"},"post":true}
+{"fn":"getEmbeddingAdapter","args":["openai"],"ok":{"buildUrl":{"$function":"buildUrl"},"buildHeaders":{"$function":"buildHeaders"},"buildBody":{"$function":"buildBody"},"normalize":{"$function":"normalize"}},"post":true}
+{"fn":"getEmbeddingAdapter","args":["openrouter"],"ok":{"buildUrl":{"$function":"buildUrl"},"buildHeaders":{"$function":"buildHeaders"},"buildBody":{"$function":"buildBody"},"normalize":{"$function":"normalize"}},"post":true}
+{"fn":"getEmbeddingAdapter","args":["mistral"],"ok":{"buildUrl":{"$function":"buildUrl"},"buildHeaders":{"$function":"buildHeaders"},"buildBody":{"$function":"buildBody"},"normalize":{"$function":"normalize"}},"post":true}
+{"fn":"getEmbeddingAdapter","args":["voyage-ai"],"ok":{"buildUrl":{"$function":"buildUrl"},"buildHeaders":{"$function":"buildHeaders"},"buildBody":{"$function":"buildBody"},"normalize":{"$function":"normalize"}},"post":true}
+{"fn":"getEmbeddingAdapter","args":["fireworks"],"ok":{"buildUrl":{"$function":"buildUrl"},"buildHeaders":{"$function":"buildHeaders"},"buildBody":{"$function":"buildBody"},"normalize":{"$function":"normalize"}},"post":true}
+{"fn":"getEmbeddingAdapter","args":["together"],"ok":{"buildUrl":{"$function":"buildUrl"},"buildHeaders":{"$function":"buildHeaders"},"buildBody":{"$function":"buildBody"},"normalize":{"$function":"normalize"}},"post":true}
+{"fn":"getEmbeddingAdapter","args":["nebius"],"ok":{"buildUrl":{"$function":"buildUrl"},"buildHeaders":{"$function":"buildHeaders"},"buildBody":{"$function":"buildBody"},"normalize":{"$function":"normalize"}},"post":true}
+{"fn":"getEmbeddingAdapter","args":["nvidia"],"ok":{"buildUrl":{"$function":"buildUrl"},"buildHeaders":{"$function":"buildHeaders"},"buildBody":{"$function":"buildBody"},"normalize":{"$function":"normalize"}},"post":true}
+{"fn":"getEmbeddingAdapter","args":["jina-ai"],"ok":{"buildUrl":{"$function":"buildUrl"},"buildHeaders":{"$function":"buildHeaders"},"buildBody":{"$function":"buildBody"},"normalize":{"$function":"normalize"}},"post":true}
+{"fn":"getEmbeddingAdapter","args":["vercel-ai-gateway"],"ok":{"buildUrl":{"$function":"buildUrl"},"buildHeaders":{"$function":"buildHeaders"},"buildBody":{"$function":"buildBody"},"normalize":{"$function":"normalize"}},"post":true}
+{"fn":"getEmbeddingAdapter","args":["gemini"],"ok":{"buildUrl":{"$function":"buildUrl"},"buildHeaders":{"$function":"buildHeaders"},"buildBody":{"$function":"buildBody"},"normalize":{"$function":"normalize"}},"post":true}
+{"fn":"getEmbeddingAdapter","args":["google_ai_studio"],"ok":{"buildUrl":{"$function":"buildUrl"},"buildHeaders":{"$function":"buildHeaders"},"buildBody":{"$function":"buildBody"},"normalize":{"$function":"normalize"}},"post":true}
+{"fn":"getEmbeddingAdapter","args":["github"],"ok":{"buildUrl":{"$function":"buildUrl"},"buildHeaders":{"$function":"buildHeaders"},"buildBody":{"$function":"buildBody"},"normalize":{"$function":"normalize"}},"post":true}
+{"fn":"getEmbeddingAdapter","args":["selfhosted-embedding"],"ok":{"buildUrl":{"$function":"buildUrl"},"buildHeaders":{"$function":"buildHeaders"},"buildBody":{"$function":"buildBody"},"normalize":{"$function":"normalize"}},"post":true}
+{"fn":"getEmbeddingAdapter","args":["ollama-local"],"ok":{"buildUrl":{"$function":"buildUrl"},"buildHeaders":{"$function":"buildHeaders"},"buildBody":{"$function":"buildBody"},"normalize":{"$function":"normalize"}},"post":true}
+{"fn":"getEmbeddingAdapter","args":["openai-compatible-foo"],"ok":{"buildUrl":{"$function":"buildUrl"},"buildHeaders":{"$function":"buildHeaders"},"buildBody":{"$function":"buildBody"},"normalize":{"$function":"normalize"}},"post":true}
+{"fn":"getEmbeddingAdapter","args":["custom-embedding-bar"],"ok":{"buildUrl":{"$function":"buildUrl"},"buildHeaders":{"$function":"buildHeaders"},"buildBody":{"$function":"buildBody"},"normalize":{"$function":"normalize"}},"post":true}
+{"fn":"getEmbeddingAdapter","args":["OPENAI"],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":["Gemini"],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":["OpenAI-Compat"],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":[" selfhosted-embedding"],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":["openai-compatible-"],"ok":{"buildUrl":{"$function":"buildUrl"},"buildHeaders":{"$function":"buildHeaders"},"buildBody":{"$function":"buildBody"},"normalize":{"$function":"normalize"}},"post":true}
+{"fn":"getEmbeddingAdapter","args":["custom-embedding-"],"ok":{"buildUrl":{"$function":"buildUrl"},"buildHeaders":{"$function":"buildHeaders"},"buildBody":{"$function":"buildBody"},"normalize":{"$function":"normalize"}},"post":true}
+{"fn":"getEmbeddingAdapter","args":["a,b"],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":["null"],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":["undefined"],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":["true"],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":["false"],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":["0"],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":["-0"],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":["NaN"],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":["[object Object]"],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":["openai "],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":["gemini\n"],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":[null],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":[0],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":[{}],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":[[]],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":[{"a":"b"}],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":[{"startsWith":5}],"error":"provider?.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"getEmbeddingAdapter","args":[{"startsWith":"x"}],"error":"provider?.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"getEmbeddingAdapter","args":[{"startsWith":null}],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":[{"startsWith":{}}],"error":"provider?.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"getEmbeddingAdapter","args":[["openai"]],"ok":{"buildUrl":{"$function":"buildUrl"},"buildHeaders":{"$function":"buildHeaders"},"buildBody":{"$function":"buildBody"},"normalize":{"$function":"normalize"}},"post":true}
+{"fn":"getEmbeddingAdapter","args":[["openai-compatible-x"]],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":[["a",1]],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":[[3,1,2]],"ok":null,"post":true}
+{"fn":"getEmbeddingAdapter","args":[true],"ok":null,"post":true}

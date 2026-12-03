@@ -1,0 +1,72 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "unit": "src/app/api/models/disabled/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "api-models-disabled",
+  "exports": [],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "GET",
+      "file": "src/app/api/models/disabled/route.js",
+      "line": 7,
+      "params": [
+        {
+          "name": "request",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "prints": true,
+      "reason": "Next.js route handler: @/lib/disabledModelsDb (getDisabledModels/disableModels/enableModels) + NextResponse/console.log \u2014 stays JS-side"
+    },
+    {
+      "name": "POST",
+      "file": "src/app/api/models/disabled/route.js",
+      "line": 21,
+      "params": [
+        {
+          "name": "request",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "prints": true,
+      "reason": "Next.js route handler: @/lib/disabledModelsDb (getDisabledModels/disableModels/enableModels) + NextResponse/console.log \u2014 stays JS-side"
+    },
+    {
+      "name": "DELETE",
+      "file": "src/app/api/models/disabled/route.js",
+      "line": 36,
+      "params": [
+        {
+          "name": "request",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "prints": true,
+      "reason": "Next.js route handler: @/lib/disabledModelsDb (getDisabledModels/disableModels/enableModels) + NextResponse/console.log \u2014 stays JS-side"
+    }
+  ]
+}

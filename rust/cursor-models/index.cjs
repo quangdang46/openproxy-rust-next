@@ -43,6 +43,18 @@ const decode = text => {
   const value = JSON.parse(text)
   return text.includes('"$') ? revive(value) : value
 }
+const restoreError = e => {
+  if (e instanceof Error && typeof e.message === 'string') {
+    for (const [prefix, Ctor] of [['TypeError: ', TypeError], ['RangeError: ', RangeError], ['URIError: ', URIError]]) {
+      if (e.message.startsWith(prefix)) {
+        const t = new Ctor(e.message.slice(prefix.length))
+        t.stack = e.stack
+        throw t
+      }
+    }
+  }
+  throw e
+}
 
 module.exports = { ...native }
 const specs = {
@@ -55,7 +67,13 @@ const convert = result => result === 'json' ? decode : result === 'units' ? from
 // An omitted structured argument is `undefined`, not a missing value.
 const prepare = (a, structured) => Array.from({ length: Math.max(a.length, structured.length) }, (_, i) => structured[i] ? encode(a[i]) : a[i])
 for (const [name, [structured, result, isAsync]] of Object.entries(specs)) {
-  const call = native[name]
+  const call = (...a) => {
+    try {
+      return native[name](...a)
+    } catch (e) {
+      restoreError(e)
+    }
+  }
   const out = convert(result)
   module.exports[name] = isAsync
     ? async (...a) => out(await call(...prepare(a, structured)))

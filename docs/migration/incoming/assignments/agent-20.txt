@@ -1,0 +1,13 @@
+# Agent 20 — 11 units, ~843 LOC
+
+src/app/api/cli-tools/cowork-mcp-registry/  (wave 0, loc 69, readiness 79)
+src/app/api/version/  (wave 0, loc 52, readiness 95)
+src/lib/oauth/  (wave 1, loc 95, readiness 84)
+src/mitm/dns/  (wave 2, loc 205, readiness 64)
+src/app/api/provider-nodes/[id]/  (wave 2, loc 78, readiness 82)
+src/app/api/v1/audio/voices/  (wave 2, loc 61, readiness 97)
+src/app/api/oauth/xiaomi-mimo/login/status/  (wave 2, loc 27, readiness 95)
+src/app/api/cli-tools/omp-settings/  (wave 3, loc 154, readiness 75)
+src/app/api/models/catalog-sync/  (wave 3, loc 27, readiness 90)
+src/app/api/pxpipe/health/  (wave 3, loc 12, readiness 96)
+src/app/api/v1/models/[...model]/  (wave 5, loc 63, readiness 100)

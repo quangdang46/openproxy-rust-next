@@ -1,0 +1,121 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "unit": "src/lib/db/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "lib-db",
+  "exports": [
+    {
+      "name": "buildCreateTableSql",
+      "file": "src/lib/db/schema.js",
+      "line": 161,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "def",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "pruneOldBackups",
+      "file": "src/lib/db/backup.js",
+      "line": 65,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "initDb",
+      "file": "src/lib/db/index.js",
+      "line": 180,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "MigrationAborted",
+      "file": "src/lib/db/migrate.js",
+      "line": 19,
+      "reason": "class: extends another class"
+    },
+    {
+      "name": "runMigrationOnce",
+      "file": "src/lib/db/migrate.js",
+      "line": 216,
+      "reason": "prints (`console.error`): the recording only compares return values, not output"
+    },
+    {
+      "name": "ensureDirs",
+      "file": "src/lib/db/paths.js",
+      "line": 14,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "getAppVersion",
+      "file": "src/lib/db/version.js",
+      "line": 6,
+      "reason": "reads the environment (`process.cwd`): the recording would hold this machine's value"
+    },
+    {
+      "name": "makeBackupDir",
+      "file": "src/lib/db/backup.js",
+      "line": 19,
+      "reason": "fs: ensureDirs/mkdirSync + reads app version"
+    },
+    {
+      "name": "backupFile",
+      "file": "src/lib/db/backup.js",
+      "line": 28,
+      "reason": "fs: existsSync/copyFileSync"
+    },
+    {
+      "name": "backupDbLite",
+      "file": "src/lib/db/backup.js",
+      "line": 39,
+      "reason": "SQLite adapter ATTACH/exec + fs"
+    },
+    {
+      "name": "getAdapter",
+      "file": "src/lib/db/driver.js",
+      "line": 107,
+      "reason": "SQLite driver selection chain + fs + module-global state"
+    },
+    {
+      "name": "getAdapterSync",
+      "file": "src/lib/db/driver.js",
+      "line": 113,
+      "reason": "returns live SQLite adapter"
+    },
+    {
+      "name": "exportDb",
+      "file": "src/lib/db/index.js",
+      "line": 73,
+      "reason": "SQLite adapter reads + repo imports"
+    },
+    {
+      "name": "importDb",
+      "file": "src/lib/db/index.js",
+      "line": 98,
+      "reason": "SQLite adapter writes in transaction"
+    },
+    {
+      "name": "timestampSlug",
+      "file": "src/lib/db/version.js",
+      "line": 18,
+      "reason": "default arg new Date() reads clock; fields are local-time (needs tz)"
+    }
+  ]
+}

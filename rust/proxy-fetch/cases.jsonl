@@ -1,0 +1,27 @@
+{"fn":"isStaleSocketError","args":[{"a":"b"}],"ok":false,"post":true}
+{"fn":"isStaleSocketError","args":[["a",1]],"ok":false,"post":true}
+{"fn":"isStaleSocketError","args":["x"],"ok":false,"post":true}
+{"fn":"isStaleSocketError","args":[{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"isStaleSocketError","args":[[]],"ok":false,"post":true}
+{"fn":"isStaleSocketError","args":[null],"ok":false,"post":true}
+{"fn":"isStaleSocketError","args":[0],"ok":false,"post":true}
+{"fn":"isStaleSocketError","args":[true],"ok":false,"post":true}
+{"fn":"isStaleSocketError","args":[{}],"ok":false,"post":true}
+{"fn":"isStaleSocketError","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":false,"post":true}
+{"fn":"isStaleSocketError","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":false,"post":true}
+{"fn":"isStaleSocketError","args":[[3,1,2]],"ok":false,"post":true}
+{"fn":"isStaleSocketError","args":[{"name":"AbortError","code":"ECONNRESET"}],"ok":false,"post":true}
+{"fn":"isStaleSocketError","args":[{"code":"ECONNRESET"}],"ok":true,"post":true}
+{"fn":"isStaleSocketError","args":[{"code":"ENOTFOUND"}],"ok":false,"post":true}
+{"fn":"isStaleSocketError","args":[{"code":"UND_ERR_SOCKET"}],"ok":true,"post":true}
+{"fn":"isStaleSocketError","args":[{"cause":{"code":"EPIPE"}}],"ok":true,"post":true}
+{"fn":"isStaleSocketError","args":[{"name":"Error","message":"socket hang up"}],"ok":true,"post":true}
+{"fn":"isStaleSocketError","args":[{"message":"other side closed"}],"ok":true,"post":true}
+{"fn":"isStaleSocketError","args":[{"code":"SELF_SIGNED_CERT_IN_CHAIN"}],"ok":false,"post":true}
+{"fn":"isStaleSocketError","args":[{"cause":{"code":"CERT_HAS_EXPIRED"}}],"ok":false,"post":true}
+{"fn":"isStaleSocketError","args":[{"code":"UND_ERR_HEADERS_TIMEOUT"}],"ok":true,"post":true}
+{"fn":"isStaleSocketError","args":[{"code":"ECONNRESET","cause":{"code":"CERT_HAS_EXPIRED"}}],"ok":false,"post":true}
+{"fn":"isStaleSocketError","args":[{"code":"WEIRD","message":"fetch failed"}],"ok":false,"post":true}
+{"fn":"isStaleSocketError","args":[{"code":"EAI_AGAIN"}],"ok":false,"post":true}
+{"fn":"isStaleSocketError","args":[{"cause":{"message":"the other side closed"}}],"ok":true,"post":true}
+{"fn":"isStaleSocketError","args":[{"name":"TypeError","message":"fetch failed","cause":{"code":"UND_ERR_SOCKET"}}],"ok":true,"post":true}

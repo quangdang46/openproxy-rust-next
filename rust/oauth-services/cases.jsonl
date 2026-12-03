@@ -1,0 +1,220 @@
+{"fn":"buildKimchiAuthUrl","args":[[],null],"ok":"https://app.kimchi.dev/cli-auth?callback=&state=null","post":true}
+{"fn":"buildKimchiAuthUrl","args":[[],0],"ok":"https://app.kimchi.dev/cli-auth?callback=&state=0","post":true}
+{"fn":"buildKimchiAuthUrl","args":[null,{"a":"b"}],"ok":"https://app.kimchi.dev/cli-auth?callback=null&state=%5Bobject+Object%5D","post":true}
+{"fn":"buildKimchiAuthUrl","args":[true,{}],"ok":"https://app.kimchi.dev/cli-auth?callback=true&state=%5Bobject+Object%5D","post":true}
+{"fn":"buildKimchiAuthUrl","args":[{"a":"b"},{"a":"b"}],"ok":"https://app.kimchi.dev/cli-auth?callback=%5Bobject+Object%5D&state=%5Bobject+Object%5D","post":true}
+{"fn":"buildKimchiAuthUrl","args":[0,"x"],"ok":"https://app.kimchi.dev/cli-auth?callback=0&state=x","post":true}
+{"fn":"buildKimchiAuthUrl","args":[{"a":"b"},true],"ok":"https://app.kimchi.dev/cli-auth?callback=%5Bobject+Object%5D&state=true","post":true}
+{"fn":"buildKimchiAuthUrl","args":[["a",1],{}],"ok":"https://app.kimchi.dev/cli-auth?callback=a%2C1&state=%5Bobject+Object%5D","post":true}
+{"fn":"buildKimchiAuthUrl","args":[{},["a",1]],"ok":"https://app.kimchi.dev/cli-auth?callback=%5Bobject+Object%5D&state=a%2C1","post":true}
+{"fn":"buildKimchiAuthUrl","args":[{"a":"b"},"x"],"ok":"https://app.kimchi.dev/cli-auth?callback=%5Bobject+Object%5D&state=x","post":true}
+{"fn":"buildKimchiAuthUrl","args":[{"a":"b"},null],"ok":"https://app.kimchi.dev/cli-auth?callback=%5Bobject+Object%5D&state=null","post":true}
+{"fn":"buildKimchiAuthUrl","args":[{"a":{"b":"c"}},["a",1]],"ok":"https://app.kimchi.dev/cli-auth?callback=%5Bobject+Object%5D&state=a%2C1","post":true}
+{"fn":"buildKimchiAuthUrl","args":[{"a":{"b":"c"}},null],"ok":"https://app.kimchi.dev/cli-auth?callback=%5Bobject+Object%5D&state=null","post":true}
+{"fn":"buildKimchiAuthUrl","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":"https://app.kimchi.dev/cli-auth?callback=%5Bobject+Object%5D&state=%5Bobject+Object%5D","post":true}
+{"fn":"buildKimchiAuthUrl","args":[{},0],"ok":"https://app.kimchi.dev/cli-auth?callback=%5Bobject+Object%5D&state=0","post":true}
+{"fn":"buildKimchiAuthUrl","args":[[],{"a":"b"}],"ok":"https://app.kimchi.dev/cli-auth?callback=&state=%5Bobject+Object%5D","post":true}
+{"fn":"buildKimchiAuthUrl","args":[[],true],"ok":"https://app.kimchi.dev/cli-auth?callback=&state=true","post":true}
+{"fn":"buildKimchiAuthUrl","args":[true,"x"],"ok":"https://app.kimchi.dev/cli-auth?callback=true&state=x","post":true}
+{"fn":"buildKimchiAuthUrl","args":[["a",1],true],"ok":"https://app.kimchi.dev/cli-auth?callback=a%2C1&state=true","post":true}
+{"fn":"buildKimchiAuthUrl","args":[0,true],"ok":"https://app.kimchi.dev/cli-auth?callback=0&state=true","post":true}
+{"fn":"buildKimchiAuthUrl","args":["x",{"a":{"b":"c"}}],"ok":"https://app.kimchi.dev/cli-auth?callback=x&state=%5Bobject+Object%5D","post":true}
+{"fn":"buildKimchiAuthUrl","args":[{},[]],"ok":"https://app.kimchi.dev/cli-auth?callback=%5Bobject+Object%5D&state=","post":true}
+{"fn":"buildKimchiAuthUrl","args":[["a",1],{"a":"b"}],"ok":"https://app.kimchi.dev/cli-auth?callback=a%2C1&state=%5Bobject+Object%5D","post":true}
+{"fn":"buildKimchiAuthUrl","args":[0,0],"ok":"https://app.kimchi.dev/cli-auth?callback=0&state=0","post":true}
+{"fn":"buildKimchiAuthUrl","args":[true,null],"ok":"https://app.kimchi.dev/cli-auth?callback=true&state=null","post":true}
+{"fn":"buildKimchiAuthUrl","args":[{"a":{"b":"c"}},0],"ok":"https://app.kimchi.dev/cli-auth?callback=%5Bobject+Object%5D&state=0","post":true}
+{"fn":"buildKimchiAuthUrl","args":[[],[]],"ok":"https://app.kimchi.dev/cli-auth?callback=&state=","post":true}
+{"fn":"buildKimchiAuthUrl","args":[[],{}],"ok":"https://app.kimchi.dev/cli-auth?callback=&state=%5Bobject+Object%5D","post":true}
+{"fn":"buildKimchiAuthUrl","args":["x",["a",1]],"ok":"https://app.kimchi.dev/cli-auth?callback=x&state=a%2C1","post":true}
+{"fn":"buildKimchiAuthUrl","args":[{},{}],"ok":"https://app.kimchi.dev/cli-auth?callback=%5Bobject+Object%5D&state=%5Bobject+Object%5D","post":true}
+{"fn":"buildKimchiAuthUrl","args":[{"a":{"b":"c"}},"x"],"ok":"https://app.kimchi.dev/cli-auth?callback=%5Bobject+Object%5D&state=x","post":true}
+{"fn":"buildKimchiAuthUrl","args":[{},{"a":{"b":"c"}}],"ok":"https://app.kimchi.dev/cli-auth?callback=%5Bobject+Object%5D&state=%5Bobject+Object%5D","post":true}
+{"fn":"buildKimchiAuthUrl","args":[{},null],"ok":"https://app.kimchi.dev/cli-auth?callback=%5Bobject+Object%5D&state=null","post":true}
+{"fn":"buildKimchiAuthUrl","args":["x",null],"ok":"https://app.kimchi.dev/cli-auth?callback=x&state=null","post":true}
+{"fn":"buildKimchiAuthUrl","args":[[],["a",1]],"ok":"https://app.kimchi.dev/cli-auth?callback=&state=a%2C1","post":true}
+{"fn":"buildKimchiAuthUrl","args":[["a",1],["a",1]],"ok":"https://app.kimchi.dev/cli-auth?callback=a%2C1&state=a%2C1","post":true}
+{"fn":"buildKimchiAuthUrl","args":[null,0],"ok":"https://app.kimchi.dev/cli-auth?callback=null&state=0","post":true}
+{"fn":"buildKimchiAuthUrl","args":[true,["a",1]],"ok":"https://app.kimchi.dev/cli-auth?callback=true&state=a%2C1","post":true}
+{"fn":"buildKimchiAuthUrl","args":[true,0],"ok":"https://app.kimchi.dev/cli-auth?callback=true&state=0","post":true}
+{"fn":"buildKimchiAuthUrl","args":[["a",1],"x"],"ok":"https://app.kimchi.dev/cli-auth?callback=a%2C1&state=x","post":true}
+{"fn":"buildKimchiAuthUrl","args":[null,null],"ok":"https://app.kimchi.dev/cli-auth?callback=null&state=null","post":true}
+{"fn":"buildKimchiAuthUrl","args":[null,["a",1]],"ok":"https://app.kimchi.dev/cli-auth?callback=null&state=a%2C1","post":true}
+{"fn":"buildKimchiAuthUrl","args":[0,["a",1]],"ok":"https://app.kimchi.dev/cli-auth?callback=0&state=a%2C1","post":true}
+{"fn":"buildKimchiAuthUrl","args":[true,[]],"ok":"https://app.kimchi.dev/cli-auth?callback=true&state=","post":true}
+{"fn":"buildKimchiAuthUrl","args":["x",{"a":"b"}],"ok":"https://app.kimchi.dev/cli-auth?callback=x&state=%5Bobject+Object%5D","post":true}
+{"fn":"buildKimchiAuthUrl","args":[true,{"a":{"b":"c"}}],"ok":"https://app.kimchi.dev/cli-auth?callback=true&state=%5Bobject+Object%5D","post":true}
+{"fn":"buildKimchiAuthUrl","args":[{},"x"],"ok":"https://app.kimchi.dev/cli-auth?callback=%5Bobject+Object%5D&state=x","post":true}
+{"fn":"buildKimchiAuthUrl","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":"https://app.kimchi.dev/cli-auth?callback=%5Bobject+Object%5D&state=%5Bobject+Object%5D","post":true}
+{"fn":"buildKimchiAuthUrl","args":["x",{}],"ok":"https://app.kimchi.dev/cli-auth?callback=x&state=%5Bobject+Object%5D","post":true}
+{"fn":"buildKimchiAuthUrl","args":[["a",1],null],"ok":"https://app.kimchi.dev/cli-auth?callback=a%2C1&state=null","post":true}
+{"fn":"buildKimchiAuthUrl","args":[0,{"a":"b"}],"ok":"https://app.kimchi.dev/cli-auth?callback=0&state=%5Bobject+Object%5D","post":true}
+{"fn":"buildKimchiAuthUrl","args":[{"a":"b"},[]],"ok":"https://app.kimchi.dev/cli-auth?callback=%5Bobject+Object%5D&state=","post":true}
+{"fn":"buildKimchiAuthUrl","args":[null,{"a":{"b":"c"}}],"ok":"https://app.kimchi.dev/cli-auth?callback=null&state=%5Bobject+Object%5D","post":true}
+{"fn":"buildKimchiAuthUrl","args":[null,"x"],"ok":"https://app.kimchi.dev/cli-auth?callback=null&state=x","post":true}
+{"fn":"buildKimchiAuthUrl","args":[0,[]],"ok":"https://app.kimchi.dev/cli-auth?callback=0&state=","post":true}
+{"fn":"buildKimchiAuthUrl","args":[{"a":"b"},["a",1]],"ok":"https://app.kimchi.dev/cli-auth?callback=%5Bobject+Object%5D&state=a%2C1","post":true}
+{"fn":"buildKimchiAuthUrl","args":["x",0],"ok":"https://app.kimchi.dev/cli-auth?callback=x&state=0","post":true}
+{"fn":"buildKimchiAuthUrl","args":[{"a":{"b":"c"}},true],"ok":"https://app.kimchi.dev/cli-auth?callback=%5Bobject+Object%5D&state=true","post":true}
+{"fn":"buildKimchiAuthUrl","args":["x","x"],"ok":"https://app.kimchi.dev/cli-auth?callback=x&state=x","post":true}
+{"fn":"buildKimchiAuthUrl","args":[0,{}],"ok":"https://app.kimchi.dev/cli-auth?callback=0&state=%5Bobject+Object%5D","post":true}
+{"fn":"buildKimchiAuthUrl","args":[0,{"a":{"b":"c"}}],"ok":"https://app.kimchi.dev/cli-auth?callback=0&state=%5Bobject+Object%5D","post":true}
+{"fn":"buildKimchiAuthUrl","args":[true,{"a":"b"}],"ok":"https://app.kimchi.dev/cli-auth?callback=true&state=%5Bobject+Object%5D","post":true}
+{"fn":"buildKimchiAuthUrl","args":[{"a":"b"},{}],"ok":"https://app.kimchi.dev/cli-auth?callback=%5Bobject+Object%5D&state=%5Bobject+Object%5D","post":true}
+{"fn":"buildKimchiAuthUrl","args":["x",true],"ok":"https://app.kimchi.dev/cli-auth?callback=x&state=true","post":true}
+{"fn":"buildKimchiAuthUrl","args":[0,null],"ok":"https://app.kimchi.dev/cli-auth?callback=0&state=null","post":true}
+{"fn":"buildKimchiAuthUrl","args":[{},true],"ok":"https://app.kimchi.dev/cli-auth?callback=%5Bobject+Object%5D&state=true","post":true}
+{"fn":"buildKimchiAuthUrl","args":["x",[]],"ok":"https://app.kimchi.dev/cli-auth?callback=x&state=","post":true}
+{"fn":"buildKimchiAuthUrl","args":[null,{}],"ok":"https://app.kimchi.dev/cli-auth?callback=null&state=%5Bobject+Object%5D","post":true}
+{"fn":"buildKimchiAuthUrl","args":[["a",1],{"a":{"b":"c"}}],"ok":"https://app.kimchi.dev/cli-auth?callback=a%2C1&state=%5Bobject+Object%5D","post":true}
+{"fn":"buildKimchiAuthUrl","args":[{"a":"b"},0],"ok":"https://app.kimchi.dev/cli-auth?callback=%5Bobject+Object%5D&state=0","post":true}
+{"fn":"buildKimchiAuthUrl","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":"https://app.kimchi.dev/cli-auth?callback=%5Bobject+Object%5D&state=%5Bobject+Object%5D","post":true}
+{"fn":"buildKimchiAuthUrl","args":[{"a":{"b":"c"}},[]],"ok":"https://app.kimchi.dev/cli-auth?callback=%5Bobject+Object%5D&state=","post":true}
+{"fn":"buildKimchiAuthUrl","args":[true,true],"ok":"https://app.kimchi.dev/cli-auth?callback=true&state=true","post":true}
+{"fn":"buildKimchiAuthUrl","args":[["a",1],0],"ok":"https://app.kimchi.dev/cli-auth?callback=a%2C1&state=0","post":true}
+{"fn":"buildKimchiAuthUrl","args":[{"a":{"b":"c"}},{}],"ok":"https://app.kimchi.dev/cli-auth?callback=%5Bobject+Object%5D&state=%5Bobject+Object%5D","post":true}
+{"fn":"buildKimchiAuthUrl","args":[null,[]],"ok":"https://app.kimchi.dev/cli-auth?callback=null&state=","post":true}
+{"fn":"buildKimchiAuthUrl","args":[[],{"a":{"b":"c"}}],"ok":"https://app.kimchi.dev/cli-auth?callback=&state=%5Bobject+Object%5D","post":true}
+{"fn":"buildKimchiAuthUrl","args":[{},{"a":"b"}],"ok":"https://app.kimchi.dev/cli-auth?callback=%5Bobject+Object%5D&state=%5Bobject+Object%5D","post":true}
+{"fn":"buildKimchiAuthUrl","args":[[],"x"],"ok":"https://app.kimchi.dev/cli-auth?callback=&state=x","post":true}
+{"fn":"buildKimchiAuthUrl","args":[null,true],"ok":"https://app.kimchi.dev/cli-auth?callback=null&state=true","post":true}
+{"fn":"buildKimchiAuthUrl","args":[["a",1],[]],"ok":"https://app.kimchi.dev/cli-auth?callback=a%2C1&state=","post":true}
+{"fn":"buildKimchiAuthUrl","args":["x","X"],"ok":"https://app.kimchi.dev/cli-auth?callback=x&state=X","post":true}
+{"fn":"buildKimchiAuthUrl","args":["X","x"],"ok":"https://app.kimchi.dev/cli-auth?callback=X&state=x","post":true}
+{"fn":"buildKimchiAuthUrl","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},null],"ok":"https://app.kimchi.dev/cli-auth?callback=%5Bobject+Object%5D&state=null","post":true}
+{"fn":"buildKimchiAuthUrl","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},null],"ok":"https://app.kimchi.dev/cli-auth?callback=%5Bobject+Object%5D&state=null","post":true}
+{"fn":"buildKimchiAuthUrl","args":[[3,1,2],null],"ok":"https://app.kimchi.dev/cli-auth?callback=3%2C1%2C2&state=null","post":true}
+{"fn":"buildKimchiAuthUrl","args":[[],{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":"https://app.kimchi.dev/cli-auth?callback=&state=%5Bobject+Object%5D","post":true}
+{"fn":"buildKimchiAuthUrl","args":[[],{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":"https://app.kimchi.dev/cli-auth?callback=&state=%5Bobject+Object%5D","post":true}
+{"fn":"buildKimchiAuthUrl","args":[[],[3,1,2]],"ok":"https://app.kimchi.dev/cli-auth?callback=&state=3%2C1%2C2","post":true}
+{"fn":"validateOAuthEndpoint","args":[{"a":"b"},true],"error":"xai discovery true is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{},{"a":"b"}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[null,true],"error":"xai discovery true is empty","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[["a",1],{"a":{"b":"c"}}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{"a":{"b":"c"}},[]],"error":"xai discovery  is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{"a":"b"},"x"],"error":"xai discovery x is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{},{}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[0,{"a":"b"}],"error":"xai discovery [object Object] is empty","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[["a",1],[]],"error":"xai discovery  is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[0,[]],"error":"xai discovery  is empty","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{},null],"error":"xai discovery null is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[[],[]],"error":"xai discovery  is empty","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[null,{"a":"b"}],"error":"xai discovery [object Object] is empty","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{"a":"b"},[]],"error":"xai discovery  is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{},true],"error":"xai discovery true is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[null,{"a":{"b":"c"}}],"error":"xai discovery [object Object] is empty","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[0,"x"],"error":"xai discovery x is empty","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[[],"x"],"error":"xai discovery x is empty","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{"a":"b"},{"a":"b"}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":["x",null],"error":"xai discovery null is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{"a":{"b":"c"}},{"a":"b"}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[["a",1],["a",1]],"error":"xai discovery a,1 is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[true,null],"error":"xai discovery null is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[[],null],"error":"xai discovery null is empty","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{"a":{"b":"c"}},true],"error":"xai discovery true is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{},["a",1]],"error":"xai discovery a,1 is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[["a",1],null],"error":"xai discovery null is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[null,{}],"error":"xai discovery [object Object] is empty","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{"a":{"b":"c"}},"x"],"error":"xai discovery x is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{"a":"b"},{}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{},"x"],"error":"xai discovery x is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[true,{}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[["a",1],0],"error":"xai discovery 0 is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[[],["a",1]],"error":"xai discovery a,1 is empty","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[["a",1],"x"],"error":"xai discovery x is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[[],{"a":{"b":"c"}}],"error":"xai discovery [object Object] is empty","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[null,null],"error":"xai discovery null is empty","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{},[]],"error":"xai discovery  is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[true,true],"error":"xai discovery true is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[0,true],"error":"xai discovery true is empty","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":["x",{"a":{"b":"c"}}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[0,null],"error":"xai discovery null is empty","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[0,["a",1]],"error":"xai discovery a,1 is empty","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":["x",{}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":["x",[]],"error":"xai discovery  is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[null,"x"],"error":"xai discovery x is empty","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[["a",1],true],"error":"xai discovery true is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{"a":{"b":"c"}},0],"error":"xai discovery 0 is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":["x",{"a":"b"}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{"a":"b"},["a",1]],"error":"xai discovery a,1 is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[true,{"a":"b"}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[0,{"a":{"b":"c"}}],"error":"xai discovery [object Object] is empty","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[true,{"a":{"b":"c"}}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{"a":{"b":"c"}},{}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":["x","x"],"error":"xai discovery x is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{},{"a":{"b":"c"}}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[0,{}],"error":"xai discovery [object Object] is empty","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[null,0],"error":"xai discovery 0 is empty","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[true,"x"],"error":"xai discovery x is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{"a":{"b":"c"}},["a",1]],"error":"xai discovery a,1 is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{"a":{"b":"c"}},null],"error":"xai discovery null is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[true,0],"error":"xai discovery 0 is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{},0],"error":"xai discovery 0 is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[null,[]],"error":"xai discovery  is empty","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[["a",1],{}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":["x",true],"error":"xai discovery true is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{"a":"b"},null],"error":"xai discovery null is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[["a",1],{"a":"b"}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{"a":"b"},0],"error":"xai discovery 0 is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[[],{}],"error":"xai discovery [object Object] is empty","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[true,[]],"error":"xai discovery  is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":["x",0],"error":"xai discovery 0 is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[[],true],"error":"xai discovery true is empty","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[null,["a",1]],"error":"xai discovery a,1 is empty","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{"a":"b"},{"a":{"b":"c"}}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[0,0],"error":"xai discovery 0 is empty","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[[],0],"error":"xai discovery 0 is empty","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[[],{"a":"b"}],"error":"xai discovery [object Object] is empty","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[true,["a",1]],"error":"xai discovery a,1 is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":["x",["a",1]],"error":"xai discovery a,1 is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},true],"error":"xai discovery true is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},true],"error":"xai discovery true is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[[3,1,2],true],"error":"xai discovery true is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{"a":"b"},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{"a":"b"},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"xai discovery [object Object] is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[{"a":"b"},[3,1,2]],"error":"xai discovery 3,1,2 is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"decodeIdTokenEmail","args":[["a",1]],"ok":{"$undefined":true},"post":true}
+{"fn":"decodeIdTokenEmail","args":[{}],"ok":{"$undefined":true},"post":true}
+{"fn":"decodeIdTokenEmail","args":[{"a":"b"}],"ok":{"$undefined":true},"post":true}
+{"fn":"decodeIdTokenEmail","args":[0],"ok":{"$undefined":true},"post":true}
+{"fn":"decodeIdTokenEmail","args":[[]],"ok":{"$undefined":true},"post":true}
+{"fn":"decodeIdTokenEmail","args":[null],"ok":{"$undefined":true},"post":true}
+{"fn":"decodeIdTokenEmail","args":[{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
+{"fn":"decodeIdTokenEmail","args":["x"],"ok":{"$undefined":true},"post":true}
+{"fn":"decodeIdTokenEmail","args":[true],"ok":{"$undefined":true},"post":true}
+{"fn":"decodeIdTokenEmail","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$undefined":true},"post":true}
+{"fn":"decodeIdTokenEmail","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$undefined":true},"post":true}
+{"fn":"decodeIdTokenEmail","args":[[3,1,2]],"ok":{"$undefined":true},"post":true}
+{"fn":"decodeIdTokenEmail","args":["h.eyJlbWFpbCI6ICJhQGIuYyIsICJzdWIiOiAiczEifQ.s"],"ok":"a@b.c","post":true}
+{"fn":"decodeIdTokenEmail","args":["h.eyJwcmVmZXJyZWRfdXNlcm5hbWUiOiAicHUiLCAic3ViIjogInMyIn0.s"],"ok":"pu","post":true}
+{"fn":"decodeIdTokenEmail","args":["h.eyJzdWIiOiAib25seS1zdWIifQ.s"],"ok":"only-sub","post":true}
+{"fn":"decodeIdTokenEmail","args":["h.eyJlbWFpbCI6ICIiLCAicHJlZmVycmVkX3VzZXJuYW1lIjogImZiIiwgInN1YiI6ICJzMyJ9.s"],"ok":"fb","post":true}
+{"fn":"decodeIdTokenEmail","args":["h.eyJlbWFpbCI6IDAsICJzdWIiOiAiczQifQ.s"],"ok":"s4","post":true}
+{"fn":"decodeIdTokenEmail","args":["h.eyJlbWFpbCI6IDEyMywgInN1YiI6ICJ4In0.s"],"ok":123,"post":true}
+{"fn":"decodeIdTokenEmail","args":["h.e30.s"],"ok":{"$undefined":true},"post":true}
+{"fn":"decodeIdTokenEmail","args":["h.eyJlbWFpbCI6ICJhQGIuYyIsICJwcmVmZXJyZWRfdXNlcm5hbWUiOiAicCIsICJzdWIiOiAicyJ9.s"],"ok":"a@b.c","post":true}
+{"fn":"decodeIdTokenEmail","args":["not-a-jwt"],"ok":{"$undefined":true},"post":true}
+{"fn":"decodeIdTokenEmail","args":["a.b"],"ok":{"$undefined":true},"post":true}
+{"fn":"decodeIdTokenEmail","args":["a.b.c.d"],"ok":{"$undefined":true},"post":true}
+{"fn":"decodeIdTokenEmail","args":["h.!!!.s"],"ok":{"$undefined":true},"post":true}
+{"fn":"decodeIdTokenEmail","args":["h.eyJlbWFpbCI6ICJ4In0"],"ok":{"$undefined":true},"post":true}
+{"fn":"decodeIdTokenEmail","args":[123],"ok":{"$undefined":true},"post":true}
+{"fn":"decodeIdTokenEmail","args":[null],"ok":{"$undefined":true},"post":true}
+{"fn":"decodeIdTokenEmail","args":[""],"ok":{"$undefined":true},"post":true}
+{"fn":"validateOAuthEndpoint","args":["https://x.ai/auth","authorization_endpoint"],"ok":"https://x.ai/auth","post":true}
+{"fn":"validateOAuthEndpoint","args":["https://api.x.ai/token","token_endpoint"],"ok":"https://api.x.ai/token","post":true}
+{"fn":"validateOAuthEndpoint","args":["http://x.ai/x","f"],"error":"xai discovery f must use https: http://x.ai/x","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":["https://evil.com/x","f"],"error":"xai discovery f host evil.com is not on x.ai","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":["https://x.ai.evil.com/","f"],"error":"xai discovery f host x.ai.evil.com is not on x.ai","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":["not a url","f"],"error":"xai discovery f is invalid: Invalid URL","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":["","f"],"error":"xai discovery f is empty","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":[null,"f"],"error":"xai discovery f is empty","error_type":"Error","post":true}
+{"fn":"validateOAuthEndpoint","args":["  https://x.ai/p  ","f"],"ok":"https://x.ai/p","post":true}
+{"fn":"validateOAuthEndpoint","args":["HTTPS://X.AI/x","f"],"ok":"HTTPS://X.AI/x","post":true}
+{"fn":"validateOAuthEndpoint","args":["https://x.ai:443/x","f"],"ok":"https://x.ai:443/x","post":true}
+{"fn":"buildKimchiAuthUrl","args":["http://127.0.0.1:5555/cb?x=1&y=2","st ate+&%"],"ok":"https://app.kimchi.dev/cli-auth?callback=http%3A%2F%2F127.0.0.1%3A5555%2Fcb%3Fx%3D1%26y%3D2&state=st+ate%2B%26%25","post":true}
+{"fn":"buildKimchiAuthUrl","args":["http://h/p","s/t?u=v&w=%20"],"ok":"https://app.kimchi.dev/cli-auth?callback=http%3A%2F%2Fh%2Fp&state=s%2Ft%3Fu%3Dv%26w%3D%2520","post":true}
+{"fn":"buildKimchiAuthUrl","args":["","s"],"ok":"https://app.kimchi.dev/cli-auth?callback=&state=s","post":true}
+{"fn":"buildKimchiAuthUrl","args":[123,true],"ok":"https://app.kimchi.dev/cli-auth?callback=123&state=true","post":true}
+{"fn":"buildKimchiAuthUrl","args":[["a","b"],{"x":1}],"ok":"https://app.kimchi.dev/cli-auth?callback=a%2Cb&state=%5Bobject+Object%5D","post":true}

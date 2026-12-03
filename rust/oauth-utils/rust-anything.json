@@ -1,0 +1,810 @@
+{
+ "schema": "rust-anything/bridge@1",
+ "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+ "unit": "src/lib/oauth/utils/",
+ "language": "ts",
+ "kind": "napi",
+ "crate_name": "oauth-utils",
+ "exports": [
+  {
+   "name": "generateCodeChallenge",
+   "file": "src/lib/oauth/utils/pkce.js",
+   "line": 15,
+   "params": [
+    {
+     "name": "verifier",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false
+  },
+  {
+   "name": "success",
+   "file": "src/lib/oauth/utils/ui.js",
+   "line": 8,
+   "params": [
+    {
+     "name": "message",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "void",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "prints": true
+  },
+  {
+   "name": "error",
+   "file": "src/lib/oauth/utils/ui.js",
+   "line": 12,
+   "params": [
+    {
+     "name": "message",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "void",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "prints": true
+  },
+  {
+   "name": "info",
+   "file": "src/lib/oauth/utils/ui.js",
+   "line": 16,
+   "params": [
+    {
+     "name": "message",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "void",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "prints": true
+  },
+  {
+   "name": "warn",
+   "file": "src/lib/oauth/utils/ui.js",
+   "line": 20,
+   "params": [
+    {
+     "name": "message",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "void",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "prints": true
+  },
+  {
+   "name": "gray",
+   "file": "src/lib/oauth/utils/ui.js",
+   "line": 24,
+   "params": [
+    {
+     "name": "message",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "void",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "prints": true
+  },
+  {
+   "name": "printSection",
+   "file": "src/lib/oauth/utils/ui.js",
+   "line": 32,
+   "params": [
+    {
+     "name": "title",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "void",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "prints": true
+  },
+  {
+   "name": "printKeyValue",
+   "file": "src/lib/oauth/utils/ui.js",
+   "line": 36,
+   "params": [
+    {
+     "name": "key",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    },
+    {
+     "name": "value",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    },
+    {
+     "name": "isSuccess",
+     "ts_type": "boolean",
+     "optional": true,
+     "rest": false
+    }
+   ],
+   "returns": "void",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "prints": true
+  },
+  {
+   "name": "printList",
+   "file": "src/lib/oauth/utils/ui.js",
+   "line": 41,
+   "params": [
+    {
+     "name": "items",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    },
+    {
+     "name": "isSuccess",
+     "ts_type": "boolean",
+     "optional": true,
+     "rest": false
+    }
+   ],
+   "returns": "void",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "prints": true
+  }
+ ],
+ "classes": [],
+ "js_only": [
+  {
+   "name": "generateState",
+   "file": "src/lib/oauth/utils/pkce.js",
+   "line": 22,
+   "reason": "takes nothing and reads the clock or randomness (`crypto.randomBytes`): one recorded case is one moment"
+  },
+  {
+   "name": "startLocalServer",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 21,
+   "reason": "takes or returns a function"
+  },
+  {
+   "name": "clearCodexSession",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 163,
+   "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+  },
+  {
+   "name": "stopCodexProxy",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 287,
+   "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+  },
+  {
+   "name": "clearXaiSession",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 325,
+   "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+  },
+  {
+   "name": "stopXaiProxy",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 426,
+   "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+  },
+  {
+   "name": "clearTraeSession",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 457,
+   "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+  },
+  {
+   "name": "startTraeProxy",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 461,
+   "reason": "takes nothing and reads the clock or randomness (`Date.now`): one recorded case is one moment"
+  },
+  {
+   "name": "stopTraeProxy",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 535,
+   "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+  },
+  {
+   "name": "clearWindsurfSession",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 561,
+   "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+  },
+  {
+   "name": "stopWindsurfProxy",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 634,
+   "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+  },
+  {
+   "name": "clearZedSession",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 667,
+   "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+  },
+  {
+   "name": "clearXiaomiMimoSession",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 820,
+   "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+  },
+  {
+   "name": "startXiaomiMimoProxy",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 854,
+   "reason": "prints (`console.error`): the recording only compares return values, not output"
+  },
+  {
+   "name": "getZedGlobalDbPaths",
+   "file": "src/lib/oauth/utils/zedCredentials.js",
+   "line": 50,
+   "reason": "reads the environment (`process.env`): the recording would hold this machine's value"
+  },
+  {
+   "name": "showSuccess",
+   "file": "src/lib/oauth/utils/banner.js",
+   "line": 34,
+   "params": [
+    {
+     "name": "message",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": true,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "chalkAnimation.rainbow + setTimeout timer \u2014 animation IO stays JS"
+  },
+  {
+   "name": "showLoading",
+   "file": "src/lib/oauth/utils/banner.js",
+   "line": 47,
+   "params": [
+    {
+     "name": "text",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "prints": true,
+   "reason": "setInterval spinner + returns {stop} object \u2014 timer IO stays JS"
+  },
+  {
+   "name": "detectIdeInstalled",
+   "file": "src/lib/oauth/utils/ideDetect.js",
+   "line": 47,
+   "params": [
+    {
+     "name": "providerId",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": true,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "fs.access + child_process which/where \u2014 IO stays JS"
+  },
+  {
+   "name": "generateCodeVerifier",
+   "file": "src/lib/oauth/utils/pkce.js",
+   "line": 8,
+   "params": [
+    {
+     "name": "bytes",
+     "ts_type": "number",
+     "optional": true,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "crypto.randomBytes \u2014 nondeterministic, cannot be diffed"
+  },
+  {
+   "name": "generatePKCE",
+   "file": "src/lib/oauth/utils/pkce.js",
+   "line": 29,
+   "params": [
+    {
+     "name": "bytes",
+     "ts_type": "number",
+     "optional": true,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "crypto.randomBytes via generateCodeVerifier/generateState \u2014 nondeterministic"
+  },
+  {
+   "name": "waitForCallback",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 104,
+   "params": [
+    {
+     "name": "timeoutMs",
+     "ts_type": "number",
+     "optional": true,
+     "rest": false
+    }
+   ],
+   "returns": "Promise<object>",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "setTimeout + promise carrying __onCallback \u2014 timer/callback stays JS"
+  },
+  {
+   "name": "registerCodexSession",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 142,
+   "params": [
+    {
+     "name": "arg0",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "module-level Map + Date.now() createdAt \u2014 mutable state/nondeterministic"
+  },
+  {
+   "name": "getCodexSessionStatus",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 156,
+   "params": [
+    {
+     "name": "state",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "reads pendingExchanges Map populated by register \u2014 cross-call state"
+  },
+  {
+   "name": "startCodexProxy",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 194,
+   "params": [
+    {
+     "name": "appPort",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "http.createServer proxy + dynamic import of providers/models \u2014 IO stays JS"
+  },
+  {
+   "name": "registerXaiSession",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 310,
+   "params": [
+    {
+     "name": "arg0",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "module-level Map + Date.now() createdAt \u2014 mutable state/nondeterministic"
+  },
+  {
+   "name": "getXaiSessionStatus",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 321,
+   "params": [
+    {
+     "name": "state",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "reads xaiPendingExchanges Map \u2014 cross-call state"
+  },
+  {
+   "name": "startXaiProxy",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 338,
+   "params": [
+    {
+     "name": "appPort",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "http.createServer proxy + token exchange \u2014 IO stays JS"
+  },
+  {
+   "name": "registerTraeSession",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 447,
+   "params": [
+    {
+     "name": "arg0",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "module-level traeSession + Date.now() \u2014 mutable state/nondeterministic"
+  },
+  {
+   "name": "getTraeSessionStatus",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 452,
+   "params": [
+    {
+     "name": "state",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "reads traeSession \u2014 cross-call state"
+  },
+  {
+   "name": "registerWindsurfSession",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 551,
+   "params": [
+    {
+     "name": "arg0",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "module-level windsurfSession + Date.now() \u2014 mutable state"
+  },
+  {
+   "name": "getWindsurfSessionStatus",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 556,
+   "params": [
+    {
+     "name": "state",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "reads windsurfSession \u2014 cross-call state"
+  },
+  {
+   "name": "startWindsurfProxy",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 565,
+   "params": [],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "http.createServer proxy \u2014 IO stays JS"
+  },
+  {
+   "name": "registerZedSession",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 651,
+   "params": [
+    {
+     "name": "arg0",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "module-level Map + Date.now() \u2014 mutable state/nondeterministic"
+  },
+  {
+   "name": "getZedSessionStatus",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 662,
+   "params": [
+    {
+     "name": "state",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "reads zedPendingExchanges Map \u2014 cross-call state"
+  },
+  {
+   "name": "startZedProxy",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 671,
+   "params": [
+    {
+     "name": "preferredPort",
+     "ts_type": "number",
+     "optional": true,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "prints": true,
+   "reason": "http.createServer proxy + DB write \u2014 IO stays JS"
+  },
+  {
+   "name": "stopZedProxy",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 785,
+   "params": [],
+   "returns": "void",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "prints": true,
+   "reason": "closes http server + clears timer \u2014 IO stays JS"
+  },
+  {
+   "name": "registerXiaomiMimoSession",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 803,
+   "params": [
+    {
+     "name": "arg0",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "module-level Map + Date.now() \u2014 mutable state/nondeterministic"
+  },
+  {
+   "name": "getXiaomiMimoSessionStatus",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 813,
+   "params": [
+    {
+     "name": "state",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "reads xiaomiMimoPendingExchanges Map \u2014 cross-call state"
+  },
+  {
+   "name": "stopXiaomiMimoProxy",
+   "file": "src/lib/oauth/utils/server.js",
+   "line": 963,
+   "params": [],
+   "returns": "void",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "prints": true,
+   "reason": "closes http server + clears timer \u2014 IO stays JS"
+  },
+  {
+   "name": "spinner",
+   "file": "src/lib/oauth/utils/ui.js",
+   "line": 28,
+   "params": [
+    {
+     "name": "text",
+     "ts_type": "unknown",
+     "optional": false,
+     "rest": false
+    }
+   ],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "returns ora() spinner object \u2014 non-JSON handle stays JS"
+  },
+  {
+   "name": "resolveZedCredentialsUrl",
+   "file": "src/lib/oauth/utils/zedCredentials.js",
+   "line": 17,
+   "params": [],
+   "returns": "unknown",
+   "is_async": true,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "fs.access/readFile of Zed settings.json \u2014 IO stays JS"
+  },
+  {
+   "name": "readZedSystemId",
+   "file": "src/lib/oauth/utils/zedCredentials.js",
+   "line": 70,
+   "params": [],
+   "returns": "unknown",
+   "is_async": true,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "fs + better-sqlite3/sqlite3 CLI \u2014 IO stays JS"
+  },
+  {
+   "name": "readZedIdeCredentials",
+   "file": "src/lib/oauth/utils/zedCredentials.js",
+   "line": 115,
+   "params": [],
+   "returns": "Promise<{ found: boolean, userId?: string, accessToken?: string, systemId?: string, credentialsUrl?: string, error?: string }>",
+   "is_async": true,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "secret-tool/security/powershell keyring IO \u2014 stays JS"
+  },
+  {
+   "name": "showBanner",
+   "file": "src/lib/oauth/utils/banner.js",
+   "line": 8,
+   "params": [],
+   "returns": "void",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "prints": true,
+   "reason": "figlet/gradient-string/chalk-animation are not installed deps \u2014 module cannot be imported, cannot be recorded"
+  },
+  {
+   "name": "showSimpleBanner",
+   "file": "src/lib/oauth/utils/banner.js",
+   "line": 22,
+   "params": [],
+   "returns": "void",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "figlet/gradient-string/chalk-animation not installed \u2014 module cannot be imported"
+  }
+ ]
+}

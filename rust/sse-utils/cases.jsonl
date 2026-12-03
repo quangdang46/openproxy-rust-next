@@ -1,24 +1,24 @@
-{"fn":"fmtThink","args":[null],"ok":null}
-{"fn":"fmtThink","args":[[]],"ok":null}
-{"fn":"fmtThink","args":[{"a":{"b":"c"}}],"ok":null}
-{"fn":"fmtThink","args":[{"a":"b"}],"ok":null}
-{"fn":"fmtThink","args":[true],"ok":null}
-{"fn":"fmtThink","args":[{}],"ok":null}
-{"fn":"fmtThink","args":[["a",1]],"ok":null}
-{"fn":"fmtThink","args":[0],"ok":null}
-{"fn":"fmtThink","args":["x"],"ok":null}
-{"fn":"fmtThink","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":null}
-{"fn":"fmtThink","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":null}
-{"fn":"fmtThink","args":[[3,1,2]],"ok":null}
-{"fn":"maskKey","args":[{"a":"b"}],"error":"key.slice is not a function"}
-{"fn":"maskKey","args":[["a",1]],"ok":"***"}
-{"fn":"maskKey","args":[[]],"ok":"***"}
-{"fn":"maskKey","args":[true],"error":"key.slice is not a function"}
-{"fn":"maskKey","args":[null],"ok":"***"}
-{"fn":"maskKey","args":[{"a":{"b":"c"}}],"error":"key.slice is not a function"}
-{"fn":"maskKey","args":[0],"ok":"***"}
-{"fn":"maskKey","args":["x"],"ok":"***"}
-{"fn":"maskKey","args":[{}],"error":"key.slice is not a function"}
-{"fn":"maskKey","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"key.slice is not a function"}
-{"fn":"maskKey","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"key.slice is not a function"}
-{"fn":"maskKey","args":[[3,1,2]],"ok":"***"}
+{"fn":"fmtThink","args":[null],"ok":null,"post":true}
+{"fn":"fmtThink","args":[[]],"ok":null,"post":true}
+{"fn":"fmtThink","args":[{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"fmtThink","args":[{"a":"b"}],"ok":null,"post":true}
+{"fn":"fmtThink","args":[true],"ok":null,"post":true}
+{"fn":"fmtThink","args":[{}],"ok":null,"post":true}
+{"fn":"fmtThink","args":[["a",1]],"ok":null,"post":true}
+{"fn":"fmtThink","args":[0],"ok":null,"post":true}
+{"fn":"fmtThink","args":["x"],"ok":null,"post":true}
+{"fn":"fmtThink","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":null,"post":true}
+{"fn":"fmtThink","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":null,"post":true}
+{"fn":"fmtThink","args":[[3,1,2]],"ok":null,"post":true}
+{"fn":"maskKey","args":[{"a":"b"}],"error":"key.slice is not a function","error_type":"Error","post":true}
+{"fn":"maskKey","args":[["a",1]],"ok":"***","post":true}
+{"fn":"maskKey","args":[[]],"ok":"***","post":true}
+{"fn":"maskKey","args":[true],"error":"key.slice is not a function","error_type":"Error","post":true}
+{"fn":"maskKey","args":[null],"ok":"***","post":true}
+{"fn":"maskKey","args":[{"a":{"b":"c"}}],"error":"key.slice is not a function","error_type":"Error","post":true}
+{"fn":"maskKey","args":[0],"ok":"***","post":true}
+{"fn":"maskKey","args":["x"],"ok":"***","post":true}
+{"fn":"maskKey","args":[{}],"error":"key.slice is not a function","error_type":"Error","post":true}
+{"fn":"maskKey","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"key.slice is not a function","error_type":"Error","post":true}
+{"fn":"maskKey","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"key.slice is not a function","error_type":"Error","post":true}
+{"fn":"maskKey","args":[[3,1,2]],"ok":"***","post":true}

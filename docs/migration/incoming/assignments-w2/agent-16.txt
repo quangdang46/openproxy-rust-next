@@ -1,0 +1,6 @@
+# Wave-2 Agent 16 — 4 units, ~3230 LOC
+
+open-sse/handlers/imageProviders/  (wave 1, loc 1262, readiness 8, status caution)
+src/shared/constants/  (wave 1, loc 1262, readiness 43, status caution)
+src/lib/db/  (wave 1, loc 696, readiness 18, status caution)
+src/instrumentation.js  (wave 3, loc 10, readiness 96, status caution)

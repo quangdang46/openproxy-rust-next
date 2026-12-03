@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
   "unit": "open-sse/providers/pricing.js",
   "language": "ts",
   "kind": "napi",
@@ -11,7 +11,14 @@
       "name": "isFreeModel",
       "file": "open-sse/providers/pricing.js",
       "line": 22,
-      "params": [{"name": "model", "ts_type": "any", "optional": false, "rest": false}],
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        }
+      ],
       "returns": "boolean",
       "is_async": false,
       "is_generator": false,
@@ -23,8 +30,18 @@
       "file": "open-sse/providers/pricing.js",
       "line": 409,
       "params": [
-        {"name": "pattern", "ts_type": "any", "optional": false, "rest": false},
-        {"name": "model", "ts_type": "any", "optional": false, "rest": false}
+        {
+          "name": "pattern",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "model",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        }
       ],
       "returns": "boolean",
       "is_async": false,
@@ -37,8 +54,18 @@
       "file": "open-sse/providers/pricing.js",
       "line": 425,
       "params": [
-        {"name": "provider", "ts_type": "any", "optional": false, "rest": false},
-        {"name": "model", "ts_type": "any", "optional": false, "rest": false}
+        {
+          "name": "provider",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "model",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        }
       ],
       "returns": "object|null",
       "is_async": false,
@@ -61,7 +88,14 @@
       "name": "formatCost",
       "file": "open-sse/providers/pricing.js",
       "line": 464,
-      "params": [{"name": "cost", "ts_type": "any", "optional": false, "rest": false}],
+      "params": [
+        {
+          "name": "cost",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        }
+      ],
       "returns": "string",
       "is_async": false,
       "is_generator": false,
@@ -73,8 +107,18 @@
       "file": "open-sse/providers/pricing.js",
       "line": 475,
       "params": [
-        {"name": "tokens", "ts_type": "any", "optional": false, "rest": false},
-        {"name": "pricing", "ts_type": "any", "optional": false, "rest": false}
+        {
+          "name": "tokens",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "pricing",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        }
       ],
       "returns": "number",
       "is_async": false,

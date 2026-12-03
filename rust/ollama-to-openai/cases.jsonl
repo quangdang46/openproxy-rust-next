@@ -1,299 +1,299 @@
-{"fn":"ollamaToOpenAIResponse","args":[0,0,{"a":{"b":"c"}}],"ok":{"response":null,"state":0}}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},[],{"a":{"b":"c"}}],"ok":{"response":null,"state":[]}}
-{"fn":"ollamaToOpenAIResponse","args":[["a",1],null,["a",1]],"error":"Cannot read properties of null (reading 'ollama')"}
-{"fn":"ollamaToOpenAIResponse","args":[true,"x",[]],"ok":{"response":null,"state":"x"}}
-{"fn":"ollamaToOpenAIResponse","args":["x",0,[]],"ok":{"response":null,"state":0}}
-{"fn":"ollamaToOpenAIResponse","args":[null,["a",1],null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},{"a":{"b":"c"}},0],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[[],true,{}],"error":"Cannot create property 'ollama' on boolean 'true'"}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},{"a":"b"},{"a":"b"}],"ok":{"response":null,"state":{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[true,0,0],"ok":{"response":null,"state":0}}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},[],["a",1]],"ok":{"response":null,"state":[]}}
-{"fn":"ollamaToOpenAIResponse","args":["x",[],"x"],"ok":{"response":null,"state":[]}}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},{},[]],"ok":{"response":null,"state":{"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[null,null,[]],"ok":{"response":null,"state":null}}
-{"fn":"ollamaToOpenAIResponse","args":[null,null,0],"ok":{"response":null,"state":null}}
-{"fn":"ollamaToOpenAIResponse","args":["x",{"a":{"b":"c"}},{"a":"b"}],"ok":{"response":null,"state":{"a":{"b":"c"}}}}
-{"fn":"ollamaToOpenAIResponse","args":[{},{"a":{"b":"c"}},["a",1]],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},{"a":"b"},{"a":"b"}],"ok":{"response":null,"state":{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[{},["a",1],0],"ok":{"response":null,"state":["a",1]}}
-{"fn":"ollamaToOpenAIResponse","args":[0,{},0],"ok":{"response":null,"state":{}}}
-{"fn":"ollamaToOpenAIResponse","args":[["a",1],0,"x"],"error":"Cannot create property 'ollama' on number '0'"}
-{"fn":"ollamaToOpenAIResponse","args":[{},[],"x"],"ok":{"response":null,"state":[]}}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},["a",1],true],"ok":{"response":null,"state":["a",1]}}
-{"fn":"ollamaToOpenAIResponse","args":[true,[],0],"ok":{"response":null,"state":[]}}
-{"fn":"ollamaToOpenAIResponse","args":[null,["a",1],{"a":"b"}],"ok":{"response":null,"state":["a",1]}}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},{},"x"],"ok":{"response":null,"state":{"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},[],"x"],"ok":{"response":null,"state":[]}}
-{"fn":"ollamaToOpenAIResponse","args":[0,{},{"a":{"b":"c"}}],"ok":{"response":null,"state":{}}}
-{"fn":"ollamaToOpenAIResponse","args":[[],{"a":"b"},0],"ok":{"response":null,"state":{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[true,[],[]],"ok":{"response":null,"state":[]}}
-{"fn":"ollamaToOpenAIResponse","args":[0,{"a":{"b":"c"}},0],"ok":{"response":null,"state":{"a":{"b":"c"}}}}
-{"fn":"ollamaToOpenAIResponse","args":[["a",1],"x",{}],"error":"Cannot create property 'ollama' on string 'x'"}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},["a",1],0],"ok":{"response":null,"state":["a",1]}}
-{"fn":"ollamaToOpenAIResponse","args":[[],null,"x"],"error":"Cannot read properties of null (reading 'ollama')"}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},"x",{"a":{"b":"c"}}],"error":"Cannot create property 'ollama' on string 'x'"}
-{"fn":"ollamaToOpenAIResponse","args":[[],"x",{}],"error":"Cannot create property 'ollama' on string 'x'"}
-{"fn":"ollamaToOpenAIResponse","args":[null,["a",1],[]],"ok":{"response":null,"state":["a",1]}}
-{"fn":"ollamaToOpenAIResponse","args":[null,[],{}],"ok":{"response":null,"state":[]}}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},null,{}],"error":"Cannot read properties of null (reading 'ollama')"}
-{"fn":"ollamaToOpenAIResponse","args":[null,"x",0],"ok":{"response":null,"state":"x"}}
-{"fn":"ollamaToOpenAIResponse","args":[[],{},[]],"ok":{"response":null,"state":{"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[0,{"a":{"b":"c"}},true],"ok":{"response":null,"state":{"a":{"b":"c"}}}}
-{"fn":"ollamaToOpenAIResponse","args":[["a",1],0,[]],"error":"Cannot create property 'ollama' on number '0'"}
-{"fn":"ollamaToOpenAIResponse","args":[null,"x",{}],"ok":{"response":null,"state":"x"}}
-{"fn":"ollamaToOpenAIResponse","args":[{},{"a":"b"},{}],"ok":{"response":null,"state":{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[true,{"a":"b"},{}],"ok":{"response":null,"state":{"a":"b"}}}
-{"fn":"ollamaToOpenAIResponse","args":[true,true,["a",1]],"ok":{"response":null,"state":true}}
-{"fn":"ollamaToOpenAIResponse","args":[true,{"a":{"b":"c"}},"x"],"ok":{"response":null,"state":{"a":{"b":"c"}}}}
-{"fn":"ollamaToOpenAIResponse","args":[{},null,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'ollama')"}
-{"fn":"ollamaToOpenAIResponse","args":[true,true,true],"ok":{"response":null,"state":true}}
-{"fn":"ollamaToOpenAIResponse","args":[{},[],["a",1]],"ok":{"response":null,"state":[]}}
-{"fn":"ollamaToOpenAIResponse","args":[{},{},{"a":"b"}],"ok":{"response":null,"state":{"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[true,"x","x"],"ok":{"response":null,"state":"x"}}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},{},{"a":{"b":"c"}}],"ok":{"response":null,"state":{"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[true,{"a":{"b":"c"}},null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaToOpenAIResponse","args":[["a",1],"x",{"a":{"b":"c"}}],"error":"Cannot create property 'ollama' on string 'x'"}
-{"fn":"ollamaToOpenAIResponse","args":[["a",1],{"a":{"b":"c"}},"x"],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},{"a":"b"},null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaToOpenAIResponse","args":[0,true,{}],"ok":{"response":null,"state":true}}
-{"fn":"ollamaToOpenAIResponse","args":[{},["a",1],{"a":"b"}],"ok":{"response":null,"state":["a",1]}}
-{"fn":"ollamaToOpenAIResponse","args":["x",{"a":"b"},{}],"ok":{"response":null,"state":{"a":"b"}}}
-{"fn":"ollamaToOpenAIResponse","args":[["a",1],[],["a",1]],"ok":{"response":null,"state":[]}}
-{"fn":"ollamaToOpenAIResponse","args":[null,null,{"a":{"b":"c"}}],"ok":{"response":null,"state":null}}
-{"fn":"ollamaToOpenAIResponse","args":["x",0,null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaToOpenAIResponse","args":["x",{"a":"b"},["a",1]],"ok":{"response":null,"state":{"a":"b"}}}
-{"fn":"ollamaToOpenAIResponse","args":[[],{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[0,"x",true],"ok":{"response":null,"state":"x"}}
-{"fn":"ollamaToOpenAIResponse","args":[true,null,["a",1]],"ok":{"response":null,"state":null}}
-{"fn":"ollamaToOpenAIResponse","args":["x",["a",1],{"a":"b"}],"ok":{"response":null,"state":["a",1]}}
-{"fn":"ollamaToOpenAIResponse","args":[["a",1],{},{"a":{"b":"c"}}],"ok":{"response":null,"state":{"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[null,{},{"a":"b"}],"ok":{"response":null,"state":{}}}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},"x",null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaToOpenAIResponse","args":[null,null,true],"ok":{"response":null,"state":null}}
-{"fn":"ollamaToOpenAIResponse","args":[null,null,["a",1]],"ok":{"response":null,"state":null}}
-{"fn":"ollamaToOpenAIResponse","args":["x",null,{"a":"b"}],"ok":{"response":null,"state":null}}
-{"fn":"ollamaToOpenAIResponse","args":[null,{"a":{"b":"c"}},[]],"ok":{"response":null,"state":{"a":{"b":"c"}}}}
-{"fn":"ollamaToOpenAIResponse","args":[{},["a",1],"x"],"ok":{"response":null,"state":["a",1]}}
-{"fn":"ollamaToOpenAIResponse","args":["x",true,["a",1]],"ok":{"response":null,"state":true}}
-{"fn":"ollamaToOpenAIResponse","args":[{},{},null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaToOpenAIResponse","args":[null,[],0],"ok":{"response":null,"state":[]}}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},null,0],"error":"Cannot read properties of null (reading 'ollama')"}
-{"fn":"ollamaToOpenAIResponse","args":["x",[],[]],"ok":{"response":null,"state":[]}}
-{"fn":"ollamaToOpenAIResponse","args":[0,null,["a",1]],"ok":{"response":null,"state":null}}
-{"fn":"ollamaToOpenAIResponse","args":[["a",1],{"a":{"b":"c"}},["a",1]],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[0,"x",null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaToOpenAIResponse","args":[{},{"a":"b"},[]],"ok":{"response":null,"state":{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[0,0,{"a":"b"}],"ok":{"response":null,"state":0}}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},true,true],"error":"Cannot create property 'ollama' on boolean 'true'"}
-{"fn":"ollamaToOpenAIResponse","args":[[],{"a":{"b":"c"}},"x"],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[[],["a",1],[]],"ok":{"response":null,"state":["a",1]}}
-{"fn":"ollamaToOpenAIResponse","args":[["a",1],{"a":"b"},"x"],"ok":{"response":null,"state":{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":["x",{"a":"b"},true],"ok":{"response":null,"state":{"a":"b"}}}
-{"fn":"ollamaToOpenAIResponse","args":[{},0,"x"],"error":"Cannot create property 'ollama' on number '0'"}
-{"fn":"ollamaToOpenAIResponse","args":[["a",1],null,{}],"error":"Cannot read properties of null (reading 'ollama')"}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},null,["a",1]],"error":"Cannot read properties of null (reading 'ollama')"}
-{"fn":"ollamaToOpenAIResponse","args":[[],{"a":"b"},"x"],"ok":{"response":null,"state":{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":["x",["a",1],null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaToOpenAIResponse","args":[{},true,{"a":{"b":"c"}}],"error":"Cannot create property 'ollama' on boolean 'true'"}
-{"fn":"ollamaToOpenAIResponse","args":[{},["a",1],[]],"ok":{"response":null,"state":["a",1]}}
-{"fn":"ollamaToOpenAIResponse","args":[[],null,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'ollama')"}
-{"fn":"ollamaToOpenAIResponse","args":[null,"x",["a",1]],"ok":{"response":null,"state":"x"}}
-{"fn":"ollamaToOpenAIResponse","args":["x",["a",1],true],"ok":{"response":null,"state":["a",1]}}
-{"fn":"ollamaToOpenAIResponse","args":[[],[],true],"ok":{"response":null,"state":[]}}
-{"fn":"ollamaToOpenAIResponse","args":[0,{},true],"ok":{"response":null,"state":{}}}
-{"fn":"ollamaToOpenAIResponse","args":[true,{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"response":null,"state":{"a":{"b":"c"}}}}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},["a",1],[]],"ok":{"response":null,"state":["a",1]}}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},[],null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaToOpenAIResponse","args":["x",null,true],"ok":{"response":null,"state":null}}
-{"fn":"ollamaToOpenAIResponse","args":[["a",1],["a",1],true],"ok":{"response":null,"state":["a",1]}}
-{"fn":"ollamaToOpenAIResponse","args":[true,{"a":"b"},{"a":"b"}],"ok":{"response":null,"state":{"a":"b"}}}
-{"fn":"ollamaToOpenAIResponse","args":["x","x",null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaToOpenAIResponse","args":[[],{"a":{"b":"c"}},{"a":"b"}],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},["a",1],{"a":{"b":"c"}}],"ok":{"response":null,"state":["a",1]}}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},0,"x"],"error":"Cannot create property 'ollama' on number '0'"}
-{"fn":"ollamaToOpenAIResponse","args":[[],[],["a",1]],"ok":{"response":null,"state":[]}}
-{"fn":"ollamaToOpenAIResponse","args":[0,[],true],"ok":{"response":null,"state":[]}}
-{"fn":"ollamaToOpenAIResponse","args":[null,{"a":{"b":"c"}},["a",1]],"ok":{"response":null,"state":{"a":{"b":"c"}}}}
-{"fn":"ollamaToOpenAIResponse","args":[0,"x",[]],"ok":{"response":null,"state":"x"}}
-{"fn":"ollamaToOpenAIResponse","args":[0,{"a":{"b":"c"}},{}],"ok":{"response":null,"state":{"a":{"b":"c"}}}}
-{"fn":"ollamaToOpenAIResponse","args":[[],{"a":{"b":"c"}},null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaToOpenAIResponse","args":[["a",1],[],0],"ok":{"response":null,"state":[]}}
-{"fn":"ollamaToOpenAIResponse","args":[0,null,{"a":"b"}],"ok":{"response":null,"state":null}}
-{"fn":"ollamaToOpenAIResponse","args":[true,"x",["a",1]],"ok":{"response":null,"state":"x"}}
-{"fn":"ollamaToOpenAIResponse","args":[null,true,{"a":{"b":"c"}}],"ok":{"response":null,"state":true}}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},{"a":"b"},[]],"ok":{"response":null,"state":{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[true,{"a":"b"},true],"ok":{"response":null,"state":{"a":"b"}}}
-{"fn":"ollamaToOpenAIResponse","args":[true,["a",1],{"a":{"b":"c"}}],"ok":{"response":null,"state":["a",1]}}
-{"fn":"ollamaToOpenAIResponse","args":[null,{"a":{"b":"c"}},null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaToOpenAIResponse","args":[{},{},"x"],"ok":{"response":null,"state":{"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":["x",true,{"a":"b"}],"ok":{"response":null,"state":true}}
-{"fn":"ollamaToOpenAIResponse","args":[0,true,{"a":{"b":"c"}}],"ok":{"response":null,"state":true}}
-{"fn":"ollamaToOpenAIResponse","args":[[],"x","x"],"error":"Cannot create property 'ollama' on string 'x'"}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},"x","x"],"error":"Cannot create property 'ollama' on string 'x'"}
-{"fn":"ollamaToOpenAIResponse","args":[true,[],true],"ok":{"response":null,"state":[]}}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},true,null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaToOpenAIResponse","args":[true,null,[]],"ok":{"response":null,"state":null}}
-{"fn":"ollamaToOpenAIResponse","args":[["a",1],{"a":{"b":"c"}},{"a":"b"}],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},{"a":"b"},true],"ok":{"response":null,"state":{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[[],[],{"a":{"b":"c"}}],"ok":{"response":null,"state":[]}}
-{"fn":"ollamaToOpenAIResponse","args":[null,{},["a",1]],"ok":{"response":null,"state":{}}}
-{"fn":"ollamaToOpenAIResponse","args":[0,{},{}],"ok":{"response":null,"state":{}}}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},{},null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaToOpenAIResponse","args":[null,0,"x"],"ok":{"response":null,"state":0}}
-{"fn":"ollamaToOpenAIResponse","args":[true,null,null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaToOpenAIResponse","args":[[],null,[]],"error":"Cannot read properties of null (reading 'ollama')"}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},{"a":{"b":"c"}},true],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[true,[],{"a":{"b":"c"}}],"ok":{"response":null,"state":[]}}
-{"fn":"ollamaToOpenAIResponse","args":[0,0,"x"],"ok":{"response":null,"state":0}}
-{"fn":"ollamaToOpenAIResponse","args":[0,"x",{"a":"b"}],"ok":{"response":null,"state":"x"}}
-{"fn":"ollamaToOpenAIResponse","args":["x",{"a":{"b":"c"}},null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaToOpenAIResponse","args":[[],null,{}],"error":"Cannot read properties of null (reading 'ollama')"}
-{"fn":"ollamaToOpenAIResponse","args":[0,{},["a",1]],"ok":{"response":null,"state":{}}}
-{"fn":"ollamaToOpenAIResponse","args":[[],"x",0],"error":"Cannot create property 'ollama' on string 'x'"}
-{"fn":"ollamaToOpenAIResponse","args":[true,null,{}],"ok":{"response":null,"state":null}}
-{"fn":"ollamaToOpenAIResponse","args":[0,["a",1],null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},{"a":"b"},0],"ok":{"response":null,"state":{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[true,{"a":{"b":"c"}},["a",1]],"ok":{"response":null,"state":{"a":{"b":"c"}}}}
-{"fn":"ollamaToOpenAIResponse","args":["x",0,{"a":"b"}],"ok":{"response":null,"state":0}}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},[],{}],"ok":{"response":null,"state":[]}}
-{"fn":"ollamaToOpenAIResponse","args":[{},null,"x"],"error":"Cannot read properties of null (reading 'ollama')"}
-{"fn":"ollamaToOpenAIResponse","args":[null,true,[]],"ok":{"response":null,"state":true}}
-{"fn":"ollamaToOpenAIResponse","args":[null,["a",1],{"a":{"b":"c"}}],"ok":{"response":null,"state":["a",1]}}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},[],["a",1]],"ok":{"response":null,"state":[]}}
-{"fn":"ollamaToOpenAIResponse","args":[{},"x",{"a":{"b":"c"}}],"error":"Cannot create property 'ollama' on string 'x'"}
-{"fn":"ollamaToOpenAIResponse","args":[{},{"a":{"b":"c"}},0],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":["x","x",[]],"ok":{"response":null,"state":"x"}}
-{"fn":"ollamaToOpenAIResponse","args":["x",{},true],"ok":{"response":null,"state":{}}}
-{"fn":"ollamaToOpenAIResponse","args":[0,0,["a",1]],"ok":{"response":null,"state":0}}
-{"fn":"ollamaToOpenAIResponse","args":[true,{},["a",1]],"ok":{"response":null,"state":{}}}
-{"fn":"ollamaToOpenAIResponse","args":[true,true,[]],"ok":{"response":null,"state":true}}
-{"fn":"ollamaToOpenAIResponse","args":[0,true,["a",1]],"ok":{"response":null,"state":true}}
-{"fn":"ollamaToOpenAIResponse","args":[null,{"a":"b"},{}],"ok":{"response":null,"state":{"a":"b"}}}
-{"fn":"ollamaToOpenAIResponse","args":[0,{},null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaToOpenAIResponse","args":[0,true,"x"],"ok":{"response":null,"state":true}}
-{"fn":"ollamaToOpenAIResponse","args":[["a",1],[],null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaToOpenAIResponse","args":[null,"x",true],"ok":{"response":null,"state":"x"}}
-{"fn":"ollamaToOpenAIResponse","args":[0,null,null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaToOpenAIResponse","args":[{},{"a":{"b":"c"}},true],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[null,[],true],"ok":{"response":null,"state":[]}}
-{"fn":"ollamaToOpenAIResponse","args":[0,true,{"a":"b"}],"ok":{"response":null,"state":true}}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},["a",1],null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},0,{"a":"b"}],"error":"Cannot create property 'ollama' on number '0'"}
-{"fn":"ollamaToOpenAIResponse","args":[["a",1],0,{"a":"b"}],"error":"Cannot create property 'ollama' on number '0'"}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},"x",{}],"error":"Cannot create property 'ollama' on string 'x'"}
-{"fn":"ollamaToOpenAIResponse","args":[null,{"a":"b"},[]],"ok":{"response":null,"state":{"a":"b"}}}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},{"a":"b"}],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":["x",true,{}],"ok":{"response":null,"state":true}}
-{"fn":"ollamaToOpenAIResponse","args":[[],0,true],"error":"Cannot create property 'ollama' on number '0'"}
-{"fn":"ollamaToOpenAIResponse","args":[[],0,"x"],"error":"Cannot create property 'ollama' on number '0'"}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},[],{}],"ok":{"response":null,"state":[]}}
-{"fn":"ollamaToOpenAIResponse","args":[["a",1],{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},{"a":"b"},[]],"ok":{"response":null,"state":{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[true,{},[]],"ok":{"response":null,"state":{}}}
-{"fn":"ollamaToOpenAIResponse","args":[["a",1],{"a":{"b":"c"}},[]],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[{},{"a":"b"},{"a":"b"}],"ok":{"response":null,"state":{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[null,"x",[]],"ok":{"response":null,"state":"x"}}
-{"fn":"ollamaToOpenAIResponse","args":[{},{"a":"b"},"x"],"ok":{"response":null,"state":{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[null,0,{"a":"b"}],"ok":{"response":null,"state":0}}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},["a",1]],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}}}
-{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},null,{}],"error":"Cannot read properties of null (reading 'ollama')"}
-{"fn":"ollamaToOpenAIResponse","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},0,{"a":{"b":"c"}}],"error":"Cannot create property 'ollama' on number '0'"}
-{"fn":"ollamaToOpenAIResponse","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},0,{"a":{"b":"c"}}],"error":"Cannot create property 'ollama' on number '0'"}
-{"fn":"ollamaToOpenAIResponse","args":[[3,1,2],0,{"a":{"b":"c"}}],"error":"Cannot create property 'ollama' on number '0'"}
-{"fn":"ollamaToOpenAIResponse","args":[{},0,{"a":{"b":"c"}}],"error":"Cannot create property 'ollama' on number '0'"}
-{"fn":"ollamaToOpenAIResponse","args":[0,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":{"b":"c"}}],"ok":{"response":null,"state":{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}}}
-{"fn":"ollamaToOpenAIResponse","args":[0,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":{"b":"c"}}],"ok":{"response":null,"state":{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}}}
-{"fn":"ollamaToOpenAIResponse","args":[0,[3,1,2],{"a":{"b":"c"}}],"ok":{"response":null,"state":[3,1,2]}}
-{"fn":"ollamaToOpenAIResponse","args":[0,0,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"response":null,"state":0}}
-{"fn":"ollamaToOpenAIResponse","args":[0,0,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"response":null,"state":0}}
-{"fn":"ollamaToOpenAIResponse","args":[0,0,[3,1,2]],"ok":{"response":null,"state":0}}
-{"fn":"ollamaToOpenAIResponse","args":[0,0,{}],"ok":{"response":null,"state":0}}
-{"fn":"ollamaBodyToOpenAI","args":[true,{"a":{"b":"c"}}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null}}
-{"fn":"ollamaBodyToOpenAI","args":[[],[]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[true,null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaBodyToOpenAI","args":[0,"x"],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null}}
-{"fn":"ollamaBodyToOpenAI","args":[null,0],"error":"Cannot read properties of null (reading 'message')"}
-{"fn":"ollamaBodyToOpenAI","args":[{"a":{"b":"c"}},0],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[true,{}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null}}
-{"fn":"ollamaBodyToOpenAI","args":[["a",1],[]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[{},null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaBodyToOpenAI","args":[{"a":"b"},"x"],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[[],"x"],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[{"a":"b"},[]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":["x",[]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null}}
-{"fn":"ollamaBodyToOpenAI","args":[0,["a",1]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null}}
-{"fn":"ollamaBodyToOpenAI","args":[null,{}],"error":"Cannot read properties of null (reading 'message')"}
-{"fn":"ollamaBodyToOpenAI","args":[[],{}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[[],true],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[0,[]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null}}
-{"fn":"ollamaBodyToOpenAI","args":[true,true],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null}}
-{"fn":"ollamaBodyToOpenAI","args":[{"a":{"b":"c"}},null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaBodyToOpenAI","args":[{},true],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":["x",{}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null}}
-{"fn":"ollamaBodyToOpenAI","args":[{"a":{"b":"c"}},"x"],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":["x","x"],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null}}
-{"fn":"ollamaBodyToOpenAI","args":[{"a":"b"},["a",1]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[[],0],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[[],{"a":"b"}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[["a",1],["a",1]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[0,0],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null}}
-{"fn":"ollamaBodyToOpenAI","args":[{},{}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[0,null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaBodyToOpenAI","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[null,"x"],"error":"Cannot read properties of null (reading 'message')"}
-{"fn":"ollamaBodyToOpenAI","args":[0,{}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null}}
-{"fn":"ollamaBodyToOpenAI","args":[[],["a",1]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[{"a":"b"},null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaBodyToOpenAI","args":[[],null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaBodyToOpenAI","args":["x",0],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null}}
-{"fn":"ollamaBodyToOpenAI","args":[["a",1],"x"],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[{},["a",1]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[["a",1],null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaBodyToOpenAI","args":["x",null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaBodyToOpenAI","args":["x",true],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null}}
-{"fn":"ollamaBodyToOpenAI","args":[{"a":"b"},true],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[{},"x"],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[["a",1],0],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[true,{"a":"b"}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null}}
-{"fn":"ollamaBodyToOpenAI","args":[0,{"a":"b"}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null}}
-{"fn":"ollamaBodyToOpenAI","args":[{},{"a":{"b":"c"}}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[null,null],"error":"Cannot read properties of null (reading 'now')"}
-{"fn":"ollamaBodyToOpenAI","args":[true,0],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null}}
-{"fn":"ollamaBodyToOpenAI","args":[{"a":{"b":"c"}},["a",1]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[0,true],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null}}
-{"fn":"ollamaBodyToOpenAI","args":[["a",1],{"a":"b"}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[null,[]],"error":"Cannot read properties of null (reading 'message')"}
-{"fn":"ollamaBodyToOpenAI","args":[0,{"a":{"b":"c"}}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null}}
-{"fn":"ollamaBodyToOpenAI","args":["x",["a",1]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null}}
-{"fn":"ollamaBodyToOpenAI","args":[true,["a",1]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null}}
-{"fn":"ollamaBodyToOpenAI","args":[{},0],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[null,{"a":"b"}],"error":"Cannot read properties of null (reading 'message')"}
-{"fn":"ollamaBodyToOpenAI","args":[{},[]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[true,[]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null}}
-{"fn":"ollamaBodyToOpenAI","args":[["a",1],{}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[{"a":{"b":"c"}},true],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[null,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'message')"}
-{"fn":"ollamaBodyToOpenAI","args":[["a",1],true],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":["x",{"a":"b"}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null}}
-{"fn":"ollamaBodyToOpenAI","args":[null,true],"error":"Cannot read properties of null (reading 'message')"}
-{"fn":"ollamaBodyToOpenAI","args":[{"a":{"b":"c"}},[]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[{"a":{"b":"c"}},{}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[{"a":"b"},{"a":"b"}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[{"a":"b"},{}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[null,["a",1]],"error":"Cannot read properties of null (reading 'message')"}
-{"fn":"ollamaBodyToOpenAI","args":[["a",1],{"a":{"b":"c"}}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[{"a":"b"},0],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":["x",{"a":{"b":"c"}}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null}}
-{"fn":"ollamaBodyToOpenAI","args":[{},{"a":"b"}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":["X","x"],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null}}
-{"fn":"ollamaBodyToOpenAI","args":[true,"x"],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null}}
-{"fn":"ollamaBodyToOpenAI","args":[[],{"a":{"b":"c"}}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":{"b":"c"}}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":{"b":"c"}}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[[3,1,2],{"a":{"b":"c"}}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}}
-{"fn":"ollamaBodyToOpenAI","args":[true,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null}}
-{"fn":"ollamaBodyToOpenAI","args":[true,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null}}
-{"fn":"ollamaBodyToOpenAI","args":[true,[3,1,2]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null}}
+{"fn":"ollamaToOpenAIResponse","args":[0,0,{"a":{"b":"c"}}],"ok":{"response":null,"state":0},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},[],{"a":{"b":"c"}}],"ok":{"response":null,"state":[]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[["a",1],null,["a",1]],"error":"Cannot read properties of null (reading 'ollama')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[true,"x",[]],"ok":{"response":null,"state":"x"},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":["x",0,[]],"ok":{"response":null,"state":0},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[null,["a",1],null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},{"a":{"b":"c"}},0],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[{"a":"b"},{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},0]}
+{"fn":"ollamaToOpenAIResponse","args":[[],true,{}],"error":"Cannot create property 'ollama' on boolean 'true'","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},{"a":"b"},{"a":"b"}],"ok":{"response":null,"state":{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[{"a":{"b":"c"}},{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},{"a":"b"}]}
+{"fn":"ollamaToOpenAIResponse","args":[true,0,0],"ok":{"response":null,"state":0},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},[],["a",1]],"ok":{"response":null,"state":[]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":["x",[],"x"],"ok":{"response":null,"state":[]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},{},[]],"ok":{"response":null,"state":{"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[{"a":{"b":"c"}},{"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},[]]}
+{"fn":"ollamaToOpenAIResponse","args":[null,null,[]],"ok":{"response":null,"state":null},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[null,null,0],"ok":{"response":null,"state":null},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":["x",{"a":{"b":"c"}},{"a":"b"}],"ok":{"response":null,"state":{"a":{"b":"c"}}},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{},{"a":{"b":"c"}},["a",1]],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[{},{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},["a",1]]}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},{"a":"b"},{"a":"b"}],"ok":{"response":null,"state":{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[{"a":"b"},{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},{"a":"b"}]}
+{"fn":"ollamaToOpenAIResponse","args":[{},["a",1],0],"ok":{"response":null,"state":["a",1]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[0,{},0],"ok":{"response":null,"state":{}},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[["a",1],0,"x"],"error":"Cannot create property 'ollama' on number '0'","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{},[],"x"],"ok":{"response":null,"state":[]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},["a",1],true],"ok":{"response":null,"state":["a",1]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[true,[],0],"ok":{"response":null,"state":[]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[null,["a",1],{"a":"b"}],"ok":{"response":null,"state":["a",1]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},{},"x"],"ok":{"response":null,"state":{"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[{"a":"b"},{"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},"x"]}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},[],"x"],"ok":{"response":null,"state":[]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[0,{},{"a":{"b":"c"}}],"ok":{"response":null,"state":{}},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[[],{"a":"b"},0],"ok":{"response":null,"state":{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[[],{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},0]}
+{"fn":"ollamaToOpenAIResponse","args":[true,[],[]],"ok":{"response":null,"state":[]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[0,{"a":{"b":"c"}},0],"ok":{"response":null,"state":{"a":{"b":"c"}}},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[["a",1],"x",{}],"error":"Cannot create property 'ollama' on string 'x'","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},["a",1],0],"ok":{"response":null,"state":["a",1]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[[],null,"x"],"error":"Cannot read properties of null (reading 'ollama')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},"x",{"a":{"b":"c"}}],"error":"Cannot create property 'ollama' on string 'x'","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[[],"x",{}],"error":"Cannot create property 'ollama' on string 'x'","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[null,["a",1],[]],"ok":{"response":null,"state":["a",1]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[null,[],{}],"ok":{"response":null,"state":[]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},null,{}],"error":"Cannot read properties of null (reading 'ollama')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[null,"x",0],"ok":{"response":null,"state":"x"},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[[],{},[]],"ok":{"response":null,"state":{"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[[],{"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},[]]}
+{"fn":"ollamaToOpenAIResponse","args":[0,{"a":{"b":"c"}},true],"ok":{"response":null,"state":{"a":{"b":"c"}}},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[["a",1],0,[]],"error":"Cannot create property 'ollama' on number '0'","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[null,"x",{}],"ok":{"response":null,"state":"x"},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{},{"a":"b"},{}],"ok":{"response":null,"state":{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[{},{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},{}]}
+{"fn":"ollamaToOpenAIResponse","args":[true,{"a":"b"},{}],"ok":{"response":null,"state":{"a":"b"}},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[true,true,["a",1]],"ok":{"response":null,"state":true},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[true,{"a":{"b":"c"}},"x"],"ok":{"response":null,"state":{"a":{"b":"c"}}},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{},null,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'ollama')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[true,true,true],"ok":{"response":null,"state":true},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{},[],["a",1]],"ok":{"response":null,"state":[]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{},{},{"a":"b"}],"ok":{"response":null,"state":{"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[{},{"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},{"a":"b"}]}
+{"fn":"ollamaToOpenAIResponse","args":[true,"x","x"],"ok":{"response":null,"state":"x"},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},{},{"a":{"b":"c"}}],"ok":{"response":null,"state":{"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[{"a":{"b":"c"}},{"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},{"a":{"b":"c"}}]}
+{"fn":"ollamaToOpenAIResponse","args":[true,{"a":{"b":"c"}},null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[["a",1],"x",{"a":{"b":"c"}}],"error":"Cannot create property 'ollama' on string 'x'","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[["a",1],{"a":{"b":"c"}},"x"],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[["a",1],{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},"x"]}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},{"a":"b"},null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[0,true,{}],"ok":{"response":null,"state":true},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{},["a",1],{"a":"b"}],"ok":{"response":null,"state":["a",1]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":["x",{"a":"b"},{}],"ok":{"response":null,"state":{"a":"b"}},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[["a",1],[],["a",1]],"ok":{"response":null,"state":[]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[null,null,{"a":{"b":"c"}}],"ok":{"response":null,"state":null},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":["x",0,null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":["x",{"a":"b"},["a",1]],"ok":{"response":null,"state":{"a":"b"}},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[[],{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[[],{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},{"a":{"b":"c"}}]}
+{"fn":"ollamaToOpenAIResponse","args":[0,"x",true],"ok":{"response":null,"state":"x"},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[true,null,["a",1]],"ok":{"response":null,"state":null},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":["x",["a",1],{"a":"b"}],"ok":{"response":null,"state":["a",1]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[["a",1],{},{"a":{"b":"c"}}],"ok":{"response":null,"state":{"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[["a",1],{"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},{"a":{"b":"c"}}]}
+{"fn":"ollamaToOpenAIResponse","args":[null,{},{"a":"b"}],"ok":{"response":null,"state":{}},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},"x",null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[null,null,true],"ok":{"response":null,"state":null},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[null,null,["a",1]],"ok":{"response":null,"state":null},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":["x",null,{"a":"b"}],"ok":{"response":null,"state":null},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[null,{"a":{"b":"c"}},[]],"ok":{"response":null,"state":{"a":{"b":"c"}}},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{},["a",1],"x"],"ok":{"response":null,"state":["a",1]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":["x",true,["a",1]],"ok":{"response":null,"state":true},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{},{},null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[null,[],0],"ok":{"response":null,"state":[]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},null,0],"error":"Cannot read properties of null (reading 'ollama')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":["x",[],[]],"ok":{"response":null,"state":[]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[0,null,["a",1]],"ok":{"response":null,"state":null},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[["a",1],{"a":{"b":"c"}},["a",1]],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[["a",1],{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},["a",1]]}
+{"fn":"ollamaToOpenAIResponse","args":[0,"x",null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{},{"a":"b"},[]],"ok":{"response":null,"state":{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[{},{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},[]]}
+{"fn":"ollamaToOpenAIResponse","args":[0,0,{"a":"b"}],"ok":{"response":null,"state":0},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},true,true],"error":"Cannot create property 'ollama' on boolean 'true'","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[[],{"a":{"b":"c"}},"x"],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[[],{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},"x"]}
+{"fn":"ollamaToOpenAIResponse","args":[[],["a",1],[]],"ok":{"response":null,"state":["a",1]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[["a",1],{"a":"b"},"x"],"ok":{"response":null,"state":{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[["a",1],{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},"x"]}
+{"fn":"ollamaToOpenAIResponse","args":["x",{"a":"b"},true],"ok":{"response":null,"state":{"a":"b"}},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{},0,"x"],"error":"Cannot create property 'ollama' on number '0'","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[["a",1],null,{}],"error":"Cannot read properties of null (reading 'ollama')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},null,["a",1]],"error":"Cannot read properties of null (reading 'ollama')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[[],{"a":"b"},"x"],"ok":{"response":null,"state":{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[[],{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},"x"]}
+{"fn":"ollamaToOpenAIResponse","args":["x",["a",1],null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{},true,{"a":{"b":"c"}}],"error":"Cannot create property 'ollama' on boolean 'true'","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{},["a",1],[]],"ok":{"response":null,"state":["a",1]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[[],null,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'ollama')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[null,"x",["a",1]],"ok":{"response":null,"state":"x"},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":["x",["a",1],true],"ok":{"response":null,"state":["a",1]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[[],[],true],"ok":{"response":null,"state":[]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[0,{},true],"ok":{"response":null,"state":{}},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[true,{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"response":null,"state":{"a":{"b":"c"}}},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},["a",1],[]],"ok":{"response":null,"state":["a",1]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},[],null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":["x",null,true],"ok":{"response":null,"state":null},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[["a",1],["a",1],true],"ok":{"response":null,"state":["a",1]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[true,{"a":"b"},{"a":"b"}],"ok":{"response":null,"state":{"a":"b"}},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":["x","x",null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[[],{"a":{"b":"c"}},{"a":"b"}],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[[],{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},{"a":"b"}]}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},["a",1],{"a":{"b":"c"}}],"ok":{"response":null,"state":["a",1]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},0,"x"],"error":"Cannot create property 'ollama' on number '0'","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[[],[],["a",1]],"ok":{"response":null,"state":[]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[0,[],true],"ok":{"response":null,"state":[]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[null,{"a":{"b":"c"}},["a",1]],"ok":{"response":null,"state":{"a":{"b":"c"}}},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[0,"x",[]],"ok":{"response":null,"state":"x"},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[0,{"a":{"b":"c"}},{}],"ok":{"response":null,"state":{"a":{"b":"c"}}},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[[],{"a":{"b":"c"}},null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[["a",1],[],0],"ok":{"response":null,"state":[]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[0,null,{"a":"b"}],"ok":{"response":null,"state":null},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[true,"x",["a",1]],"ok":{"response":null,"state":"x"},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[null,true,{"a":{"b":"c"}}],"ok":{"response":null,"state":true},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},{"a":"b"},[]],"ok":{"response":null,"state":{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[{"a":"b"},{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},[]]}
+{"fn":"ollamaToOpenAIResponse","args":[true,{"a":"b"},true],"ok":{"response":null,"state":{"a":"b"}},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[true,["a",1],{"a":{"b":"c"}}],"ok":{"response":null,"state":["a",1]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[null,{"a":{"b":"c"}},null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{},{},"x"],"ok":{"response":null,"state":{"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[{},{"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},"x"]}
+{"fn":"ollamaToOpenAIResponse","args":["x",true,{"a":"b"}],"ok":{"response":null,"state":true},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[0,true,{"a":{"b":"c"}}],"ok":{"response":null,"state":true},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[[],"x","x"],"error":"Cannot create property 'ollama' on string 'x'","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},"x","x"],"error":"Cannot create property 'ollama' on string 'x'","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[true,[],true],"ok":{"response":null,"state":[]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},true,null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[true,null,[]],"ok":{"response":null,"state":null},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[["a",1],{"a":{"b":"c"}},{"a":"b"}],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[["a",1],{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},{"a":"b"}]}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},{"a":"b"},true],"ok":{"response":null,"state":{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[{"a":"b"},{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},true]}
+{"fn":"ollamaToOpenAIResponse","args":[[],[],{"a":{"b":"c"}}],"ok":{"response":null,"state":[]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[null,{},["a",1]],"ok":{"response":null,"state":{}},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[0,{},{}],"ok":{"response":null,"state":{}},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},{},null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[null,0,"x"],"ok":{"response":null,"state":0},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[true,null,null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[[],null,[]],"error":"Cannot read properties of null (reading 'ollama')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},{"a":{"b":"c"}},true],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[{"a":"b"},{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},true]}
+{"fn":"ollamaToOpenAIResponse","args":[true,[],{"a":{"b":"c"}}],"ok":{"response":null,"state":[]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[0,0,"x"],"ok":{"response":null,"state":0},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[0,"x",{"a":"b"}],"ok":{"response":null,"state":"x"},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":["x",{"a":{"b":"c"}},null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[[],null,{}],"error":"Cannot read properties of null (reading 'ollama')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[0,{},["a",1]],"ok":{"response":null,"state":{}},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[[],"x",0],"error":"Cannot create property 'ollama' on string 'x'","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[true,null,{}],"ok":{"response":null,"state":null},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[0,["a",1],null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},{"a":"b"},0],"ok":{"response":null,"state":{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[{"a":"b"},{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},0]}
+{"fn":"ollamaToOpenAIResponse","args":[true,{"a":{"b":"c"}},["a",1]],"ok":{"response":null,"state":{"a":{"b":"c"}}},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":["x",0,{"a":"b"}],"ok":{"response":null,"state":0},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},[],{}],"ok":{"response":null,"state":[]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{},null,"x"],"error":"Cannot read properties of null (reading 'ollama')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[null,true,[]],"ok":{"response":null,"state":true},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[null,["a",1],{"a":{"b":"c"}}],"ok":{"response":null,"state":["a",1]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},[],["a",1]],"ok":{"response":null,"state":[]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{},"x",{"a":{"b":"c"}}],"error":"Cannot create property 'ollama' on string 'x'","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{},{"a":{"b":"c"}},0],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[{},{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},0]}
+{"fn":"ollamaToOpenAIResponse","args":["x","x",[]],"ok":{"response":null,"state":"x"},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":["x",{},true],"ok":{"response":null,"state":{}},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[0,0,["a",1]],"ok":{"response":null,"state":0},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[true,{},["a",1]],"ok":{"response":null,"state":{}},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[true,true,[]],"ok":{"response":null,"state":true},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[0,true,["a",1]],"ok":{"response":null,"state":true},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[null,{"a":"b"},{}],"ok":{"response":null,"state":{"a":"b"}},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[0,{},null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[0,true,"x"],"ok":{"response":null,"state":true},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[["a",1],[],null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[null,"x",true],"ok":{"response":null,"state":"x"},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[0,null,null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{},{"a":{"b":"c"}},true],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[{},{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},true]}
+{"fn":"ollamaToOpenAIResponse","args":[null,[],true],"ok":{"response":null,"state":[]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[0,true,{"a":"b"}],"ok":{"response":null,"state":true},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},["a",1],null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},0,{"a":"b"}],"error":"Cannot create property 'ollama' on number '0'","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[["a",1],0,{"a":"b"}],"error":"Cannot create property 'ollama' on number '0'","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},"x",{}],"error":"Cannot create property 'ollama' on string 'x'","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[null,{"a":"b"},[]],"ok":{"response":null,"state":{"a":"b"}},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},{"a":"b"}],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[{"a":{"b":"c"}},{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},{"a":"b"}]}
+{"fn":"ollamaToOpenAIResponse","args":["x",true,{}],"ok":{"response":null,"state":true},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[[],0,true],"error":"Cannot create property 'ollama' on number '0'","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[[],0,"x"],"error":"Cannot create property 'ollama' on number '0'","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},[],{}],"ok":{"response":null,"state":[]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[["a",1],{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[["a",1],{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},{"a":{"b":"c"}}]}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},{"a":"b"},[]],"ok":{"response":null,"state":{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[{"a":{"b":"c"}},{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},[]]}
+{"fn":"ollamaToOpenAIResponse","args":[true,{},[]],"ok":{"response":null,"state":{}},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[["a",1],{"a":{"b":"c"}},[]],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[["a",1],{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},[]]}
+{"fn":"ollamaToOpenAIResponse","args":[{},{"a":"b"},{"a":"b"}],"ok":{"response":null,"state":{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[{},{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},{"a":"b"}]}
+{"fn":"ollamaToOpenAIResponse","args":[null,"x",[]],"ok":{"response":null,"state":"x"},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{},{"a":"b"},"x"],"ok":{"response":null,"state":{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[{},{"a":"b","ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},"x"]}
+{"fn":"ollamaToOpenAIResponse","args":[null,0,{"a":"b"}],"ok":{"response":null,"state":0},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},["a",1]],"ok":{"response":null,"state":{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}}},"post":true,"args_after":[{"a":{"b":"c"}},{"a":{"b":"c"},"ollama":{"id":"chatcmpl-undefined","created":{"$num":"NaN"},"model":{"$undefined":true}}},["a",1]]}
+{"fn":"ollamaToOpenAIResponse","args":[{"a":"b"},null,{}],"error":"Cannot read properties of null (reading 'ollama')","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},0,{"a":{"b":"c"}}],"error":"Cannot create property 'ollama' on number '0'","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},0,{"a":{"b":"c"}}],"error":"Cannot create property 'ollama' on number '0'","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[[3,1,2],0,{"a":{"b":"c"}}],"error":"Cannot create property 'ollama' on number '0'","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[{},0,{"a":{"b":"c"}}],"error":"Cannot create property 'ollama' on number '0'","error_type":"TypeError","post":true}
+{"fn":"ollamaToOpenAIResponse","args":[0,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":{"b":"c"}}],"ok":{"response":null,"state":{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[0,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":{"b":"c"}}],"ok":{"response":null,"state":{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[0,[3,1,2],{"a":{"b":"c"}}],"ok":{"response":null,"state":[3,1,2]},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[0,0,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"response":null,"state":0},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[0,0,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"response":null,"state":0},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[0,0,[3,1,2]],"ok":{"response":null,"state":0},"post":true}
+{"fn":"ollamaToOpenAIResponse","args":[0,0,{}],"ok":{"response":null,"state":0},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[true,{"a":{"b":"c"}}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[[],[]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[true,null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaBodyToOpenAI","args":[0,"x"],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[null,0],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"ollamaBodyToOpenAI","args":[{"a":{"b":"c"}},0],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[true,{}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[["a",1],[]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[{},null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaBodyToOpenAI","args":[{"a":"b"},"x"],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[[],"x"],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[{"a":"b"},[]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":["x",[]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[0,["a",1]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[null,{}],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"ollamaBodyToOpenAI","args":[[],{}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[[],true],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[0,[]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[true,true],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[{"a":{"b":"c"}},null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaBodyToOpenAI","args":[{},true],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":["x",{}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[{"a":{"b":"c"}},"x"],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":["x","x"],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[{"a":"b"},["a",1]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[[],0],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[[],{"a":"b"}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[["a",1],["a",1]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[0,0],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[{},{}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[0,null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaBodyToOpenAI","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[null,"x"],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"ollamaBodyToOpenAI","args":[0,{}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[[],["a",1]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[{"a":"b"},null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaBodyToOpenAI","args":[[],null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaBodyToOpenAI","args":["x",0],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[["a",1],"x"],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[{},["a",1]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[["a",1],null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaBodyToOpenAI","args":["x",null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaBodyToOpenAI","args":["x",true],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[{"a":"b"},true],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[{},"x"],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[["a",1],0],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[true,{"a":"b"}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[0,{"a":"b"}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[{},{"a":{"b":"c"}}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[null,null],"error":"Cannot read properties of null (reading 'now')","error_type":"TypeError","post":true}
+{"fn":"ollamaBodyToOpenAI","args":[true,0],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[{"a":{"b":"c"}},["a",1]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[0,true],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[["a",1],{"a":"b"}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[null,[]],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"ollamaBodyToOpenAI","args":[0,{"a":{"b":"c"}}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":["x",["a",1]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[true,["a",1]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[{},0],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[null,{"a":"b"}],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"ollamaBodyToOpenAI","args":[{},[]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[true,[]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[["a",1],{}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[{"a":{"b":"c"}},true],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[null,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"ollamaBodyToOpenAI","args":[["a",1],true],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":["x",{"a":"b"}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[null,true],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"ollamaBodyToOpenAI","args":[{"a":{"b":"c"}},[]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[{"a":{"b":"c"}},{}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[{"a":"b"},{"a":"b"}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[{"a":"b"},{}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[null,["a",1]],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"ollamaBodyToOpenAI","args":[["a",1],{"a":{"b":"c"}}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[{"a":"b"},0],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":["x",{"a":{"b":"c"}}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[{},{"a":"b"}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":["X","x"],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[true,"x"],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[[],{"a":{"b":"c"}}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":{"b":"c"}}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":{"b":"c"}}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[[3,1,2],{"a":{"b":"c"}}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[true,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[true,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null},"post":true}
+{"fn":"ollamaBodyToOpenAI","args":[true,[3,1,2]],"ok":{"id":"chatcmpl-undefined","object":"chat.completion","created":{"$num":"NaN"},"model":"ollama","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":null},"post":true}

@@ -29,11 +29,10 @@ const KNOWN_MARKERS: [&str; 9] = [
 fn marker(v: &Value) -> Option<(&str, &Value)> {
     if let Value::Object(m) = v
         && m.len() == 1
+        && let Some((k, val)) = m.iter().next()
+        && KNOWN_MARKERS.contains(&k.as_str())
     {
-        let (k, val) = m.iter().next().unwrap();
-        if KNOWN_MARKERS.contains(&k.as_str()) {
-            return Some((k.as_str(), val));
-        }
+        return Some((k.as_str(), val));
     }
     None
 }

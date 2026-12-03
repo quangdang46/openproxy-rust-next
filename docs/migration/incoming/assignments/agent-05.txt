@@ -1,0 +1,11 @@
+# Agent 05 — 9 units, ~828 LOC
+
+gitbook/constants/  (wave 0, loc 247, readiness 94)
+src/lib/mcp/  (wave 2, loc 154, readiness 65)
+src/app/api/v1/models/info/  (wave 2, loc 91, readiness 86)
+src/app/api/oauth/codex/import-token/  (wave 2, loc 69, readiness 92)
+src/app/api/oauth/zed/auto-import/  (wave 2, loc 27, readiness 95)
+src/app/api/usage/[connectionId]/  (wave 3, loc 141, readiness 83)
+src/app/api/mcp/[plugin]/sse/  (wave 3, loc 29, readiness 98)
+src/app/api/pxpipe/start/  (wave 3, loc 22, readiness 94)
+src/lib/tunnel/  (wave 4, loc 48, readiness 91)
