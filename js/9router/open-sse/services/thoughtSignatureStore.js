@@ -197,3 +197,32 @@ export function getGeminiThoughtSignatureSync(toolCallId, sessionId = null, mode
   }
   return null;
 }
+
+/**
+ * Snapshot of the in-memory signature store for the Rust request port
+ * (rust/openai-to-gemini-request consumes this as `entropy.thoughtSigs`).
+ * Returns `{ key: signature }` for every non-expired entry compatible with
+ * `model`'s signature family — the same compatibility rule
+ * getGeminiThoughtSignatureSync applies per lookup. Session-namespaced keys
+ * (`${sessionId}:${toolCallId}`) are preserved verbatim; the port performs
+ * the same session-then-bare lookup order itself.
+ * Only the synchronous memory layer is covered — identical to what the sync
+ * getter can observe (the SQLite kv fallback is async-only).
+ */
+export function snapshotGeminiThoughtSignatures(model = null) {
+  pruneMemoryExpired();
+  const family = signatureFamily(model);
+  const now = Date.now();
+  const out = {};
+  for (const [key, entry] of memorySignatures.entries()) {
+    if (
+      entry &&
+      entry.expiresAt > now &&
+      isCompatible(entry, family) &&
+      typeof entry.signature === "string"
+    ) {
+      out[key] = entry.signature;
+    }
+  }
+  return out;
+}
