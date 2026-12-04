@@ -185,6 +185,23 @@ Update it whenever a reference is intentionally re-pinned.
 
 Last pinned: see `docs/migration/reference-commits.md`.
 
+## Owner Directive — End State (2026-12-04)
+
+The final deliverable is **clean Rust source ported from 9Router** —
+crates structured the way the owner wants, NOT the rust-anything
+scaffold/bridge format (`index.cjs`, `rust-anything.json` registries,
+`.rust-anything/` artifacts are migration scaffolding, not the product).
+
+- Agents port 9router → Rust and may restructure crates into clean
+  idiomatic form as part of "conversion done".
+- **Do NOT integrate crates into `reference/openproxy`** — the owner
+  will manually migrate the clean source into OpenProxy later and make
+  a single commit themselves. Work inside `reference/openproxy` is out
+  of scope; do not add path deps, edit its Cargo.toml/src, or commit
+  there.
+- The js/9router N-API shim wiring exists to verify parity during
+  migration; the final product is the Rust backend itself.
+
 ## Changes to This Document
 
 `GOAL.md` is approved by the project owner. Agents must propose changes
