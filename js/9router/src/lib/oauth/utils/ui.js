@@ -1,48 +1,54 @@
-import chalk from "chalk";
 import ora from "ora";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const rustOauthUtils = require("../../../../../../rust/oauth-utils/index.cjs");
 
 /**
  * UI Helper Functions
  */
 
+// Rust port: rust/oauth-utils. The JS body is disabled; Rust errors propagate.
 export function success(message) {
-  console.log(chalk.green(`\n✓ ${message}\n`));
+  return rustOauthUtils.success(message);
 }
 
+// Rust port: rust/oauth-utils. The JS body is disabled; Rust errors propagate.
 export function error(message) {
-  console.log(chalk.red(`\n✗ ${message}\n`));
+  return rustOauthUtils.error(message);
 }
 
+// Rust port: rust/oauth-utils. The JS body is disabled; Rust errors propagate.
 export function info(message) {
-  console.log(chalk.blue(`\n${message}\n`));
+  return rustOauthUtils.info(message);
 }
 
+// Rust port: rust/oauth-utils. The JS body is disabled; Rust errors propagate.
 export function warn(message) {
-  console.log(chalk.yellow(`\n⚠ ${message}\n`));
+  return rustOauthUtils.warn(message);
 }
 
+// Rust port: rust/oauth-utils. The JS body is disabled; Rust errors propagate.
 export function gray(message) {
-  console.log(chalk.gray(message));
+  return rustOauthUtils.gray(message);
 }
 
 export function spinner(text) {
   return ora(text);
 }
 
+// Rust port: rust/oauth-utils. The JS body is disabled; Rust errors propagate.
 export function printSection(title) {
-  console.log(chalk.blue(`\n${title}\n`));
+  return rustOauthUtils.printSection(title);
 }
 
+// Rust port: rust/oauth-utils. The JS body is disabled; Rust errors propagate.
 export function printKeyValue(key, value, isSuccess = false) {
-  const color = isSuccess ? chalk.green : chalk.gray;
-  console.log(color(`  ${key}: ${value}`));
+  return rustOauthUtils.printKeyValue(key, value, isSuccess);
 }
 
+// Rust port: rust/oauth-utils. The JS body is disabled; Rust errors propagate.
 export function printList(items, isSuccess = false) {
-  const symbol = isSuccess ? "✓" : "✗";
-  const color = isSuccess ? chalk.green : chalk.gray;
-  items.forEach((item) => {
-    console.log(color(`  ${symbol} ${item}`));
-  });
+  return rustOauthUtils.printList(items, isSuccess);
 }
 

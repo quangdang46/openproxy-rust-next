@@ -1,7 +1,7 @@
 # lib-db — src/lib/db/ root files (agent-16 assignment)
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `src/lib/db/` (`buildCreateTableSql`) | behavioral-spec/05-data-behavior/database-schema.md | local | no (pending enable) | diff 120/120, gate pass | PARTIAL |
+| `src/lib/db/` (`buildCreateTableSql`) | behavioral-spec/05-data-behavior/database-schema.md | local | yes | diff 120/120, gate pass | PARTIAL |
 
 Notes: Windows re-verify: fingerprint refreshed via `record` + restored
 curated cases.jsonl (120 kept); diff 120/120, gate all-pass. Root files only — `adapters/`, `helpers/`, `migrations/`, `repos/` are

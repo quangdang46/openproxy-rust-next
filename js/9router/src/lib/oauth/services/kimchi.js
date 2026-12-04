@@ -10,15 +10,19 @@
 // at the resolved token; the generic [provider]/[action] route calls
 // createProviderConnection with the real token.
 import { randomBytes } from "node:crypto";
+import { createRequire } from "node:module";
 import { startLocalServer } from "../utils/server.js";
 import { KIMCHI_CONFIG } from "../constants/oauth.js";
+
+const require = createRequire(import.meta.url);
+const rustOauthServices = require("../../../../../../rust/oauth-services/index.cjs");
 
 const sessions = new Map(); // state -> { result, close, timeout, done, resolved }
 const SESSION_TTL_MS = 5 * 60 * 1000;
 
+// Rust port: rust/oauth-services. The JS body is disabled; Rust errors propagate.
 export function buildKimchiAuthUrl(callbackUrl, state) {
-  const params = new URLSearchParams({ callback: callbackUrl, state });
-  return `${KIMCHI_CONFIG.webAppUrl}/cli-auth?${params.toString()}`;
+  return rustOauthServices.buildKimchiAuthUrl(callbackUrl, state);
 }
 
 export function generateState() {

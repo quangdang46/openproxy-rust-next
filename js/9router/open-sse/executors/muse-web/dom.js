@@ -1,3 +1,8 @@
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const rustMuseWeb = require("../../../../../rust/muse-web/index.cjs");
+
 // DOM selectors and in-page scripts for the muse.ai web client.
 //
 // All knowledge about the page structure lives here. When muse.ai ships a UI
@@ -109,17 +114,9 @@ export const LAST_BUBBLE_MEDIA = `(() => {
   return { links: urls, html: (b.outerHTML || '').slice(0, 2000) };
 })()`;
 
+// Rust port: rust/muse-web. The JS body is disabled; Rust errors propagate.
 export function fillInputScript(text) {
-  // Set the textarea value through the native setter so React picks it up.
-  return `(() => {
-  const ta = document.querySelector(${q(INPUT)});
-  if (!ta) return { ok: false, err: 'no-input' };
-  ta.focus();
-  const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
-  setter.call(ta, ${q(text)});
-  ta.dispatchEvent(new Event('input', { bubbles: true }));
-  return { ok: true, len: ta.value.length };
-})()`;
+  return rustMuseWeb.fillInputScript(text);
 }
 
 export const CLICK_SEND = `(() => {
@@ -134,33 +131,13 @@ export const CLICK_SEND = `(() => {
 
 export const INPUT_EMPTY = `!(document.querySelector(${q(INPUT)}) || { value: '' }).value`;
 
+// Rust port: rust/muse-web. The JS body is disabled; Rust errors propagate.
 export function attachFileScript(b64, mime, filename) {
-  return `(() => {
-  try {
-    const input = document.querySelector(${q(FILE_INPUT)});
-    if (!input) return { ok: false, err: 'no-file-input' };
-    const bin = atob(${q(b64)});
-    const bytes = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    const dt = new DataTransfer();
-    dt.items.add(new File([bytes], ${q(filename)}, { type: ${q(mime)} }));
-    input.files = dt.files;
-    input.dispatchEvent(new Event('change', { bubbles: true }));
-    return { ok: true };
-  } catch (e) { return { ok: false, err: String(e) }; }
-})()`;
+  return rustMuseWeb.attachFileScript(b64, mime, filename);
 }
 
+// Rust port: rust/muse-web. The JS body is disabled; Rust errors propagate.
 export function fetchAsBase64Script(url) {
   // Fetch a (possibly blob:) URL inside the page context and return base64 bytes.
-  return `(async () => {
-  try {
-    const r = await fetch(${q(url)});
-    const b = await r.blob();
-    const buf = new Uint8Array(await b.arrayBuffer());
-    let s = '';
-    for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
-    return { ok: true, mime: b.type || '', b64: btoa(s) };
-  } catch (e) { return { ok: false, err: String(e) }; }
-})()`;
+  return rustMuseWeb.fetchAsBase64Script(url);
 }
