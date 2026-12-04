@@ -1,10 +1,8 @@
 import crypto from "node:crypto";
-import { createRequire } from "node:module";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import { getSettings } from "@/lib/localDb";
 
-const require = createRequire(import.meta.url);
-const rustLibAuth = require("../../../../../rust/lib-auth/index.cjs");
+import rustLibAuth from "../../../rust-runtime/lib-auth.js"
 
 export const OIDC_COOKIE_NAMES = {
   state: "oidc_state",

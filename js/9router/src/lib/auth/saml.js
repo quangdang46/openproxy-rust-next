@@ -1,9 +1,7 @@
-import { createRequire } from "node:module";
 import { SAML } from "@node-saml/node-saml";
 import { getSettings } from "../db/repos/settingsRepo.js";
 
-const require = createRequire(import.meta.url);
-const rustLibAuth = require("../../../../../rust/lib-auth/index.cjs");
+import rustLibAuth from "../../../rust-runtime/lib-auth.js"
 
 /**
  * Formats a raw Base64 string or unformatted X.509 certificate into standard PEM format.
