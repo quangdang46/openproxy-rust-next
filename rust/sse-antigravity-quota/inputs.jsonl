@@ -1,0 +1,97 @@
+{"fn": "getAntigravityModelFamily", "args": ["claude-sonnet-4-5"]}
+{"fn": "getAntigravityModelFamily", "args": ["Claude-Opus-4"]}
+{"fn": "getAntigravityModelFamily", "args": ["openai/gpt-5.2"]}
+{"fn": "getAntigravityModelFamily", "args": ["gpt-4o"]}
+{"fn": "getAntigravityModelFamily", "args": ["claude"]}
+{"fn": "getAntigravityModelFamily", "args": ["GPT"]}
+{"fn": "getAntigravityModelFamily", "args": ["o3-mini"]}
+{"fn": "getAntigravityModelFamily", "args": ["gemini-3-pro"]}
+{"fn": "getAntigravityModelFamily", "args": ["antigravity/gemini-2.5-flash"]}
+{"fn": "getAntigravityModelFamily", "args": ["gemini-2.5-image"]}
+{"fn": "getAntigravityModelFamily", "args": ["gemini-image-pro"]}
+{"fn": "getAntigravityModelFamily", "args": ["gemini_argon"]}
+{"fn": "getAntigravityModelFamily", "args": ["google/gemini-argon-high"]}
+{"fn": "getAntigravityModelFamily", "args": ["gemini-pro-argon"]}
+{"fn": "getAntigravityModelFamily", "args": ["gemini"]}
+{"fn": "getAntigravityModelFamily", "args": ["Gemini"]}
+{"fn": "getAntigravityModelFamily", "args": ["gemini-3.8-flash-image"]}
+{"fn": "getAntigravityModelFamily", "args": ["llama-3"]}
+{"fn": "getAntigravityModelFamily", "args": [""]}
+{"fn": "getAntigravityModelFamily", "args": ["  "]}
+{"fn": "getAntigravityModelFamily", "args": ["a/b/c"]}
+{"fn": "getAntigravityModelFamily", "args": ["UPPER/Claude-X"]}
+{"fn": "getAntigravityModelFamily", "args": ["日本語"]}
+{"fn": "getAntigravityModelFamily", "args": ["claude (extra)"]}
+{"fn": "getAntigravityModelFamily", "args": [null]}
+{"fn": "getAntigravityModelFamily", "args": [0]}
+{"fn": "getAntigravityModelFamily", "args": [false]}
+{"fn": "getAntigravityModelFamily", "args": [true]}
+{"fn": "getAntigravityModelFamily", "args": [42]}
+{"fn": "getAntigravityModelFamily", "args": [3.14]}
+{"fn": "getAntigravityModelFamily", "args": [["x"]]}
+{"fn": "getAntigravityModelFamily", "args": [{"a": 1}]}
+{"fn": "getAntigravityModelFamily", "args": [{"$undefined": true}]}
+{"fn": "getAntigravityModelFamily", "args": [{"$num": "NaN"}]}
+{"fn": "getAntigravityModelFamily", "args": [{"$bigint": "5"}]}
+{"fn": "getAntigravityModelQuota", "args": [null, "gemini-3-pro"]}
+{"fn": "getAntigravityModelQuota", "args": [{"a": 1}, null]}
+{"fn": "getAntigravityModelQuota", "args": [{"a": 1}, ""]}
+{"fn": "getAntigravityModelQuota", "args": [{"a": 1}, 0]}
+{"fn": "getAntigravityModelQuota", "args": [{"a": 1}, false]}
+{"fn": "getAntigravityModelQuota", "args": [[], "gemini-3-pro"]}
+{"fn": "getAntigravityModelQuota", "args": ["str", "gemini-3-pro"]}
+{"fn": "getAntigravityModelQuota", "args": [5, "gemini-3-pro"]}
+{"fn": "getAntigravityModelQuota", "args": [{}, "nonexistent-model"]}
+{"fn": "getAntigravityModelQuota", "args": [{}, 12345]}
+{"fn": "getAntigravityModelQuota", "args": [{}, ""]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3-pro": {"remainingPercentage": 42, "resetAt": "2030-01-01T00:00:00Z", "used": 100, "total": 200, "displayName": "Gemini 3 Pro"}}, "gemini-3-pro"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3-pro": {"remainingPercentage": 42, "resetAt": "2030-01-01T00:00:00Z", "used": 100, "total": 200, "displayName": "Gemini 3 Pro"}}, "antigravity/gemini-3-pro"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3-pro": {"remainingPercentage": 42, "resetAt": "2030-01-01T00:00:00Z", "used": 100, "total": 200, "displayName": "Gemini 3 Pro"}}, "gemini-3-pro (high)"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3-pro": {"remainingPercentage": 42, "resetAt": "2030-01-01T00:00:00Z", "used": 100, "total": 200, "displayName": "Gemini 3 Pro"}}, "gemini-3-pro (high)   "]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3-pro": {"remainingPercentage": 42, "resetAt": "2030-01-01T00:00:00Z", "used": 100, "total": 200, "displayName": "Gemini 3 Pro"}}, "prefix/gemini-3-pro (tier) tail"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3-pro": {"remainingPercentage": 0, "resetAt": "2030-06-01T00:00:00.000Z", "used": 950, "total": 1000}}, "gemini-3-pro"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3-pro": {"remainingPercentage": 0, "used": 5}}, "gemini-3-pro"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3-pro": {"remainingPercentage": 0, "resetAt": "2020-01-01T00:00:00Z"}}, "gemini-3-pro"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-4-argon": {"remainingPercentage": 3}, "gemini-4-argon-high": {"remainingPercentage": 0, "resetAt": "2030-01-01T00:00:00Z"}}, "gemini-4-argon"]}
+{"fn": "getAntigravityModelQuota", "args": [{"claude-sonnet-5-5-high": {"remainingPercentage": 0, "resetAt": "2030-03-03T00:00:00Z"}}, "claude-sonnet-5-5"]}
+{"fn": "getAntigravityModelQuota", "args": [{"claude-opus-5-5-high": {"remainingPercentage": 0}}, "claude-opus-5-5"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3.8-flash-medium": {"remainingPercentage": 0, "resetAt": "2030-01-01"}}, "gemini-3.8-flash"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3.7-flash-medium": {"remainingPercentage": 11}}, "gemini-3.7-flash"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3.6-flash-medium": {"remainingPercentage": 0, "resetAt": "garbage"}}, "gemini-3.6-flash"]}
+{"fn": "getAntigravityModelQuota", "args": [{"claude_gpt_session": {"remainingPercentage": 0, "resetAt": "2030-02-02T00:00:00Z", "displayName": "Claude Session"}, "claude_gpt_weekly": {"remainingPercentage": 30}}, "claude-sonnet-5"]}
+{"fn": "getAntigravityModelQuota", "args": [{"claude_gpt_session": {"remainingPercentage": 0, "resetAt": "2030-02-02T00:00:00Z"}, "claude_gpt_weekly": {"remainingPercentage": 0, "resetAt": "2031-01-01T00:00:00Z"}}, "gpt-5.1"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini_argon_session": {"remainingPercentage": 0, "resetAt": "2030-01-01T00:00:00Z"}, "gemini_argon_weekly": {"remainingPercentage": 50}, "gemini_session": {"remainingPercentage": 1}}, "gemini-4-argon-x"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini_session": {"remainingPercentage": 0, "resetAt": "2030-07-07T00:00:00Z"}, "gemini_weekly": {"remainingPercentage": 80}}, "gemini_argon"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini_argon_session": {"remainingPercentage": 25}, "gemini_session": {"remainingPercentage": 0, "resetAt": "2030-01-01T00:00:00Z"}}, "gemini-argon-pro"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini_argon_weekly": {"remainingPercentage": 0, "resetAt": "2030-01-01T00:00:00Z"}, "gemini_weekly": {"remainingPercentage": 5}}, "gemini-argon"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini_session": {"remainingPercentage": 0, "resetAt": "2030-08-08T00:00:00Z"}, "gemini_weekly": {"remainingPercentage": 0, "resetAt": "2029-01-01T00:00:00Z"}}, "gemini-3.5-pro"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3.5-pro": {"remainingPercentage": 90}, "gemini_session": {"remainingPercentage": 0, "resetAt": "2030-01-01T00:00:00Z"}}, "gemini-3.5-pro"]}
+{"fn": "getAntigravityModelQuota", "args": [{"claude_gpt_session": {"remainingPercentage": 0, "resetAt": "2030-01-01T00:00:00Z"}}, "llama-3"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3-pro": {"remainingPercentage": "0", "resetAt": "2030-01-01T00:00:00Z"}}, "gemini-3-pro"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3-pro": {"remainingPercentage": {"$num": "NaN"}, "resetAt": "2030-01-01T00:00:00Z"}}, "gemini-3-pro"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3-pro": {"remainingPercentage": {"$num": "-5"}, "resetAt": "2030-01-01T00:00:00Z"}}, "gemini-3-pro"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3-pro": {"remainingPercentage": -2}}, {"$undefined": true}]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3-pro": {"remainingPercentage": 0, "resetAt": 1893456000000}}, "gemini-3-pro"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3-pro": {"remainingPercentage": 0, "resetAt": "01/02/2030"}}, "gemini-3-pro"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3-pro": {"remainingPercentage": 0, "resetAt": {"$bigint": "1893456000000"}}}, "gemini-3-pro"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3-pro": {"remainingPercentage": 0, "resetAt": true}}, "gemini-3-pro"]}
+{"fn": "getAntigravityModelQuota", "args": [[{"remainingPercentage": 0, "resetAt": "2030-01-01T00:00:00Z"}], "0"]}
+{"fn": "getAntigravityModelQuota", "args": [[{"remainingPercentage": 7}], "length"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3-pro": {"remainingPercentage": 0, "resetAt": "2030-01-01T00:00:00Z", "extra": {"nested": [1, 2]}, "resetMs": 999}}, "gemini-3-pro"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3-pro": {"remainingPercentage": 0, "resetAt": {"$undefined": true}}}, "gemini-3-pro"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3-pro": {"remainingPercentage": 0, "resetAt": "2030-01-01T00:00:00Z", "displayName": ""}}, "gemini-3-pro"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3-pro": {"remainingPercentage": 0, "resetAt": "2030-01-01T00:00:00Z", "displayName": {"$undefined": true}}}, "gemini-3-pro"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3-pro": {"remainingPercentage": 0, "resetAt": "2030-01-01T00:00:00Z", "used": 0, "total": false}}, "gemini-3-pro"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3-pro": {"remainingPercentage": 0, "resetAt": "2030-01-01T00:00:00Z", "used": null, "total": null}}, "gemini-3-pro"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3-pro": {"remainingPercentage": 50}}, "(gemini-3-pro)"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3-pro": {"remainingPercentage": 50}}, "x(gemini-3-pro)"]}
+{"fn": "getAntigravityModelQuota", "args": [{"a(b)c": {"remainingPercentage": 50}}, "a(b)c"]}
+{"fn": "getAntigravityModelQuota", "args": [{"a(b)c": {"remainingPercentage": 50}}, "a(b)c(d)"]}
+{"fn": "getAntigravityModelQuota", "args": [{"ab": {"remainingPercentage": 50}}, "ab()"]}
+{"fn": "getAntigravityModelQuota", "args": [{"ab ": {"remainingPercentage": 50}}, "ab (x)  "]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3-pro": {"remainingPercentage": 1}}, "Ｇemini-3-pro"]}
+{"fn": "getAntigravityModelQuota", "args": [{"café-model": {"remainingPercentage": 0, "resetAt": "2030-01-01T00:00:00Z"}}, "café-model"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3-pro": {"remainingPercentage": 0, "resetAt": "2030-01-01T00:00:00Z"}}, "prov/gemini-3-pro/extra"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini_session": {"remainingPercentage": 4}}, "prov/gemini-3-pro/extra"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3-pro": {"remainingPercentage": 5, "tag": "first"}, "gemini_session": {"remainingPercentage": 5, "tag": "second"}}, "gemini-3-pro"]}
+{"fn": "getAntigravityModelQuota", "args": [{"gemini-3-pro": {"remainingPercentage": 9}, "gemini-3-pro-high": {"remainingPercentage": 1}, "gemini_session": {"remainingPercentage": 2}, "gemini_weekly": {"remainingPercentage": 3}}, "gemini-3-pro"]}
