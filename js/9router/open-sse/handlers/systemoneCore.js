@@ -3,6 +3,7 @@ import { HTTP_STATUS, FETCH_CONNECT_TIMEOUT_MS } from "../config/runtimeConfig.j
 import { PROVIDER_MEDIA } from "../providers/index.js";
 import { getModelUpstreamId } from "../config/providerModels.js";
 import { generateSessionId } from "../executors/opencode-zen.js";
+import rustSystemoneCore from "../../rust-runtime/systemone-core.js"
 
 const OPENCODE_PROVIDERS = new Set(["opencode", "opencode-zen"]);
 
@@ -11,16 +12,10 @@ const OPENCODE_PROVIDERS = new Set(["opencode", "opencode-zen"]);
  * `path` (e.g. "/v1/systemone") without doubling a "/v1" or "/v1/systemone" the
  * user already included. Without `path`, the override is used as a full URL.
  */
+// Rust port: rust/systemone-core. `handleSystemoneCore` (fetch/Response IO)
+// stays JS below.
 export function buildSystemoneUrl(override, cfg) {
-  const base = override?.trim();
-  if (!base) return cfg?.baseUrl;
-  if (!cfg?.path) return base;
-  const host = base.replace(/\/+$/, "");
-  const path = cfg.path.replace(/\/+$/, "");
-  if (host.endsWith(path)) return host;
-  const prefix = path.slice(0, path.lastIndexOf("/"));
-  if (prefix && host.endsWith(prefix)) return host + path.slice(prefix.length);
-  return host + path;
+  return rustSystemoneCore.buildSystemoneUrl(override, cfg);
 }
 
 /**

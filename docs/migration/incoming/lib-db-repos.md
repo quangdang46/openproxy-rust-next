@@ -2,7 +2,7 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `src/lib/db/repos/` (`mergeWithDefaults` ported — `settingsRepo.js:79`; 65 repo exports js_only) | behavioral-spec/05-data-behavior | local | no (pending enable) | record 42 cases (12 generated + 30 curated `--inputs` in `record-inputs.jsonl`); diff 42/42; gate pass; `.node` built | PARTIAL |
+| `src/lib/db/repos/` (`mergeWithDefaults` ported — `settingsRepo.js:79`; 65 repo exports js_only) | behavioral-spec/05-data-behavior | local | yes | record 42 cases (12 generated + 30 curated `--inputs` in `record-inputs.jsonl`); diff 42/42; gate pass; `.node` built | PARTIAL |
 
 Notes: `rust-anything.json` unit is the whole `src/lib/db/repos/` directory
 (11 repo files). The bridge initially marked **all 66 exports portable** —

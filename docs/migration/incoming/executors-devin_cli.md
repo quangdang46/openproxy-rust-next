@@ -2,7 +2,7 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/executors/devin-cli.js` (`rpc`, `toMcpToolName`, `fromMcpToolName`, `extractClientToolResults`, `buildPromptText`, `extractResultText`) | behavioral-spec/04-core-engine | local | no (pending enable) | record 271 cases, diff 271/271, gate pass | RUST_PASS |
+| `open-sse/executors/devin-cli.js` (`rpc`, `toMcpToolName`, `fromMcpToolName`, `extractClientToolResults`, `buildPromptText`, `extractResultText`) | behavioral-spec/04-core-engine | local | yes | record 271 cases, diff 271/271, gate pass | RUST_PASS |
 
 Notes: the executor file exports only `DevinCliExecutor` (class → js_only),
 so the crate bridges a staged copy `oracle.mjs` of the six pure

@@ -2,7 +2,7 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/executors/kimchi.js` (`stripReasoningContent` ported; `KimchiExecutor` class js_only) | behavioral-spec/04-core-engine | local | no (pending enable) | diff 20/20 | RUST_PASS |
+| `open-sse/executors/kimchi.js` (`stripReasoningContent` ported; `KimchiExecutor` class js_only) | behavioral-spec/04-core-engine | local | yes | diff 20/20 | RUST_PASS |
 
 Notes: `rust-anything.json` unit is the real file
 `open-sse/executors/kimchi.js` (no staged oracle). One export ported:

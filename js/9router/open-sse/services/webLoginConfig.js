@@ -5,6 +5,8 @@
 // tokenExtractionConfig: open loginUrl, poll until every required token is
 // present, then turn the browser context into a connection credential.
 
+import rustWebLoginConfig from "../../rust-runtime/web-login-config.js"
+
 /** @typedef {{ type: "cookie" | "localStorage", name: string }} TokenSource */
 
 export const WEB_LOGIN_CONFIGS = {
@@ -77,10 +79,18 @@ export const WEB_LOGIN_CONFIGS = {
   },
 };
 
+// Rust port: rust/web-login-config performs the lookup (including JS
+// prototype-member semantics — e.g. "constructor" resolves truthy). Its
+// result serializes the function-valued props (`validateToken`,
+// `validateCookie`) as `{"$function": ...}` markers the wire cannot carry,
+// so a non-null Rust result is mapped back to the live WEB_LOGIN_CONFIGS
+// entry — same pattern as videoProviders' getVideoAdapter.
 export function getWebLoginConfig(providerId) {
+  const resolved = rustWebLoginConfig.getWebLoginConfig(providerId);
+  if (resolved === null) return null;
   return WEB_LOGIN_CONFIGS[providerId] || null;
 }
 
 export function listWebLoginProviders() {
-  return Object.keys(WEB_LOGIN_CONFIGS);
+  return rustWebLoginConfig.listWebLoginProviders();
 }

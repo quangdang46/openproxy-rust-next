@@ -2,7 +2,7 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/services/oauthCredentialManager.js` (6 of 8 exports ported; `withCredentialRefreshLock`, `refreshProviderCredentials` js_only) | behavioral-spec/04-core-engine | local | no (pending enable) | diff 734/734, gate pass | RUST_PASS |
+| `open-sse/services/oauthCredentialManager.js` (6 of 8 exports ported; `withCredentialRefreshLock`, `refreshProviderCredentials` js_only) | behavioral-spec/04-core-engine | local | yes | diff 734/734, gate pass | RUST_PASS |
 
 ## Ported (crate exists — `rust/oauth-credential-manager`)
 

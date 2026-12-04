@@ -2,7 +2,7 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/handlers/systemoneCore.js` (`buildSystemoneUrl` ported; `handleSystemoneCore` js_only) | behavioral-spec/04-core-engine | local | no (pending enable) | diff 89/89 | RUST_PASS |
+| `open-sse/handlers/systemoneCore.js` (`buildSystemoneUrl` ported; `handleSystemoneCore` js_only) | behavioral-spec/04-core-engine | local | yes | diff 89/89 | RUST_PASS |
 
 Notes: `rust-anything.json` unit is the real file
 `open-sse/handlers/systemoneCore.js`. One export ported:

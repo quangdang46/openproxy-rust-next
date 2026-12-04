@@ -2,7 +2,7 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/handlers/videoCore.js` (`getVideoConfig`, `sanitizeSecrets` ported; `handleVideoProxyCore` + `VIDEO_ACTIONS` js_only) | behavioral-spec/04-core-engine | local | no (pending enable) | diff 115/115 | RUST_PASS |
+| `open-sse/handlers/videoCore.js` (`getVideoConfig`, `sanitizeSecrets` ported; `handleVideoProxyCore` + `VIDEO_ACTIONS` js_only) | behavioral-spec/04-core-engine | local | yes | diff 115/115 | RUST_PASS |
 
 Notes: `rust-anything.json` unit is the real file
 `open-sse/handlers/videoCore.js`. Two exports ported:

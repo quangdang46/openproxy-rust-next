@@ -2,15 +2,26 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/services/webLoginConfig.js` (`getWebLoginConfig`, `listWebLoginProviders`; `WEB_LOGIN_CONFIGS` data) | behavioral-spec/04-core-engine | local | no (pending enable) | diff 13/13 | RUST_PASS |
+| `open-sse/services/webLoginConfig.js` (`getWebLoginConfig`, `listWebLoginProviders`; `WEB_LOGIN_CONFIGS` data) | behavioral-spec/04-core-engine | local | yes | diff 57/57, gate pass | RUST_PASS |
 
 ## Crate status (`rust/web-login-config`)
 
 The crate now exists: `src/port.rs` ports both exports + the
-`WEB_LOGIN_CONFIGS` data (function-valued props serialize as markers, per
-the caveat below); `web_login_config.node` built; diff 13/13. The JS
-module does not yet delegate to `rust-runtime/` — enable pending; only
-consumer is `webLogin.js` (browser IO, stays JS).
+`WEB_LOGIN_CONFIGS` data. Re-recorded 2026-12-04 with `--inputs
+inputs-extra.jsonl` (44 curated args: all 6 provider ids, every
+`Object.prototype` member name, array-coercion hit `["grok-web"]`, and
+bigint/date/$function/$undefined edge args) → 57 cases. The port now
+reproduces the full JS property-read semantics the assessment flagged:
+function-valued props (`deepseek-web.validateToken`, uc-web
+`validateCookie`) serialize as `{"$function": name}` markers, and
+inherited `Object.prototype` members resolve (`"constructor"` →
+`{"$function":"Object"}`, `"__proto__"` → `{}`, etc.) — same precedent as
+`rust/video-providers`. `web_login_config.node` rebuilt; diff 57/57;
+`rust-anything gate` all-pass. The JS module does not yet delegate to
+`rust-runtime/` — enable pending; only consumer is `webLogin.js` (browser
+IO, stays JS). Caveat for enable: callers needing the actual validator
+functions must stay on the JS side — the port returns `$function`
+markers, matching the recorded oracle.
 
 ---
 
