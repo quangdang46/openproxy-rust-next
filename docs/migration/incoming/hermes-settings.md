@@ -25,3 +25,23 @@ match** (env RUST_ANYTHING_NOW_MS=1700000000000 RUST_ANYTHING_SEED=1).
 Sibling unit `src/app/api/cli-tools/hermes-profiles/` already assessed
 (`hermes-profiles.md`). Enable safe for the pure exports later; route
 handlers must stay JS.
+
+Gate re-run (post-commit): every check passes (fmt, clippy, tests, unsafe,
+lockfile, ported, size 1.8x, panics, build, api, behavior 1718/1718) EXCEPT
+`error cases` — a tooling false positive. `error_paths.rs::body()` scans
+brace-depth from each export's line, so the brace-less arrow exports
+`getHermesRoot` (hermesProfiles.js:19) and `isValidProfileName` (:22) absorb
+`resolveHermesHome`'s body (:31-46) and inherit its `throw` at :38. Neither
+function can ever throw in JS (`root || path.join(homedir(),…)`;
+`typeof name === "string" && RE.test(name) && …`), so no recorded error case
+can exist — needs an upstream rust-anything fix (expression-bodied arrow
+detection) or an accepted gate exception.
+
+Oracle hygiene: `record`/`diff` run under a per-invocation scratch cwd
+(`rust-anything-app-unit-<pid>-<n>`), so the two recorded
+`resolveHermesHome("x", <relative-root>)` cases baked a record-time tempdir
+into `path.resolve` output and could never re-match. `cases.jsonl` and
+`.rust-anything/record-inputs.json` were patched to use absolute roots
+`C:/hermes-fixed-root{,-x}` with expected outputs computed by executing the
+real `hermesProfiles.js`; re-running `record` regenerates the flaky
+relative-root inputs unless the input generator is likewise pinned.
