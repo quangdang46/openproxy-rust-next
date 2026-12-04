@@ -13,19 +13,17 @@
 //! - `wire` + `napi` exist only under the non-default `napi-compat`
 //!   feature — the transition bridge for `index.cjs` (GOAL.md directive 4).
 //!
-//! # Domain notes / module-state caveat
+//! # Domain notes / module-state ownership
 //!
 //! The JS module keeps `fallback`, `current`, `nextCheckAt` and `inflight`
-//! as module state mutated by `setClaudeCliFallback` and the async
-//! `ensureClaudeCliVersion`/`lookup` fetch path — all `js_only` (they
-//! stay JS). The port mirrors `fallback`/`current` in a `Mutex`, but
-//! nothing in Rust writes them yet: `current` stays `None`, so
-//! [`get_claude_cli_version`] observes exactly what the original returns
-//! before its first successful lookup. **Caveat (documented in the
-//! status fragment):** enabling this export while the JS-side mutators
-//! remain JS splits the state — the Rust `current` never sees JS-side
-//! lookup results. Migrating the mutators is required before this can be
-//! the single source of truth.
+//! as module state. `fallback` and `current` are owned by [`port`]'s
+//! `Mutex` — written by [`set_claude_cli_fallback`] and
+//! [`set_claude_cli_current`] (the JS `lookup` fetch path calls the latter
+//! on success; `ensureClaudeCliVersion`/`applyClaudeCliVersion` stay JS-side
+//! adapter code). `nextCheckAt`/`inflight` are pure fetch scheduling and
+//! remain JS-side; nothing but `ensureClaudeCliVersion` reads them.
+//! [`get_claude_cli_version`] is therefore the single source of truth for
+//! the effective version — no state split.
 //!
 //! `pinned` is computed once at module load in the original from
 //! `process.env.CLAUDE_CLI_VERSION`; the port reads it lazily on first
@@ -87,9 +85,9 @@ pub fn pinned_claude_cli_version() -> Option<String> {
 
 /// `getClaudeCliVersion()` — the effective Claude CLI version string:
 /// the env pin when set, else `max(current, fallback)` where `current`
-/// is the last JS-side lookup result (always `None` until the JS
-/// mutators migrate — see the module-state caveat above) and `fallback`
-/// defaults to [`DEFAULT_CLAUDE_CLI_FALLBACK`].
+/// is the last lookup result recorded via [`set_claude_cli_current`]
+/// (`None` before the first successful fetch) and `fallback` defaults to
+/// [`DEFAULT_CLAUDE_CLI_FALLBACK`].
 pub fn get_claude_cli_version() -> String {
     port::get_claude_cli_version()
         .ok()
@@ -100,4 +98,19 @@ pub fn get_claude_cli_version() -> String {
         })
         .filter(|s| !s.is_empty())
         .unwrap_or_else(|| DEFAULT_CLAUDE_CLI_FALLBACK.to_string())
+}
+
+/// `setClaudeCliFallback(version)` — raises the fallback floor when
+/// `version` is a valid `x.y.z` greater than the current fallback
+/// (`claudeCliVersion.js:33`). No-op otherwise, like the original.
+pub fn set_claude_cli_fallback(version: &str) {
+    let _ = port::set_claude_cli_fallback(version);
+}
+
+/// `setClaudeCliCurrent(version)` — records the last successful npm
+/// lookup result (`current = version` inside `lookup`,
+/// `claudeCliVersion.js:50`). Unconditional; the JS fetch path validates
+/// `VERSION_RE` before calling.
+pub fn set_claude_cli_current(version: &str) {
+    let _ = port::set_claude_cli_current(version);
 }

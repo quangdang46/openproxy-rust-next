@@ -40,6 +40,27 @@ pub fn get_claude_cli_version() -> napi::Result<String> {
     })
 }
 
+/// `setClaudeCliFallback` — adapter export for the JS shim; mutates the
+/// Rust-owned `fallback` state (`claudeCliVersion.js:33`). Returns `null`.
+#[napi(js_name = "setClaudeCliFallback")]
+pub fn set_claude_cli_fallback(version: String) -> napi::Result<String> {
+    run(move || {
+        let out = port::set_claude_cli_fallback(&version)?;
+        crate::js::to_json(&out)
+    })
+}
+
+/// `setClaudeCliCurrent` — adapter export recording the last successful
+/// npm lookup (`current = version` inside `lookup`,
+/// `claudeCliVersion.js:50`). Returns `null`.
+#[napi(js_name = "setClaudeCliCurrent")]
+pub fn set_claude_cli_current(version: String) -> napi::Result<String> {
+    run(move || {
+        let out = port::set_claude_cli_current(&version)?;
+        crate::js::to_json(&out)
+    })
+}
+
 // ---- the binary wire ------------------------------------------------------------------------
 
 type WireBuffers = (

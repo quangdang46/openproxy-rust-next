@@ -3,7 +3,9 @@
 //! is covered by the recorded replay + a smoke assertion here.
 
 use claude_cli_version::{
-    DEFAULT_CLAUDE_CLI_FALLBACK, compare_claude_cli_versions, is_claude_cli_version,
+    DEFAULT_CLAUDE_CLI_FALLBACK, compare_claude_cli_versions, get_claude_cli_version,
+    is_claude_cli_version, pinned_claude_cli_version, set_claude_cli_current,
+    set_claude_cli_fallback,
 };
 
 #[test]
@@ -31,4 +33,27 @@ fn version_compare() {
 #[test]
 fn fallback_is_default() {
     assert_eq!(DEFAULT_CLAUDE_CLI_FALLBACK, "2.1.322");
+}
+
+// Stateful API: `set_claude_cli_fallback` / `set_claude_cli_current` /
+// `get_claude_cli_version` share one Mutex, mirroring the JS module state.
+// Single test fn so the mutations stay ordered; skipped when the
+// CLAUDE_CLI_VERSION env pin is set (the pin always wins).
+#[test]
+fn stateful_version_api() {
+    if pinned_claude_cli_version().is_some() {
+        return;
+    }
+    // Starts at the default; a lower/invalid fallback never lowers it.
+    set_claude_cli_fallback("1.0.0");
+    set_claude_cli_fallback("not-a-version");
+    assert_eq!(get_claude_cli_version(), "2.1.322");
+    // A greater valid version raises the floor.
+    set_claude_cli_fallback("3.0.0");
+    assert_eq!(get_claude_cli_version(), "3.0.0");
+    // `current` wins only when it beats the fallback.
+    set_claude_cli_current("9.9.9");
+    assert_eq!(get_claude_cli_version(), "9.9.9");
+    set_claude_cli_current("1.0.0");
+    assert_eq!(get_claude_cli_version(), "3.0.0");
 }
