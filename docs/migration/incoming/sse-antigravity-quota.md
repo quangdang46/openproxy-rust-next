@@ -2,7 +2,7 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `src/sse/services/antigravityQuota.js` — `getAntigravityModelFamily`, `getAntigravityModelQuota` ported; `clearAntigravityStrikes`, `getAntigravityQuotaCache`, `refreshAntigravityQuota`, `handleAntigravityQuotaError`, `applyActiveStrikeBlocks` js_only | behavioral-spec — app-side request services | local | no (pending enable) | record 198 cases; diff not run; no .node binary | PARTIAL |
+| `src/sse/services/antigravityQuota.js` — `getAntigravityModelFamily`, `getAntigravityModelQuota` ported; `clearAntigravityStrikes`, `getAntigravityQuotaCache`, `refreshAntigravityQuota`, `handleAntigravityQuotaError`, `applyActiveStrikeBlocks` js_only | behavioral-spec — app-side request services | local | no (pending enable) | diff 198/198, gate pass (`rust/sse-antigravity-quota`) | RUST_PASS |
 
 ## Crate status (`rust/sse-antigravity-quota`)
 

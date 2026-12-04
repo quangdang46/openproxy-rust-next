@@ -331,14 +331,13 @@ pub fn get_antigravity_model_quota(
             end -= 1;
         }
         let mut stripped: &[u16] = &up[..end];
-        if end > 0 && up[end - 1] == b')' as u16 {
-            if let Some(open) = up[..end - 1].iter().rposition(|u| *u == b'(' as u16) {
-                let inner = &up[open + 1..end - 1];
-                if !inner.is_empty()
-                    && !inner.iter().any(|u| *u == b')' as u16 || *u == b'(' as u16)
-                {
-                    stripped = &up[..open];
-                }
+        if end > 0
+            && up[end - 1] == b')' as u16
+            && let Some(open) = up[..end - 1].iter().rposition(|u| *u == b'(' as u16)
+        {
+            let inner = &up[open + 1..end - 1];
+            if !inner.is_empty() && !inner.iter().any(|u| *u == b')' as u16 || *u == b'(' as u16) {
+                stripped = &up[..open];
             }
         }
         js_trim(stripped)
