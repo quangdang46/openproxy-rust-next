@@ -1,0 +1,98 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "src/lib/db/repos/settingsRepo.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "settings-repo",
+  "exports": [
+    {
+      "name": "mergeWithDefaults",
+      "file": "src/lib/db/repos/settingsRepo.js",
+      "line": 79,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "getSettings",
+      "file": "src/lib/db/repos/settingsRepo.js",
+      "line": 107,
+      "params": [],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "SQLite adapter + process.env (CLOUD_URL/NEXT_PUBLIC_CLOUD_URL/HEADROOM_URL) \u2014 IO/env-bound, stays JS"
+    },
+    {
+      "name": "updateSettings",
+      "file": "src/lib/db/repos/settingsRepo.js",
+      "line": 113,
+      "params": [
+        {
+          "name": "updates",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "SQLite adapter + process.env (CLOUD_URL/NEXT_PUBLIC_CLOUD_URL/HEADROOM_URL) \u2014 IO/env-bound, stays JS"
+    },
+    {
+      "name": "isCloudEnabled",
+      "file": "src/lib/db/repos/settingsRepo.js",
+      "line": 128,
+      "params": [],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "SQLite adapter + process.env (CLOUD_URL/NEXT_PUBLIC_CLOUD_URL/HEADROOM_URL) \u2014 IO/env-bound, stays JS"
+    },
+    {
+      "name": "getCloudUrl",
+      "file": "src/lib/db/repos/settingsRepo.js",
+      "line": 133,
+      "params": [],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "SQLite adapter + process.env (CLOUD_URL/NEXT_PUBLIC_CLOUD_URL/HEADROOM_URL) \u2014 IO/env-bound, stays JS"
+    },
+    {
+      "name": "exportSettings",
+      "file": "src/lib/db/repos/settingsRepo.js",
+      "line": 143,
+      "params": [],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "SQLite adapter + process.env (CLOUD_URL/NEXT_PUBLIC_CLOUD_URL/HEADROOM_URL) \u2014 IO/env-bound, stays JS"
+    }
+  ]
+}
