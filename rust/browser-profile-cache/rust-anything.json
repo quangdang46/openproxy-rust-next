@@ -1,0 +1,38 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "open-sse/services/browserProfileCache.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "browserprofilecache-rs",
+  "exports": [
+    {
+      "name": "formatBytes",
+      "file": "open-sse/services/browserProfileCache.js",
+      "line": 76,
+      "params": [
+        {
+          "name": "bytes",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "pruneProfileCaches",
+      "file": "open-sse/services/browserProfileCache.js",
+      "line": 57,
+      "reason": "fs I/O: readdirSync/statSync/rmSync on browser profile dirs \u2014 stays JS"
+    }
+  ],
+  "notes": "formatBytes ported; pruneProfileCaches is fs-bound js_only. CACHE_DIRS data stays JS."
+}
