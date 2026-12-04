@@ -2,7 +2,19 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `src/sse/services/antigravityQuota.js` — `getAntigravityModelFamily`, `getAntigravityModelQuota` portable; `clearAntigravityStrikes`, `getAntigravityQuotaCache`, `refreshAntigravityQuota`, `handleAntigravityQuotaError`, `applyActiveStrikeBlocks` js_only | behavioral-spec — app-side request services | local | no (pending enable) | n/a — no crate yet | BLOCKED (port candidate) |
+| `src/sse/services/antigravityQuota.js` — `getAntigravityModelFamily`, `getAntigravityModelQuota` ported; `clearAntigravityStrikes`, `getAntigravityQuotaCache`, `refreshAntigravityQuota`, `handleAntigravityQuotaError`, `applyActiveStrikeBlocks` js_only | behavioral-spec — app-side request services | local | no (pending enable) | record 198 cases; diff not run; no .node binary | PARTIAL |
+
+## Crate status (`rust/sse-antigravity-quota`)
+
+The crate now exists and `src/port.rs` implements the two pure lookups
+(no `unimplemented!`), but it was never diffed or built: no
+`.rust-anything/diff.json`, no `.node` binary — 198 recorded cases are
+unverified. `pin-clock.mjs` is present for the `Date.now()` pinning noted
+below. Enable remains pending until a diff run passes.
+
+---
+
+# Original assessment (pre-crate)
 
 Notes: 317 LOC. Covered only qualitatively in `sse-services.md` (BLOCKED);
 this fragment records the deeper per-function triage. The two exported

@@ -12,14 +12,14 @@ covers **every crate under `rust/`** regardless of oracle coverage.
 
 | Tier | Count | Meaning |
 |------|------:|---------|
-| `ported` | 91 | status RUST_PASS + typed API + built .node — fully migrated |
-| `rust-pass-scaffold` | 36 | status RUST_PASS but lib.rs still carries #[napi] — verified scaffold, not yet converted to a typed API |
+| `ported` | 95 | status RUST_PASS + typed API + built .node — fully migrated |
+| `rust-pass-scaffold` | 60 | status RUST_PASS but lib.rs still carries #[napi] — verified scaffold, not yet converted to a typed API |
 | `rust-pass-scaffold-no-binary` | 2 | status RUST_PASS, scaffold-shaped, and no .node binary |
-| `partial` | 102 | status PARTIAL — some exports ported, rest js_only/blocked |
+| `partial` | 105 | status PARTIAL — some exports ported, rest js_only/blocked |
 | `blocked` | 46 | status BLOCKED — nothing portable (IO-bound js_only) |
 | `js-only` | 7 | status js_only — verified nothing portable; JS remains the implementation |
-| `no-status` | 31 | no incoming fragment and no module-status row — untracked |
-| **total crates** | **315** | |
+| `no-status` | 2 | no incoming fragment and no module-status row — untracked |
+| **total crates** | **317** | |
 
 Support crates without `rust-anything.json` (not port units): 4 — _rec-shims, js-bridge, muse-web-prompt, openai-types.
 
@@ -29,6 +29,7 @@ Support crates without `rust-anything.json` (not port units): 4 — _rec-shims, 
 |-------|------|------|--------:|--------:|----------|---------------|-----------|-------------|-------|------|
 | `account-fallback` | `open-sse/services/accountFallback.js` | napi | 14 | 2 | — | RUST_PASS | yes | yes | yes | ported |
 | `aws-credentials` | `open-sse/shared/awsCredentials.js` | napi | 2 | 2 | — | RUST_PASS | yes | yes | yes | ported |
+| `aws-event-stream` | `open-sse/utils/awsEventStream.js` | napi | 3 | 0 | — | RUST_PASS | yes | yes | yes | ported |
 | `aws-sigv4` | `open-sse/utils/awsSigv4.js` | napi | 2 | 0 | — | RUST_PASS | yes | yes | yes | ported |
 | `capacity-adapter` | `open-sse/services/capacityAdapter.js` | napi | 7 | 2 | — | RUST_PASS | yes | yes | yes | ported |
 | `chatgpt-web-adapter` | `open-sse/executors/chatgpt-web/adapter.js` | napi | 5 | 4 | RUST_PASS | RUST_PASS | yes | yes | yes | ported |
@@ -52,6 +53,7 @@ Support crates without `rust-anything.json` (not port units): 4 — _rec-shims, 
 | `cursor-checksum` | `open-sse/utils/cursorChecksum.js` | napi | 4 | 1 | — | RUST_PASS | yes | yes | yes | ported |
 | `cursor-models` | `open-sse/services/cursorModels.js` | napi | 6 | 2 | — | RUST_PASS | yes | yes | yes | ported |
 | `cursor-protobuf` | `open-sse/utils/cursorProtobuf.js` | napi | 29 | 7 | — | RUST_PASS | yes | yes | yes | ported |
+| `cursor-resp` | `rust/cursor-resp/oracle.mjs` | napi | 1 | 0 | RUST_PASS | — | yes | yes | yes | ported |
 | `db-helpers` | `src/lib/db/helpers/` | napi | 3 | 5 | — | RUST_PASS | yes | yes | yes | ported |
 | `db-migrations` | `src/lib/db/migrations/` | napi | 1 | 0 | RUST_PASS | RUST_PASS | yes | yes | yes | ported |
 | `deepseek-pow` | `open-sse/lib/` | napi | 2 | 1 | — | RUST_PASS | yes | yes | yes | ported |
@@ -59,6 +61,7 @@ Support crates without `rust-anything.json` (not port units): 4 — _rec-shims, 
 | `embedding-providers` | `open-sse/handlers/embeddingProviders/` | napi | 1 | 2 | RUST_PASS | RUST_PASS | yes | yes | yes | ported |
 | `empty-failover` | `open-sse/services/emptyFailover.js` | napi | 4 | 2 | — | RUST_PASS | yes | yes | yes | ported |
 | `error-utils` | `open-sse/utils/error.js` | napi | 1 | 6 | — | RUST_PASS | yes | yes | yes | ported |
+| `executors-deepseek_web` | `open-sse/executors/deepseek-web.js` | napi | 2 | 2 | RUST_PASS | RUST_PASS | yes | yes | yes | ported |
 | `executors-index` | `open-sse/executors/index.js` | napi | 1 | 1 | RUST_PASS | RUST_PASS | yes | yes | yes | ported |
 | `executors-uc-web` | `open-sse/executors/uc-web.js` | napi | 2 | 1 | RUST_PASS | RUST_PASS | yes | yes | yes | ported |
 | `gemini-cookies` | `open-sse/utils/geminiCookies.js` | napi | 2 | 0 | — | RUST_PASS | yes | yes | yes | ported |
@@ -78,6 +81,7 @@ Support crates without `rust-anything.json` (not port units): 4 — _rec-shims, 
 | `model-catalog` | `src/lib/modelCatalog/` | napi | 1 | 3 | RUST_PASS | RUST_PASS | yes | yes | yes | ported |
 | `model-markers` | `open-sse/utils/modelMarkers.js` | napi | 1 | 0 | — | RUST_PASS | yes | yes | yes | ported |
 | `model-utils` | `open-sse/services/model.js` | napi | 4 | 1 | — | RUST_PASS | yes | yes | yes | ported |
+| `muse-web` | `open-sse/executors/muse-web/` | napi | 7 | 7 | RUST_PASS | RUST_PASS | yes | yes | yes | ported |
 | `network-lib` | `src/lib/network/` | napi | 7 | 7 | RUST_PASS | RUST_PASS | yes | yes | yes | ported |
 | `nous` | `open-sse/services/nous.js` | napi | 5 | 0 | — | RUST_PASS | yes | yes | yes | ported |
 | `oauth-provider-helpers` | `src/lib/oauth/providerHelpers.js` | napi | 5 | 1 | RUST_PASS | RUST_PASS | yes | yes | yes | ported |
@@ -118,41 +122,65 @@ Support crates without `rust-anything.json` (not port units): 4 — _rec-shims, 
 | `video-providers` | `open-sse/handlers/videoProviders/` | napi | 0 | 1 | RUST_PASS | RUST_PASS | yes | yes | yes | ported |
 | `web-cookie-auth` | `open-sse/utils/webCookieAuth.js` | napi | 8 | 0 | — | RUST_PASS | yes | yes | yes | ported |
 | `zed-auth` | `open-sse/shared/zedAuth.js` | napi | 6 | 1 | — | RUST_PASS | yes | yes | yes | ported |
-| `aws-event-stream` | `open-sse/utils/awsEventStream.js` | napi | 3 | 0 | — | RUST_PASS | no | yes | yes | rust-pass-scaffold |
+| `antigravity-to-openai-request` | `rust/antigravity-to-openai-request/oracle.mjs` | napi | 1 | 0 | RUST_PASS | — | no | no | yes | rust-pass-scaffold |
 | `chat-core` | `open-sse/handlers/chatCore/` | napi | 6 | 5 | RUST_PASS | RUST_PASS | no | no | yes | rust-pass-scaffold |
 | `claude-format` | `open-sse/translator/formats/claude.js` | napi | 7 | 1 | RUST_PASS | RUST_PASS | no | yes | yes | rust-pass-scaffold |
+| `claude-to-kiro-request` | `rust/claude-to-kiro-request/oracle.mjs` | napi | 1 | 0 | RUST_PASS | — | no | no | yes | rust-pass-scaffold |
+| `claude-to-openai` | `rust/claude-to-openai/oracle.mjs` | napi | 1 | 0 | RUST_PASS | — | no | no | yes | rust-pass-scaffold |
+| `claude-to-openai-response` | `rust/claude-to-openai-response/oracle.mjs` | napi | 1 | 0 | RUST_PASS | — | no | no | yes | rust-pass-scaffold |
 | `cli-cmd-connectTools` | `cli/src/cli/commands/connectTools.js` | napi | 1 | 0 | RUST_PASS | RUST_PASS | no | no | yes | rust-pass-scaffold |
 | `cli-hooks` | `hooks/` | napi | 1 | 7 | RUST_PASS | — | no | no | yes | rust-pass-scaffold |
 | `cli-utils` | `cli/src/cli/utils/` | napi | 13 | 22 | RUST_PASS | RUST_PASS | no | no | yes | rust-pass-scaffold |
 | `cline-envelope` | `open-sse/shared/clineEnvelope.js` | napi | 1 | 0 | — | RUST_PASS | no | no | yes | rust-pass-scaffold |
 | `combo-utils` | `open-sse/services/combo.js` | napi | 8 | 5 | — | RUST_PASS | no | yes | yes | rust-pass-scaffold |
+| `commandcode-to-openai` | `rust/commandcode-to-openai/oracle.mjs` | napi | 1 | 0 | RUST_PASS | — | no | no | yes | rust-pass-scaffold |
 | `deepseek-web` | `open-sse/executors/deepseek-web/` | napi | 0 | 6 | RUST_PASS | RUST_PASS | no | no | yes | rust-pass-scaffold |
 | `deepseek-web-tool-binding` | `open-sse/translator/deepseekWebToolBinding.js` | napi | 3 | 3 | RUST_PASS | — | no | no | yes | rust-pass-scaffold |
 | `deepseekwebtools-rs` | `open-sse/translator/deepseekWebTools.js` | napi | 3 | 0 | — | RUST_PASS | no | yes | yes | rust-pass-scaffold |
 | `executors-browser-check` | `open-sse/executors/browserExecutableCheck.js` | napi | 2 | 2 | RUST_PASS | RUST_PASS | no | yes | yes | rust-pass-scaffold |
 | `executors-cursor` | `open-sse/executors/cursor.js` | napi | 3 | 2 | RUST_PASS | RUST_PASS | no | no | yes | rust-pass-scaffold |
-| `executors-deepseek_web` | `open-sse/executors/deepseek-web.js` | napi | 2 | 2 | RUST_PASS | RUST_PASS | no | no | yes | rust-pass-scaffold |
+| `executors-devin_cli` | `rust/executors-devin_cli/oracle.mjs` | napi | 6 | 0 | RUST_PASS | — | no | no | yes | rust-pass-scaffold |
 | `executors-gemini_web` | `open-sse/executors/gemini-web.js` | napi | 2 | 2 | RUST_PASS | RUST_PASS | no | no | yes | rust-pass-scaffold |
 | `executors-grok_cli` | `open-sse/executors/grok-cli.js` | napi | 3 | 5 | RUST_PASS | RUST_PASS | no | no | yes | rust-pass-scaffold |
 | `executors-opencode_zen` | `open-sse/executors/opencode-zen.js` | napi | 1 | 3 | RUST_PASS | RUST_PASS | no | no | yes | rust-pass-scaffold |
 | `executors-perplexity_web` | `open-sse/executors/perplexity-web.js` | napi | 4 | 2 | RUST_PASS | RUST_PASS | no | no | yes | rust-pass-scaffold |
 | `executors-windsurf` | `open-sse/executors/windsurf.js` | napi | 3 | 2 | RUST_PASS | RUST_PASS | no | no | yes | rust-pass-scaffold |
+| `gemini-to-openai` | `rust/gemini-to-openai/oracle.mjs` | napi | 1 | 0 | RUST_PASS | — | no | no | yes | rust-pass-scaffold |
+| `gemini-to-openai-request` | `rust/gemini-to-openai-request/oracle.mjs` | napi | 1 | 0 | RUST_PASS | — | no | no | yes | rust-pass-scaffold |
 | `gemini-web-mode-selection` | `open-sse/executors/gemini-web/modeSelection.js` | napi | 5 | 3 | — | RUST_PASS | no | no | yes | rust-pass-scaffold |
+| `kimchi-strip` | `open-sse/executors/kimchi.js` | napi | 1 | 1 | RUST_PASS | RUST_PASS | no | no | yes | rust-pass-scaffold |
 | `kiro-session-replay` | `open-sse/utils/kiroSessionReplay.js` | napi | 2 | 0 | — | RUST_PASS | no | yes | yes | rust-pass-scaffold |
+| `kiro-to-claude-response` | `rust/kiro-to-claude-response/oracle.mjs` | napi | 2 | 0 | RUST_PASS | — | no | no | yes | rust-pass-scaffold |
+| `kiro-to-openai` | `rust/kiro-to-openai/oracle.mjs` | napi | 1 | 0 | RUST_PASS | — | no | no | yes | rust-pass-scaffold |
 | `lib-auth` | `src/lib/auth/` | napi | 8 | 27 | RUST_PASS | RUST_PASS | no | no | yes | rust-pass-scaffold |
 | `mitm` | `src/mitm/` | napi | 6 | 21 | RUST_PASS | RUST_PASS | no | no | yes | rust-pass-scaffold |
-| `muse-web` | `open-sse/executors/muse-web/` | napi | 7 | 7 | RUST_PASS | RUST_PASS | no | no | yes | rust-pass-scaffold |
 | `oauth-constants` | `src/lib/oauth/constants/` | napi | 2 | 0 | RUST_PASS | RUST_PASS | no | no | yes | rust-pass-scaffold |
+| `oauth-credential-manager` | `open-sse/services/oauthCredentialManager.js` | napi | 6 | 2 | RUST_PASS | RUST_PASS | no | no | yes | rust-pass-scaffold |
 | `oauth-providers` | `src/lib/oauth/providers/` | napi | 3 | 11 | RUST_PASS | RUST_PASS | no | no | yes | rust-pass-scaffold |
 | `oauth-utils` | `src/lib/oauth/utils/` | napi | 9 | 45 | RUST_PASS | RUST_PASS | no | no | yes | rust-pass-scaffold |
+| `ollama-to-openai` | `rust/ollama-to-openai/oracle.mjs` | napi | 2 | 0 | RUST_PASS | — | no | no | yes | rust-pass-scaffold |
 | `open-sse-config` | `open-sse/config/` | napi | 28 | 15 | RUST_PASS | RUST_PASS | no | no | yes | rust-pass-scaffold |
+| `openai-responses-request` | `rust/openai-responses-request/oracle.mjs` | napi | 2 | 0 | RUST_PASS | — | no | no | yes | rust-pass-scaffold |
+| `openai-responses-response` | `rust/openai-responses-response/oracle.mjs` | napi | 2 | 0 | RUST_PASS | — | no | no | yes | rust-pass-scaffold |
+| `openai-to-antigravity` | `rust/openai-to-antigravity/oracle.mjs` | napi | 1 | 0 | RUST_PASS | — | no | no | yes | rust-pass-scaffold |
+| `openai-to-claude-request` | `rust/openai-to-claude-request/oracle.mjs` | napi | 2 | 0 | RUST_PASS | — | no | yes | yes | rust-pass-scaffold |
+| `openai-to-claude-response` | `rust/openai-to-claude-response/oracle.mjs` | napi | 1 | 0 | RUST_PASS | — | no | no | yes | rust-pass-scaffold |
+| `openai-to-commandcode` | `rust/openai-to-commandcode/oracle.mjs` | napi | 1 | 0 | RUST_PASS | — | no | no | yes | rust-pass-scaffold |
+| `openai-to-cursor-request` | `rust/openai-to-cursor-request/oracle.mjs` | napi | 1 | 0 | RUST_PASS | — | no | no | yes | rust-pass-scaffold |
+| `openai-to-gemini-request` | `rust/openai-to-gemini-request/oracle.mjs` | napi | 3 | 0 | RUST_PASS | — | no | no | yes | rust-pass-scaffold |
+| `openai-to-kiro-request` | `rust/openai-to-kiro-request/oracle.mjs` | napi | 1 | 0 | RUST_PASS | — | no | no | yes | rust-pass-scaffold |
+| `openai-to-ollama` | `rust/openai-to-ollama/oracle.mjs` | napi | 1 | 0 | RUST_PASS | — | no | no | yes | rust-pass-scaffold |
+| `openai-to-vertex` | `rust/openai-to-vertex/oracle.mjs` | napi | 1 | 0 | RUST_PASS | — | no | no | yes | rust-pass-scaffold |
 | `qoder-cosy` | `open-sse/shared/qoder/cosy.js` | napi | 3 | 0 | — | RUST_PASS | no | no | yes | rust-pass-scaffold |
 | `search-handlers` | `open-sse/handlers/search/` | napi | 3 | 5 | RUST_PASS | RUST_PASS | no | no | yes | rust-pass-scaffold |
 | `session-manager` | `open-sse/utils/sessionManager.js` | napi | 8 | 0 | — | RUST_PASS | no | yes | yes | rust-pass-scaffold |
 | `shared-utils` | `src/shared/utils/` | napi | 18 | 21 | RUST_PASS | RUST_PASS | no | no | yes | rust-pass-scaffold |
 | `src-lib` | `src/lib/` | napi | 19 | 23 | RUST_PASS | RUST_PASS | no | no | yes | rust-pass-scaffold |
+| `systemone-core` | `open-sse/handlers/systemoneCore.js` | napi | 1 | 1 | RUST_PASS | RUST_PASS | no | no | yes | rust-pass-scaffold |
 | `translator-concerns` | `open-sse/translator/concerns/` | napi | 35 | 3 | — | RUST_PASS | no | yes | yes | rust-pass-scaffold |
 | `usage-services` | `open-sse/services/usage/` | napi | 14 | 34 | RUST_PASS | RUST_PASS | no | no | yes | rust-pass-scaffold |
+| `video-core` | `open-sse/handlers/videoCore.js` | napi | 2 | 1 | RUST_PASS | RUST_PASS | no | no | yes | rust-pass-scaffold |
+| `web-login-config` | `open-sse/services/webLoginConfig.js` | napi | 2 | 0 | RUST_PASS | RUST_PASS | no | no | yes | rust-pass-scaffold |
 | `web-tools` | `open-sse/translator/webTools.js` | napi | 9 | 1 | — | RUST_PASS | no | yes | yes | rust-pass-scaffold |
 | `chat-core-file` | `open-sse/handlers/chatCore.js` | napi | 2 | 1 | — | RUST_PASS | no | no | no | rust-pass-scaffold-no-binary |
 | `rtk` | `open-sse/rtk/` | napi | 5 | 11 | — | RUST_PASS | no | no | no | rust-pass-scaffold-no-binary |
@@ -215,6 +243,7 @@ Support crates without `rust-anything.json` (not port units): 4 — _rec-shims, 
 | `kilo-settings` | `src/app/api/cli-tools/kilo-settings/` | napi | 0 | 3 | PARTIAL | PARTIAL | no | no | no | partial |
 | `kiro-import-cli-proxy` | `src/app/api/oauth/kiro/import-cli-proxy/` | napi | 0 | 1 | PARTIAL | PARTIAL | no | no | no | partial |
 | `lib-db` | `src/lib/db/` | napi | 1 | 14 | PARTIAL | PARTIAL | yes | yes | yes | partial |
+| `lib-db-repos` | `src/lib/db/repos/` | napi | 1 | 65 | PARTIAL | PARTIAL | no | no | yes | partial |
 | `metadata` | `src/app/api/auth/saml/metadata/` | napi | 0 | 1 | PARTIAL | PARTIAL | no | no | no | partial |
 | `mimo-login-status` | `src/app/api/oauth/xiaomi-mimo/login/status/` | napi | 0 | 1 | PARTIAL | PARTIAL | yes | no | yes | partial |
 | `minimax-tts-voices` | `src/app/api/media-providers/tts/minimax/voices/` | napi | 0 | 1 | PARTIAL | PARTIAL | yes | no | yes | partial |
@@ -223,6 +252,7 @@ Support crates without `rust-anything.json` (not port units): 4 — _rec-shims, 
 | `models-custom` | `src/app/api/models/custom/` | napi | 0 | 3 | PARTIAL | PARTIAL | no | no | no | partial |
 | `oidc-callback` | `src/app/api/auth/oidc/callback/` | napi | 0 | 1 | PARTIAL | PARTIAL | no | no | no | partial |
 | `omp-settings` | `src/app/api/cli-tools/omp-settings/` | napi | 0 | 3 | PARTIAL | PARTIAL | no | no | yes | partial |
+| `openai-to-kiro` | `rust/openai-to-kiro/oracle.mjs` | napi | 1 | 0 | PARTIAL | — | ? | no | no | partial |
 | `pi-settings` | `src/app/api/cli-tools/pi-settings/` | napi | 0 | 3 | PARTIAL | PARTIAL | no | no | no | partial |
 | `provider-id-models` | `src/app/api/providers/[id]/models/` | napi | 0 | 1 | PARTIAL | PARTIAL | yes | no | yes | partial |
 | `provider-node-detail` | `src/app/api/provider-nodes/[id]/` | napi | 0 | 2 | PARTIAL | PARTIAL | no | no | yes | partial |
@@ -238,6 +268,7 @@ Support crates without `rust-anything.json` (not port units): 4 — _rec-shims, 
 | `restart` | `src/app/api/headroom/restart/` | napi | 0 | 1 | PARTIAL | PARTIAL | no | no | no | partial |
 | `shared` | `src/lib/tunnel/shared/` | napi | 0 | 7 | — | PARTIAL | no | no | no | partial |
 | `social-authorize` | `src/app/api/oauth/kiro/social-authorize/` | napi | 0 | 1 | PARTIAL | PARTIAL | no | no | no | partial |
+| `sse-antigravity-quota` | `src/sse/services/antigravityQuota.js` | napi | 2 | 4 | PARTIAL | PARTIAL | no | no | yes | partial |
 | `stream` | `open-sse/utils/stream.js` | napi | 0 | 3 | PARTIAL | PARTIAL | no | no | no | partial |
 | `stream-handler` | `open-sse/utils/streamHandler.js` | napi | 0 | 3 | PARTIAL | PARTIAL | no | no | yes | partial |
 | `suggested-models` | `src/app/api/providers/suggested-models/` | napi | 0 | 1 | PARTIAL | PARTIAL | yes | no | yes | partial |
@@ -311,37 +342,8 @@ Support crates without `rust-anything.json` (not port units): 4 — _rec-shims, 
 | `reset-password` | `src/app/api/auth/reset-password/` | napi | 0 | 1 | js_only | js_only | no | no | no | js-only |
 | `video-generations` | `src/app/api/v1/videos/generations/` | napi | 0 | 2 | js_only | js_only | no | no | no | js-only |
 | `video-status` | `src/app/api/v1/videos/[id]/` | napi | 0 | 2 | js_only | js_only | no | no | no | js-only |
-| `antigravity-to-openai-request` | `rust/antigravity-to-openai-request/oracle.mjs` | napi | 1 | 0 | — | — | no | no | yes | no-status |
-| `claude-to-kiro-request` | `rust/claude-to-kiro-request/oracle.mjs` | napi | 1 | 0 | — | — | no | no | yes | no-status |
-| `claude-to-openai` | `rust/claude-to-openai/oracle.mjs` | napi | 1 | 0 | — | — | no | no | yes | no-status |
-| `claude-to-openai-response` | `rust/claude-to-openai-response/oracle.mjs` | napi | 1 | 0 | — | — | no | no | yes | no-status |
-| `commandcode-to-openai` | `rust/commandcode-to-openai/oracle.mjs` | napi | 1 | 0 | — | — | no | no | yes | no-status |
-| `cursor-resp` | `rust/cursor-resp/oracle.mjs` | napi | 1 | 0 | — | — | yes | yes | yes | no-status |
-| `executors-devin_cli` | `rust/executors-devin_cli/oracle.mjs` | napi | 6 | 0 | — | — | no | no | yes | no-status |
-| `gemini-to-openai` | `rust/gemini-to-openai/oracle.mjs` | napi | 1 | 0 | — | — | no | no | yes | no-status |
-| `gemini-to-openai-request` | `rust/gemini-to-openai-request/oracle.mjs` | napi | 1 | 0 | — | — | no | no | yes | no-status |
-| `kimchi-strip` | `open-sse/executors/kimchi.js` | napi | 1 | 1 | — | — | no | no | yes | no-status |
-| `kiro-to-claude-response` | `rust/kiro-to-claude-response/oracle.mjs` | napi | 2 | 0 | — | — | no | no | yes | no-status |
-| `kiro-to-openai` | `rust/kiro-to-openai/oracle.mjs` | napi | 1 | 0 | — | — | no | no | yes | no-status |
-| `lib-db-repos` | `src/lib/db/repos/` | napi | 1 | 65 | — | — | no | no | no | no-status |
-| `oauth-credential-manager` | `open-sse/services/oauthCredentialManager.js` | napi | 6 | 2 | — | — | no | no | yes | no-status |
-| `ollama-to-openai` | `rust/ollama-to-openai/oracle.mjs` | napi | 2 | 0 | — | — | no | no | yes | no-status |
-| `openai-responses-request` | `rust/openai-responses-request/oracle.mjs` | napi | 2 | 0 | — | — | no | no | yes | no-status |
-| `openai-responses-response` | `rust/openai-responses-response/oracle.mjs` | napi | 2 | 0 | — | — | no | no | yes | no-status |
-| `openai-to-antigravity` | `rust/openai-to-antigravity/oracle.mjs` | napi | 1 | 0 | — | — | no | no | yes | no-status |
-| `openai-to-claude-request` | `rust/openai-to-claude-request/oracle.mjs` | napi | 2 | 0 | — | — | no | yes | yes | no-status |
-| `openai-to-claude-response` | `rust/openai-to-claude-response/oracle.mjs` | napi | 1 | 0 | — | — | no | no | yes | no-status |
-| `openai-to-commandcode` | `rust/openai-to-commandcode/oracle.mjs` | napi | 1 | 0 | — | — | no | no | yes | no-status |
-| `openai-to-cursor-request` | `rust/openai-to-cursor-request/oracle.mjs` | napi | 1 | 0 | — | — | no | no | yes | no-status |
-| `openai-to-gemini-request` | `rust/openai-to-gemini-request/oracle.mjs` | napi | 3 | 0 | — | — | no | no | yes | no-status |
-| `openai-to-kiro` | `rust/openai-to-kiro/oracle.mjs` | napi | 1 | 0 | — | — | ? | no | no | no-status |
-| `openai-to-kiro-request` | `rust/openai-to-kiro-request/oracle.mjs` | napi | 1 | 0 | — | — | no | no | yes | no-status |
-| `openai-to-ollama` | `rust/openai-to-ollama/oracle.mjs` | napi | 1 | 0 | — | — | no | no | yes | no-status |
-| `openai-to-vertex` | `rust/openai-to-vertex/oracle.mjs` | napi | 1 | 0 | — | — | no | no | yes | no-status |
-| `sse-antigravity-quota` | `src/sse/services/antigravityQuota.js` | napi | 2 | 4 | — | — | no | no | no | no-status |
-| `systemone-core` | `open-sse/handlers/systemoneCore.js` | napi | 1 | 1 | — | — | no | no | yes | no-status |
-| `video-core` | `open-sse/handlers/videoCore.js` | napi | 2 | 1 | — | — | no | no | yes | no-status |
-| `web-login-config` | `open-sse/services/webLoginConfig.js` | napi | 2 | 0 | — | — | no | no | yes | no-status |
+| `executors-kiro` | `rust/executors-kiro/oracle.mjs` | napi | 9 | 0 | — | — | no | no | no | no-status |
+| `settings-repo` | `src/lib/db/repos/settingsRepo.js` | napi | 1 | 5 | — | — | no | no | no | no-status |
 
 ## Column notes
 

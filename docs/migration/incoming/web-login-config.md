@@ -2,7 +2,19 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/services/webLoginConfig.js` (`getWebLoginConfig`, `listWebLoginProviders`; `WEB_LOGIN_CONFIGS` data) | behavioral-spec/04-core-engine | local | no (pending enable) | n/a — no crate yet | BLOCKED (port candidate, small) |
+| `open-sse/services/webLoginConfig.js` (`getWebLoginConfig`, `listWebLoginProviders`; `WEB_LOGIN_CONFIGS` data) | behavioral-spec/04-core-engine | local | no (pending enable) | diff 13/13 | RUST_PASS |
+
+## Crate status (`rust/web-login-config`)
+
+The crate now exists: `src/port.rs` ports both exports + the
+`WEB_LOGIN_CONFIGS` data (function-valued props serialize as markers, per
+the caveat below); `web_login_config.node` built; diff 13/13. The JS
+module does not yet delegate to `rust-runtime/` — enable pending; only
+consumer is `webLogin.js` (browser IO, stays JS).
+
+---
+
+# Original assessment (pre-crate)
 
 Notes: 86 LOC, zero imports — fully self-contained. Flagged "portable
 candidate" in `open-sse-services.md`; confirmed.

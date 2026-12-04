@@ -503,3 +503,10 @@ Notes:
 | `src/app/api/providers/web-login/` (`GET`,`POST`,`DELETE` all js_only) | n/a (route handler) | local | no | diff n/a (0 cases), gate fail — empty recording | PARTIAL |
 | `src/app/api/oauth/xiaomi-mimo/api-key/` (`POST` — js_only) | behavioral-spec/02-api-behavior | local | no (pending enable) | record 0 cases, gate fail (recording/behavior only — IO export) | PARTIAL |
 | `src/app/api/oauth/xiaomi-mimo/auto-import/` (`GET` js_only) | behavioral-spec/02-api-behavior | local | no (pending enable) | record impossible — module unimportable (`next/server` ERR_MODULE_NOT_FOUND); 0 cases, gate cannot pass | BLOCKED |
+| `open-sse/executors/kimchi.js` (`stripReasoningContent` ported; `KimchiExecutor` class js_only) | behavioral-spec/04-core-engine | local | no (pending enable) | diff 20/20 | RUST_PASS |
+| `open-sse/handlers/systemoneCore.js` (`buildSystemoneUrl` ported; `handleSystemoneCore` js_only) | behavioral-spec/04-core-engine | local | no (pending enable) | diff 89/89 | RUST_PASS |
+| `open-sse/handlers/videoCore.js` (`getVideoConfig`, `sanitizeSecrets` ported; `handleVideoProxyCore` js_only; `VIDEO_ACTIONS` const stays JS) | behavioral-spec/04-core-engine | local | no (pending enable) | diff 115/115 | RUST_PASS |
+| `src/lib/db/repos/` (`mergeWithDefaults` ported — settingsRepo.js:79; 65 repo exports js_only — async SQLite adapter) | behavioral-spec/05-data-behavior | local | no (pending enable) | diff 42/42 | PARTIAL |
+| `open-sse/services/oauthCredentialManager.js` (6 of 8 exports ported; `withCredentialRefreshLock`, `refreshProviderCredentials` js_only) | behavioral-spec/04-core-engine | local | no (pending enable) | diff 734/734 | RUST_PASS |
+| `src/sse/services/antigravityQuota.js` (`getAntigravityModelFamily`, `getAntigravityModelQuota` ported; strike/quota-cache fns js_only) | behavioral-spec — app-side request services | local | no (pending enable) | diff 198/198 | PARTIAL |
+| `open-sse/services/webLoginConfig.js` (`getWebLoginConfig`, `listWebLoginProviders` + `WEB_LOGIN_CONFIGS` data — full port) | behavioral-spec/04-core-engine | local | no (pending enable) | diff 13/13 | RUST_PASS |

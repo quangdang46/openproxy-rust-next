@@ -2,7 +2,25 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/services/oauthCredentialManager.js` (9 of 11 exports portable; `withCredentialRefreshLock`, `refreshProviderCredentials` js_only) | behavioral-spec/04-core-engine | local | no (pending enable) | n/a — no crate yet | BLOCKED (port candidate) |
+| `open-sse/services/oauthCredentialManager.js` (6 of 8 exports ported; `withCredentialRefreshLock`, `refreshProviderCredentials` js_only) | behavioral-spec/04-core-engine | local | no (pending enable) | diff 734/734 | RUST_PASS |
+
+## Ported (crate exists — `rust/oauth-credential-manager`)
+
+The assessment below was written before the crate existed; the bridge has
+since recorded and verified the portable surface: `getCredentialExpiryMs`,
+`getCredentialLastRefreshMs`, `isCodexRefreshStale`,
+`shouldRefreshCredentials`, `mergeProviderSpecificData`,
+`mergeRefreshedCredentials` (6 exports, `src/port.rs`, no
+`unimplemented!`). js_only per `rust-anything.json`:
+`withCredentialRefreshLock` + `refreshProviderCredentials`. The JS module
+does not yet delegate to `rust-runtime/` — enable pending. The assessment
+notes below remain accurate for the js_only split and dep-resolution
+caveats (`PROVIDER_OAUTH`, `getRefreshLeadMs`,
+`isUnrecoverableRefreshError` via `rust/token-refresh`).
+
+---
+
+# Original assessment (pre-crate)
 
 Notes: Assessment only (2025 pass over open-sse/services frontier). 156 LOC.
 Strongest uncovered portable unit in `open-sse/services/` — flagged as a
