@@ -1,0 +1,73 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "open-sse/shared/qoder/attachments.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "qoder-attachments",
+  "exports": [
+    {
+      "name": "buildMultipartFile",
+      "file": "open-sse/shared/qoder/attachments.js",
+      "line": 56,
+      "params": [
+        {
+          "name": "buffer",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "arg1",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "clearQoderUploadCache",
+      "file": "open-sse/shared/qoder/attachments.js",
+      "line": 334,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "rewriteQoderMessageAttachments",
+      "file": "open-sse/shared/qoder/attachments.js",
+      "line": 287,
+      "params": [
+        {
+          "name": "messages",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "arg1",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "Promise<{imageUrls: string[], uploaded: number, stubbed: number}>",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "async; proxyAwareFetch uploads + crypto sha256 + per-request Map cache \u2014 IO, stays JS"
+    }
+  ]
+}

@@ -4,8 +4,9 @@
 |--------|------|----|-------------|-------|--------|
 | `open-sse/shared/qoder/` (7 files, 33 exports) | behavioral-spec — qoder area | local | yes (per-file crates) | per-crate diffs (see notes) | PARTIAL |
 
-Notes: Coverage-map fragment. 6 of 7 files already have RUST_PASS crates;
-`attachments.js` is the only uncovered file.
+Notes: Coverage-map fragment. All 7 files now have crates;
+`attachments.js` was the last uncovered file (ported in
+`rust/qoder-attachments`, diff 135/135 — see `qoder-attachments.md`).
 
 | File | Crate | Status |
 |---|---|---|
@@ -15,13 +16,7 @@ Notes: Coverage-map fragment. 6 of 7 files already have RUST_PASS crates;
 | `encoding.js` | `rust/qoder-encoding` | ported |
 | `queue.js` | `rust/qoder-queue` | ported |
 | `sse.js` | `rust/qoder-sse` | ported |
-| `attachments.js` | — | UNCOVERED |
+| `attachments.js` | `rust/qoder-attachments` | ported (2/3 exports; see `qoder-attachments.md`) |
 
-`attachments.js` (~340 lines): exports `buildMultipartFile` (pure buffer
-→ multipart bytes, line 56), `rewriteQoderMessageAttachments` (async,
-uses `proxyAwareFetch` for http(s) image re-upload — IO, line 287),
-`clearQoderUploadCache` (line 334), `__test__`. Mixed unit: the pure
-multipart builder is bridgeable per-file; the fetch path stays js_only.
-Follow-up: bridge `open-sse/shared/qoder/attachments.js` and split
-exports. Note `src/lib/qoder/` is only re-export shims →
+Note `src/lib/qoder/` is only re-export shims →
 `docs/migration/incoming/lib-qoder-shims.md`.
