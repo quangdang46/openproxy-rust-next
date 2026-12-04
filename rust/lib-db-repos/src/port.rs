@@ -80,7 +80,10 @@ fn default_settings() -> Value {
         ("samlEntryPoint", Value::String(String::new())),
         ("samlIssuer", Value::String("urn:9router:sp".into())),
         ("samlCert", Value::String(String::new())),
-        ("samlLoginLabel", Value::String("Sign in with SAML SSO".into())),
+        (
+            "samlLoginLabel",
+            Value::String("Sign in with SAML SSO".into()),
+        ),
         ("samlAttributeEmail", Value::String("email".into())),
         ("samlAttributeName", Value::String("name".into())),
         ("enableObservability", Value::Bool(false)),
@@ -91,7 +94,10 @@ fn default_settings() -> Value {
         ("outboundProxyEnabled", Value::Bool(false)),
         ("outboundProxyUrl", Value::String(String::new())),
         ("outboundNoProxy", Value::String(String::new())),
-        ("mitmRouterBaseUrl", Value::String("http://localhost:20128".into())),
+        (
+            "mitmRouterBaseUrl",
+            Value::String("http://localhost:20128".into()),
+        ),
         ("dnsToolEnabled", obj(Vec::new())),
         ("rtkEnabled", Value::Bool(true)),
         ("headroomEnabled", Value::Bool(false)),
@@ -221,7 +227,7 @@ fn spread_props(raw: &Value) -> Vec<(String, Value)> {
 
 /// `entry?.models` where `entry` is a wire value; `undefined` for
 /// primitives/nullish, the `models` member otherwise.
-fn entry_models<'a>(entry: &'a Value) -> Option<&'a Value> {
+fn entry_models(entry: &Value) -> Option<&Value> {
     match entry {
         Value::Object(o) => o.get("models"),
         _ => None,

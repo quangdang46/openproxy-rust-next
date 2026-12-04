@@ -326,6 +326,55 @@ if (discrepancies.length === 0) {
   }
 }
 
+// Curated next-port-candidate analysis for the `partial` tier. Portable-LOC
+// is the plan-unit LOC from rust-anything-plan.json (file-level crates use
+// measured `wc -l` of the JS unit). Re-rank when the partial tier changes
+// materially; regenerate this block by hand, the generator only re-emits it.
+md += `
+## Next candidates (partial tier, by portable-LOC)
+
+Curated 2026-12-04 from the \`partial\` tier (${counts.partial ?? 0} crates). "Portable-LOC" is
+the plan-unit LOC from \`docs/migration/rust-anything-plan.json\` (file-level
+crates use measured \`wc -l\` of the JS unit). Ranked by size, then filtered
+for units where remaining work is actually portable — most partial rows are
+0-export route handlers or all-\`js_only\` IO units that cannot cross the
+JSON bridge (see \`dod-audit-2026-12.md\` §4).
+
+| # | Crate | Unit | Portable-LOC | Exports (ported/js_only) | Why it is (or isn't) a candidate |
+|--:|-------|------|-------------:|--------------------------|----------------------------------|
+| 1 | \`lib-db-repos\` | \`src/lib/db/repos/\` | 1,893 | 1 / 65 | Largest portable-in-principle mass: async SQLite CRUD. Only movable via a real Rust DB layer (final-architecture work), not the bridge. \`mergeWithDefaults\` already ported — but now duplicated by \`settings-repo\` (see its fragment). |
+| 2 | \`lib-db\` | \`src/lib/db/\` | 789 | 1 / 14 | Driver-selection chain, fs, adapter lifecycle — same real-Rust DB front as #1. Pair them. |
+| 3 | \`tailscale\` | \`src/lib/tunnel/tailscale/\` | 920 | 0 / 23 | Daemon control: execSync/spawn/sudo/fs probes — real-Rust only. Previously assessed js_only; stays JS until tunnel logic is rewritten. |
+| 4 | \`tunnel-cloudflare\` | \`src/lib/tunnel/cloudflare/\` | 573 | 0 / 19 | Same as #3 (binary download, pid files, spawn). Bundle with tailscale/shared as one tunnel front. |
+| 5 | \`executors-opencode\` | \`open-sse/executors/opencode.js\` | 546 | 0 / 5 | Executor class + module session Maps — js_only via class rule, but the \`executors-kiro\`/\`executors-devin_cli\` oracle pattern can extract pure helpers. Cheapest next executor-helper port. |
+| 6 | \`hermes-settings\` | \`src/app/api/cli-tools/hermes-settings/\` | 676 | 26 / 6 | Mostly done (26 exports ported); remainder is fs.stat/readdir + Next route glue — low remaining value, finish or leave. |
+| 7 | \`sse-antigravity-quota\` | \`src/sse/services/antigravityQuota.js\` | 318 | 2 / 4 | Quota-cache module state + async proxy/strike paths — partially portable with injected state; small. |
+| 8 | \`i18n\` | \`src/i18n/\` | 356 | 2 / 5 | Locale getters/setters mutate module state (\`currentLocale\`) — portable only with a state-injection design; small win. |
+| 9 | \`executors-commandcode\` | \`open-sse/executors/commandcode.js\` | 266 | 1 / 2 | 1 export ported; remainder is class + Response stream — same oracle-extraction pattern as #5. |
+| 10 | \`mitm-dns\` | \`src/mitm/dns/\` | 244 | 0 / 10 | HOSTS-file + sudo/exec IO — real-Rust only; ties to the mitm/handlers front. |
+
+Explicitly NOT candidates despite large portable-LOC:
+
+- \`provider-registry-data\` (7,756 LOC, 149 js_only) — pure data literals
+  (\`export default {…}\`); stays JS or becomes a generated data asset, not
+  a port.
+- \`cli-menus\` / \`cli-terminal-ui\` / \`cli-api\` (~3.1k LOC combined) —
+  interactive TUI + HTTP client wrapper; CLI surface, out of backend
+  scope per dod-audit §4.
+- All \`api-*\` route-handler crates with 0 exports — \`next/server\`
+  \`Response\` objects are unbridgeable (ADR-0003); they resolve only when
+  the Rust backend replaces the Next server.
+- \`stream\`, \`stream-handler\`, \`request-logger\`, \`debug-log\`,
+  \`ollama-transform\` — TransformStream/fs/console-bound; js_only by
+  nature.
+
+Recommended order: (a) \`executors-opencode\` + \`executors-commandcode\`
+pure-helper extraction (bridge-compatible, small, proven pattern);
+(b) \`i18n\` + \`sse-antigravity-quota\` (small state-injection ports);
+(c) \`src/lib/db/\` + \`src/lib/db/repos/\` as one real-Rust DB-layer front —
+the single largest remaining portable mass and a hard DoD dependency.
+`;
+
 writeFileSync(outFile, md);
 console.log(`wrote ${outFile}`);
 console.log(`crates: ${crates.length}, support crates: ${supportCrates.length}`);

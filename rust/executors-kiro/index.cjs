@@ -1,5 +1,5 @@
 // Loads the native module built by `rust-anything build`.
-const native = require('./settings_repo.node')
+const native = require('./executors_kiro.node')
 
 // Structured values cross as JSON text. JSON has no `undefined`, NaN, -0, bigint, Date, Map, Set
 // or bytes, and Rust strings no lone surrogates: those travel as one-key marker objects
@@ -47,7 +47,15 @@ const fromUnits = (units) => {
 
 module.exports = { ...native }
 const specs = {
-  mergeWithDefaults: [[1], 'json', false],
+  concatChunks: [[1, 1], 'json', false],
+  appendRepairInstruction: [[1, 1], 'json', false],
+  normalizeStopReason: [[1], 'json', false],
+  stopDisposition: [[1, 1], 'json', false],
+  mergeStopReason: [[1, 1], 'json', false],
+  isEllipsisOnly: [[1], 'json', false],
+  isShortFutureAction: [[1], 'json', false],
+  encodeSSEError: [[1, 1, 1], 'json', false],
+  orderKiroBaseUrls: [[1, 1], 'json', false],
 }
 const classes = {
 
@@ -173,10 +181,60 @@ const rDyn = () => {
   }
 }
 
-// `mergeWithDefaults`: binary wire; the JSON version handles inputs of other shapes.
+// `concatChunks`: binary wire; the JSON version handles inputs of other shapes.
 {
-const json = module.exports.mergeWithDefaults
-const call = native.mergeWithDefaultsWire
+const json = module.exports.concatChunks
+const call = native.concatChunksWire
+const encode = (a0, a1) => {
+at = 0
+if (!wDyn(a0)) return false
+if (!wDyn(a1)) return false
+return true
+}
+const decode = () => {
+let t
+t = rDyn()
+return t
+}
+module.exports.concatChunks = function concatChunks (a0, a1) {
+  try {
+    if (arguments.length <= 2 && encode(a0, a1) && wireCall(call)) return decode()
+    return json(...arguments)
+  } catch (e) {
+    throw jsError(e)
+  }
+}
+}
+
+// `appendRepairInstruction`: binary wire; the JSON version handles inputs of other shapes.
+{
+const json = module.exports.appendRepairInstruction
+const call = native.appendRepairInstructionWire
+const encode = (a0, a1) => {
+at = 0
+if (!wDyn(a0)) return false
+if (!wDyn(a1)) return false
+return true
+}
+const decode = () => {
+let t
+t = rDyn()
+return t
+}
+module.exports.appendRepairInstruction = function appendRepairInstruction (a0, a1) {
+  try {
+    if (arguments.length <= 2 && encode(a0, a1) && wireCall(call)) return decode()
+    return json(...arguments)
+  } catch (e) {
+    throw jsError(e)
+  }
+}
+}
+
+// `normalizeStopReason`: binary wire; the JSON version handles inputs of other shapes.
+{
+const json = module.exports.normalizeStopReason
+const call = native.normalizeStopReasonWire
 const encode = (a0) => {
 at = 0
 if (!wDyn(a0)) return false
@@ -187,49 +245,166 @@ let t
 t = rDyn()
 return t
 }
-// `mergeWithDefaults` returns the merged settings object, but the JS
-// original also mutates `raw.capacityAdapter` in place when `raw` supplies
-// it as an object/array (the shallow spread shares the reference, and the
-// `oc/mimo-v2.5-free` → `oc/mimo-v2.6-flash-free` rename rewrites each
-// entry's `models`). Mirror that subtree back onto the caller's argument so
-// callers and the diff's args_after check observe the same mutation.
-const isCont = v => v !== null && typeof v === 'object'
-const isPlainObj = v => isCont(v) && !Array.isArray(v)
-const syncCap = (dst, src) => {
-  if (Array.isArray(dst) && Array.isArray(src)) {
-    for (let i = 0; i < src.length; i++) {
-      if (isCont(src[i]) && isCont(dst[i])) syncCap(dst[i], src[i])
-      else dst[i] = src[i]
-    }
-    return
-  }
-  if (isPlainObj(dst) && isPlainObj(src)) {
-    for (const k of Object.keys(dst)) if (!(k in src)) delete dst[k]
-    for (const k of Object.keys(src)) {
-      if (k in dst) {
-        if (isCont(src[k]) && isCont(dst[k])) syncCap(dst[k], src[k])
-        else dst[k] = src[k]
-      } else dst[k] = src[k]
-    }
-  }
-}
-const mergeWriteBack = (r, a0) => {
-  if (isCont(r) && isCont(a0)
-      && isCont(a0.capacityAdapter) && isCont(r.capacityAdapter)) {
-    syncCap(a0.capacityAdapter, r.capacityAdapter)
-  }
-  return r
-}
-module.exports.mergeWithDefaults = function mergeWithDefaults (a0) {
+module.exports.normalizeStopReason = function normalizeStopReason (a0) {
   try {
-    if (arguments.length <= 1 && encode(a0) && wireCall(call)) return mergeWriteBack(decode(), a0)
-    return mergeWriteBack(json(...arguments), a0)
+    if (arguments.length <= 1 && encode(a0) && wireCall(call)) return decode()
+    return json(...arguments)
+  } catch (e) {
+    throw jsError(e)
+  }
+}
+}
+
+// `stopDisposition`: binary wire; the JSON version handles inputs of other shapes.
+{
+const json = module.exports.stopDisposition
+const call = native.stopDispositionWire
+const encode = (a0, a1) => {
+at = 0
+if (!wDyn(a0)) return false
+if (!wDyn(a1)) return false
+return true
+}
+const decode = () => {
+let t
+t = rDyn()
+return t
+}
+module.exports.stopDisposition = function stopDisposition (a0, a1) {
+  try {
+    if (arguments.length <= 2 && encode(a0, a1) && wireCall(call)) return decode()
+    return json(...arguments)
+  } catch (e) {
+    throw jsError(e)
+  }
+}
+}
+
+// `mergeStopReason`: binary wire; the JSON version handles inputs of other shapes.
+{
+const json = module.exports.mergeStopReason
+const call = native.mergeStopReasonWire
+const encode = (a0, a1) => {
+at = 0
+if (!wDyn(a0)) return false
+if (!wDyn(a1)) return false
+return true
+}
+const decode = () => {
+let t
+t = rDyn()
+return t
+}
+module.exports.mergeStopReason = function mergeStopReason (a0, a1) {
+  try {
+    if (arguments.length <= 2 && encode(a0, a1) && wireCall(call)) return decode()
+    return json(...arguments)
+  } catch (e) {
+    throw jsError(e)
+  }
+}
+}
+
+// `isEllipsisOnly`: binary wire; the JSON version handles inputs of other shapes.
+{
+const json = module.exports.isEllipsisOnly
+const call = native.isEllipsisOnlyWire
+const encode = (a0) => {
+at = 0
+if (!wDyn(a0)) return false
+return true
+}
+const decode = () => {
+let t
+t = rDyn()
+return t
+}
+module.exports.isEllipsisOnly = function isEllipsisOnly (a0) {
+  try {
+    if (arguments.length <= 1 && encode(a0) && wireCall(call)) return decode()
+    return json(...arguments)
+  } catch (e) {
+    throw jsError(e)
+  }
+}
+}
+
+// `isShortFutureAction`: binary wire; the JSON version handles inputs of other shapes.
+{
+const json = module.exports.isShortFutureAction
+const call = native.isShortFutureActionWire
+const encode = (a0) => {
+at = 0
+if (!wDyn(a0)) return false
+return true
+}
+const decode = () => {
+let t
+t = rDyn()
+return t
+}
+module.exports.isShortFutureAction = function isShortFutureAction (a0) {
+  try {
+    if (arguments.length <= 1 && encode(a0) && wireCall(call)) return decode()
+    return json(...arguments)
+  } catch (e) {
+    throw jsError(e)
+  }
+}
+}
+
+// `encodeSSEError`: binary wire; the JSON version handles inputs of other shapes.
+{
+const json = module.exports.encodeSSEError
+const call = native.encodeSSEErrorWire
+const encode = (a0, a1, a2) => {
+at = 0
+if (!wDyn(a0)) return false
+if (!wDyn(a1)) return false
+if (!wDyn(a2)) return false
+return true
+}
+const decode = () => {
+let t
+t = rDyn()
+return t
+}
+module.exports.encodeSSEError = function encodeSSEError (a0, a1, a2) {
+  try {
+    if (arguments.length <= 3 && encode(a0, a1, a2) && wireCall(call)) return decode()
+    return json(...arguments)
+  } catch (e) {
+    throw jsError(e)
+  }
+}
+}
+
+// `orderKiroBaseUrls`: binary wire; the JSON version handles inputs of other shapes.
+{
+const json = module.exports.orderKiroBaseUrls
+const call = native.orderKiroBaseUrlsWire
+const encode = (a0, a1) => {
+at = 0
+if (!wDyn(a0)) return false
+if (!wDyn(a1)) return false
+return true
+}
+const decode = () => {
+let t
+t = rDyn()
+return t
+}
+module.exports.orderKiroBaseUrls = function orderKiroBaseUrls (a0, a1) {
+  try {
+    if (arguments.length <= 2 && encode(a0, a1) && wireCall(call)) return decode()
+    return json(...arguments)
   } catch (e) {
     throw jsError(e)
   }
 }
 }
 const guards = {
+
 }
 const JS_ERRORS = /^(TypeError|RangeError|SyntaxError|ReferenceError|URIError|EvalError): ([\s\S]*)$/
 const jsError = e => {
