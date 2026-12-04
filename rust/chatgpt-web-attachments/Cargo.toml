@@ -1,6 +1,6 @@
 [package]
 name = "chatgpt-web-attachments"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.97"
 publish = false
@@ -10,13 +10,21 @@ description = "Rust port of `open-sse/executors/chatgpt-web/attachments.js`, gen
 crate-type = ["cdylib", "rlib"]
 
 [features]
-default = ["napi"]
-napi = []
+default = []
+# NAPI/JS-semantics bridge kept ONLY for the JS<->Rust transition
+# (GOAL.md directive 4). The typed API in src/lib.rs is pure Rust and
+# does not depend on it; `port` stays compiled in the default build as
+# the verified engine (no napi deps) — and stays `pub` because
+# `chatgpt-web-adapter` consumes it as an rlib via
+# `default-features = false`.
+# Sunset: delete this feature, src/{wire,napi_api}.rs, index.cjs once
+# the JS wrapper (open-sse/executors/chatgpt-web/attachments.js) is
+# retired.
+napi-compat = ["dep:napi", "dep:napi-derive"]
 
 [dependencies]
-napi = { version = "3", features = ["async"] }
-napi-derive = "3"
-futures = "0.3"
+napi = { version = "3", features = ["async"], optional = true }
+napi-derive = { version = "3", optional = true }
 serde = "1"
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "unbounded_depth"] }
 

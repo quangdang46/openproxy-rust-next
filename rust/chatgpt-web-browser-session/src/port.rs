@@ -6,21 +6,25 @@
 //! (timers + Playwright IO) stay JS.
 //!
 //! Fidelity notes:
-//! - The JS decoder is stateful; the port threads the serializable
-//!   `{document,lastPath,lastOperation,streamDone}` state through
-//!   `decoder_init`/`decoder_ingest`/`decoder_snapshot`. `decoder.ingest`
-//!   throws in JS — the delta port reports `{state,error}` instead, and this
-//!   port propagates `error` verbatim.
-//! - `maybeTerminalResult`/`terminalResult` reproduce the V8 property-access
-//!   TypeErrors and `JSON.stringify` summary text.
+//! - The JS decoder is stateful; this port drives the typed
+//!   `chatgpt-web-delta-rs` API (`ChatGptWebDeltaDecoder` +
+//!   `parse_chatgpt_web_encoded_item`), which keeps the decoder state
+//!   internally instead of threading a serializable
+//!   `{document,lastPath,lastOperation,streamDone}` wire object.
+//!   `decoder.ingest` throws in JS — the typed `ingest` returns
+//!   `Err(String)` and this port propagates it verbatim.
+//! - The SSE text crosses as UTF-16 → `String` via
+//!   `from_utf16_lossy`: lone surrogates become U+FFFD (the typed
+//!   delta API takes `&str`, so they cannot round-trip — same caveat
+//!   as the exemplar's `$utf16` markers).
+//! - `maybeTerminalResult`/`terminalResult` reproduce the V8
+//!   property-access TypeErrors and `JSON.stringify` summary text.
 
 #![forbid(unsafe_code)]
 
 use serde_json::{Map, Value};
 
-use chatgptwebdelta_rs::port::{
-    decoder_ingest, decoder_init, decoder_snapshot, parse_chatgpt_web_encoded_item,
-};
+use chatgptwebdelta_rs::{ChatGptWebDeltaDecoder, SseEvent, parse_chatgpt_web_encoded_item};
 
 // ---- JS value helpers ---------------------------------------------------------
 
@@ -375,21 +379,20 @@ fn terminal_result(
     ))
 }
 
-/// `encodeParsedEvent(event)` — rebuilds the SSE text `decoder.ingest` parses.
-fn encode_parsed_event(event: &Value) -> Value {
-    let event_name = prop(event, "event").ok().flatten();
-    let data = prop(event, "data").ok().flatten();
-    let is_message = string_eq(event_name, "message");
-    let mut units: Vec<u16> = Vec::new();
-    if !is_message {
-        units.extend("event: ".encode_utf16());
-        units.extend(units_of(&event_name.cloned().unwrap_or(Value::Null)));
-        units.push('\n' as u16);
+/// Re-encode one parsed SSE event into the text `decoder.ingest`
+/// parses — the typed counterpart of the JS `encodeParsedEvent`
+/// (`event:` line only for non-`message` events, then `data:`).
+fn encode_sse_event(event: &SseEvent) -> String {
+    let mut out = String::new();
+    if event.event != "message" {
+        out.push_str("event: ");
+        out.push_str(&event.event);
+        out.push('\n');
     }
-    units.extend("data: ".encode_utf16());
-    units.extend(units_of(&data.cloned().unwrap_or(Value::Null)));
-    units.extend("\n\n".encode_utf16());
-    crate::js::utf16_string(&units)
+    out.push_str("data: ");
+    out.push_str(&event.data);
+    out.push_str("\n\n");
+    out
 }
 
 // ---- port -----------------------------------------------------------------------
@@ -398,25 +401,26 @@ fn encode_parsed_event(event: &Value) -> Value {
 /// (`open-sse/executors/chatgpt-web/browserSession.js:91`).
 pub fn parse_chat_gpt_web_direct_conversation(sse_text: Value) -> Result<Value, String> {
     // `typeof sseText !== "string" || !sseText.trim()`
-    let is_nonempty_string = js_typeof(&sse_text) == "string" && {
-        let units = units_of(&sse_text);
-        !trim_js_ws(&units).is_empty()
-    };
+    let sse_units = units_of(&sse_text);
+    let is_nonempty_string =
+        js_typeof(&sse_text) == "string" && !trim_js_ws(&sse_units).is_empty();
     if !is_nonempty_string {
         return Err("ChatGPT Web direct conversation returned an empty stream".to_string());
     }
 
-    let events = parse_chatgpt_web_encoded_item(&sse_text)?;
-    let events = events.as_array().cloned().unwrap_or_default();
+    // UTF-16 → &str for the typed delta parser (lone surrogates → U+FFFD).
+    let sse_str = String::from_utf16_lossy(&sse_units);
+    let events = parse_chatgpt_web_encoded_item(&sse_str);
 
-    let mut decoder = decoder_init()?;
+    let mut decoder = ChatGptWebDeltaDecoder::new();
     let mut conversation_id = Value::String(String::new());
     let mut turn_exchange_id = Value::String(String::new());
     let mut latest_terminal: Option<Value> = None;
 
     for event in &events {
-        // `isRecord(event.json)` + id capture.
-        if let Ok(Some(json)) = prop(event, "json")
+        // `isRecord(event.json)` + id capture (`json` is `Some` only for
+        // valid-JSON `data:` payloads — same as the JS `event.json`).
+        if let Some(json) = &event.json
             && is_record(json)
         {
             if let Ok(Some(cid)) = prop(json, "conversation_id")
@@ -431,31 +435,25 @@ pub fn parse_chat_gpt_web_direct_conversation(sse_text: Value) -> Result<Value, 
             }
         }
 
-        let event_name = prop(event, "event").ok().flatten();
-        if string_eq(event_name, "delta_encoding") {
-            let snapshot = decoder_snapshot(&decoder)?;
+        if event.event == "delta_encoding" {
+            let snapshot = decoder.snapshot();
             if let Some(t) = maybe_terminal_result(&snapshot, &conversation_id, &turn_exchange_id)?
             {
                 latest_terminal = Some(t);
             }
-            decoder = decoder_init()?;
+            decoder = ChatGptWebDeltaDecoder::new();
         }
 
-        let encoded = encode_parsed_event(event);
-        let ingested = decoder_ingest(&decoder, &encoded)?;
-        if let Some(err) = ingested.as_object().and_then(|o| o.get("error")) {
-            return Err(js_string(err));
-        }
-        if let Some(state) = ingested.as_object().and_then(|o| o.get("state")) {
-            decoder = state.clone();
-        }
-        let snapshot = decoder_snapshot(&decoder)?;
+        let encoded = encode_sse_event(event);
+        // `decoder.ingest` throws in JS; the typed API returns Err.
+        decoder.ingest(&encoded)?;
+        let snapshot = decoder.snapshot();
         if let Some(t) = maybe_terminal_result(&snapshot, &conversation_id, &turn_exchange_id)? {
             latest_terminal = Some(t);
         }
     }
 
-    let snapshot = decoder_snapshot(&decoder)?;
+    let snapshot = decoder.snapshot();
     let result =
         maybe_terminal_result(&snapshot, &conversation_id, &turn_exchange_id)?.or(latest_terminal);
     match result {

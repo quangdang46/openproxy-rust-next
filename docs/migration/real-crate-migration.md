@@ -569,6 +569,83 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   value-compared. **667/908 recorded cases replayed, 0 mismatches**
   (213 of them smoke-only; 241 `String()`-coercion/`$set`-map cases
   skipped), 9 unit tests.
+- `executors-browser-check` — **real**.
+  `is_missing_browser_executable(&str) -> bool`,
+  `is_missing_display(&str) -> bool` (stderr/Playwright message
+  classifiers; fs/env/Playwright edges stay JS). `&str` API;
+  truthy-non-string TypeError recordings unrepresentable — skipped.
+  **2/24 recorded cases replayed, 0 mismatches**, 2 unit tests.
+- `executors-uc-web` — **real**. `list_uc_image_models()` /
+  `list_uc_video_models()` — the static catalog tables as typed
+  arrays; `UcWebExecutor` class stays JS. **2/2 recorded cases
+  replayed, 0 mismatches**, 3 unit tests.
+- `executors-index` — **real**. `has_specialized_executor(&str) ->
+  bool` (sees `Object.prototype` keys like JS `executors[provider]`),
+  `SPECIALIZED_EXECUTOR_PROVIDERS`/`OBJECT_PROTOTYPE_KEYS` consts
+  re-exported; `getExecutor` stays JS. **19/35 recorded cases
+  replayed, 0 mismatches** (16 non-string/marker args skipped), 2 unit
+  tests.
+- `image-providers` — **real**. `is_image_provider(&str) -> bool`
+  (`in ADAPTERS` incl. proto keys),
+  `size_to_aspect_ratio(Option<&str>) -> &'static str` (fixed lookup,
+  default `"1:1"`), `IMAGE_PROVIDER_IDS`/`OBJECT_PROTO_KEYS` consts;
+  adapter objects/fetch stay JS. **51/51 recorded cases replayed, 0
+  mismatches** (non-string args via a `ToPropertyKey` coercion
+  harness), 3 unit tests.
+- `claude-cli-version` — **real**. `get_claude_cli_version() ->
+  String`, `is_claude_cli_version(&str) -> bool`,
+  `compare_claude_cli_versions(&str,&str) -> i8`,
+  `pinned_claude_cli_version() -> Option<String>`,
+  `DEFAULT_CLAUDE_CLI_FALLBACK`. **Module-state caveat**: JS-side
+  `setClaudeCliFallback`/`ensureClaudeCliVersion` mutators stay JS —
+  the port's `Mutex` `current`/`fallback` never observe them, so the
+  typed getter returns pin-or-default until those migrate. **1/1
+  recorded case replayed, 0 mismatches**, 3 unit tests.
+- `cli-cmd-xaiVideo` — **real**. `sanitize_text(&str) -> String`
+  (Bearer-token redaction regex over UTF-16 units);
+  `pollUntilDone`/`downloadToFile`/`imageInputToUrl`/`run`/`parseArgs`
+  stay JS (http/fs/timers). **12/12 recorded cases replayed, 0
+  mismatches** (via a `String()`-coercion harness), 3 unit tests.
+- `chatgpt-web-first-party` — **real** (all 5 pure exports).
+  `parse_module_contract(&str) -> Result<Value,String>`,
+  `collect_asset_candidates(&[String],&[String]) -> Vec<String>`,
+  `extract_asset_references(&str,&str) -> Vec<String>`,
+  `describe_bridge_load_failure(&[BridgeSignal]) -> String`,
+  `direct_model(&Value) -> Result<Value,String>`. **212/212 recorded
+  cases replayed, 0 mismatches**, 5 unit tests.
+- `chatgpt-web-browser-session` — **real**.
+  `parse_chat_gpt_web_direct_conversation(&str) -> Result<Value,
+  String>`. `port` was re-driven onto `chatgpt-web-delta-rs`'s TYPED
+  API (`ChatGptWebDeltaDecoder` + `parse_chatgpt_web_encoded_item`)
+  instead of delta's scaffold `port` module (which stays behind
+  delta's own `napi-compat` feature) — resolving the cross-crate
+  feature-gate blocker. SSE text crosses UTF-16 → `&str` via
+  `from_utf16_lossy` (lone surrogates → U+FFFD, documented).
+  **12/12 recorded cases replayed, 0 mismatches**, 3 unit tests.
+- `chatgpt-web-adapter` — **real** (all 5 pure exports).
+  `normalize_chat_gpt_web_storage_state(&Value)`,
+  `chat_gpt_web_storage_state_from_cookie_header(&str)`,
+  `prepare_chat_gpt_web_browser_request(&Value,&Value)`,
+  `plugin_hints(&[String]) -> Vec<String>`, `read_storage_state(&Value)`.
+  Path deps `webtools-rs` + `chatgpt-web-attachments` preserved at
+  `default-features = false`. **137/137 recorded cases replayed, 0
+  mismatches**, 5 unit tests.
+- `chatgpt-web-attachments` — **real** (both exports).
+  `is_attachment_content_part(&Value) -> bool`,
+  `extract_attachment_sources(&[Value]) -> Result<Vec<Value>,String>`,
+  `ATTACHMENT_PART_TYPES` const. `port` stays `pub` — consumed as an
+  rlib by `chatgpt-web-adapter`. **24/24 recorded cases replayed, 0
+  mismatches**, 2 unit tests.
+- `chatgpt-web-imagegen-http` — **real**. `cookie_header(&[(String,
+  String)]) -> String` + `cookie_header_from_value(&Value)` (keeps the
+  JS truthy-name/`typeof value === "string"` filtering);
+  `generateChatGptWebImageHttp` stays JS (fetch). **12/12 recorded
+  cases replayed, 0 mismatches**, 2 unit tests.
+- `chatgpt-web-sentinel` — **real**. `sentinel_hash(&str) -> String`
+  (FNV-1a + avalanche over UTF-16 units); `buildPrepareToken`/
+  `solveProofOfWork`/`fetchSentinelHeaders` stay JS (random/Date/
+  crypto/fetch). **12/12 recorded cases replayed, 0 mismatches**, 3
+  unit tests.
 
 ## 7. Risks / open questions
 

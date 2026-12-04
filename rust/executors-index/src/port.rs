@@ -11,7 +11,7 @@
 use serde_json::Value;
 
 /// Own keys of the `executors` map literal (`open-sse/executors/index.js:38-92`).
-const SPECIALIZED: &[&str] = &[
+pub const SPECIALIZED_EXECUTORS: &[&str] = &[
     "antigravity",
     "azure",
     "gemini-cli",
@@ -62,7 +62,7 @@ const SPECIALIZED: &[&str] = &[
 ];
 
 /// `Object.prototype` members reachable through `executors[provider]`.
-const PROTOTYPE_PROPS: &[&str] = &[
+pub const OBJECT_PROTOTYPE_PROPS: &[&str] = &[
     "constructor",
     "hasOwnProperty",
     "isPrototypeOf",
@@ -146,6 +146,7 @@ pub fn has_specialized_executor(provider: serde_json::Value) -> Result<serde_jso
         to_property_key(&provider)
     };
     Ok(Value::Bool(
-        SPECIALIZED.contains(&key.as_str()) || PROTOTYPE_PROPS.contains(&key.as_str()),
+        SPECIALIZED_EXECUTORS.contains(&key.as_str())
+            || OBJECT_PROTOTYPE_PROPS.contains(&key.as_str()),
     ))
 }

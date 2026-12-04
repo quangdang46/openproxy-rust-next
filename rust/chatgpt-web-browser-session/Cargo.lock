@@ -16,7 +16,7 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
 name = "chatgpt-web-browser-session"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "chatgpt-web-delta-rs",
  "futures",
@@ -29,12 +29,10 @@ dependencies = [
 
 [[package]]
 name = "chatgpt-web-delta-rs"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "js-bridge",
- "napi",
  "napi-build",
- "napi-derive",
  "serde",
  "serde_json",
 ]
@@ -323,6 +321,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
 dependencies = [
  "serde_core",
+ "serde_derive",
 ]
 
 [[package]]

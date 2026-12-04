@@ -59,7 +59,7 @@ fn cmp(a: &str, b: &str) -> i64 {
 /// `pinned` — computed once at module load in the original from
 /// `process.env.CLAUDE_CLI_VERSION`. Read lazily on first call here; the only
 /// divergence is an env change between module load and first call.
-static PINNED: LazyLock<Option<String>> = LazyLock::new(|| {
+pub static PINNED: LazyLock<Option<String>> = LazyLock::new(|| {
     std::env::var("CLAUDE_CLI_VERSION")
         .ok()
         .filter(|v| is_version(v))
