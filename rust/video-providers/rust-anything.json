@@ -5,26 +5,14 @@
   "language": "ts",
   "kind": "napi",
   "crate_name": "video-providers",
-  "exports": [
+  "exports": [],
+  "classes": [],
+  "js_only": [
     {
       "name": "getVideoAdapter",
       "file": "open-sse/handlers/videoProviders/index.js",
       "line": 11,
-      "params": [
-        {
-          "name": "provider",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": false,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
+      "reason": "returns live adapter objects (buildRequest/transformResponse closures); Rust port returns only a dispatch enum — the JS wrapper maps a non-null result back to the real adapter"
     }
-  ],
-  "classes": [],
-  "js_only": []
+  ]
 }
