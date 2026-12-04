@@ -1,9 +1,11 @@
 # executors-commandcode — open-sse/executors/commandcode.js (partial exports)
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/executors/commandcode.js` (`parseCommandCodeError`) | behavioral-spec/04-core-engine | local | no (pending enable) | diff 29/29, gate hang (tooling bug — see Notes) | PARTIAL |
+| `open-sse/executors/commandcode.js` (`parseCommandCodeError`) | behavioral-spec/04-core-engine | local | yes | diff 29/29, gate hang (tooling bug — see Notes); consumer tests pass | PARTIAL |
 
-Notes: Only pure export `parseCommandCodeError` is ported (~627-line
+Notes: Enabled in JS (delegation sweep): `parseCommandCodeError` now
+delegates to `rust-runtime/executors-commandcode.js`; `CommandCodeExecutor`
+and `inspectAndWrapCommandCodeResponse` stay JS. Only pure export `parseCommandCodeError` is ported (~627-line
 port.rs covering NDJSON/error-envelope parsing with JS coercion helpers).
 `CommandCodeExecutor` and `inspectAndWrapCommandCodeResponse` stay JS
 (`js_only`: ReadableStream body + Response wrap). Cases live in
