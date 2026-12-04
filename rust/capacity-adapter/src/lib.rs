@@ -1,64 +1,46 @@
-//! JS bindings for `open-sse/services/capacityAdapter.js` — the pure
-//! synchronous exports (`getCapacityAdapterConfig`,
-//! `getCapacityAdapterModels`, `getCapacityAdapterStrategy`,
-//! `getActiveAdapterStrategy`, `stripHistoryForContext`).
-//! `augmentModelsWithCapacityAdapter` / `withCapacityAdapterStripping`
-//! stay JS-side (need `getCapabilitiesForModel` per model).
+//! Capacity-Adapter — real Rust port of `open-sse/services/capacityAdapter.js`.
+//!
+//! Capacity-adapter config: `getCapacityAdapterConfig`, `getCapacityAdapterModels`, `getCapacityAdapterStrategy`, `getActiveAdapterStrategy`, `stripHistoryForContext`.
+//!
+//! Typed API: exports take and return `serde_json::Value` — the payloads
+//! are arbitrary JSON whose shape varies by provider/format, so the
+//! wire boundary is `Value` passthrough (same convention as
+//! `responsesapi-rs` / `usagetracking-rs`). Functions return
+//! `Result<Value, String>` where the JS original could throw
+//! (`TypeError`, `SyntaxError`, …) — representable here as `Err`.
+//!
+//! JS-semantics helpers (`is_undefined`, `as_number`, `string_units`,
+//! `number_to_string`, …) come from the pure-Rust `js-bridge` crate via
+//! `src/js.rs`. Wire-marker objects (`$undefined`,
+//! `$utf16`, `$num`, `$bytes`, …) — an `napi-compat` encoding artifact —
+//! are still recognized by those helpers; recorded cases containing
+//! them are skipped or replayed verbatim depending on whether `port`
+//! round-trips them (see `tests/recorded.rs`, 5666 cases).
+//!
+//! Documented divergences (`INTENTIONAL_CHANGE` candidates — see
+//! docs/migration/real-crate-migration.md):
+//! - **Marker objects are interpreted** where the port helpers look for
+//!   them; real payloads never contain `$`-prefixed single-key
+//!   objects.
+//! - **`augmentModelsWithCapacityAdapter`/`withCapacityAdapterStripping` stay JS-side** — they need per-model `getCapabilitiesForModel` (not a pure export).
 
-use napi_derive::napi;
+//! ## Transition artifacts
+//!
+//! `src/utf16.rs` + `src/napi.rs` are the rust-anything
+//! scaffold, compiled only under the non-default `napi-compat` feature
+//! so `index.cjs` / the JS wrapper keep working during the JS→Rust
+//! transition. They are slated for deletion — see `Cargo.toml`.
 
+// `js` + `port` are the real implementation: pure Rust
+// (the only external helper crate is `js-bridge`, no napi dependency).
 pub mod js;
 pub mod port;
+#[cfg(feature = "napi-compat")]
 pub mod utf16;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
-}
+/// Crate-root re-exports of the typed API (`port::*`).
+pub use port::*;
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
-}
+#[cfg(feature = "napi-compat")]
+mod napi;
 
-macro_rules! json_fn1 {
-    ($rust:ident, $js:literal) => {
-        #[napi(js_name = $js)]
-        pub fn $rust(arg0: String) -> napi::Result<String> {
-            run(move || {
-                let v = crate::js::from_json(&arg0)?;
-                let out = port::$rust(v)?;
-                crate::js::to_json(&out)
-            })
-        }
-    };
-}
-
-macro_rules! json_fn2 {
-    ($rust:ident, $js:literal) => {
-        #[napi(js_name = $js)]
-        pub fn $rust(arg0: String, arg1: String) -> napi::Result<String> {
-            run(move || {
-                let a = crate::js::from_json(&arg0)?;
-                let b = crate::js::from_json(&arg1)?;
-                let out = port::$rust(a, b)?;
-                crate::js::to_json(&out)
-            })
-        }
-    };
-}
-
-json_fn2!(get_capacity_adapter_config, "getCapacityAdapterConfig");
-json_fn1!(get_capacity_adapter_models, "getCapacityAdapterModels");
-json_fn2!(get_capacity_adapter_strategy, "getCapacityAdapterStrategy");
-json_fn2!(get_active_adapter_strategy, "getActiveAdapterStrategy");
-json_fn2!(strip_history_for_context, "stripHistoryForContextPlan");

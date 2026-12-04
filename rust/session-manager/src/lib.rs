@@ -1,13 +1,143 @@
-//! JS bindings for `open-sse/utils/sessionManager.js`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! Session identity — Antigravity/Codex-style session ids.
+//!
+//! Real-Rust port of `open-sse/utils/sessionManager.js`, migrated off
+//! the rust-anything JS-semantics scaffold. The implementation lives in
+//! [`port`] (pure Rust: `serde_json::Value` + `js-bridge` helpers +
+//! `sha2`/`rand`); `src/{js,utf16}.rs` are thin re-exports of the shared
+//! `js-bridge` helpers the port was written against and graduated to the
+//! implementation (same pattern as `rust/kiro-session-replay`).
+//!
+//! Exports (JS name → typed API):
+//! - `deriveSessionId(connectionId)` → [`derive_session_id`] —
+//!   `&str` in, `String` out. Falsy/empty → generated binary-style id;
+//!   truthy → per-connection stored id (module-level `runtimeSessionStore`,
+//!   1000-entry FIFO).
+//! - `generateBinaryStyleId()` → [`generate_binary_style_id`] —
+//!   `crypto.randomUUID() + Date.now()` shape.
+//! - `clearSessionStore()` → [`clear_session_store`] — JS returns
+//!   `undefined`; the typed API returns `()`.
+//! - `resolveSessionIdentity({headers, body, connectionId, workspaceId,
+//!   scope})` → [`resolve_session_identity`] — client-supplied session
+//!   headers first, then assistant-text-hash sessions, workspaceId, or a
+//!   derived/ephemeral id → `{sessionId, ephemeral}`.
+//! - `resolveSessionId(opts)` → [`resolve_session_id`] — same resolution,
+//!   returning only the id (`Value`, `null` when unresolved).
+//! - `resolveContinuationId({sessionId, connectionId, scope, ephemeral})`
+//!   → [`resolve_continuation_id`] — continuation-store id or fresh
+//!   `crypto.randomUUID()` when `ephemeral`.
+//! - `captureSessionId(body, credentials, connectionId, scope?)`
+//!   → [`capture_session_id`] — builds the opts object and resolves.
+//! - `toNumericSessionId(sessionId)` → [`to_numeric_session_id`] —
+//!   integer-like ids pass through; others → `-<sha256[:8] as u64>>`.
+//!
+//! Object-shaped arguments stay `serde_json::Value` (heterogeneous wire
+//! JSON, plan §2.3). JS `undefined` arguments are represented by
+//! `js_bridge::js::undefined()` — the port's destructure treats it as the
+//! JS default `{}`; `null` reproduces the destructure TypeError.
+//!
+//! Recorded-case verification: `tests/recorded.rs` replays the
+//! rust-anything `cases.jsonl` corpus (487 cases, sequential — the
+//! module-level stores carry state across cases like the JS recording)
+//! under the pinned clock/seed from `pinned.json`
+//! (`RUST_ANYTHING_NOW_MS=1700000000000`, `RUST_ANYTHING_SEED=1`,
+//! per-case `RUST_ANYTHING_CASE`); `tests/unit.rs` covers the domain
+//! semantics.
+//!
+//! Documented divergences (`INTENTIONAL_CHANGE` candidates — see
+//! docs/migration/real-crate-migration.md):
+//! - **`$undefined`/`$num`/`$utf16` wire markers inside `Value` args are
+//!   honored** by the port (it graduated with the JS-semantics helpers
+//!   it needs; plain-JSON callers never produce them).
+//! - **`capture_session_id`'s `scope: Option<&str>`** — JS `null` and
+//!   absent both arrive as `None` (the JS wrapper's wire boundary cannot
+//!   distinguish them; only the `${scope}` template inside an
+//!   assistant-hash key is affected — documented in `port.rs`).
+//! - **Non-string `connectionId` for `deriveSessionId`** is rejected by
+//!   the JS bridge before reaching Rust; the typed `&str` API matches
+//!   that contract. [`derive_session_id_value`] accepts arbitrary JSON
+//!   for internal/other-format callers.
+//! - **The 30-minute TTL sweeps** run on a background thread (JS
+//!   `setInterval` approximation); `clear_session_store` covers test
+//!   isolation.
+//!
+//! ## Transition artifacts
+//!
+//! `src/wire.rs` + the inline `napi_bridge` module below are the
+//! rust-anything N-API/binary-wire transition glue, compiled only under
+//! the non-default `napi-compat` feature so `index.cjs` /
+//! `open-sse/utils/sessionManager.js` keep working during the
+//! JS→Rust transition. They are slated for deletion — see the feature
+//! comment in `Cargo.toml`.
+
+use serde_json::Value;
 
 pub mod js;
 pub mod port;
+pub mod utf16;
+#[cfg(feature = "napi-compat")]
 pub mod wire;
 
-#[allow(unused_imports)]
-use serde_json::Value;
-pub mod utf16;
+/// `deriveSessionId(connectionId)` — see module docs. Empty string is
+/// falsy in JS → generated binary-style id.
+pub fn derive_session_id(connection_id: &str) -> Result<String, String> {
+    port::derive_session_id(connection_id.to_string())
+}
+
+/// `deriveSessionId` for arbitrary JSON values — internally any truthy
+/// value is a `Map` key; the dedicated JS export only accepts strings.
+pub fn derive_session_id_value(connection_id: &Value) -> Result<String, String> {
+    port::derive_session_id_value(connection_id)
+}
+
+/// `generateBinaryStyleId()`.
+pub fn generate_binary_style_id() -> Result<String, String> {
+    port::generate_binary_style_id()
+}
+
+/// `clearSessionStore()` — JS returns `undefined`; the typed API
+/// returns `()`.
+pub fn clear_session_store() {
+    let _ = port::clear_session_store();
+}
+
+/// `resolveSessionIdentity(props)` — `props` is the destructured
+/// `{headers, body, connectionId, workspaceId, scope}` object; pass
+/// `js_bridge::js::undefined()` for a missing argument, `Value::Null`
+/// reproduces the destructure TypeError.
+pub fn resolve_session_identity(props: &Value) -> Result<Value, String> {
+    port::resolve_session_identity(props.clone())
+}
+
+/// `resolveSessionId(opts)` — same resolution returning only the id.
+pub fn resolve_session_id(opts: &Value) -> Result<Value, String> {
+    port::resolve_session_id(opts.clone())
+}
+
+/// `resolveContinuationId(props)` — `{sessionId, connectionId, scope,
+/// ephemeral}`.
+pub fn resolve_continuation_id(props: &Value) -> Result<Value, String> {
+    port::resolve_continuation_id(props.clone())
+}
+
+/// `captureSessionId(body, credentials, connectionId, scope?)`.
+pub fn capture_session_id(
+    body: &Value,
+    credentials: &Value,
+    connection_id: &Value,
+    scope: Option<&str>,
+) -> Result<Value, String> {
+    port::capture_session_id(
+        body.clone(),
+        credentials.clone(),
+        connection_id.clone(),
+        scope.map(str::to_string),
+    )
+}
+
+/// `toNumericSessionId(sessionId)`.
+pub fn to_numeric_session_id(session_id: &Value) -> Result<Value, String> {
+    port::to_numeric_session_id(session_id.clone())
+}
 
 // ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
 //

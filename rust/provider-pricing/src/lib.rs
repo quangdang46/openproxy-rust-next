@@ -1,129 +1,46 @@
-//! JS bindings for `open-sse/providers/pricing.js`: ported exports take and
-//! return JSON-encoded values; table getters feed the adapter's const
-//! re-exports.
+//! Provider-Pricing — real Rust port of `open-sse/providers/pricing.js`.
+//!
+//! Provider pricing tables plus cost math: `isFreeModel`, `matchPattern`, `getPricingForModel`, `getDefaultPricing`, `formatCost`, `calculateCostFromTokens`.
+//!
+//! Typed API: exports take and return `serde_json::Value` — the payloads
+//! are arbitrary JSON whose shape varies by provider/format, so the
+//! wire boundary is `Value` passthrough (same convention as
+//! `responsesapi-rs` / `usagetracking-rs`). Functions return
+//! `Result<Value, String>` where the JS original could throw
+//! (`TypeError`, `SyntaxError`, …) — representable here as `Err`.
+//!
+//! JS-semantics helpers (`is_undefined`, `as_number`, `string_units`,
+//! `number_to_string`, …) come from the pure-Rust `js-bridge` crate via
+//! `src/js.rs` and `src/utf16.rs`. Wire-marker objects (`$undefined`,
+//! `$utf16`, `$num`, `$bytes`, …) — an `napi-compat` encoding artifact —
+//! are still recognized by those helpers; recorded cases containing
+//! them are skipped or replayed verbatim depending on whether `port`
+//! round-trips them (see `tests/recorded.rs`, 7120 cases).
+//!
+//! Documented divergences (`INTENTIONAL_CHANGE` candidates — see
+//! docs/migration/real-crate-migration.md):
+//! - **Marker objects are interpreted** where the port helpers look for
+//!   them; real payloads never contain `$`-prefixed single-key
+//!   objects.
+//! - **Pricing tables are inlined** in `src/port.rs` from `open-sse/providers/*` constants (they are plain data).
 
-use napi_derive::napi;
+//! ## Transition artifacts
+//!
+//! `src/napi.rs` is the rust-anything scaffold (`src/utf16.rs` is a
+//! pure `js-bridge` re-export used by `port`, kept unconditional),
+//! compiled only under the non-default `napi-compat` feature
+//! so `index.cjs` / the JS wrapper keep working during the JS→Rust
+//! transition. They are slated for deletion — see `Cargo.toml`.
 
+// `js` + `port` + `utf16` are the real implementation: pure Rust
+// (the only external helper crate is `js-bridge`, no napi dependency).
 pub mod js;
 pub mod port;
 pub mod utf16;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
-}
+/// Crate-root re-exports of the typed API (`port::*`).
+pub use port::*;
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
-}
+#[cfg(feature = "napi-compat")]
+mod napi;
 
-fn call1<F>(arg: String, f: F) -> napi::Result<String>
-where
-    F: FnOnce(serde_json::Value) -> Result<serde_json::Value, String>,
-{
-    run(move || {
-        let arg = crate::js::from_json(&arg)?;
-        let out = f(arg)?;
-        crate::js::to_json(&out)
-    })
-}
-
-fn call2<F>(a: String, b: String, f: F) -> napi::Result<String>
-where
-    F: FnOnce(serde_json::Value, serde_json::Value) -> Result<serde_json::Value, String>,
-{
-    run(move || {
-        let a = crate::js::from_json(&a)?;
-        let b = crate::js::from_json(&b)?;
-        let out = f(a, b)?;
-        crate::js::to_json(&out)
-    })
-}
-
-fn table(name: &'static str) -> napi::Result<String> {
-    run(move || {
-        let v = match name {
-            "FREE_MODEL_NAMESPACES" => port::table_free_namespaces(),
-            "ZERO_PRICING" => port::table_zero_pricing(),
-            "MODEL_PRICING" => port::table_model_pricing(),
-            "PROVIDER_PRICING" => port::table_provider_pricing(),
-            "PATTERN_PRICING" => port::table_pattern_pricing(),
-            _ => return Err(format!("unknown table {name}")),
-        };
-        crate::js::to_json(&v)
-    })
-}
-
-/// `isFreeModel`.
-#[napi(js_name = "isFreeModel")]
-pub fn is_free_model(model: String) -> napi::Result<String> {
-    call1(model, port::is_free_model)
-}
-
-/// `matchPattern`.
-#[napi(js_name = "matchPattern")]
-pub fn match_pattern(pattern: String, model: String) -> napi::Result<String> {
-    call2(pattern, model, port::match_pattern)
-}
-
-/// `getPricingForModel`.
-#[napi(js_name = "getPricingForModel")]
-pub fn get_pricing_for_model(provider: String, model: String) -> napi::Result<String> {
-    call2(provider, model, port::get_pricing_for_model)
-}
-
-/// `getDefaultPricing`.
-#[napi(js_name = "getDefaultPricing")]
-pub fn get_default_pricing() -> napi::Result<String> {
-    run(|| {
-        let out = port::get_default_pricing()?;
-        crate::js::to_json(&out)
-    })
-}
-
-/// `formatCost`.
-#[napi(js_name = "formatCost")]
-pub fn format_cost(cost: String) -> napi::Result<String> {
-    call1(cost, port::format_cost)
-}
-
-/// `calculateCostFromTokens`.
-#[napi(js_name = "calculateCostFromTokens")]
-pub fn calculate_cost_from_tokens(tokens: String, pricing: String) -> napi::Result<String> {
-    call2(tokens, pricing, port::calculate_cost_from_tokens)
-}
-
-#[napi(js_name = "FREE_MODEL_NAMESPACES")]
-pub fn free_model_namespaces() -> napi::Result<String> {
-    table("FREE_MODEL_NAMESPACES")
-}
-
-#[napi(js_name = "ZERO_PRICING")]
-pub fn zero_pricing() -> napi::Result<String> {
-    table("ZERO_PRICING")
-}
-
-#[napi(js_name = "MODEL_PRICING")]
-pub fn model_pricing() -> napi::Result<String> {
-    table("MODEL_PRICING")
-}
-
-#[napi(js_name = "PROVIDER_PRICING")]
-pub fn provider_pricing() -> napi::Result<String> {
-    table("PROVIDER_PRICING")
-}
-
-#[napi(js_name = "PATTERN_PRICING")]
-pub fn pattern_pricing() -> napi::Result<String> {
-    table("PATTERN_PRICING")
-}
