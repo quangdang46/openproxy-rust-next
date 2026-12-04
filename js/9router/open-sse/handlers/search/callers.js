@@ -30,6 +30,10 @@
  */
 
 import { assertPublicUrl } from "../../../src/shared/utils/ssrfGuard.js";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const rustSearchHandlers = require("../../../../../rust/search-handlers/index.cjs");
 
 // ── Helpers ─────────────────────────────────────────────────────────────
 
@@ -38,11 +42,9 @@ import { assertPublicUrl } from "../../../src/shared/utils/ssrfGuard.js";
  * @param {string[]} [domainFilter]
  * @returns {{includes: string[], excludes: string[]}}
  */
-export function parseDomainFilter(domainFilter) {
-  if (!domainFilter?.length) return { includes: [], excludes: [] };
-  const includes = domainFilter.filter((d) => !d.startsWith("-"));
-  const excludes = domainFilter.filter((d) => d.startsWith("-")).map((d) => d.slice(1));
-  return { includes, excludes };
+// Rust port: rust/search-handlers. The JS body is disabled; Rust errors propagate.
+export function parseDomainFilter(...args) {
+  return rustSearchHandlers.parseDomainFilter(...args);
 }
 
 /**
@@ -99,9 +101,8 @@ export function resolveBaseUrl(config, params) {
  * @param {number} maxResults
  * @returns {number|undefined}
  */
-export function toPageNumber(offset, maxResults) {
-  if (typeof offset !== "number" || offset <= 0 || maxResults <= 0) return undefined;
-  return Math.floor(offset / maxResults) + 1;
+export function toPageNumber(...args) {
+  return rustSearchHandlers.toPageNumber(...args);
 }
 
 // ── Provider Request Builders ───────────────────────────────────────────

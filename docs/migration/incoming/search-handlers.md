@@ -2,7 +2,7 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/handlers/search/` (`parseDomainFilter`, `toPageNumber`, `normalizeSearchResponse` + 14 provider normalizers) | behavioral-spec (search) | local | no (pending enable) | diff 630/630, gate pass | RUST_PASS |
+| `open-sse/handlers/search/` (`parseDomainFilter`, `toPageNumber`, `normalizeSearchResponse` + 14 provider normalizers) | behavioral-spec (search) | local | yes | diff 630/630, gate pass | RUST_PASS |
 
 Notes: 630 recorded cases (`record --pin-clock`; `new Date().toISOString()` in
 every normalizer reads `pinned::now_ms()`), 0 threw, 0 dropped; held-out

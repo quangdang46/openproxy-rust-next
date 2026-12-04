@@ -2,7 +2,7 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/translator/deepseekWebToolBinding.js` (`asRecord`, `hasMalformedDeepSeekToolMarkup`, `hasMalformedDeepSeekToolIntent` ported; `validateToolArguments`, `finalizeBoundCalls`, `finalizeParsedToolCalls` js_only) | behavioral-spec/04-core-engine | local | no (pending enable) | record 113 cases, diff 113/113, gate pass | RUST_PASS |
+| `open-sse/translator/deepseekWebToolBinding.js` (`asRecord`, `hasMalformedDeepSeekToolMarkup`, `hasMalformedDeepSeekToolIntent` ported; `validateToolArguments`, `finalizeBoundCalls`, `finalizeParsedToolCalls` js_only) | behavioral-spec/04-core-engine | local | yes | record 113 cases, diff 113/113, gate pass | RUST_PASS |
 
 Notes: Windows verify, fresh scaffold. `hasMalformedDeepSeekToolIntent`
 delegates to `webtools_rs::port` (`parse_loose_json_object`,

@@ -2,8 +2,12 @@
  * OAuth Configuration Constants — static data lives in registry, re-exported here for consumers.
  */
 import { platform, arch } from "os";
+import { createRequire } from "node:module";
 import { ANTIGRAVITY_OAUTH_CLIENT, GOOGLE_OAUTH_CLIENT } from "open-sse/providers/shared.js";
 import { PROVIDER_OAUTH, PROVIDERS as REGISTRY_PROVIDERS } from "open-sse/providers/index.js";
+
+const require = createRequire(import.meta.url);
+const rustOauthConstants = require("../../../../../../rust/oauth-constants/index.cjs");
 
 /**
  * Get the platform enum value based on the current OS.
@@ -54,8 +58,9 @@ export const ANTIGRAVITY_CONFIG = {
  * Get client metadata using numeric enum values for API calls.
  * @returns {{ ideType: number, platform: number, pluginType: number }}
  */
-export function getOAuthClientMetadata() {
-  return { ideType: 9, platform: getOAuthPlatformEnum(), pluginType: 2 };
+// Rust port: rust/oauth-constants. The JS body is disabled; Rust errors propagate.
+export function getOAuthClientMetadata(...args) {
+  return rustOauthConstants.getOAuthClientMetadata(...args);
 }
 
 // OpenAI OAuth Configuration (Authorization Code Flow with PKCE)
@@ -71,11 +76,17 @@ export const KIRO_CONFIG = { ...PROVIDER_OAUTH["kiro"] };
 export const AWS_REGION_PATTERN = /^[a-z]{2}-[a-z]+-\d{1,2}$/;
 
 // Reject any region that is not a valid AWS region before interpolating it into a URL
-export function assertValidAwsRegion(region) {
-  if (typeof region !== "string" || !AWS_REGION_PATTERN.test(region)) {
-    throw new Error("Invalid region");
+// Rust port: rust/oauth-constants. The JS body is disabled. The port reports
+// plain errors as "Error: <msg>"; restore the original message text.
+export function assertValidAwsRegion(...args) {
+  try {
+    return rustOauthConstants.assertValidAwsRegion(...args);
+  } catch (e) {
+    if (typeof e?.message === "string" && e.message.startsWith("Error: ")) {
+      throw new Error(e.message.slice("Error: ".length));
+    }
+    throw e;
   }
-  return region;
 }
 
 // Cursor OAuth Configuration (Import Token from Cursor IDE)
