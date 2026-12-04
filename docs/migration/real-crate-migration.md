@@ -646,6 +646,56 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   `solveProofOfWork`/`fetchSentinelHeaders` stay JS (random/Date/
   crypto/fetch). **12/12 recorded cases replayed, 0 mismatches**, 3
   unit tests.
+- `cli-hooks` — **real**. `summarize_npm_error(Option<&str>) ->
+  Result<String,String>` (the ordered npm-error regex table →
+  last-line fallback, 200-UTF-16-unit cap). All other `hooks/`
+  exports stay JS (`js_only`: fs/child_process/network/env IO).
+  **211/211 recorded cases replayed, 0 mismatches** (1 `$undefined`
+  marker case decoded to `None`), 5 unit tests.
+- `oauth-constants` — **real**. `OAuthClientMetadata { ide_type,
+  platform, plugin_type }` + `OAuthPlatform` enum (the
+  `os.platform()`×`os.arch()` table) via `oauth_client_metadata()`;
+  `assert_valid_aws_region(&str) -> Result<&str,String>` (`Err`
+  `"Invalid region"` = JS `Error.message`). The exported constants
+  stay JS (registry-assembled data). `platform` is host-dependent —
+  replay asserts structure + valid enum code. **30/30 recorded
+  cases replayed, 0 mismatches** (non-string args unrepresentable
+  in `&str`, counted), 3 unit tests.
+- `deepseek-web-tool-binding` — **real** (Value passthrough per
+  plan §2.3). `as_record(&Value) -> Option<&Value>`,
+  `has_malformed_deep_seek_tool_markup(&Value) -> Result<bool,String>`,
+  `has_malformed_deep_seek_tool_intent(&Value,&Value) ->
+  Result<bool,String>` (delegates to `webtools-rs` port, matching
+  the JS module). `validateToolArguments`/`finalize*` stay JS
+  (`js_only`: Ajv + WeakMap nonce). **113/113 recorded cases
+  replayed, 0 mismatches**, 5 unit tests.
+- `search-handlers` — **real**. `DomainFilter { includes, excludes }`
+  via `parse_domain_filter(Option<Vec<String>>)`;
+  `to_page_number(Option<f64>, f64) -> Result<Option<f64>,String>`
+  (f64 covers `NaN`/`±Infinity`/`-0.0`; replay decodes `$num`/
+  `$undefined` markers onto them); `normalize_search_response(
+  &Value×4) -> Result<Value,String>` (Value passthrough — 14
+  provider normalizers, arbitrary payload shapes). `handleChatSearch`/
+  `handleSearchCore`/`getProviderSetting`/`resolveBaseUrl`/
+  `buildSearchRequest` stay JS (`js_only`: fetch/Response IO).
+  **630/630 recorded cases replayed, 0 mismatches**, 4 unit tests.
+- `openai-to-vertex` — **real** (Value passthrough per plan §2.3).
+  `openai_to_vertex_request(&Value×5) -> Result<Value,String>` —
+  delegates to the `openai-to-gemini-request` port then
+  `postProcessForVertex` (thoughtSignature default,
+  `functionCall`/`functionResponse` `id` deletion via `shift_remove`,
+  contents iteration incl. `$map`/`$set`/string). Recorded JS throws
+  compare message-equal modulo the port's `TypeError: ` prefix.
+  **273/273 recorded cases replayed, 0 mismatches** (27 throws),
+  3 unit tests.
+- `executors-opencode_zen` — **real**.
+  `translate_session_id(&Value, Option<&str>) -> Result<String,String>`
+  (valid `ses_…` passthrough after JS trim; else deterministic
+  `sha256("opencode\0<tool>\0<session>")` → `ses_<descending-time-
+  hex><14 base62>`). `generateSessionId`/`generateRequestId`/executor
+  stay JS (`js_only`: `crypto.randomBytes`, module `Map` state,
+  streaming). **220/220 recorded cases replayed, 0 mismatches** (9
+  `$undefined` client_tool cases → `None`), 4 unit tests.
 
 ## 7. Risks / open questions
 
