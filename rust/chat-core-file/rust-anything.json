@@ -1,0 +1,74 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "open-sse/handlers/chatCore.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "chat-core-file",
+  "exports": [
+    {
+      "name": "stripContinuityFields",
+      "file": "open-sse/handlers/chatCore.js",
+      "line": 53,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isTokenExpiringSoon",
+      "file": "open-sse/handlers/chatCore.js",
+      "line": 541,
+      "params": [
+        {
+          "name": "expiresAt",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "bufferMs",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "handleChatCore",
+      "file": "open-sse/handlers/chatCore.js",
+      "line": 64,
+      "params": [
+        {
+          "name": "arg0",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "request orchestrator: executor/translator/token-refresh/usageDb/stream IO \u2014 stays JS"
+    }
+  ]
+}
