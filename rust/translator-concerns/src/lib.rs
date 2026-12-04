@@ -1,13 +1,25 @@
-//! JS bindings for `open-sse/translator/concerns/`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! Typed API for `open-sse/translator/concerns/` — see [`api`] for the
+//! supported Rust surface. `port` is the pure-Rust port engine it delegates
+//! to and stays compiled unconditionally (six sibling crates consume
+//! `concerns_rs::port` directly).
+//!
+//! The `napi-compat` feature keeps the rust-anything JS↔Rust scaffold
+//! (`js`/`utf16`/`wire` + the `#[napi]` bridge below) so `index.cjs` keeps
+//! working during the transition (GOAL.md directive 4). Sunset: delete the
+//! feature, `src/{js,utf16,wire}.rs`, `index.cjs` once the JS concerns
+//! wrappers are retired.
 
+pub mod api;
 pub mod js;
 pub mod port;
+#[cfg(feature = "napi-compat")]
 pub mod wire;
 
 #[allow(unused_imports)]
 use serde_json::Value;
 pub mod utf16;
+
+pub use api::*;
 
 // ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
 //
