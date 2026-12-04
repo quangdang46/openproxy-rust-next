@@ -529,6 +529,46 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   cases replayed, 0 mismatches** (non-string `ToString` coercion args
   + error recordings + js_only exports skipped), 4 unit tests.
   `.node` rebuilt under `napi-compat` and verified via `index.cjs`.
+- `account-fallback` — **real** (all 14 exports). Typed API over
+  `serde_json::Value` records + `Timestamp` (`EpochMs`/`Iso`),
+  `FallbackDecision` sparse-result struct, `&str` model keys; pure
+  helpers extracted to always-compiled `src/{time,num}.rs` (V8
+  `Date.parse`/ISO subset, `time_clip`, civil-date math, `js_str_to_
+  number`). `Date.now()` injected as trailing `now_ms`; `MODEL_LOCK_*`
+  consts stay JS. String-coercion/`$`-marker arg cases skipped.
+  **1622/1863 recorded cases replayed, 0 mismatches** (241 skipped),
+  8 unit tests.
+- `claude-cloaking` — **real** (3 of 4 exports).
+  `extract_claude_session_id_from_user_id(&str) -> Option<String>`,
+  `decloak_tool_names(&Value, Option<&ToolNameMap>) -> Option<Value>`,
+  `decloak_stream_chunk(&Value, Option<&ToolNameMap>) -> Option<Value>`;
+  `ToolNameMap = HashMap<String, Value>` models the JS `Map` (UTF-16
+  `$utf16`/non-string keys unrepresentable — skipped). Identity
+  passthrough is `None`. `cloakClaudeTools` stays in the scaffold
+  (spread/UTF-16 `$utf16obj` entanglement) and `applyCloaking` stays
+  JS-side (crypto/randomUUID/sha256). **280/980 recorded cases
+  replayed, 0 mismatches** (700 marker/map-coercion cases skipped),
+  5 unit tests.
+- `opencode-fingerprint` — **real** (all 6 pure exports).
+  `fingerprint_tool_key(&str) -> Option<String>`,
+  `conceal_fingerprint_tool_names(&Value) -> Result<ConcealedTools,
+  String>` (`tools: Option<Value>` — `None` = JS identity passthrough;
+  `map: ToolAliasMap`), `append_missing_fingerprint_tools(&Value,
+  bool) -> Result<AppendedFingerprintTools, String>`,
+  `retarget_tool_choice(&Value, &ToolAliasMap) -> Result<Option<Value>,
+  String>`, `alias_history_tool_calls(&Value, &ToolAliasMap) ->
+  Result<AliasedHistory, String>` (`input`/`messages` `Option` fields =
+  untouched), `restore_tool_names(&Value, &ToolAliasMap) ->
+  Result<Option<Value>, String>`. `ToolAliasMap` is an insertion-
+  ordered pair list preserving JS `Map` non-string keys and last-wins
+  `set`. `src/port.rs` is always compiled (the typed API is a thin
+  layer over it); `applyEnvFingerprint`/`applyFingerprintTools`/
+  `record`+`takeRenamedToolNames` stay JS-side (env/os + `WeakMap`).
+  `retarget`/`aliasHistory` corpus entries record only `undefined`
+  (mutating wrappers) — replayed as smoke (must-not-throw), not
+  value-compared. **667/908 recorded cases replayed, 0 mismatches**
+  (213 of them smoke-only; 241 `String()`-coercion/`$set`-map cases
+  skipped), 9 unit tests.
 
 ## 7. Risks / open questions
 
