@@ -1,6 +1,10 @@
 import { cpSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const { copyRustArtifacts } = require("./rust-artifacts.cjs");
 
 export function copyStandaloneAssets({ projectRoot = process.cwd(), distDir = process.env.NEXT_DIST_DIR || ".next" } = {}) {
   if (process.env.NEXT_TRACING_ROOT_MODE === "workspace") {
@@ -29,6 +33,10 @@ export function copyStandaloneAssets({ projectRoot = process.cwd(), distDir = pr
     cpSync(publicSource, publicDestination, { recursive: true, force: true });
     console.log(`[standalone-assets] Copied public assets to ${publicDestination}`);
   }
+
+  // rust-anything .node binaries can't be traced/bundled (see rust-runtime/load.js);
+  // copy the referenced crates next to server.js so the runtime loader finds them.
+  copyRustArtifacts({ projectRoot, repoRoot: resolve(projectRoot, "..", ".."), destDir: standaloneDir });
 
   // Without it beside server.js the standalone build serves requests unsanitized.
   const serverWrapperSource = resolve(projectRoot, "custom-server.js");

@@ -13,7 +13,7 @@ const fs = require("fs");
 const path = require("path");
 const os = require("os");
 
-const rustConnectTools = require("../../../../../../rust/cli-cmd-connectTools/index.cjs");
+const rustConnectTools = require("../../rust").loadRust("cli-cmd-connectTools");
 
 const home = () => os.homedir();
 const v1 = (baseUrl) => (baseUrl.endsWith("/v1") ? baseUrl : `${baseUrl}/v1`);

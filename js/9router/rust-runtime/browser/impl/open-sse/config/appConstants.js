@@ -1,7 +1,7 @@
-import { platform, arch, hostname } from "os";
+import { platform, arch, hostname } from "../../../node-os.js";
 import { PROVIDERS, PROVIDER_OAUTH } from "./providers.js";
 import { ANTIGRAVITY_IDE_USER_AGENT } from "../providers/shared.js";
-import { createRequire } from "module";
+import { createRequire } from "../../../node-module.js";
 
 // Nous Portal requires attribution for some API-key models. Use a neutral
 // router identity rather than exposing a credential or claiming another client.

@@ -10,7 +10,7 @@ const fs = require("fs");
 const net = require("net");
 const path = require("path");
 
-const rustCliUtils = require("../../../../../../rust/cli-utils/index.cjs");
+const rustCliUtils = require("../../rust").loadRust("cli-utils");
 
 const PORT_PROBE_TIMEOUT_MS = 500;
 const DEFAULT_WAIT_TIMEOUT_MS = 3000;

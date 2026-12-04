@@ -1,7 +1,7 @@
 // Ensure better-sqlite3 is installed in USER_DATA_DIR/runtime/node_modules
 // (user-writable, avoids Windows EBUSY locks during npm i -g updates).
 // sql.js is bundled in bin/app already; node:sqlite / bun:sqlite are built-in.
-const rustCliHooks = require("../../../../rust/cli-hooks/index.cjs");
+const rustCliHooks = require("../src/rust").loadRust("cli-hooks");
 
 const { execSync, spawnSync } = require("child_process");
 const fs = require("fs");

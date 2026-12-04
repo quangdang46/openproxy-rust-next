@@ -1,5 +1,11 @@
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { existsSync } from "node:fs";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+// Next bundles its own webpack; there is no top-level `webpack` dependency.
+const { NormalModuleReplacementPlugin } = require("next/dist/compiled/webpack/webpack.js").webpack;
 
 const projectRoot = dirname(fileURLToPath(import.meta.url));
 // CLI bundling needs workspace root so tracing includes hoisted node_modules (slim ~50MB).
@@ -44,6 +50,12 @@ const nextConfig = {
   images: {
     unoptimized: true
   },
+  // JS project — tsconfig.json exists only so rust-anything resolves the
+  // `@/`/`open-sse` path aliases. Route-handler type strictness is not
+  // enforced here; don't let `next build` type-check.
+  typescript: {
+    ignoreBuildErrors: true
+  },
   env: {},
   experimental: {
     // #1529/#1572: LLM clients can send long context or base64 image payloads through /v1 rewrites.
@@ -68,6 +80,39 @@ const nextConfig = {
       aggregateTimeout: 300,
       ignored: /[\\/](node_modules|\.git|logs|\.next|\.next-cli-build|gitbook|cli|open-sse\.old|tests|docs)[\\/]/,
     };
+    // rust-anything shims. Server: `require("...rust/<crate>/index.cjs")` ->
+    // generated rust-runtime/<crate>.js shim that loads the real .node at
+    // runtime (webpack can't parse .node; see rust-runtime/load.js).
+    // Client: rust-runtime/<crate>.js -> rust-runtime/browser/<crate>.js JS
+    // fallback — napi binaries can't run in the browser. A crate without a
+    // browser/ file fails the client build loudly (intended: isomorphic
+    // modules must not be napi-only).
+    config.plugins.push(
+      new NormalModuleReplacementPlugin(
+        /rust-runtime[/\\]([^/\\]+)\.js$/,
+        (resource) => {
+          if (resource.context.includes("node_modules")) return;
+          const crate = resource.request.match(/rust-runtime[/\\]([^/\\]+)\.js$/)?.[1];
+          if (!crate) return;
+          const target = isServer
+            ? join(projectRoot, "rust-runtime", `${crate}.js`)
+            : join(projectRoot, "rust-runtime", "browser", `${crate}.js`);
+          if (isServer || existsSync(target)) {
+            resource.request = target.replace(/\\/g, "/");
+          }
+        }
+      ),
+      new NormalModuleReplacementPlugin(
+        /rust[/\\][^/\\]+[/\\]index\.cjs$/,
+        (resource) => {
+          if (!isServer) return;
+          if (resource.context.includes("node_modules")) return;
+          const crate = resource.request.match(/rust[/\\]([^/\\]+)[/\\]index\.cjs$/)?.[1];
+          if (!crate) return;
+          resource.request = join(projectRoot, "rust-runtime", `${crate}.js`).replace(/\\/g, "/");
+        }
+      )
+    );
     return config;
   },
   async rewrites() {

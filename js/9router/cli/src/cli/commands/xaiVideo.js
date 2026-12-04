@@ -13,7 +13,7 @@ const https = require("https");
 const fs = require("fs");
 const path = require("path");
 
-const rustXaiVideo = require("../../../../../../rust/cli-cmd-xaiVideo/index.cjs");
+const rustXaiVideo = require("../../rust").loadRust("cli-cmd-xaiVideo");
 
 const DEFAULT_PORT = 20128;
 const DEFAULT_HOST = "127.0.0.1";

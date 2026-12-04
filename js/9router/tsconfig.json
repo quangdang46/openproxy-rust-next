@@ -4,16 +4,54 @@
   // not install typescript in this project, so this file does not affect
   // the build; keep it in sync with jsconfig.json.
   "compilerOptions": {
+    "ignoreDeprecations": "6.0",
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"],
-      "open-sse": ["./open-sse"],
-      "open-sse/*": ["./open-sse/*"]
+      "@/*": [
+        "./src/*"
+      ],
+      "open-sse": [
+        "./open-sse"
+      ],
+      "open-sse/*": [
+        "./open-sse/*"
+      ]
     },
     "allowJs": true,
     "checkJs": false,
     "module": "ESNext",
-    "moduleResolution": "bundler"
+    "moduleResolution": "bundler",
+    "target": "ES2017",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "skipLibCheck": true,
+    "strict": false,
+    "noEmit": true,
+    "incremental": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ]
   },
-  "include": ["src/**/*", "open-sse/**/*", "cli/**/*", "custom-server.js"]
+  "include": [
+    "src/**/*",
+    "open-sse/**/*",
+    "cli/**/*",
+    "custom-server.js",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    ".next-cli-build/types/**/*.ts",
+    ".next-cli-build/dev/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
 }

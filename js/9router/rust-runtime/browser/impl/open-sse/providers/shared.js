@@ -1,5 +1,5 @@
 import { setClaudeCliFallback } from "../utils/claudeCliVersion.js";
-import { platform, arch } from "os";
+import { platform, arch } from "../../../node-os.js";
 
 // === OS/Arch helpers (Stainless fingerprint) ===
 export function mapStainlessOs() {
