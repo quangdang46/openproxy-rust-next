@@ -1,149 +1,180 @@
-//! JS bindings for `open-sse/shared/clineEnvelope.js`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! Unwrap Cline's non-stream envelope — `unwrapClineEnvelope`.
+//!
+//! Real-Rust port of the one ported export of 9router
+//! `open-sse/shared/clineEnvelope.js`, migrated off the rust-anything
+//! JS-semantics scaffold. Reference behavior: the JS wrapper at
+//! `js/9router/open-sse/shared/clineEnvelope.js` (itself a thin delegate
+//! to this crate's `napi-compat` bridge during the transition).
+//!
+//! Semantics, mirroring the recorded JS original
+//! (`unwrapClineEnvelope(body, provider)`):
+//! - `if (!provider || !PROVIDERS[provider]?.quirks?.clineEnvelope)
+//!   return body;` — a falsy `provider` short-circuits; otherwise the
+//!   provider is coerced with JS `ToPropertyKey` and looked up in the
+//!   opt-in snapshot (`quirks-data.json`, generated from
+//!   `open-sse/providers/index.js` at port time — only `cline` and
+//!   `clinepass` opt in). Registry drift after the snapshot is a
+//!   documented limitation, same convention as `provider.js`'s
+//!   `providers.json`.
+//! - `const { success, data } = body || {};` — a falsy `body`
+//!   destructures as `{}` (both fields absent).
+//! - Unwrap happens only when `success === true` (strict boolean
+//!   equality), `data` is truthy, `typeof data === "object"` and
+//!   `!Array.isArray(data)` — i.e. `data` must be a plain JSON object.
+//!   The error envelope (`{"success":false,...}`) and every other shape
+//!   pass `body` through untouched.
+//!
+//! Boundary types: both arguments are `&serde_json::Value` because the
+//! JS original accepts arbitrary parsed-JSON values and applies full
+//! JS coercion (`ToPropertyKey` on `provider`, truthiness/`typeof` on
+//! `body`/`data`). `provider` in particular must stay a `Value`: callers
+//! may pass non-string ids and the `ToPropertyKey` result decides the
+//! opt-in lookup (e.g. the array `["cline"]` stringifies to `"cline"`
+//! and DOES opt in).
+//!
+//! Recorded-case verification: `tests/recorded.rs` replays the
+//! rust-anything `cases.jsonl` corpus (338 cases) through
+//! [`unwrap_cline_envelope`]; `tests/unit.rs` covers the domain
+//! semantics the corpus under-covers.
+//!
+//! Documented divergences from the JS original (`INTENTIONAL_CHANGE`
+//! candidates — see docs/migration/real-crate-migration.md):
+//! - **Wire-marker objects** (`{"$undefined":…}`, `{"$num":…}`, `{"$map":…}`,
+//!   …) are a rust-anything wire-encoding artifact; the typed API treats
+//!   them as ordinary objects. Cases containing them are skipped and
+//!   counted in `tests/recorded.rs`. Where a marker could change the
+//!   outcome (e.g. `data` being a `{"$num":…}` marker — the scaffold's
+//!   `js_typeof` reports `"number"` and declines to unwrap, the typed
+//!   API sees a plain object and unwraps), the case is marker-gated.
+//! - **`ToPropertyKey` on exotic objects.** `Map`/`Set`/`Uint8Array`/
+//!   `Buffer`/`Date` receivers stringify to `"[object Map]"` etc. in JS;
+//!   the typed API sees only plain JSON objects and yields
+//!   `"[object Object]"`. All of these miss the opt-in set, so the
+//!   divergence is unobservable.
+//! - **Array-element stringification.** JS `Array#toString` maps
+//!   `null`/`undefined` elements to `""`; the scaffold's `js_prop_key`
+//!   produced `"null"`. Both miss the opt-in set unless the join lands
+//!   exactly on `"cline"`/`"clinepass"`, which requires identical
+//!   string elements either way — the typed API implements the JS rule.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,utf16,wire,port}.rs` + `src/napi.rs` are the rust-anything
+//! port-format scaffold, compiled only under the non-default
+//! `napi-compat` feature so `index.cjs` /
+//! `js/9router/open-sse/shared/clineEnvelope.js` keep working during
+//! the JS→Rust transition. They contain the JS-semantics engine
+//! (`js_typeof`/`js_truthy`/marker objects) and are slated for deletion —
+//! see the feature comment in `Cargo.toml`.
 
-use napi_derive::napi;
-
+#[cfg(feature = "napi-compat")]
 pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
+#[cfg(feature = "napi-compat")]
 pub mod port;
-pub mod wire;
-
-#[allow(unused_imports)]
-use serde_json::Value;
+#[cfg(feature = "napi-compat")]
 pub mod utf16;
+#[cfg(feature = "napi-compat")]
+pub(crate) mod wire;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+use std::sync::OnceLock;
+
+use serde_json::Value;
+
+/// Provider opt-in snapshot (`PROVIDERS[id].quirks.clineEnvelope`),
+/// embedded at port time — see `quirks-data.json`.
+fn cline_envelope_opt_in(provider_key: &str) -> bool {
+    static MAP: OnceLock<Value> = OnceLock::new();
+    let map = MAP.get_or_init(|| {
+        serde_json::from_str(include_str!("../quirks-data.json")).unwrap_or(Value::Null)
+    });
+    map.get(provider_key).is_some_and(json_truthy)
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
+/// JS truthiness over plain JSON: `null`, `false`, `0`, `-0`, `NaN` and
+/// `""` are falsy; everything else (including empty arrays and objects)
+/// is truthy. `undefined` cannot appear in `serde_json::Value`.
+fn json_truthy(v: &Value) -> bool {
+    match v {
+        Value::Null => false,
+        Value::Bool(b) => *b,
+        Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0 && !f.is_nan()),
+        Value::String(s) => !s.is_empty(),
+        Value::Array(_) | Value::Object(_) => true,
     }
 }
 
-/// `unwrapClineEnvelope`.
-#[napi(js_name = "unwrapClineEnvelope")]
-pub fn unwrap_cline_envelope(body: String, provider: String) -> napi::Result<String> {
-    run(move || {
-        let body = crate::js::from_json(&body)?;
-        let provider = crate::js::from_json(&provider)?;
-        let out = port::unwrap_cline_envelope(body, provider)?;
-        crate::js::to_json(&out)
-    })
+/// `obj.key` read that never throws: only plain objects have properties;
+/// arrays, primitives and `null` yield "no value" (JS `undefined`).
+fn safe_prop<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
+    v.as_object()?.get(key)
 }
 
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
+/// JS `ToString` for the JSON domain — used for `Array#toString`
+/// elements. `null` maps to `""` (JS array join rule), objects to
+/// `"[object Object]"`.
+fn js_to_string(v: &Value) -> String {
+    match v {
+        Value::Null => String::new(),
+        Value::Bool(b) => b.to_string(),
+        Value::Number(n) => n
+            .as_f64()
+            .map(js_bridge::js::number_to_string)
+            .unwrap_or_default(),
+        Value::String(s) => s.clone(),
+        Value::Array(a) => a.iter().map(js_to_string).collect::<Vec<_>>().join(","),
+        Value::Object(_) => "[object Object]".into(),
+    }
 }
 
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| *w.borrow_mut() = Some((input, output, len)));
+/// JS `ToPropertyKey` for the `PROVIDERS[provider]` lookup: primitives
+/// stringify (`Number::toString` is V8-exact via `js-bridge`), arrays
+/// comma-join their `ToString` elements, other objects become
+/// `"[object Object]"`.
+fn js_prop_key(v: &Value) -> String {
+    match v {
+        Value::Null => "null".into(),
+        Value::Bool(b) => b.to_string(),
+        Value::Number(n) => n
+            .as_f64()
+            .map(js_bridge::js::number_to_string)
+            .unwrap_or_default(),
+        Value::String(s) => s.clone(),
+        Value::Array(_) => js_to_string(v),
+        Value::Object(_) => "[object Object]".into(),
+    }
 }
 
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
-
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
-                }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
-            }
-            Ok(()) => {}
+/// Unwrap Cline's non-stream envelope:
+/// `{"success":true,"data":{...choices...}}` → the inner `data` object.
+///
+/// Port of `unwrapClineEnvelope` (`open-sse/shared/clineEnvelope.js`).
+/// Scoped to providers opting in via `quirks.clineEnvelope`; every other
+/// body passes through untouched. Infallible: the JS original has no
+/// throwing path reachable from plain JSON.
+pub fn unwrap_cline_envelope(body: &Value, provider: &Value) -> Value {
+    // `if (!provider || !PROVIDERS[provider]?.quirks?.clineEnvelope) return body;`
+    if !json_truthy(provider) || !cline_envelope_opt_in(&js_prop_key(provider)) {
+        return body.clone();
+    }
+    // `const { success, data } = body || {};` — falsy body destructures `{}`.
+    let (success, data) = if json_truthy(body) {
+        (safe_prop(body, "success"), safe_prop(body, "data"))
+    } else {
+        (None, None)
+    };
+    // `if (success !== true || !data || typeof data !== "object" ||
+    //     Array.isArray(data)) return body;`
+    match data {
+        Some(d)
+            if matches!(success, Some(Value::Bool(true)))
+                && json_truthy(d)
+                && d.is_object()
+                && !d.is_array() =>
+        {
+            d.clone()
         }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
-        }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
-}
-
-static S_UNWRAP_CLINE_ENVELOPE_0: wire::Schema = wire::Schema::Dyn;
-static S_UNWRAP_CLINE_ENVELOPE_1: wire::Schema = wire::Schema::Dyn;
-static S_UNWRAP_CLINE_ENVELOPE_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `unwrapClineEnvelope` over the binary wire.
-#[napi(js_name = "unwrapClineEnvelopeWire")]
-pub fn unwrap_cline_envelope_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let body: Value = wire::read_value(r, &S_UNWRAP_CLINE_ENVELOPE_0)?;
-        let provider: Value = wire::read_value(r, &S_UNWRAP_CLINE_ENVELOPE_1)?;
-        let out = &port::unwrap_cline_envelope(body, provider)?;
-        wire::write_value(w, out, &S_UNWRAP_CLINE_ENVELOPE_OUT)?;
-        Ok(())
-    })
+        _ => body.clone(),
+    }
 }

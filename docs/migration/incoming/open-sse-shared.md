@@ -11,7 +11,7 @@ is uncovered and is IO-bound.
 |---|---|---|
 | `awsCredentials.js` | `rust/aws-credentials` | ported |
 | `clineAuth.js` | `rust/cline-auth` | ported |
-| `clineEnvelope.js` | `rust/cline-envelope` | ported |
+| `clineEnvelope.js` | `rust/cline-envelope` | ported; crate converted to real API (`unwrap_cline_envelope(&Value,&Value) -> Value`, V8-exact `ToPropertyKey` via js-bridge, `quirks-data.json` opt-in snapshot kept) with `napi-compat` bridge; 298/338 recorded cases replayed (40 marker cases skipped), 3 unit tests |
 | `commandCodeHeaders.js` | `rust/commandcode-headers` | ported |
 | `mimoAccount.js` | `rust/mimo-account` | ported |
 | `zedAuth.js` | `rust/zed-auth` | ported |

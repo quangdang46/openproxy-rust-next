@@ -20,6 +20,8 @@ Covered files → crates:
 | `commandcode.js` | `rust/executors-commandcode` |
 | `cursor.js` | `rust/executors-cursor` |
 | `deepseek-web.js` (+ `deepseek-web-done-terminator.js` helpers) | `rust/executors-deepseek_web`, `rust/deepseek-web`, `rust/deepseek-stream-format` |
+| `devin-cli.js` (pure helpers via `oracle.mjs`) | `rust/executors-devin_cli` |
+| `kiro.js` (pure helpers via `oracle.mjs`) | `rust/executors-kiro` |
 | `gemini-web.js` | `rust/executors-gemini_web`, `rust/gemini-web`, `rust/gemini-web-capabilities`, `rust/gemini-web-mode-selection` |
 | `grok-cli.js` | `rust/executors-grok_cli` |
 | `grok-web-tools.js` | `rust/grok-web-tools` |
@@ -38,9 +40,9 @@ for possible future per-file extraction):
 (+`probeBedrockCredentials` IO), `chatgpt-web.js` (top-level executor —
 its `./chatgpt-web/` subdir is a separate unit), `codebuddy-cn.js`,
 `codebuddy-intl.js`, `codex.js`, `default.js` (DefaultExecutor),
-`devin-cli.js`, `gemini-cli.js`, `github.js`, `grok-web.js`, `iflow.js`,
+`gemini-cli.js`, `github.js`, `grok-web.js`, `iflow.js`,
 `kimchi.js` (`stripReasoningContent` pure helper, line 79),
-`kiro.js`, `mimo-free.js` (`MIMO_SYSTEM_MARKER` const + `__test__`,
+`mimo-free.js` (`MIMO_SYSTEM_MARKER` const + `__test__`,
 lines 24/162), `minimax-code.js` (`normalizeQuotaResponse`, line 15),
 `ollama-local.js`, `opencode-go.js`, `qoder.js`, `trae.js`,
 `veoaifree-web.js`, `vertex.js`, `xiaomi-mimo.js` (`__test__` helpers),
