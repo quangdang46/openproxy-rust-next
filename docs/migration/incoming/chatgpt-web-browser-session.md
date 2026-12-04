@@ -2,7 +2,7 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/executors/chatgpt-web/browserSession.js` (1 of 3 exports ported) | behavioral-spec (chatgpt-web area) | local | no (pending enable) | diff 12/12, gate pass | RUST_PASS |
+| `open-sse/executors/chatgpt-web/browserSession.js` (1 of 3 exports ported) | behavioral-spec (chatgpt-web area) | local | yes | diff 12/12, gate pass | RUST_PASS |
 
 Ported: `parseChatGptWebDirectConversation` — validates non-empty string SSE
 body, runs `parseChatGptWebEncodedItem` + the `chatgpt-web-delta` decoder

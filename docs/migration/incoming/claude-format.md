@@ -2,7 +2,7 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/translator/formats/claude.js` (`lastCacheableToolIndex`, `hasValidContent`, `fixToolUseOrdering`, `normalizeClaudePassthrough`, `ensureTrailingUserTurn`, `anchorClaudeCache`, `hoistToolResultImages`; `prepareClaudeRequest` js_only) | behavioral-spec/04-core-engine | local | no (pending enable) | diff 403/403, gate pass | RUST_PASS |
+| `open-sse/translator/formats/claude.js` (`lastCacheableToolIndex`, `hasValidContent`, `fixToolUseOrdering`, `normalizeClaudePassthrough`, `ensureTrailingUserTurn`, `anchorClaudeCache`, `hoistToolResultImages`; `prepareClaudeRequest` js_only) | behavioral-spec/04-core-engine | local | yes | diff 403/403, gate pass | RUST_PASS |
 
 Notes: Windows fixes required:
 1. **napi export collision (real bug, platform-dependent):** the

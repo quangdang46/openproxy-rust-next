@@ -35,6 +35,10 @@ import WindsurfExecutor from "./windsurf.js";
 import { DefaultExecutor } from "./default.js";
 import { MinimaxCodeExecutor } from "./minimax-code.js";
 import { DevinCliExecutor } from "./devin-cli.js";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const rustExecutorsIndex = require("../../../../rust/executors-index/index.cjs");
 
 const executors = {
   antigravity: new AntigravityExecutor(),
@@ -97,8 +101,9 @@ export function getExecutor(provider) {
   return defaultCache.get(provider);
 }
 
+// Rust port: rust/executors-index. The JS body is disabled; Rust errors propagate.
 export function hasSpecializedExecutor(provider) {
-  return !!executors[provider];
+  return rustExecutorsIndex.hasSpecializedExecutor(provider);
 }
 
 export { BaseExecutor } from "./base.js";

@@ -2,7 +2,7 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/executors/browserExecutableCheck.js` (`isMissingBrowserExecutable`, `isMissingDisplay` ported; `resolveSystemChromeExecutable`, `launchChromiumWithFallback` js_only) | behavioral-spec — executors area | local | no (pending enable) | diff 24/24 (18 threw, re-recorded), gate pass after `#![allow(non_snake_case)]` for camelCase crate name | RUST_PASS |
+| `open-sse/executors/browserExecutableCheck.js` (`isMissingBrowserExecutable`, `isMissingDisplay` ported; `resolveSystemChromeExecutable`, `launchChromiumWithFallback` js_only) | behavioral-spec — executors area | local | yes | diff 24/24 (18 threw, re-recorded), gate pass after `#![allow(non_snake_case)]` for camelCase crate name | RUST_PASS |
 
 Notes: Both ported exports are pure message classifiers over
 `unknown` input (regex/substring matching on error text). js_only:

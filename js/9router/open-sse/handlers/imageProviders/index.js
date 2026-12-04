@@ -1,4 +1,9 @@
 // Image provider adapter registry
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const rustImageProviders = require("../../../../../rust/image-providers/index.cjs");
+
 import createOpenAIAdapter from "./openai.js";
 import gemini from "./gemini.js";
 import codex from "./codex.js";
@@ -52,6 +57,7 @@ export function getImageAdapter(provider) {
   return ADAPTERS[provider] || null;
 }
 
+// Rust port: rust/image-providers. The JS body is disabled; Rust errors propagate.
 export function isImageProvider(provider) {
-  return provider in ADAPTERS;
+  return rustImageProviders.isImageProvider(provider);
 }

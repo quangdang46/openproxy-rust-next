@@ -2,7 +2,7 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `cli/src/cli/commands/xaiVideo.js` (1 of 6 exports ported) | behavioral-spec (cli area) | local | no (pending enable) | diff 12/12, gate pass | RUST_PASS |
+| `cli/src/cli/commands/xaiVideo.js` (1 of 6 exports ported) | behavioral-spec (cli area) | local | yes | diff 12/12, gate pass | RUST_PASS |
 
 Ported: `sanitizeText` — `String(text ?? "")` coercion + global
 `/Bearer\s+[A-Za-z0-9._~+/=-]{8,}/gi` → `"Bearer [redacted]"`, implemented on

@@ -1,7 +1,7 @@
 # executors-cursor — open-sse/executors/cursor.js (partial exports)
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/executors/cursor.js` (`isAgentCapableRequest`, `encodeKvClientMessage`, `tailOnlyCursorMessages`) | behavioral-spec/04-core-engine | local | no (pending enable) | diff 239/239, gate pass | RUST_PASS |
+| `open-sse/executors/cursor.js` (`isAgentCapableRequest`, `encodeKvClientMessage`, `tailOnlyCursorMessages`) | behavioral-spec/04-core-engine | local | yes | diff 239/239, gate pass | RUST_PASS |
 
 Notes: Re-recorded (stale hash from mass-bridge CRLF): 239 cases
 (encodeKvClientMessage 215, isAgentCapableRequest 12,

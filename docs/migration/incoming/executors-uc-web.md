@@ -2,7 +2,7 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/executors/uc-web.js` (`listUcImageModels`, `listUcVideoModels` ported; `UcWebExecutor` class js_only) | behavioral-spec — executors area | local | no (pending enable) | diff 2/2 (re-recorded, CRLF stale fingerprint), gate pass after `cargo fmt` | RUST_PASS |
+| `open-sse/executors/uc-web.js` (`listUcImageModels`, `listUcVideoModels` ported; `UcWebExecutor` class js_only) | behavioral-spec — executors area | local | yes | diff 2/2 (re-recorded, CRLF stale fingerprint), gate pass after `cargo fmt` | RUST_PASS |
 
 Notes: The two ported exports return static catalog tables — the Rust
 port reproduces JS object key order (`{ id, ...spec }` puts `id`

@@ -37,7 +37,13 @@ fn as_f64(v: &Value) -> Option<f64> {
 }
 
 fn byte_list(v: &Value) -> Option<Vec<u8>> {
-    v.as_array()?
+    // Byte inputs arrive as `{"$bytes"|"$buffer": [...]}` markers; callers also
+    // pass the bare array (kind() detection, slices). Unwrap the marker first.
+    let inner = marker(v, "$bytes")
+        .or_else(|| marker(v, "$buffer"))
+        .unwrap_or(v);
+    inner
+        .as_array()?
         .iter()
         .map(|n| n.as_u64().and_then(|u| u8::try_from(u).ok()))
         .collect()

@@ -5,7 +5,11 @@
 // fetches with the stored cookie jar.
 
 import { randomUUID } from "node:crypto";
+import { createRequire } from "node:module";
 import { SENTINEL_HEADERS, fetchSentinelHeaders } from "./sentinel.js";
+
+const require = createRequire(import.meta.url);
+const rustImageGenHttp = require("../../../../../rust/chatgpt-web-imagegen-http/index.cjs");
 
 const MAX_SSE_BYTES = 16 * 1024 * 1024;
 const MAX_CONVERSATION_BYTES = 32 * 1024 * 1024;
@@ -42,12 +46,9 @@ function fetchWithTimeout(url, options, timeoutMs, outerSignal) {
 }
 
 /** Strip `; chunk` noise and keep the cookie pairs a request actually needs. */
+// Rust port: rust/chatgpt-web-imagegen-http. The JS body is disabled; Rust errors propagate.
 export function cookieHeader(storageState) {
-  const cookies = Array.isArray(storageState?.cookies) ? storageState.cookies : [];
-  return cookies
-    .filter((cookie) => cookie?.name && typeof cookie.value === "string")
-    .map((cookie) => `${cookie.name}=${cookie.value}`)
-    .join("; ");
+  return rustImageGenHttp.cookieHeader(storageState);
 }
 
 /** Read an SSE body up to a byte cap, stopping at the deadline. */

@@ -21,6 +21,10 @@ import { ROLE, OPENAI_BLOCK } from "../translator/schema/index.js";
 import { proxyAwareFetch } from "../utils/proxyFetch.js";
 import zlib from "zlib";
 import crypto from "crypto";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const rustCursor = require("../../../../rust/executors-cursor/index.cjs");
 
 // Detect cloud environment
 const isCloudEnv = () => {
@@ -74,19 +78,9 @@ function textFromContent(content) {
     .join("\n");
 }
 
-function isTextPart(part) {
-  return !part || part.type === OPENAI_BLOCK.TEXT || typeof part === "string";
-}
-
+// Rust port: rust/executors-cursor. The JS body is disabled; Rust errors propagate.
 export function isAgentCapableRequest(body) {
-  // ChatService rejects auto/composer and most thinking variants. AgentService
-  // can answer text turns (including declared tool schemas) and tool-call
-  // history. Image parts still need the legacy protobuf path.
-  if (!Array.isArray(body?.messages) || body.messages.length === 0) return false;
-  return body.messages.every((message) => {
-    if (Array.isArray(message?.content)) return message.content.every(isTextPart);
-    return message?.content == null || typeof message.content === "string";
-  });
+  return rustCursor.isAgentCapableRequest(body);
 }
 
 function encodeHistoryMessage(message) {
@@ -239,12 +233,9 @@ function rejectExecRequest(execRequest) {
   return wrapExecClientMessage(id, execId, resultField, rejected);
 }
 
+// Rust port: rust/executors-cursor. The JS body is disabled; Rust errors propagate.
 export function encodeKvClientMessage(kvId, resultField, resultPayload, metadata) {
-  const parts = [];
-  if (kvId) parts.push(encodeField(1, PROTOBUF_VARINT, kvId));
-  parts.push(encodeField(resultField, PROTOBUF_LEN, resultPayload || new Uint8Array()));
-  if (metadata && metadata.length) parts.push(encodeField(4, PROTOBUF_LEN, metadata));
-  return wrapConnectRPCFrame(agentMessage(3, concatBuffers(...parts)));
+  return rustCursor.encodeKvClientMessage(kvId, resultField, resultPayload, metadata);
 }
 
 // The AgentService h2 path bypasses proxyAwareFetch (Node http2 duplex, no
@@ -396,26 +387,9 @@ const CURSOR_EMPTY_TURN_RETRY_DELAY_MS = (() => {
 })();
 
 /** Minimal tail for wedged long sessions — drops bulk history and tool XML. */
+// Rust port: rust/executors-cursor. The JS body is disabled; Rust errors propagate.
 export function tailOnlyCursorMessages(messages) {
-  if (!Array.isArray(messages) || messages.length === 0) return messages || [];
-  const systemMessages = messages.filter(
-    (message) => message?.role === ROLE.SYSTEM && !String(message?.content || "").includes("[9router]"),
-  );
-  const chatMessages = messages.filter((message) => message?.role !== ROLE.SYSTEM);
-  let anchor = chatMessages.length - 1;
-  for (let i = chatMessages.length - 1; i >= 0; i--) {
-    if (chatMessages[i]?.role === ROLE.USER || chatMessages[i]?.role === ROLE.TOOL) {
-      anchor = i;
-      break;
-    }
-  }
-  const tailStart = anchor > 0 && chatMessages[anchor - 1]?.role === ROLE.ASSISTANT ? anchor - 1 : anchor;
-  const tail = chatMessages.slice(Math.max(0, tailStart));
-  const note = {
-    role: ROLE.SYSTEM,
-    content: `[9router] Long session: ${messages.length} messages trimmed to the latest turn. Answer the current request; re-read files if needed.`,
-  };
-  return [...systemMessages, note, ...tail];
+  return rustCursor.tailOnlyCursorMessages(messages);
 }
 
 /**

@@ -2,7 +2,7 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/handlers/imageProviders/` (`sizeToAspectRatio`, `isImageProvider` ported; `sleep`, `urlToBase64`, `nowSec`, `getImageAdapter` + 20 adapter objects js_only) | behavioral-spec — handlers area | local | no (pending enable) | diff 51/51 (24 generated + 27 curated); gate hung >25 min in post-record phase (same import-graph hang as `record`) — fmt/clippy/test/build/diff verified manually | RUST_PASS |
+| `open-sse/handlers/imageProviders/` (`sizeToAspectRatio`, `isImageProvider` ported; `sleep`, `urlToBase64`, `nowSec`, `getImageAdapter` + 20 adapter objects js_only) | behavioral-spec — handlers area | local | yes | diff 51/51 (24 generated + 27 curated); gate hung >25 min in post-record phase (same import-graph hang as `record`) — fmt/clippy/test/build/diff verified manually | RUST_PASS |
 
 Notes: The 20 provider adapter modules (`openai.js`, `gemini.js`,
 `codex.js`, the `*-web.js` scrapers, …) are default-exported objects

@@ -2,7 +2,7 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/executors/chatgpt-web/firstParty.js` (5 of 9 exports ported) | behavioral-spec (chatgpt-web area) | local | no (pending enable) | diff 212/212, gate pass | RUST_PASS |
+| `open-sse/executors/chatgpt-web/firstParty.js` (5 of 9 exports ported) | behavioral-spec (chatgpt-web area) | local | yes | diff 212/212, gate pass | RUST_PASS |
 
 Ported: `parseChatGptWebFirstPartyModuleContract` (4 semantic-marker regexes
 + `exportedName` scan; `\w` expanded to ASCII `[A-Za-z0-9_$]`),

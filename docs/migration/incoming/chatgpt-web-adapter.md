@@ -2,7 +2,7 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/executors/chatgpt-web/adapter.js` (5 of 9 exports ported) | behavioral-spec (chatgpt-web area) | local | no (pending enable) | diff 137/137, gate pass | RUST_PASS |
+| `open-sse/executors/chatgpt-web/adapter.js` (5 of 9 exports ported) | behavioral-spec (chatgpt-web area) | local | yes | diff 137/137, gate pass | RUST_PASS |
 
 Ported: `normalizeChatGptWebStorageState` (cookie/origin validation,
 `__Host-` domain/path/secure fixups on a structuredClone),

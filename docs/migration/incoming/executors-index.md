@@ -2,7 +2,7 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/executors/index.js` (`hasSpecializedExecutor` ported; `getExecutor` js_only) | behavioral-spec — executors area | local | no (pending enable) | diff 35/35 (12 generated + 23 curated); gate hung >25 min in post-record phase (same import-graph hang as `record`) — fmt/clippy/test/build/diff verified manually | RUST_PASS |
+| `open-sse/executors/index.js` (`hasSpecializedExecutor` ported; `getExecutor` js_only) | behavioral-spec — executors area | local | yes | diff 35/35 (12 generated + 23 curated); gate hung >25 min in post-record phase (same import-graph hang as `record`) — fmt/clippy/test/build/diff verified manually | RUST_PASS |
 
 Notes: `hasSpecializedExecutor(provider)` is `!!executors[provider]` —
 a property read that also sees `Object.prototype` members, so

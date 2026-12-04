@@ -1,7 +1,7 @@
 # executors-windsurf — open-sse/executors/windsurf.js (partial exports)
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/executors/windsurf.js` (`resolveWsModelId`, `grpcWebFrame`, `decodeCompletionChunk`) | behavioral-spec/04-core-engine | local | no (pending enable) | diff 36/36, gate pass | RUST_PASS |
+| `open-sse/executors/windsurf.js` (`resolveWsModelId`, `grpcWebFrame`, `decodeCompletionChunk`) | behavioral-spec/04-core-engine | local | yes | diff 36/36, gate pass | RUST_PASS |
 
 Notes: 36 cases, all match first-pass after port.rs (~770 lines with the
 shared JS-semantics helper block: marker/Kind classifier, ToNumber/

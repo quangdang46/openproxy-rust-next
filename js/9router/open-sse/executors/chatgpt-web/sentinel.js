@@ -12,6 +12,11 @@
 // guessed, so a format change surfaces as a prepare/requirements error rather
 // than a silent mis-hash.
 
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const rustSentinel = require("../../../../../rust/chatgpt-web-sentinel/index.cjs");
+
 const PREPARE_PREFIX = "gAAAAAC";
 const PROOF_PREFIX = "gAAAAAB";
 const PROOF_SUFFIX = "~S";
@@ -25,18 +30,9 @@ export const SENTINEL_HEADERS = {
 };
 
 /** Sentinel's 32-bit hash: FNV-1a with three avalanche rounds, 8 hex chars. */
+// Rust port: rust/chatgpt-web-sentinel. The JS body is disabled; Rust errors propagate.
 export function sentinelHash(input) {
-  let h = 0x811c9dc5;
-  for (let i = 0; i < input.length; i++) {
-    h ^= input.charCodeAt(i);
-    h = Math.imul(h, 0x1000193) >>> 0;
-  }
-  h ^= h >>> 16;
-  h = Math.imul(h, 0x85ebca6b) >>> 0;
-  h ^= h >>> 13;
-  h = Math.imul(h, 0xc2b2ae35) >>> 0;
-  h ^= h >>> 16;
-  return (h >>> 0).toString(16).padStart(8, "0");
+  return rustSentinel.sentinelHash(input);
 }
 
 const encodeFingerprint = (slots) => Buffer.from(JSON.stringify(slots), "utf8").toString("base64");

@@ -2,6 +2,10 @@ import { BaseExecutor } from "./base.js";
 import { PROVIDERS } from "../config/providers.js";
 import { SSE_DONE, SSE_HEADERS_NO_BUFFER } from "../utils/sseConstants.js";
 import { sseChunk } from "../utils/sse.js";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const rustPerplexityWeb = require("../../../../rust/executors-perplexity_web/index.cjs");
 
 const PPLX_SSE_ENDPOINT = PROVIDERS["perplexity-web"].baseUrl;
 const PPLX_API_VERSION = "2.18";
@@ -37,14 +41,9 @@ const SESSION_MAX_ENTRIES = 200;
 const sessionCache = new Map();
 
 // FNV-1a hash for session key lookup
+// Rust port: rust/executors-perplexity_web. The JS body is disabled; Rust errors propagate.
 function sessionKey(history) {
-  const parts = history.map((h) => `${h.role}:${h.content}`).join("\n");
-  let hash = 0x811c9dc5;
-  for (let i = 0; i < parts.length; i++) {
-    hash ^= parts.charCodeAt(i);
-    hash = (hash * 0x01000193) >>> 0;
-  }
-  return hash.toString(16).padStart(8, "0");
+  return rustPerplexityWeb.sessionKey(history);
 }
 
 function sessionLookup(history) {
@@ -135,26 +134,9 @@ async function* readPplxSseEvents(body, signal) {
   }
 }
 
+// Rust port: rust/executors-perplexity_web. The JS body is disabled; Rust errors propagate.
 function parseOpenAIMessages(messages) {
-  let systemMsg = "";
-  const history = [];
-  for (const msg of messages) {
-    let role = String(msg.role || "user");
-    if (role === "developer") role = "system";
-    let content = "";
-    if (typeof msg.content === "string") content = msg.content;
-    else if (Array.isArray(msg.content)) {
-      content = msg.content.filter((c) => c.type === "text").map((c) => String(c.text || "")).join(" ");
-    }
-    if (!content.trim()) continue;
-    if (role === "system") systemMsg += content + "\n";
-    else if (role === "user" || role === "assistant") history.push({ role, content });
-  }
-  let currentMsg = "";
-  if (history.length > 0 && history[history.length - 1].role === "user") {
-    currentMsg = history.pop().content;
-  }
-  return { systemMsg, history, currentMsg };
+  return rustPerplexityWeb.parseOpenAIMessages(messages);
 }
 
 function buildPplxRequestBody(query, mode, modelPref, followUpUuid) {
@@ -181,31 +163,14 @@ function buildPplxRequestBody(query, mode, modelPref, followUpUuid) {
   };
 }
 
+// Rust port: rust/executors-perplexity_web. The JS body is disabled; Rust errors propagate.
 function formatToolsHint(tools) {
-  if (!Array.isArray(tools) || tools.length === 0) return "";
-  const lines = tools.map((t) => {
-    const fn = t?.function || t || {};
-    const name = fn.name || "unnamed";
-    const desc = (fn.description || "").split("\n")[0].slice(0, 200);
-    return `- ${name}: ${desc}`;
-  });
-  return `Available tools (reference only, cannot invoke):\n${lines.join("\n")}`;
+  return rustPerplexityWeb.formatToolsHint(tools);
 }
 
+// Rust port: rust/executors-perplexity_web. The JS body is disabled; Rust errors propagate.
 function buildQuery(parsed, followUpUuid, tools) {
-  if (followUpUuid) return parsed.currentMsg;
-  const obj = {};
-  const instr = [];
-  if (parsed.systemMsg.trim()) instr.push(parsed.systemMsg.trim());
-  const toolsHint = formatToolsHint(tools);
-  if (toolsHint) instr.push(toolsHint);
-  instr.push("You have built-in web search. Answer questions directly using search results.");
-  obj.instructions = instr;
-  if (parsed.history.length > 0) obj.history = parsed.history;
-  if (parsed.currentMsg) obj.query = parsed.currentMsg;
-  else if (parsed.history.length === 0) obj.query = "";
-  const json = JSON.stringify(obj);
-  return json.length > 96000 ? json.slice(-96000) : json;
+  return rustPerplexityWeb.buildQuery(parsed, followUpUuid, tools);
 }
 
 async function* extractContent(eventStream, signal) {

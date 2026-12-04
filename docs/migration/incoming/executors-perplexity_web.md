@@ -1,7 +1,7 @@
 # executors-perplexity_web — open-sse/executors/perplexity-web.js (partial exports)
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/executors/perplexity-web.js` (`parseOpenAIMessages`, `buildQuery`, `formatToolsHint`, `sessionKey`) | behavioral-spec/04-core-engine | local | no (pending enable) | diff 248/248, gate pass | RUST_PASS |
+| `open-sse/executors/perplexity-web.js` (`parseOpenAIMessages`, `buildQuery`, `formatToolsHint`, `sessionKey`) | behavioral-spec/04-core-engine | local | yes | diff 248/248, gate pass | RUST_PASS |
 
 Notes: Re-recorded (stale hash): 248 cases — buildQuery 212,
 parseOpenAIMessages/formatToolsHint/sessionKey 12 each. Ported all four

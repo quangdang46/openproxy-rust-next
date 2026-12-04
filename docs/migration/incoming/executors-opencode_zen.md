@@ -1,7 +1,7 @@
 # executors-opencode_zen — open-sse/executors/opencode-zen.js (partial exports)
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/executors/opencode-zen.js` (`translateSessionId`) | behavioral-spec/04-core-engine | local | no (pending enable) | diff 220/220, gate pass | RUST_PASS |
+| `open-sse/executors/opencode-zen.js` (`translateSessionId`) | behavioral-spec/04-core-engine | local | yes | diff 220/220, gate pass | RUST_PASS |
 
 Notes: Re-recorded (stale hash from mass-bridge CRLF): 220 cases, all
 match. `translateSessionId` ported: `ses_` regex passthrough else

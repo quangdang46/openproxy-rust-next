@@ -1,7 +1,7 @@
 # executors-grok_cli — open-sse/executors/grok-cli.js (partial exports)
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/executors/grok-cli.js` (`countGrokCliUserTurns`, `normalizeGrokCliEffort`, `normalizeGrokCliInput`) | behavioral-spec/04-core-engine | local | no (pending enable) | diff 56/56, gate pass | RUST_PASS |
+| `open-sse/executors/grok-cli.js` (`countGrokCliUserTurns`, `normalizeGrokCliEffort`, `normalizeGrokCliInput`) | behavioral-spec/04-core-engine | local | yes | diff 56/56, gate pass | RUST_PASS |
 
 Notes: 56 curated cases via custom `record-hooks.mjs` +
 `record-register.mjs` + `curated-inputs.jsonl` in the crate dir (grok-cli
