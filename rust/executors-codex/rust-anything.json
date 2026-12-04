@@ -1,14 +1,14 @@
 {
   "schema": "rust-anything/bridge@1",
   "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next",
-  "unit": "rust/executors-codex-oracle-tmp/oracle.mjs",
+  "unit": "rust/executors-codex/oracle.mjs",
   "language": "ts",
   "kind": "napi",
   "crate_name": "executors-codex",
   "exports": [
     {
       "name": "isCodexResponsesLiteModel",
-      "file": "rust/executors-codex-oracle-tmp/oracle.mjs",
+      "file": "rust/executors-codex/oracle.mjs",
       "line": 132,
       "params": [
         {
@@ -26,7 +26,7 @@
     },
     {
       "name": "convertSystemToDeveloperRole",
-      "file": "rust/executors-codex-oracle-tmp/oracle.mjs",
+      "file": "rust/executors-codex/oracle.mjs",
       "line": 140,
       "params": [
         {
@@ -44,7 +44,7 @@
     },
     {
       "name": "stripStoredItemReferences",
-      "file": "rust/executors-codex-oracle-tmp/oracle.mjs",
+      "file": "rust/executors-codex/oracle.mjs",
       "line": 146,
       "params": [
         {
@@ -68,7 +68,7 @@
     },
     {
       "name": "normalizeCodexTools",
-      "file": "rust/executors-codex-oracle-tmp/oracle.mjs",
+      "file": "rust/executors-codex/oracle.mjs",
       "line": 152,
       "params": [
         {
@@ -86,7 +86,7 @@
     },
     {
       "name": "findNestedMessage",
-      "file": "rust/executors-codex-oracle-tmp/oracle.mjs",
+      "file": "rust/executors-codex/oracle.mjs",
       "line": 170,
       "params": [
         {
@@ -110,7 +110,7 @@
     },
     {
       "name": "extractSseErrorMessage",
-      "file": "rust/executors-codex-oracle-tmp/oracle.mjs",
+      "file": "rust/executors-codex/oracle.mjs",
       "line": 193,
       "params": [
         {
