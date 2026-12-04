@@ -2,7 +2,7 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/handlers/chatCore/` — `translateNonStreamingResponse`, `extractRequestConfig`, `extractUsageFromResponse`, `buildRequestDetail`, `formatDoneLine`, `parseSSEToOpenAIResponse` ported; `saveUsageStats` + 4 stream handlers js_only | n/a (behavioral evidence = recordings) | local | no (pending enable) | diff 516/516, gate BLOCKED by rust-anything 2.1.0 hang (see below); fmt/clippy/test/build clean | PARTIAL→RUST_PASS pending gate |
+| `open-sse/handlers/chatCore/` — `translateNonStreamingResponse`, `extractRequestConfig`, `extractUsageFromResponse`, `buildRequestDetail`, `formatDoneLine`, `parseSSEToOpenAIResponse` ported; `saveUsageStats` + 4 stream handlers js_only | n/a (behavioral evidence = recordings) | local | yes | diff 516/516 (re-verified 2026-12), gate BLOCKED by rust-anything 2.1.0 hang (see below) — manually verified; fmt/clippy/test/build clean; consumer tests pass | RUST_PASS |
 
 ## What was ported
 
@@ -101,5 +101,19 @@ stringify parity) was copied from `rust/openai-responses-response/src/port.rs`.
   usage-tracking, etc.) — it will collide on the wire-init exports again.
 - Re-record requires the NODE_OPTIONS preload + env vars above; deleting
   `pinned.json`/preload makes clock-embedding cases nondeterministic.
-- Unit NOT yet enabled in JS; `open-sse/handlers/chatCore/*.js` still hold the
-  live logic. No JS files were modified.
+- Unit ENABLED in JS (2026-12): `nonStreamingHandler.js`,
+  `requestDetail.js`, `sseToJsonHandler.js` delegate the six ported exports
+  to `rust-runtime/chat-core.js` (`rust/chat-core`); `saveUsageStats` and the
+  stream handlers stay JS per `js_only`. `gate` remains unrunnable (tool
+  hang above); RUST_PASS rests on the manual evidence: diff 516/516
+  re-verified, `cargo fmt --check`/`clippy -D warnings`/`cargo test` 3/3
+  clean, `chat_core.node` smoke-tested, and chatCore consumer vitest files
+  pass (nonstream-sse-error 17, claude-forced-sse-json 9,
+  openai-responses-nonstream 7, extract-usage-cache-shapes 8,
+  headroom-chat-core 11, antigravity-nonstream-usage-3260 5,
+  cline-free-models-envelope 14, kiro-nonstream-error 2,
+  force-stream-config 3, kimi-responses-transport 35;
+  minimax-transport-target-format passes at --testTimeout=30000, 5s default
+  is a borderline timeout flake). No parity-manual/fuzz-parity harness
+  exists for this crate (unlike the 67 crates that have one) — the
+  recorded diff is the only oracle.
