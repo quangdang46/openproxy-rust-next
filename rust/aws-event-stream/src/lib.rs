@@ -93,9 +93,7 @@ pub enum EncodeError {
 impl std::fmt::Display for EncodeError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Self::NullHeaders => {
-                f.write_str("Cannot convert undefined or null to object")
-            }
+            Self::NullHeaders => f.write_str("Cannot convert undefined or null to object"),
         }
     }
 }
@@ -256,12 +254,7 @@ pub fn encode_event_frame(
         Value::String(s) => s
             .encode_utf16()
             .enumerate()
-            .map(|(i, u)| {
-                (
-                    i.to_string(),
-                    Value::String(String::from_utf16_lossy(&[u])),
-                )
-            })
+            .map(|(i, u)| (i.to_string(), Value::String(String::from_utf16_lossy(&[u]))))
             .collect(),
         Value::Array(items) => items
             .iter()

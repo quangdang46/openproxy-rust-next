@@ -7,6 +7,14 @@
 Notes: Coverage-map fragment. 30 of 34 files have crates; the 4
 uncovered files have no portable function surface.
 
+Update (aws-event-stream): `parseEventFrame` is now ported too — the
+`instanceof Uint8Array` guard is expressible on the wire (`{"$bytes":…}`
+/`{"$buffer":…}` markers) and the payload `JSON.parse` is reproduced
+V8-faithfully in `rust/aws-event-stream/src/port.rs` (error message
+templates + UTF-16 positions, JS doubles with `{"$num":…}` for
+±Infinity, `{"$utf16":…}` lone-surrogate strings, JS own-property key
+order). diff 285/285. Shim still carries the JS body pending delegation.
+
 Covered files → crates:
 
 | File | Crate |

@@ -776,7 +776,6 @@ impl JMsg {
     }
 }
 
-
 impl<'a> V8Json<'a> {
     fn cur(&self) -> Option<u16> {
         self.u.get(self.i).copied()
@@ -805,7 +804,7 @@ impl<'a> V8Json<'a> {
             None => JsonTok::Eos,
             Some(c) if c > 0xFF => JsonTok::Illegal,
             Some(c) => json_token(c),
-            }
+        }
     }
 
     /// line/column per CalculateFileLocation: \r\n counts as one break.
@@ -840,7 +839,10 @@ impl<'a> V8Json<'a> {
 
     /// `IsSpecialString`: source is exactly one of the four magic strings.
     fn is_special_string(&self) -> bool {
-        matches!(self.src, "[object Object]" | "undefined" | "Infinity" | "NaN")
+        matches!(
+            self.src,
+            "[object Object]" | "undefined" | "Infinity" | "NaN"
+        )
     }
 
     /// char for the `Unexpected token '…'` argument: `*cursor_` as a
@@ -1282,8 +1284,7 @@ fn js_object_value(entries: Vec<(String, Value)>) -> Value {
             (None, None) => std::cmp::Ordering::Equal,
         }
     });
-    let mut slots: Vec<Option<(String, Value)>> =
-        entries.into_iter().map(Some).collect();
+    let mut slots: Vec<Option<(String, Value)>> = entries.into_iter().map(Some).collect();
     let mut map = serde_json::Map::new();
     for i in order {
         let (k, v) = slots[i].take().expect("each entry ordered once");
