@@ -493,6 +493,42 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   `__Secure-1PSID=` non-blank requirement preserved. **55/275 recorded
   cases replayed, 0 mismatches** (220 non-string `raw` cases are the
   JS `raw.trim` TypeErrors — unrepresentable in `&str`), 10 unit tests.
+- `chatgpt-web-delta` — **real**. The JS `ChatGptWebDeltaV1Decoder`
+  class becomes an explicit-state struct
+  (`{document,lastPath,lastOperation,streamDone}`) with
+  `decoder_init`/`decoder_snapshot`/`decoder_ingest` and
+  `parse_chat_gpt_web_encoded_item` for the SSE line parser; the JS
+  wrapper `deltaV1.js` threads `{state}` across the wire. JSON-Pointer
+  `p`/`o` ops inherit lastPath/lastOperation only when the key is
+  absent (JSON `null` does not inherit); unsafe keys (`__proto__` …)
+  rejected; partial mutation on throw preserved via the `{state,error}`
+  result channel. **1/12 recorded cases replayed, 0 mismatches** (the
+  corpus is 11 recorded JS TypeError throws — the typed API is
+  infallible), 14 unit tests.
+- `cursor-protobuf` — **real** (codec half). `encode_varint(u64)`,
+  `encode_field(u32, WireType, &FieldValue)`, `decode_varint`,
+  `decode_field -> DecodedField`, `decode_message -> MessageFields`,
+  `extract_text_from_response -> ExtractedResponse`, and the
+  `encode_instruction`/`encode_model`/`encode_cursor_setting`/
+  `encode_message_id` builders — all byte-exact including the
+  FIXED32-empty quirk, JS int32 varint wraparound, LEN-vs-FIXED wire
+  result shapes (`$bytes` vs plain array), and group/unknown-wire
+  handling. u64 LEB128 diverges from JS f64/int32 truncation only at
+  ≥ 2³² (identical below); offsets are `usize`. The 11 arbitrary-JSON
+  tool/MCP builders and the 7 uuid/zlib/env request builders stay
+  scaffold/JS. **203/1881 recorded cases replayed, 0 mismatches**
+  (js_only builders + non-representable fuzz args skipped), 9 unit
+  tests.
+- `grok-web-tools` — **real** (pure-string half). `has_open_tool_call_
+  markup(&str) -> bool` and `strip_client_tool_manifest(&str) ->
+  String` — the `<tool_call` streaming regex and the `CLIENT_TOOLS: `
+  block excision with the exact JS `trim` whitespace set (U+FEFF in,
+  U+0085 NEL out). The five registry/tool-call builders stay
+  scaffold/JS (arbitrary JSON registry shapes + the nondeterministic
+  `crypto.randomUUID()`/`$randcall` fallback). **30/1812 recorded
+  cases replayed, 0 mismatches** (non-string `ToString` coercion args
+  + error recordings + js_only exports skipped), 4 unit tests.
+  `.node` rebuilt under `napi-compat` and verified via `index.cjs`.
 
 ## 7. Risks / open questions
 
