@@ -112,3 +112,67 @@ distinguish pre-existing failures from regressions they introduce.
   unrelated module PR.
 - Any failure **not listed here** is a NEW regression — investigate before
   proceeding.
+
+---
+
+# Post-enable run — 2026-12-04 (after ~50 crates wired into `rust-runtime/` shims)
+
+Same command: `cd tests && npx vitest run` (vitest v4.1.12), Windows.
+Duration **455.75 s** (vs 276 s pre-enable — ~65% slower; consistent with
+~150 N-API `.node` loads across workers and a likely contributor to the new
+timeout flakes below).
+
+## Totals
+
+| Metric | Pre-enable | Post-enable |
+|---|---|---|
+| Test Files | 32 failed / 407 passed / 17 skipped (456) | **32 failed** / 407 passed / 17 skipped (456) |
+| Tests | 57 failed / 4554 passed / 14 expected-fail / 101 skipped / 1 todo | **59 failed** / 4540 passed / 14 expected-fail / 113 skipped / 1 todo |
+| Snapshots | 14 written, 7 failed | 7 failed (no new writes) |
+| Failed Suites (file-level) | 9 | 9 (same set: 6× EPERM temp-cleanup, `db-benchmark`, `embeddings.cloud`, `nvidia-params`) |
+
+Net **+2 failed tests** vs baseline; per-file deltas below.
+
+## NEW failures vs baseline — triaged
+
+| File / test | Count Δ | Cause | Status |
+|---|---|---|---|
+| `translator/agent-client-fixes.test.js` › "hoists a tool_result image…" | +1 | **Real port parity gap.** `rust/claude-format` `hoistToolResultImages` round-trips through JSON, so it always returns a fresh object; the JS original returned `body` (same identity) when nothing was hoisted (`claude.js` pre-port `touched ? {...body} : body`). | **FIXED** — added `hasHoistableToolResultImage` guard in `open-sse/translator/formats/claude.js:171-188` that returns `body` when no user-turn `tool_result` contains an `image` block (scan mirrors port criteria exactly). Verified: file now 14/14 pass. |
+| `unit/claude-header-forwarding.test.js` › "uses static provider defaults when no model is given" | +1 | `beforeEach` hook timeout (10 s) on `await import("open-sse/executors/default.js")` under full-suite load. Passes in isolation (only the 2 known-fails proxyAwareFetch tests fail there). | Load flake — catalogue; likely native-load slowdown. |
+| `unit/cli-launcher-process.test.js` › `processMatchesExe` "recognises the current process…" | +1 | `tasklist` `execFileSync` has `EXE_LOOKUP_TIMEOUT_MS = 2000`; times out under parallel vitest workers. Passes solo (27/27, ~493 ms/test). Only `getPidFilePath` in this file uses Rust; `processMatchesExe` is pure JS. | Environmental flake — catalogue. |
+| `unit/codex-refresh-token.test.js` | 4 → 5 | All failures are the **pre-existing fetch-mock bypass**: `proxyFetch.js` patches `globalThis.fetch` at module eval and routes through undici `rawFetch`, so `mockFetchWithJson` never intercepts → real network → `null`/timeout. Isolated re-run: 4 fails (same as baseline); the 5th is timing-dependent. `refreshCodexToken` itself is still JS; the Rust port only covers `classifyOAuthRefreshError`/`refreshZedToken` (pure fns). | Pre-existing/environmental — not shim-caused. |
+| `unit/xai-oauth-service.test.js` | 3 → 5 | Same fetch-mock bypass → 5 s timeouts. Isolated re-run showed exactly 3 fails (matching baseline); the extra 2 in the full run are load-related. | Pre-existing/environmental — not shim-caused. |
+
+## Baseline §C items that now PASS (were NEW at baseline, flaky)
+
+- `unit/antigravity-ide-version.test.js` — 3 fails → **0** (passes).
+- `unit/db-null-byte-params.test.js` — 1 fail → **0** (passes).
+- `unit/kiro-external-idp.test.js` — the baseline-§C extra ("rejects external_idp
+  refresh endpoints outside Microsoft login") did not fail in the full run; it
+  re-failed in an isolated re-run with `fetch failed ECONNRESET` via
+  `proxyFetch.js:401` (same mock-bypass mechanism). Still flaky.
+
+## Concurrent-modification caveat
+
+During this session `js/9router/rust-runtime/` was **regenerated mid-run** by an
+external process (~10:17–10:18): `scripts/sync-rust-shims.mjs` was updated to
+also match `rust-runtime/<crate>.js` import specifiers (previously only
+`rust/<crate>/index.cjs` requires), `load.js` gained a `__dirname`-relative rust
+root, and all ~150 shims were rewritten. Two of my single-file verification runs
+hit a transient "9router: rust module not found" window during the wipe —
+**not** a suite failure (the full run predates it and showed no such errors).
+Post-enable numbers above reflect the tree at 09:55–10:03; the
+`agent-client-fixes` fix was verified after regeneration (14/14 pass at 10:20).
+
+## Guidance
+
+- The only **deterministic, shim-caused** regression found was the
+  `hoistToolResultImages` identity gap — fixed. Everything else new is a
+  timeout/load flake or the documented fetch-mock bypass.
+- If timeout flakes persist, suspect native-module load cost: suite duration
+  grew ~180 s. Consider raising `hookTimeout`/`testTimeout` for import-heavy
+  tests or lazy-loading `.node` artifacts.
+- `rust-runtime/load.js` root resolution is `cwd`-dependent (candidates 2–3);
+  candidate 4 (`__dirname`-relative) now covers vitest/plain-node, but workers
+  spawned with an unexpected cwd could still miss — keep an eye on
+  "rust module not found" suite failures.

@@ -12,7 +12,7 @@ import { DEFAULT_MAX_TOKENS } from "../../config/runtimeConfig.js";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const rustClaudeFormat = require("../../../../../rust/claude-format/index.cjs");
+import rustClaudeFormat from "../../../rust-runtime/claude-format.js"
 
 const CACHE_CONTROL_5M = { type: "ephemeral" };
 
@@ -163,7 +163,27 @@ export function anchorClaudeCache(body) {
 // - Fix tool_use/tool_result ordering
 // - Apply cloaking (billing header + fake user ID) for OAuth tokens
 // Rust port: rust/claude-format. The JS body is disabled; Rust errors propagate.
+// The Rust call round-trips through JSON, so it cannot return the same object
+// reference. The JS contract returns `body` untouched (same identity) when no
+// tool_result image exists — detect that case here and skip the call. The scan
+// mirrors the port's hoist criteria exactly (user msg → tool_result block →
+// image block); when an image IS present the port's output replaces `body`.
+function hasHoistableToolResultImage(body) {
+  const messages = body?.messages;
+  if (!Array.isArray(messages)) return false;
+  return messages.some((msg) =>
+    msg?.role === ROLE.USER &&
+    Array.isArray(msg.content) &&
+    msg.content.some((block) =>
+      block?.type === CLAUDE_BLOCK.TOOL_RESULT &&
+      Array.isArray(block.content) &&
+      block.content.some((c) => c?.type === CLAUDE_BLOCK.IMAGE)
+    )
+  );
+}
+
 export function hoistToolResultImages(body) {
+  if (!hasHoistableToolResultImage(body)) return body;
   return rustClaudeFormat.hoistToolResultImages(body);
 }
 
