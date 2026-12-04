@@ -1,5 +1,11 @@
 # Port map: 9router
 
+> **Stale (noted 2026-12-04):** this snapshot predates the latest crate wave.
+> `rust/` now holds 308 crates with `rust-anything.json`, and the regenerated
+> machine map at `rust/PORT_MAP.md` (2026-12-03) reports **4 of 308 units**
+> with a Rust port and passing diff. Treat `rust/PORT_MAP.md` as current;
+> this file is kept for history until it is regenerated or superseded.
+
 1 of 302 units have a Rust port; no original changed since it was recorded.
 
 ## Ports

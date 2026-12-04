@@ -320,3 +320,135 @@ completeness; they require no port work, only module-status bookkeeping.
 | `src/lib/tunnel/cloudflare/` | `tunnel-cloudflare` | 573 | 19 | 63 |
 | `src/lib/tunnel/tailscale/` | `tailscale` | 920 | 23 | 49 |
 | `src/mitm/cert/` | `mitm-cert` | 414 | 0 | 77 |
+
+
+---
+
+## Post-assessment update (2026-12-04)
+
+This document was generated before the latest wave of per-unit assessments
+landed in `docs/migration/incoming/` and is now **stale**. There is no
+`rust-anything` CLI command that regenerates it (`rust-anything map --write`
+emits `rust/PORT_MAP.md`, a different artifact), so this note records the
+delta manually.
+
+Cross-checking the 149 gap units above against the `# <slug> — <unit path>`
+headers of the current `docs/migration/incoming/*.md` fragments shows that
+**102 of the 149 listed gaps now have an assessment fragment** (they should
+move to "Assessed `js_only` units (DONE - not gaps)" or the implemented-crate
+tables on regeneration). Notably `src/lib/tunnel/shared/` - flagged above as
+the one gap whose crate existed but lacked a fragment - is now covered.
+
+Gap units that now have an incoming fragment:
+
+- `cli/cli.js`
+- `cli/scripts/`
+- `cli/src/cli/commands/`
+- `cli/src/cli/tray/`
+- `custom-server.js`
+- `gitbook/app/`
+- `gitbook/app/[lang]/`
+- `gitbook/app/[lang]/[...slug]/`
+- `gitbook/components/`
+- `gitbook/utils/`
+- `open-sse/`
+- `open-sse/executors/`
+- `open-sse/executors/chatgpt-web/`
+- `open-sse/handlers/`
+- `open-sse/handlers/fetch/`
+- `open-sse/services/`
+- `open-sse/shared/`
+- `open-sse/shared/qoder/`
+- `open-sse/transformer/`
+- `open-sse/translator/`
+- `open-sse/translator/formats/`
+- `open-sse/translator/request/`
+- `open-sse/translator/response/`
+- `open-sse/translator/schema/`
+- `open-sse/utils/`
+- `public/`
+- `scripts/`
+- `src/app/api/auth/login/`
+- `src/app/api/auth/saml/acs/`
+- `src/app/api/cli-tools/codex-profiles/`
+- `src/app/api/cli-tools/cowork-settings/`
+- `src/app/api/cli-tools/droid-settings/`
+- `src/app/api/cli-tools/hermes-profiles/`
+- `src/app/api/cli-tools/jcode-settings/`
+- `src/app/api/cli-tools/opencode-settings/`
+- `src/app/api/cli-tools/smelt-settings/`
+- `src/app/api/combos/presets/`
+- `src/app/api/headroom/proxy/[...path]/`
+- `src/app/api/locale/`
+- `src/app/api/mcp/[plugin]/sse/`
+- `src/app/api/media-providers/tts/inworld/voices/`
+- `src/app/api/models/availability/`
+- `src/app/api/oauth/[provider]/[action]/`
+- `src/app/api/oauth/codex/import-token/`
+- `src/app/api/oauth/commandcode/auto-import/`
+- `src/app/api/oauth/gitlab/pat/`
+- `src/app/api/oauth/iflow/cookie/`
+- `src/app/api/oauth/kiro/auto-import/`
+- `src/app/api/oauth/zed/auto-import/`
+- `src/app/api/pricing/`
+- `src/app/api/provider-nodes/validate/`
+- `src/app/api/providers/[id]/`
+- `src/app/api/providers/[id]/test-models/`
+- `src/app/api/providers/kilo/free-models/`
+- `src/app/api/providers/validate/`
+- `src/app/api/proxy-pools/`
+- `src/app/api/proxy-pools/[id]/`
+- `src/app/api/proxy-pools/cloudflare-deploy/`
+- `src/app/api/proxy-pools/deno-deploy/`
+- `src/app/api/pxpipe/start/`
+- `src/app/api/pxpipe/stats/`
+- `src/app/api/settings/`
+- `src/app/api/shutdown/`
+- `src/app/api/translator/console-logs/`
+- `src/app/api/translator/load/`
+- `src/app/api/translator/save/`
+- `src/app/api/translator/send/`
+- `src/app/api/translator/translate/`
+- `src/app/api/tunnel/disable/`
+- `src/app/api/tunnel/enable/`
+- `src/app/api/tunnel/status/`
+- `src/app/api/tunnel/tailscale-disable/`
+- `src/app/api/tunnel/tailscale-enable/`
+- `src/app/api/tunnel/tailscale-install/`
+- `src/app/api/usage/[connectionId]/`
+- `src/app/api/usage/[connectionId]/claude-reset/`
+- `src/app/api/usage/[connectionId]/codex-reset-credits/`
+- `src/app/api/usage/chart/`
+- `src/app/api/usage/history/`
+- `src/app/api/usage/logs/`
+- `src/app/api/usage/providers/`
+- `src/app/api/usage/request-details/`
+- `src/app/api/usage/request-logs/`
+- `src/app/api/usage/stats/`
+- `src/app/api/v1/`
+- `src/app/api/v1/audio/speech/`
+- `src/app/api/v1/chat/completions/`
+- `src/app/api/v1/embeddings/`
+- `src/app/api/v1/images/generations/`
+- `src/app/api/v1/web/fetch/`
+- `src/app/api/version/update/`
+- `src/lib/db/adapters/`
+- `src/lib/db/repos/`
+- `src/lib/mcp/`
+- `src/lib/pxpipe/`
+- `src/lib/qoder/`
+- `src/lib/tunnel/`
+- `src/lib/tunnel/shared/`
+- `src/lib/updater/`
+- `src/models/`
+- `src/proxy.js`
+- `src/store/`
+
+Remaining true gaps (no crate and no fragment): 47 units, dominated by
+`src/app/(dashboard)/**` pages, `src/app/landing|login|callback/**`,
+`src/instrumentation.js`, `src/lib/oauth/`, and `cli/hooks/`.
+
+Other staleness in the figures above: `rust/` now contains 308 crates with
+`rust-anything.json`, and `rust/PORT_MAP.md` (regenerated 2026-12-03) reports
+**4 of 308 units** with a Rust port and passing diff - up from the
+1-of-302 / 4-of-302 figures cited here and in `docs/migration/port-map.md`.
