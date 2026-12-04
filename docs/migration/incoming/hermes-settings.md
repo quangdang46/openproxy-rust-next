@@ -2,7 +2,7 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `src/app/api/cli-tools/hermes-settings/` (22 pure exports ported; `dirExists`, `isProfileHome`, `listProfiles`, `GET`, `POST`, `DELETE` js_only) | behavioral-spec — cli-tools area | local | no (pending enable) | diff 1718/1718 (re-recorded cases), gate not re-run this pass | PARTIAL |
+| `src/app/api/cli-tools/hermes-settings/` (22 pure exports ported; `dirExists`, `isProfileHome`, `listProfiles`, `GET`, `POST`, `DELETE` js_only) | behavioral-spec — cli-tools area | local | yes | diff 1718/1718 (re-recorded cases), gate not re-run this pass | PARTIAL |
 
 Notes: Crate `rust/hermes-settings` already existed (bridged for this
 unit); `src/port.rs` is fully implemented — no `unimplemented!`/`todo!`.
