@@ -1,4 +1,8 @@
 import { GOOGLE_TTS_LANGUAGES } from "./googleTtsLanguages.js";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const rustOpenSseConfig = require("../../../../rust/open-sse-config/index.cjs");
 
 // ── Voice definitions (DRY — reused across providers) ──────────────────────
 const VOICES = {
@@ -221,22 +225,13 @@ export const TTS_MODELS_CONFIG = {
 };
 
 // ── Helper: get voices for a specific model ────────────────────────────────
+// Rust port: rust/open-sse-config. The JS body is disabled; Rust errors propagate.
 export function getTtsVoicesForModel(provider, modelId) {
-  const cfg = TTS_MODELS_CONFIG[provider];
-  if (!cfg?.voices) return null;
-  return cfg.voices[modelId] || cfg.allVoices || null;
+  return rustOpenSseConfig.getTtsVoicesForModel(provider, modelId);
 }
 
 // ── Build flat entries for PROVIDER_MODELS backward compat ─────────────────
+// Rust port: rust/open-sse-config. The JS body is disabled; Rust errors propagate.
 export function buildTtsProviderModels() {
-  const entries = {};
-  for (const [provider, cfg] of Object.entries(TTS_MODELS_CONFIG)) {
-    if (cfg.models) entries[`${provider}-tts-models`] = cfg.models;
-    if (cfg.allVoices) entries[`${provider}-tts-voices`] = cfg.allVoices;
-    if (cfg.defaults) entries[provider] = cfg.defaults;
-  }
-  // Keep openai-tts-voices key pointing to full voice list for backward compat
-  entries["openai-tts-voices"] = TTS_MODELS_CONFIG.openai.allVoices;
-  entries["openrouter-tts-voices"] = TTS_MODELS_CONFIG.openrouter.allVoices;
-  return entries;
+  return rustOpenSseConfig.buildTtsProviderModels();
 }

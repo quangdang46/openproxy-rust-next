@@ -3,6 +3,9 @@ import { PROVIDERS, PROVIDER_OAUTH } from "./providers.js";
 import { ANTIGRAVITY_IDE_USER_AGENT } from "../providers/shared.js";
 import { createRequire } from "module";
 
+const rustRequire = createRequire(import.meta.url);
+const rustOpenSseConfig = rustRequire("../../../../rust/open-sse-config/index.cjs");
+
 // Nous Portal requires attribution for some API-key models. Use a neutral
 // router identity rather than exposing a credential or claiming another client.
 export const NOUS_ATTRIBUTION = {
@@ -25,8 +28,9 @@ function geminiCLIArch() {
   return a;
 }
 
+// Rust port: rust/open-sse-config. The JS body is disabled; Rust errors propagate.
 export function geminiCLIUserAgent(model = "unknown") {
-  return `GeminiCLI/${GEMINI_CLI_VERSION}/${model || "unknown"} (${platform()}; ${geminiCLIArch()}; terminal)`;
+  return rustOpenSseConfig.geminiCLIUserAgent(model);
 }
 
 // === GitHub Copilot ===
@@ -62,17 +66,14 @@ export const PLUGIN_TYPE = {
   GEMINI: 2
 };
 
+// Rust port: rust/open-sse-config. The JS body is disabled; Rust errors propagate.
 export function getPlatformEnum() {
-  const os = platform();
-  const architecture = arch();
-  if (os === "darwin") return architecture === "arm64" ? PLATFORM.DARWIN_ARM64 : PLATFORM.DARWIN_AMD64;
-  if (os === "linux") return architecture === "arm64" ? PLATFORM.LINUX_ARM64 : PLATFORM.LINUX_AMD64;
-  if (os === "win32") return PLATFORM.WINDOWS_AMD64;
-  return PLATFORM.UNSPECIFIED;
+  return rustOpenSseConfig.getPlatformEnum();
 }
 
+// Rust port: rust/open-sse-config. The JS body is disabled; Rust errors propagate.
 export function getPlatformUserAgent() {
-  return ANTIGRAVITY_IDE_USER_AGENT;
+  return rustOpenSseConfig.getPlatformUserAgent();
 }
 
 export const CLIENT_METADATA = {

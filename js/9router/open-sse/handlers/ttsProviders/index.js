@@ -1,4 +1,5 @@
 // TTS provider registry
+import { createRequire } from "node:module";
 import googleTts from "./googleTts.js";
 import edgeTts, { fetchEdgeTtsVoices } from "./edgeTts.js";
 import localDevice, { fetchLocalDeviceVoices } from "./localDevice.js";
@@ -11,6 +12,9 @@ import selfhostedTts from "./selfhostedTts.js";
 import ollamaLocal from "./ollamaLocal.js";
 import { FORMAT_HANDLERS } from "./genericFormats.js";
 import { parseModelVoice } from "./_base.js";
+
+const require = createRequire(import.meta.url);
+const rustTtsProviders = require("../../../../../rust/tts-providers/index.cjs");
 
 // Special providers with custom synthesize() logic
 const SPECIAL_ADAPTERS = {
@@ -26,7 +30,13 @@ const SPECIAL_ADAPTERS = {
   "ollama-local": ollamaLocal,
 };
 
+// Rust port: rust/tts-providers performs the lookup + ToPropertyKey coercion.
+// Its result serializes adapter methods as markers, so a non-null Rust result
+// is mapped back to the live adapter object (the bridge cannot carry
+// functions). Rust errors propagate.
 export function getTtsAdapter(provider) {
+  const resolved = rustTtsProviders.getTtsAdapter(provider);
+  if (resolved === null) return null;
   return SPECIAL_ADAPTERS[provider] || null;
 }
 

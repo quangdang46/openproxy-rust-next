@@ -1,7 +1,7 @@
 # usage-services — open-sse/services/usage/
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/services/usage/` (14 exports: parseWeeklyQuotaSummary, parseClaudeResetGrants, parseGlmQuotaResponse, parseGrokCliBilling, probeFrameHeader, decodeGrokCreditsFrame, formatKimiUsageError, U, toFiniteNumber, normalizeCloudCodeProjectId, formatZedPlanLabel, parseZedUsageLimit, isZedTokenBillingModelRequestsLimit, parseZedAuthenticatedUserUsage) | behavioral-spec — usage area | local | no (pending enable) | record 685 cases, diff 685/685, gate pass | RUST_PASS |
+| `open-sse/services/usage/` (14 exports: parseWeeklyQuotaSummary, parseClaudeResetGrants, parseGlmQuotaResponse, parseGrokCliBilling, probeFrameHeader, decodeGrokCreditsFrame, formatKimiUsageError, U, toFiniteNumber, normalizeCloudCodeProjectId, formatZedPlanLabel, parseZedUsageLimit, isZedTokenBillingModelRequestsLimit, parseZedAuthenticatedUserUsage) | behavioral-spec — usage area | local | yes | record 685 cases, diff 685/685, gate pass | RUST_PASS |
 
 Notes: Re-recorded on Windows (original recording stale — CRLF checkout).
 Exports trimmed 45→14 pure parsers/formatters; the other 31 network-fetch

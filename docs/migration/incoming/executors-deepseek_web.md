@@ -2,7 +2,7 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/executors/deepseek-web.js` (`extractUserToken`, `messagesToPrompt`) | behavioral-spec/04-core-engine | local | no (pending enable) | diff 202/202, gate pass | RUST_PASS |
+| `open-sse/executors/deepseek-web.js` (`extractUserToken`, `messagesToPrompt`) | behavioral-spec/04-core-engine | local | yes | diff 202/202, gate pass | RUST_PASS |
 
 Notes: re-recorded (stale hash from mass-bridge); 202 cases, 122 threw.
 Only the two pure exports are ported — the executor's IO parts stay JS.

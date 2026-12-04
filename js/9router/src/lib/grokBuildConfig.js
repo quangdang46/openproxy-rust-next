@@ -1,3 +1,8 @@
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const rustSrcLib = require("../../../../rust/src-lib/index.cjs");
+
 export const GROK_MAIN_MODEL_SLOT = "9router";
 export const GROK_BUILTIN_DEFAULT = "grok-build";
 export const GROK_SUBAGENT_TYPES = ["general-purpose", "explore", "plan"];
@@ -168,80 +173,29 @@ function restorePreviousSubagent(toml, type) {
   return setSectionField(next, SUBAGENT_MODELS_SECTION, type, previous);
 }
 
+// Rust port: rust/src-lib. The JS body is disabled; Rust errors propagate.
 export function parseGrokBuildConfig(toml) {
-  const subagentModels = {};
-  const subagentMappings = {};
-  for (const type of GROK_SUBAGENT_TYPES) {
-    const mapping = getSectionField(toml, SUBAGENT_MODELS_SECTION, type);
-    subagentMappings[type] = mapping;
-    subagentModels[type] = mapping === modelSlot(type)
-      ? parseModelSection(toml, mapping)
-      : null;
-  }
-
-  return {
-    model: parseModelSection(toml, GROK_MAIN_MODEL_SLOT),
-    default: getSectionField(toml, MODELS_SECTION, "default"),
-    subagentModels,
-    subagentMappings,
-  };
+  return rustSrcLib.parseGrokBuildConfig(toml);
 }
 
 /**
  * Apply main model and optional per-type subagent overrides while preserving all unrelated TOML.
  * `subagentModels === undefined` leaves existing subagent config untouched for API compatibility.
  */
+// Rust port: rust/src-lib. The JS body is disabled; Rust errors propagate.
 export function applyGrokBuildConfig(
   toml,
-  { baseUrl, apiKey, model, contextWindow, subagentModels },
+  options,
 ) {
-  let next = rememberPreviousDefault(toml);
-  next = upsertModelSection(next, {
-    slot: GROK_MAIN_MODEL_SLOT,
-    model,
-    baseUrl,
-    apiKey,
-    contextWindow,
-    name: "9Router",
-  });
-  next = setSectionField(next, MODELS_SECTION, "default", GROK_MAIN_MODEL_SLOT);
-
-  if (subagentModels && typeof subagentModels === "object") {
-    for (const type of GROK_SUBAGENT_TYPES) {
-      const selected = subagentModels[type];
-      const slot = modelSlot(type);
-      if (selected?.model) {
-        next = rememberPreviousSubagent(next, type);
-        next = upsertModelSection(next, {
-          slot,
-          model: selected.model,
-          baseUrl,
-          apiKey,
-          contextWindow: selected.contextWindow,
-          name: `9Router ${type}`,
-        });
-        next = setSectionField(next, SUBAGENT_MODELS_SECTION, type, slot);
-      } else {
-        next = restorePreviousSubagent(next, type);
-        next = removeModelSection(next, slot);
-      }
-    }
-  }
-
-  return next;
+  return rustSrcLib.applyGrokBuildConfig(toml, options);
 }
 
+// Rust port: rust/src-lib. The JS body is disabled; Rust errors propagate.
 export function resetGrokBuildConfig(toml) {
-  let next = toml;
-  for (const type of GROK_SUBAGENT_TYPES) {
-    next = restorePreviousSubagent(next, type);
-    next = removeModelSection(next, modelSlot(type));
-  }
-  next = removeModelSection(next, GROK_MAIN_MODEL_SLOT);
-  next = restorePreviousDefault(next);
-  return next.replace(/\n{3,}/g, "\n\n");
+  return rustSrcLib.resetGrokBuildConfig(toml);
 }
 
+// Rust port: rust/src-lib. The JS body is disabled; Rust errors propagate.
 export function getGrokSubagentSlot(type) {
-  return GROK_SUBAGENT_TYPES.includes(type) ? modelSlot(type) : null;
+  return rustSrcLib.getGrokSubagentSlot(type);
 }

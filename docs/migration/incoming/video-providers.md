@@ -2,7 +2,7 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/handlers/videoProviders/` (`getVideoAdapter`) | behavioral-spec/04-core-engine | local | no (pending enable) | diff 39/39, gate pass | RUST_PASS |
+| `open-sse/handlers/videoProviders/` (`getVideoAdapter`) | behavioral-spec/04-core-engine | local | yes | diff 39/39, gate pass | RUST_PASS |
 
 Notes: Windows re-verify: fingerprint refreshed via `record` + restored
 curated cases.jsonl (39 kept); diff 39/39, gate all-pass. Crate pre-existed as scaffold (`rust/video-providers`); ported

@@ -12,6 +12,10 @@
 import { proxyAwareFetch } from "../../utils/proxyFetch.js";
 import { parseResetTime, toFiniteNumber } from "./shared.js";
 import { buildKimiHeaders } from "../../config/appConstants.js";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const rustUsageServices = require("../../../../../rust/usage-services/index.cjs");
 
 const USAGE_URL = "https://api.kimi.com/coding/v1/usages";
 
@@ -30,46 +34,9 @@ function getKimiPlanName(level) {
 }
 
 /** Best-effort extract human message from Kimi error JSON (403 body is Connect-RPC-ish). */
+// Rust port: rust/usage-services. The JS body is disabled; Rust errors propagate.
 export function formatKimiUsageError(status, responseText) {
-  let parsed = null;
-  try {
-    parsed = JSON.parse(responseText || "");
-  } catch {
-    /* plain text */
-  }
-
-  const detail0 = Array.isArray(parsed?.details) ? parsed.details[0] : null;
-  const debug = detail0?.debug || parsed?.debug || null;
-  const reason = debug?.reason || parsed?.reason || "";
-  const localized =
-    debug?.localizedMessage?.message ||
-    detail0?.localizedMessage?.message ||
-    parsed?.message ||
-    "";
-
-  if (status === 401) {
-    return "Kimi authentication expired. Please re-authorize.";
-  }
-
-  // Live OAuth token without Kimi Code usage entitlement returns 403
-  // REASON_FEATURE_NO_PERMISSION — not an expired session.
-  if (
-    status === 403 &&
-    (reason === "REASON_FEATURE_NO_PERMISSION" ||
-      /permission_denied|do not have permission|subscribe/i.test(
-        `${parsed?.code || ""} ${localized} ${responseText || ""}`,
-      ))
-  ) {
-    return (
-      localized ||
-      "Kimi connected, but this account has no permission to view usage. Subscribe to Kimi Code to access quota."
-    );
-  }
-
-  const snippet = (localized || responseText || "").slice(0, 100);
-  return snippet
-    ? `Kimi Coding connected. API Error ${status}: ${snippet}`
-    : `Kimi Coding connected. API Error ${status}`;
+  return rustUsageServices.formatKimiUsageError(status, responseText);
 }
 
 function makeQuota({ used, total, remaining, resetAt }) {

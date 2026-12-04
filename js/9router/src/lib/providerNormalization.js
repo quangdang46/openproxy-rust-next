@@ -1,12 +1,17 @@
 import { AI_PROVIDERS } from "../shared/constants/providers.js";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const rustSrcLib = require("../../../../rust/src-lib/index.cjs");
 
 /**
  * Detect xAI Grok models by id pattern (grok-*, Grok_*, etc).
  * @param {string} modelId
  * @returns {boolean}
  */
+// Rust port: rust/src-lib. The JS body is disabled; Rust errors propagate.
 export function isXaiModel(modelId) {
-  return typeof modelId === "string" && /^grok[-_]/i.test(modelId.trim());
+  return rustSrcLib.isXaiModel(modelId);
 }
 
 export function normalizeProviderId(provider) {
@@ -24,22 +29,7 @@ export function normalizeProviderId(provider) {
   return providerByName?.id || trimmed;
 }
 
+// Rust port: rust/src-lib. The JS body is disabled; Rust errors propagate.
 export function normalizeProviderSpecificData(provider, body = {}, providerSpecificData = null) {
-  const next = providerSpecificData && typeof providerSpecificData === "object"
-    ? { ...providerSpecificData }
-    : {};
-
-  if (provider === "ollama-local") {
-    const baseUrl = (
-      next.baseUrl ||
-      body.baseUrl ||
-      body.baseURL ||
-      body.ollamaHostUrl ||
-      ""
-    ).trim();
-
-    if (baseUrl) next.baseUrl = baseUrl;
-  }
-
-  return Object.keys(next).length > 0 ? next : null;
+  return rustSrcLib.normalizeProviderSpecificData(provider, body, providerSpecificData);
 }
