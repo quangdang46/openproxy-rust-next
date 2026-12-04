@@ -1,349 +1,146 @@
-//! JS bindings for `open-sse/rtk/`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! RTK ("Rust Token Killer") log formatters — real-Rust port of the
+//! pure exports of 9router `open-sse/rtk/`, migrated off the
+//! rust-anything JS-semantics scaffold. Reference behavior: the JS
+//! originals at `js/9router/open-sse/rtk/` (`index.js`,
+//! `headroom.js`, `pxpipe.js`).
+//!
+//! Ported (the five pure, synchronous exports):
+//! - [`format_rtk_log`] — `formatRtkLog(stats)` → `Option<String>`
+//!   (`None` ≡ JS `null`).
+//! - [`format_headroom_log`] — `formatHeadroomLog(stats)`.
+//! - [`format_headroom_size_log`] — `formatHeadroomSizeLog(diagnostics)`
+//!   (returns `""` — `Some("")`, not `None` — when snapshots are absent).
+//! - [`is_headroom_phantom_savings`] — `isHeadroomPhantomSavings(stats,
+//!   diagnostics, minShrinkRatio = 0.05)`.
+//! - [`format_pxpipe_log`] — `formatPxpipeLog(summary)`.
+//!
+//! Arguments stay `serde_json::Value`: the JS originals read arbitrary
+//! properties off plain objects and apply JS `||`, `>`, template-literal
+//! `String()` coercion and `Number.prototype.toFixed` — all reproduced
+//! by `port::` (which graduated to the implementation; see below).
+//!
+//! Stays JS-side (`js_only` in rust-anything.json — not in this API):
+//! `safeApply`, `injectCaveman`, `compressMessages`,
+//! `injectPonytail`, `injectSystemPrompt`, `autoDetectFilter`,
+//! `injectCustomPrompt`, `compressWithHeadroom`, `compressWithPxpipe`,
+//! `resolveFilter`, `allFilters` — they take/return JS function values,
+//! mutate bodies in place, or do fetch/timer IO.
+//!
+//! Recorded-case verification: this crate has **no `cases.jsonl`** —
+//! `rust-anything record` was never run for the root `open-sse/rtk/`
+//! unit (the sibling crates `rtk-autodetect`, `rtk-filters` and
+//! `rtk-system-inject` have corpora; this one does not). `tests/unit.rs`
+//! covers the documented semantics by hand; a `record` pass is still
+//! owed before this crate can claim diff-verified parity.
+//!
+//! Documented divergences (`INTENTIONAL_CHANGE` candidates — see
+//! docs/migration/real-crate-migration.md):
+//! - **Wire-marker objects** (`{"$undefined":…}`, `{"$num":…}`,
+//!   `{"$utf16":…}`, `{"$bytes":…}`, `{"$map":…}`, `{"$set":…}`,
+//!   `{"$function":…}`) are a rust-anything transport artifact the
+//!   typed API treats as ordinary marker-aware values via
+//!   `js`/`port` helpers; plain-JSON callers never produce them.
+//! - **`min_shrink_ratio`** is `Option<&Value>`: `None` models JS
+//!   `undefined` (the `= 0.05` default applies); `Some(Value::Null)`
+//!   models JS `null` → `Number(null)` → `0`, matching the original.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,utf16,port}.rs` are pure Rust (`serde`/`serde_json` only —
+//! no N-API) and graduated to the implementation: the typed API below
+//! delegates to `port::` directly, so they stay compiled unconditionally
+//! for rlib consumers. `src/wire.rs` + `src/napi.rs` are the
+//! rust-anything N-API/binary-wire transition glue, compiled only under
+//! the non-default `napi-compat` feature so `index.cjs` keeps working
+//! during the JS→Rust transition. They are slated for deletion — see
+//! the feature comment in `Cargo.toml`.
 
-use napi_derive::napi;
+// The real API above is `unsafe`-free. The `napi-compat` transition
+// module (src/napi.rs + src/wire.rs) retains the scaffold's `unsafe`
+// buffer access, so the crate cannot carry `#![forbid(unsafe_code)]`
+// until that feature is deleted.
 
 pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
 pub mod port;
+pub mod utf16;
+#[cfg(feature = "napi-compat")]
 pub mod wire;
 
-#[allow(unused_imports)]
 use serde_json::Value;
-pub mod utf16;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
-}
-
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
+/// `port::` returns `Value::String` or `Value::Null` for the log
+/// formatters; collapse that to the typed `Option<String>` (`None` ≡
+/// JS `null`).
+fn string_or_null(v: Value, fname: &str) -> Result<Option<String>, String> {
+    match v {
+        Value::String(s) => Ok(Some(s)),
+        Value::Null => Ok(None),
+        other => Err(format!(
+            "rtk: {fname} returned a non-string/non-null value: {other}"
+        )),
     }
 }
 
-#[allow(dead_code)]
-async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -> napi::Result<T> {
-    use futures::FutureExt as _;
-    match std::panic::AssertUnwindSafe(f).catch_unwind().await {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// `formatRtkLog(stats)` → the `[RTK] saved …` log line, or `None`
+/// (JS `null`) when there is nothing to report.
+///
+/// Port of `formatRtkLog` (`open-sse/rtk/index.js:149`).
+pub fn format_rtk_log(stats: &Value) -> Result<Option<String>, String> {
+    string_or_null(port::format_rtk_log(stats.clone())?, "formatRtkLog")
 }
 
-/// `formatRtkLog`.
-#[napi(js_name = "formatRtkLog")]
-pub fn format_rtk_log(stats: String) -> napi::Result<String> {
-    run(move || {
-        let stats = crate::js::from_json(&stats)?;
-        let out = port::format_rtk_log(stats)?;
-        crate::js::to_json(&out)
-    })
+/// `formatHeadroomLog(stats)` → the `reported token delta=…` log line,
+/// or `None` (JS `null`) when `stats` is falsy.
+///
+/// Port of `formatHeadroomLog` (`open-sse/rtk/headroom.js:526`).
+pub fn format_headroom_log(stats: &Value) -> Result<Option<String>, String> {
+    string_or_null(
+        port::format_headroom_log(stats.clone())?,
+        "formatHeadroomLog",
+    )
 }
 
-/// `formatHeadroomLog`.
-#[napi(js_name = "formatHeadroomLog")]
-pub fn format_headroom_log(stats: String) -> napi::Result<String> {
-    run(move || {
-        let stats = crate::js::from_json(&stats)?;
-        let out = port::format_headroom_log(stats)?;
-        crate::js::to_json(&out)
-    })
+/// `formatHeadroomSizeLog(diagnostics)` → the `body=…B→…B …` size
+/// diagnostics line. Returns `Some("")` (JS `""`, not `null`) when the
+/// before/after snapshots are missing or falsy.
+///
+/// Port of `formatHeadroomSizeLog` (`open-sse/rtk/headroom.js:535`).
+pub fn format_headroom_size_log(diagnostics: &Value) -> Result<Option<String>, String> {
+    string_or_null(
+        port::format_headroom_size_log(diagnostics.clone())?,
+        "formatHeadroomSizeLog",
+    )
 }
 
-/// `formatHeadroomSizeLog`.
-#[napi(js_name = "formatHeadroomSizeLog")]
-pub fn format_headroom_size_log(diagnostics: String) -> napi::Result<String> {
-    run(move || {
-        let diagnostics = crate::js::from_json(&diagnostics)?;
-        let out = port::format_headroom_size_log(diagnostics)?;
-        crate::js::to_json(&out)
-    })
-}
-
-/// `isHeadroomPhantomSavings`.
-#[napi(js_name = "isHeadroomPhantomSavings")]
+/// `isHeadroomPhantomSavings(stats, diagnostics, minShrinkRatio)` →
+/// whether reported token savings came with no real byte shrink.
+///
+/// `min_shrink_ratio`: `None` ≡ JS `undefined` (default `0.05` applies);
+/// `Some(v)` is the raw JS value (`null` → `Number(null)` → `0`).
+///
+/// Port of `isHeadroomPhantomSavings` (`open-sse/rtk/headroom.js:545`).
 pub fn is_headroom_phantom_savings(
-    stats: String,
-    diagnostics: String,
-    min_shrink_ratio: String,
-) -> napi::Result<String> {
-    run(move || {
-        let stats = crate::js::from_json(&stats)?;
-        let diagnostics = crate::js::from_json(&diagnostics)?;
-        let min_shrink_ratio = crate::js::from_json(&min_shrink_ratio)?;
-        let out = port::is_headroom_phantom_savings(stats, diagnostics, min_shrink_ratio)?;
-        crate::js::to_json(&out)
-    })
+    stats: &Value,
+    diagnostics: &Value,
+    min_shrink_ratio: Option<&Value>,
+) -> Result<bool, String> {
+    let msr = min_shrink_ratio
+        .cloned()
+        .unwrap_or_else(crate::js::undefined);
+    match port::is_headroom_phantom_savings(stats.clone(), diagnostics.clone(), msr)? {
+        Value::Bool(b) => Ok(b),
+        other => Err(format!(
+            "rtk: isHeadroomPhantomSavings returned a non-boolean value: {other}"
+        )),
+    }
 }
 
-/// `formatPxpipeLog`.
-#[napi(js_name = "formatPxpipeLog")]
-pub fn format_pxpipe_log(summary: String) -> napi::Result<String> {
-    run(move || {
-        let summary = crate::js::from_json(&summary)?;
-        let out = port::format_pxpipe_log(summary)?;
-        crate::js::to_json(&out)
-    })
-}
-
-/// `autoDetectFilter`.
-#[napi(js_name = "autoDetectFilter")]
-pub fn auto_detect_filter(text: String) -> napi::Result<String> {
-    run(move || {
-        let text = crate::js::from_json(&text)?;
-        let out = port::auto_detect_filter(text)?;
-        crate::js::to_json(&out)
-    })
-}
-
-/// `injectCustomPrompt`.
-#[napi(js_name = "injectCustomPrompt")]
-pub fn inject_custom_prompt(body: String, format: String, text: String) -> napi::Result<String> {
-    run(move || {
-        let body = crate::js::from_json(&body)?;
-        let format = crate::js::from_json(&format)?;
-        let text = crate::js::from_json(&text)?;
-        let out = port::inject_custom_prompt(body, format, text)?;
-        crate::js::to_json(&out)
-    })
-}
-
-/// `compressWithHeadroom`.
-#[napi(js_name = "compressWithHeadroom")]
-pub async fn compress_with_headroom(body: String, arg1: String) -> napi::Result<String> {
-    run_async(async move {
-        let mut body = crate::js::from_json(&body)?;
-        let arg1 = crate::js::from_json(&arg1)?;
-        let (ret, error): (serde_json::Value, Option<String>) = match port::compress_with_headroom(&mut body, arg1).await {
-            Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-            Err(e) => (crate::js::undefined(), Some(e)),
-        };
-        let mut after = serde_json::Map::new();
-        after.insert("0".to_string(), serde_json::to_value(&body).map_err(|e| e.to_string())?);
-        crate::js::to_json(&serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": String::new() }))
-    })
-    .await
-}
-
-/// `compressWithPxpipe`.
-#[napi(js_name = "compressWithPxpipe")]
-pub async fn compress_with_pxpipe(body: String, arg1: String) -> napi::Result<String> {
-    run_async(async move {
-        let body = crate::js::from_json(&body)?;
-        let arg1 = crate::js::from_json(&arg1)?;
-        let out = port::compress_with_pxpipe(body, arg1).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `resolveFilter`.
-#[napi(js_name = "resolveFilter")]
-pub fn resolve_filter(name: String) -> napi::Result<String> {
-    run(move || {
-        let name = crate::js::from_json(&name)?;
-        let out = port::resolve_filter(name)?;
-        crate::js::to_json(&out)
-    })
-}
-
-/// `allFilters`.
-#[napi(js_name = "allFilters")]
-pub fn all_filters() -> napi::Result<String> {
-    run(move || {
-        let out = port::all_filters()?;
-        crate::js::to_json(&out)
-    })
-}
-
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-}
-
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    mut len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        if let Some((_, _, old)) = w.as_mut() {
-            // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-            let old = unsafe { old.as_mut() };
-            if let Some(owner) = old.get_mut(1) {
-                *owner = 0;
-            }
-        }
-        // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-        if let Some(owner) = unsafe { len.as_mut() }.get_mut(1) {
-            *owner = 1;
-        }
-        *w = Some((input, output, len));
-    });
-}
-
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
-
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
-                }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
-            }
-            Ok(()) => {}
-        }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
-        }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
-}
-
-static S_FORMAT_RTK_LOG_0: wire::Schema = wire::Schema::Dyn;
-static S_FORMAT_RTK_LOG_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `formatRtkLog` over the binary wire.
-#[napi(js_name = "formatRtkLogWire")]
-pub fn format_rtk_log_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let stats: serde_json::Value = wire::read_value(r, &S_FORMAT_RTK_LOG_0)?;
-        let out = &port::format_rtk_log(stats)?;
-        wire::write_value(w, out, &S_FORMAT_RTK_LOG_OUT)?;
-        Ok(())
-    })
-}
-
-static S_FORMAT_HEADROOM_LOG_0: wire::Schema = wire::Schema::Dyn;
-static S_FORMAT_HEADROOM_LOG_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `formatHeadroomLog` over the binary wire.
-#[napi(js_name = "formatHeadroomLogWire")]
-pub fn format_headroom_log_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let stats: serde_json::Value = wire::read_value(r, &S_FORMAT_HEADROOM_LOG_0)?;
-        let out = &port::format_headroom_log(stats)?;
-        wire::write_value(w, out, &S_FORMAT_HEADROOM_LOG_OUT)?;
-        Ok(())
-    })
-}
-
-static S_FORMAT_HEADROOM_SIZE_LOG_0: wire::Schema = wire::Schema::Dyn;
-static S_FORMAT_HEADROOM_SIZE_LOG_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `formatHeadroomSizeLog` over the binary wire.
-#[napi(js_name = "formatHeadroomSizeLogWire")]
-pub fn format_headroom_size_log_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let diagnostics: serde_json::Value = wire::read_value(r, &S_FORMAT_HEADROOM_SIZE_LOG_0)?;
-        let out = &port::format_headroom_size_log(diagnostics)?;
-        wire::write_value(w, out, &S_FORMAT_HEADROOM_SIZE_LOG_OUT)?;
-        Ok(())
-    })
-}
-
-static S_IS_HEADROOM_PHANTOM_SAVINGS_0: wire::Schema = wire::Schema::Dyn;
-static S_IS_HEADROOM_PHANTOM_SAVINGS_1: wire::Schema = wire::Schema::Dyn;
-static S_IS_HEADROOM_PHANTOM_SAVINGS_2: wire::Schema = wire::Schema::Dyn;
-static S_IS_HEADROOM_PHANTOM_SAVINGS_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `isHeadroomPhantomSavings` over the binary wire.
-#[napi(js_name = "isHeadroomPhantomSavingsWire")]
-pub fn is_headroom_phantom_savings_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let stats: serde_json::Value = wire::read_value(r, &S_IS_HEADROOM_PHANTOM_SAVINGS_0)?;
-        let diagnostics: serde_json::Value = wire::read_value(r, &S_IS_HEADROOM_PHANTOM_SAVINGS_1)?;
-        let min_shrink_ratio: serde_json::Value =
-            wire::read_value(r, &S_IS_HEADROOM_PHANTOM_SAVINGS_2)?;
-        let out = &port::is_headroom_phantom_savings(stats, diagnostics, min_shrink_ratio)?;
-        wire::write_value(w, out, &S_IS_HEADROOM_PHANTOM_SAVINGS_OUT)?;
-        Ok(())
-    })
-}
-
-static S_FORMAT_PXPIPE_LOG_0: wire::Schema = wire::Schema::Dyn;
-static S_FORMAT_PXPIPE_LOG_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `formatPxpipeLog` over the binary wire.
-#[napi(js_name = "formatPxpipeLogWire")]
-pub fn format_pxpipe_log_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let summary: serde_json::Value = wire::read_value(r, &S_FORMAT_PXPIPE_LOG_0)?;
-        let out = &port::format_pxpipe_log(summary)?;
-        wire::write_value(w, out, &S_FORMAT_PXPIPE_LOG_OUT)?;
-        Ok(())
-    })
+/// `formatPxpipeLog(summary)` → the `imaged …ch → …` log line, or `None`
+/// (JS `null`) when the summary is absent or `applied` is falsy.
+///
+/// Port of `formatPxpipeLog` (`open-sse/rtk/pxpipe.js:100`).
+pub fn format_pxpipe_log(summary: &Value) -> Result<Option<String>, String> {
+    string_or_null(port::format_pxpipe_log(summary.clone())?, "formatPxpipeLog")
 }

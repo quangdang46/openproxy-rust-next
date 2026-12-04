@@ -49,12 +49,12 @@
 //! comment in `Cargo.toml`.
 
 pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
 pub mod port;
 pub mod utf16;
 #[cfg(feature = "napi-compat")]
 pub mod wire;
-#[cfg(feature = "napi-compat")]
-mod napi;
 
 use serde_json::Value;
 
