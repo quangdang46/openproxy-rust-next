@@ -10,10 +10,7 @@
 // disabled; the tables are served from the Rust crate's pricing-data.json
 // snapshot. Rust errors propagate.
 
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustProviderPricing = require("../../../../rust/provider-pricing/index.cjs");
+import rustProviderPricing from "../../rust-runtime/provider-pricing.js"
 
 const decode = (v) => v;
 

@@ -15,7 +15,7 @@ import { startLocalServer } from "../utils/server.js";
 import { KIMCHI_CONFIG } from "../constants/oauth.js";
 
 const require = createRequire(import.meta.url);
-const rustOauthServices = require("../../../../../../rust/oauth-services/index.cjs");
+import rustOauthServices from "../../../../rust-runtime/oauth-services.js"
 
 const sessions = new Map(); // state -> { result, close, timeout, done, resolved }
 const SESSION_TTL_MS = 5 * 60 * 1000;

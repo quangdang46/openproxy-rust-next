@@ -1,8 +1,5 @@
 import crypto from "crypto";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustSharedUtils = require("../../../../../rust/shared-utils/index.cjs");
+import rustSharedUtils from "../../../rust-runtime/shared-utils.js"
 
 const API_KEY_SECRET = process.env.API_KEY_SECRET || "endpoint-proxy-api-key-secret";
 

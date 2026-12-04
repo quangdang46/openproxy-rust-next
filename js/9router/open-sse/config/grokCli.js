@@ -1,7 +1,4 @@
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustOpenSseConfig = require("../../../../rust/open-sse-config/index.cjs");
+import rustOpenSseConfig from "../../rust-runtime/open-sse-config.js"
 
 // cli-chat-proxy rejects older identities with HTTP 426. Keep this on a
 // current @xai-official/grok release (1.0.44 as of 2026-10-01; minimum 1.0.13).

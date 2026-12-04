@@ -4,9 +4,7 @@
 // constants below stay JS because providers/registry/nous.js imports them.
 // Rust errors propagate — no fallback to the old JS logic.
 
-import { createRequire } from "node:module";
-const require = createRequire(import.meta.url);
-const rustNous = require("../../../../rust/nous/index.cjs");
+import rustNous from "../../rust-runtime/nous.js"
 
 export const NOUS_INFERENCE_BASE_URL = "https://inference-api.nousresearch.com/v1";
 export const NOUS_CHAT_COMPLETIONS_URL = `${NOUS_INFERENCE_BASE_URL}/chat/completions`;

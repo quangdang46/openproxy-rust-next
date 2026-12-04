@@ -5,10 +5,7 @@
 import { proxyAwareFetch } from "../../utils/proxyFetch.js";
 import { ANTHROPIC_API_VERSION, CLAUDE_CLI_VERSION } from "../../providers/shared.js";
 import { U, parseResetTime } from "./shared.js";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustUsageServices = require("../../../../../rust/usage-services/index.cjs");
+import rustUsageServices from "../../../rust-runtime/usage-services.js"
 
 // Claude API config (urls from registry, apiVersion is header logic kept here)
 const CLAUDE_CONFIG = {

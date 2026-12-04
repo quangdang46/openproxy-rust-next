@@ -6,7 +6,7 @@ import { createRequire } from "node:module";
 import { MAX_DEEPSEEK_POW_DIFFICULTY } from "./deepseek-pow-hash.js";
 
 const require = createRequire(import.meta.url);
-const rustPow = require("../../../../rust/deepseek-pow/index.cjs");
+import rustPow from "../../rust-runtime/deepseek-pow.js"
 
 const DEEPSEEK_POW_ALGORITHM = "DeepSeekHashV1";
 const SHA3_256_HEX_PATTERN = /^[a-f0-9]{64}$/i;

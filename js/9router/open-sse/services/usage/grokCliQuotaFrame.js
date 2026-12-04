@@ -12,10 +12,7 @@
  * Rust port: rust/usage-services. The JS body is disabled; Rust errors propagate.
  */
 
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustUsageServices = require("../../../../../rust/usage-services/index.cjs");
+import rustUsageServices from "../../../rust-runtime/usage-services.js"
 
 /**
  * Validate a gRPC-web frame header at `offset`.

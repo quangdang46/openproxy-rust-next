@@ -4,7 +4,7 @@ import { ANTIGRAVITY_IDE_USER_AGENT } from "../providers/shared.js";
 import { createRequire } from "module";
 
 const rustRequire = createRequire(import.meta.url);
-const rustOpenSseConfig = rustRequire("../../../../rust/open-sse-config/index.cjs");
+import rustOpenSseConfig from "../../rust-runtime/open-sse-config.js"
 
 // Nous Portal requires attribution for some API-key models. Use a neutral
 // router identity rather than exposing a credential or claiming another client.

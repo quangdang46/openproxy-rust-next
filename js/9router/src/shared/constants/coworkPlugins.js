@@ -1,4 +1,4 @@
-const rustSharedConstants = require("../../../../../rust/shared-constants/index.cjs");
+const rustSharedConstants = require("../../../rust-runtime/shared-constants.js");
 
 // Default remote plugins for Claude Cowork (3p managedMcpServers, HTTPS only).
 const DEFAULT_PLUGINS = [

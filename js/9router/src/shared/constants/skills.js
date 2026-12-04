@@ -1,10 +1,7 @@
 // Agent Skills metadata — single source of truth for /dashboard/skills page.
 // Each skill = 1 raw GitHub URL the user copies and pastes to any AI agent.
 
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustSharedConstants = require("../../../../../rust/shared-constants/index.cjs");
+import rustSharedConstants from "../../../rust-runtime/shared-constants.js"
 
 const REPO = "decolua/9router";
 const BRANCH = "master";

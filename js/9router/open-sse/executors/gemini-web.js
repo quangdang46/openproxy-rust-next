@@ -32,10 +32,7 @@ import {
 } from "./gemini-web/modeSelection.js";
 import { readReplyState, waitForGeminiReply } from "./gemini-web/domCapture.js";
 import { buildImagePrompt, waitForGeminiImage } from "./gemini-web/imageGen.js";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustGeminiWeb = require("../../../../rust/executors-gemini_web/index.cjs");
+import rustGeminiWeb from "../../rust-runtime/executors-gemini_web.js"
 
 // ─── Constants ──────────────────────────────────────────────────────────────
 

@@ -15,7 +15,7 @@ import {
 } from "../schema/index.js";
 
 const require = createRequire(import.meta.url);
-const rustOpenai = require("../../../../../rust/openai-format/index.cjs");
+import rustOpenai from "../../../rust-runtime/openai-format.js"
 
 export { VALID_OPENAI_CONTENT_TYPES, VALID_OPENAI_MESSAGE_TYPES };
 

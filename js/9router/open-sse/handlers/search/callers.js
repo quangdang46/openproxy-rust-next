@@ -30,10 +30,7 @@
  */
 
 import { assertPublicUrl } from "../../../src/shared/utils/ssrfGuard.js";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustSearchHandlers = require("../../../../../rust/search-handlers/index.cjs");
+import rustSearchHandlers from "../../../rust-runtime/search-handlers.js"
 
 // ── Helpers ─────────────────────────────────────────────────────────────
 

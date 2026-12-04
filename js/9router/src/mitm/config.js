@@ -1,7 +1,7 @@
 // All intercepted domains + URL patterns per tool
 
 const fs = require("fs");
-const rustMitm = require("../../../../rust/mitm/index.cjs");
+const rustMitm = require("../../rust-runtime/mitm.js");
 
 const IS_DEV = process.env.NODE_ENV === "development";
 

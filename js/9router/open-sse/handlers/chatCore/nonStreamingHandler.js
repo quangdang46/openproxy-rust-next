@@ -10,9 +10,6 @@ import { buildRequestDetail, extractRequestConfig, extractUsageFromResponse, sav
 import { appendRequestLog, saveRequestDetail } from "@/lib/usageDb.js";
 import { decloakToolNames } from "../../utils/claudeCloaking.js";
 import { restoreToolNames } from "../../utils/opencodeFingerprint.js";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
 import rustChatCore from "../../../rust-runtime/chat-core.js"
 
 /**

@@ -7,7 +7,7 @@ import { ANTIGRAVITY_OAUTH_CLIENT, GOOGLE_OAUTH_CLIENT } from "open-sse/provider
 import { PROVIDER_OAUTH, PROVIDERS as REGISTRY_PROVIDERS } from "open-sse/providers/index.js";
 
 const require = createRequire(import.meta.url);
-const rustOauthConstants = require("../../../../../../rust/oauth-constants/index.cjs");
+import rustOauthConstants from "../../../../rust-runtime/oauth-constants.js"
 
 /**
  * Get the platform enum value based on the current OS.

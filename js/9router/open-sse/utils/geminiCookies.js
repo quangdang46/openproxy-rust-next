@@ -1,4 +1,4 @@
-import geminiCookiesRust from "../../../../rust/gemini-cookies/index.cjs";
+import geminiCookiesRust from "../../rust-runtime/gemini-cookies.js";
 
 /** Normalize a pasted Gemini cookie header, bare PSID, or browser-export JSON. */
 export function normalizeGeminiCookieInput(raw, cookieName = "__Secure-1PSID") {

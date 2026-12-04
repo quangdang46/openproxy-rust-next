@@ -1,8 +1,5 @@
 import crypto from "crypto";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustOauthProviders = require("../../../../../../rust/oauth-providers/index.cjs");
+import rustOauthProviders from "../../../../rust-runtime/oauth-providers.js"
 
 // ───────────────────────────────────────────────────────────────────────────
 // Xiaomi MiMo OAuth helpers

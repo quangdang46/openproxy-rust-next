@@ -7,7 +7,7 @@ import { snapshotGeminiThoughtSignatures } from "../../services/thoughtSignature
 import { revive } from "../../../../../rust/openai-to-vertex/revive.mjs";
 
 const require = createRequire(import.meta.url);
-const rustVertex = require("../../../../../rust/openai-to-vertex/index.cjs");
+import rustVertex from "../../../rust-runtime/openai-to-vertex.js"
 
 // Mirrors index.cjs's wDyn encoder: returns false for anything the wire
 // cannot represent. `seen` tracks the current recursion path only, so DAG

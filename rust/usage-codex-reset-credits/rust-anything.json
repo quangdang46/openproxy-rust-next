@@ -1,0 +1,62 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "src/app/api/usage/[connectionId]/codex-reset-credits/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "usage-codex-reset-credits",
+  "exports": [],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "GET",
+      "file": "src/app/api/usage/[connectionId]/codex-reset-credits/route.js",
+      "line": 88,
+      "params": [
+        {
+          "name": "_request",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "arg1",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "Route handlers GET/POST: open-sse/index + localDb + upstream Codex reset-credit API calls + credential refresh — IO/network-bound"
+    },
+    {
+      "name": "POST",
+      "file": "src/app/api/usage/[connectionId]/codex-reset-credits/route.js",
+      "line": 121,
+      "params": [
+        {
+          "name": "request",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "arg1",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "Route handlers GET/POST: open-sse/index + localDb + upstream Codex reset-credit API calls + credential refresh — IO/network-bound"
+    }
+  ]
+}

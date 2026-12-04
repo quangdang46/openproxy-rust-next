@@ -1,7 +1,4 @@
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustOpenSseConfig = require("../../../../rust/open-sse-config/index.cjs");
+import rustOpenSseConfig from "../../rust-runtime/open-sse-config.js"
 
 // HTTP status codes
 export const HTTP_STATUS = {

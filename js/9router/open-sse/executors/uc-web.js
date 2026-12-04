@@ -7,7 +7,7 @@ import { createRequire } from "node:module";
 import { BaseExecutor } from "./base.js";
 
 const require = createRequire(import.meta.url);
-const rustUcWeb = require("../../../../rust/executors-uc-web/index.cjs");
+import rustUcWeb from "../../rust-runtime/executors-uc-web.js"
 
 const UC_ORIGIN = "https://uncensored.com";
 const UC_CLERK_FAPI = "https://clerk.uncensored.com";

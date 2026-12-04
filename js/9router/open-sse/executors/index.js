@@ -35,10 +35,7 @@ import WindsurfExecutor from "./windsurf.js";
 import { DefaultExecutor } from "./default.js";
 import { MinimaxCodeExecutor } from "./minimax-code.js";
 import { DevinCliExecutor } from "./devin-cli.js";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustExecutorsIndex = require("../../../../rust/executors-index/index.cjs");
+import rustExecutorsIndex from "../../rust-runtime/executors-index.js"
 
 const executors = {
   antigravity: new AntigravityExecutor(),

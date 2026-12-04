@@ -3,10 +3,7 @@ import { OAUTH_ENDPOINTS, GITHUB_COPILOT, buildKimiHeaders } from "../../config/
 import { proxyAwareFetch } from "../../utils/proxyFetch.js";
 import { dedupRefresh } from "./dedup.js";
 import { buildExternalIdpRefreshParams } from "../../../src/lib/oauth/kiroExternalIdp.js";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustTokenRefreshProviders = require("../../../../../rust/token-refresh-providers/index.cjs");
+import rustTokenRefreshProviders from "../../../rust-runtime/token-refresh-providers.js"
 
 let _xaiServiceSingleton = null;
 export async function refreshXaiToken(refreshToken, log) {

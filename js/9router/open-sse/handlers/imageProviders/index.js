@@ -1,8 +1,5 @@
 // Image provider adapter registry
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustImageProviders = require("../../../../../rust/image-providers/index.cjs");
+import rustImageProviders from "../../../rust-runtime/image-providers.js"
 
 import createOpenAIAdapter from "./openai.js";
 import gemini from "./gemini.js";

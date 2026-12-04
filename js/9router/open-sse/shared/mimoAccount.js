@@ -2,10 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustMimoAccount = require("../../../../rust/mimo-account/index.cjs");
+import rustMimoAccount from "../../rust-runtime/mimo-account.js"
 
 import { proxyAwareFetch } from "../utils/proxyFetch.js";
 

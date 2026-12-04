@@ -4,10 +4,7 @@
  * Each normalizer maps a provider-specific response into the unified SearchResult shape.
  */
 
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustSearchHandlers = require("../../../../../rust/search-handlers/index.cjs");
+import rustSearchHandlers from "../../../rust-runtime/search-handlers.js"
 
 /**
  * Dispatch to the appropriate normalizer based on providerId.

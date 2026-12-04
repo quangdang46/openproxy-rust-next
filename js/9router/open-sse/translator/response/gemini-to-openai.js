@@ -11,7 +11,7 @@ import { createRequire } from "node:module";
 import { geminiToOpenAIResponse as origGeminiToOpenAIResponse } from "./.gemini-to-openai.orig.js";
 
 const require = createRequire(import.meta.url);
-const rustGemini = require("../../../../../rust/gemini-to-openai/index.cjs");
+import rustGemini from "../../../rust-runtime/gemini-to-openai.js"
 
 // Mirrors index.cjs's wDyn encoder: returns false for anything the wire
 // cannot represent. `seen` tracks the current recursion path only, so DAG

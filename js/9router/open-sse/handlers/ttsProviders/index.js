@@ -14,7 +14,7 @@ import { FORMAT_HANDLERS } from "./genericFormats.js";
 import { parseModelVoice } from "./_base.js";
 
 const require = createRequire(import.meta.url);
-const rustTtsProviders = require("../../../../../rust/tts-providers/index.cjs");
+import rustTtsProviders from "../../../rust-runtime/tts-providers.js"
 
 // Special providers with custom synthesize() logic
 const SPECIAL_ADAPTERS = {

@@ -13,10 +13,7 @@
 // Manual digest deploys run no build step, so the function is served from its
 // default endpoint: <site>/.netlify/functions/relay.
 
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustNetlify = require("../../../../../rust/network-lib/index.cjs");
+import rustNetlify from "../../../rust-runtime/network-lib.js"
 
 export const NETLIFY_API = "https://api.netlify.com/api/v1";
 export const NETLIFY_FUNCTION_NAME = "relay";

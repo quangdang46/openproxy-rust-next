@@ -5,10 +5,7 @@
 
 import { U, fetchWithTimeout } from "./shared.js";
 import { ANTIGRAVITY_IDE_USER_AGENT, ANTIGRAVITY_IDE_VERSION } from "../../providers/shared.js";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustUsageServices = require("../../../../../rust/usage-services/index.cjs");
+import rustUsageServices from "../../../rust-runtime/usage-services.js"
 
 // — Weekly quota summary config ——————————————————————————————
 const WEEKLY_CONFIG = {

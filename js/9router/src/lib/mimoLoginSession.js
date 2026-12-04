@@ -16,10 +16,7 @@
  * Edge-safe: no Node-only APIs (used from both middleware and API routes).
  */
 
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustSrcLib = require("../../../../rust/src-lib/index.cjs");
+import rustSrcLib from "../../rust-runtime/src-lib.js"
 
 const ACCOUNT_HOST = "account.xiaomi.com";
 export const SESSION_COOKIE = "9r_mimo_login";

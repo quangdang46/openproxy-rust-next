@@ -1,7 +1,4 @@
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustCountTokens = require("../../../../../../../../rust/count-tokens/index.cjs");
+import rustCountTokens from "../../../../../../rust-runtime/count-tokens.js"
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",

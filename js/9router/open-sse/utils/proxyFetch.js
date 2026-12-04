@@ -1,8 +1,5 @@
 import { Readable } from "stream";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustProxyFetch = require("../../../../rust/proxy-fetch/index.cjs");
+import rustProxyFetch from "../../rust-runtime/proxy-fetch.js"
 
 import {
   MEMORY_CONFIG,

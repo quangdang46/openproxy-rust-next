@@ -1,0 +1,74 @@
+{
+ "schema": "rust-anything/bridge@1",
+ "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+ "unit": "src/sse/services/backgroundTokenRefresh.js",
+ "language": "ts",
+ "kind": "napi",
+ "crate_name": "sse-background-refresh",
+ "exports": [
+  {
+   "name": "selectConnectionsNeedingRefresh",
+   "file": "src/sse/services/backgroundTokenRefresh.js",
+   "line": 48,
+   "params": [
+    {
+     "name": "connections",
+     "ts_type": "Array<object>",
+     "optional": false,
+     "rest": false
+    },
+    {
+     "name": "nowMs",
+     "ts_type": "number",
+     "optional": true,
+     "rest": false
+    }
+   ],
+   "returns": "Array<object>",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false
+  }
+ ],
+ "classes": [],
+ "js_only": [
+  {
+   "name": "runBackgroundTokenRefreshTick",
+   "file": "src/sse/services/backgroundTokenRefresh.js",
+   "line": 90,
+   "reason": "takes or returns a function"
+  },
+  {
+   "name": "startBackgroundTokenRefresh",
+   "file": "src/sse/services/backgroundTokenRefresh.js",
+   "line": 146,
+   "params": [
+    {
+     "name": "arg0",
+     "ts_type": "unknown",
+     "optional": true,
+     "rest": false
+    }
+   ],
+   "returns": "boolean",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "reads process.env (DISABLE_BACKGROUND_TOKEN_REFRESH, NEXT_PHASE, NEXT_RUNTIME), mutates module-level `started`/timer handles and calls setTimeout/setInterval \u2014 timers and env cannot cross the bridge; stays JS"
+  },
+  {
+   "name": "stopBackgroundTokenRefresh",
+   "file": "src/sse/services/backgroundTokenRefresh.js",
+   "line": 172,
+   "params": [],
+   "returns": "unknown",
+   "is_async": false,
+   "is_generator": false,
+   "type_params": [],
+   "uses_instanceof": false,
+   "reason": "reads process.env (DISABLE_BACKGROUND_TOKEN_REFRESH, NEXT_PHASE, NEXT_RUNTIME), mutates module-level `started`/timer handles and calls setTimeout/setInterval \u2014 timers and env cannot cross the bridge; stays JS"
+  }
+ ]
+}

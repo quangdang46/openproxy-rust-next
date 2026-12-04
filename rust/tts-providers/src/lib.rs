@@ -1,216 +1,293 @@
-//! JS bindings for `open-sse/handlers/ttsProviders/`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! TTS provider helpers — `parseModelVoice`, `getTtsAdapter`,
+//! `fetchGeminiVoices`.
+//!
+//! Real-Rust port of `open-sse/handlers/ttsProviders/`
+//! (`_base.js:30`, `index.js:29`, `gemini.js:126`), migrated off the
+//! rust-anything JS-semantics scaffold. Everything else in the unit
+//! needs `fetch`, `Response`, `node:buffer`, dynamic `import()` or
+//! host processes and stays JS-side (see `port.rs` / `rust-anything.json`
+//! `js_only`).
+//!
+//! API boundary:
+//! - `parse_model_voice` takes `model: &str` plus optional defaults and
+//!   a `&[&str]` known-model list. JS accepts any JSON value for `model`
+//!   (arrays split on `"/"` element-wise; other truthy non-strings
+//!   throw) and `knownModels` elements may be `{id}` objects — those
+//!   shapes are unrepresentable; see divergences.
+//! - `get_tts_adapter` takes the provider key as `&str` (JS applies
+//!   `ToPropertyKey`).
+//! - `gemini_voices` is the pure `PREBUILT_VOICES` table despite the
+//!   JS name `fetchGeminiVoices` — no network.
+//!
+//! Recorded-case verification: `tests/recorded.rs` replays the
+//! rust-anything `cases.jsonl` corpus (251 cases) through the typed API.
+//!
+//! Documented divergences (`INTENTIONAL_CHANGE` candidates — see
+//! docs/migration/real-crate-migration.md):
+//! - **`model` must be a string.** JS `model` may be an array (its own
+//!   `lastIndexOf("/")`/`slice` element semantics) or a truthy
+//!   non-string that throws `TypeError`; `&str` covers only strings.
+//!   `""` is falsy in JS and maps to the defaults branch.
+//! - **`knownModels` elements** may be `{ "id": … }` objects
+//!   (`m.id || m`) and the sort key is each element's `.length`
+//!   (UTF-16 units for strings); the typed API takes plain string ids.
+//! - **`Object.prototype` member keys** for `get_tts_adapter`
+//!   (`"toString"`, `"constructor"`, …) yield live functions in JS;
+//!   `"__proto__"` yields `Object.prototype`. The typed API returns
+//!   `None` for them (`INTENTIONAL_CHANGE`).
+//! - **UTF-16 slicing.** `model.slice(...)` operates on UTF-16 code
+//!   units; the typed API reproduces that via `encode_utf16`, but a
+//!   slice landing inside a surrogate pair yields U+FFFD where JS
+//!   yields a lone surrogate.
+//! - **Wire markers** (`$undefined`, `$utf16`, `$num`, …) are
+//!   unrepresentable; `None`/`&str` cover the real call shapes.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,utf16,wire,port}.rs` + `src/napi.rs` are the rust-anything
+//! port-format scaffold, compiled only under the non-default
+//! `napi-compat` feature so `index.cjs` keeps working during the
+//! JS→Rust transition. Slated for deletion — see `Cargo.toml`.
 
-use napi_derive::napi;
+// ---- parseModelVoice ---------------------------------------------------------
 
-pub mod js;
-pub mod port;
-pub mod wire;
-
-#[allow(unused_imports)]
-use serde_json::Value;
-pub mod utf16;
-
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+/// UTF-16 code-unit count of `s` (JS `String.prototype.length`).
+fn utf16_len(s: &str) -> usize {
+    s.encode_utf16().count()
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// `s.slice(start)` in UTF-16 code units (JS `String.prototype.slice`
+/// with a non-negative clamped start). Lone surrogates become U+FFFD.
+fn utf16_slice_from(s: &str, start_units: usize) -> String {
+    let units: Vec<u16> = s.encode_utf16().collect();
+    let start = start_units.min(units.len());
+    String::from_utf16_lossy(&units[start..])
 }
 
-#[allow(dead_code)]
-async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -> napi::Result<T> {
-    use futures::FutureExt as _;
-    match std::panic::AssertUnwindSafe(f).catch_unwind().await {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// Result of `parseModelVoice`: `{ modelId, voiceId }`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ModelVoice {
+    pub model_id: String,
+    pub voice_id: String,
 }
 
-/// `parseModelVoice`.
-#[napi(js_name = "parseModelVoice")]
+/// Port of `parseModelVoice` (`open-sse/handlers/ttsProviders/_base.js:30`).
+///
+/// Semantics for a string `model`:
+/// 1. Falsy `model` (`""` in `&str` terms) → `{ modelId: defaultModel,
+///    voiceId: defaultVoice }` verbatim (`""` when the defaults are
+///    `None`).
+/// 2. `knownModels` (sorted by descending `.length`, i.e. UTF-16 units)
+///    is scanned: an exact match returns `{ modelId: id, voiceId:
+///    defaultVoice }`; a `"{id}/"` prefix match returns
+///    `{ modelId: id, voiceId: model.slice(id.length + 1) }`.
+/// 3. Otherwise `model.lastIndexOf("/")` at index `i > 0` splits into
+///    `{ modelId: before, voiceId: after }`.
+/// 4. Fallback: `{ modelId: defaultModel || model, voiceId:
+///    defaultVoice || model }` — empty-string defaults count as falsy.
 pub fn parse_model_voice(
-    model: String,
-    default_model: Option<String>,
-    default_voice: Option<String>,
-    known_models: String,
-) -> napi::Result<String> {
-    run(move || {
-        let model = crate::js::from_json(&model)?;
-        let known_models = crate::js::from_json(&known_models)?;
-        let out = port::parse_model_voice(model, default_model, default_voice, known_models)?;
-        crate::js::to_json(&out)
-    })
-}
+    model: &str,
+    default_model: Option<&str>,
+    default_voice: Option<&str>,
+    known_models: &[&str],
+) -> ModelVoice {
+    // `defaultModel = ""` / `defaultVoice = ""` JS defaults.
+    let dm = default_model.unwrap_or("");
+    let dv = default_voice.unwrap_or("");
 
-/// `getTtsAdapter`.
-#[napi(js_name = "getTtsAdapter")]
-pub fn get_tts_adapter(provider: String) -> napi::Result<String> {
-    run(move || {
-        let provider = crate::js::from_json(&provider)?;
-        let out = port::get_tts_adapter(provider)?;
-        crate::js::to_json(&out)
-    })
-}
-
-/// `fetchGeminiVoices`.
-#[napi(js_name = "fetchGeminiVoices")]
-pub async fn fetch_gemini_voices() -> napi::Result<String> {
-    run_async(async move {
-        let out = port::fetch_gemini_voices().await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-}
-
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    mut len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        if let Some((_, _, old)) = w.as_mut() {
-            // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-            let old = unsafe { old.as_mut() };
-            if let Some(owner) = old.get_mut(1) {
-                *owner = 0;
-            }
-        }
-        // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-        if let Some(owner) = unsafe { len.as_mut() }.get_mut(1) {
-            *owner = 1;
-        }
-        *w = Some((input, output, len));
-    });
-}
-
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
+    // Step 1: falsy model → verbatim defaults.
+    if model.is_empty() {
+        return ModelVoice {
+            model_id: dm.to_string(),
+            voice_id: dv.to_string(),
         };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
+    }
 
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
-                }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
-            }
-            Ok(()) => {}
+    // Step 2: known models, sorted by descending UTF-16 length
+    // (`.sort((a, b) => b.length - a.length)` — stable in V8).
+    let mut known: Vec<&str> = known_models.iter().copied().filter(|s| !s.is_empty()).collect();
+    known.sort_by_key(|s| std::cmp::Reverse(utf16_len(s)));
+
+    let model_units: Vec<u16> = model.encode_utf16().collect();
+    for id in &known {
+        if model == *id {
+            return ModelVoice {
+                model_id: id.to_string(),
+                voice_id: dv.to_string(),
+            };
         }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
+        // `model.startsWith(`${id}/`)` — UTF-16 prefix compare.
+        let prefix: Vec<u16> = format!("{id}/").encode_utf16().collect();
+        if model_units.len() >= prefix.len() && model_units[..prefix.len()] == prefix[..] {
+            // `model.slice(id.length + 1)` in UTF-16 units.
+            return ModelVoice {
+                model_id: id.to_string(),
+                voice_id: utf16_slice_from(model, utf16_len(id) + 1),
+            };
         }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
+    }
+
+    // Step 3: lastIndexOf("/") — '/' is ASCII so a byte `rfind` gives the
+    // same position; `i > 0` is the UTF-16 unit index.
+    if let Some(byte_idx) = model.rfind('/') {
+        let unit_idx = model[..byte_idx].encode_utf16().count();
+        if unit_idx > 0 {
+            let units: Vec<u16> = model.encode_utf16().collect();
+            let model_id = String::from_utf16_lossy(&units[..unit_idx]);
+            let voice_id = utf16_slice_from(model, unit_idx + 1);
+            return ModelVoice { model_id, voice_id };
+        }
+    }
+
+    // Step 4: `defaultModel || model` — empty defaults are falsy.
+    let pick = |default: &str| {
+        if default.is_empty() {
+            model.to_string()
+        } else {
+            default.to_string()
+        }
+    };
+    ModelVoice {
+        model_id: pick(dm),
+        voice_id: pick(dv),
+    }
+}
+
+// ---- getTtsAdapter ------------------------------------------------------------
+
+/// The `SPECIAL_ADAPTERS` keys (`open-sse/handlers/ttsProviders/index.js:17-28`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum TtsAdapter {
+    /// `"google-tts"` — `noAuth: true`.
+    GoogleTts,
+    /// `"edge-tts"` — `noAuth: true`.
+    EdgeTts,
+    /// `"local-device"` — `noAuth: true`.
+    LocalDevice,
+    /// `"elevenlabs"`.
+    ElevenLabs,
+    /// `"openai"`.
+    OpenAi,
+    /// `"openrouter"`.
+    OpenRouter,
+    /// `"gemini"`.
+    Gemini,
+    /// `"xiaomi-mimo"`.
+    XiaomiMimo,
+    /// `"selfhosted-tts"`.
+    SelfhostedTts,
+    /// `"ollama-local"`.
+    OllamaLocal,
+}
+
+impl TtsAdapter {
+    /// The JS adapter key (`SPECIAL_ADAPTERS` own key).
+    pub fn key(self) -> &'static str {
+        match self {
+            Self::GoogleTts => "google-tts",
+            Self::EdgeTts => "edge-tts",
+            Self::LocalDevice => "local-device",
+            Self::ElevenLabs => "elevenlabs",
+            Self::OpenAi => "openai",
+            Self::OpenRouter => "openrouter",
+            Self::Gemini => "gemini",
+            Self::XiaomiMimo => "xiaomi-mimo",
+            Self::SelfhostedTts => "selfhosted-tts",
+            Self::OllamaLocal => "ollama-local",
+        }
+    }
+
+    /// Whether the JS adapter object carries `noAuth: true`
+    /// (google-tts / edge-tts / local-device only).
+    pub fn no_auth(self) -> bool {
+        matches!(self, Self::GoogleTts | Self::EdgeTts | Self::LocalDevice)
+    }
+}
+
+/// Port of `getTtsAdapter` (`open-sse/handlers/ttsProviders/index.js:29`):
+/// `SPECIAL_ADAPTERS[provider] || null` — a case-sensitive own-key
+/// lookup. Returns `None` where JS yields `null` (and for
+/// `Object.prototype` member keys — see divergences). Every adapter
+/// also exposes a `synthesize` method, which stays JS-side.
+pub fn get_tts_adapter(provider: &str) -> Option<TtsAdapter> {
+    Some(match provider {
+        "google-tts" => TtsAdapter::GoogleTts,
+        "edge-tts" => TtsAdapter::EdgeTts,
+        "local-device" => TtsAdapter::LocalDevice,
+        "elevenlabs" => TtsAdapter::ElevenLabs,
+        "openai" => TtsAdapter::OpenAi,
+        "openrouter" => TtsAdapter::OpenRouter,
+        "gemini" => TtsAdapter::Gemini,
+        "xiaomi-mimo" => TtsAdapter::XiaomiMimo,
+        "selfhosted-tts" => TtsAdapter::SelfhostedTts,
+        "ollama-local" => TtsAdapter::OllamaLocal,
+        _ => return None,
     })
 }
 
-static S_PARSE_MODEL_VOICE_0: wire::Schema = wire::Schema::Dyn;
-static S_PARSE_MODEL_VOICE_3: wire::Schema = wire::Schema::Dyn;
-static S_PARSE_MODEL_VOICE_OUT: wire::Schema = wire::Schema::Dyn;
+// ---- fetchGeminiVoices ---------------------------------------------------------
 
-/// `parseModelVoice` over the binary wire.
-#[napi(js_name = "parseModelVoiceWire")]
-pub fn parse_model_voice_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let model: serde_json::Value = wire::read_value(r, &S_PARSE_MODEL_VOICE_0)?;
-        let default_model: Option<String> = r.opt_js(|r| r.string16())?;
-        let default_voice: Option<String> = r.opt_js(|r| r.string16())?;
-        let known_models: serde_json::Value = wire::read_value(r, &S_PARSE_MODEL_VOICE_3)?;
-        let out = &port::parse_model_voice(model, default_model, default_voice, known_models)?;
-        wire::write_value(w, out, &S_PARSE_MODEL_VOICE_OUT)?;
-        Ok(())
-    })
+/// One entry of the `PREBUILT_VOICES` table (`gemini.js:93-124`) as
+/// returned by `fetchGeminiVoices` (`gemini.js:126`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct GeminiVoice {
+    pub voice_id: &'static str,
+    pub name: &'static str,
+    /// `labels.language` (`"en"` for every prebuilt voice).
+    pub language: &'static str,
+    /// `labels.gender` (`"Female"`/`"Male"`).
+    pub gender: &'static str,
 }
 
-static S_GET_TTS_ADAPTER_0: wire::Schema = wire::Schema::Dyn;
-static S_GET_TTS_ADAPTER_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `getTtsAdapter` over the binary wire.
-#[napi(js_name = "getTtsAdapterWire")]
-pub fn get_tts_adapter_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let provider: serde_json::Value = wire::read_value(r, &S_GET_TTS_ADAPTER_0)?;
-        let out = &port::get_tts_adapter(provider)?;
-        wire::write_value(w, out, &S_GET_TTS_ADAPTER_OUT)?;
-        Ok(())
-    })
+/// Port of `fetchGeminiVoices`: the module-local `PREBUILT_VOICES` table
+/// mapped to `{ voice_id, name, labels: { language, gender } }` — pure
+/// data despite the `fetch` name; no network.
+pub fn gemini_voices() -> &'static [GeminiVoice] {
+    // (id, lang, gender) — verbatim from PREBUILT_VOICES, gemini.js:93-124.
+    const VOICES: &[GeminiVoice] = &[
+        GeminiVoice { voice_id: "Zephyr", name: "Zephyr", language: "en", gender: "Female" },
+        GeminiVoice { voice_id: "Puck", name: "Puck", language: "en", gender: "Male" },
+        GeminiVoice { voice_id: "Charon", name: "Charon", language: "en", gender: "Male" },
+        GeminiVoice { voice_id: "Kore", name: "Kore", language: "en", gender: "Female" },
+        GeminiVoice { voice_id: "Fenrir", name: "Fenrir", language: "en", gender: "Male" },
+        GeminiVoice { voice_id: "Leda", name: "Leda", language: "en", gender: "Female" },
+        GeminiVoice { voice_id: "Orus", name: "Orus", language: "en", gender: "Male" },
+        GeminiVoice { voice_id: "Aoede", name: "Aoede", language: "en", gender: "Female" },
+        GeminiVoice { voice_id: "Callirrhoe", name: "Callirrhoe", language: "en", gender: "Female" },
+        GeminiVoice { voice_id: "Autonoe", name: "Autonoe", language: "en", gender: "Female" },
+        GeminiVoice { voice_id: "Enceladus", name: "Enceladus", language: "en", gender: "Male" },
+        GeminiVoice { voice_id: "Iapetus", name: "Iapetus", language: "en", gender: "Male" },
+        GeminiVoice { voice_id: "Umbriel", name: "Umbriel", language: "en", gender: "Male" },
+        GeminiVoice { voice_id: "Algieba", name: "Algieba", language: "en", gender: "Male" },
+        GeminiVoice { voice_id: "Despina", name: "Despina", language: "en", gender: "Female" },
+        GeminiVoice { voice_id: "Erinome", name: "Erinome", language: "en", gender: "Female" },
+        GeminiVoice { voice_id: "Algenib", name: "Algenib", language: "en", gender: "Male" },
+        GeminiVoice { voice_id: "Rasalgethi", name: "Rasalgethi", language: "en", gender: "Male" },
+        GeminiVoice { voice_id: "Laomedeia", name: "Laomedeia", language: "en", gender: "Female" },
+        GeminiVoice { voice_id: "Achernar", name: "Achernar", language: "en", gender: "Female" },
+        GeminiVoice { voice_id: "Alnilam", name: "Alnilam", language: "en", gender: "Male" },
+        GeminiVoice { voice_id: "Schedar", name: "Schedar", language: "en", gender: "Male" },
+        GeminiVoice { voice_id: "Gacrux", name: "Gacrux", language: "en", gender: "Female" },
+        GeminiVoice { voice_id: "Pulcherrima", name: "Pulcherrima", language: "en", gender: "Female" },
+        GeminiVoice { voice_id: "Achird", name: "Achird", language: "en", gender: "Male" },
+        GeminiVoice { voice_id: "Zubenelgenubi", name: "Zubenelgenubi", language: "en", gender: "Male" },
+        GeminiVoice { voice_id: "Vindemiatrix", name: "Vindemiatrix", language: "en", gender: "Female" },
+        GeminiVoice { voice_id: "Sadachbia", name: "Sadachbia", language: "en", gender: "Male" },
+        GeminiVoice { voice_id: "Sadaltager", name: "Sadaltager", language: "en", gender: "Male" },
+        GeminiVoice { voice_id: "Sulafat", name: "Sulafat", language: "en", gender: "Female" },
+    ];
+    VOICES
 }
+
+// ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
+
+#[cfg(feature = "napi-compat")]
+pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
+#[cfg(feature = "napi-compat")]
+pub mod port;
+#[cfg(feature = "napi-compat")]
+pub mod utf16;
+#[cfg(feature = "napi-compat")]
+pub(crate) mod wire;

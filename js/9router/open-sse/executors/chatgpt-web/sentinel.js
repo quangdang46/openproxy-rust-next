@@ -12,10 +12,7 @@
 // guessed, so a format change surfaces as a prepare/requirements error rather
 // than a silent mis-hash.
 
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustSentinel = require("../../../../../rust/chatgpt-web-sentinel/index.cjs");
+import rustSentinel from "../../../rust-runtime/chatgpt-web-sentinel.js"
 
 const PREPARE_PREFIX = "gAAAAAC";
 const PROOF_PREFIX = "gAAAAAB";

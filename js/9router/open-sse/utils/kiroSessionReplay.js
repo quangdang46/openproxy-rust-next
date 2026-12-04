@@ -1,4 +1,4 @@
-import kiroSessionReplayRust from "../../../../rust/kiro-session-replay/index.cjs";
+import kiroSessionReplayRust from "../../rust-runtime/kiro-session-replay.js";
 
 /**
  * Preserve Kiro cacheability by freezing the first user message (`msg0`) for a

@@ -6,10 +6,7 @@
 
 import { getProviderModels } from "open-sse/config/providerModels.js";
 import { CLI_TOOLS } from "@/shared/constants/cliTools";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustSrcLib = require("../../../../rust/src-lib/index.cjs");
+import rustSrcLib from "../../rust-runtime/src-lib.js"
 
 export const VALID_COMBO_NAME_REGEX = /^[a-zA-Z0-9_.\-]+$/;
 export const PRESET_SOURCES = new Set(["cursor", "claude"]);

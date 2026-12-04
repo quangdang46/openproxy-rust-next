@@ -9,10 +9,7 @@
 // the request route normally and still reach the upstream as a 1M request.
 //
 // Ported to Rust (rust/model-markers).
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustMarkers = require("../../../../rust/model-markers/index.cjs");
+import rustMarkers from "../../rust-runtime/model-markers.js"
 
 // Returns { model, contextMarker } — contextMarker is null when there is none.
 export function stripModelContextMarker(...args) {

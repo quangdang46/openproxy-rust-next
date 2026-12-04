@@ -1,13 +1,76 @@
-//! JS bindings for `open-sse/utils/kiroSessionReplay.js`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! Kiro session replay — `applyKiroSessionReplay` /
+//! `clearKiroSessionReplayStore`.
+//!
+//! Real-Rust port of `open-sse/utils/kiroSessionReplay.js`, migrated
+//! off the rust-anything JS-semantics scaffold. Kiro cacheability:
+//! freeze the first user message per session, replay it as history
+//! head on later turns, inject volatile time context only into the
+//! current turn.
+//!
+//! - [`apply_kiro_session_replay`] takes the destructured props object
+//!   (`{conversationId, connectionId, modelId, systemPrompt,
+//!   contentPrefix, currentContentPrefix, history, currentMessage}` —
+//!   all optional, JS defaults apply) and returns
+//!   `{history, currentMessage, replayed}`.
+//! - [`clear_kiro_session_replay_store`] empties the session store
+//!   (JS returns `undefined`; the typed API returns `()`).
+//!
+//! The session store is process-global state (a `Mutex`ed map with
+//! FIFO eviction at 5000 entries and lazy 2h TTL on access — the JS
+//! `setInterval` cleanup is approximated), matching the JS module-level
+//! `sessionStartStore`. Callers that need isolation must call
+//! [`clear_kiro_session_replay_store`] first.
+//!
+//! Recorded-case verification: `tests/recorded.rs` replays the
+//! rust-anything `cases.jsonl` corpus (26 cases, sequential — store
+//! state carries across cases exactly like the JS recording);
+//! `tests/unit.rs` covers the replay/first-turn/eviction paths.
+//!
+//! Documented divergences from the JS original
+//! (`INTENTIONAL_CHANGE` candidates — see
+//! docs/migration/real-crate-migration.md):
+//! - **Errors are `String`s** carrying the JS message (the
+//!   destructure TypeError on `null`, `history.findIndex is not a
+//!   function`, etc.).
+//! - **`$undefined`/`$utf16`/`$num` wire markers** inside props are
+//!   honored by the port (JS `undefined` defaults, UTF-16 strings);
+//!   plain-JSON callers simply never produce them.
+//! - **TTL uses wall-clock `SystemTime`** — same source as JS
+//!   `Date.now()`.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,utf16,port}.rs` are pure Rust (`serde_json` + `js-bridge`)
+//! and graduated to the implementation. `src/wire.rs` + the inline
+//! `napi_bridge` module below are the rust-anything N-API/binary-wire
+//! transition glue, compiled only under the non-default
+//! `napi-compat` feature so `index.cjs` /
+//! `js/9router/open-sse/utils/kiroSessionReplay.js` keep working
+//! during the JS→Rust transition. They are slated for deletion — see
+//! the feature comment in `Cargo.toml`.
+
+use serde_json::Value;
 
 pub mod js;
 pub mod port;
+pub mod utf16;
+#[cfg(feature = "napi-compat")]
 pub mod wire;
 
-#[allow(unused_imports)]
-use serde_json::Value;
-pub mod utf16;
+/// `applyKiroSessionReplay(props)` — see module docs.
+///
+/// `props` is the single destructured argument; `null` reproduces
+/// the JS destructure TypeError, any other non-object behaves like
+/// `{}` (JS default).
+pub fn apply_kiro_session_replay(props: &Value) -> Result<Value, String> {
+    port::apply_kiro_session_replay(props.clone())
+}
+
+/// `clearKiroSessionReplayStore()` — JS returns `undefined`; the
+/// typed API returns `()`.
+pub fn clear_kiro_session_replay_store() {
+    let _ = port::clear_kiro_session_replay_store();
+}
 
 // ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
 //

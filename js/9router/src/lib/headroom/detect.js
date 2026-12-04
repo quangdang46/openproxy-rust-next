@@ -1,9 +1,6 @@
 import { execFileSync, execSync } from "child_process";
 import path from "path";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustHeadroom = require("../../../../../rust/headroom/index.cjs");
+import rustHeadroom from "../../../rust-runtime/headroom.js"
 
 // Extras that improve headroom compression quality. `proxy` is the base;
 // `code` adds tree-sitter AST compression; `ml` adds Kompress-v2 HF model.

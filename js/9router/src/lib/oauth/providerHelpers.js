@@ -1,7 +1,4 @@
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustOAuthHelpers = require("../../../../../rust/oauth-provider-helpers/index.cjs");
+import rustOAuthHelpers from "../../../rust-runtime/oauth-provider-helpers.js"
 
 const BASE64_BLOCK_SIZE = 4;
 

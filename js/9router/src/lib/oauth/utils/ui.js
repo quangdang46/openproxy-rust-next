@@ -1,8 +1,5 @@
 import ora from "ora";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustOauthUtils = require("../../../../../../rust/oauth-utils/index.cjs");
+import rustOauthUtils from "../../../../rust-runtime/oauth-utils.js"
 
 /**
  * UI Helper Functions

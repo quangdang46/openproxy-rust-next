@@ -33,7 +33,7 @@ import {
 import { decodeGrokCreditsFrame } from "./grokCliQuotaFrame.js";
 
 const require = createRequire(import.meta.url);
-const rustUsageServices = require("../../../../../rust/usage-services/index.cjs");
+import rustUsageServices from "../../../rust-runtime/usage-services.js"
 
 const USAGE = U("grok-cli");
 const BILLING_URL = USAGE.url || "https://cli-chat-proxy.grok.com/v1/billing?format=credits";

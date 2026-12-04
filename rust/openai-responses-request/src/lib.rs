@@ -1,69 +1,66 @@
-//! JS bindings for `js/9router/open-sse/translator/request/openai-responses.js`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! OpenAI Responses → OpenAI request translators — real-Rust port of 9router `open-sse/translator/request/openai-responses.js`.
+//!
+//! Migrated off the rust-anything JS-semantics scaffold onto the typed
+//! v0.2.0 API pattern: `src/{js,utf16,port}.rs` are pure Rust
+//! (`serde_json` domain) and graduated to the implementation — the
+//! typed functions below delegate to `port::` directly.
+//! `src/wire.rs` + `src/napi.rs` are the rust-anything N-API /
+//! binary-wire transition glue, compiled only under the non-default
+//! `napi-compat` feature so `index.cjs` keeps working during the
+//! JS→Rust transition. They are slated for deletion — see the feature
+//! comment in `Cargo.toml`.
+//!
+//! Boundary convention: request/response payloads are
+//! `&serde_json::Value` because the JS originals accept arbitrary
+//! parsed JSON and apply full JS coercion (`?.`, truthiness,
+//! `String()`, `Number()`). Wire-marker objects
+//! (`{"$undefined":…}`, `{"$num":…}`, `{"$utf16":…}`,
+//! `{"$bytes":…}`, …) are honored by the port exactly like plain
+//! JSON — recorded marker cases replay through the same boundary.
+//!
+//! Recorded-case verification: `tests/recorded.rs` replays the
+//! rust-anything `cases.jsonl` corpus through the typed API;
+//! `tests/unit.rs` covers the domain rules.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,utf16,port}.rs` are pure Rust and ARE the implementation.
+//! `src/wire.rs` + `src/napi.rs` are the rust-anything N-API /
+//! binary-wire transition glue behind `napi-compat`.
 
-use napi_derive::napi;
+use serde_json::Value;
 
 pub mod js;
 pub mod port;
 pub mod utf16;
+#[cfg(feature = "napi-compat")]
+pub mod wire;
+#[cfg(feature = "napi-compat")]
+mod napi;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
-}
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
-}
-
-/// `openaiResponsesToOpenAIRequest`.
-#[napi(js_name = "openaiResponsesToOpenAIRequest")]
+/// Port of `openaiResponsesToOpenAIRequest` (`open-sse/translator/request/openai-responses.js`).
+///
+/// `Err` carries the JS error message.
 pub fn openai_responses_to_open_ai_request(
-    model: String,
-    body: String,
-    stream: String,
-    credentials: String,
-    entropy: String,
-) -> napi::Result<String> {
-    run(move || {
-        let model = crate::js::from_json(&model)?;
-        let body = crate::js::from_json(&body)?;
-        let stream = crate::js::from_json(&stream)?;
-        let credentials = crate::js::from_json(&credentials)?;
-        let entropy = crate::js::from_json(&entropy)?;
-        let out =
-            port::openai_responses_to_open_ai_request(model, body, stream, credentials, entropy)?;
-        crate::js::to_json(&out)
-    })
+    model: &Value,
+    body: &Value,
+    stream: &Value,
+    credentials: &Value,
+    entropy: &Value,
+) -> Result<Value, String> {
+    port::openai_responses_to_open_ai_request(model.clone(), body.clone(), stream.clone(), credentials.clone(), entropy.clone())
 }
 
-/// `openaiToOpenAIResponsesRequest`.
-#[napi(js_name = "openaiToOpenAIResponsesRequest")]
+/// Port of `openaiToOpenAIResponsesRequest` (`open-sse/translator/request/openai-responses.js`).
+///
+/// `Err` carries the JS error message.
 pub fn openai_to_open_ai_responses_request(
-    model: String,
-    body: String,
-    stream: String,
-    credentials: String,
-    entropy: String,
-) -> napi::Result<String> {
-    run(move || {
-        let model = crate::js::from_json(&model)?;
-        let body = crate::js::from_json(&body)?;
-        let stream = crate::js::from_json(&stream)?;
-        let credentials = crate::js::from_json(&credentials)?;
-        let entropy = crate::js::from_json(&entropy)?;
-        let out =
-            port::openai_to_open_ai_responses_request(model, body, stream, credentials, entropy)?;
-        crate::js::to_json(&out)
-    })
+    model: &Value,
+    body: &Value,
+    stream: &Value,
+    credentials: &Value,
+    entropy: &Value,
+) -> Result<Value, String> {
+    port::openai_to_open_ai_responses_request(model.clone(), body.clone(), stream.clone(), credentials.clone(), entropy.clone())
 }

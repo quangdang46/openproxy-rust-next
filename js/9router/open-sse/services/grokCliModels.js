@@ -11,7 +11,7 @@ import { proxyAwareFetch } from "../utils/proxyFetch.js";
 // parseGrokCliModels is ported to Rust (rust/grok-cli-models). The async
 // resolveGrokCliModels fetch/refresh half and buildHeaders stay JS-side.
 const require = createRequire(import.meta.url);
-const rustGCM = require("../../../../rust/grok-cli-models/index.cjs");
+import rustGCM from "../../rust-runtime/grok-cli-models.js"
 
 // The port reports V8-style "TypeError: …" reasons; restore the class.
 function callRust(fn, ...args) {

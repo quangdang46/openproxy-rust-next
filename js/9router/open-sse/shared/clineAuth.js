@@ -1,8 +1,5 @@
 import pkg from "../../package.json" with { type: "json" };
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustAuth = require("../../../../rust/cline-auth/index.cjs");
+import rustAuth from "../../rust-runtime/cline-auth.js"
 
 const APP_VERSION = pkg.version || "0.0.0";
 

@@ -1,6 +1,4 @@
-import { createRequire } from "node:module";
-const require = createRequire(import.meta.url);
-const rustClineEnvelope = require("../../../../rust/cline-envelope/index.cjs");
+import rustClineEnvelope from "../../rust-runtime/cline-envelope.js"
 
 /**
  * Unwrap Cline's non-stream envelope: {"success":true,"data":{...choices...}}.

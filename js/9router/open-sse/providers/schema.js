@@ -1,9 +1,6 @@
 // Provider transport schema: shared defaults + endpoint defaults + resolver (skeleton, not wired)
 import { DEFAULT_RETRY_CONFIG, FETCH_CONNECT_TIMEOUT_MS } from "../config/runtimeConfig.js";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustProviderRegistry = require("../../../../rust/provider-registry/index.cjs");
+import rustProviderRegistry from "../../rust-runtime/provider-registry.js"
 
 /**
  * RegistryEntry shape — full contract for registry/{id}.js. See REGISTRY_TEMPLATE.js for a worked example.

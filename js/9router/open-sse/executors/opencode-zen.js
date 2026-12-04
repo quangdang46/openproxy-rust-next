@@ -8,10 +8,7 @@ import {
   coerceResponsesArguments,
   coerceResponsesOutput,
 } from "../translator/formats/responsesApi.js";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustOpencodeZen = require("../../../../rust/executors-opencode_zen/index.cjs");
+import rustOpencodeZen from "../../rust-runtime/executors-opencode_zen.js"
 
 const SESSION_HEADER = "x-opencode-session";
 const SESSION_FIELD = "_opencodeZenSession";

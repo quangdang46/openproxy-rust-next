@@ -5,10 +5,7 @@
  * Ported to Rust: rust/client-detector (both exports are pure string/table logic).
  */
 
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustDetector = require("../../../../rust/client-detector/index.cjs");
+import rustDetector from "../../rust-runtime/client-detector.js"
 
 /**
  * Detect which CLI tool is making the request.

@@ -1,382 +1,185 @@
-//! JS bindings for `src/shared/constants/`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! Shared constants helpers — pure functions ported from
+//! `src/shared/constants/` (`cliTools.js`, `coworkPlugins.js`,
+//! `keyAccess.js`, `models.js`, `providers.js`, `skills.js`).
+//!
+//! Real-Rust port migrated off the rust-anything JS-semantics scaffold.
+//! The module's exported *data* (COLORS, CLI_TOOLS, MITM_TOOLS, SKILLS,
+//! provider maps derived from the open-sse registry, …) is assembled at
+//! import time and stays JS-side — it is not function exports.
+//!
+//! Typed API surface (subset of the scaffold's `port.rs` exports):
+//! - `is_stt_transport`, `is_openai_compatible_provider`,
+//!   `is_anthropic_compatible_provider`, `is_custom_embedding_provider`
+//!   — string predicate helpers.
+//! - `key_access_denied_message`, `get_skill_raw_url`,
+//!   `get_skill_blob_url` — string formatting helpers.
+//! - `get_model_kind` — `m?.kind || m?.type || fallback` over JSON.
+//!
+//! Still JS-side (not yet typed — they need the js_only data tables or
+//! a richer Value pipeline): `isValidModel`, `getProviderByAlias`,
+//! `resolveProviderId`, `getProviderAlias`, `getProvidersByKind`,
+//! `getProviderModelsForMapping`, `buildManagedMcpServers`.
+//!
+//! API boundary: string arguments are the already-`ToString`'d JS
+//! values. Recorded-case verification: `tests/recorded.rs` replays the
+//! rust-anything `cases.jsonl` corpus (212 cases) through the typed API.
+//!
+//! Documented divergences (`INTENTIONAL_CHANGE` candidates — see
+//! docs/migration/real-crate-migration.md):
+//! - **Non-string JS inputs.** `isSttTransport(5)` → `false`,
+//!   `keyAccessDeniedMessage({})` → `"[object Object]"` etc. rely on
+//!   `ToString`/`typeof` coercion; the typed API takes `&str` and
+//!   callers stringify.
+//! - **`get_model_kind` wire markers.** The scaffold treats single-key
+//!   marker objects (`{"$num":…}`, `{"$utf16":…}`, `{"$undefined":…}`)
+//!   as JS primitives; the typed API sees plain JSON objects. For
+//!   `kind`/`type` reads the results coincide (markers never carry
+//!   those keys), but a marker *value* under `kind` would be truthy
+//!   here vs. its JS primitive coercion in the scaffold.
+//! - **`Object.prototype` member keys** and exotic JS values are
+//!   unrepresentable.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,utf16,wire,port}.rs` + `src/napi.rs` are the rust-anything
+//! port-format scaffold, compiled only under the non-default
+//! `napi-compat` feature so `index.cjs` keeps working during the
+//! JS→Rust transition. Slated for deletion — see `Cargo.toml`.
 
-use napi_derive::napi;
-
-pub mod js;
-pub mod port;
-pub mod wire;
-
-#[allow(unused_imports)]
 use serde_json::Value;
-pub mod utf16;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+// ---- JS-trim (WhiteSpace + LineTerminator incl. U+FEFF) ----------------------
+
+/// `String.prototype.trim()` whitespace set on `char`s: JS WhiteSpace +
+/// LineTerminator, including U+FEFF which Rust's `char::is_whitespace`
+/// does not cover.
+fn is_js_trim_char(c: char) -> bool {
+    matches!(
+        c,
+        '\u{0009}'..='\u{000D}'
+            | '\u{0020}'
+            | '\u{00A0}'
+            | '\u{1680}'
+            | '\u{2000}'..='\u{200A}'
+            | '\u{2028}'
+            | '\u{2029}'
+            | '\u{202F}'
+            | '\u{205F}'
+            | '\u{3000}'
+            | '\u{FEFF}'
+    )
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
+fn js_trim(s: &str) -> &str {
+    s.trim_matches(is_js_trim_char)
+}
+
+// ---- JS truthiness over plain JSON -------------------------------------------
+
+/// JS truthiness for plain JSON values (no wire markers — see
+/// divergences). Objects/arrays are always truthy.
+fn js_truthy(v: &Value) -> bool {
+    match v {
+        Value::Null => false,
+        Value::Bool(b) => *b,
+        Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0 && !f.is_nan()),
+        Value::String(s) => !s.is_empty(),
+        Value::Array(_) | Value::Object(_) => true,
     }
 }
 
-/// `getProviderModelsForMapping`.
-#[napi(js_name = "getProviderModelsForMapping")]
-pub fn get_provider_models_for_mapping(providers: String) -> napi::Result<String> {
-    run(move || {
-        let providers = crate::js::from_json(&providers)?;
-        let out = port::get_provider_models_for_mapping(providers)?;
-        crate::js::to_json(&out)
-    })
+/// `v[key]` on plain JSON: only objects carry properties.
+fn get_prop<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
+    v.as_object()?.get(key)
 }
 
-/// `buildManagedMcpServers`.
-#[napi(js_name = "buildManagedMcpServers")]
-pub fn build_managed_mcp_servers(plugins: String) -> napi::Result<String> {
-    run(move || {
-        let plugins = crate::js::from_json(&plugins)?;
-        let out = port::build_managed_mcp_servers(plugins)?;
-        crate::js::to_json(&out)
-    })
+// ---- typed API ----------------------------------------------------------------
+
+/// Port of `isSttTransport` (`src/shared/constants/models.js:64`).
+///
+/// `STT_TRANSPORT_META` has exactly one key: `"gemini-live"`. The JS
+/// original trims the (string) argument with `String.prototype.trim()`
+/// before the lookup; non-strings yield `false` — unrepresentable in
+/// `&str`.
+pub fn is_stt_transport(transport: &str) -> bool {
+    js_trim(transport) == "gemini-live"
 }
 
-/// `keyAccessDeniedMessage`.
-#[napi(js_name = "keyAccessDeniedMessage")]
-pub fn key_access_denied_message(requested: String) -> napi::Result<String> {
-    run(move || {
-        let requested = crate::js::from_json(&requested)?;
-        let out = port::key_access_denied_message(requested)?;
-        crate::js::to_json(&out)
-    })
+/// Port of `isOpenAICompatibleProvider`
+/// (`src/shared/constants/providers.js:91`). Case-sensitive prefix
+/// check on `"openai-compatible-"`.
+pub fn is_openai_compatible_provider(provider_id: &str) -> bool {
+    provider_id.starts_with("openai-compatible-")
 }
 
-/// `getModelKind`.
-#[napi(js_name = "getModelKind")]
-pub fn get_model_kind(m: String, fallback: String) -> napi::Result<String> {
-    run(move || {
-        let m = crate::js::from_json(&m)?;
-        let fallback = crate::js::from_json(&fallback)?;
-        let out = port::get_model_kind(m, fallback)?;
-        crate::js::to_json(&out)
-    })
+/// Port of `isAnthropicCompatibleProvider`
+/// (`src/shared/constants/providers.js:95`). Case-sensitive prefix
+/// check on `"anthropic-compatible-"`.
+pub fn is_anthropic_compatible_provider(provider_id: &str) -> bool {
+    provider_id.starts_with("anthropic-compatible-")
 }
 
-/// `isSttTransport`.
-#[napi(js_name = "isSttTransport")]
-pub fn is_stt_transport(transport: String) -> napi::Result<String> {
-    run(move || {
-        let transport = crate::js::from_json(&transport)?;
-        let out = port::is_stt_transport(transport)?;
-        crate::js::to_json(&out)
-    })
+/// Port of `isCustomEmbeddingProvider`
+/// (`src/shared/constants/providers.js:99`). Case-sensitive prefix
+/// check on `"custom-embedding-"`.
+pub fn is_custom_embedding_provider(provider_id: &str) -> bool {
+    provider_id.starts_with("custom-embedding-")
 }
 
-/// `isOpenAICompatibleProvider`.
-#[napi(js_name = "isOpenAICompatibleProvider")]
-pub fn is_open_ai_compatible_provider(provider_id: String) -> napi::Result<String> {
-    run(move || {
-        let provider_id = crate::js::from_json(&provider_id)?;
-        let out = port::is_open_ai_compatible_provider(provider_id)?;
-        crate::js::to_json(&out)
-    })
+/// Port of `keyAccessDeniedMessage` (`src/shared/constants/keyAccess.js:22`).
+///
+/// Client-facing 403 message naming only what the client sent. The JS
+/// original applies `ToString` to `requested`; the typed API takes the
+/// already-stringified value.
+pub fn key_access_denied_message(requested: &str) -> String {
+    format!("This API key is not allowed to use model \"{requested}\"")
 }
 
-/// `isAnthropicCompatibleProvider`.
-#[napi(js_name = "isAnthropicCompatibleProvider")]
-pub fn is_anthropic_compatible_provider(provider_id: String) -> napi::Result<String> {
-    run(move || {
-        let provider_id = crate::js::from_json(&provider_id)?;
-        let out = port::is_anthropic_compatible_provider(provider_id)?;
-        crate::js::to_json(&out)
-    })
+/// Port of `getSkillRawUrl` (`src/shared/constants/skills.js:72`).
+pub fn get_skill_raw_url(id: &str) -> String {
+    format!(
+        "https://raw.githubusercontent.com/decolua/9router/refs/heads/master/skills/{id}/SKILL.md"
+    )
 }
 
-/// `isCustomEmbeddingProvider`.
-#[napi(js_name = "isCustomEmbeddingProvider")]
-pub fn is_custom_embedding_provider(provider_id: String) -> napi::Result<String> {
-    run(move || {
-        let provider_id = crate::js::from_json(&provider_id)?;
-        let out = port::is_custom_embedding_provider(provider_id)?;
-        crate::js::to_json(&out)
-    })
+/// Port of `getSkillBlobUrl` (`src/shared/constants/skills.js:76`).
+pub fn get_skill_blob_url(id: &str) -> String {
+    format!(
+        "https://github.com/decolua/9router/blob/master/skills/{id}/SKILL.md"
+    )
 }
 
-/// `getSkillRawUrl`.
-#[napi(js_name = "getSkillRawUrl")]
-pub fn get_skill_raw_url(id: String) -> napi::Result<String> {
-    run(move || {
-        let id = crate::js::from_json(&id)?;
-        let out = port::get_skill_raw_url(id)?;
-        crate::js::to_json(&out)
-    })
+/// Port of `getModelKind` (`src/shared/constants/models.js:40`).
+///
+/// `m?.kind || m?.type || fallback` — both reads are optional-chained,
+/// so a nullish `m` yields `fallback` (the JS default is `null`).
+/// `m` and `fallback` are plain JSON; see divergences for wire markers.
+pub fn get_model_kind(model: &Value, fallback: Value) -> Value {
+    if model.is_null() {
+        return fallback;
+    }
+    if let Some(kind) = get_prop(model, "kind")
+        && js_truthy(kind)
+    {
+        return kind.clone();
+    }
+    if let Some(ty) = get_prop(model, "type")
+        && js_truthy(ty)
+    {
+        return ty.clone();
+    }
+    fallback
 }
 
-/// `getSkillBlobUrl`.
-#[napi(js_name = "getSkillBlobUrl")]
-pub fn get_skill_blob_url(id: String) -> napi::Result<String> {
-    run(move || {
-        let id = crate::js::from_json(&id)?;
-        let out = port::get_skill_blob_url(id)?;
-        crate::js::to_json(&out)
-    })
-}
+// ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
 
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-}
-
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    mut len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        if let Some((_, _, old)) = w.as_mut() {
-            // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-            let old = unsafe { old.as_mut() };
-            if let Some(owner) = old.get_mut(1) {
-                *owner = 0;
-            }
-        }
-        // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-        if let Some(owner) = unsafe { len.as_mut() }.get_mut(1) {
-            *owner = 1;
-        }
-        *w = Some((input, output, len));
-    });
-}
-
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
-
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
-                }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
-            }
-            Ok(()) => {}
-        }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
-        }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
-}
-
-static S_GET_PROVIDER_MODELS_FOR_MAPPING_0: wire::Schema = wire::Schema::Dyn;
-static S_GET_PROVIDER_MODELS_FOR_MAPPING_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `getProviderModelsForMapping` over the binary wire.
-#[napi(js_name = "getProviderModelsForMappingWire")]
-pub fn get_provider_models_for_mapping_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let providers: serde_json::Value =
-            wire::read_value(r, &S_GET_PROVIDER_MODELS_FOR_MAPPING_0)?;
-        let out = &port::get_provider_models_for_mapping(providers)?;
-        wire::write_value(w, out, &S_GET_PROVIDER_MODELS_FOR_MAPPING_OUT)?;
-        Ok(())
-    })
-}
-
-static S_BUILD_MANAGED_MCP_SERVERS_0: wire::Schema = wire::Schema::Dyn;
-static S_BUILD_MANAGED_MCP_SERVERS_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `buildManagedMcpServers` over the binary wire.
-#[napi(js_name = "buildManagedMcpServersWire")]
-pub fn build_managed_mcp_servers_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let plugins: serde_json::Value = wire::read_value(r, &S_BUILD_MANAGED_MCP_SERVERS_0)?;
-        let out = &port::build_managed_mcp_servers(plugins)?;
-        wire::write_value(w, out, &S_BUILD_MANAGED_MCP_SERVERS_OUT)?;
-        Ok(())
-    })
-}
-
-static S_KEY_ACCESS_DENIED_MESSAGE_0: wire::Schema = wire::Schema::Dyn;
-static S_KEY_ACCESS_DENIED_MESSAGE_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `keyAccessDeniedMessage` over the binary wire.
-#[napi(js_name = "keyAccessDeniedMessageWire")]
-pub fn key_access_denied_message_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let requested: serde_json::Value = wire::read_value(r, &S_KEY_ACCESS_DENIED_MESSAGE_0)?;
-        let out = &port::key_access_denied_message(requested)?;
-        wire::write_value(w, out, &S_KEY_ACCESS_DENIED_MESSAGE_OUT)?;
-        Ok(())
-    })
-}
-
-static S_GET_MODEL_KIND_0: wire::Schema = wire::Schema::Dyn;
-static S_GET_MODEL_KIND_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `getModelKind` over the binary wire.
-#[napi(js_name = "getModelKindWire")]
-pub fn get_model_kind_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let m: serde_json::Value = wire::read_value(r, &S_GET_MODEL_KIND_0)?;
-        let fallback: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
-        let out = &port::get_model_kind(m, fallback)?;
-        wire::write_value(w, out, &S_GET_MODEL_KIND_OUT)?;
-        Ok(())
-    })
-}
-
-static S_IS_STT_TRANSPORT_0: wire::Schema = wire::Schema::Dyn;
-static S_IS_STT_TRANSPORT_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `isSttTransport` over the binary wire.
-#[napi(js_name = "isSttTransportWire")]
-pub fn is_stt_transport_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let transport: serde_json::Value = wire::read_value(r, &S_IS_STT_TRANSPORT_0)?;
-        let out = &port::is_stt_transport(transport)?;
-        wire::write_value(w, out, &S_IS_STT_TRANSPORT_OUT)?;
-        Ok(())
-    })
-}
-
-static S_IS_OPEN_AI_COMPATIBLE_PROVIDER_0: wire::Schema = wire::Schema::Dyn;
-static S_IS_OPEN_AI_COMPATIBLE_PROVIDER_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `isOpenAICompatibleProvider` over the binary wire.
-#[napi(js_name = "isOpenAICompatibleProviderWire")]
-pub fn is_open_ai_compatible_provider_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let provider_id: serde_json::Value =
-            wire::read_value(r, &S_IS_OPEN_AI_COMPATIBLE_PROVIDER_0)?;
-        let out = &port::is_open_ai_compatible_provider(provider_id)?;
-        wire::write_value(w, out, &S_IS_OPEN_AI_COMPATIBLE_PROVIDER_OUT)?;
-        Ok(())
-    })
-}
-
-static S_IS_ANTHROPIC_COMPATIBLE_PROVIDER_0: wire::Schema = wire::Schema::Dyn;
-static S_IS_ANTHROPIC_COMPATIBLE_PROVIDER_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `isAnthropicCompatibleProvider` over the binary wire.
-#[napi(js_name = "isAnthropicCompatibleProviderWire")]
-pub fn is_anthropic_compatible_provider_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let provider_id: serde_json::Value =
-            wire::read_value(r, &S_IS_ANTHROPIC_COMPATIBLE_PROVIDER_0)?;
-        let out = &port::is_anthropic_compatible_provider(provider_id)?;
-        wire::write_value(w, out, &S_IS_ANTHROPIC_COMPATIBLE_PROVIDER_OUT)?;
-        Ok(())
-    })
-}
-
-static S_IS_CUSTOM_EMBEDDING_PROVIDER_0: wire::Schema = wire::Schema::Dyn;
-static S_IS_CUSTOM_EMBEDDING_PROVIDER_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `isCustomEmbeddingProvider` over the binary wire.
-#[napi(js_name = "isCustomEmbeddingProviderWire")]
-pub fn is_custom_embedding_provider_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let provider_id: serde_json::Value =
-            wire::read_value(r, &S_IS_CUSTOM_EMBEDDING_PROVIDER_0)?;
-        let out = &port::is_custom_embedding_provider(provider_id)?;
-        wire::write_value(w, out, &S_IS_CUSTOM_EMBEDDING_PROVIDER_OUT)?;
-        Ok(())
-    })
-}
-
-static S_GET_SKILL_RAW_URL_0: wire::Schema = wire::Schema::Dyn;
-static S_GET_SKILL_RAW_URL_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `getSkillRawUrl` over the binary wire.
-#[napi(js_name = "getSkillRawUrlWire")]
-pub fn get_skill_raw_url_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let id: serde_json::Value = wire::read_value(r, &S_GET_SKILL_RAW_URL_0)?;
-        let out = &port::get_skill_raw_url(id)?;
-        wire::write_value(w, out, &S_GET_SKILL_RAW_URL_OUT)?;
-        Ok(())
-    })
-}
-
-static S_GET_SKILL_BLOB_URL_0: wire::Schema = wire::Schema::Dyn;
-static S_GET_SKILL_BLOB_URL_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `getSkillBlobUrl` over the binary wire.
-#[napi(js_name = "getSkillBlobUrlWire")]
-pub fn get_skill_blob_url_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let id: serde_json::Value = wire::read_value(r, &S_GET_SKILL_BLOB_URL_0)?;
-        let out = &port::get_skill_blob_url(id)?;
-        wire::write_value(w, out, &S_GET_SKILL_BLOB_URL_OUT)?;
-        Ok(())
-    })
-}
+#[cfg(feature = "napi-compat")]
+pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
+#[cfg(feature = "napi-compat")]
+pub mod port;
+#[cfg(feature = "napi-compat")]
+pub mod utf16;
+#[cfg(feature = "napi-compat")]
+pub(crate) mod wire;

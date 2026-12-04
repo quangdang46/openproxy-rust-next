@@ -1,5 +1,5 @@
 const { exec, execSync } = require("child_process");
-const rustMitm = require("../../../../rust/mitm/index.cjs");
+const rustMitm = require("../../rust-runtime/mitm.js");
 
 const IS_WIN = process.platform === "win32";
 

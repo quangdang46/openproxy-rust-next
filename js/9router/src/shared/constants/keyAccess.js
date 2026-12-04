@@ -1,7 +1,4 @@
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustSharedConstants = require("../../../../../rust/shared-constants/index.cjs");
+import rustSharedConstants from "../../../rust-runtime/shared-constants.js"
 
 // Per-API-key access control: shared constants. Used by the engine
 // (src/sse/services/keyAccess.js), the DB repo, the /api/keys routes and the

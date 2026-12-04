@@ -1,7 +1,4 @@
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustI18n = require("../../../../rust/i18n/index.cjs");
+import rustI18n from "../../rust-runtime/i18n.js"
 
 export const LOCALES = [
   "en",

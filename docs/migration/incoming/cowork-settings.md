@@ -2,7 +2,7 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `src/app/api/cli-tools/cowork-settings/` (`GET`, `POST`, `DELETE` — all js_only) | behavioral-spec — n/a (Next.js route glue) | local | no (pending enable) | record impossible — module unimportable; 0 cases | BLOCKED |
+| `src/app/api/cli-tools/cowork-settings/` (0 ported; `GET`,`POST`,`DELETE` js_only) | behavioral-spec — n/a (Next.js route glue) | local | no (pending enable) | record 0 cases (all exports js_only); diff n/a; gate fail — behavior only | PARTIAL |
 
 Notes: 387-LOC route (`route.js`, `"use server"`). `GET` (:244) probes
 Claude Desktop install dirs (`fs.access` over `getCandidateRoots()`/
@@ -17,5 +17,4 @@ machine-id-derived CLI token :17-32) plus `operonSkipMcpApprovals` in
 crypto/process IO → js_only. Pure-ish private helpers
 (`buildLocalBridgeEntries` :156-179, `buildCustomEntries` :182-190,
 `SECURITY_RELAX` const) are not exported → not bridge-recordable.
-Scaffold `rust/cowork-settings` exists unmodified; recommend js_only
-marking or removal. Keep JS.
+Scaffold `rust/cowork-settings`: port.rs holds compiling `Err("js_only: …")` stubs; gate passes all checks except `behavior` (0 cases — nothing portable). Do NOT enable. Keep JS.

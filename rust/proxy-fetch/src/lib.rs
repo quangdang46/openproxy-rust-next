@@ -1,160 +1,215 @@
-//! JS bindings for `open-sse/utils/proxyFetch.js`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! Stale-socket error classification — `isStaleSocketError`.
+//!
+//! Real-Rust port of the pure half of 9router `open-sse/utils/proxyFetch.js`,
+//! migrated off the rust-anything JS-semantics scaffold. Reference
+//! behavior: `js/9router/open-sse/utils/proxyFetch.js` (which delegates to
+//! this crate's `napi-compat` bridge via `staleSocketErrorData`).
+//!
+//! `isStaleSocketError(error)` inspects `error.name` / `error.code` /
+//! `error.cause.code` / `error.message` / `error.cause.message`:
+//!
+//! 1. Falsy input, `name === "AbortError"`, or a TLS certificate error
+//!    code (`SELF_SIGNED_CERT_IN_CHAIN`, …) → `false`.
+//! 2. `code` (`cause.code || code`, first *truthy* wins, must be a JS
+//!    string to match) in `NON_STALE_SOCKET_ERROR_CODES` → `false`;
+//!    in `STALE_SOCKET_ERROR_CODES` → `true`.
+//! 3. Otherwise the lowercased `"{message} {cause.message}"` is checked
+//!    for `STALE_SOCKET_ERROR_SUBSTRINGS` (`"other side closed"`,
+//!    `"socket hang up"`).
+//!
+//! The constant tables are inlined from `open-sse/config/runtimeConfig.js`
+//! (`:87-109`) and `proxyFetch.js` (`:140-149`) — frozen data, not logic.
+//!
+//! The dispatcher/fetch-patch exports (`getDirectDispatcher`,
+//! `proxyAwareFetch`, `patchedFetch`, …) build undici `Agent`s, patch
+//! global fetch and do network IO — they stay JS-only (`js_only` in
+//! `rust-anything.json`).
+//!
+//! API boundary: [`SocketError`] mirrors the plain-object snapshot the JS
+//! wrapper builds (`{name, message, code, cause}`). Field values are
+//! `serde_json::Value` because JS error properties can be any type —
+//! `message` in particular is stringified with JS `ToString` semantics
+//! inside the template literal.
+//!
+//! Recorded-case verification: `tests/recorded.rs` replays the
+//! rust-anything `cases.jsonl` corpus through the typed API.
+//!
+//! Documented divergences (`INTENTIONAL_CHANGE` candidates — see
+//! docs/migration/real-crate-migration.md):
+//! - **Non-object inputs always yield `false`.** The typed API takes
+//!   `Option<&SocketError>`; `None` covers every JS non-object (falsy →
+//!   early `false`; truthy primitives have no readable `name`/`code`/
+//!   `message` → `false` anyway). Verified against the corpus.
+//! - **`cause` must be an object snapshot.** A non-object `cause` (JS
+//!   allows `cause: "boom"`) contributes no `code`/`message` — identical
+//!   to `cause: None`, since property reads on primitives yield
+//!   `undefined`.
+//! - **Wire-marker objects** (`$utf16`, `$num`, `$bigint`, …) are seen as
+//!   ordinary objects rather than their JS values; plain `serde_json::Value`
+//!   cannot express NaN/Infinity/-0/undefined anyway.
+//! - **`name`/`code` must be real JSON strings** to match — non-string
+//!   truthy values shadow the fallback (`cause.code || code`) but never
+//!   match a set, exactly like JS `Set.has(nonString)`.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,utf16,wire,port}.rs` + `src/napi.rs` are the rust-anything
+//! port-format scaffold, compiled only under the non-default
+//! `napi-compat` feature so `index.cjs` /
+//! `js/9router/open-sse/utils/proxyFetch.js` keep working during the
+//! JS→Rust transition. Slated for deletion — see `Cargo.toml`.
 
-use napi_derive::napi;
-
-pub mod js;
-pub mod port;
-pub mod wire;
-
-#[allow(unused_imports)]
 use serde_json::Value;
-pub mod utf16;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+// open-sse/config/runtimeConfig.js:87-92
+const STALE_SOCKET_ERROR_CODES: [&str; 4] = [
+    "UND_ERR_SOCKET",
+    "ECONNRESET",
+    "EPIPE",
+    "UND_ERR_HEADERS_TIMEOUT",
+];
+// open-sse/config/runtimeConfig.js:94-103
+const NON_STALE_SOCKET_ERROR_CODES: [&str; 7] = [
+    "ENOTFOUND",
+    "EAI_AGAIN",
+    "ECONNREFUSED",
+    "EHOSTUNREACH",
+    "ENETUNREACH",
+    "UND_ERR_CONNECT_TIMEOUT",
+    "UND_ERR_INVALID_ARG",
+];
+// open-sse/config/runtimeConfig.js:106-109
+const STALE_SOCKET_ERROR_SUBSTRINGS: [&str; 2] = ["other side closed", "socket hang up"];
+// open-sse/utils/proxyFetch.js:140-149
+const TLS_CERT_ERRORS: [&str; 7] = [
+    "SELF_SIGNED_CERT_IN_CHAIN",
+    "DEPTH_ZERO_SELF_SIGNED_CERT",
+    "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+    "UNABLE_TO_GET_ISSUER_CERT",
+    "UNABLE_TO_GET_ISSUER_CERT_LOCALLY",
+    "CERT_HAS_EXPIRED",
+    "ERR_TLS_CERT_ALTNAME_INVALID",
+];
+
+/// A snapshot of the error fields `isStaleSocketError` reads — the shape
+/// `staleSocketErrorData` (`proxyFetch.js:33`) produces for real `Error`
+/// objects. Fields are optional because JS error properties may be absent;
+/// present-but-non-string values are preserved (they participate in JS
+/// truthiness/`ToString` exactly as the original does).
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct SocketError {
+    /// `error.name` — only a string `"AbortError"` short-circuits.
+    pub name: Option<Value>,
+    /// `error.message` — stringified into the substring haystack.
+    pub message: Option<Value>,
+    /// `error.code` — must be a JS string to hit the code tables.
+    pub code: Option<Value>,
+    /// `error.cause` snapshot (name/message/code are read; `name` is not
+    /// used). `None` covers absent *and* non-object JS causes.
+    pub cause: Option<Box<SocketError>>,
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
+/// JS truthiness for plain `serde_json::Value` (no `undefined` marker —
+/// absent fields are `None` before this is consulted).
+fn js_falsy(v: &Value) -> bool {
+    match v {
+        Value::Null => true,
+        Value::Bool(b) => !*b,
+        Value::Number(n) => n.as_f64().is_none_or(|f| f == 0.0 || f.is_nan()),
+        Value::String(s) => s.is_empty(),
+        // Objects and arrays are always truthy in JS.
+        Value::Array(_) | Value::Object(_) => false,
     }
 }
 
-/// `isStaleSocketError`.
-#[napi(js_name = "isStaleSocketError")]
-pub fn is_stale_socket_error(error: String) -> napi::Result<String> {
-    run(move || {
-        let error = crate::js::from_json(&error)?;
-        let out = port::is_stale_socket_error(error)?;
-        crate::js::to_json(&out)
-    })
+/// `a || b` for optional-chained property reads: first truthy wins.
+fn js_or<'a>(a: Option<&'a Value>, b: Option<&'a Value>) -> Option<&'a Value> {
+    match a {
+        Some(v) if !js_falsy(v) => Some(v),
+        _ => b,
+    }
 }
 
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
+/// The string a `Set`/`includes` member must equal — only real JS strings
+/// match (`Set.has(5)` is false even when a `"5"` is in the set).
+fn as_js_string(v: Option<&Value>) -> Option<String> {
+    v.and_then(Value::as_str).map(str::to_string)
 }
 
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    mut len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        if let Some((_, _, old)) = w.as_mut() {
-            // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-            let old = unsafe { old.as_mut() };
-            if let Some(owner) = old.get_mut(1) {
-                *owner = 0;
-            }
+/// Template-literal `ToString` for `error?.message || ""` positions.
+fn js_message_string(v: Option<&Value>) -> String {
+    match v {
+        None => String::new(),
+        Some(v) if js_falsy(v) => String::new(),
+        Some(Value::String(s)) => s.clone(),
+        Some(Value::Number(n)) => {
+            js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))
         }
-        // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-        if let Some(owner) = unsafe { len.as_mut() }.get_mut(1) {
-            *owner = 1;
-        }
-        *w = Some((input, output, len));
-    });
+        Some(Value::Bool(b)) => b.to_string(),
+        Some(Value::Null) => "null".to_string(),
+        Some(_) => "[object Object]".to_string(),
+    }
 }
 
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
+/// `err?.cause?.code || err?.code` (`proxyFetch.js:151-153`).
+fn error_code(err: &SocketError) -> Option<String> {
+    let cause_code = err.cause.as_deref().and_then(|c| c.code.as_ref());
+    let own_code = err.code.as_ref();
+    as_js_string(js_or(cause_code, own_code))
 }
 
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
-                }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
-            }
-            Ok(()) => {}
-        }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
-        }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
+/// `isTlsCertError` (`proxyFetch.js:151-154`).
+fn is_tls_cert_error(err: &SocketError) -> bool {
+    error_code(err).is_some_and(|c| TLS_CERT_ERRORS.contains(&c.as_str()))
 }
 
-static S_IS_STALE_SOCKET_ERROR_0: wire::Schema = wire::Schema::Dyn;
-static S_IS_STALE_SOCKET_ERROR_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `isStaleSocketError` over the binary wire.
-#[napi(js_name = "isStaleSocketErrorWire")]
-pub fn is_stale_socket_error_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let error: serde_json::Value = wire::read_value(r, &S_IS_STALE_SOCKET_ERROR_0)?;
-        let out = &port::is_stale_socket_error(error)?;
-        wire::write_value(w, out, &S_IS_STALE_SOCKET_ERROR_OUT)?;
-        Ok(())
-    })
+/// Port of `isStaleSocketError` (`open-sse/utils/proxyFetch.js:29`).
+///
+/// `None` models every JS non-object input (and absent `cause` chains):
+/// falsy values early-return `false`, and truthy primitives expose no
+/// `name`/`code`/`message` properties, so they also yield `false`.
+pub fn is_stale_socket_error(error: Option<&SocketError>) -> bool {
+    let Some(err) = error else {
+        return false;
+    };
+    // `if (!error || error.name === "AbortError" || isTlsCertError(error)) return false;`
+    if as_js_string(err.name.as_ref()).as_deref() == Some("AbortError") {
+        return false;
+    }
+    if is_tls_cert_error(err) {
+        return false;
+    }
+    // `const code = error?.cause?.code || error?.code || "";`
+    let code = error_code(err).unwrap_or_default();
+    if NON_STALE_SOCKET_ERROR_CODES.contains(&code.as_str()) {
+        return false;
+    }
+    if STALE_SOCKET_ERROR_CODES.contains(&code.as_str()) {
+        return true;
+    }
+    // `const msg = `${error?.message || ""} ${error?.cause?.message || ""}`.toLowerCase();`
+    let own_msg = js_message_string(err.message.as_ref());
+    let cause_msg = err
+        .cause
+        .as_deref()
+        .and_then(|c| c.message.as_ref())
+        .map(|m| js_message_string(Some(m)))
+        .unwrap_or_default();
+    let msg = format!("{own_msg} {cause_msg}").to_lowercase();
+    STALE_SOCKET_ERROR_SUBSTRINGS
+        .iter()
+        .any(|sub| msg.contains(sub))
 }
+
+// ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
+
+#[cfg(feature = "napi-compat")]
+pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
+#[cfg(feature = "napi-compat")]
+pub mod port;
+#[cfg(feature = "napi-compat")]
+pub mod utf16;
+#[cfg(feature = "napi-compat")]
+pub(crate) mod wire;

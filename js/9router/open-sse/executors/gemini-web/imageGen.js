@@ -1,7 +1,4 @@
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustGeminiWeb = require("../../../../../rust/gemini-web/index.cjs");
+import rustGeminiWeb from "../../../rust-runtime/gemini-web.js"
 
 // Gemini Web image generation (DOM capture).
 //

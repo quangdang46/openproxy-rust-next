@@ -8,7 +8,7 @@ import openrouter from "./openrouter.js";
 import vertex from "./vertex.js";
 
 const require = createRequire(import.meta.url);
-const rustVideoProviders = require("../../../../../rust/video-providers/index.cjs");
+import rustVideoProviders from "../../../rust-runtime/video-providers.js"
 
 const ADAPTERS = { openrouter, vertex };
 

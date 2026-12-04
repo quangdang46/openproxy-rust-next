@@ -1,9 +1,7 @@
 // Pure DeepSeek stream content/citation formatting.
 // Ported to the `deepseek-stream-format-rs` native crate.
 
-import { createRequire } from "node:module";
-const require = createRequire(import.meta.url);
-const native = require("../../../../../rust/deepseek-stream-format/index.cjs");
+import native from "../../../rust-runtime/deepseek-stream-format.js"
 
 export function isThinkingModel(model) {
   return native.isThinkingModel(model);

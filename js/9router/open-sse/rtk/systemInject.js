@@ -6,10 +6,7 @@
 // list ({op:"set"|"insert", path, [index], value}) replayed below, since the
 // original mutates `body` in place inside fail-open try/catch sites.
 
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustInject = require("../../../../rust/rtk-system-inject/index.cjs");
+import rustInject from "../../rust-runtime/rtk-system-inject.js"
 
 export function injectSystemPrompt(body, format, prompt) {
   try {

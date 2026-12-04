@@ -8,10 +8,7 @@
 
 import { fetchZedAuthenticatedUser } from "../../shared/zedAuth.js";
 import { parseResetTime, toFiniteNumber } from "./shared.js";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustUsageServices = require("../../../../../rust/usage-services/index.cjs");
+import rustUsageServices from "../../../rust-runtime/usage-services.js"
 
 /** Map plan_v3 ids to dashboard labels (CodexBar-compatible). */
 // Rust port: rust/usage-services. The JS body is disabled; Rust errors propagate.

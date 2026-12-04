@@ -9,9 +9,6 @@ import { PROVIDERS } from "../../providers/index.js";
 import { getCapabilitiesForModel } from "../../providers/capabilities.js";
 import { isDeepSeekModel } from "../../providers/models/helpers.js";
 import { DEFAULT_MAX_TOKENS } from "../../config/runtimeConfig.js";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
 import rustClaudeFormat from "../../../rust-runtime/claude-format.js"
 
 const CACHE_CONTROL_5M = { type: "ephemeral" };

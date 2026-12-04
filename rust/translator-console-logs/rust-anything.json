@@ -1,0 +1,55 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "src/app/api/translator/console-logs/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "translator-console-logs",
+  "exports": [],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "GET",
+      "file": "src/app/api/translator/console-logs/route.js",
+      "line": 6,
+      "params": [],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "Next.js route handler: module-state consoleLogBuffer (initConsoleLogCapture) + NextResponse — mutable module state/IO-bound"
+    },
+    {
+      "name": "DELETE",
+      "file": "src/app/api/translator/console-logs/route.js",
+      "line": 16,
+      "params": [],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "Next.js route handler: module-state consoleLogBuffer (initConsoleLogCapture) + NextResponse — mutable module state/IO-bound"
+    },
+    {
+      "name": "GET",
+      "file": "src/app/api/translator/console-logs/stream/route.js",
+      "line": 7,
+      "params": [
+        {
+          "name": "request",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "Next.js SSE route handler (ReadableStream + EventEmitter consoleLogBuffer + setInterval keepalive) — stream/IO-bound; missed by analyzer (unit files:2)"
+    }
+  ]
+}

@@ -8,7 +8,7 @@ import { proxyAwareFetch } from "../utils/proxyFetch.js";
 // cacheKey (sha256), fetchKimchiCatalogRaw, resolveKimchiModels,
 // getCachedKimchiModelMetadata and clearKimchiCatalog stay JS-side.
 const require = createRequire(import.meta.url);
-const rustKM = require("../../../../rust/kimchi-models/index.cjs");
+import rustKM from "../../rust-runtime/kimchi-models.js"
 
 // The port reports V8-style "TypeError: …" reasons; restore the class.
 function callRust(fn, ...args) {

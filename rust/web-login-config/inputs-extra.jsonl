@@ -1,0 +1,44 @@
+{"fn":"getWebLoginConfig","args":["grok-web"]}
+{"fn":"getWebLoginConfig","args":["chatgpt-web"]}
+{"fn":"getWebLoginConfig","args":["gemini-web"]}
+{"fn":"getWebLoginConfig","args":["muse-web"]}
+{"fn":"getWebLoginConfig","args":["deepseek-web"]}
+{"fn":"getWebLoginConfig","args":["uc-web"]}
+{"fn":"getWebLoginConfig","args":["constructor"]}
+{"fn":"getWebLoginConfig","args":["toString"]}
+{"fn":"getWebLoginConfig","args":["toLocaleString"]}
+{"fn":"getWebLoginConfig","args":["valueOf"]}
+{"fn":"getWebLoginConfig","args":["hasOwnProperty"]}
+{"fn":"getWebLoginConfig","args":["isPrototypeOf"]}
+{"fn":"getWebLoginConfig","args":["propertyIsEnumerable"]}
+{"fn":"getWebLoginConfig","args":["__proto__"]}
+{"fn":"getWebLoginConfig","args":["__defineGetter__"]}
+{"fn":"getWebLoginConfig","args":["__defineSetter__"]}
+{"fn":"getWebLoginConfig","args":["__lookupGetter__"]}
+{"fn":"getWebLoginConfig","args":["__lookupSetter__"]}
+{"fn":"getWebLoginConfig","args":["prototype"]}
+{"fn":"getWebLoginConfig","args":["watch"]}
+{"fn":"getWebLoginConfig","args":["unwatch"]}
+{"fn":"getWebLoginConfig","args":["__noSuchMethod__"]}
+{"fn":"getWebLoginConfig","args":["hasOwnProperty "]}
+{"fn":"getWebLoginConfig","args":[" constructor"]}
+{"fn":"getWebLoginConfig","args":["GROK-WEB"]}
+{"fn":"getWebLoginConfig","args":["deepseek-web "]}
+{"fn":"getWebLoginConfig","args":[""]}
+{"fn":"getWebLoginConfig","args":[0]}
+{"fn":"getWebLoginConfig","args":[1]}
+{"fn":"getWebLoginConfig","args":[-1]}
+{"fn":"getWebLoginConfig","args":[1.5]}
+{"fn":"getWebLoginConfig","args":[{"$num":"NaN"}]}
+{"fn":"getWebLoginConfig","args":[{"$num":"Infinity"}]}
+{"fn":"getWebLoginConfig","args":[true]}
+{"fn":"getWebLoginConfig","args":[false]}
+{"fn":"getWebLoginConfig","args":[null]}
+{"fn":"getWebLoginConfig","args":[[]]}
+{"fn":"getWebLoginConfig","args":[["grok-web"]]}
+{"fn":"getWebLoginConfig","args":[["a",1]]}
+{"fn":"getWebLoginConfig","args":[{"a":1}]}
+{"fn":"getWebLoginConfig","args":[{"$undefined":true}]}
+{"fn":"getWebLoginConfig","args":[{"$bigint":"123"}]}
+{"fn":"getWebLoginConfig","args":[{"$date":"2020-01-01T00:00:00.000Z"}]}
+{"fn":"getWebLoginConfig","args":[{"$function":"f"}]}

@@ -1,9 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustBrowserCheck = require("../../../../rust/executors-browser-check/index.cjs");
+import rustBrowserCheck from "../../rust-runtime/executors-browser-check.js"
 
 // Shared classification for browser-backed executors: distinguishes a missing Playwright
 // Chromium binary (`chromium.launch: Executable doesn't exist at ...`) from a transient

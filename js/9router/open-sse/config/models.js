@@ -1,7 +1,4 @@
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustOpenSseConfig = require("../../../../rust/open-sse-config/index.cjs");
+import rustOpenSseConfig from "../../rust-runtime/open-sse-config.js"
 
 // Model metadata registry
 // Only define models that differ from DEFAULT_MODEL_INFO

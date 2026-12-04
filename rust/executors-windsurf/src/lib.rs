@@ -1,224 +1,89 @@
-//! JS bindings for `open-sse/executors/windsurf.js`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! Windsurf executor helpers — real-Rust port of 9router `open-sse/executors/windsurf.js`.
+//!
+//! Migrated off the rust-anything JS-semantics scaffold onto the typed
+//! v0.2.0 API pattern: `src/{js,utf16,port}.rs` are pure Rust
+//! (`serde_json` domain) and graduated to the implementation — the
+//! typed functions below delegate to `port::` directly.
+//! `src/wire.rs` + `src/napi.rs` are the rust-anything N-API /
+//! binary-wire transition glue, compiled only under the non-default
+//! `napi-compat` feature so `index.cjs` keeps working during the
+//! JS→Rust transition. They are slated for deletion — see the feature
+//! comment in `Cargo.toml`.
+//!
+//! Boundary convention: request/response payloads are
+//! `&serde_json::Value` because the JS originals accept arbitrary
+//! parsed JSON and apply full JS coercion (`?.`, truthiness,
+//! `String()`, `Number()`). Wire-marker objects
+//! (`{"$undefined":…}`, `{"$num":…}`, `{"$utf16":…}`,
+//! `{"$bytes":…}`, …) are honored by the port exactly like plain
+//! JSON — recorded marker cases replay through the same boundary.
+//!
+//! Recorded-case verification: `tests/recorded.rs` replays the
+//! rust-anything `cases.jsonl` corpus through the typed API;
+//! `tests/unit.rs` covers the domain rules.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,utf16,port}.rs` are pure Rust and ARE the implementation.
+//! `src/wire.rs` + `src/napi.rs` are the rust-anything N-API /
+//! binary-wire transition glue behind `napi-compat`.
 
-use napi_derive::napi;
+use serde_json::Value;
 
 pub mod js;
 pub mod port;
-pub mod wire;
-
-#[allow(unused_imports)]
-use serde_json::Value;
 pub mod utf16;
+#[cfg(feature = "napi-compat")]
+pub mod wire;
+#[cfg(feature = "napi-compat")]
+mod napi;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
-}
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
+
+/// Decode a `{"$bytes":[…]}` marker (the recorder's `Uint8Array`
+/// form) into raw bytes — inverse of the wire encoding the port emits
+/// for `grpcWebFrame`'s `Uint8Array` return.
+fn bytes_from_marker(out: Value, f: &str) -> Result<Vec<u8>, String> {
+    let o = out.as_object().ok_or_else(|| {
+        format!("{f}: expected {{\"$bytes\":…}} marker, got {out}")
+    })?;
+    if o.len() != 1 {
+        return Err(format!("{f}: expected {{\"$bytes\":…}} marker, got {out}"));
     }
+    let arr = o
+        .get("$bytes")
+        .and_then(Value::as_array)
+        .ok_or_else(|| format!("{f}: malformed $bytes marker"))?;
+    arr.iter()
+        .map(|b| {
+            b.as_u64()
+                .and_then(|n| u8::try_from(n).ok())
+                .ok_or_else(|| format!("{f}: $bytes element out of range"))
+        })
+        .collect()
 }
 
-/// `resolveWsModelId`.
-#[napi(js_name = "resolveWsModelId")]
-pub fn resolve_ws_model_id(model: String) -> napi::Result<String> {
-    run(move || {
-        let model = crate::js::from_json(&model)?;
-        let out = port::resolve_ws_model_id(model)?;
-        crate::js::to_json(&out)
-    })
+/// `resolveWsModelId(model)` → the resolved model id (echoes the
+/// input for unmapped models).
+///
+/// Port of `resolveWsModelId` (`open-sse/executors/windsurf.js`).
+pub fn resolve_ws_model_id(model: &Value) -> Result<Value, String> {
+    port::resolve_ws_model_id(model.clone())
 }
 
-/// `buildGetChatMessageRequest`.
-#[napi(js_name = "buildGetChatMessageRequest")]
-pub fn build_get_chat_message_request(
-    api_key: String,
-    model: String,
-    messages: String,
-) -> napi::Result<String> {
-    run(move || {
-        let api_key = crate::js::from_json(&api_key)?;
-        let model = crate::js::from_json(&model)?;
-        let messages = crate::js::from_json(&messages)?;
-        let out = port::build_get_chat_message_request(api_key, model, messages)?;
-        crate::js::to_json(&out)
-    })
+/// `grpcWebFrame(payload)` → the gRPC-web frame bytes (the JS
+/// original returns a `Uint8Array`; the typed API returns `Vec<u8>`).
+///
+/// Port of `grpcWebFrame` (`open-sse/executors/windsurf.js`).
+pub fn grpc_web_frame(payload: &Value) -> Result<Vec<u8>, String> {
+    bytes_from_marker(port::grpc_web_frame(payload.clone())?, "grpc_web_frame")
 }
 
-/// `grpcWebFrame`.
-#[napi(js_name = "grpcWebFrame")]
-pub fn grpc_web_frame(payload: String) -> napi::Result<String> {
-    run(move || {
-        let payload = crate::js::from_json(&payload)?;
-        let out = port::grpc_web_frame(payload)?;
-        crate::js::to_json(&out)
-    })
-}
-
-/// `decodeCompletionChunk`.
-#[napi(js_name = "decodeCompletionChunk")]
-pub fn decode_completion_chunk(buf: String) -> napi::Result<String> {
-    run(move || {
-        let buf = crate::js::from_json(&buf)?;
-        let out = port::decode_completion_chunk(buf)?;
-        crate::js::to_json(&out)
-    })
-}
-
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-}
-
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    mut len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        if let Some((_, _, old)) = w.as_mut() {
-            // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-            let old = unsafe { old.as_mut() };
-            if let Some(owner) = old.get_mut(1) {
-                *owner = 0;
-            }
-        }
-        // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-        if let Some(owner) = unsafe { len.as_mut() }.get_mut(1) {
-            *owner = 1;
-        }
-        *w = Some((input, output, len));
-    });
-}
-
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
-
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
-                }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
-            }
-            Ok(()) => {}
-        }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
-        }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
-}
-
-static S_RESOLVE_WS_MODEL_ID_0: wire::Schema = wire::Schema::Dyn;
-static S_RESOLVE_WS_MODEL_ID_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `resolveWsModelId` over the binary wire.
-#[napi(js_name = "resolveWsModelIdWire")]
-pub fn resolve_ws_model_id_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let model: serde_json::Value = wire::read_value(r, &S_RESOLVE_WS_MODEL_ID_0)?;
-        let out = &port::resolve_ws_model_id(model)?;
-        wire::write_value(w, out, &S_RESOLVE_WS_MODEL_ID_OUT)?;
-        Ok(())
-    })
-}
-
-static S_GRPC_WEB_FRAME_0: wire::Schema = wire::Schema::Dyn;
-static S_GRPC_WEB_FRAME_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `grpcWebFrame` over the binary wire.
-#[napi(js_name = "grpcWebFrameWire")]
-pub fn grpc_web_frame_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let payload: serde_json::Value = wire::read_value(r, &S_GRPC_WEB_FRAME_0)?;
-        let out = &port::grpc_web_frame(payload)?;
-        wire::write_value(w, out, &S_GRPC_WEB_FRAME_OUT)?;
-        Ok(())
-    })
-}
-
-static S_DECODE_COMPLETION_CHUNK_0: wire::Schema = wire::Schema::Dyn;
-static S_DECODE_COMPLETION_CHUNK_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `decodeCompletionChunk` over the binary wire.
-#[napi(js_name = "decodeCompletionChunkWire")]
-pub fn decode_completion_chunk_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let buf: serde_json::Value = wire::read_value(r, &S_DECODE_COMPLETION_CHUNK_0)?;
-        let out = &port::decode_completion_chunk(buf)?;
-        wire::write_value(w, out, &S_DECODE_COMPLETION_CHUNK_OUT)?;
-        Ok(())
-    })
+/// `decodeCompletionChunk(buf)` → `{kind, …}` decoded chunk.
+///
+/// Port of `decodeCompletionChunk` (`open-sse/executors/windsurf.js`).
+/// `buf` accepts the same shapes the port does: a byte array or a
+/// `{"$bytes":[…]}` marker.
+pub fn decode_completion_chunk(buf: &Value) -> Result<Value, String> {
+    port::decode_completion_chunk(buf.clone())
 }

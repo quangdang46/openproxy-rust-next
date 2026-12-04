@@ -2,10 +2,7 @@ import { BaseExecutor } from "./base.js";
 import { proxyAwareFetch } from "../utils/proxyFetch.js";
 import { PROVIDERS } from "../config/providers.js";
 import { randomUUID } from "node:crypto";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustWindsurf = require("../../../../rust/executors-windsurf/index.cjs");
+import rustWindsurf from "../../rust-runtime/executors-windsurf.js"
 
 // WindsurfExecutor — Codeium gRPC-web chat.
 //

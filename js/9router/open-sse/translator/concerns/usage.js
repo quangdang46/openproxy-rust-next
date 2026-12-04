@@ -1,10 +1,7 @@
 // Build OpenAI usage object. Caller computes prompt/completion/total (provider math).
 // Optional details added only when > 0 (matches existing claude/gemini/codex behavior).
 // Per-provider raw token field-map + math lives in Rust (rust/translator-concerns).
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustConcerns = require("../../../../../rust/translator-concerns/index.cjs");
+import rustConcerns from "../../../rust-runtime/translator-concerns.js"
 
 export function buildUsage(...args) {
   return rustConcerns.buildUsage(...args);

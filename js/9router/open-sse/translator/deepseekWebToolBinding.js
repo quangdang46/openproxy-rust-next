@@ -11,7 +11,7 @@ import {
 } from "./webTools.js";
 
 const require = createRequire(import.meta.url);
-const rustDeepseekWebToolBinding = require("../../../../rust/deepseek-web-tool-binding/index.cjs");
+import rustDeepseekWebToolBinding from "../../rust-runtime/deepseek-web-tool-binding.js"
 
 const ajv = new Ajv2020({ strict: false, allErrors: false, validateFormats: false });
 const toolValidatorCache = new WeakMap();

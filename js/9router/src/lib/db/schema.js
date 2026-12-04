@@ -1,7 +1,4 @@
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustLibDb = require("../../../../../rust/lib-db/index.cjs");
+import rustLibDb from "../../../rust-runtime/lib-db.js"
 
 // ⚠️ AGENT/DEV: Bump this by +1 EVERY TIME you change the schema below
 // (add/remove/alter a table, column, or index in TABLES). It drives the

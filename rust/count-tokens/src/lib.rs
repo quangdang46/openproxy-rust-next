@@ -1,159 +1,170 @@
-//! JS bindings for `src/app/api/v1/messages/count_tokens/`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! Anthropic `count_tokens` estimator —
+//! `estimateAnthropicInputTokens`.
+//!
+//! Real-Rust port of `src/app/api/v1/messages/count_tokens/route.js`
+//! (`estimateAnthropicInputTokens`, route.js:61), migrated off the
+//! rust-anything JS-semantics scaffold. `OPTIONS`/`POST` stay JS-side
+//! (HTTP boundary); `POST` delegates counting here.
+//!
+//! Semantics: sums UTF-16 code-unit lengths of `system`, `tools` and
+//! each message's `content` (recursing into content blocks by `type`),
+//! then `Math.ceil(totalChars / 4)`. JS signature is
+//! `estimateAnthropicInputTokens(body = {})`: a missing/`undefined`
+//! argument counts as `{}`; an explicit `null` throws
+//! `TypeError: Cannot read properties of null (reading 'messages')`.
+//!
+//! API boundary: `body: &serde_json::Value` is the parsed request body.
+//! Pass `&Value::Null` to reproduce the JS `null` throw; pass
+//! `&json!({})` for the JS default. Non-object primitives count 0,
+//! matching the JS boxing behavior.
+//!
+//! Recorded-case verification: `tests/recorded.rs` replays the
+//! rust-anything `cases.jsonl` corpus (11 cases) through the typed API.
+//!
+//! Documented divergences (`INTENTIONAL_CHANGE` candidates — see
+//! docs/migration/real-crate-migration.md):
+//! - **`String(number)` formatting.** The JS original prints numbers
+//!   with `Number.prototype.toString` (exponent form outside
+//!   [1e-6, 1e21), `"Infinity"`/`"NaN"`); the typed API approximates
+//!   with Rust's shortest-round-trip `Display`, which never uses
+//!   exponent notation. Identical for the integer magnitudes token
+//!   counting actually sees; diverges for extreme floats.
+//! - **Wire markers** (`$undefined`, `$num`, …) are unrepresentable;
+//!   a marker object counts as a plain object (its keys' UTF-16
+//!   lengths), where JS would count the underlying primitive. The
+//!   recorded corpus's `{"$undefined":true}` arg yields 0 either way.
+//! - **Non-JSON JS values** (functions, symbols, bigint, class
+//!   instances with custom `toString`) cannot arrive over JSON.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,wire,port}.rs` + `src/napi.rs` are the rust-anything
+//! port-format scaffold, compiled only under the non-default
+//! `napi-compat` feature so `index.cjs` keeps working during the
+//! JS→Rust transition. Slated for deletion — see `Cargo.toml`.
 
-use napi_derive::napi;
-
-pub mod js;
-pub mod port;
-pub mod wire;
-
-#[allow(unused_imports)]
 use serde_json::Value;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+/// JS `String.prototype.length` counts UTF-16 code units.
+fn utf16_len(s: &str) -> f64 {
+    s.encode_utf16().count() as f64
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
+/// Approximation of JS `String(number)` for `countValueChars`.
+/// See divergences: Rust `Display` never emits exponent notation.
+fn js_number_to_string(n: f64) -> String {
+    if n.is_nan() {
+        return "NaN".to_string();
+    }
+    if n.is_infinite() {
+        return if n > 0.0 {
+            "Infinity".to_string()
+        } else {
+            "-Infinity".to_string()
+        };
+    }
+    if n == n.trunc() && n.abs() < 1e21 {
+        // Integral value: JS prints no fraction and no exponent.
+        format!("{n:.0}")
+    } else {
+        format!("{n}")
     }
 }
 
-/// `estimateAnthropicInputTokens`.
-#[napi(js_name = "estimateAnthropicInputTokens")]
-pub fn estimate_anthropic_input_tokens(body: String) -> napi::Result<String> {
-    run(move || {
-        let body = crate::js::from_json(&body)?;
-        let out = port::estimate_anthropic_input_tokens(body)?;
-        crate::js::to_json(&out)
-    })
+/// Port of `countValueChars` (`route.js:15`): sum of UTF-16 lengths over a
+/// JSON value. `null`/missing -> 0; numbers/booleans contribute
+/// `String(v).length`; arrays sum items; objects sum
+/// `key.length + countValueChars(value)`.
+fn count_value_chars(value: Option<&Value>) -> f64 {
+    let Some(value) = value else { return 0.0 };
+    match value {
+        Value::Null => 0.0,
+        Value::String(s) => utf16_len(s),
+        Value::Number(n) => utf16_len(&js_number_to_string(n.as_f64().unwrap_or(f64::NAN))),
+        Value::Bool(b) => utf16_len(if *b { "true" } else { "false" }),
+        Value::Array(items) => items.iter().map(|item| count_value_chars(Some(item))).sum(),
+        Value::Object(map) => map
+            .iter()
+            .map(|(key, item)| utf16_len(key) + count_value_chars(Some(item)))
+            .sum(),
+    }
 }
 
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-}
-
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    mut len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        if let Some((_, _, old)) = w.as_mut() {
-            // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-            let old = unsafe { old.as_mut() };
-            if let Some(owner) = old.get_mut(1) {
-                *owner = 0;
-            }
+/// Port of `countContentBlockChars` (`route.js:34`).
+fn count_content_block_chars(block: Option<&Value>) -> f64 {
+    let Some(block) = block else { return 0.0 };
+    if block.is_null() {
+        return 0.0;
+    }
+    if let Value::String(s) = block {
+        return utf16_len(s);
+    }
+    // JS `typeof block !== "object"` -> numbers/booleans go through
+    // countValueChars. Arrays have no `.type`, landing in `default` —
+    // same result either way.
+    if !block.is_object() {
+        return count_value_chars(Some(block));
+    }
+    let block_type = block.get("type").and_then(Value::as_str);
+    match block_type {
+        Some("text") => count_value_chars(block.get("text")),
+        Some("tool_use") => {
+            count_value_chars(block.get("name")) + count_value_chars(block.get("input"))
         }
-        // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-        if let Some(owner) = unsafe { len.as_mut() }.get_mut(1) {
-            *owner = 1;
+        Some("tool_result") => count_value_chars(block.get("content")),
+        Some("thinking") => count_value_chars(block.get("thinking")),
+        _ => count_value_chars(Some(block)),
+    }
+}
+
+/// Port of `countMessageChars` (`route.js:52`).
+fn count_message_chars(message: Option<&Value>) -> f64 {
+    // `!message || typeof message !== "object"` -> 0. Arrays have no
+    // `.content` key and contribute 0.
+    let Some(message) = message else { return 0.0 };
+    if !message.is_object() || message.is_null() {
+        return 0.0;
+    }
+    let content = message.get("content");
+    match content {
+        Some(Value::String(s)) => utf16_len(s),
+        Some(Value::Array(blocks)) => blocks
+            .iter()
+            .map(|block| count_content_block_chars(Some(block)))
+            .sum(),
+        other => count_value_chars(other),
+    }
+}
+
+/// Port of `estimateAnthropicInputTokens` (`route.js:61`).
+///
+/// Returns `Err` with the JS `TypeError` message where the source
+/// throws: an explicit `null` body. A missing argument in JS is the
+/// default `{}` — pass `&json!({})` (or any non-null value; primitives
+/// count 0).
+pub fn estimate_anthropic_input_tokens(body: &Value) -> Result<u64, String> {
+    if body.is_null() {
+        return Err("TypeError: Cannot read properties of null (reading 'messages')".to_string());
+    }
+    let messages = body.get("messages").and_then(Value::as_array);
+    let mut total_chars =
+        count_value_chars(body.get("system")) + count_value_chars(body.get("tools"));
+    if let Some(messages) = messages {
+        for msg in messages {
+            total_chars += count_message_chars(Some(msg));
         }
-        *w = Some((input, output, len));
-    });
+    }
+    // Math.ceil(totalChars / 4): totalChars is a non-negative integer.
+    Ok(((total_chars / 4.0).ceil()) as u64)
 }
 
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
+// ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
 
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
-                }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
-            }
-            Ok(()) => {}
-        }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
-        }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
-}
-
-static S_ESTIMATE_ANTHROPIC_INPUT_TOKENS_0: wire::Schema = wire::Schema::Dyn;
-static S_ESTIMATE_ANTHROPIC_INPUT_TOKENS_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `estimateAnthropicInputTokens` over the binary wire.
-#[napi(js_name = "estimateAnthropicInputTokensWire")]
-pub fn estimate_anthropic_input_tokens_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let body: serde_json::Value = wire::read_value(r, &S_ESTIMATE_ANTHROPIC_INPUT_TOKENS_0)?;
-        let out = &port::estimate_anthropic_input_tokens(body)?;
-        wire::write_value(w, out, &S_ESTIMATE_ANTHROPIC_INPUT_TOKENS_OUT)?;
-        Ok(())
-    })
-}
+#[cfg(feature = "napi-compat")]
+pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
+#[cfg(feature = "napi-compat")]
+pub mod port;
+#[cfg(feature = "napi-compat")]
+pub(crate) mod wire;

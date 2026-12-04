@@ -1,7 +1,4 @@
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustDbHelpers = require("../../../../../../rust/db-helpers/index.cjs");
+import rustDbHelpers from "../../../../rust-runtime/db-helpers.js"
 
 // Rust port: rust/db-helpers. The JS bodies are disabled; Rust errors propagate.
 export function parseJson(str, fallback = null) {

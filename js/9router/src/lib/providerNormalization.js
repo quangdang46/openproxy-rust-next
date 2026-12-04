@@ -1,8 +1,5 @@
 import { AI_PROVIDERS } from "../shared/constants/providers.js";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustSrcLib = require("../../../../rust/src-lib/index.cjs");
+import rustSrcLib from "../../rust-runtime/src-lib.js"
 
 /**
  * Detect xAI Grok models by id pattern (grok-*, Grok_*, etc).

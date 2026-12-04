@@ -1,9 +1,6 @@
 // Shared TTS helpers
 import { Buffer } from "node:buffer";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustTtsProviders = require("../../../../../rust/tts-providers/index.cjs");
+import rustTtsProviders from "../../../rust-runtime/tts-providers.js"
 
 export const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36";
 

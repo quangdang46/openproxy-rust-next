@@ -10,7 +10,7 @@ import { createRequire } from "node:module";
 import { CATALOG_FILE, CATALOG_RAW_FILE, CATALOG_VERSION, invalidateCatalog, installCatalogSource } from "open-sse/providers/catalogOverride.js";
 
 const require = createRequire(import.meta.url);
-const rustModelCatalog = require("../../../../../rust/model-catalog/index.cjs");
+import rustModelCatalog from "../../../rust-runtime/model-catalog.js"
 
 const CATALOG_URL = "https://models.dev/api.json";
 const FETCH_TIMEOUT_MS = 60000;

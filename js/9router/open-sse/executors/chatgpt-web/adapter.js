@@ -16,7 +16,7 @@ import { PlaywrightChatGptWebBrowserSession, runChatGptWebBrowserTurn } from "./
 import { buildToolModeResponse } from "../chatgptWebTools.js";
 
 const require = createRequire(import.meta.url);
-const rustAdapter = require("../../../../../rust/chatgpt-web-adapter/index.cjs");
+import rustAdapter from "../../../rust-runtime/chatgpt-web-adapter.js"
 
 const CHATGPT_WEB_PAGE_URL = "https://chatgpt.com/?temporary-chat=true";
 

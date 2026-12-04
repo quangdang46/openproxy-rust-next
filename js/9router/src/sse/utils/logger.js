@@ -1,9 +1,6 @@
 // Logger utility for cloud
 
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustSseUtils = require("../../../../../rust/sse-utils/index.cjs");
+import rustSseUtils from "../../../rust-runtime/sse-utils.js"
 
 const LOG_LEVELS = {
   DEBUG: 0,

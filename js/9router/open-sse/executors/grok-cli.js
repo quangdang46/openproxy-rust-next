@@ -15,10 +15,7 @@ import {
 import { MEMORY_CONFIG } from "../config/runtimeConfig.js";
 import { resolveSessionId } from "../utils/sessionManager.js";
 import { getConsistentMachineId } from "../shared/machineId.js";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustGrokCli = require("../../../../rust/executors-grok_cli/index.cjs");
+import rustGrokCli from "../../rust-runtime/executors-grok_cli.js"
 
 // Server-generated item id prefixes that /responses cannot resolve when store=false
 const SERVER_ID_PATTERN = /^(rs|fc|resp|msg)_/;

@@ -15,10 +15,7 @@ export {
 
 import { AI_PROVIDERS, isOpenAICompatibleProvider } from "./providers.js";
 import { PROVIDER_MODELS as MODELS } from "open-sse/config/providerModels.js";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustSharedConstants = require("../../../../../rust/shared-constants/index.cjs");
+import rustSharedConstants from "../../../rust-runtime/shared-constants.js"
 
 // Providers that accept any model (passthrough)
 const PASSTHROUGH_PROVIDERS = new Set(

@@ -1,9 +1,7 @@
 // Stateful decoder for ChatGPT's compact `delta_encoding: v1` document stream.
 // Pure codec slice ported to rust/chatgpt-web-delta; decoder state crosses
 // the N-API boundary as a serializable object.
-import { createRequire } from "node:module";
-const require = createRequire(import.meta.url);
-const rust = require("../../../../../rust/chatgpt-web-delta/index.cjs");
+import rust from "../../../rust-runtime/chatgpt-web-delta.js"
 
 export function parseChatGptWebEncodedItem(encodedItem) {
   return rust.parseChatGptWebEncodedItem(encodedItem);

@@ -3,9 +3,6 @@ import { PROVIDERS } from "../config/providers.js";
 import { buildCommandCodeHeaders } from "../shared/commandCodeHeaders.js";
 import { commandCodeToOpenAIResponse } from "../translator/response/commandcode-to-openai.js";
 import { SSE_DONE } from "../utils/sseConstants.js";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
 import rustCommandCode from "../../rust-runtime/executors-commandcode.js"
 
 /**

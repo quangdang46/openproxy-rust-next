@@ -1,33 +1,5 @@
 {
   "unit": "open-sse/shared/qoder/constants.js",
-  "files": 3,
-  "fingerprint": "0534bafedaae2818",
-  "loosened": {
-    "float_tolerance": null,
-    "ignore_key_order": false,
-    "messages": false
-  },
-  "cases": 248,
-  "cases_hash": "0dd51f2eb4e850de",
-  "coverage": {
-    "lines": 730,
-    "reached": 600,
-    "files": [
-      {
-        "file": "open-sse/shared/qoder/constants.js",
-        "lines": 225,
-        "reached": 225,
-        "missed": ""
-      },
-      {
-        "file": "/Users/tranquangdang21/Projects/openproxy-rust-next/rust/qoder-constants/index.cjs",
-        "lines": 505,
-        "reached": 375,
-        "missed": "9-20, 24-35, 38-40, 42-46, 75, 81-88, 103-105, 107-111, 118-122, 155, 177, 179-181, 183, 205-208, 229-232, 253-256, 277-280, 301-304, 325-328, 349-352, 373-376, 397-400, 421-424, 445-448, 470-473, 494-497, 505-511, 514-524"
-      }
-    ]
-  },
-  "generated": 248,
-  "dropped": 0,
-  "inapplicable": 0
+  "files": 1,
+  "fingerprint": "e62078945e6c777a"
 }

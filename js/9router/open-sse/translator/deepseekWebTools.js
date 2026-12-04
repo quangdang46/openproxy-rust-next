@@ -29,7 +29,7 @@ import {
 } from "./deepseekWebToolBinding.js";
 
 const require = createRequire(import.meta.url);
-const rustDeepSeekWebTools = require("../../../../rust/deepseekwebtools-rs/index.cjs");
+import rustDeepSeekWebTools from "../../rust-runtime/deepseekwebtools-rs.js"
 
 export {
   hasMalformedDeepSeekToolIntent,

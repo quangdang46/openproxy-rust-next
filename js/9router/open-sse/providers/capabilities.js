@@ -7,10 +7,7 @@
 // (not serializable), the latter owns the globalThis catalog slot.
 // Rust errors propagate.
 
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustProviderCapabilities = require("../../../../rust/provider-capabilities/index.cjs");
+import rustProviderCapabilities from "../../rust-runtime/provider-capabilities.js"
 
 const decode = (v) => v;
 

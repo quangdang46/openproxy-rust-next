@@ -11,7 +11,7 @@ import { createRequire } from "node:module";
 import { getCapabilitiesForModel } from "../../providers/capabilities.js";
 
 const require = createRequire(import.meta.url);
-const rustConcerns = require("../../../../../rust/translator-concerns/index.cjs");
+import rustConcerns from "../../../rust-runtime/translator-concerns.js"
 
 const { stripUnsupportedParamsEdits } = rustConcerns;
 

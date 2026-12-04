@@ -49,7 +49,7 @@ export {
 // provider refresh dispatch, vertex token minting, and retry orchestration
 // stay JS-side.
 const require = createRequire(import.meta.url);
-const rustTR = require("../../../../rust/token-refresh/index.cjs");
+import rustTR from "../../rust-runtime/token-refresh.js"
 
 // The port reports V8-style "TypeError: …" reasons; restore the class.
 function callRust(fn, ...args) {

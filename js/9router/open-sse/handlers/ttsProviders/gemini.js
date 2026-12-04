@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import { PROVIDER_MEDIA, PROVIDER_MODELS } from "../../providers/index.js";
 
 const require = createRequire(import.meta.url);
-const rustTtsProviders = require("../../../../../rust/tts-providers/index.cjs");
+import rustTtsProviders from "../../../rust-runtime/tts-providers.js"
 
 const TTS_CFG = PROVIDER_MEDIA["gemini"]?.ttsConfig || {};
 const TTS_BASE = TTS_CFG.baseUrl;

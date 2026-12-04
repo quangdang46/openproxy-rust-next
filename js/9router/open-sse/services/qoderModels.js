@@ -42,7 +42,7 @@ import {
 // and QODER_STATIC_MODEL_CONFIGS stay JS-side (the port embeds the two
 // display_name entries it reads).
 const require = createRequire(import.meta.url);
-const rustQM = require("../../../../rust/qoder-models/index.cjs");
+import rustQM from "../../rust-runtime/qoder-models.js"
 
 // The port reports V8-style "TypeError: …" reasons; restore the class.
 function callRust(fn, ...args) {

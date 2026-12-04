@@ -1,7 +1,4 @@
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustKiroIdp = require("../../../../../rust/kiro-external-idp/index.cjs");
+import rustKiroIdp from "../../../rust-runtime/kiro-external-idp.js"
 
 const MICROSOFT_TOKEN_ENDPOINT_HOSTS = new Set([
   "login.microsoftonline.com",

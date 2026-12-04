@@ -1,0 +1,55 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "src/app/api/cli-tools/cowork-settings/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "cowork-settings",
+  "exports": [],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "GET",
+      "file": "src/app/api/cli-tools/cowork-settings/route.js",
+      "line": 244,
+      "params": [],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "Next.js route handler: fs/os/crypto/machineId IO on Claude Desktop config dirs + NextResponse — IO-bound; next/server unresolvable outside Next bundler"
+    },
+    {
+      "name": "POST",
+      "file": "src/app/api/cli-tools/cowork-settings/route.js",
+      "line": 311,
+      "params": [
+        {
+          "name": "request",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "Next.js route handler: fs/os/crypto/machineId IO on Claude Desktop config dirs + NextResponse — IO-bound; next/server unresolvable outside Next bundler"
+    },
+    {
+      "name": "DELETE",
+      "file": "src/app/api/cli-tools/cowork-settings/route.js",
+      "line": 371,
+      "params": [],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "Next.js route handler: fs/os/crypto/machineId IO on Claude Desktop config dirs + NextResponse — IO-bound; next/server unresolvable outside Next bundler"
+    }
+  ]
+}

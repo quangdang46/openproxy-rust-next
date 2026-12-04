@@ -1,10 +1,7 @@
 // Provider definitions
 import REGISTRY from "open-sse/providers/registry/index.js";
 import { RISK_NOTICE } from "@/shared/constants/providersDisplay.js";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustSharedConstants = require("../../../../../rust/shared-constants/index.cjs");
+import rustSharedConstants from "../../../rust-runtime/shared-constants.js"
 
 const MEDIA_ENTRY_KEYS = [
   "serviceKinds", "ttsConfig", "sttConfig", "embeddingConfig",

@@ -16,7 +16,7 @@ import { createRequire } from "node:module";
 // private `modelSatisfies` stay JS-side — they need `getCapabilitiesForModel`
 // per model.
 const require = createRequire(import.meta.url);
-const rustCA = require("../../../../rust/capacity-adapter/index.cjs");
+import rustCA from "../../rust-runtime/capacity-adapter.js"
 
 const CAPABILITY_KEYS = ["vision", "pdf", "audioInput", "videoInput"];
 const HARD_CAPS = new Set(CAPABILITY_KEYS);

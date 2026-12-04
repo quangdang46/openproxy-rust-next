@@ -1,7 +1,4 @@
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustSharedUtils = require("../../../../../rust/shared-utils/index.cjs");
+import rustSharedUtils from "../../../rust-runtime/shared-utils.js"
 
 // Bulk-add API-key planner.
 //

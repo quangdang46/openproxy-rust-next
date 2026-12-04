@@ -11,10 +11,7 @@
  * include_usage-style chunk: `{choices:[{delta:{}, finish_reason}], usage}`.
  */
 
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustQoderSse = require("../../../../../rust/qoder-sse/index.cjs");
+import rustQoderSse from "../../../rust-runtime/qoder-sse.js"
 
 /**
  * Normalize Qoder/OpenAI usage into the shape stream.js + Claude translation

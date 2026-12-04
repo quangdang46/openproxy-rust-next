@@ -12,10 +12,7 @@
  * pattern-matching the plaintext request body.
  */
 
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustQoderEncoding = require("../../../../../rust/qoder-encoding/index.cjs");
+import rustQoderEncoding from "../../../rust-runtime/qoder-encoding.js"
 
 const QODER_STD_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 const QODER_CUSTOM_ALPHABET = "_doRTgHZBKcGVjlvpC,@aFSx#DPuNJme&i*MzLOEn)sUrthbf%Y^w.(kIQyXqWA!";

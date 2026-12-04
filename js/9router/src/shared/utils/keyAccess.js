@@ -1,7 +1,4 @@
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustSharedUtils = require("../../../../../rust/shared-utils/index.cjs");
+import rustSharedUtils from "../../../rust-runtime/shared-utils.js"
 
 // Per-API-key access control: pure helpers (no DB, no
 // request objects), shared by the DB repo, the API routes and the engine.

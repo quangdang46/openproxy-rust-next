@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 // `MODEL_LOCK_PREFIX`/`MODEL_LOCK_ALL` stay JS-side literals. Time-dependent
 // exports take a trailing `now` (epoch ms) injected via `Date.now()`.
 const require = createRequire(import.meta.url);
-const rustAF = require("../../../../rust/account-fallback/index.cjs");
+import rustAF from "../../rust-runtime/account-fallback.js"
 
 // The port reports V8-style "TypeError: …"/"RangeError: …" reasons; restore the class.
 function callRust(fn, ...args) {

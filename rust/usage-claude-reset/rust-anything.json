@@ -1,0 +1,37 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "src/app/api/usage/[connectionId]/claude-reset/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "usage-claude-reset",
+  "exports": [],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "POST",
+      "file": "src/app/api/usage/[connectionId]/claude-reset/route.js",
+      "line": 10,
+      "params": [
+        {
+          "name": "request",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "arg1",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "Route handler: open-sse/index side-effect + localDb + upstream consumeClaudeResetGrant API call + credential refresh — IO/network-bound"
+    }
+  ]
+}

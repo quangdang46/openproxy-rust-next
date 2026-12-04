@@ -1,6 +1,6 @@
 "use strict";
 
-const rustMitm = require("../../../../rust/mitm/index.cjs");
+const rustMitm = require("../../rust-runtime/mitm.js");
 
 // Rewrite Antigravity IDE markers on generation requests so upstream AG 2.x
 // backend accepts them. Catalog and other passthrough requests retain the

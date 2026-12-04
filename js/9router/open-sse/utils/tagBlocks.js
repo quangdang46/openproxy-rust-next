@@ -1,7 +1,4 @@
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustTagBlocks = require("../../../../rust/tag-blocks/index.cjs");
+import rustTagBlocks from "../../rust-runtime/tag-blocks.js"
 
 // RegExp objects carry no enumerable own properties, so they cannot cross the
 // bridge as-is; the port reads only `.source`/`.flags`, so pass that data.

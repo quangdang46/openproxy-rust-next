@@ -1,445 +1,261 @@
-//! JS bindings for `open-sse/services/tokenRefresh/`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! OAuth token-refresh helpers — `classifyOAuthRefreshError` and
+//! `refreshZedToken`.
+//!
+//! Real-Rust port of the pure/sync remainder of
+//! `open-sse/services/tokenRefresh/` (`providers.js`), migrated off the
+//! rust-anything JS-semantics scaffold.
+//!
+//! API boundary:
+//! - `classify_o_auth_refresh_error(error_text: Option<&str>,
+//!   status: Option<f64>) -> Value` — classifies a failed OAuth refresh
+//!   into `{status, code, description, permanent}`. `error_text` is the
+//!   raw provider error body (JSON text); `status` is the HTTP status.
+//!   Both map the JS `""`/`0` defaults to `None`.
+//! - `refresh_zed_token() -> Value` — Zed's refresh is a JS-side no-op
+//!   returning `null` (kept for signature parity).
+//!
+//! Everything else in `providers.js` stays JS-side (`js_only` in
+//! `rust-anything.json`): every `refresh*Token` provider call does
+//! async `fetch`/`proxyAwareFetch` network IO with module-level token
+//! caches, dynamic imports, `Date.now`/`AbortSignal` timeouts, and
+//! `dedupRefresh` holds callback + module `Map` state. Those exports
+//! remain in `index.cjs`; see `src/port.rs` stubs under `napi-compat`.
+//!
+//! Recorded-case verification: `tests/recorded.rs` replays the
+//! rust-anything `cases.jsonl` corpus (223 cases) through the typed API.
+//!
+//! Documented divergences (`INTENTIONAL_CHANGE` candidates — see
+//! docs/migration/real-crate-migration.md):
+//! - **`error_text: Option<&str>`** — JS `JSON.parse` stringifies any
+//!   non-string `errorText`; the typed API takes the string directly.
+//!   Corpus args that are objects/numbers are skipped in replay.
+//! - **`status: Option<f64>`** — JS echoes whatever `status` it was
+//!   given (any JSON value); the typed API takes a number (`None` →
+//!   the JS `0` default). Non-finite `f64` serializes as `null`
+//!   (`serde_json` cannot represent NaN/Infinity; the corpus's
+//!   `{"$num":…}` markers are skipped in replay).
+//! - **`JSON.parse` edge cases** (lone `\uXXXX` surrogates, f64-overflow
+//!   literals, `__proto__` keys) can diverge from V8 — flagged in
+//!   `port.rs`; plain JSON callers are unaffected.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,wire,port}.rs` + `src/napi.rs` are the rust-anything
+//! port-format scaffold, compiled only under the non-default
+//! `napi-compat` feature so `index.cjs` keeps working during the
+//! JS→Rust transition. Slated for deletion — see `Cargo.toml`.
 
-use napi_derive::napi;
+use serde_json::{Map, Value, json};
 
-pub mod js;
-pub mod port;
-pub mod wire;
-
-#[allow(unused_imports)]
-use serde_json::Value;
-
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
-}
-
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
-}
-
-#[allow(dead_code)]
-async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -> napi::Result<T> {
-    use futures::FutureExt as _;
-    match std::panic::AssertUnwindSafe(f).catch_unwind().await {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
-}
-
-/// `refreshXaiToken`.
-#[napi(js_name = "refreshXaiToken")]
-pub async fn refresh_xai_token(refresh_token: String, log: String) -> napi::Result<String> {
-    run_async(async move {
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let log = crate::js::from_json(&log)?;
-        let out = port::refresh_xai_token(refresh_token, log).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `refreshAccessToken`.
-#[napi(js_name = "refreshAccessToken")]
-pub async fn refresh_access_token(
-    provider: String,
-    refresh_token: String,
-    credentials: String,
-    log: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let provider = crate::js::from_json(&provider)?;
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let credentials = crate::js::from_json(&credentials)?;
-        let log = crate::js::from_json(&log)?;
-        let out = port::refresh_access_token(provider, refresh_token, credentials, log).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `refreshKimiToken`.
-#[napi(js_name = "refreshKimiToken")]
-pub async fn refresh_kimi_token(
-    refresh_token: String,
-    credentials: String,
-    log: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let credentials = crate::js::from_json(&credentials)?;
-        let log = crate::js::from_json(&log)?;
-        let out = port::refresh_kimi_token(refresh_token, credentials, log).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `refreshClineToken`.
-#[napi(js_name = "refreshClineToken")]
-pub async fn refresh_cline_token(refresh_token: String, log: String) -> napi::Result<String> {
-    run_async(async move {
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let log = crate::js::from_json(&log)?;
-        let out = port::refresh_cline_token(refresh_token, log).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `refreshClaudeOAuthToken`.
-#[napi(js_name = "refreshClaudeOAuthToken")]
-pub async fn refresh_claude_o_auth_token(
-    refresh_token: String,
-    log: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let log = crate::js::from_json(&log)?;
-        let out = port::refresh_claude_o_auth_token(refresh_token, log).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `refreshGoogleToken`.
-#[napi(js_name = "refreshGoogleToken")]
-pub async fn refresh_google_token(
-    refresh_token: String,
-    client_id: String,
-    client_secret: String,
-    log: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let client_id = crate::js::from_json(&client_id)?;
-        let client_secret = crate::js::from_json(&client_secret)?;
-        let log = crate::js::from_json(&log)?;
-        let out = port::refresh_google_token(refresh_token, client_id, client_secret, log).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `classifyOAuthRefreshError`.
-#[napi(js_name = "classifyOAuthRefreshError")]
+/// Port of `classifyOAuthRefreshError` (`providers.js:236`).
+///
+/// `error_text`: the raw provider error body — parsed as JSON when
+/// non-empty (`errorText ? JSON.parse(errorText) : null`, parse
+/// failures → `null`, matching the JS try/catch). `status`: the HTTP
+/// status echoed into the result (`None` → `0`, the JS default).
 pub fn classify_o_auth_refresh_error(
-    error_text: Option<String>,
+    error_text: Option<&str>,
     status: Option<f64>,
-) -> napi::Result<String> {
-    run(move || {
-        let out = port::classify_o_auth_refresh_error(error_text, status)?;
-        crate::js::to_json(&out)
-    })
+) -> Value {
+    // `errorText ? JSON.parse(errorText) : null` inside try/catch.
+    let parsed = match error_text {
+        Some(t) if !t.is_empty() => serde_json::from_str::<Value>(t).unwrap_or(Value::Null),
+        _ => Value::Null,
+    };
+
+    let error = prop(&parsed, "error");
+    // `parsed?.error?.code` — `.code` only exists on object receivers.
+    let error_code = error.and_then(|e| prop(e, "code"));
+    let p_error_code = prop(&parsed, "error_code");
+    let empty = Value::String(String::new());
+
+    // `error?.code || error || parsed?.error_code || ""`.
+    let code = or_chain(
+        &[error_code, error, p_error_code, Some(&empty)],
+        &empty,
+    );
+
+    // `parsed?.error_description || parsed?.message || errorText || ""`.
+    let error_text_v = error_text
+        .filter(|t| !t.is_empty())
+        .map(|t| Value::String(t.to_string()));
+    let description = or_chain(
+        &[
+            prop(&parsed, "error_description"),
+            prop(&parsed, "message"),
+            error_text_v.as_ref(),
+            Some(&empty),
+        ],
+        &empty,
+    );
+
+    let combined = format!(
+        "{} {}",
+        js_to_string(&code),
+        js_to_string(&description)
+    )
+    .to_lowercase();
+    let permanent = [
+        "refresh_token_expired",
+        "refresh_token_reused",
+        "refresh_token_invalidated",
+        "invalid_grant",
+    ]
+    .iter()
+    .any(|m| combined.contains(m));
+
+    let mut out = Map::new();
+    // `status` echoes the raw JS value; `serde_json` maps non-finite
+    // f64 to null (documented divergence).
+    out.insert("status".into(), js_number_value(status.unwrap_or(0.0)));
+    out.insert("code".into(), code);
+    out.insert("description".into(), description);
+    out.insert("permanent".into(), Value::Bool(permanent));
+    Value::Object(out)
 }
 
-/// `refreshCodexToken`.
-#[napi(js_name = "refreshCodexToken")]
-pub async fn refresh_codex_token(refresh_token: String, log: String) -> napi::Result<String> {
-    run_async(async move {
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let log = crate::js::from_json(&log)?;
-        let out = port::refresh_codex_token(refresh_token, log).await?;
-        crate::js::to_json(&out)
-    })
-    .await
+/// Port of `refreshZedToken` (`providers.js:693`) — always `null`.
+pub fn refresh_zed_token() -> Value {
+    Value::Null
 }
 
-/// `refreshKiroToken`.
-#[napi(js_name = "refreshKiroToken")]
-pub async fn refresh_kiro_token(
-    refresh_token: String,
-    provider_specific_data: String,
-    log: String,
-    proxy_options: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let provider_specific_data = crate::js::from_json(&provider_specific_data)?;
-        let log = crate::js::from_json(&log)?;
-        let proxy_options = crate::js::from_json(&proxy_options)?;
-        let out =
-            port::refresh_kiro_token(refresh_token, provider_specific_data, log, proxy_options)
-                .await?;
-        crate::js::to_json(&out)
-    })
-    .await
+// ---- plain-JSON JS-semantics helpers -----------------------------------------
+
+/// `obj[key]` on a plain JSON object; `None` for non-objects/missing.
+fn prop<'a>(obj: &'a Value, key: &str) -> Option<&'a Value> {
+    obj.as_object().and_then(|o| o.get(key))
 }
 
-/// `refreshIflowToken`.
-#[napi(js_name = "refreshIflowToken")]
-pub async fn refresh_iflow_token(refresh_token: String, log: String) -> napi::Result<String> {
-    run_async(async move {
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let log = crate::js::from_json(&log)?;
-        let out = port::refresh_iflow_token(refresh_token, log).await?;
-        crate::js::to_json(&out)
-    })
-    .await
+/// JS truthiness over plain JSON: `null`, `false`, `0`, `""` are falsy;
+/// objects/arrays are always truthy.
+fn js_truthy(v: &Value) -> bool {
+    match v {
+        Value::Null => false,
+        Value::Bool(b) => *b,
+        Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0),
+        Value::String(s) => !s.is_empty(),
+        Value::Array(_) | Value::Object(_) => true,
+    }
 }
 
-/// `refreshGitHubToken`.
-#[napi(js_name = "refreshGitHubToken")]
-pub async fn refresh_git_hub_token(refresh_token: String, log: String) -> napi::Result<String> {
-    run_async(async move {
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let log = crate::js::from_json(&log)?;
-        let out = port::refresh_git_hub_token(refresh_token, log).await?;
-        crate::js::to_json(&out)
-    })
-    .await
+/// JSON number that round-trips like the JS original: integral values
+/// serialize as integers (`1`, not `1.0`); non-finite f64 → `null`
+/// (`serde_json` cannot represent NaN/Infinity — documented divergence).
+fn js_number_value(x: f64) -> Value {
+    if x.is_finite() && x.fract() == 0.0 && x.abs() < 9.0e18 {
+        return json!(x as i64);
+    }
+    serde_json::Number::from_f64(x).map(Value::Number).unwrap_or(Value::Null)
 }
 
-/// `refreshCopilotToken`.
-#[napi(js_name = "refreshCopilotToken")]
-pub async fn refresh_copilot_token(
-    github_access_token: String,
-    log: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let github_access_token = crate::js::from_json(&github_access_token)?;
-        let log = crate::js::from_json(&log)?;
-        let out = port::refresh_copilot_token(github_access_token, log).await?;
-        crate::js::to_json(&out)
-    })
-    .await
+/// `a || b || … || fallback` — first JS-truthy candidate, else `fallback`.
+fn or_chain<'a>(cands: &[Option<&'a Value>], fallback: &'a Value) -> Value {
+    for c in cands.iter().flatten() {
+        if js_truthy(c) {
+            return (*c).clone();
+        }
+    }
+    fallback.clone()
 }
 
-/// `refreshCodebuddyToken`.
-#[napi(js_name = "refreshCodebuddyToken")]
-pub async fn refresh_codebuddy_token(refresh_token: String, log: String) -> napi::Result<String> {
-    run_async(async move {
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let log = crate::js::from_json(&log)?;
-        let out = port::refresh_codebuddy_token(refresh_token, log).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `refreshCodebuddyIntlToken`.
-#[napi(js_name = "refreshCodebuddyIntlToken")]
-pub async fn refresh_codebuddy_intl_token(
-    refresh_token: String,
-    log: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let log = crate::js::from_json(&log)?;
-        let out = port::refresh_codebuddy_intl_token(refresh_token, log).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `refreshTraeToken`.
-#[napi(js_name = "refreshTraeToken")]
-pub async fn refresh_trae_token(
-    refresh_token: String,
-    credentials: String,
-    log: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let credentials = crate::js::from_json(&credentials)?;
-        let log = crate::js::from_json(&log)?;
-        let out = port::refresh_trae_token(refresh_token, credentials, log).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `refreshZedToken`.
-#[napi(js_name = "refreshZedToken")]
-pub fn refresh_zed_token() -> napi::Result<String> {
-    run(move || {
-        let out = port::refresh_zed_token()?;
-        crate::js::to_json(&out)
-    })
-}
-
-/// `refreshWindsurfToken`.
-#[napi(js_name = "refreshWindsurfToken")]
-pub async fn refresh_windsurf_token(credentials: String, log: String) -> napi::Result<String> {
-    run_async(async move {
-        let credentials = crate::js::from_json(&credentials)?;
-        let log = crate::js::from_json(&log)?;
-        let out = port::refresh_windsurf_token(credentials, log).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `refreshMiniMaxCodeToken`.
-#[napi(js_name = "refreshMiniMaxCodeToken")]
-pub async fn refresh_mini_max_code_token(
-    provider: String,
-    refresh_token: String,
-    log: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let provider = crate::js::from_json(&provider)?;
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let log = crate::js::from_json(&log)?;
-        let out = port::refresh_mini_max_code_token(provider, refresh_token, log).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `refreshNousToken`.
-#[napi(js_name = "refreshNousToken")]
-pub async fn refresh_nous_token(refresh_token: String, log: String) -> napi::Result<String> {
-    run_async(async move {
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let log = crate::js::from_json(&log)?;
-        let out = port::refresh_nous_token(refresh_token, log).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-}
-
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    mut len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        if let Some((_, _, old)) = w.as_mut() {
-            // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-            let old = unsafe { old.as_mut() };
-            if let Some(owner) = old.get_mut(1) {
-                *owner = 0;
+/// `String(v)` for the template literal `` `${code} ${description}` ``:
+/// strings as-is, numbers via JS `Number::toString`, `null` → `"null"`,
+/// booleans → `"true"`/`"false"`, arrays → `Array#toString`
+/// (`,`-join, nullish elements → `""`), other objects →
+/// `"[object Object]"`.
+fn js_to_string(v: &Value) -> String {
+    match v {
+        Value::Null => "null".into(),
+        Value::Bool(b) => {
+            if *b {
+                "true".into()
+            } else {
+                "false".into()
             }
         }
-        // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-        if let Some(owner) = unsafe { len.as_mut() }.get_mut(1) {
-            *owner = 1;
-        }
-        *w = Some((input, output, len));
-    });
-}
-
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
-
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
+        Value::Number(n) => number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::String(s) => s.clone(),
+        Value::Array(a) => a
+            .iter()
+            .map(|x| {
+                if x.is_null() {
+                    String::new()
+                } else {
+                    js_to_string(x)
                 }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
-            }
-            Ok(()) => {}
+            })
+            .collect::<Vec<_>>()
+            .join(","),
+        Value::Object(_) => "[object Object]".into(),
+    }
+}
+
+/// JS `Number.prototype.toString()` (what `${n}` and `String(n)` print):
+/// `1e+21`, `5e-324`, `0` for `-0`, `NaN`, `Infinity`, and the shortest
+/// digits that read back as the same number. Copied verbatim from the
+/// scaffold's `src/js.rs` (same implementation used across crates).
+fn number_to_string(x: f64) -> String {
+    if x.is_nan() {
+        return "NaN".into();
+    }
+    if x.is_infinite() {
+        return if x > 0.0 { "Infinity" } else { "-Infinity" }.into();
+    }
+    if x == 0.0 {
+        return "0".into();
+    }
+    if x.fract() == 0.0 && x.abs() < 9007199254740992.0 {
+        return (x as i64).to_string();
+    }
+    let json = serde_json::to_string(&x).unwrap_or_default();
+    let (sign, json) = match json.strip_prefix('-') {
+        Some(rest) => ("-", rest),
+        None => ("", json.as_str()),
+    };
+    let (mantissa, exponent) = match json.find(['e', 'E']) {
+        Some(i) => (&json[..i], json[i + 1..].parse::<i64>().unwrap_or(0)),
+        None => (json, 0),
+    };
+    let (int, frac) = mantissa.split_once('.').unwrap_or((mantissa, ""));
+    let all = format!("{int}{frac}");
+    let lead = all.len() - all.trim_start_matches('0').len();
+    let digits = all[lead..].trim_end_matches('0');
+    let k = digits.len() as i64;
+    let n = int.len() as i64 - lead as i64 + exponent;
+    let mut out = String::with_capacity(digits.len() + 8);
+    out.push_str(sign);
+    if k <= n && n <= 21 {
+        out.push_str(digits);
+        out.extend(std::iter::repeat_n('0', (n - k) as usize));
+    } else if 0 < n && n <= 21 {
+        out.push_str(&digits[..n as usize]);
+        out.push('.');
+        out.push_str(&digits[n as usize..]);
+    } else if -6 < n && n <= 0 {
+        out.push_str("0.");
+        out.extend(std::iter::repeat_n('0', (-n) as usize));
+        out.push_str(digits);
+    } else {
+        let e = n - 1;
+        out.push_str(&digits[..1]);
+        if k > 1 {
+            out.push('.');
+            out.push_str(&digits[1..]);
         }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
-        }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
+        out.push('e');
+        out.push(if e < 0 { '-' } else { '+' });
+        out.push_str(&e.abs().to_string());
+    }
+    out
 }
 
-static S_CLASSIFY_O_AUTH_REFRESH_ERROR_OUT: wire::Schema = wire::Schema::Dyn;
+// ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
 
-/// `classifyOAuthRefreshError` over the binary wire.
-#[napi(js_name = "classifyOAuthRefreshErrorWire")]
-pub fn classify_o_auth_refresh_error_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let error_text: Option<String> = r.opt_js(|r| r.string16())?;
-        let status: Option<f64> = r.opt_js(|r| r.f64())?;
-        let out = &port::classify_o_auth_refresh_error(error_text, status)?;
-        wire::write_value(w, out, &S_CLASSIFY_O_AUTH_REFRESH_ERROR_OUT)?;
-        Ok(())
-    })
-}
-
-static S_REFRESH_ZED_TOKEN_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `refreshZedToken` over the binary wire.
-#[napi(js_name = "refreshZedTokenWire")]
-pub fn refresh_zed_token_wire() -> napi::Result<f64> {
-    wire_io(|_r, w| {
-        let out = &port::refresh_zed_token()?;
-        wire::write_value(w, out, &S_REFRESH_ZED_TOKEN_OUT)?;
-        Ok(())
-    })
-}
+#[cfg(feature = "napi-compat")]
+pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
+#[cfg(feature = "napi-compat")]
+pub mod port;
+#[cfg(feature = "napi-compat")]
+pub(crate) mod wire;

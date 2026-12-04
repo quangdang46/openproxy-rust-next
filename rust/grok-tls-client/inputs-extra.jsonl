@@ -1,0 +1,10 @@
+{"fn":"isCloudflareChallenge","args":["Just a moment..."]}
+{"fn":"isCloudflareChallenge","args":["ATTENTION REQUIRED"]}
+{"fn":"isCloudflareChallenge","args":["cf-mitigated: challenge"]}
+{"fn":"isCloudflareChallenge","args":["hello world"]}
+{"fn":"isCloudflareChallenge","args":[""]}
+{"fn":"isCloudflareChallenge","args":["Just A MOMENT"]}
+{"fn":"isCloudflareChallenge","args":["attention required!"]}
+{"fn":"isCloudflareChallenge","args":["prefix cf-mitigated suffix"]}
+{"fn":"isCloudflareChallenge","args":["JÜST A MOMENT"]}
+{"fn":"isCloudflareChallenge","args":["cf-MITIGATED"]}

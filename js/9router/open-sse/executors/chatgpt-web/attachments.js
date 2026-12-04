@@ -9,7 +9,7 @@ import { createRequire } from "node:module";
 import { sniffImageFormat, sniffImageDimensions, MAX_IMAGE_DECODE_EDGE, MAX_IMAGE_PIXELS } from "./imageSniff.js";
 
 const require = createRequire(import.meta.url);
-const rustAttachments = require("../../../../../rust/chatgpt-web-attachments/index.cjs");
+import rustAttachments from "../../../rust-runtime/chatgpt-web-attachments.js"
 
 export const MAX_CHATGPT_WEB_ATTACHMENTS = 10;
 export const MAX_CHATGPT_WEB_IMAGE_BYTES = 20 * 1024 * 1024;

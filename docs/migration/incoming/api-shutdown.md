@@ -2,7 +2,7 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `src/app/api/shutdown/` (`POST`) | behavioral-spec — n/a (Next.js route glue) | local | no (pending enable) | record impossible — module unimportable; 0 cases | BLOCKED |
+| `src/app/api/shutdown/` (0 ported; `POST` js_only) | behavioral-spec — n/a (Next.js route glue) | local | no (pending enable) | record 0 cases (all exports js_only); diff n/a; gate fail — behavior only | PARTIAL |
 
 Notes: 24-LOC route (`src/app/api/shutdown/route.js`). Sole export
 `POST` (route.js:4): refuses in production
@@ -19,5 +19,8 @@ as `version-shutdown.md`, PARTIAL with a js_only crate). This top-level
 shared secret.
 
 Evidence: `import('next/server')` → `ERR_MODULE_NOT_FOUND` under plain
-Node. Scaffold not kept; no coverage faked. Orchestrator: keep JS —
-dev-only shutdown hook.
+Node (record-stderr). `rust-anything record` now runs clean and yields
+0 cases — js_only exports are not recorded. Scaffold `rust/api-shutdown`:
+port.rs holds a compiling `Err("js_only: …")` stub; gate passes all
+checks except `behavior`. Orchestrator: keep JS — dev-only shutdown hook;
+do NOT enable.

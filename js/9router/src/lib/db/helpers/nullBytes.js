@@ -1,7 +1,4 @@
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustDbHelpers = require("../../../../../../rust/db-helpers/index.cjs");
+import rustDbHelpers from "../../../../rust-runtime/db-helpers.js"
 
 /**
  * SQLite binds TEXT as a NUL-terminated C string, so a bound string that

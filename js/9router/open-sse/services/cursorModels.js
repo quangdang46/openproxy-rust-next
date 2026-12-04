@@ -16,7 +16,7 @@ import { buildCursorHeaders } from "../utils/cursorChecksum.js";
 // inlines decodeVarint/decodeField/decodeMessage). The fetch/cache/http2
 // half below stays JS-side.
 const require = createRequire(import.meta.url);
-const rustCM = require("../../../../rust/cursor-models/index.cjs");
+import rustCM from "../../rust-runtime/cursor-models.js"
 
 // The port reports V8-style "TypeError: …" reasons; restore the class.
 function callRust(fn, ...args) {

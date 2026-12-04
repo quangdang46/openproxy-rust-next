@@ -8,7 +8,7 @@ import { getClaudeCliVersion } from "./claudeCliVersion.js";
 // decloakStreamChunk. `applyCloaking` and its private helpers stay JS-side —
 // they need randomBytes/randomUUID/sha256 and the billing-header version.
 const require = createRequire(import.meta.url);
-const rustCC = require("../../../../rust/claude-cloaking/index.cjs");
+import rustCC from "../../rust-runtime/claude-cloaking.js"
 
 const CC_ENTRYPOINT = "sdk-cli";
 

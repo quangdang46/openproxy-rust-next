@@ -1,8 +1,5 @@
 import { GOOGLE_TTS_LANGUAGES } from "./googleTtsLanguages.js";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustOpenSseConfig = require("../../../../rust/open-sse-config/index.cjs");
+import rustOpenSseConfig from "../../rust-runtime/open-sse-config.js"
 
 // ── Voice definitions (DRY — reused across providers) ──────────────────────
 const VOICES = {

@@ -1,7 +1,4 @@
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustMuseWeb = require("../../../../../rust/muse-web/index.cjs");
+import rustMuseWeb from "../../../rust-runtime/muse-web.js"
 
 // muse.ai session facts: cookie parsing and the /api/session renewal flow.
 //

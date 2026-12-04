@@ -20,10 +20,9 @@
 // sync: an advertised model with no entry here fails closed as `unknown_model`,
 // which is the intended, honest behavior for a model this module cannot yet
 // select.
-import { createRequire } from "node:module";
-const require = createRequire(import.meta.url);
+import rustGeminiWebModeSelection from "../../../rust-runtime/gemini-web-mode-selection.js";
 const { resolveGeminiModelMode, describeModeSelectionFailure } =
-  require("../../../../../rust/gemini-web-mode-selection/index.cjs");
+  rustGeminiWebModeSelection;
 
 export const GEMINI_WEB_MODEL_MODES = {
   "gemini-3.1-pro": { id: "gemini-3.1-pro", isDefault: true },

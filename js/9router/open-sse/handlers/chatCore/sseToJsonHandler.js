@@ -7,9 +7,6 @@ import { openAICompletionToClaudeMessage } from "../../translator/concerns/claud
 import { PROVIDERS } from "../../config/providers.js";
 import { buildRequestDetail, extractRequestConfig, saveUsageStats, formatDoneLine } from "./requestDetail.js";
 import { ROLE, RESPONSES_ITEM } from "../../translator/schema/index.js";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
 import rustChatCore from "../../../rust-runtime/chat-core.js"
 
 // Responses-API providers (e.g. codex) may emit SSE without content-type + use Responses output shape

@@ -1,8 +1,5 @@
 import { FORMATS } from "../../translator/formats.js";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustProviderModels = require("../../../../../rust/provider-models/index.cjs");
+import rustProviderModels from "../../../rust-runtime/provider-models.js"
 
 // Codex auto-generates a "-review" variant for each llm model (review quota family)
 export const CODEX_REVIEW_SUFFIX = "-review";

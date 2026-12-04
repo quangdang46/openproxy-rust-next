@@ -5,10 +5,7 @@
 // aliases argument may be an async getter; it delegates to the ported
 // primitives below.
 
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustModel = require("../../../../rust/model-utils/index.cjs");
+import rustModel from "../../rust-runtime/model-utils.js"
 
 // The port reports V8-style "TypeError: …" reasons; restore the class.
 function callRust(fn, ...args) {

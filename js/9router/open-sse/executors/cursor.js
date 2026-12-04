@@ -21,10 +21,7 @@ import { ROLE, OPENAI_BLOCK } from "../translator/schema/index.js";
 import { proxyAwareFetch } from "../utils/proxyFetch.js";
 import zlib from "zlib";
 import crypto from "crypto";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustCursor = require("../../../../rust/executors-cursor/index.cjs");
+import rustCursor from "../../rust-runtime/executors-cursor.js"
 
 // Detect cloud environment
 const isCloudEnv = () => {

@@ -1,4 +1,4 @@
-import sessionManagerRust from "../../../../rust/session-manager/index.cjs";
+import sessionManagerRust from "../../rust-runtime/session-manager.js";
 
 /**
  * Session Manager for Antigravity Cloud Code

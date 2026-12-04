@@ -1,4 +1,4 @@
-import upstreamHeadersRust from "../../../../rust/upstream-headers/index.cjs";
+import upstreamHeadersRust from "../../rust-runtime/upstream-headers.js";
 
 /**
  * Keep only the upstream headers safe to forward to the client:

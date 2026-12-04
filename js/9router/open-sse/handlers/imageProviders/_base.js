@@ -1,8 +1,5 @@
 // Shared helpers for image provider adapters
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustImageProviders = require("../../../../../rust/image-providers/index.cjs");
+import rustImageProviders from "../../../rust-runtime/image-providers.js"
 
 export const POLL_INTERVAL_MS = 1500;
 export const POLL_TIMEOUT_MS = 120000;

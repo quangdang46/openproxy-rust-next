@@ -1,7 +1,4 @@
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustSharedUtils = require("../../../../../rust/shared-utils/index.cjs");
+import rustSharedUtils from "../../../rust-runtime/shared-utils.js"
 
 // Rust port: rust/shared-utils. The JS bodies are disabled; Rust errors propagate.
 export function filterProxyPools(pools, status) {

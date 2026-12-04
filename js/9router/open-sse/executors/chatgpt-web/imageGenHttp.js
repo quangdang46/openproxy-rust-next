@@ -9,7 +9,7 @@ import { createRequire } from "node:module";
 import { SENTINEL_HEADERS, fetchSentinelHeaders } from "./sentinel.js";
 
 const require = createRequire(import.meta.url);
-const rustImageGenHttp = require("../../../../../rust/chatgpt-web-imagegen-http/index.cjs");
+import rustImageGenHttp from "../../../rust-runtime/chatgpt-web-imagegen-http.js"
 
 const MAX_SSE_BYTES = 16 * 1024 * 1024;
 const MAX_CONVERSATION_BYTES = 32 * 1024 * 1024;

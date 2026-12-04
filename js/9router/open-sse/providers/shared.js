@@ -1,9 +1,6 @@
 import { setClaudeCliFallback } from "../utils/claudeCliVersion.js";
 import { platform, arch } from "os";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustProviderRegistry = require("../../../../rust/provider-registry/index.cjs");
+import rustProviderRegistry from "../../rust-runtime/provider-registry.js"
 
 // === OS/Arch helpers (Stainless fingerprint) ===
 export function mapStainlessOs() {

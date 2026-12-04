@@ -5,10 +5,7 @@ export { getProviderIconSrc, markProviderIconMissing, resolveProviderIconId } fr
 export { parseSearchQuery, matchesSearch, filterModelsByQuery } from "./modelSearchFilter";
 
 import { v4 as uuidv4 } from "uuid";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustSharedUtils = require("../../../../../rust/shared-utils/index.cjs");
+import rustSharedUtils from "../../../rust-runtime/shared-utils.js"
 
 /**
  * Generate unique ID (UUID v4)

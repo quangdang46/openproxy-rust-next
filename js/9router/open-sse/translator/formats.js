@@ -1,7 +1,4 @@
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustFormats = require("../../../../rust/translator-formats/index.cjs");
+import rustFormats from "../../rust-runtime/translator-formats.js"
 
 // Format identifiers
 export const FORMATS = {

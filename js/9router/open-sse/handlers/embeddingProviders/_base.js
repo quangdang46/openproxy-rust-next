@@ -1,8 +1,5 @@
 // Shared embedding helpers
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustEmbeddingProviders = require("../../../../../rust/embedding-providers/index.cjs");
+import rustEmbeddingProviders from "../../../rust-runtime/embedding-providers.js"
 
 // Rust port: rust/embedding-providers. The JS body is disabled; Rust errors propagate.
 export function bearerAuth(creds) {

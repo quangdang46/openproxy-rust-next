@@ -1,9 +1,6 @@
 import { saveRequestUsage, appendRequestLog, saveRequestDetail } from "@/lib/usageDb.js";
 import { COLORS } from "../../utils/stream.js";
 import { canonicalizeUsage } from "../../utils/usageTracking.js";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
 import rustChatCore from "../../../rust-runtime/chat-core.js"
 
 // Rust port: rust/chat-core. The JS bodies below are disabled; Rust errors propagate.

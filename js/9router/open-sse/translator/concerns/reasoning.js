@@ -1,7 +1,4 @@
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustConcerns = require("../../../../../rust/translator-concerns/index.cjs");
+import rustConcerns from "../../../rust-runtime/translator-concerns.js"
 
 // Build OpenAI delta carrying reasoning_content (optional leading assistant role)
 // Ported to Rust (rust/translator-concerns).

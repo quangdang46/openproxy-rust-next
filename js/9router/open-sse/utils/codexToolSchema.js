@@ -25,10 +25,7 @@
 // JS (object identity cannot cross the N-API bridge); the wrapper applies it
 // with the same `++` numeric semantics and strict-mode TypeErrors.
 
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustSchema = require("../../../../rust/codex-tool-schema/index.cjs");
+import rustSchema from "../../rust-runtime/codex-tool-schema.js"
 
 export function hasUnicodePropertyEscape(pattern) {
   return rustSchema.hasUnicodePropertyEscape(pattern);

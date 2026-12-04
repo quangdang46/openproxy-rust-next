@@ -1,4 +1,4 @@
-import webCookieAuthRust from "../../../../rust/web-cookie-auth/index.cjs";
+import webCookieAuthRust from "../../rust-runtime/web-cookie-auth.js";
 
 export function stripCookieInputPrefix(rawValue) {
   return webCookieAuthRust.stripCookieInputPrefix(rawValue);

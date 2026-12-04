@@ -1,7 +1,4 @@
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustProviderModels = require("../../../../../rust/provider-models/index.cjs");
+import rustProviderModels from "../../../rust-runtime/provider-models.js"
 
 // Derive a display name from a model id when the entry omits `name` (mirrors PATTERN_PRICING).
 // Provider entries that ship their own `name` always win; this is only a fallback for terse entries.

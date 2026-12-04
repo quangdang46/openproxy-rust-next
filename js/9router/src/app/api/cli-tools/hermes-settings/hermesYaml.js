@@ -13,9 +13,6 @@
 // to the native module; only the regex constants stay JS-side (they document
 // the on-disk shapes and are part of the module surface).
 
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
 import rustHermesSettings from "../../../../../rust-runtime/hermes-settings.js"
 
 const {

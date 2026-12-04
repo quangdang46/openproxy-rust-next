@@ -8,7 +8,7 @@ import {
 import { revive } from "../../../../../rust/kiro-to-claude-response/revive.mjs";
 
 const require = createRequire(import.meta.url);
-const rustKiro = require("../../../../../rust/kiro-to-claude-response/index.cjs");
+import rustKiro from "../../../rust-runtime/kiro-to-claude-response.js"
 
 // Mirrors index.cjs's wDyn encoder: returns false for anything the wire
 // cannot represent. `seen` tracks the current recursion path only, so DAG

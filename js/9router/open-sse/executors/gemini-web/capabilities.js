@@ -19,9 +19,7 @@
 //   • `tool_choice: "auto" | "none"` and plain `tools[]` — the emulation path.
 
 // Pure guards live in the `gemini-web-capabilities-rs` native crate.
-import { createRequire } from "node:module";
-const require = createRequire(import.meta.url);
-const native = require("../../../../../rust/gemini-web-capabilities/index.cjs");
+import native from "../../../rust-runtime/gemini-web-capabilities.js"
 
 /** `error.code` on every compatibility rejection raised here. */
 export const GEMINI_WEB_UNSUPPORTED_CONTROL_CODE = "unsupported_control_for_provider";

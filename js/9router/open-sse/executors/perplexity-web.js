@@ -2,10 +2,7 @@ import { BaseExecutor } from "./base.js";
 import { PROVIDERS } from "../config/providers.js";
 import { SSE_DONE, SSE_HEADERS_NO_BUFFER } from "../utils/sseConstants.js";
 import { sseChunk } from "../utils/sse.js";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustPerplexityWeb = require("../../../../rust/executors-perplexity_web/index.cjs");
+import rustPerplexityWeb from "../../rust-runtime/executors-perplexity_web.js"
 
 const PPLX_SSE_ENDPOINT = PROVIDERS["perplexity-web"].baseUrl;
 const PPLX_API_VERSION = "2.18";

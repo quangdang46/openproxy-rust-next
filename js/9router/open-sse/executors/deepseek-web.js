@@ -29,7 +29,7 @@ import {
 } from "./deepseek-web-done-terminator.js";
 
 const require = createRequire(import.meta.url);
-const rustDeepseekWeb = require("../../../../rust/executors-deepseek_web/index.cjs");
+import rustDeepseekWeb from "../../rust-runtime/executors-deepseek_web.js"
 
 export const DEEPSEEK_WEB_BASE = "https://chat.deepseek.com";
 const DEEPSEEK_API_BASE = `${DEEPSEEK_WEB_BASE}/api`;

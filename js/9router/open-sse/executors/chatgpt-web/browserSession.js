@@ -11,7 +11,7 @@ import { createRequire } from "node:module";
 import { executeChatGptWebFirstPartyTurn } from "./firstParty.js";
 
 const require = createRequire(import.meta.url);
-const rustBrowserSession = require("../../../../../rust/chatgpt-web-browser-session/index.cjs");
+import rustBrowserSession from "../../../rust-runtime/chatgpt-web-browser-session.js"
 
 const CHATGPT_WEB_ORIGIN = "https://chatgpt.com";
 const DEFAULT_TURN_TIMEOUT_MS = 180000;

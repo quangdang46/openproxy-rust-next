@@ -1,7 +1,4 @@
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustConcerns = require("../../../../../rust/translator-concerns/index.cjs");
+import rustConcerns from "../../../rust-runtime/translator-concerns.js"
 
 // Collapse an OpenAI content-part array: a lone text part becomes a plain string,
 // otherwise the array is returned as-is. Cache-aware targets retain marked blocks.

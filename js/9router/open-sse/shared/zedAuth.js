@@ -5,9 +5,7 @@
 // crypto keygen/decrypt, fetch, and caches stay JS. Rust errors propagate —
 // no fallback to the old JS logic.
 
-import { createRequire } from "node:module";
-const require = createRequire(import.meta.url);
-const rustZedAuth = require("../../../../rust/zed-auth/index.cjs");
+import rustZedAuth from "../../rust-runtime/zed-auth.js"
 
 export {
   ZED_WEB_BASE_URL,

@@ -20,7 +20,7 @@ import { createRequire } from "node:module";
 import { getToolNonce } from "./.webTools.orig.js";
 
 const require = createRequire(import.meta.url);
-const rustWebTools = require("../../../../rust/web-tools/index.cjs");
+import rustWebTools from "../../rust-runtime/web-tools.js"
 
 export { getToolNonce };
 

@@ -1,7 +1,4 @@
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustSrcLib = require("../../../../rust/src-lib/index.cjs");
+import rustSrcLib from "../../rust-runtime/src-lib.js"
 
 export const GROK_MAIN_MODEL_SLOT = "9router";
 export const GROK_BUILTIN_DEFAULT = "grok-build";

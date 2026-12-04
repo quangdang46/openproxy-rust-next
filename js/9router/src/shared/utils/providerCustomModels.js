@@ -1,7 +1,4 @@
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustSharedUtils = require("../../../../../rust/shared-utils/index.cjs");
+import rustSharedUtils from "../../../rust-runtime/shared-utils.js"
 
 // Rust port: rust/shared-utils. The JS body is disabled; Rust errors propagate.
 // The non-Qoder passthrough stays in JS so callers keep the same array

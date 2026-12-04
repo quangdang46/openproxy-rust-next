@@ -5,10 +5,7 @@ import { XAI_CONFIG, XAI_PKCE_VERIFIER_BYTES } from "../constants/xai.js";
 import { startLocalServer } from "../utils/server.js";
 import { generateCodeVerifier, generateCodeChallenge, generateState } from "../utils/pkce.js";
 import { spinner as createSpinner } from "../utils/ui.js";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustOauthServices = require("../../../../../../rust/oauth-services/index.cjs");
+import rustOauthServices from "../../../../rust-runtime/oauth-services.js"
 
 /**
  * xAI (Grok) OAuth Service
