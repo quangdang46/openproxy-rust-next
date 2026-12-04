@@ -1,7 +1,6 @@
 //! The Rust port of `open-sse/utils/awsEventStream.js` (codec half).
 //!
-//! `crc32` + `encodeEventFrame`. `parseEventFrame` stays JS (`js_only`:
-//! `instanceof Uint8Array` identity cannot cross the bridge).
+//! `crc32` + `encodeEventFrame` + `parseEventFrame`.
 //!
 //! Byte output returns `{"$bytes": [...]}` — `index.cjs` revives it to a
 //! `Uint8Array` (marker revival applied to the wire decoder).
@@ -35,15 +34,16 @@ fn is_undef(v: &Value) -> bool {
     crate::js::is_undefined(v)
 }
 
-/// Marker unwrap: `{"$bytes": [u8…]}` → bytes (Uint8Array across the wire).
+/// Marker unwrap: `{"$bytes": [u8…]}` → bytes (Uint8Array across the
+/// wire). `{"$buffer": …}` is accepted too — `Buffer` is a `Uint8Array`
+/// subclass, so `instanceof Uint8Array` is true for it in JS.
 fn as_bytes(v: &Value) -> Option<Vec<u8>> {
     let o = v.as_object()?;
     if o.len() != 1 {
         return None;
     }
-    o.get("$bytes")?
-        .as_array()?
-        .iter()
+    let arr = o.get("$bytes").or_else(|| o.get("$buffer"))?.as_array()?;
+    arr.iter()
         .map(|n| n.as_u64().and_then(|u| u8::try_from(u).ok()))
         .collect()
 }
@@ -454,4 +454,859 @@ pub fn encode_event_frame(headers: Value, payload: Value) -> Result<Value, Strin
 /// is identity for well-formed input.
 fn utf8_encode_lossy(s: &str) -> Vec<u8> {
     s.as_bytes().to_vec()
+}
+
+// ============================ parseEventFrame ============================
+//
+// Port of `parseEventFrame` (`open-sse/utils/awsEventStream.js:29`). The
+// `instanceof Uint8Array` guard is expressible on the wire: a JS Uint8Array
+// arrives as `{"$bytes": [...]}` (see `index.cjs`), anything else throws the
+// same "shorter than 16 bytes" error the original raises for non-Uint8Array.
+//
+// The payload goes through `JSON.parse`; its V8 diagnostics are reproduced
+// by `v8_json_check`/`v8_json_parse` below.
+
+const AWS_EVENTSTREAM_MAX_MESSAGE_BYTES: f64 = 24.0 * 1024.0 * 1024.0;
+const AWS_EVENTSTREAM_MAX_HEADERS_BYTES: f64 = 128.0 * 1024.0;
+
+/// Port of `parseEventFrame` (`open-sse/utils/awsEventStream.js:29`).
+pub fn parse_event_frame(data: Value, limits: Value) -> Result<Value, String> {
+    // `limits = AWS_EVENTSTREAM` default applies only for `undefined`.
+    let limits = if is_undef(&limits) {
+        serde_json::json!({
+            "maxMessageBytes": AWS_EVENTSTREAM_MAX_MESSAGE_BYTES as u64,
+            "maxHeadersBytes": AWS_EVENTSTREAM_MAX_HEADERS_BYTES as u64,
+        })
+    } else {
+        limits
+    };
+    // `limits.maxMessageBytes` on null throws in JS before anything else.
+    if matches!(limits, Value::Null) {
+        return Err(
+            "TypeError: Cannot read properties of null (reading 'maxMessageBytes')".to_string(),
+        );
+    }
+    let prop = |key: &str| -> Option<Value> {
+        match &limits {
+            Value::Object(o) => o.get(key).cloned(),
+            _ => None,
+        }
+    };
+    // `limits.maxX ?? AWS_EVENTSTREAM.maxX` — null/undefined fall back.
+    let lim_num = |key: &str, default: f64| -> f64 {
+        match prop(key) {
+            Some(v) if !(is_undef(&v) || matches!(v, Value::Null)) => to_number(&v),
+            _ => default,
+        }
+    };
+    let max_message_bytes = lim_num("maxMessageBytes", AWS_EVENTSTREAM_MAX_MESSAGE_BYTES);
+    let max_headers_bytes = lim_num("maxHeadersBytes", AWS_EVENTSTREAM_MAX_HEADERS_BYTES);
+
+    // `!(data instanceof Uint8Array) || data.byteLength < 16`
+    let frame = match as_bytes(&data) {
+        Some(b) if b.len() >= 16 => b,
+        _ => {
+            return Err("AWS EventStream frame is shorter than 16 bytes".to_string());
+        }
+    };
+
+    let be32 = |o: usize| -> u32 {
+        u32::from_be_bytes([frame[o], frame[o + 1], frame[o + 2], frame[o + 3]])
+    };
+    let total_length = be32(0);
+    let headers_length = be32(4);
+    if total_length as usize != frame.len() {
+        return Err("AWS EventStream frame length does not match its prelude".to_string());
+    }
+    // `totalLength - 16` is safe: totalLength === frame.len() >= 16 here.
+    if (total_length as f64) > max_message_bytes
+        || (headers_length as f64) > max_headers_bytes
+        || (headers_length as f64) > (total_length as i64 - 16) as f64
+    {
+        return Err("AWS EventStream frame bounds are invalid".to_string());
+    }
+    if be32(8) != crc32_bytes(&frame[0..8]) {
+        return Err("AWS EventStream prelude CRC mismatch".to_string());
+    }
+    if be32(frame.len() - 4) != crc32_bytes(&frame[..frame.len() - 4]) {
+        return Err("AWS EventStream message CRC mismatch".to_string());
+    }
+
+    // Header section: [nameLen u8][name utf8][type u8][value...]
+    let mut headers = serde_json::Map::new();
+    let mut names = std::collections::HashSet::new();
+    let mut offset = 12usize;
+    let header_end = 12usize + headers_length as usize;
+    // header_end <= frame.len() - 4 is guaranteed by the bounds check above.
+    while offset < header_end {
+        let require = |off: usize, count: usize| -> Result<(), String> {
+            if off + count > header_end {
+                Err("AWS EventStream header exceeds its declared bounds".to_string())
+            } else {
+                Ok(())
+            }
+        };
+        require(offset, 1)?;
+        let name_length = frame[offset] as usize;
+        offset += 1;
+        require(offset, name_length + 1)?;
+        let name = String::from_utf8_lossy(&frame[offset..offset + name_length]).into_owned();
+        offset += name_length;
+        if !names.insert(name.clone()) {
+            return Err(format!("AWS EventStream contains duplicate header: {name}"));
+        }
+        let htype = frame[offset];
+        offset += 1;
+        match htype {
+            0 | 1 => {
+                headers.insert(name, Value::Bool(htype == 0));
+            }
+            2 => {
+                require(offset, 1)?;
+                headers.insert(name, Value::from(frame[offset] as i8 as i64));
+                offset += 1;
+            }
+            3 => {
+                require(offset, 2)?;
+                let v = i16::from_be_bytes([frame[offset], frame[offset + 1]]);
+                headers.insert(name, Value::from(v as i64));
+                offset += 2;
+            }
+            4 => {
+                require(offset, 4)?;
+                let v = i32::from_be_bytes([
+                    frame[offset],
+                    frame[offset + 1],
+                    frame[offset + 2],
+                    frame[offset + 3],
+                ]);
+                headers.insert(name, Value::from(v as i64));
+                offset += 4;
+            }
+            // Types 5, 8, 9 carry fixed-width opaque values the JS decoder
+            // skips WITHOUT recording the header.
+            5 | 8 => {
+                require(offset, 8)?;
+                offset += 8;
+            }
+            6 | 7 => {
+                require(offset, 2)?;
+                let value_length = u16::from_be_bytes([frame[offset], frame[offset + 1]]) as usize;
+                offset += 2;
+                require(offset, value_length)?;
+                let bytes = &frame[offset..offset + value_length];
+                offset += value_length;
+                if htype == 7 {
+                    headers.insert(
+                        name,
+                        Value::String(String::from_utf8_lossy(bytes).into_owned()),
+                    );
+                } else {
+                    headers.insert(
+                        name,
+                        serde_json::json!({ "$bytes": bytes.iter().map(|b| Value::from(*b)).collect::<Vec<_>>() }),
+                    );
+                }
+            }
+            9 => {
+                require(offset, 16)?;
+                offset += 16;
+            }
+            _ => {
+                return Err(format!(
+                    "AWS EventStream header {name} has unknown type {htype}"
+                ));
+            }
+        }
+    }
+
+    // Payload: data.subarray(headerEnd, totalLength - 4); empty/whitespace → null.
+    let payload_bytes = &frame[header_end..frame.len() - 4];
+    let payload = if payload_bytes.is_empty() {
+        Value::Null
+    } else {
+        let payload_text = String::from_utf8_lossy(payload_bytes);
+        if payload_text.trim().is_empty() {
+            Value::Null
+        } else {
+            match v8_json_parse(&payload_text) {
+                Ok(v) => v,
+                Err(m) => {
+                    return Err(format!("AWS EventStream payload is not valid JSON ({m})"));
+                }
+            }
+        }
+    };
+
+    Ok(serde_json::json!({ "headers": Value::Object(headers), "payload": payload }))
+}
+
+// ================= V8 JSON.parse diagnostics + value =================
+//
+// `parseEventFrame` wraps `JSON.parse(payloadText)` and rethrows
+// `AWS EventStream payload is not valid JSON (${error.message})`. To keep
+// `diff` honest on malformed payloads this section reproduces the V8
+// (Node >= 20) JSON parser's *error selection* — tokenisation order,
+// which message template fires, and the `position (line column)` values —
+// rather than approximating with serde_json's own diagnostics.
+//
+// Reference: v8/src/json/json-parser.cc + src/execution/messages.h
+// (message templates verified against Node v24.14.1).
+//
+// Fidelity notes / accepted divergences:
+// - Positions, line and column are counted in UTF-16 code units, matching
+//   V8's `position()`/`CalculateFileLocation`.
+// - The "Unexpected token" snippet truncation follows
+//   `GetErrorMessageWithEllipses` (kMaxContextCharacters = 10,
+//   kMinOriginalSourceLengthForContext = 21).
+// - Property keys that V8 routes through the array-index fast path
+//   (`ScanJsonPropertyKey`) are parsed as plain strings here; the fast path
+//   never changes error positions (it falls back to the string scan), so
+//   diagnostics are identical.
+// - Object/array recursion depth: V8 throws a RangeError on very deep
+//   input; beyond DEPTH_CAP we surface the same message text.
+// - The scanner builds the JS value directly: every number is an IEEE
+//   double (overflow → ±Infinity emitted as `{"$num": …}`, underflow →
+//   0, `-0` preserved), strings keep exact UTF-16 code units (lone
+//   surrogates travel as `{"$utf16": …}` markers via
+//   `js::utf16_string`), and object keys follow JS own-property order
+//   (array indices ascending first, then insertion order; duplicate keys
+//   keep first position / last value).
+// - Residual divergences: object KEYS containing lone surrogates degrade
+//   to U+FFFD (`serde_json::Map` keys are Rust `String`s); V8's real
+//   recursion limit is stack-dependent, ours is a fixed DEPTH_CAP with
+//   the same RangeError message text.
+
+const JSON_DEPTH_CAP: usize = 10_000;
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum JsonTok {
+    Str,
+    Num,
+    LBrace,
+    LBrack,
+    RBrace,
+    RBrack,
+    Colon,
+    Comma,
+    TrueLit,
+    FalseLit,
+    NullLit,
+    White,
+    Illegal,
+    Eos,
+}
+
+fn json_token(c: u16) -> JsonTok {
+    match c {
+        0x22 => JsonTok::Str,               // '"'
+        0x30..=0x39 | 0x2D => JsonTok::Num, // digits, '-'
+        0x5B => JsonTok::LBrack,            // '['
+        0x7B => JsonTok::LBrace,            // '{'
+        0x5D => JsonTok::RBrack,            // ']'
+        0x7D => JsonTok::RBrace,            // '}'
+        0x3A => JsonTok::Colon,             // ':'
+        0x2C => JsonTok::Comma,             // ','
+        0x74 => JsonTok::TrueLit,           // 't'
+        0x66 => JsonTok::FalseLit,          // 'f'
+        0x6E => JsonTok::NullLit,           // 'n'
+        0x20 | 0x09 | 0x0D | 0x0A => JsonTok::White,
+        _ => JsonTok::Illegal,
+    }
+}
+
+fn is_json_digit(c: u16) -> bool {
+    (0x30..=0x39).contains(&c)
+}
+
+fn is_json_ws(c: u16) -> bool {
+    matches!(c, 0x20 | 0x09 | 0x0D | 0x0A)
+}
+
+struct V8Json<'a> {
+    /// UTF-16 code units — V8 positions/lengths are in code units.
+    u: Vec<u16>,
+    /// cursor_ equivalent: index of the current character.
+    i: usize,
+    /// Original &str for snippet extraction and special-string checks.
+    src: &'a str,
+    depth: usize,
+}
+
+/// Message template ids (see messages.h JsonParse* entries).
+#[derive(Clone, Copy)]
+enum JMsg {
+    UnexpectedNumber,
+    UnexpectedString,
+    UnterminatedString,
+    PropNameOrRBrace,
+    CommaOrRBrack,
+    CommaOrRBrace,
+    DoubleQuotedPropName,
+    ExponentMissing,
+    ColonAfterPropName,
+    UnterminatedFraction,
+    NonWhiteSpace,
+    BadEscaped,
+    BadControl,
+    BadUnicode,
+    NoNumberAfterMinus,
+}
+
+impl JMsg {
+    /// The part before " at position % (line % column %)".
+    fn prefix(self) -> &'static str {
+        match self {
+            JMsg::UnexpectedNumber => "Unexpected number in JSON",
+            JMsg::UnexpectedString => "Unexpected string in JSON",
+            JMsg::UnterminatedString => "Unterminated string in JSON",
+            JMsg::PropNameOrRBrace => "Expected property name or '}' in JSON",
+            JMsg::CommaOrRBrack => "Expected ',' or ']' after array element in JSON",
+            JMsg::CommaOrRBrace => "Expected ',' or '}' after property value in JSON",
+            JMsg::DoubleQuotedPropName => "Expected double-quoted property name in JSON",
+            JMsg::ExponentMissing => "Exponent part is missing a number in JSON",
+            JMsg::ColonAfterPropName => "Expected ':' after property name in JSON",
+            JMsg::UnterminatedFraction => "Unterminated fractional number in JSON",
+            JMsg::NonWhiteSpace => "Unexpected non-whitespace character after JSON",
+            JMsg::BadEscaped => "Bad escaped character in JSON",
+            JMsg::BadControl => "Bad control character in string literal in JSON",
+            JMsg::BadUnicode => "Bad Unicode escape in JSON",
+            JMsg::NoNumberAfterMinus => "No number after minus sign in JSON",
+        }
+    }
+}
+
+
+impl<'a> V8Json<'a> {
+    fn cur(&self) -> Option<u16> {
+        self.u.get(self.i).copied()
+    }
+
+    fn at_end(&self) -> bool {
+        self.i >= self.u.len()
+    }
+
+    /// GetNextNonWhitespaceToken / SkipWhitespace: advance to first
+    /// non-whitespace (JSON whitespace is exactly space, tab, CR, LF).
+    fn skip_ws(&mut self) {
+        while let Some(c) = self.cur() {
+            if is_json_ws(c) {
+                self.i += 1;
+            } else {
+                break;
+            }
+        }
+    }
+
+    /// Token at cursor without consuming (GetTokenForCharacter; units
+    /// above Latin-1 are ILLEGAL because the V8 table covers 0..=0xFF).
+    fn tok(&self) -> JsonTok {
+        match self.cur() {
+            None => JsonTok::Eos,
+            Some(c) if c > 0xFF => JsonTok::Illegal,
+            Some(c) => json_token(c),
+            }
+    }
+
+    /// line/column per CalculateFileLocation: \r\n counts as one break.
+    fn line_col(&self) -> (usize, usize) {
+        let pos = self.i;
+        let mut line = 1usize;
+        let mut last_break = 0usize; // index just after the last break
+        let mut c = 0usize;
+        while c < pos {
+            if self.u[c] == 0x0D && c + 1 < pos && self.u[c + 1] == 0x0A {
+                c += 1; // the \n of \r\n
+            }
+            if self.u[c] == 0x0D || self.u[c] == 0x0A {
+                line += 1;
+                last_break = c + 1;
+            }
+            c += 1;
+        }
+        (line, 1 + pos - last_break)
+    }
+
+    fn pos_msg(&self, m: JMsg) -> String {
+        let (line, col) = self.line_col();
+        format!(
+            "{} at position {} (line {} column {})",
+            m.prefix(),
+            self.i,
+            line,
+            col
+        )
+    }
+
+    /// `IsSpecialString`: source is exactly one of the four magic strings.
+    fn is_special_string(&self) -> bool {
+        matches!(self.src, "[object Object]" | "undefined" | "Infinity" | "NaN")
+    }
+
+    /// char for the `Unexpected token '…'` argument: `*cursor_` as a
+    /// single-character string.
+    fn cursor_char(&self) -> char {
+        match self.cur() {
+            Some(u) => char::from_u32(u as u32).unwrap_or('\u{FFFD}'),
+            None => '\u{FFFD}',
+        }
+    }
+
+    /// GetErrorMessageWithEllipses + the four UnexpectedToken templates.
+    fn unexpected_token_msg(&self, tok_char: char) -> String {
+        let len = self.u.len();
+        if len < 21 {
+            // kMinOriginalSourceLengthForContext = 2*10+1
+            return format!(
+                "Unexpected token '{tok_char}', \"{}\" is not valid JSON",
+                self.src
+            );
+        }
+        let pos = self.i;
+        let snippet = |a: usize, b: usize| -> String { String::from_utf16_lossy(&self.u[a..b]) };
+        if pos < 10 {
+            // StartStringWithContext: "%"...
+            format!(
+                "Unexpected token '{tok_char}', \"{}\"... is not valid JSON",
+                snippet(0, pos + 10)
+            )
+        } else if pos < len - 10 {
+            // SurroundStringWithContext: ..."%"...
+            format!(
+                "Unexpected token '{tok_char}', ...\"{}\"... is not valid JSON",
+                snippet(pos - 10, pos + 10)
+            )
+        } else {
+            // EndStringWithContext: ..."%"
+            format!(
+                "Unexpected token '{tok_char}', ...\"{}\" is not valid JSON",
+                snippet(pos - 10, len)
+            )
+        }
+    }
+
+    /// LookUpErrorMessageForJsonToken / ReportUnexpectedToken without an
+    /// explicit template (used by ReportUnexpectedCharacter).
+    fn unexpected_token(&self, tok: JsonTok) -> String {
+        match tok {
+            JsonTok::Eos => "Unexpected end of JSON input".to_string(),
+            JsonTok::Num => self.pos_msg(JMsg::UnexpectedNumber),
+            JsonTok::Str => self.pos_msg(JMsg::UnexpectedString),
+            _ => {
+                if self.is_special_string() {
+                    format!("\"{}\" is not valid JSON", self.src)
+                } else {
+                    self.unexpected_token_msg(self.cursor_char())
+                }
+            }
+        }
+    }
+
+    /// ReportUnexpectedCharacter(c): token from the char at cursor_.
+    fn unexpected_char(&self) -> String {
+        match self.cur() {
+            None => "Unexpected end of JSON input".to_string(),
+            Some(c) if c > 0xFF => self.unexpected_token(JsonTok::Illegal),
+            Some(c) => self.unexpected_token(json_token(c)),
+        }
+    }
+
+    /// Check<ch>: immediate char, else skip ws and retry. On failure the
+    /// cursor commits at the first non-ws char (LocalCursor Release).
+    fn check_char(&mut self, ch: u16) -> bool {
+        if self.cur() == Some(ch) {
+            self.i += 1;
+            return true;
+        }
+        self.skip_ws();
+        if self.cur() == Some(ch) {
+            self.i += 1;
+            return true;
+        }
+        false
+    }
+
+    /// Check<EOS>: true iff only whitespace remains.
+    fn check_eos(&mut self) -> bool {
+        if self.at_end() {
+            return true;
+        }
+        self.skip_ws();
+        self.at_end()
+    }
+
+    fn bump_depth(&mut self) -> Result<(), String> {
+        self.depth += 1;
+        if self.depth > JSON_DEPTH_CAP {
+            // V8 surfaces a RangeError here; the wrapper only reads .message.
+            return Err("Maximum call stack size exceeded".to_string());
+        }
+        Ok(())
+    }
+
+    /// ParseJsonValueRecursive — builds the JS value directly so numbers
+    /// are doubles, strings keep lone surrogates (`$utf16` marker) and
+    /// object keys follow JS property order.
+    fn value(&mut self) -> Result<Value, String> {
+        self.skip_ws();
+        match self.tok() {
+            JsonTok::Num => self.number(),
+            JsonTok::Str => {
+                self.i += 1; // Consume(STRING)
+                let units = self.string_units()?;
+                Ok(crate::js::utf16_string(&units))
+            }
+            JsonTok::TrueLit => self.literal("true"),
+            JsonTok::FalseLit => self.literal("false"),
+            JsonTok::NullLit => self.literal("null"),
+            JsonTok::LBrace => self.object(),
+            JsonTok::LBrack => self.array(),
+            // COLON/COMMA/ILLEGAL/RBRACE/RBRACK/EOS
+            _ => Err(self.unexpected_char()),
+        }
+    }
+
+    /// ParseJsonObject (feedback == null → slow property path only).
+    /// Duplicate keys keep the FIRST position and take the LAST value,
+    /// matching ordinary-object [[Set]] semantics.
+    fn object(&mut self) -> Result<Value, String> {
+        self.bump_depth()?;
+        self.i += 1; // Consume(LBRACE)
+        // `CurrentCharacter() != '"' && Check<RBRACE>` → empty object.
+        if self.cur() != Some(0x22) && self.check_char(0x7D) {
+            self.depth -= 1;
+            return Ok(Value::Object(serde_json::Map::new()));
+        }
+        let mut first_msg = JMsg::PropNameOrRBrace;
+        let mut entries: Vec<(String, Value)> = Vec::new();
+        let mut positions: std::collections::HashMap<String, usize> =
+            std::collections::HashMap::new();
+        loop {
+            // EXPECT_NEXT<STRING>(first_msg)
+            if !self.check_char(0x22) {
+                return Err(self.pos_msg(first_msg));
+            }
+            first_msg = JMsg::DoubleQuotedPropName;
+            // ScanJsonPropertyKey → string scan (index fast path is
+            // error-equivalent, see module note).
+            let key_units = self.string_units()?;
+            // serde_json::Map keys are Rust Strings: a key containing a
+            // lone surrogate degrades to U+FFFD (documented divergence —
+            // JS keeps the exact code units).
+            let key = String::from_utf16(&key_units)
+                .unwrap_or_else(|_| String::from_utf16_lossy(&key_units));
+            // ParseJsonPropertyValue: EXPECT_NEXT<COLON>
+            if !self.check_char(0x3A) {
+                return Err(self.pos_msg(JMsg::ColonAfterPropName));
+            }
+            let val = self.value()?;
+            match positions.get(&key) {
+                Some(&pos) => entries[pos].1 = val,
+                None => {
+                    positions.insert(key.clone(), entries.len());
+                    entries.push((key, val));
+                }
+            }
+            if !self.check_char(0x2C) {
+                break;
+            }
+        }
+        // EXPECT_RETURN_ON_ERROR(RBRACE, CommaOrRBrace)
+        if !self.check_char(0x7D) {
+            return Err(self.pos_msg(JMsg::CommaOrRBrace));
+        }
+        self.depth -= 1;
+        Ok(js_object_value(entries))
+    }
+
+    /// ParseJsonArray (recursive path; the Smi/double fast loop is
+    /// error-equivalent to the generic path).
+    fn array(&mut self) -> Result<Value, String> {
+        self.bump_depth()?;
+        self.i += 1; // Consume(LBRACK)
+        if self.check_char(0x5D) {
+            self.depth -= 1;
+            return Ok(Value::Array(Vec::new()));
+        }
+        let mut items = Vec::new();
+        loop {
+            items.push(self.value()?);
+            if !self.check_char(0x2C) {
+                break;
+            }
+        }
+        if !self.check_char(0x5D) {
+            return Err(self.pos_msg(JMsg::CommaOrRBrack));
+        }
+        self.depth -= 1;
+        Ok(Value::Array(items))
+    }
+
+    /// ScanJsonString: cursor is just past the opening quote; consumes the
+    /// closing quote on success and returns the exact UTF-16 code units
+    /// the JS string would hold.
+    fn string_units(&mut self) -> Result<Vec<u16>, String> {
+        let mut out = Vec::new();
+        loop {
+            // Scan until '"', '\\', or c < 0x20 (units > 0xFF never terminate).
+            while let Some(c) = self.cur() {
+                if c < 0x20 || c == 0x22 || c == 0x5C {
+                    break;
+                }
+                out.push(c);
+                self.i += 1;
+            }
+            let Some(c) = self.cur() else {
+                return Err(self.pos_msg(JMsg::UnterminatedString));
+            };
+            if c == 0x22 {
+                self.i += 1;
+                return Ok(out);
+            }
+            if c == 0x5C {
+                // '\\' — NextCharacter() moves to the escape char.
+                self.i += 1;
+                let Some(e) = self.cur() else {
+                    return Err("Unexpected end of JSON input".to_string());
+                };
+                if e > 0xFF {
+                    // ReportUnexpectedCharacter(c > 255) → ILLEGAL token.
+                    return Err(self.unexpected_token(JsonTok::Illegal));
+                }
+                match e {
+                    // '"' '\\' '/' 'b' 't' 'n' 'f' 'r'
+                    0x22 | 0x5C | 0x2F | 0x62 | 0x74 | 0x6E | 0x66 | 0x72 => {
+                        let unit = match e {
+                            0x62 => 0x08,
+                            0x74 => 0x09,
+                            0x6E => 0x0A,
+                            0x66 => 0x0C,
+                            0x72 => 0x0D,
+                            other => other,
+                        };
+                        out.push(unit);
+                        self.i += 1;
+                    }
+                    0x75 => {
+                        // 'u' — ScanUnicodeCharacter: 4 × NextCharacter+hex.
+                        self.i += 1; // past 'u', now at first hex digit
+                        let mut unit = 0u32;
+                        for _ in 0..4 {
+                            let Some(h) = self.cur() else {
+                                self.i = self.u.len();
+                                return Err(self.pos_msg(JMsg::BadUnicode));
+                            };
+                            let d = match h {
+                                0x30..=0x39 => h - 0x30,
+                                0x41..=0x46 => h - 0x41 + 10,
+                                0x61..=0x66 => h - 0x61 + 10,
+                                _ => return Err(self.pos_msg(JMsg::BadUnicode)),
+                            };
+                            unit = unit * 16 + d as u32;
+                            self.i += 1;
+                        }
+                        // One UTF-16 code unit — a surrogate pair stays two
+                        // units, exactly like the JS string.
+                        out.push(unit as u16);
+                    }
+                    _ => {
+                        return Err(self.pos_msg(JMsg::BadEscaped));
+                    }
+                }
+            } else {
+                // Raw control character < 0x20 inside the string.
+                return Err(self.pos_msg(JMsg::BadControl));
+            }
+        }
+    }
+
+    /// ScanLiteral for "true"/"false"/"null" — cursor at the first char.
+    fn literal(&mut self, word: &str) -> Result<Value, String> {
+        let m = word.len(); // ASCII chars; cursor sits on word[0]
+        let remaining = self.u.len() - self.i;
+        // Fast path: remaining >= m && word[1..] matches at i+1.
+        if remaining >= m
+            && self.u[self.i + 1..self.i + m]
+                .iter()
+                .zip(word.as_bytes()[1..].iter())
+                .all(|(&a, &b)| a == b as u16)
+        {
+            self.i += m;
+        } else {
+            // Slow path: cursor++ past the matched first char, then compare.
+            self.i += 1;
+            let limit = (m - 1).min(remaining.saturating_sub(1));
+            for k in 0..limit {
+                let expected = word.as_bytes()[1 + k] as u16;
+                match self.cur() {
+                    Some(c) if c == expected => self.i += 1,
+                    _ => return Err(self.unexpected_char()),
+                }
+            }
+            // The compared prefix matched but the input ended first.
+            return Err("Unexpected end of JSON input".to_string());
+        }
+        Ok(match word {
+            "true" => Value::Bool(true),
+            "false" => Value::Bool(false),
+            _ => Value::Null,
+        })
+    }
+
+    /// JSON number grammar scan (mirrors ParseJsonNumberAsDoubleOrSmi +
+    /// ReparseJsonDoubleForError error selection) and produces the JS
+    /// double. On success self.i is left at the first char after the
+    /// number. Overflow yields ±Infinity (`{"$num": …}` on the wire),
+    /// underflow yields 0 — both match `JSON.parse`.
+    fn number(&mut self) -> Result<Value, String> {
+        let start = self.i;
+        let mut i = self.i;
+        let at = |p: usize| -> Option<u16> { self.u.get(p).copied() };
+        if at(i) == Some(0x2D) {
+            // '-'
+            i += 1;
+            match at(i) {
+                Some(c) if is_json_digit(c) => {}
+                _ => {
+                    self.i = i;
+                    return Err(self.pos_msg(JMsg::NoNumberAfterMinus));
+                }
+            }
+        }
+        if at(i) == Some(0x30) {
+            // '0' — a following digit is "Unexpected number".
+            i += 1;
+            if let Some(c) = at(i) {
+                if is_json_digit(c) {
+                    self.i = i;
+                    return Err(self.pos_msg(JMsg::UnexpectedNumber));
+                }
+            }
+        } else {
+            // [1-9][0-9]* — NUMBER token guarantees a digit here.
+            while let Some(c) = at(i) {
+                if is_json_digit(c) {
+                    i += 1;
+                } else {
+                    break;
+                }
+            }
+        }
+        if at(i) == Some(0x2E) {
+            // '.'
+            i += 1;
+            let frac_start = i;
+            while let Some(c) = at(i) {
+                if is_json_digit(c) {
+                    i += 1;
+                } else {
+                    break;
+                }
+            }
+            if i == frac_start {
+                self.i = i;
+                return Err(self.pos_msg(JMsg::UnterminatedFraction));
+            }
+        }
+        if let Some(c) = at(i) {
+            if c == 0x65 || c == 0x45 {
+                // 'e' / 'E'
+                i += 1;
+                if let Some(s) = at(i) {
+                    if s == 0x2B || s == 0x2D {
+                        // '+' '-'
+                        i += 1;
+                    }
+                }
+                let exp_start = i;
+                while let Some(c) = at(i) {
+                    if is_json_digit(c) {
+                        i += 1;
+                    } else {
+                        break;
+                    }
+                }
+                if i == exp_start {
+                    self.i = i;
+                    return Err(self.pos_msg(JMsg::ExponentMissing));
+                }
+            }
+        }
+        self.i = i;
+        // The literal is pure ASCII, so UTF-16 units == chars.
+        let lit: String = self.u[start..i]
+            .iter()
+            .map(|&u| char::from_u32(u as u32).unwrap_or('\u{FFFD}'))
+            .collect();
+        // Rust's f64 parse is correctly rounded like V8's strtod:
+        // overflow → ±inf, underflow → 0.
+        let f: f64 = lit.parse().unwrap_or(f64::NAN);
+        if f.is_finite() {
+            Ok(Value::from(f))
+        } else {
+            let s = if f.is_nan() {
+                "NaN"
+            } else if f.is_sign_negative() {
+                "-Infinity"
+            } else {
+                "Infinity"
+            };
+            Ok(serde_json::json!({ "$num": s }))
+        }
+    }
+}
+
+/// JS own-property order for a parsed object: integer-index keys
+/// (canonical array indices, `< 2^32-1`) come first in ascending numeric
+/// order, then all other keys in insertion order.
+fn is_js_array_index(key: &str) -> Option<u32> {
+    let n: u32 = key.parse().ok()?;
+    // Canonical form only: "01", "+1", " 1", "1e2" are string keys.
+    if n == u32::MAX || key != n.to_string() {
+        return None;
+    }
+    Some(n)
+}
+
+fn js_object_value(entries: Vec<(String, Value)>) -> Value {
+    let mut order: Vec<usize> = (0..entries.len()).collect();
+    // Stable sort: equal keys keep insertion order.
+    order.sort_by(|&a, &b| {
+        match (
+            is_js_array_index(&entries[a].0),
+            is_js_array_index(&entries[b].0),
+        ) {
+            (Some(x), Some(y)) => x.cmp(&y),
+            (Some(_), None) => std::cmp::Ordering::Less,
+            (None, Some(_)) => std::cmp::Ordering::Greater,
+            (None, None) => std::cmp::Ordering::Equal,
+        }
+    });
+    let mut slots: Vec<Option<(String, Value)>> =
+        entries.into_iter().map(Some).collect();
+    let mut map = serde_json::Map::new();
+    for i in order {
+        let (k, v) = slots[i].take().expect("each entry ordered once");
+        map.insert(k, v);
+    }
+    Value::Object(map)
+}
+
+/// Parse `text` with V8/`JSON.parse` semantics and return the wire `Value`.
+///
+/// Returns `Err(message)` where `message` is exactly what V8's
+/// `SyntaxError.prototype.message` would be — `parseEventFrame` embeds it
+/// in `AWS EventStream payload is not valid JSON (${error.message})`.
+fn v8_json_parse(text: &str) -> Result<Value, String> {
+    let mut p = V8Json {
+        u: text.encode_utf16().collect(),
+        i: 0,
+        src: text,
+        depth: 0,
+    };
+    let v = p.value()?;
+    if !p.check_eos() {
+        return Err(p.pos_msg(JMsg::NonWhiteSpace));
+    }
+    Ok(v)
 }
