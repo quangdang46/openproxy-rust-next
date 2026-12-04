@@ -1,0 +1,734 @@
+{"fn":"getCredentialExpiryMs","args":[null],"ok":null}
+{"fn":"getCredentialExpiryMs","args":["x"],"ok":null}
+{"fn":"getCredentialExpiryMs","args":[{"a":"b"}],"ok":null}
+{"fn":"getCredentialExpiryMs","args":[[]],"ok":null}
+{"fn":"getCredentialExpiryMs","args":[{"a":{"b":"c"}}],"ok":null}
+{"fn":"getCredentialExpiryMs","args":[{}],"ok":null}
+{"fn":"getCredentialExpiryMs","args":[true],"ok":null}
+{"fn":"getCredentialExpiryMs","args":[0],"ok":null}
+{"fn":"getCredentialExpiryMs","args":[["a",1]],"ok":null}
+{"fn":"getCredentialExpiryMs","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":null}
+{"fn":"getCredentialExpiryMs","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":null}
+{"fn":"getCredentialExpiryMs","args":[[3,1,2]],"ok":null}
+{"fn":"getCredentialLastRefreshMs","args":[true],"ok":null}
+{"fn":"getCredentialLastRefreshMs","args":[0],"ok":null}
+{"fn":"getCredentialLastRefreshMs","args":[null],"ok":null}
+{"fn":"getCredentialLastRefreshMs","args":[{}],"ok":null}
+{"fn":"getCredentialLastRefreshMs","args":["x"],"ok":null}
+{"fn":"getCredentialLastRefreshMs","args":[["a",1]],"ok":null}
+{"fn":"getCredentialLastRefreshMs","args":[{"a":"b"}],"ok":null}
+{"fn":"getCredentialLastRefreshMs","args":[[]],"ok":null}
+{"fn":"getCredentialLastRefreshMs","args":[{"a":{"b":"c"}}],"ok":null}
+{"fn":"getCredentialLastRefreshMs","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":null}
+{"fn":"getCredentialLastRefreshMs","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":null}
+{"fn":"getCredentialLastRefreshMs","args":[[3,1,2]],"ok":null}
+{"fn":"isCodexRefreshStale","args":[{"a":{"b":"c"}},"x",true],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":"b"},0,{"$undefined":true}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[true,["a",1],[]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[null,{},"x"],"ok":true}
+{"fn":"isCodexRefreshStale","args":[[],"x",null],"ok":true}
+{"fn":"isCodexRefreshStale","args":[0,0,"x"],"ok":true}
+{"fn":"isCodexRefreshStale","args":["x",{},{"a":"b"}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":{"b":"c"}},0,[]],"ok":true}
+{"fn":"isCodexRefreshStale","args":["x",{"$undefined":true},[]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[0,{"a":"b"},["a",1]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":"b"},["a",1]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{},{"a":"b"},{"a":"b"}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[null,{"a":{"b":"c"}},["a",1]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":"b"},["a",1],true],"ok":true}
+{"fn":"isCodexRefreshStale","args":[[],true,"x"],"ok":true}
+{"fn":"isCodexRefreshStale","args":[["a",1],{},0],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":"b"},null,["a",1]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[0,{"a":"b"},{"$undefined":true}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[[],0,{"a":{"b":"c"}}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[[],true,true],"ok":true}
+{"fn":"isCodexRefreshStale","args":[[],true,["a",1]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[["a",1],{"$undefined":true},[]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{},true,{"a":"b"}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":{"b":"c"}},[],null],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":{"b":"c"}},true,{"a":{"b":"c"}}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":"b"},0,0],"ok":true}
+{"fn":"isCodexRefreshStale","args":[true,{"$undefined":true},{"$undefined":true}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[null,"x","x"],"ok":true}
+{"fn":"isCodexRefreshStale","args":[[],{"a":"b"},0],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":{"b":"c"}},null,{"a":"b"}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{},"x",[]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":{"b":"c"}},0],"ok":true}
+{"fn":"isCodexRefreshStale","args":[["a",1],{"$undefined":true},{"$undefined":true}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{},"x",{"$undefined":true}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[["a",1],{"$undefined":true},{"a":{"b":"c"}}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[0,null,[]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[true,["a",1],true],"ok":true}
+{"fn":"isCodexRefreshStale","args":["x",0,{"a":"b"}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[[],{"$undefined":true},0],"ok":true}
+{"fn":"isCodexRefreshStale","args":[[],[],{"$undefined":true}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[["a",1],{"a":"b"},true],"ok":true}
+{"fn":"isCodexRefreshStale","args":[[],null,{"a":"b"}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[true,["a",1],{}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[null,{"$undefined":true},0],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":"b"},{"a":{"b":"c"}},{"$undefined":true}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{},["a",1],["a",1]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[null,["a",1],0],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":"b"},{},"x"],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":"b"},{"$undefined":true},{"$undefined":true}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":"b"},null,null],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{},{"$undefined":true},[]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":"b"},0,[]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{},true,{"$undefined":true}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[0,0,true],"ok":true}
+{"fn":"isCodexRefreshStale","args":[["a",1],[],["a",1]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[null,{"a":{"b":"c"}}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[["a",1],"x",{"a":"b"}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[true,[],"x"],"ok":true}
+{"fn":"isCodexRefreshStale","args":[0,{"$undefined":true},0],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":{"b":"c"}},0,null],"ok":true}
+{"fn":"isCodexRefreshStale","args":[0,[],{}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[["a",1],[],[]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":{"b":"c"}},null,["a",1]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{},{},null],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":"b"},{},true],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{},{"$undefined":true},{"a":"b"}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[[],{"a":"b"},true],"ok":true}
+{"fn":"isCodexRefreshStale","args":[null,{"a":{"b":"c"}},null],"ok":true}
+{"fn":"isCodexRefreshStale","args":[null,{"$undefined":true},{}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{},{"$undefined":true},{"$undefined":true}],"ok":true}
+{"fn":"isCodexRefreshStale","args":["x",{"a":"b"},[]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":"b"},true,["a",1]],"ok":true}
+{"fn":"isCodexRefreshStale","args":["x",{"a":"b"}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[null,{"a":"b"},{"$undefined":true}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{},true,null],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{},{},["a",1]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[[],{"$undefined":true},[]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[0,{"$undefined":true},{}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[[],{"a":{"b":"c"}},true],"ok":true}
+{"fn":"isCodexRefreshStale","args":[null,null,null],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":"b"},true,{"a":"b"}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":"b"},{"$undefined":true},{"a":{"b":"c"}}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":{"b":"c"}},"x",[]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[0,[]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[[],["a",1],{"a":{"b":"c"}}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[["a",1],null,{"$undefined":true}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":"b"},0,{}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[null,"x",true],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{},{},0],"ok":true}
+{"fn":"isCodexRefreshStale","args":[true,{"a":"b"},{"$undefined":true}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":"b"},"x",[]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[["a",1],true,{"$undefined":true}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":{"b":"c"}},{"a":"b"},["a",1]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[["a",1],true,["a",1]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":"b"},{"$undefined":true},["a",1]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[["a",1],{"$undefined":true},{"a":"b"}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{},{"a":"b"},true],"ok":true}
+{"fn":"isCodexRefreshStale","args":["x",{"$undefined":true},{"a":"b"}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{},{"$undefined":true},["a",1]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[true,{"a":{"b":"c"}},0],"ok":true}
+{"fn":"isCodexRefreshStale","args":[["a",1],0,["a",1]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[null,{"a":{"b":"c"}},{"$undefined":true}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[null,"x",null],"ok":true}
+{"fn":"isCodexRefreshStale","args":["x",{"a":{"b":"c"}},{}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[0,"x","x"],"ok":true}
+{"fn":"isCodexRefreshStale","args":[["a",1],true],"ok":true}
+{"fn":"isCodexRefreshStale","args":[0,{"$undefined":true},{"a":{"b":"c"}}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[["a",1],["a",1],{"a":"b"}],"ok":true}
+{"fn":"isCodexRefreshStale","args":["x",{"a":"b"},null],"ok":true}
+{"fn":"isCodexRefreshStale","args":[["a",1],["a",1],"x"],"ok":true}
+{"fn":"isCodexRefreshStale","args":[["a",1],{"$undefined":true},null],"ok":true}
+{"fn":"isCodexRefreshStale","args":[true,true,["a",1]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[["a",1],null,[]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[0,{"$undefined":true},true],"ok":true}
+{"fn":"isCodexRefreshStale","args":[null,{"a":{"b":"c"}},{}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[["a",1],[]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[true,{"$undefined":true},["a",1]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[[],{},[]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":{"b":"c"}},true,null],"ok":true}
+{"fn":"isCodexRefreshStale","args":[["a",1],{"$undefined":true},{}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[true,"x",{"a":"b"}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{},[],{"a":{"b":"c"}}],"ok":true}
+{"fn":"isCodexRefreshStale","args":["x","x",{"a":{"b":"c"}}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[[],true,{"a":"b"}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[true,0,null],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{},null,{"$undefined":true}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[[],["a",1]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[[],{"$undefined":true},["a",1]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[0,{},0],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":"b"},{"$undefined":true},"x"],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":{"b":"c"}},"x",{}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[true,0,{"a":{"b":"c"}}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[null,0,{"a":{"b":"c"}}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":{"b":"c"}},[],0],"ok":true}
+{"fn":"isCodexRefreshStale","args":[true,{"a":"b"}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{},["a",1]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[true,{"$undefined":true},"x"],"ok":true}
+{"fn":"isCodexRefreshStale","args":[null,"x",{"$undefined":true}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[[],{"a":"b"}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[[],"x",0],"ok":true}
+{"fn":"isCodexRefreshStale","args":[["a",1],{"a":{"b":"c"}},"x"],"ok":true}
+{"fn":"isCodexRefreshStale","args":[null,true,{"a":{"b":"c"}}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{},{"$undefined":true},{}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":{"b":"c"}},0,{"$undefined":true}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":{"b":"c"}},{"$undefined":true},[]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[["a",1],{"a":"b"},{"a":{"b":"c"}}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{},{},[]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[[],true,{"a":{"b":"c"}}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[null,null],"ok":true}
+{"fn":"isCodexRefreshStale","args":[0,{},[]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[0,"x",{}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[[],null,"x"],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":{"b":"c"}},true],"ok":true}
+{"fn":"isCodexRefreshStale","args":[0,["a",1],{"$undefined":true}],"ok":true}
+{"fn":"isCodexRefreshStale","args":["x",true,true],"ok":true}
+{"fn":"isCodexRefreshStale","args":[null,[],[]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":{"b":"c"}},[],[]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[["a",1],["a",1],[]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[null,["a",1],{"a":"b"}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":"b"},null,true],"ok":true}
+{"fn":"isCodexRefreshStale","args":[null,null,["a",1]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":"b"},{"$undefined":true},{}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[true,{"$undefined":true},null],"ok":true}
+{"fn":"isCodexRefreshStale","args":[["a",1],null,null],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":{"b":"c"}},{"$undefined":true},"x"],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":{"b":"c"}},{},{"$undefined":true}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":{"b":"c"}},"x",0],"ok":true}
+{"fn":"isCodexRefreshStale","args":[0,[],0],"ok":true}
+{"fn":"isCodexRefreshStale","args":[[],true,{}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[true,true,{"$undefined":true}],"ok":true}
+{"fn":"isCodexRefreshStale","args":["x",null,["a",1]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[["a",1],{"$undefined":true},["a",1]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{},"x",{"a":{"b":"c"}}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[0,{"$undefined":true}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[[],"x",true],"ok":true}
+{"fn":"isCodexRefreshStale","args":["x",{"$undefined":true},"x"],"ok":true}
+{"fn":"isCodexRefreshStale","args":[[],"x",{"a":"b"}],"ok":true}
+{"fn":"isCodexRefreshStale","args":["x",{"a":"b"},"x"],"ok":true}
+{"fn":"isCodexRefreshStale","args":[[],{"$undefined":true},{"$undefined":true}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[true,{"$undefined":true},{"a":"b"}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":"b"},0,{"a":{"b":"c"}}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[null,true,{"a":"b"}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[["a",1],{"$undefined":true},0],"ok":true}
+{"fn":"isCodexRefreshStale","args":["x",0],"ok":true}
+{"fn":"isCodexRefreshStale","args":["x",{}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":"b"},{"a":"b"}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[[],{"a":{"b":"c"}},{}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[null,["a",1],"x"],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{},{}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[[],{"$undefined":true},true],"ok":true}
+{"fn":"isCodexRefreshStale","args":[0,["a",1],0],"ok":true}
+{"fn":"isCodexRefreshStale","args":["x"],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":"b"},{},0],"ok":true}
+{"fn":"isCodexRefreshStale","args":["x",{"a":"b"},{"$undefined":true}],"ok":true}
+{"fn":"isCodexRefreshStale","args":["x","x"],"ok":true}
+{"fn":"isCodexRefreshStale","args":[0,{"a":{"b":"c"}},true],"ok":true}
+{"fn":"isCodexRefreshStale","args":[null,0,{"$undefined":true}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"a":{"b":"c"}},{"a":"b"},{"$undefined":true}],"ok":true}
+{"fn":"isCodexRefreshStale","args":[true,{"a":"b"},[]],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{},{"$undefined":true},"x"],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},"x",true],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},"x",true],"ok":true}
+{"fn":"isCodexRefreshStale","args":[[3,1,2],"x",true],"ok":true}
+{"fn":"isCodexRefreshStale","args":[{},"x",true],"ok":true}
+{"fn":"shouldRefreshCredentials","args":[true,{"a":{"b":"c"}},"x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[null,true,{"a":"b"}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{},null,{}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],{},true],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[["a",1],[],true],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":"b"},true,true],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,["a",1],{"$undefined":true}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,{"a":"b"},"x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":{"b":"c"}},[],"x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":{"b":"c"}},true,null],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],[],null],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[0,"x",{"a":{"b":"c"}}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,{},{}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],null,[]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":"b"},["a",1],null],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,{"a":{"b":"c"}},[]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{},{},["a",1]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[["a",1],true,{"a":{"b":"c"}}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],{},{"a":"b"}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],null,"x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],"x",0],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,[],null],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],{"a":"b"},{}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,{},{"a":{"b":"c"}}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],true,0],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],[],["a",1]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{},{"a":"b"},null],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[null,true,{"$undefined":true}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[null,"x",{"$undefined":true}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],0,{"$undefined":true}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,"x",null],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":{"b":"c"}},"x","x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[["a",1],["a",1],[]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":{"b":"c"}},[],0],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],{"a":"b"},"x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[["a",1],true,{"$undefined":true}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":"b"},"x",{"$undefined":true}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,{"a":"b"},{"a":{"b":"c"}}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[null,{"a":{"b":"c"}},{"a":"b"}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,{"a":"b"},true],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],"x",["a",1]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[null,[],"x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,"x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":["x",{"a":{"b":"c"}},[]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":{"b":"c"}},"x",{"a":{"b":"c"}}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":["x","x",{"$undefined":true}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[null,{},null],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[["a",1],{},{}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":"b"},["a",1]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":{"b":"c"}},[],{"a":"b"}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[null,[],[]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[0,{"a":"b"},["a",1]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":{"b":"c"}},null,{}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[0,["a",1]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":{"b":"c"}},["a",1],"x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,["a",1],0],"ok":false}
+{"fn":"shouldRefreshCredentials","args":["x",null,["a",1]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],null,{"$undefined":true}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":{"b":"c"}},true],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{},0,["a",1]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},{}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,{"a":"b"},null],"ok":false}
+{"fn":"shouldRefreshCredentials","args":["x","x",[]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[0,"x",{"$undefined":true}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[null,[],["a",1]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":{"b":"c"}},["a",1],{"a":{"b":"c"}}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[0,{"a":{"b":"c"}},{}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":{"b":"c"}},"x",true],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],[],true],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{},true,{"$undefined":true}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[["a",1],["a",1],{"a":{"b":"c"}}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[0,null,{"a":"b"}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],true,"x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,["a",1],["a",1]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":"b"},null,[]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],{"a":{"b":"c"}},"x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":"b"},{"a":{"b":"c"}},["a",1]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":"b"},{"a":{"b":"c"}},"x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[null,0,0],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{},{"a":{"b":"c"}},null],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[0,null,null],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{},{},[]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":{"b":"c"}},null,{"a":"b"}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":["x",["a",1]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],null],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,["a",1],true],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],null,true],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":"b"},true,{"a":"b"}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[null,{"a":"b"},null],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":{"b":"c"}},0,null],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],["a",1],{"a":"b"}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[["a",1],["a",1],{"$undefined":true}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":["x","x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[0,[],{"a":{"b":"c"}}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[["a",1],["a",1],0],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[["a",1],{},"x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":"b"},"x",{"a":{"b":"c"}}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":{"b":"c"}},"x",0],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[["a",1],{},0],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[0,{"a":{"b":"c"}},0],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[0,{},[]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":{"b":"c"}},true,"x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":"b"},{},{}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[0,null,[]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[null,{"a":{"b":"c"}}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[0,null,0],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[["a",1],0,[]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,null],"ok":false}
+{"fn":"shouldRefreshCredentials","args":["x",[],{"$undefined":true}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[["a",1],[],[]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[0,[],{"a":"b"}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{},{"a":{"b":"c"}},{"$undefined":true}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":"b"},"x",0],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,"x",{"a":"b"}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[null,true,{"a":{"b":"c"}}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[null,{"a":"b"}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],{"a":{"b":"c"}},{"a":"b"}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,"x","x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":{"b":"c"}},null,{"$undefined":true}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],{"a":"b"}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[0,0,"x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[null,"x",0],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,true,{"a":"b"}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":["x",{"a":"b"},["a",1]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{},[],{}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":["x",[],[]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{},true,"x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,0,{"a":"b"}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[null,null,true],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":{"b":"c"}},null,null],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,[],[]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[["a",1],true,["a",1]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":"b"},{"a":"b"},[]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":["x",true,[]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{},true,null],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,"x",0],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[null,0,true],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[["a",1],{"a":{"b":"c"}},"x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[0,0,["a",1]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":["x",{"a":{"b":"c"}},{}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":"b"},true,null],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":"b"},{"a":"b"},0],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],0,"x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[null,true],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},[]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],{"a":"b"},["a",1]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":{"b":"c"}},["a",1]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[null,"x",[]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[0,{"a":"b"},{}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,["a",1],"x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[["a",1],0],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[null,{},{"a":"b"}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":"b"},true,["a",1]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,null,{"a":{"b":"c"}}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,true,null],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],{"a":"b"},{"a":"b"}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],{},{}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{},["a",1],[]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":{"b":"c"}},{},true],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[["a",1],null,{"$undefined":true}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[null,null,"x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{},[],true],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[0,true,{"a":"b"}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,{},{"$undefined":true}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],{"a":"b"},{"$undefined":true}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,[],true],"ok":false}
+{"fn":"shouldRefreshCredentials","args":["x",0,{}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":["x",{"a":"b"},{"a":"b"}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":["x",null,0],"ok":false}
+{"fn":"shouldRefreshCredentials","args":["x","x",{}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":"b"},["a",1],{"$undefined":true}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":["x","x",true],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],[],{"a":"b"}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],"x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":"b"},{"a":{"b":"c"}},{"$undefined":true}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":{"b":"c"}},["a",1],{"a":"b"}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":["x",[],true],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[["a",1],{"a":{"b":"c"}},true],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":"b"},"x",[]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[0,["a",1],{}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],[],0],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[null,0,{}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":["x",true,{"a":"b"}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],true,{"a":"b"}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[],0],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,0,["a",1]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":{"b":"c"}},0,["a",1]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},null],"ok":false}
+{"fn":"shouldRefreshCredentials","args":["x",["a",1],null],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[null,{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[null,["a",1],{"a":"b"}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":["x",true,{"$undefined":true}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{},{"a":{"b":"c"}},true],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[["a",1],0,{"$undefined":true}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[0,null],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[null,{"a":{"b":"c"}},["a",1]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[["a",1],null,[]],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{},{},{"$undefined":true}],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[["a",1],"x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":{"b":"c"}},"x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":{"b":"c"}},"x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[[3,1,2],{"a":{"b":"c"}},"x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[{},{"a":{"b":"c"}},"x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},"x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},"x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,[3,1,2],"x"],"ok":false}
+{"fn":"shouldRefreshCredentials","args":[true,{},"x"],"ok":false}
+{"fn":"mergeProviderSpecificData","args":[{"a":{"b":"c"}},"x"],"ok":{"a":{"b":"c"}}}
+{"fn":"mergeProviderSpecificData","args":["x",0],"ok":"x"}
+{"fn":"mergeProviderSpecificData","args":[true,true],"ok":true}
+{"fn":"mergeProviderSpecificData","args":[["a",1],[]],"ok":{"0":"a","1":1}}
+{"fn":"mergeProviderSpecificData","args":[[],null],"ok":[]}
+{"fn":"mergeProviderSpecificData","args":["x",true],"ok":"x"}
+{"fn":"mergeProviderSpecificData","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}}}
+{"fn":"mergeProviderSpecificData","args":[[],{}],"ok":{}}
+{"fn":"mergeProviderSpecificData","args":[["a",1],{"a":"b"}],"ok":{"0":"a","1":1,"a":"b"}}
+{"fn":"mergeProviderSpecificData","args":[{"a":"b"},[]],"ok":{"a":"b"}}
+{"fn":"mergeProviderSpecificData","args":[{},0],"ok":{}}
+{"fn":"mergeProviderSpecificData","args":[true,[]],"ok":{}}
+{"fn":"mergeProviderSpecificData","args":[[],0],"ok":[]}
+{"fn":"mergeProviderSpecificData","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}}}
+{"fn":"mergeProviderSpecificData","args":[true,["a",1]],"ok":{"0":"a","1":1}}
+{"fn":"mergeProviderSpecificData","args":[{},["a",1]],"ok":{"0":"a","1":1}}
+{"fn":"mergeProviderSpecificData","args":[true,{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}}}
+{"fn":"mergeProviderSpecificData","args":[{},{}],"ok":{}}
+{"fn":"mergeProviderSpecificData","args":[{"a":"b"},true],"ok":{"a":"b"}}
+{"fn":"mergeProviderSpecificData","args":[[],[]],"ok":{}}
+{"fn":"mergeProviderSpecificData","args":[["a",1],0],"ok":["a",1]}
+{"fn":"mergeProviderSpecificData","args":[{},null],"ok":{}}
+{"fn":"mergeProviderSpecificData","args":["x",{"a":"b"}],"ok":{"0":"x","a":"b"}}
+{"fn":"mergeProviderSpecificData","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":{"a":"b"}}
+{"fn":"mergeProviderSpecificData","args":["x",null],"ok":"x"}
+{"fn":"mergeProviderSpecificData","args":[{},{"a":"b"}],"ok":{"a":"b"}}
+{"fn":"mergeProviderSpecificData","args":[{"a":"b"},"x"],"ok":{"a":"b"}}
+{"fn":"mergeProviderSpecificData","args":[0,null],"ok":0}
+{"fn":"mergeProviderSpecificData","args":[{"a":{"b":"c"}},true],"ok":{"a":{"b":"c"}}}
+{"fn":"mergeProviderSpecificData","args":[{"a":{"b":"c"}},null],"ok":{"a":{"b":"c"}}}
+{"fn":"mergeProviderSpecificData","args":["x",{"a":{"b":"c"}}],"ok":{"0":"x","a":{"b":"c"}}}
+{"fn":"mergeProviderSpecificData","args":[0,"x"],"ok":0}
+{"fn":"mergeProviderSpecificData","args":[{},"x"],"ok":{}}
+{"fn":"mergeProviderSpecificData","args":["x",[]],"ok":{"0":"x"}}
+{"fn":"mergeProviderSpecificData","args":[[],{"a":"b"}],"ok":{"a":"b"}}
+{"fn":"mergeProviderSpecificData","args":[0,{}],"ok":{}}
+{"fn":"mergeProviderSpecificData","args":[0,0],"ok":0}
+{"fn":"mergeProviderSpecificData","args":[{"a":{"b":"c"}},{}],"ok":{"a":{"b":"c"}}}
+{"fn":"mergeProviderSpecificData","args":[[],["a",1]],"ok":{"0":"a","1":1}}
+{"fn":"mergeProviderSpecificData","args":[{"a":{"b":"c"}},0],"ok":{"a":{"b":"c"}}}
+{"fn":"mergeProviderSpecificData","args":["x","x"],"ok":"x"}
+{"fn":"mergeProviderSpecificData","args":[0,{"a":"b"}],"ok":{"a":"b"}}
+{"fn":"mergeProviderSpecificData","args":[["a",1],"x"],"ok":["a",1]}
+{"fn":"mergeProviderSpecificData","args":[[],{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}}}
+{"fn":"mergeProviderSpecificData","args":[null,true],"ok":null}
+{"fn":"mergeProviderSpecificData","args":[0,{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}}}
+{"fn":"mergeProviderSpecificData","args":[{"a":"b"},null],"ok":{"a":"b"}}
+{"fn":"mergeProviderSpecificData","args":["x",["a",1]],"ok":{"0":"a","1":1}}
+{"fn":"mergeProviderSpecificData","args":[["a",1],["a",1]],"ok":{"0":"a","1":1}}
+{"fn":"mergeProviderSpecificData","args":[true,null],"ok":true}
+{"fn":"mergeProviderSpecificData","args":[{},true],"ok":{}}
+{"fn":"mergeProviderSpecificData","args":[["a",1],true],"ok":["a",1]}
+{"fn":"mergeProviderSpecificData","args":[{},[]],"ok":{}}
+{"fn":"mergeProviderSpecificData","args":[{"a":"b"},{"a":"b"}],"ok":{"a":"b"}}
+{"fn":"mergeProviderSpecificData","args":[null,{}],"ok":{}}
+{"fn":"mergeProviderSpecificData","args":[[],true],"ok":[]}
+{"fn":"mergeProviderSpecificData","args":[["a",1],{}],"ok":{"0":"a","1":1}}
+{"fn":"mergeProviderSpecificData","args":[["a",1],null],"ok":["a",1]}
+{"fn":"mergeProviderSpecificData","args":[null,[]],"ok":{}}
+{"fn":"mergeProviderSpecificData","args":["x",{}],"ok":{"0":"x"}}
+{"fn":"mergeProviderSpecificData","args":[null,["a",1]],"ok":{"0":"a","1":1}}
+{"fn":"mergeProviderSpecificData","args":[null,"x"],"ok":null}
+{"fn":"mergeProviderSpecificData","args":[{"a":"b"},0],"ok":{"a":"b"}}
+{"fn":"mergeProviderSpecificData","args":[true,{"a":"b"}],"ok":{"a":"b"}}
+{"fn":"mergeProviderSpecificData","args":[null,{"a":"b"}],"ok":{"a":"b"}}
+{"fn":"mergeProviderSpecificData","args":[null,0],"ok":null}
+{"fn":"mergeProviderSpecificData","args":[null,{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}}}
+{"fn":"mergeProviderSpecificData","args":[{"a":{"b":"c"}},["a",1]],"ok":{"0":"a","1":1,"a":{"b":"c"}}}
+{"fn":"mergeProviderSpecificData","args":[{"a":"b"},{}],"ok":{"a":"b"}}
+{"fn":"mergeProviderSpecificData","args":[{"a":{"b":"c"}},[]],"ok":{"a":{"b":"c"}}}
+{"fn":"mergeProviderSpecificData","args":[{},{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}}}
+{"fn":"mergeProviderSpecificData","args":[0,["a",1]],"ok":{"0":"a","1":1}}
+{"fn":"mergeProviderSpecificData","args":[{"a":"b"},["a",1]],"ok":{"0":"a","1":1,"a":"b"}}
+{"fn":"mergeProviderSpecificData","args":[["a",1],{"a":{"b":"c"}}],"ok":{"0":"a","1":1,"a":{"b":"c"}}}
+{"fn":"mergeProviderSpecificData","args":[true,{}],"ok":{}}
+{"fn":"mergeProviderSpecificData","args":[[],"x"],"ok":[]}
+{"fn":"mergeProviderSpecificData","args":[true,0],"ok":true}
+{"fn":"mergeProviderSpecificData","args":[0,[]],"ok":{}}
+{"fn":"mergeProviderSpecificData","args":[null,null],"ok":null}
+{"fn":"mergeProviderSpecificData","args":[true,"x"],"ok":true}
+{"fn":"mergeProviderSpecificData","args":[0,true],"ok":0}
+{"fn":"mergeProviderSpecificData","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},"x"],"ok":{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}}
+{"fn":"mergeProviderSpecificData","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},"x"],"ok":{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}}
+{"fn":"mergeProviderSpecificData","args":[[3,1,2],"x"],"ok":[3,1,2]}
+{"fn":"mergeProviderSpecificData","args":[{"a":{"b":"c"}},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"2":4,"10":3,"a":{"b":"c"},"zebra":1,"apple":2,"é":5,"Apple":6}}
+{"fn":"mergeProviderSpecificData","args":[{"a":{"b":"c"}},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"a":{"b":"c"},"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}}
+{"fn":"mergeProviderSpecificData","args":[{"a":{"b":"c"}},[3,1,2]],"ok":{"0":3,"1":1,"2":2,"a":{"b":"c"}}}
+{"fn":"mergeRefreshedCredentials","args":[{"a":{"b":"c"}},"x",["a",1],{}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{"a":{"b":"c"}},0,{"a":"b"},{"a":"b"}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{"a":{"b":"c"}},{},["a",1],{}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[true,0,{"a":"b"},{"a":"b"}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[0,{"a":{"b":"c"}},{"a":{"b":"c"}},["a",1]],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[[],[],{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{"a":{"b":"c"}},{"a":"b"},[],["a",1]],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[null,true,"x",null],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[null,{},{},{}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[[],"x","x","x"],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},true,{"$undefined":true}],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[0,null,{},[]],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{"a":"b"},["a",1],true,{"a":{"b":"c"}}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":["x","x","x",{}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[[],["a",1],0,0],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":["x",{},null,[]],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[{"a":"b"},null,["a",1],[]],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[["a",1],"x",true,"x"],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{"a":{"b":"c"}},["a",1],["a",1],{"a":{"b":"c"}}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[["a",1],"x",{"a":"b"},"x"],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":["x",[],"x","X"],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[0,"x",{"a":{"b":"c"}},{"a":"b"}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[["a",1],null,"x",0],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[{},["a",1],{"a":{"b":"c"}}],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[{"a":"b"},0,true,{"$undefined":true}],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[null,{},{"a":"b"},{"$undefined":true}],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[[],["a",1],[]],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[{"a":"b"},{"a":{"b":"c"}},null,null],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[true,{},null,{}],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[0,0,{"a":{"b":"c"}},{"a":"b"}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":["x",{"a":"b"},null,["a",1]],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":["x",[],true,"x"],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{"a":{"b":"c"}},"x",true,{"a":"b"}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{"a":{"b":"c"}},0,true],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[true,{"a":{"b":"c"}},null,"x"],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[{"a":"b"},["a",1],{"a":{"b":"c"}},"x"],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{},"x",[],[]],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[["a",1],[],"x",null],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[{},null,{"a":"b"},{"a":{"b":"c"}}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[[],"x",{"a":"b"},{"$undefined":true}],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[["a",1],["a",1],null,"x"],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[{},0,true,["a",1]],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[[],{"a":{"b":"c"}},["a",1],null],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[true,0,{},"x"],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":["x",{"a":{"b":"c"}},"x"],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[null,["a",1],"x",{"$undefined":true}],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[{},[],{"a":{"b":"c"}},"x"],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{"a":"b"},{"a":"b"},"x"],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":["x",["a",1],{"a":{"b":"c"}},{"$undefined":true}],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[{},[],{},["a",1]],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[[],["a",1],{"a":"b"},[]],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{},{},null],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[true,{"a":"b"},{},{"$undefined":true}],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":["x",["a",1],[],"x"],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{"a":"b"},[],"x"],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[null,[],["a",1],{"a":{"b":"c"}}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[true,{"a":"b"},["a",1],{"a":{"b":"c"}}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[true,{},{},{"a":{"b":"c"}}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[null,["a",1],[],{}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":["x",true,0,{"a":"b"}],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[null,null,{"a":{"b":"c"}},{}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[0,0,null,[]],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[{},{},{"a":"b"},null],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[0,true,"x"],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[{},["a",1],{"a":{"b":"c"}},0],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[["a",1],{"a":"b"},{"a":"b"},{"$undefined":true}],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":["x","x",null,0],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":["x",0,null,[]],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[null,{"a":"b"},null,"x"],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[0,[],{"a":{"b":"c"}}],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[0,true,{},{}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[[],{},true,null],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[{},"x",null],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[true,{"a":"b"},{"a":{"b":"c"}},{"a":"b"}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[null,"x",{"a":{"b":"c"}},null],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[{},["a",1],{},{"$undefined":true}],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[["a",1],["a",1],0,0],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[true,0,{"a":{"b":"c"}},{}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":["x",null,[],{"a":{"b":"c"}}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[null,[],null,["a",1]],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[{"a":{"b":"c"}},["a",1],"x",0],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[true,null,"x",{"$undefined":true}],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[[],{},{"a":{"b":"c"}},true],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[[],[],"x",true],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[0,"x","x",0],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[["a",1],[],[],"x"],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[["a",1],{},"x",{"a":"b"}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{},"x",0,"x"],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[{},0,true,true],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[0,"x",0,[]],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[{"a":{"b":"c"}},"x",[],{}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[0,["a",1],{},{"$undefined":true}],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[null,{"a":{"b":"c"}},{},["a",1]],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[{},{"a":"b"},{"a":"b"},null],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[{},0,{"a":{"b":"c"}},{}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{"a":"b"},"x",null,["a",1]],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[{"a":{"b":"c"}},["a",1],{"a":{"b":"c"}},{}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{},true,"x",{"a":{"b":"c"}}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{"a":{"b":"c"}},{},{},true],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[{},{"a":"b"},{},{"a":"b"}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{},true,["a",1],{"a":{"b":"c"}}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[0,"x",{},null],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[{"a":{"b":"c"}},[],{"a":"b"},true],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[{},{"a":"b"},true,"x"],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[["a",1],true,["a",1],{"a":{"b":"c"}}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{"a":"b"},{},[],{"$undefined":true}],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[null,["a",1],"x",0],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[[],{"a":{"b":"c"}},true,{"$undefined":true}],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[[],true,{"a":{"b":"c"}},null],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[null,{},null,null],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[[],[],["a",1],{"a":{"b":"c"}}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[[],["a",1],null,{"a":"b"}],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[[],["a",1],null,["a",1]],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[[],{"a":{"b":"c"}},[],0],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[0,[],true,{"a":{"b":"c"}}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":["x",["a",1],"x",true],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[[],null,["a",1],{"a":{"b":"c"}}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[null,0,null,[]],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[{"a":"b"},["a",1],null,{"a":"b"}],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[{"a":"b"},["a",1],"x",{"a":"b"}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{"a":"b"},{"a":"b"},{"a":{"b":"c"}},{"a":"b"}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{"a":"b"},0,null,{"a":"b"}],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[true,{},null,null],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":["x",[],["a",1],null],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[true,["a",1],["a",1],true],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":["x",[],{}],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[0,["a",1],[],{"a":"b"}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[true,[],"x",{}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{"a":"b"},null,{"a":"b"},true],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[["a",1],{"a":"b"},null,{"a":{"b":"c"}}],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[{"a":"b"},0,0],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":["x",["a",1],[],[]],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[null,true,{},true],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[{"a":{"b":"c"}},{"a":"b"},"x",null],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[{},{"a":{"b":"c"}},null,null],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[{"a":"b"},{},null,[]],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[{"a":"b"},{},true,true],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[null,[],true,{"$undefined":true}],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[["a",1],"x",true,{"a":"b"}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[null,0,"x",true],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[{},null,{"a":"b"},{"$undefined":true}],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[[],0,"x",{"a":"b"}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[0,0,true,true],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[true,["a",1],{}],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[true,null,{"a":"b"},{"$undefined":true}],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[true,{"a":{"b":"c"}},["a",1],{"a":{"b":"c"}}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":["x",["a",1],true,{"$undefined":true}],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[{"a":{"b":"c"}},0,{},true],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":["x",null,"x",null],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[[],["a",1],["a",1],"x"],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[[],{"a":{"b":"c"}},[],[]],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[["a",1],true,["a",1],0],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[null,0,"x","x"],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[null,{"a":"b"},true,true],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[true,true,null,true],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[{"a":{"b":"c"}},{"a":"b"},{"a":{"b":"c"}},{"a":"b"}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[[],null,"x",0],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[{},true,true,["a",1]],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[[],["a",1],"x",["a",1]],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[null,["a",1],true],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[0,{},{},{"a":{"b":"c"}}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{"a":"b"},[],{"a":"b"}],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[true,["a",1],0,true],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[{"a":"b"},0,null,{"$undefined":true}],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[{"a":"b"},[],[],["a",1]],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[true,true,{"a":"b"},0],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[[],{"a":{"b":"c"}},null,0],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":["x","x",{"a":"b"},0],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[{"a":"b"},0,[],0],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[{},true,["a",1]],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[true,true,{},0],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":["x",true,[],["a",1]],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[{"a":"b"},["a",1],null,{"a":{"b":"c"}}],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[{},null,[],[]],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":["x","x",0,{"$undefined":true}],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[null,0,{"a":"b"},["a",1]],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[null,{"a":"b"},null,{"a":{"b":"c"}}],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[true,[],{"a":"b"},0],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[{"a":{"b":"c"}},{},{},[]],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{},[],0,{}],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":["x",["a",1],{},null],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[{"a":{"b":"c"}},null,[],"x"],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{"a":{"b":"c"}},{},"x",{"$undefined":true}],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[true,[],{},{}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{"a":"b"},0,"x",true],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[{},{},[]],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":["x",null,"x",["a",1]],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[null,true,null,{"a":"b"}],"ok":null}
+{"fn":"mergeRefreshedCredentials","args":[["a",1],["a",1],{"a":"b"},null],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[null,["a",1],{"a":{"b":"c"}}],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[["a",1],0,true,{}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{"a":"b"},true,["a",1],"x"],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[0,null,{"a":{"b":"c"}},null],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[0,null,{},"x"],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[0,{"a":"b"},{"a":{"b":"c"}},[]],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{},"x",["a",1],["a",1]],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[{"a":{"b":"c"}},0,true,0],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[[],["a",1],{"a":"b"},"x"],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{},{"a":{"b":"c"}},{"a":"b"},"x"],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[true,[],"x",0],"ok":{}}
+{"fn":"mergeRefreshedCredentials","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},"x",["a",1],{}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},"x",["a",1],{}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[[3,1,2],"x",["a",1],{}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{},"x",["a",1],{}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{"a":{"b":"c"}},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},["a",1],{}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{"a":{"b":"c"}},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},["a",1],{}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{"a":{"b":"c"}},[3,1,2],["a",1],{}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{"a":{"b":"c"}},"x",{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{"a":{"b":"c"}},"x",{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{"a":{"b":"c"}},"x",[3,1,2],{}],"error":"Invalid time value"}
+{"fn":"mergeRefreshedCredentials","args":[{"a":{"b":"c"}},"x",{},{}],"error":"Invalid time value"}

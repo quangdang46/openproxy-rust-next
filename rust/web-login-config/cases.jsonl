@@ -1,0 +1,13 @@
+{"fn":"getWebLoginConfig","args":[[]],"ok":null}
+{"fn":"getWebLoginConfig","args":[0],"ok":null}
+{"fn":"getWebLoginConfig","args":[["a",1]],"ok":null}
+{"fn":"getWebLoginConfig","args":["x"],"ok":null}
+{"fn":"getWebLoginConfig","args":[true],"ok":null}
+{"fn":"getWebLoginConfig","args":[null],"ok":null}
+{"fn":"getWebLoginConfig","args":[{"a":"b"}],"ok":null}
+{"fn":"getWebLoginConfig","args":[{"a":{"b":"c"}}],"ok":null}
+{"fn":"getWebLoginConfig","args":[{}],"ok":null}
+{"fn":"getWebLoginConfig","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":null}
+{"fn":"getWebLoginConfig","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":null}
+{"fn":"getWebLoginConfig","args":[[3,1,2]],"ok":null}
+{"fn":"listWebLoginProviders","args":[],"ok":["grok-web","chatgpt-web","gemini-web","muse-web","deepseek-web","uc-web"]}
