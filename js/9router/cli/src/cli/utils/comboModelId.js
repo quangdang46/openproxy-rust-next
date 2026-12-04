@@ -1,10 +1,8 @@
+const rustCliUtils = require("../../../../../../rust/cli-utils/index.cjs");
+
+// Rust port: rust/cli-utils. The JS body is disabled; Rust errors propagate.
 function comboModelId(model) {
-  if (typeof model === "string") return model;
-  if (typeof model?.fullModel === "string" && model.fullModel) return model.fullModel;
-  if (typeof model?.provider === "string" && typeof model?.model === "string") {
-    return `${model.provider}/${model.model}`;
-  }
-  return null;
+  return rustCliUtils.comboModelId(model);
 }
 
 module.exports = { comboModelId };

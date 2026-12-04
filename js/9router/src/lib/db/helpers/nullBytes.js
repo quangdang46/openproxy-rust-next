@@ -27,6 +27,9 @@ const rustDbHelpers = require("../../../../../../rust/db-helpers/index.cjs");
  * @returns {unknown}
  */
 // Rust port: rust/db-helpers. The JS body is disabled; Rust errors propagate.
+// Non-strings pass through untouched — including object identity (Buffers,
+// Dates, …), which a native round-trip cannot preserve.
 export function stripNullBytes(value) {
+  if (typeof value !== "string") return value;
   return rustDbHelpers.stripNullBytes(value);
 }

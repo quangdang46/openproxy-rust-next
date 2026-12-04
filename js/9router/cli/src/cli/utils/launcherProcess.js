@@ -10,14 +10,16 @@ const fs = require("fs");
 const net = require("net");
 const path = require("path");
 
-const PID_FILE_NAME = "launcher.pid";
+const rustCliUtils = require("../../../../../../rust/cli-utils/index.cjs");
+
 const PORT_PROBE_TIMEOUT_MS = 500;
 const DEFAULT_WAIT_TIMEOUT_MS = 3000;
 const DEFAULT_POLL_INTERVAL_MS = 50;
 const EXE_LOOKUP_TIMEOUT_MS = 2000;
 
+// Rust port: rust/cli-utils. The JS body is disabled; Rust errors propagate.
 function getPidFilePath(dataDir) {
-  return path.join(dataDir, PID_FILE_NAME);
+  return rustCliUtils.getPidFilePath(dataDir);
 }
 
 function toPid(value) {

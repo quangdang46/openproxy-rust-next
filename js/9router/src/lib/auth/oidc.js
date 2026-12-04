@@ -1,6 +1,10 @@
 import crypto from "node:crypto";
+import { createRequire } from "node:module";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import { getSettings } from "@/lib/localDb";
+
+const require = createRequire(import.meta.url);
+const rustLibAuth = require("../../../../../rust/lib-auth/index.cjs");
 
 export const OIDC_COOKIE_NAMES = {
   state: "oidc_state",
@@ -40,12 +44,9 @@ export function getPublicOrigin(request) {
   return trimTrailingSlashes(new URL(request.url).origin);
 }
 
+// Rust port: rust/lib-auth. The JS body is disabled; Rust errors propagate.
 export function isOidcConfigured(settings) {
-  return !!(
-    trimTrailingSlashes(settings?.oidcIssuerUrl) &&
-    (settings?.oidcClientId || "").trim() &&
-    (settings?.oidcClientSecret || "").trim()
-  );
+  return rustLibAuth.isOidcConfigured(settings);
 }
 
 export async function getOidcRuntimeConfig() {
@@ -85,25 +86,9 @@ export function createOidcNonce() {
   return crypto.randomBytes(16).toString("base64url");
 }
 
-export function buildOidcAuthorizationUrl({
-  authorizationEndpoint,
-  clientId,
-  redirectUri,
-  scopes = DEFAULT_SCOPES,
-  state,
-  nonce,
-  codeChallenge,
-}) {
-  const url = new URL(authorizationEndpoint);
-  url.searchParams.set("response_type", "code");
-  url.searchParams.set("client_id", clientId);
-  url.searchParams.set("redirect_uri", redirectUri);
-  url.searchParams.set("scope", normalizeScopes(scopes));
-  url.searchParams.set("state", state);
-  url.searchParams.set("nonce", nonce);
-  url.searchParams.set("code_challenge", codeChallenge);
-  url.searchParams.set("code_challenge_method", "S256");
-  return url.toString();
+// Rust port: rust/lib-auth. The JS body is disabled; Rust errors propagate.
+export function buildOidcAuthorizationUrl(options) {
+  return rustLibAuth.buildOidcAuthorizationUrl(options);
 }
 
 export async function exchangeOidcCode({
@@ -225,10 +210,12 @@ export async function verifyOidcIdToken({
   return payload;
 }
 
+// Rust port: rust/lib-auth. The JS body is disabled; Rust errors propagate.
 export function pickOidcDisplayName(payload = {}) {
-  return payload.preferred_username || payload.email || payload.name || payload.given_name || payload.sub || "OIDC user";
+  return rustLibAuth.pickOidcDisplayName(payload);
 }
 
+// Rust port: rust/lib-auth. The JS body is disabled; Rust errors propagate.
 export function pickOidcEmail(payload = {}) {
-  return payload.email || "";
+  return rustLibAuth.pickOidcEmail(payload);
 }

@@ -1242,14 +1242,20 @@ pub fn get_pid_file_path(data_dir: serde_json::Value) -> Result<serde_json::Valu
 /// UNKNOWN.
 #[cfg(windows)]
 fn normalize_win_path(p: &str) -> String {
-    let (prefix, rest) = if let Some(stripped) = p.strip_prefix("\\\\") {
-        ("\\\\", stripped)
+    let (prefix, rest, drive_rooted) = if let Some(stripped) = p.strip_prefix("\\\\") {
+        ("\\\\", stripped, false)
     } else if let Some(stripped) = p.strip_prefix('\\') {
-        ("\\", stripped)
+        ("\\", stripped, false)
+    } else if let Some(stripped) = p.strip_prefix('/') {
+        // `/foo` is rooted on win32 too → `\foo`.
+        ("\\", stripped, false)
     } else if p.len() >= 2 && p.as_bytes()[1] == b':' && p.as_bytes()[0].is_ascii_alphabetic() {
-        p.split_at(2)
+        // `C:\foo` keeps the separator after the drive letter; `C:foo` is
+        // drive-relative and does not gain one.
+        let (pre, r) = p.split_at(2);
+        (pre, r, r.starts_with(['/', '\\']))
     } else {
-        ("", p)
+        ("", p, false)
     };
     let mut out: Vec<&str> = Vec::new();
     for seg in rest.split(['/', '\\']) {
@@ -1274,6 +1280,8 @@ fn normalize_win_path(p: &str) -> String {
         }
     } else if body.is_empty() {
         prefix.trim_end_matches('\\').to_string()
+    } else if drive_rooted {
+        format!("{prefix}\\{body}")
     } else {
         format!("{prefix}{body}")
     }

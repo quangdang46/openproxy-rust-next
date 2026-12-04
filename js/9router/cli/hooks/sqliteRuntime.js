@@ -1,6 +1,8 @@
 // Ensure better-sqlite3 is installed in USER_DATA_DIR/runtime/node_modules
 // (user-writable, avoids Windows EBUSY locks during npm i -g updates).
 // sql.js is bundled in bin/app already; node:sqlite / bun:sqlite are built-in.
+const rustCliHooks = require("../../../../rust/cli-hooks/index.cjs");
+
 const { execSync, spawnSync } = require("child_process");
 const fs = require("fs");
 const os = require("os");
@@ -82,17 +84,9 @@ function isBetterSqliteBinaryValid() {
 }
 
 // Extract a short, user-friendly reason from npm stderr.
+// Rust port: rust/cli-hooks. The JS body is disabled; Rust errors propagate.
 function summarizeNpmError(stderr = "") {
-  const text = String(stderr);
-  if (/ENOTFOUND|ETIMEDOUT|EAI_AGAIN|network|getaddrinfo/i.test(text)) return "No internet connection or registry unreachable";
-  if (/EACCES|EPERM|permission denied/i.test(text)) return "Permission denied (check folder permissions)";
-  if (/ENOSPC|no space/i.test(text)) return "Not enough disk space";
-  if (/node-gyp|gyp ERR|python|MSBuild|Visual Studio|Xcode/i.test(text)) return "Missing build tools (Xcode CLT / Python / VS Build Tools)";
-  if (/ETARGET|version.*not found/i.test(text)) return "Package version not found on registry";
-  const m = text.match(/npm ERR! (.+)/);
-  if (m) return m[1].slice(0, 200);
-  const lastLine = text.trim().split(/\r?\n/).filter(Boolean).pop();
-  return lastLine ? lastLine.slice(0, 200) : "Unknown error";
+  return rustCliHooks.summarizeNpmError(stderr);
 }
 
 function runNpmInstall({ cwd, pkgs, extraArgs = [], timeout = 180000 }) {
