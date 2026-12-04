@@ -1,35 +1,15 @@
-function globalCopy(re) {
-  return new RegExp(re.source, re.flags.includes("g") ? re.flags : `${re.flags}g`);
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const rustTagBlocks = require("../../../../rust/tag-blocks/index.cjs");
+
+// RegExp objects carry no enumerable own properties, so they cannot cross the
+// bridge as-is; the port reads only `.source`/`.flags`, so pass that data.
+function regexData(re) {
+  return re instanceof RegExp ? { source: re.source, flags: re.flags } : re;
 }
 
-/**
- * Every `open ... close` block in `text`, in order, found by scanning forward once. A single
- * pattern such as `<tag>\s*([\s\S]*?)\s*<\/tag>` has overlapping whitespace classes and a lazy
- * scan that restarts at every opening tag, so a long run of spaces or of unclosed tags makes it
- * quadratic or worse. This is used on text the caller or an upstream model controls, where that
- * would stall the event loop for every other request. An opening tag with no closing tag after it
- * ends the scan, since no later opening tag can be closed either.
- */
+// Rust port: rust/tag-blocks. The JS body is disabled; Rust errors propagate.
 export function findTagBlocks(text, openTag, closeTag) {
-  const open = globalCopy(openTag);
-  const close = globalCopy(closeTag);
-  const blocks = [];
-  let position = 0;
-  for (;;) {
-    open.lastIndex = position;
-    const opening = open.exec(text);
-    if (!opening) break;
-    const innerStart = opening.index + opening[0].length;
-    close.lastIndex = innerStart;
-    const closing = close.exec(text);
-    if (!closing) break;
-    const end = closing.index + closing[0].length;
-    blocks.push({
-      start: opening.index,
-      end,
-      inner: text.slice(innerStart, closing.index),
-    });
-    position = end;
-  }
-  return blocks;
+  return rustTagBlocks.findTagBlocks(text, regexData(openTag), regexData(closeTag));
 }

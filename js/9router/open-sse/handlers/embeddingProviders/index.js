@@ -26,6 +26,11 @@ const ADAPTERS = {
   "ollama-local": ollamaLocal,
 };
 
+// NOTE: rust/embedding-providers ports this dispatch for its recorded contract,
+// but the port can only return serialized `{"$function": ...}` markers — not the
+// callable adapter objects callers need (buildUrl/buildHeaders/buildBody/
+// normalize depend on other units' module state). The JS dispatch therefore
+// stays; only `bearerAuth` (_base.js) is delegated to Rust.
 export function getEmbeddingAdapter(provider) {
   if (ADAPTERS[provider]) return ADAPTERS[provider];
   if (provider?.startsWith?.("openai-compatible-") || provider?.startsWith?.("custom-embedding-")) {

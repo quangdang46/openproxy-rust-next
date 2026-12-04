@@ -2,7 +2,7 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `src/lib/headroom/` (`isLoopbackHeadroomUrl` ported; 14 exports js_only) | behavioral-spec — headroom area (none found; closest: n/a) | local | no (pending enable) | diff 38/38, gate pass | RUST_PASS |
+| `src/lib/headroom/` (`isLoopbackHeadroomUrl` ported; 14 exports js_only) | behavioral-spec — headroom area (none found; closest: n/a) | local | yes | diff 38/38, gate pass | RUST_PASS |
 
 Notes: Windows re-verify: fingerprint refreshed via `record` + restored
 curated cases.jsonl (38 kept). Removed the 14 js_only `unimplemented!`

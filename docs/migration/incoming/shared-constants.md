@@ -2,7 +2,7 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `src/shared/constants/` (`getProviderModelsForMapping`, `buildManagedMcpServers`, `keyAccessDeniedMessage`, `getModelKind`, `isSttTransport`, `isOpenAICompatibleProvider`, `isAnthropicCompatibleProvider`, `isCustomEmbeddingProvider`, `getSkillRawUrl`, `getSkillBlobUrl`) | behavioral-spec | local | no (pending enable) | diff 212/212, gate pass | RUST_PASS |
+| `src/shared/constants/` (`getProviderModelsForMapping`, `buildManagedMcpServers`, `keyAccessDeniedMessage`, `getModelKind`, `isSttTransport`, `isOpenAICompatibleProvider`, `isAnthropicCompatibleProvider`, `isCustomEmbeddingProvider`, `getSkillRawUrl`, `getSkillBlobUrl`) | behavioral-spec | local | yes | diff 212/212, gate pass | RUST_PASS |
 
 Notes: re-recorded (stale hash); 212 cases. 5 extra stubs
 (`isValidModel`, `getProviderByAlias`, `resolveProviderId`,

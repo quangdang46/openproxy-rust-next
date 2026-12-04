@@ -2,7 +2,7 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/handlers/embeddingProviders/` (`bearerAuth`, `getEmbeddingAdapter`) | behavioral-spec/04-core-engine | local | no (pending enable) | diff 93/93, gate pass | RUST_PASS |
+| `open-sse/handlers/embeddingProviders/` (`bearerAuth`, `getEmbeddingAdapter`) | behavioral-spec/04-core-engine | local | yes | diff 93/93, gate pass | RUST_PASS |
 
 Notes: Agent-14. Windows re-verify: fingerprint went stale (349-file
 closure hash, JS content unchanged — git clean); refreshed via `record`

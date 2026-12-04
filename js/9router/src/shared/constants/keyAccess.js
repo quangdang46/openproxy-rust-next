@@ -1,3 +1,8 @@
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const rustSharedConstants = require("../../../../../rust/shared-constants/index.cjs");
+
 // Per-API-key access control: shared constants. Used by the engine
 // (src/sse/services/keyAccess.js), the DB repo, the /api/keys routes and the
 // Endpoint page.
@@ -19,6 +24,7 @@ export const KEY_ACCESS_COMBO_OWNER = "combo";
 
 // Client-facing 403 message. Names only what the client itself sent: never the
 // key name or the key's allow list.
+// Rust port: rust/shared-constants. The JS body is disabled; Rust errors propagate.
 export function keyAccessDeniedMessage(requested) {
-  return `This API key is not allowed to use model "${requested}"`;
+  return rustSharedConstants.keyAccessDeniedMessage(requested);
 }

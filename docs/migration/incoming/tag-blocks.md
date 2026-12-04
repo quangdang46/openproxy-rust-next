@@ -2,7 +2,7 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/utils/tagBlocks.js` (`findTagBlocks`) | behavioral-spec (open-sse utils area) | local | no (pending enable) | diff 220/220, gate fail (size only) | PARTIAL |
+| `open-sse/utils/tagBlocks.js` (`findTagBlocks`) | behavioral-spec (open-sse utils area) | local | yes | diff 220/220, gate fail (size only) | PARTIAL |
 
 Notes: Windows verify: fingerprint refreshed via `record` + restored
 curated cases.jsonl (220 kept); diff 220/220. Gate: all checks pass

@@ -5,6 +5,10 @@ export { getProviderIconSrc, markProviderIconMissing, resolveProviderIconId } fr
 export { parseSearchQuery, matchesSearch, filterModelsByQuery } from "./modelSearchFilter";
 
 import { v4 as uuidv4 } from "uuid";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const rustSharedUtils = require("../../../../../rust/shared-utils/index.cjs");
 
 /**
  * Generate unique ID (UUID v4)
@@ -17,10 +21,9 @@ export const generateId = uuidv4;
  * @param {string} lastError - Error message
  * @returns {string|null} Error code or null
  */
+// Rust port: rust/shared-utils. The JS body is disabled; Rust errors propagate.
 export function getErrorCode(lastError) {
-  if (!lastError) return null;
-  const match = lastError.match(/\b([45]\d{2})\b/);
-  return match ? match[1] : "ERR";
+  return rustSharedUtils.getErrorCode(lastError);
 }
 
 /**
