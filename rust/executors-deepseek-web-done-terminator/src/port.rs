@@ -5,6 +5,9 @@
 //! cross the bridge).
 //! js_only: `createFinishedDrainScheduler` and friends (setTimeout state),
 //! `DEEPSEEK_FINISHED_DRAIN_MS` (const).
+//!
+//! Compiled only under `napi-compat`; the default build exposes the typed
+//! `GuardState`/`FinishStep` API in `lib.rs`.
 
 #![forbid(unsafe_code)]
 
