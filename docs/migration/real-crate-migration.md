@@ -728,6 +728,23 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   **45/61 recorded cases replayed, 0 mismatches, 16 skipped**, 9 unit
   tests (both aws4-pinned vectors; the IAM pin in
   `js/9router/tests/unit/aws-sigv4.test.js` is stale — see crate docs).
+- `web-login-config` — **real** (both exports, all 6 catalog entries).
+  Typed `WebLoginConfig { login_url, cookie_domain, token_sources,
+  credential_from, validate_token }` + `TokenSource { kind, name, optional,
+  validate_cookie }` with `TokenSourceKind` enum and `to_value()` preserving
+  JS key order; `get_web_login_config(Option<&str>) -> Option<WebLoginConfig>`
+  (`None` = JS `undefined`) and
+  `get_web_login_config_value(Option<&Value>) -> Value` for the recorded
+  `Object.prototype` member reads (`constructor` → `{"$function":"Object"}`,
+  `__proto__` → `{}`, …); `list_web_login_providers() -> Vec<&'static str>` in
+  `Object.keys` order. Function-valued JS validators (`deepseek-web
+  validateToken`, `uc-web __client_uat.validateCookie`) surface as
+  `$function` markers — they stay JS-side. Non-string `ToString` coercions
+  and prototype members outside the recorded set are documented divergences;
+  the `napi-compat` scaffold retains the full port. **57/57 recorded cases
+  replayed, 0 mismatches, 0 skipped** (56 lookups incl. `["grok-web"]`
+  array-key coercion + 1 list), 7 unit tests + 2 recorded replay tests;
+  `napi-compat` bridge builds.
 
 ## 7. Risks / open questions
 

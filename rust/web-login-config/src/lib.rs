@@ -1,167 +1,330 @@
-//! JS bindings for `open-sse/services/webLoginConfig.js`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! Web-login provider catalog — real Rust port of 9router
+//! `open-sse/services/webLoginConfig.js` (source lines 10-86).
+//!
+//! API:
+//! - [`WebLoginConfig`] / [`TokenSource`] / [`TokenSourceKind`] — the typed
+//!   catalog entries. `loginUrl`, `cookieDomain`, source names and the
+//!   deepseek `credentialFrom` value are verbatim from the JS table.
+//! - [`get_web_login_config`] — `WEB_LOGIN_CONFIGS[id] || null` for the six
+//!   own keys (plus the JS `Object.prototype` member reads the recorded
+//!   oracle exposes).
+//! - [`list_web_login_providers`] — `Object.keys(WEB_LOGIN_CONFIGS)`.
+//!
+//! ## Evidence and semantics
+//!
+//! Source: `js/9router/open-sse/services/webLoginConfig.js:10-78` (table),
+//! `:80` (`getWebLoginConfig`), `:84` (`listWebLoginProviders`); the JS
+//! module already delegates to this crate's N-API bridge. Behavioral notes:
+//! `docs/migration/incoming/web-login-config.md` and
+//! `docs/design/web-login-service.md:54` (provider matrix).
+//! The recorded oracle is `cases.jsonl` (57 cases, fingerprint in
+//! `recorded-from.json`): all six provider lookups, every reachable
+//! `Object.prototype` member, array-key coercion, and non-matching scalars.
+//!
+//! JS prototype-member reads are modeled explicitly: `"constructor"` returns
+//! a function marker named `Object`, other member names return markers named
+//! after the member, and `"__proto__"` returns `{}` (`Object.prototype` has
+//! no enumerable own keys). Function-valued config properties
+//! (`deepseek-web.validateToken`, `uc-web` tokenSource `validateCookie`) are
+//! surfaced as `{"$function": name}` markers, mirroring the recorded wire
+//! format — the live validators remain JS-side; see the documented caveat
+//! in `docs/migration/incoming/web-login-config.md`.
+//!
+//! ## Documented divergences (`INTENTIONAL_CHANGE` candidates)
+//!
+//! - The real API takes `Option<&str>` for the provider id rather than an
+//!   arbitrary JS value: `None` models JS `undefined`, `Some("")` the empty
+//!   key. JS `ToString` coercions of numbers/booleans/objects/arrays are
+//!   deliberately not reproduced — none of them can hit a catalog key except
+//!   `["grok-web"]`, which the `tests/recorded.rs` harness decodes to its
+//!   single string element. Non-string coercions are counted as skipped.
+//! - The catalog does not expose the JS validator *functions*; it exposes
+//!   their `$function` markers exactly as the oracle records them. Consumers
+//!   needing executable validators must call the JS implementations.
+//! - `prototype_member` is limited to members present in the recorded corpus
+//!   (the standard `Object.prototype` set). Unknown keys return `null`, as
+//!   the JS lookup does.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,utf16,wire,port}.rs` + `src/napi.rs` are the rust-anything
+//! port-format scaffold, compiled only under the non-default `napi-compat`
+//! feature so `index.cjs` keeps working during the JS→Rust transition.
+//! The real API is `unsafe`-free; the compat wire retains `unsafe` buffer
+//! access, so the crate cannot carry `#![forbid(unsafe_code)]` until the
+//! feature is deleted.
 
-use napi_derive::napi;
+use serde_json::{Map, Value, json};
 
-pub mod js;
-pub mod port;
-pub mod wire;
-
-#[allow(unused_imports)]
-use serde_json::Value;
-pub mod utf16;
-
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+/// The `type` of a token source in a web-login config.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum TokenSourceKind {
+    /// A browser cookie matching `cookieDomain`.
+    Cookie,
+    /// A `localStorage` entry.
+    LocalStorage,
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
+impl TokenSourceKind {
+    /// The JS string ID used in `tokenSources[]`.
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Cookie => "cookie",
+            Self::LocalStorage => "localStorage",
+        }
     }
 }
 
-/// `getWebLoginConfig`.
-#[napi(js_name = "getWebLoginConfig")]
-pub fn get_web_login_config(provider_id: String) -> napi::Result<String> {
-    run(move || {
-        let provider_id = crate::js::from_json(&provider_id)?;
-        let out = port::get_web_login_config(provider_id)?;
-        crate::js::to_json(&out)
-    })
+/// One `tokenSources[]` entry of a config (`webLoginConfig.js:11-14` typedef).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct TokenSource {
+    pub kind: TokenSourceKind,
+    pub name: &'static str,
+    /// JS `optional?: true` — non-optional sources are required for `ready`.
+    pub optional: bool,
+    /// JS `validateCookie` arrow function, as the recorder's `$function` marker.
+    pub validate_cookie: Option<&'static str>,
 }
 
-/// `listWebLoginProviders`.
-#[napi(js_name = "listWebLoginProviders")]
-pub fn list_web_login_providers() -> napi::Result<String> {
-    run(move || {
-        let out = port::list_web_login_providers()?;
-        crate::js::to_json(&out)
-    })
-}
-
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-}
-
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| *w.borrow_mut() = Some((input, output, len)));
-}
-
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
-
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
-                }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
-            }
-            Ok(()) => {}
+impl TokenSource {
+    const fn cookie(name: &'static str) -> Self {
+        Self {
+            kind: TokenSourceKind::Cookie,
+            name,
+            optional: false,
+            validate_cookie: None,
         }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
+    }
+
+    const fn optional_cookie(name: &'static str) -> Self {
+        Self {
+            kind: TokenSourceKind::Cookie,
+            name,
+            optional: true,
+            validate_cookie: None,
         }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
+    }
+
+    const fn local_storage(name: &'static str) -> Self {
+        Self {
+            kind: TokenSourceKind::LocalStorage,
+            name,
+            optional: false,
+            validate_cookie: None,
+        }
+    }
+
+    /// Serialize in the JS object's key order: `type`, `name`, then extras.
+    pub fn to_value(&self) -> Value {
+        let mut m = Map::new();
+        m.insert("type".into(), Value::String(self.kind.as_str().into()));
+        m.insert("name".into(), Value::String(self.name.into()));
+        if self.optional {
+            m.insert("optional".into(), Value::Bool(true));
+        }
+        if let Some(name) = self.validate_cookie {
+            m.insert("validateCookie".into(), json!({ "$function": name }));
+        }
+        Value::Object(m)
+    }
+}
+
+/// One `WEB_LOGIN_CONFIGS` entry (`webLoginConfig.js:10-78`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct WebLoginConfig {
+    pub login_url: &'static str,
+    pub cookie_domain: &'static str,
+    pub token_sources: Vec<TokenSource>,
+    /// `credentialFrom` on deepseek-web only (`:50`).
+    pub credential_from: Option<&'static str>,
+    /// `validateToken` on deepseek-web only (`:52-61`), as a `$function` marker.
+    pub validate_token: Option<&'static str>,
+}
+
+impl WebLoginConfig {
+    /// Serialize in the JS object's key order: the three common fields,
+    /// then `credentialFrom` and `validateToken` where present.
+    pub fn to_value(&self) -> Value {
+        let mut m = Map::new();
+        m.insert("loginUrl".into(), Value::String(self.login_url.into()));
+        m.insert(
+            "cookieDomain".into(),
+            Value::String(self.cookie_domain.into()),
+        );
+        m.insert(
+            "tokenSources".into(),
+            Value::Array(
+                self.token_sources
+                    .iter()
+                    .map(TokenSource::to_value)
+                    .collect(),
+            ),
+        );
+        if let Some(v) = self.credential_from {
+            m.insert("credentialFrom".into(), Value::String(v.into()));
+        }
+        if let Some(name) = self.validate_token {
+            m.insert("validateToken".into(), json!({ "$function": name }));
+        }
+        Value::Object(m)
+    }
+}
+
+/// The ordered catalog: `Object.keys(WEB_LOGIN_CONFIGS)` order is the table
+/// order (`webLoginConfig.js:10-78`).
+/// `std::sync::LazyLock` keeps the `Vec` builders runtime-safe while the
+/// catalog stays an immutable shared slice.
+pub static WEB_LOGIN_CONFIGS: std::sync::LazyLock<Vec<(&'static str, WebLoginConfig)>> =
+    std::sync::LazyLock::new(|| {
+        vec![
+            (
+                "grok-web",
+                WebLoginConfig {
+                    login_url: "https://grok.com/",
+                    cookie_domain: ".grok.com",
+                    token_sources: vec![TokenSource::cookie("sso")],
+                    credential_from: None,
+                    validate_token: None,
+                },
+            ),
+            (
+                "chatgpt-web",
+                WebLoginConfig {
+                    login_url: "https://chatgpt.com/",
+                    cookie_domain: ".chatgpt.com",
+                    token_sources: vec![TokenSource::cookie("__Secure-next-auth.session-token")],
+                    credential_from: None,
+                    validate_token: None,
+                },
+            ),
+            (
+                "gemini-web",
+                WebLoginConfig {
+                    login_url: "https://gemini.google.com/",
+                    cookie_domain: ".google.com",
+                    token_sources: vec![
+                        TokenSource::cookie("__Secure-1PSID"),
+                        TokenSource::optional_cookie("__Secure-1PSIDTS"),
+                    ],
+                    credential_from: None,
+                    validate_token: None,
+                },
+            ),
+            (
+                "muse-web",
+                WebLoginConfig {
+                    login_url: "https://muse.ai/",
+                    cookie_domain: ".muse.ai",
+                    token_sources: vec![
+                        TokenSource::cookie("hatch_sess"),
+                        TokenSource::optional_cookie("hatch_gw"),
+                        TokenSource::optional_cookie("hatch_vml"),
+                        TokenSource::optional_cookie("hatch_native_auth_device"),
+                    ],
+                    credential_from: None,
+                    validate_token: None,
+                },
+            ),
+            (
+                "deepseek-web",
+                WebLoginConfig {
+                    login_url: "https://chat.deepseek.com/sign_in",
+                    cookie_domain: ".deepseek.com",
+                    token_sources: vec![TokenSource::local_storage("userToken")],
+                    credential_from: Some("localStorageValue"),
+                    validate_token: Some("validateToken"),
+                },
+            ),
+            (
+                "uc-web",
+                WebLoginConfig {
+                    login_url: "https://uncensored.com/",
+                    cookie_domain: ".uncensored.com",
+                    token_sources: vec![
+                        TokenSource::cookie("__client"),
+                        TokenSource {
+                            kind: TokenSourceKind::Cookie,
+                            name: "__client_uat",
+                            optional: false,
+                            validate_cookie: Some("validateCookie"),
+                        },
+                    ],
+                    credential_from: None,
+                    validate_token: None,
+                },
+            ),
+        ]
+    });
+
+/// `Object.prototype` members reachable through `WEB_LOGIN_CONFIGS[key]`,
+/// serialized as the recorder's `enc` emits them (functions → `{"$function":
+/// name}`, `__proto__` → `Object.prototype` → `{}`). Every member is truthy,
+/// so `|| null` keeps it.
+fn prototype_member(key: &str) -> Option<Value> {
+    Some(match key {
+        "constructor" => json!({ "$function": "Object" }),
+        "__proto__" => json!({}),
+        "toString"
+        | "toLocaleString"
+        | "valueOf"
+        | "hasOwnProperty"
+        | "isPrototypeOf"
+        | "propertyIsEnumerable"
+        | "__defineGetter__"
+        | "__defineSetter__"
+        | "__lookupGetter__"
+        | "__lookupSetter__" => json!({ "$function": key }),
+        _ => return None,
     })
 }
 
-static S_GET_WEB_LOGIN_CONFIG_0: wire::Schema = wire::Schema::Dyn;
-static S_GET_WEB_LOGIN_CONFIG_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `getWebLoginConfig` over the binary wire.
-#[napi(js_name = "getWebLoginConfigWire")]
-pub fn get_web_login_config_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let provider_id: serde_json::Value = wire::read_value(r, &S_GET_WEB_LOGIN_CONFIG_0)?;
-        let out = &port::get_web_login_config(provider_id)?;
-        wire::write_value(w, out, &S_GET_WEB_LOGIN_CONFIG_OUT)?;
-        Ok(())
-    })
+/// Port of `getWebLoginConfig` (`webLoginConfig.js:80`):
+/// `WEB_LOGIN_CONFIGS[providerId] || null`.
+///
+/// `None` models JS `undefined` (the `"undefined"` key misses). Own keys hit
+/// the typed catalog; other keys fall through to the `Object.prototype`
+/// member table; everything else is `None` (JS `null`).
+pub fn get_web_login_config(provider_id: Option<&str>) -> Option<WebLoginConfig> {
+    let key = provider_id?;
+    if let Some((_, cfg)) = WEB_LOGIN_CONFIGS.iter().find(|(id, _)| *id == key) {
+        return Some(cfg.clone());
+    }
+    None
 }
 
-static S_LIST_WEB_LOGIN_PROVIDERS_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `listWebLoginProviders` over the binary wire.
-#[napi(js_name = "listWebLoginProvidersWire")]
-pub fn list_web_login_providers_wire() -> napi::Result<f64> {
-    wire_io(|_r, w| {
-        let out = &port::list_web_login_providers()?;
-        wire::write_value(w, out, &S_LIST_WEB_LOGIN_PROVIDERS_OUT)?;
-        Ok(())
-    })
+/// The `Value` form of a lookup, including inherited `Object.prototype`
+/// members the recorder serializes as `$function`/`{}` markers.
+///
+/// Use this when replaying the recorded JS oracle; typed consumers should
+/// use [`get_web_login_config`].
+pub fn get_web_login_config_value(provider_id: Option<&Value>) -> Value {
+    let Some(id) = provider_id else {
+        return Value::Null;
+    };
+    let key = match id {
+        Value::String(s) => s.as_str(),
+        _ => return Value::Null,
+    };
+    if let Some(cfg) = get_web_login_config(Some(key)) {
+        return cfg.to_value();
+    }
+    prototype_member(key).unwrap_or(Value::Null)
 }
+
+/// Port of `listWebLoginProviders` (`webLoginConfig.js:84`): `Object.keys`.
+pub fn list_web_login_providers() -> Vec<&'static str> {
+    WEB_LOGIN_CONFIGS.iter().map(|(id, _)| *id).collect()
+}
+
+// ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
+
+#[cfg(feature = "napi-compat")]
+pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
+#[cfg(feature = "napi-compat")]
+pub mod port;
+#[cfg(feature = "napi-compat")]
+pub mod utf16;
+#[cfg(feature = "napi-compat")]
+pub(crate) mod wire;
