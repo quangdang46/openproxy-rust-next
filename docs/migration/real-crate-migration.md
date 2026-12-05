@@ -493,6 +493,19 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   `__Secure-1PSID=` non-blank requirement preserved. **55/275 recorded
   cases replayed, 0 mismatches** (220 non-string `raw` cases are the
   JS `raw.trim` TypeErrors — unrepresentable in `&str`), 10 unit tests.
+- `reasoning-content-injector` — **real**. `InjectInput { provider, model,
+  body }` (`from_value` on plain JSON), `InjectionRule`
+  (`ToolCalls`/`All`) from `rule()`, `DeepSeekAlias` (`Max`/`None`) from
+  `deepseek_alias()`, and `inject_reasoning_content(&InjectInput) ->
+  Result<InjectionResult, String>` (`to_value`-ready `body`) — provider
+  rules win over `^kimi-/i` then `/deepseek/i` model rules; V4 alias applied
+  before message injection; strict string assistant check with
+  non-empty-string reasoning preservation and `{...m, reasoning_content:" "}`
+  copy-on-write. Bodies stay `Value` (arbitrary provider JSON). JS
+  coercions (arrays/numbers as property keys), wire markers, and
+  non-object args documented as divergences. **29/53 recorded cases
+  replayed, 0 mismatches** (17 marker/non-object, 7 JS-coercion cases
+  skipped), 8 unit tests.
 
 ## 7. Risks / open questions
 
