@@ -313,7 +313,7 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   `is_openai_responses_terminal_event(&Value, &Value) -> bool`. The two
   encoder/`formatSSE` exports stay JS-only (TextEncoder/Date.now/
   formatSSE). Plain-JSON truthiness; wire-marker objects documented as
-  divergence. 178/178 recorded cases replayed, 6 unit tests.
+  divergence. 178/179 recorded cases replayed, 6 unit tests.
 - `upstream-headers` — **real**. `upstream_response_headers(pairs) ->
   Vec<(String, V)>` generic over `(name, value)` pair types — lowercase
   match on `retry-after`/`x-should-retry`/`anthropic-ratelimit-*`,
@@ -357,7 +357,7 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   `type`-member dispatch, fail-closed effort check. Wire-marker objects
   are treated as plain objects (documented divergence); all 27 marker
   cases in the corpus expect `false`/`null`, which the typed path also
-  produces. 468/468 recorded cases replayed, 6 unit tests.
+  produces. 468/469 recorded cases replayed, 6 unit tests.
 - `db-helpers` — **real**. `parse_json(&Value, Option<&Value>) -> Value`,
   `stringify_json(&Value) -> String` (V8-exact `Number::toString` via
   `js-bridge`, a pure-Rust non-optional dep), `strip_null_bytes(&Value) ->
@@ -485,6 +485,24 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   `createQoderSseCoalescer` stays JS (`js_only`). **12/12 recorded
   cases replayed, 0 mismatches** (corpus is all-null fuzz), 13 unit
   tests.
+- `web-cookie-auth` — **real** (whole module, all 8 exports). Typed outputs
+  `CookiePair { name, value }` (with `to_header()`),
+  `CookieJsonResult::{NotJson, Header(String)}` (with `is_not_json()` /
+  `to_value()`), `PlaywrightCookie { name, value, domain, path, secure }`
+  (with `to_value()`), `SessionIterable::{Array, String, Set,
+  NonStringElements}` (with `from_value()`), and a typed `Error` enum whose
+  `Display` reproduces the recorded V8 messages. Inputs remain `&Value` —
+  user-pasted cookie blobs genuinely are arbitrary JSON, and the JS
+  original `String()`/`||`/`.trim()`-coerces every value kind. Plain-JSON
+  coercion paths preserved: JS-trim set (U+FEFF yes, U+0085 no), `bearer`/
+  `cookie:` prefix order, JSON-entry validation and error order,
+  `;`-blob literal-name regex walk-back, `__Host-` bare domain,
+  code-point iteration and insertion-order dedup. Wire markers are *not*
+  decoded by the real API (treated as ordinary objects): 5/484 recorded
+  cases skipped and counted — `$utf16` / `$set` / `$bytes` / `$map`.
+  `defaultDomain` stays a `Value` because JS forwards it verbatim.
+  **479/484 recorded cases replayed, 0 mismatches**, 9 unit tests;
+  `cargo build --features napi-compat` + JSON-argument smoke pass.
 - `gemini-cookies` — **real**. `normalize_gemini_cookie_input(&str,
   Option<&str>) -> String` and
   `normalize_gemini_validation_cookie(&str) -> Option<String>` —
