@@ -162,26 +162,17 @@ pub fn transform_request(
         // `body.messages` — null/undefined throw the V8 TypeError; other
         // primitives box and yield undefined (falsy).
         let messages = match &clone {
-            Value::Null => {
-                return Err(
-                    "Cannot read properties of null (reading 'messages')".into()
-                )
-            }
+            Value::Null => return Err("Cannot read properties of null (reading 'messages')".into()),
             Value::Object(o) if o.len() == 1 && o.contains_key("$undefined") => {
-                return Err(
-                    "Cannot read properties of undefined (reading 'messages')"
-                        .into(),
-                )
+                return Err("Cannot read properties of undefined (reading 'messages')".into());
             }
             Value::Object(o) => o.get("messages").cloned(),
             _ => None,
         };
         if messages.as_ref().map(truthy).unwrap_or(false) {
             if let Value::Object(o) = &mut clone {
-                let has_stream_options = o
-                    .get("stream_options")
-                    .map(|v| !truthy(v))
-                    .unwrap_or(true);
+                let has_stream_options =
+                    o.get("stream_options").map(|v| !truthy(v)).unwrap_or(true);
                 if has_stream_options {
                     let mut so = Map::new();
                     so.insert("include_usage".to_string(), json!(true));
