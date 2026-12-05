@@ -778,6 +778,18 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   tests pass.
 >>>>>>> origin/refactor/executors-zed-real
 
+- `executors-deepseek-web-done-terminator` — **real**. The JS
+  `createFinishOnceGuard` closure becomes an explicit `GuardState`
+  (`{finished: bool}`) threaded through `finish_once_step(&GuardState)
+  -> FinishStep {finished, invoked}` and `has_finished(&GuardState) ->
+  bool`, with `from_value()`/`to_value()` for the recorded JSON shapes.
+  `invoked` reports callback entry only: the JS `try`/`catch` swallows
+  the finish callback's throw (`deepseek-web-done-terminator.js:17-25`).
+  `DEEPSEEK_FINISHED_DRAIN_MS` and `createFinishedDrainScheduler`
+  (setTimeout state) stay JS-only. Plain-JSON truthiness on the
+  `finished` member; wire-marker objects and non-object inputs are
+  documented divergences (no such cases in the corpus). **24/24 recorded
+  cases replayed, 0 mismatches**, 6 unit tests.
 - `video-core` — **real**. `VideoConfig` struct (`base_url`/`headers`/
   `executor_driven` + `to_value()`) and `video_config(&str) ->
   Option<VideoConfig>` covering the seven registry entries; `SecretStrings`
