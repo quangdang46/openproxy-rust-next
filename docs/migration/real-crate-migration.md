@@ -494,6 +494,20 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   cases replayed, 0 mismatches** (220 non-string `raw` cases are the
   JS `raw.trim` TypeErrors — unrepresentable in `&str`), 10 unit tests.
 
+- `aws-sigv4` — **real**. `escape_uri(&str) -> String` (RFC 3986/AWS
+  unreserved-only percent encoding) and `sign_aws_request(&SignRequest) ->
+  Result<SignedHeaders, SignError>` with typed `Credentials`,
+  `SigningTime`, `Body`, `HeaderValue`; includes the minimal WHATWG URL
+  subset, query-string refusal, `Object.entries` header ordering, JS
+  whitespace collapsing, double-encode-path default, and the SigV4 HMAC
+  chain. `escape_uri_arg`/`request_from_json` decode the corpus's
+  `$utf16`/`$date`/`$bytes`/`$undefined` markers; all other JS coercions,
+  arbitrary JSON `ToString` and JS error prefixes stay in `napi-compat`
+  and are skipped/counted. Bare recorded error messages are preserved.
+  **45/61 recorded cases replayed, 0 mismatches, 16 skipped**, 9 unit
+  tests (both aws4-pinned vectors; the IAM pin in
+  `js/9router/tests/unit/aws-sigv4.test.js` is stale — see crate docs).
+
 ## 7. Risks / open questions
 
 - **JS call sites**: every migrated crate's `index.cjs` is `require`d by a
