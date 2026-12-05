@@ -778,6 +778,19 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   tests pass.
 >>>>>>> origin/refactor/executors-zed-real
 
+- `video-core` — **real**. `VideoConfig` struct (`base_url`/`headers`/
+  `executor_driven` + `to_value()`) and `video_config(&str) ->
+  Option<VideoConfig>` covering the seven registry entries; `SecretStrings`
+  and `sanitize_text(&str, &SecretStrings)` reproduce bearer-token and
+  credential-value redaction (JS whitespace set, case-insensitive prefix,
+  8-char threshold, replacement order, and JS-falsy pass-through).
+  `handleVideoProxyCore` (fetch/
+  token-refresh/Response IO) and `VIDEO_ACTIONS` stay JS (`js_only`).
+  String-only typed API; JS `String()` coercions/wire markers stay in
+  `napi-compat` and are skipped/counted. **4/115 recorded cases replayed
+  through the typed API, 0 mismatches, 111 skipped** (the corpus is mostly
+  non-string coercion and `$undefined` fuzz); 6 unit tests.
+
 ## 7. Risks / open questions
 
 - **JS call sites**: every migrated crate's `index.cjs` is `require`d by a

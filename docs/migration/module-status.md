@@ -279,6 +279,7 @@ Notes:
 | `rust/web-cookie-auth` (real-crate conversion — all 8 exports; typed `CookiePair` / `CookieJsonResult` / `PlaywrightCookie` / `SessionIterable` / `Error`, `&Value` inputs at the arbitrary-paste boundary) | behavioral-spec/04-core-engine/web-cookie-auth | local | yes | crate converted to real API with `napi-compat` bridge; cargo fmt --check + clippy --all-targets -D warnings + clippy --all-targets --features napi-compat -D warnings + cargo test + cargo build --features napi-compat all pass; 479/484 recorded cases replayed (5 wire-marker cases skipped), 0 mismatches, 9 unit tests; compat .node JSON-argument smoke pass | RUST_PASS |
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 | `open-sse/services/webLoginConfig.js` (`getWebLoginConfig`, `listWebLoginProviders`; WEB_LOGIN_CONFIGS data) | behavioral-spec/04-core-engine (provider/web-login area) | local | yes | crate converted to real API (`WebLoginConfig`/`TokenSource`/`TokenSourceKind` typed catalog, `get_web_login_config(Option<&str>)`, `get_web_login_config_value` for prototype markers, `list_web_login_providers() -> Vec<&str>`) with `napi-compat` bridge; 57/57 recorded cases replayed, 0 mismatches, 7 unit tests + 2 recorded replay tests; function validators stay JS | RUST_PASS |
 =======
 | `open-sse/executors/iflow.js` (`createIFlowSignature`, `transformRequest`; `generateUUID`/`buildHeaders`/`buildUrl`/`IFlowExecutor` stay js_only — randomUUID/Date.now/state) | behavioral-spec — core-engine/executors area (9router `open-sse/executors/iflow.js:29-35,99-105`) | local | yes | crate converted to real API (`create_iflow_signature(&SignatureInput) -> String`, `transform_request(Value,bool) -> Result<Value,String>`) with `napi-compat` bridge; 431/431 recorded cases replayed, 0 mismatches, 9 unit tests; HMAC vector pinned | RUST_PASS |
@@ -286,3 +287,6 @@ Notes:
 =======
 | `open-sse/executors/zed.js` (3 pure exports — normalizeZedProvider / unwrapZedLine / normalizeStatus; executor wiring — translators, streams, Date.now, fetch — stays JS; crate converted to real API with typed ZedProvider / ZedLine / ZedStatus + UnwrapError, `napi-compat` bridge) | behavioral-spec/04-core-engine/zed-auth (executor helpers; no dedicated spec) | local | yes | cargo test + fmt --check + compat-feature test pass; 112/112 recorded cases replayed, 0 mismatches, 9 unit tests | RUST_PASS |
 >>>>>>> origin/refactor/executors-zed-real
+=======
+| `open-sse/handlers/videoCore.js` (`getVideoConfig`, `sanitizeSecrets`; `handleVideoProxyCore` js_only) | behavioral-spec/04-core-engine/video-core | local | yes | diff 115/115, gate pass; crate converted to real API (`video_config(&str) -> Option<VideoConfig>` + `to_value()`, `sanitize_text(&str, &SecretStrings)`) with `napi-compat` bridge; 4/115 recorded cases replayed (111 JS-coercion/marker cases skipped/counted), 6 unit tests | RUST_PASS |
+>>>>>>> origin/refactor/video-core-real

@@ -1,186 +1,240 @@
-//! JS bindings for `open-sse/handlers/videoCore.js`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! Video config lookup and secret sanitization — real Rust port of the two
+//! portable exports of 9router `open-sse/handlers/videoCore.js`.
+//!
+//! Evidence: `js/9router/open-sse/handlers/videoCore.js:17-22` (`getVideoConfig`),
+//! `:96-102` (`sanitizeSecrets`), and the registry entries in
+//! `open-sse/providers/registry/{grok-web,muse-web,openrouter,uc-web,
+//! veoaifree-web,vertex,xai}.js` (`videoConfig` fields). The JS wrapper now
+//! delegates both exports to `js/9router/rust-runtime/video-core.js`.
+//!
+//! ## Typed API
+//!
+//! - [`VideoConfig`] — the registry's `videoConfig` shape: `baseUrl`,
+//!   `headers`, `executorDriven`. [`video_config`] takes an owned provider
+//!   key (`&str`) and returns `None` for unregistered providers, matching
+//!   the JS `|| null`.
+//! - [`sanitize_text`] — plain-text secret redaction: the global
+//!   `/Bearer\s+[A-Za-z0-9._~+/=-]{8,}/gi` replacement and literal
+//!   replace-all for `accessToken`/`refreshToken`/`apiKey` values of at
+//!   least 8 characters. Inputs are Rust strings; no JS coercion markers
+//!   are involved.
+//!
+//! `handleVideoProxyCore` (`videoCore.js:147`) stays **JS_ONLY** — it owns
+//! fetch/AbortSignal, token refresh, `Response` objects and executor IO.
+//! `VIDEO_ACTIONS` (`:16`) is a JS `Set` constant, not a portable export.
+//! Neither has a Rust binding.
+//!
+//! ## Documented divergences (see §6a of real-crate-migration.md)
+//!
+//! - The typed API is string-only; the JS original's `String(v)` coercion
+//!   of arbitrary values (e.g. `[3,1,2] → "3,1,2"`, `{} → "[object Object]"`,
+//!   falsy values passing through unchanged) lives in the `napi-compat`
+//!   scaffold and is skipped by `tests/recorded.rs`.
+//! - JSON wire markers (`{"$undefined":true}`, `{"$utf16":…}`, …) are
+//!   rust-anything transport artifacts, not domain values; likewise
+//!   skipped by the typed replay.
+//! - The JS regex walks UTF-16 code units; [`sanitize_text`] walks Rust
+//!   `char`s. JS whitespace set (including U+00A0/U+FEFF) is preserved,
+//!   and non-ASCII token characters are not in the regex class, so the
+//!   observable behavior is identical for well-formed Unicode text.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,utf16,wire,port}.rs` + `src/napi.rs` are the rust-anything
+//! port-format scaffold, compiled only under the non-default
+//! `napi-compat` feature so `index.cjs` /
+//! `js/9router/rust-runtime/video-core.js` keep working during the
+//! JS→Rust transition. The scaffold is slated for deletion — see the
+//! feature comment in `Cargo.toml`.
 
-use napi_derive::napi;
+// The real API above is `unsafe`-free. The `napi-compat` transition module
+// (src/napi.rs) retains the scaffold's `unsafe` buffer access, so the crate
+// cannot carry `#![forbid(unsafe_code)]` until that feature is deleted.
 
-pub mod js;
-pub mod port;
-pub mod wire;
+use serde_json::{Map, Value};
 
-#[allow(unused_imports)]
-use serde_json::Value;
-pub mod utf16;
-
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+/// A provider's `videoConfig`, verbatim from the registry.
+///
+/// Source (`open-sse/providers/index.js:33-40`): `PROVIDER_MEDIA[provider]
+/// ?.videoConfig`; seven registry entries declare one. Empty objects
+/// mean "present but no fields".
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct VideoConfig {
+    pub base_url: Option<String>,
+    /// `HTTP-Referer`/`X-Title`-style headers; only `openrouter` sets them.
+    pub headers: Vec<(String, String)>,
+    /// Browser-executor providers produce video as base64 instead of
+    /// calling the upstream HTTP API (`videoCore.js:24-26,165-170`).
+    pub executor_driven: bool,
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
-}
-
-#[allow(dead_code)]
-async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -> napi::Result<T> {
-    use futures::FutureExt as _;
-    match std::panic::AssertUnwindSafe(f).catch_unwind().await {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
-}
-
-/// `getVideoConfig`.
-#[napi(js_name = "getVideoConfig")]
-pub fn get_video_config(provider: String) -> napi::Result<String> {
-    run(move || {
-        let provider = crate::js::from_json(&provider)?;
-        let out = port::get_video_config(provider)?;
-        crate::js::to_json(&out)
-    })
-}
-
-/// `sanitizeSecrets`.
-#[napi(js_name = "sanitizeSecrets")]
-pub fn sanitize_secrets(text: String, credentials: String) -> napi::Result<String> {
-    run(move || {
-        let text = crate::js::from_json(&text)?;
-        let credentials = crate::js::from_json(&credentials)?;
-        let out = port::sanitize_secrets(text, credentials)?;
-        crate::js::to_json(&out)
-    })
-}
-
-// `handleVideoProxyCore` is js_only (fetch/Response IO) — no binding.
-
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-}
-
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| *w.borrow_mut() = Some((input, output, len)));
-}
-
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
-
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
+impl VideoConfig {
+    /// JS-shaped `videoConfig` object (`{}` when all fields are absent).
+    pub fn to_value(&self) -> Value {
+        let mut out = Map::new();
+        if let Some(base) = &self.base_url {
+            out.insert("baseUrl".into(), Value::String(base.clone()));
+        }
+        if !self.headers.is_empty() {
+            let mut headers = Map::new();
+            for (name, value) in &self.headers {
+                headers.insert(name.clone(), Value::String(value.clone()));
             }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
+            out.insert("headers".into(), Value::Object(headers));
+        }
+        if self.executor_driven {
+            out.insert("executorDriven".into(), Value::Bool(true));
+        }
+        Value::Object(out)
+    }
+}
+
+/// `PROVIDER_MEDIA[provider]?.videoConfig || null`.
+///
+/// Provider key lookup is exact and case-sensitive (JS object own-key
+/// semantics for these literal ASCII keys). `None` means no registered
+/// video config — `handleVideoProxyCore` turns that into HTTP 400.
+pub fn video_config(provider: &str) -> Option<VideoConfig> {
+    match provider {
+        "grok-web" | "muse-web" | "veoaifree-web" | "uc-web" => Some(VideoConfig {
+            executor_driven: true,
+            ..VideoConfig::default()
+        }),
+        "openrouter" => Some(VideoConfig {
+            base_url: Some("https://openrouter.ai/api/v1/videos".into()),
+            headers: vec![
+                ("HTTP-Referer".into(), "https://endpoint-proxy.local".into()),
+                ("X-Title".into(), "Endpoint Proxy".into()),
+            ],
+            ..VideoConfig::default()
+        }),
+        "vertex" => Some(VideoConfig {
+            base_url: Some("https://aiplatform.googleapis.com".into()),
+            ..VideoConfig::default()
+        }),
+        "xai" => Some(VideoConfig {
+            base_url: Some("https://api.x.ai/v1/videos".into()),
+            ..VideoConfig::default()
+        }),
+        _ => None,
+    }
+}
+
+/// Credential fields redacted by `sanitizeSecrets` (`videoCore.js:100-104`).
+/// Only string values of at least 8 UTF-16 units are used as needles.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct SecretStrings {
+    pub access_token: Option<String>,
+    pub refresh_token: Option<String>,
+    pub api_key: Option<String>,
+}
+
+/// JS `\s` (ES whitespace + BOM) as a Rust predicate, matching
+/// `js/9router/open-sse/handlers/videoCore.js:98` regex semantics.
+fn is_js_whitespace(c: char) -> bool {
+    matches!(
+        c,
+        '\u{0009}'
+            | '\u{000a}'
+            | '\u{000b}'
+            | '\u{000c}'
+            | '\u{000d}'
+            | '\u{0020}'
+            | '\u{00a0}'
+            | '\u{1680}'
+            | '\u{2000}'
+            ..='\u{200a}'
+                | '\u{2028}'
+                | '\u{2029}'
+                | '\u{202f}'
+                | '\u{205f}'
+                | '\u{3000}'
+                | '\u{feff}'
+    )
+}
+
+/// `[A-Za-z0-9._~+/=-]` — the bearer token character class.
+fn is_bearer_token_char(c: char) -> bool {
+    c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '~' | '+' | '/' | '=' | '-')
+}
+
+/// Case-insensitive literal `String::replace` over `char` boundaries.
+/// JS `split(secret).join(...)` is a UTF-16 substring search; a well-formed
+/// UTF-8 needle can only match on `char` boundaries, so the results agree.
+fn replace_all(text: &str, needle: &str, replacement: &str) -> String {
+    text.replace(needle, replacement)
+}
+
+/// Strip bearer tokens and known credential values from error text.
+///
+/// JS truthiness passthrough from `sanitizeSecrets` (`videoCore.js:100`):
+/// falsy input (`""`, `0`, `false`, `null`, `undefined`) is returned
+/// unchanged rather than coerced to a string.
+///
+/// The bearer regex is
+/// global/case-insensitive: `Bearer` plus JS whitespace plus at least 8
+/// token characters becomes `Bearer [redacted]`. Each credential value is
+/// then literally replaced with `[redacted]`; values shorter than 8
+/// characters are ignored, as in the original.
+pub fn sanitize_text(text: &str, credentials: &SecretStrings) -> String {
+    if text.is_empty() || text == "0" || text == "false" || text == "null" || text == "undefined" {
+        return text.to_string();
+    }
+    let chars: Vec<char> = text.chars().collect();
+    let mut out = String::with_capacity(text.len());
+    let mut i = 0;
+    while i < chars.len() {
+        if chars[i..]
+            .iter()
+            .copied()
+            .flat_map(char::to_lowercase)
+            .take(6)
+            .eq("bearer".chars())
+        {
+            let mut j = i + 6;
+            let ws_start = j;
+            while j < chars.len() && is_js_whitespace(chars[j]) {
+                j += 1;
+            }
+            if j > ws_start {
+                let token_start = j;
+                while j < chars.len() && is_bearer_token_char(chars[j]) {
+                    j += 1;
                 }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
+                if j - token_start >= 8 {
+                    out.push_str("Bearer [redacted]");
+                    i = j;
+                    continue;
+                }
             }
-            Ok(()) => {}
         }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
+        out.push(chars[i]);
+        i += 1;
+    }
+
+    for secret in [
+        &credentials.access_token,
+        &credentials.refresh_token,
+        &credentials.api_key,
+    ] {
+        if let Some(secret) = secret
+            && secret.chars().count() >= 8
+        {
+            out = replace_all(&out, secret, "[redacted]");
         }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
+    }
+    out
 }
 
-static S_GET_VIDEO_CONFIG_0: wire::Schema = wire::Schema::Dyn;
-static S_GET_VIDEO_CONFIG_OUT: wire::Schema = wire::Schema::Dyn;
+// ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
 
-/// `getVideoConfig` over the binary wire.
-#[napi(js_name = "getVideoConfigWire")]
-pub fn get_video_config_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let provider: serde_json::Value = wire::read_value(r, &S_GET_VIDEO_CONFIG_0)?;
-        let out = &port::get_video_config(provider)?;
-        wire::write_value(w, out, &S_GET_VIDEO_CONFIG_OUT)?;
-        Ok(())
-    })
-}
-
-static S_SANITIZE_SECRETS_0: wire::Schema = wire::Schema::Dyn;
-static S_SANITIZE_SECRETS_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `sanitizeSecrets` over the binary wire.
-#[napi(js_name = "sanitizeSecretsWire")]
-pub fn sanitize_secrets_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let text: serde_json::Value = wire::read_value(r, &S_SANITIZE_SECRETS_0)?;
-        let credentials: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
-        let out = &port::sanitize_secrets(text, credentials)?;
-        wire::write_value(w, out, &S_SANITIZE_SECRETS_OUT)?;
-        Ok(())
-    })
-}
+#[cfg(feature = "napi-compat")]
+pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
+#[cfg(feature = "napi-compat")]
+pub mod port;
+#[cfg(feature = "napi-compat")]
+pub mod utf16;
+#[cfg(feature = "napi-compat")]
+pub(crate) mod wire;
