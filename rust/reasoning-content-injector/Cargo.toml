@@ -9,13 +9,23 @@ description = "Rust port of `open-sse/utils/reasoningContentInjector.js`, genera
 [lib]
 crate-type = ["cdylib", "rlib"]
 
-[dependencies]
-napi = "3"
-napi-derive = "3"
-serde = "1"
-serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "unbounded_depth"] }
+[features]
+default = []
+# NAPI/JS-semantics bridge kept ONLY for the JS↔Rust transition
+# (GOAL.md directive 4). The real API above is typed and does not depend on
+# it. Sunset: delete this feature, src/{js,utf16,wire,port}.rs, src/napi.rs,
+# index.cjs once the JS wrapper is retired.
+napi-compat = ["dep:napi", "dep:napi-derive", "dep:js-bridge"]
 
-js-bridge = { path = "../js-bridge" }
+[dependencies]
+# Required by the real API: bodies are arbitrary JSON (plan §2).
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "unbounded_depth"] }
+napi = { version = "3", optional = true }
+napi-derive = { version = "3", optional = true }
+js-bridge = { path = "../js-bridge", optional = true }
+
+[dev-dependencies]
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "unbounded_depth"] }
 
 [build-dependencies]
 napi-build = "2"
