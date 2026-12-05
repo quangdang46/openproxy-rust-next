@@ -1,197 +1,373 @@
-//! JS bindings for `rust/executors-iflow-oracle-tmp/oracle.mjs`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! iFlow executor helpers — real Rust port of the two deterministic
+//! exports of 9router `open-sse/executors/iflow.js`
+//! (`createIFlowSignature` at lines 29–35, `transformRequest` at 99–105).
+//!
+//! Real API:
+//! - [`create_iflow_signature`] — HMAC-SHA256 over
+//!   `"<user_agent>:<session_id>:<timestamp>"`, keyed by `api_key`;
+//!   an empty key yields `""`.
+//! - [`signature_from_json`] — replay helper applying the original's
+//!   falsy-key short-circuit and Node's `ERR_INVALID_ARG_TYPE` for a
+//!   truthy non-string key.
+//! - [`transform_request`] — clones the request body and injects
+//!   `stream_options = { include_usage: true }` for truthy `stream`
+//!   when the body has truthy `messages` and no truthy `stream_options`.
+//!
+//! The payload components are plain strings in real use (the JS original
+//! interpolates them into a template literal). [`SignatureInput::from_json`]
+//! decodes the recorded corpus's wire markers so the replay harness can
+//! exercise JS coercion edge cases; the typed API itself is string-only.
+//! Request bodies are arbitrary provider JSON, so `transform_request`
+//! takes and returns `serde_json::Value` (plan §2.2 arbitrary-JSON
+//! boundary).
+//!
+//! `generateUUID` (crypto.randomUUID), `buildHeaders` (randomUUID +
+//! Date.now), `buildUrl`, and the `IFlowExecutor` class stay JS-only —
+//! they are nondeterministic or bound to the executor/config state and
+//! are not among the ported exports (`rust-anything.json`).
+//!
+//! Recorded-case verification: `tests/recorded.rs` replays all 431
+//! rust-anything cases through this API; `tests/unit.rs` covers the
+//! domain semantics the corpus under-covers.
+//!
+//! Divergences (documented as `INTENTIONAL_CHANGE` candidates):
+//! - JS `ToString` coercions of non-string payload components are
+//!   available through `SignatureInput::from_json` but not through the
+//!   typed `&str` constructor; unrepresentable JS values (`$bigint`,
+//!   `$date`, `$map`, `$set`, `$buffer`, …) are skipped by replay.
+//! - `body === undefined` in the oracle returns `undefined`; the JSON
+//!   API uses `null` for absent/undefined bodies.
+//! - The compat scaffold's `TypeError:` prefix on bridge decode
+//!   failures is not part of the typed error contract.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,utf16,wire,port}.rs` + `src/napi.rs` are the rust-anything
+//! port-format scaffold, compiled only under the non-default
+//! `napi-compat` feature so `index.cjs` / the JS wrapper keep working
+//! during the JS→Rust transition. Scheduled for deletion — see the
+//! feature comment in `Cargo.toml`. The real API is `unsafe`-free;
+//! the scaffold's `unsafe` buffer access prevents a crate-level
+//! `#![forbid(unsafe_code)]` until the feature is removed.
 
-use napi_derive::napi;
+use serde_json::{Map, Value, json};
+use sha2::{Digest, Sha256};
 
-pub mod js;
-pub mod port;
-pub mod wire;
+/// JS `ERR_INVALID_ARG_TYPE` message for a truthy non-string HMAC key.
+pub const HMAC_KEY_TYPE_ERROR: &str = "The \"key\" argument must be of type string or an instance of ArrayBuffer, Buffer, TypedArray, DataView, KeyObject, or CryptoKey.";
 
-#[allow(unused_imports)]
-use serde_json::Value;
+/// V8 error for property access on `null`/`undefined` bodies.
+pub const MESSAGES_TYPE_ERROR: &str = "Cannot read properties of null (reading 'messages')";
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+/// Parameters of `createIFlowSignature` (`iflow.js:29–35`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SignatureInput {
+    pub user_agent: String,
+    pub session_id: String,
+    pub timestamp: String,
+    pub api_key: String,
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
+impl SignatureInput {
+    /// Typed constructor: the payload components are strings in real use.
+    pub fn new(
+        user_agent: impl Into<String>,
+        session_id: impl Into<String>,
+        timestamp: impl Into<String>,
+        api_key: impl Into<String>,
+    ) -> Self {
+        Self {
+            user_agent: user_agent.into(),
+            session_id: session_id.into(),
+            timestamp: timestamp.into(),
+            api_key: api_key.into(),
+        }
+    }
+
+    /// Decode a recorded call, preserving the JS `ToString` coercions of
+    /// the original template literal. `None` means a wire marker whose
+    /// JS value is not representable as plain JSON (skip in replay).
+    /// `$undefined` is honored as a falsy value.
+    pub fn from_json(args: &[Value]) -> Option<Self> {
+        let [user_agent, session_id, timestamp, api_key] = args else {
+            return None;
+        };
+        fn js_string(v: &Value) -> Option<String> {
+            match v {
+                Value::Null => Some("null".into()),
+                Value::Bool(b) => Some(b.to_string()),
+                Value::Number(n) => Some(number_to_string(n.as_f64()?)),
+                Value::String(s) => Some(s.clone()),
+                Value::Array(a) => a
+                    .iter()
+                    .map(|item| {
+                        if item.is_null() || is_undefined(item) {
+                            Some(String::new())
+                        } else {
+                            js_string(item)
+                        }
+                    })
+                    .collect::<Option<Vec<_>>>()
+                    .map(|parts| parts.join(",")),
+                Value::Object(o) if o.len() == 1 && o.contains_key("$undefined") => {
+                    Some("undefined".into())
+                }
+                Value::Object(_) => Some("[object Object]".into()),
+            }
+        }
+        Some(Self {
+            user_agent: js_string(user_agent)?,
+            session_id: js_string(session_id)?,
+            timestamp: js_string(timestamp)?,
+            api_key: js_string(api_key)?,
+        })
     }
 }
 
-/// `createIFlowSignature`.
-#[napi(js_name = "createIFlowSignature")]
-pub fn create_i_flow_signature(
-    user_agent: String,
-    session_id: String,
-    timestamp: String,
-    api_key: String,
-) -> napi::Result<String> {
-    run(move || {
-        let user_agent = crate::js::from_json(&user_agent)?;
-        let session_id = crate::js::from_json(&session_id)?;
-        let timestamp = crate::js::from_json(&timestamp)?;
-        let api_key = crate::js::from_json(&api_key)?;
-        let out = port::create_i_flow_signature(user_agent, session_id, timestamp, api_key)?;
-        crate::js::to_json(&out)
-    })
+/// Falsy `apiKey` returns `""` in the original; truthy non-string keys
+/// throw before the payload is built. `from_json` has already coerced
+/// plain-JSON arguments, so this only rejects wire-level non-strings.
+fn falsy_json(v: &Value) -> bool {
+    match v {
+        Value::Null => true,
+        Value::Bool(b) => !*b,
+        Value::Number(n) => n.as_f64().is_none_or(|f| f == 0.0 || f.is_nan()),
+        Value::String(s) => s.is_empty(),
+        Value::Array(_) => false,
+        Value::Object(o) => o.len() == 1 && o.contains_key("$undefined"),
+    }
 }
 
-/// `transformRequest`.
-#[napi(js_name = "transformRequest")]
-pub fn transform_request(
-    model: String,
-    body: String,
-    stream: String,
-    credentials: String,
-) -> napi::Result<String> {
-    run(move || {
-        let model = crate::js::from_json(&model)?;
-        let body = crate::js::from_json(&body)?;
-        let stream = crate::js::from_json(&stream)?;
-        let credentials = crate::js::from_json(&credentials)?;
-        let out = port::transform_request(model, body, stream, credentials)?;
-        crate::js::to_json(&out)
-    })
-}
-
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-}
-
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| *w.borrow_mut() = Some((input, output, len)));
-}
-
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
-
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
-                }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
-            }
-            Ok(()) => {}
+fn received_desc(v: &Value) -> Option<String> {
+    match v {
+        Value::Array(_) => Some("Received an instance of Array".into()),
+        Value::Bool(b) => Some(format!("Received type boolean ({b})")),
+        Value::Number(n) => Some(format!(
+            "Received type number ({})",
+            number_to_string(n.as_f64()?)
+        )),
+        Value::Object(o) if o.len() == 1 && o.contains_key("$undefined") => {
+            Some("Received type undefined (undefined)".into())
         }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
+        Value::Object(_) => Some("Received an instance of Object".into()),
+        _ => None,
+    }
+}
+
+/// Replay-only variant: accepts the raw corpus arguments and reproduces
+/// the original's falsy-key and `ERR_INVALID_ARG_TYPE` behavior.
+pub fn signature_from_json(args: &[Value]) -> Result<Option<String>, String> {
+    let Some(api_key) = args.get(3) else {
+        return Ok(None);
+    };
+    if falsy_json(api_key) {
+        return Ok(Some(String::new()));
+    }
+    if !matches!(api_key, Value::String(_)) {
+        return Err(format!(
+            "{HMAC_KEY_TYPE_ERROR} {}",
+            received_desc(api_key).unwrap_or_else(|| "Received an instance of Object".into())
+        ));
+    }
+    SignatureInput::from_json(args)
+        .map(|input| Ok(Some(create_iflow_signature(&input))))
+        .unwrap_or(Ok(None))
+}
+
+/// HMAC-SHA256 (RFC 2104), lowercase hex — key longer than one block is
+/// first hashed (Node's `createHmac("sha256", key)` semantics).
+fn hmac_sha256_hex(key: &[u8], msg: &[u8]) -> String {
+    const BLOCK: usize = 64;
+    let mut k = [0u8; BLOCK];
+    if key.len() > BLOCK {
+        let digest = Sha256::digest(key);
+        k[..32].copy_from_slice(&digest);
+    } else {
+        k[..key.len()].copy_from_slice(key);
+    }
+    let mut ipad = [0x36u8; BLOCK];
+    let mut opad = [0x5cu8; BLOCK];
+    for i in 0..BLOCK {
+        ipad[i] ^= k[i];
+        opad[i] ^= k[i];
+    }
+    let mut inner = Sha256::new();
+    inner.update(ipad);
+    inner.update(msg);
+    let inner_digest = inner.finalize();
+    let mut outer = Sha256::new();
+    outer.update(opad);
+    outer.update(inner_digest);
+    outer
+        .finalize()
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect()
+}
+
+/// Port of `createIFlowSignature` (`iflow.js:29–35`).
+///
+/// An empty `api_key` returns `""` (the original's `if (!apiKey)`).
+/// Otherwise the payload is `"<user_agent>:<session_id>:<timestamp>"`.
+pub fn create_iflow_signature(input: &SignatureInput) -> String {
+    if input.api_key.is_empty() {
+        return String::new();
+    }
+    let payload = format!(
+        "{}:{}:{}",
+        input.user_agent, input.session_id, input.timestamp
+    );
+    hmac_sha256_hex(input.api_key.as_bytes(), payload.as_bytes())
+}
+
+/// Port of `transformRequest` (`iflow.js:99–105`).
+///
+/// `stream && body.messages && !body.stream_options` → insert
+/// `{ include_usage: true }`. Plain-JSON truthiness; `null` body with
+/// truthy `stream` reproduces the original's V8 property-access throw.
+pub fn transform_request(body: Value, stream: bool) -> Result<Value, String> {
+    if !stream {
+        return Ok(body);
+    }
+    let messages = match &body {
+        Value::Null => return Err(MESSAGES_TYPE_ERROR.into()),
+        Value::Object(_) if is_undefined(&body) => {
+            return Err("Cannot read properties of undefined (reading 'messages')".into());
         }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
+        Value::Object(o) => o.get("messages"),
+        _ => None,
+    };
+    if !messages.is_some_and(js_truthy) {
+        return Ok(body);
+    }
+    if body
+        .as_object()
+        .is_some_and(|o| o.get("stream_options").is_some_and(js_truthy))
+    {
+        return Ok(body);
+    }
+    // JSON.parse(JSON.stringify(body)) — the input is already JSON.
+    let mut clone = body.clone();
+    if let Value::Object(o) = &mut clone {
+        let mut stream_options = Map::new();
+        stream_options.insert("include_usage".into(), json!(true));
+        o.insert("stream_options".into(), Value::Object(stream_options));
+    }
+    Ok(clone)
 }
 
-static S_CREATE_I_FLOW_SIGNATURE_0: wire::Schema = wire::Schema::Dyn;
-static S_CREATE_I_FLOW_SIGNATURE_1: wire::Schema = wire::Schema::Dyn;
-static S_CREATE_I_FLOW_SIGNATURE_2: wire::Schema = wire::Schema::Dyn;
-static S_CREATE_I_FLOW_SIGNATURE_3: wire::Schema = wire::Schema::Dyn;
-static S_CREATE_I_FLOW_SIGNATURE_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `createIFlowSignature` over the binary wire.
-#[napi(js_name = "createIFlowSignatureWire")]
-pub fn create_i_flow_signature_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let user_agent: serde_json::Value = wire::read_value(r, &S_CREATE_I_FLOW_SIGNATURE_0)?;
-        let session_id: serde_json::Value = wire::read_value(r, &S_CREATE_I_FLOW_SIGNATURE_1)?;
-        let timestamp: serde_json::Value = wire::read_value(r, &S_CREATE_I_FLOW_SIGNATURE_2)?;
-        let api_key: serde_json::Value = wire::read_value(r, &S_CREATE_I_FLOW_SIGNATURE_3)?;
-        let out = &port::create_i_flow_signature(user_agent, session_id, timestamp, api_key)?;
-        wire::write_value(w, out, &S_CREATE_I_FLOW_SIGNATURE_OUT)?;
-        Ok(())
-    })
+/// Replay helper: decode the corpus's `stream` marker and body, then
+/// call [`transform_request`]. `None` means an unrepresentable wire
+/// marker in an argument.
+pub fn transform_request_from_json(args: &[Value]) -> Option<Result<Value, String>> {
+    let [_, body, stream, _] = args else {
+        return None;
+    };
+    if has_unsupported_marker(body) || has_unsupported_marker(stream) {
+        return None;
+    }
+    let stream = match stream {
+        Value::Object(o) if o.len() == 1 && o.contains_key("$undefined") => false,
+        _ => js_truthy(stream),
+    };
+    let body = if is_undefined(body) {
+        Value::Null
+    } else {
+        body.clone()
+    };
+    Some(transform_request(body, stream))
 }
 
-static S_TRANSFORM_REQUEST_0: wire::Schema = wire::Schema::Dyn;
-static S_TRANSFORM_REQUEST_1: wire::Schema = wire::Schema::Dyn;
-static S_TRANSFORM_REQUEST_2: wire::Schema = wire::Schema::Dyn;
-static S_TRANSFORM_REQUEST_3: wire::Schema = wire::Schema::Dyn;
-static S_TRANSFORM_REQUEST_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `transformRequest` over the binary wire.
-#[napi(js_name = "transformRequestWire")]
-pub fn transform_request_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let model: serde_json::Value = wire::read_value(r, &S_TRANSFORM_REQUEST_0)?;
-        let body: serde_json::Value = wire::read_value(r, &S_TRANSFORM_REQUEST_1)?;
-        let stream: serde_json::Value = wire::read_value(r, &S_TRANSFORM_REQUEST_2)?;
-        let credentials: serde_json::Value = wire::read_value(r, &S_TRANSFORM_REQUEST_3)?;
-        let out = &port::transform_request(model, body, stream, credentials)?;
-        wire::write_value(w, out, &S_TRANSFORM_REQUEST_OUT)?;
-        Ok(())
-    })
+fn is_undefined(v: &Value) -> bool {
+    v.as_object()
+        .is_some_and(|o| o.len() == 1 && o.get("$undefined") == Some(&Value::Bool(true)))
 }
+
+fn has_unsupported_marker(v: &Value) -> bool {
+    match v {
+        Value::Object(o) => {
+            if o.len() == 1
+                && o.keys()
+                    .next()
+                    .is_some_and(|k| k.starts_with('$') && k != "$undefined")
+            {
+                return true;
+            }
+            o.values().any(has_unsupported_marker)
+        }
+        Value::Array(a) => a.iter().any(has_unsupported_marker),
+        _ => false,
+    }
+}
+
+fn js_truthy(v: &Value) -> bool {
+    match v {
+        Value::Null => false,
+        Value::Bool(b) => *b,
+        Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0 && !f.is_nan()),
+        Value::String(s) => !s.is_empty(),
+        Value::Array(_) | Value::Object(_) => !is_undefined(v),
+    }
+}
+
+fn number_to_string(n: f64) -> String {
+    if n.is_nan() {
+        return "NaN".into();
+    }
+    if n.is_infinite() {
+        return if n > 0.0 { "Infinity" } else { "-Infinity" }.into();
+    }
+    if n == 0.0 {
+        return "0".into();
+    }
+    if n.fract() == 0.0 && n.abs() < 9_007_199_254_740_992.0 {
+        return (n as i64).to_string();
+    }
+    let json = serde_json::to_string(&n).unwrap_or_default();
+    let (sign, json) = match json.strip_prefix('-') {
+        Some(rest) => ("-", rest),
+        None => ("", json.as_str()),
+    };
+    let (mantissa, exponent) = match json.find(['e', 'E']) {
+        Some(i) => (&json[..i], json[i + 1..].parse::<i64>().unwrap_or(0)),
+        None => (json, 0),
+    };
+    let (int, frac) = mantissa.split_once('.').unwrap_or((mantissa, ""));
+    let all = format!("{int}{frac}");
+    let lead = all.len() - all.trim_start_matches('0').len();
+    let digits = all[lead..].trim_end_matches('0');
+    let exp = exponent + (int.len() - lead - 1) as i64;
+    if (-6..21).contains(&exp) {
+        let point = lead as i64 + exp;
+        if point <= 0 {
+            format!("{sign}0.{}{}", "0".repeat((-point) as usize), digits)
+        } else if (point as usize) >= digits.len() {
+            format!(
+                "{sign}{}{}",
+                digits,
+                "0".repeat(point as usize - digits.len())
+            )
+        } else {
+            let point = point as usize;
+            format!("{sign}{}.{}", &digits[..point], &digits[point..])
+        }
+    } else {
+        let mantissa = if digits.len() == 1 {
+            digits.to_string()
+        } else {
+            format!("{}.{}", &digits[..1], &digits[1..])
+        };
+        format!("{sign}{mantissa}e{}{exp}", if exp >= 0 { "+" } else { "" })
+    }
+}
+
+// ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
+
+#[cfg(feature = "napi-compat")]
+pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
+#[cfg(feature = "napi-compat")]
+pub mod port;
+#[cfg(feature = "napi-compat")]
+pub(crate) mod wire;

@@ -728,6 +728,16 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   **45/61 recorded cases replayed, 0 mismatches, 16 skipped**, 9 unit
   tests (both aws4-pinned vectors; the IAM pin in
   `js/9router/tests/unit/aws-sigv4.test.js` is stale — see crate docs).
+- `executors-iflow` — **real**. `create_iflow_signature(&SignatureInput) ->
+  String` (HMAC-SHA256 template-literal signature, empty key → `""`) and
+  `transform_request(Value, bool) -> Result<Value,String>` (JSON body clone
+  + conditional `stream_options` injection); `signature_from_json`/
+  `transform_request_from_json` decode the corpus's JS coercions and Node
+  `ERR_INVALID_ARG_TYPE` key errors. `generateUUID`/`buildHeaders`/
+  `buildUrl`/`IFlowExecutor` stay JS-only (nondeterministic/stateful).
+  Plain-JSON truthiness and `undefined`→`null` body mapping documented as
+  divergences. **431/431 recorded cases replayed, 0 mismatches**, 9 unit
+  tests (one asserts the pinned HMAC vector).
 
 ## 7. Risks / open questions
 
