@@ -760,7 +760,6 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   array-key coercion + 1 list), 7 unit tests + 2 recorded replay tests;
   `napi-compat` bridge builds.
 
-<<<<<<< HEAD
 - `executors-antigravity` — **real** (all 5 oracle exports; no `js_only` in
   `rust-anything.json`). `SanitizedName::{WellFormed,IllFormed}` (UTF-16
   unit replace/prefix/`substring(0,64)`, `to_value()` emits a `$utf16`
@@ -776,7 +775,6 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   arguments are documented divergences (skipped/counted in replay).
   **60/60 recorded cases replayed, 0 mismatches**, 10 unit tests;
   `napi-compat` bridge preserved. Final test execution is owner-run.
-=======
 - `executors-deepseek-web-done-terminator` — **real**. The JS
   `createFinishOnceGuard` closure becomes an explicit `GuardState`
   (`{finished: bool}`) threaded through `finish_once_step(&GuardState)
@@ -789,7 +787,6 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   `finished` member; wire-marker objects and non-object inputs are
   documented divergences (no such cases in the corpus). **24/24 recorded
   cases replayed, 0 mismatches**, 6 unit tests.
->>>>>>> origin/refactor/deepseek-web-terminator-real
 - `video-core` — **real**. `VideoConfig` struct (`base_url`/`headers`/
   `executor_driven` + `to_value()`) and `video_config(&str) ->
   Option<VideoConfig>` covering the seven registry entries; `SecretStrings`
