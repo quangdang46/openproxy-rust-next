@@ -295,4 +295,8 @@ Notes:
 | `open-sse/handlers/videoCore.js` (`getVideoConfig`, `sanitizeSecrets`; `handleVideoProxyCore` js_only) | behavioral-spec/04-core-engine/video-core | local | yes | diff 115/115, gate pass; crate converted to real API (`video_config(&str) -> Option<VideoConfig>` + `to_value()`, `sanitize_text(&str, &SecretStrings)`) with `napi-compat` bridge; 4/115 recorded cases replayed (111 JS-coercion/marker cases skipped/counted), 6 unit tests | RUST_PASS |
 | `open-sse/executors/deepseek-web-done-terminator.js` (`finishOnceStep`, `hasFinished`; `createFinishedDrainScheduler`/timer state and `DEEPSEEK_FINISHED_DRAIN_MS` stay js_only) | behavioral-spec/04-core-engine/deepseek-web-done-terminator | local | yes | crate converted to real API (`GuardState`/`FinishStep` + `finish_once_step`/`has_finished`, explicit-state form of the JS closure guard) with `napi-compat` bridge; 24/24 recorded cases replayed (0 mismatches), 6 unit tests; owner runs final tests | RUST_PASS |
 >>>>>>> origin/refactor/video-core-real
+<<<<<<< HEAD
 >>>>>>> origin/refactor/executors-antigravity-real
+=======
+| `open-sse/executors/trae.js` (`flattenQuery`; `TraeExecutor`/env/UA/session/SSE/fetch js_only) | behavioral-spec/04-core-engine/trae-executor | local | yes | crate converted to real typed API (`Message`/`MessageContent`/`MessagePart`/`MessageRole` → `TraeQueryBlock`/`QueryData`, `flatten_query` + `flatten_query_value` body edge) with `napi-compat` bridge; 12/12 recorded cases replayed, 0 mismatches, 8 unit tests | RUST_PASS |
+>>>>>>> origin/refactor/executors-trae-real

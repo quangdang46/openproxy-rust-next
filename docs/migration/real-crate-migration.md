@@ -802,6 +802,20 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   `napi-compat` and are skipped/counted. **4/115 recorded cases replayed
   through the typed API, 0 mismatches, 111 skipped** (the corpus is mostly
   non-string coercion and `$undefined` fuzz); 6 unit tests.
+- `executors-trae` — **real**. `Message` / `MessageContent` / `MessagePart` /
+  `MessageRole` inputs and `TraeQueryBlock` / `QueryData` outputs for the
+  one portable export of `open-sse/executors/trae.js` (`flattenQuery`),
+  recorded from `rust/executors-trae-oracle-tmp/oracle.mjs`.
+  `flatten_query(&[Message]) -> String` reproduces the role prefixes,
+  `\n\n` join, plain-JSON `String()` coercion (V8 number formatting) and
+  `JSON.stringify` escaping; `flatten_query_value(&Value) ->
+  Result<String, String>` decodes plain JSON and reports the recorded
+  `messages is not iterable` / property-read TypeErrors. The class,
+  env/UA constants, session creation, SSE handling and fetch stay JS
+  (`js_only`). Wire markers are ordinary JSON except `$map`/`$set`,
+  revived as iterable message sequences; custom `toString`/`valueOf`
+  coercion is unrepresentable. **12/12 recorded cases replayed, 0
+  mismatches**, 8 unit tests.
 
 ## 7. Risks / open questions
 
