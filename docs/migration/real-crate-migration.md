@@ -476,6 +476,20 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   (Buffer semantics) + `from_utf8_lossy` preserved. **92/136 recorded
   cases replayed, 0 mismatches** (44 non-string token args verified
   against the undefined/null/{} sentinels — `&str` API), 10 unit tests.
+- `qoder-constants` — **real**. `Region` enum (`Intl`/`Cn`, `from_key`,
+  `bases`), `RegionBases` (`INTL_BASES`/`CN_BASES`, `to_value`),
+  `Endpoint` enum (all 9 URL builders, `url(Region)`) plus one convenience
+  fn per export, `Credentials::from_value`, `inference_base(&Credentials,
+  Option<Region>)`, `StaticModelKey`/`StaticModelConfig` +
+  `static_model_config(&Value)` (arbitrary-JSON `Value` fields per plan §2).
+  All 13 ported exports covered; plain constants stay in JS. Recorded
+  corpus: **239/248 replayed, 0 mismatches, 9 skipped** (the 9 skips are
+  `$undefined` wire-marker region args; a `$undefined` region is decoded
+  to `None` and replayed when other args are marker-free, but these cases
+  are counted as skipped rather than replayed). 7 unit tests. Divergences documented in crate docs: prototype-chain
+  hits (inherited member → `undefined`-derived URLs / empty config object
+  in JS), `ToPropertyKey` coercions of non-string keys, wire-marker
+  objects, and JS `undefined` results are unrepresentable in typed API.
 - `qoder-sse` — **real**. `CanonicalUsage` struct +
   `canonicalize_qoder_usage(&Value) -> Option<CanonicalUsage>` +
   `to_value()` — `??`/`Number()` coercion chains, the
