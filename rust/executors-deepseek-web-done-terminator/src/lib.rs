@@ -1,169 +1,154 @@
-//! JS bindings for `rust/executors-deepseek-web-done-terminator-oracle-tmp/oracle.mjs`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! DeepSeek Web SSE "done terminator" guard — real Rust API.
+//!
+//! Port of the pure, return-value-observable surface of 9router
+//! `js/9router/open-sse/executors/deepseek-web-done-terminator.js` as
+//! recorded by `oracle.mjs`: `createFinishOnceGuard`'s `finishOnce` and
+//! `hasFinished` over an explicit state object. Sockets, timers and the
+//! exact `null`-vs-`undefined` distinction of JS properties are not part
+//! of that surface; see the divergences below.
+//!
+//! # Domain behavior
+//!
+//! `createFinishOnceGuard(finish)` (`deepseek-web-done-terminator.js:14-28`)
+//! captures one boolean, `streamFinished`. The first `finishOnce()`
+//! flips it and calls `finish()` (swallowing any throw); later calls are
+//! no-ops. `hasFinished()` reads the flag. The recordable step over that
+//! state is `finishOnceStep`:
+//!
+//! - `finish_once_step(&GuardState { finished: false })` →
+//!   `FinishStep { finished: true, invoked: true }` — the callback is
+//!   entered on the transition.
+//! - `finish_once_step(&GuardState { finished: true })` →
+//!   `FinishStep { finished: true, invoked: false }`.
+//! - `has_finished(&state)` reads `finished` without mutating anything.
+//!
+//! `deepseek-web.js:181-190` installs the guard around the final
+//! `stop` + `data: [DONE]` emission; `:327` uses `hasFinished()` to
+//! suppress `controller.error(err)` after the stream closed. The
+//! `try`/`catch` around `finish()` means the outcome of the callback is
+//! not observable through this API: `invoked: true` means entered, not
+//! succeeded (`oracle.mjs:18-25`).
+//!
+//! # Divergences (`INTENTIONAL_CHANGE` candidates)
+//!
+//! - **Explicit state instead of closures.** The JS guard object owns a
+//!   closure and cannot cross the N-API boundary; the caller threads a
+//!   `GuardState` value between steps. `FinishStep.finished` is always
+//!   `true`, exactly as recorded.
+//! - **Plain-JSON truthiness.** `GuardState::from_value` reads only a
+//!   literal object member `finished`, applying JS truthiness to plain
+//!   JSON: `false`, `null`, `0`, `""`, `[]` are falsy, but `{}` and
+//!   `{"$undefined":true}` are truthy objects (the latter is a
+//!   rust-anything wire marker, not JS `undefined`; the typed API
+//!   treats it as an ordinary object). Non-object inputs, absent
+//!   members, `NaN`/`±Infinity` (JSON has no such numbers) and custom
+//!   `valueOf`/`toString`/getter objects are outside the typed domain;
+//!   the `napi-compat` scaffold retains the full port for them.
+//! - **JS-only exports.** `DEEPSEEK_FINISHED_DRAIN_MS` (a const),
+//!   `createFinishedDrainScheduler`/`scheduleFinishAfterDrain`/
+//!   `clearFinishedDrain`/`isDrainPending` (setTimeout state) and the
+//!   executor wiring stay JS (`js_only` in `rust-anything.json`).
+//!
+//! # Transition artifacts
+//!
+//! `src/{js,wire,port}.rs` + `src/napi.rs` are compiled only under the
+//! non-default `napi-compat` feature so `index.cjs` keeps working
+//! during the JS→Rust transition. They are slated for deletion once
+//! the JS wrapper is retired (GOAL.md directive 4).
+//!
+//! `napi-compat` retains the scaffold's `unsafe` buffer access, so
+//! `#![forbid(unsafe_code)]` cannot be crate-level until it is deleted.
 
-use napi_derive::napi;
-
-pub mod js;
-pub mod port;
-pub mod wire;
-
-#[allow(unused_imports)]
 use serde_json::Value;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
-}
+#[cfg(feature = "napi-compat")]
+pub mod js;
+#[cfg(feature = "napi-compat")]
+pub mod port;
+#[cfg(feature = "napi-compat")]
+pub mod wire;
+#[cfg(feature = "napi-compat")]
+mod napi;
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
+/// JS truthiness of a plain JSON value: `false`/`null`/`0`/`NaN`/`""`
+/// and empty arrays are falsy; objects (including `{}` and rust-anything
+/// wire-marker objects, which the typed API treats as ordinary objects)
+/// are truthy.
+fn truthy(v: &Value) -> bool {
+    match v {
+        Value::Null => false,
+        Value::Bool(b) => *b,
+        Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0 && !f.is_nan()),
+        Value::String(s) => !s.is_empty(),
+        Value::Array(a) => !a.is_empty(),
+        Value::Object(_) => true,
     }
 }
 
-/// `finishOnceStep`.
-#[napi(js_name = "finishOnceStep")]
-pub fn finish_once_step(state: String) -> napi::Result<String> {
-    run(move || {
-        let state = crate::js::from_json(&state)?;
-        let out = port::finish_once_step(state)?;
-        crate::js::to_json(&out)
-    })
+/// State of one `createFinishOnceGuard` instance, threaded explicitly
+/// through the recorded steps.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct GuardState {
+    /// The captured `streamFinished` flag.
+    pub finished: bool,
 }
 
-/// `hasFinished`.
-#[napi(js_name = "hasFinished")]
-pub fn has_finished(state: String) -> napi::Result<String> {
-    run(move || {
-        let state = crate::js::from_json(&state)?;
-        let out = port::has_finished(state)?;
-        crate::js::to_json(&out)
-    })
+impl GuardState {
+    /// Decode a guard state from a plain JSON object, applying JS
+    /// truthiness to its `finished` member. Non-objects and missing
+    /// members decode to `false`, matching `!!(state && state.finished)`
+    /// in `oracle.mjs:20,29`.
+    pub fn from_value(state: &Value) -> Self {
+        let finished = state
+            .as_object()
+            .and_then(|o| o.get("finished"))
+            .is_some_and(truthy);
+        Self { finished }
+    }
+
+    /// The JS-shaped state object (`{ finished }`).
+    pub fn to_value(&self) -> Value {
+        serde_json::json!({ "finished": self.finished })
+    }
 }
 
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
+/// Result of one `finishOnce` step: the new flag and whether the
+/// callback was entered on this call.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct FinishStep {
+    /// Always `true` after `finishOnce` — the flag is set on the
+    /// first call and stays set.
+    pub finished: bool,
+    /// `true` only on the transition from an unfinished guard. The
+    /// callback's own result/throw is not observable here.
+    pub invoked: bool,
 }
 
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| *w.borrow_mut() = Some((input, output, len)));
+impl FinishStep {
+    /// The JS-shaped step result (`{ finished, invoked }`), with key
+    /// order matching `oracle.mjs`.
+    pub fn to_value(&self) -> Value {
+        let mut out = serde_json::Map::new();
+        out.insert("finished".into(), Value::Bool(self.finished));
+        out.insert("invoked".into(), Value::Bool(self.invoked));
+        Value::Object(out)
+    }
 }
 
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
+/// One `finishOnce()` step over `state` (`oracle.mjs:18-25`).
+///
+/// The first call on an unfinished guard flips `finished` and reports
+/// `invoked: true`; a guard that has already finished is a no-op. The
+/// caller owns the returned state; see [`GuardState`] for why it is
+/// explicit rather than captured in a closure.
+pub fn finish_once_step(state: &GuardState) -> FinishStep {
+    FinishStep {
+        finished: true,
+        invoked: !state.finished,
+    }
 }
 
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
-                }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
-            }
-            Ok(()) => {}
-        }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
-        }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
-}
-
-static S_FINISH_ONCE_STEP_0: wire::Schema = wire::Schema::Dyn;
-static S_FINISH_ONCE_STEP_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `finishOnceStep` over the binary wire.
-#[napi(js_name = "finishOnceStepWire")]
-pub fn finish_once_step_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let state: serde_json::Value = wire::read_value(r, &S_FINISH_ONCE_STEP_0)?;
-        let out = &port::finish_once_step(state)?;
-        wire::write_value(w, out, &S_FINISH_ONCE_STEP_OUT)?;
-        Ok(())
-    })
-}
-
-static S_HAS_FINISHED_0: wire::Schema = wire::Schema::Dyn;
-static S_HAS_FINISHED_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `hasFinished` over the binary wire.
-#[napi(js_name = "hasFinishedWire")]
-pub fn has_finished_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let state: serde_json::Value = wire::read_value(r, &S_HAS_FINISHED_0)?;
-        let out = &port::has_finished(state)?;
-        wire::write_value(w, out, &S_HAS_FINISHED_OUT)?;
-        Ok(())
-    })
+/// `hasFinished()` over `state` (`oracle.mjs:28-30`) — a pure read.
+pub fn has_finished(state: &GuardState) -> bool {
+    state.finished
 }
