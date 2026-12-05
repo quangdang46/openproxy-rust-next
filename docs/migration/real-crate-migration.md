@@ -813,6 +813,19 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   revived as iterable message sequences; custom `toString`/`valueOf`
   coercion is unrepresentable. **12/12 recorded cases replayed, 0
   mismatches**, 8 unit tests.
+- `executors-devin_cli` — **real** (all 6 pure exports of the staged
+  `oracle.mjs`: `rpc`, `toMcpToolName`, `fromMcpToolName`,
+  `extractClientToolResults`, `buildPromptText`, `extractResultText`;
+  `js_only` is empty in `rust-anything.json` for the staged module). Typed
+  `RpcRequest`, `ToolIdIndex`, `ClientToolResults`, `PromptSection` outputs;
+  `Option<&Value>` models JS `undefined` (notably the omitted `rpc` id —
+  plain JSON `null` is a real id and is emitted). Inputs stay `&Value` at
+  the request-body edge because the JS original coerces unknown values and
+  records V8 TypeErrors. Plain-JSON coercion incl. V8 number formatting via
+  `js-bridge`; wire markers/identity-keyed `Map`s/custom coercions are
+  documented divergences. The executor class plus fs/env/spawn helpers stay
+  JS (coverage ~15% by LOC of the full `devin-cli.js`). **271 recorded
+  cases** replay through the typed API; final test execution is owner-run.
 
 ## 7. Risks / open questions
 

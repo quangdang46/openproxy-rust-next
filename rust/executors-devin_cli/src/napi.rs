@@ -1,6 +1,6 @@
 //! NAPI bindings for `open-sse/executors/devin-cli.js`, preserved verbatim
 //! from the rust-anything scaffold for the `napi-compat` transition feature.
-//! Regenerate-era code — do not extend; scheduled for deletion with the
+//! Generated-era code — do not extend; scheduled for deletion with the
 //! feature (see `Cargo.toml`).
 
 use napi_derive::napi;

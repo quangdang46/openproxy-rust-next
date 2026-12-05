@@ -8,8 +8,9 @@
 //!
 //! - [`rpc`] builds the ACP JSON-RPC request line
 //!   (`devin-cli.js:68-72`): `{"jsonrpc":"2.0",…}` plus a trailing newline.
-//!   `id` is omitted in JS when it is `undefined`; a plain JSON `null` is a
-//!   real id and is emitted as `"id":null`.
+//!   `id` is omitted in JS only when it is `undefined` (the real crate
+//!   models that as `None`); a plain JSON `null` is a real id and is
+//!   emitted as `"id":null`.
 //! - [`to_mcp_tool_name`] / [`from_mcp_tool_name`] add/strip the `mcp_`
 //!   prefix (`devin-cli.js:119-127`).
 //! - [`extract_client_tool_results`] walks messages and returns the
@@ -61,7 +62,7 @@ const MCP_TOOL_PREFIX: &str = "mcp_";
 pub struct RpcRequest {
     pub method: String,
     pub params: String,
-    /// JS `id !== undefined`; a JSON `null` counts as present.
+    /// JS `id !== undefined`; `None` omits it, JSON `null` is a real id.
     pub id: Option<String>,
 }
 
@@ -270,12 +271,12 @@ pub fn build_prompt_text(messages: &Value) -> Result<String, String> {
 /// `content` / `text` / `message.content`, else the joined assistant
 /// contents of `messages`, else `""`.
 pub fn extract_result_text(result: Option<&Value>) -> Result<String, String> {
-    let result = match result {
-        Some(v @ Value::Object(_)) => v,
-        Some(Value::Null) => return Err("Cannot read properties of null (reading 'content')".into()),
-        None => return Err("Cannot read properties of undefined (reading 'content')".into()),
-        Some(primitive) => primitive, // JS boxes primitives; property reads yield undefined
+    let Some(result) = result else {
+        return Err("Cannot read properties of undefined (reading 'content')".into());
     };
+    if matches!(result, Value::Null) {
+        return Err("Cannot read properties of null (reading 'content')".into());
+    }
     for key in ["content", "text"] {
         if let Some(v) = prop(result, key)
             && let Value::String(s) = v
@@ -317,6 +318,7 @@ fn prop<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
 fn prop_or_type_error<'a>(v: &'a Value, key: &str) -> Result<Option<&'a Value>, String> {
     match v {
         Value::Null => Err(format!("Cannot read properties of null (reading '{key}')")),
+        Value::String(_) | Value::Bool(_) | Value::Number(_) | Value::Array(_) => Ok(None),
         v => Ok(prop(v, key)),
     }
 }

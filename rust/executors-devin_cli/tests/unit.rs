@@ -111,6 +111,8 @@ fn result_text_follows_shape_priority() {
         "x\n42"
     );
     assert_eq!(extract_result_text(Some(&json!({"content": 5}))).unwrap(), "");
+    assert_eq!(extract_result_text(Some(&json!("x"))).unwrap(), "");
+    assert_eq!(extract_result_text(Some(&json!([]))).unwrap(), "");
     assert_eq!(
         extract_result_text(Some(&json!(null))).unwrap_err(),
         "Cannot read properties of null (reading 'content')"
