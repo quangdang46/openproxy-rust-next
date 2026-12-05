@@ -1,330 +1,330 @@
-{"fn":"generateCodeChallenge","args":["x"],"ok":"LXEWQrcmsEQBYnyp-6wy9chTD7GQPMTbAiWHF5IaSIE","post":true}
-{"fn":"generateCodeChallenge","args":[null],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received null","error_type":"TypeError","post":true}
-{"fn":"generateCodeChallenge","args":[{"a":{"b":"c"}}],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received an instance of Object","error_type":"TypeError","post":true}
-{"fn":"generateCodeChallenge","args":[{}],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received an instance of Object","error_type":"TypeError","post":true}
-{"fn":"generateCodeChallenge","args":[true],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received type boolean (true)","error_type":"TypeError","post":true}
-{"fn":"generateCodeChallenge","args":[[]],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received an instance of Array","error_type":"TypeError","post":true}
-{"fn":"generateCodeChallenge","args":[["a",1]],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received an instance of Array","error_type":"TypeError","post":true}
-{"fn":"generateCodeChallenge","args":[{"a":"b"}],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received an instance of Object","error_type":"TypeError","post":true}
-{"fn":"generateCodeChallenge","args":[0],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received type number (0)","error_type":"TypeError","post":true}
-{"fn":"generateCodeChallenge","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received an instance of Object","error_type":"TypeError","post":true}
-{"fn":"generateCodeChallenge","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received an instance of Object","error_type":"TypeError","post":true}
-{"fn":"generateCodeChallenge","args":[[3,1,2]],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received an instance of Array","error_type":"TypeError","post":true}
-{"fn":"success","args":[{"a":"b"}],"ok":{"$undefined":true},"post":true,"stdout":"\n✓ [object Object]\n\n"}
-{"fn":"success","args":[null],"ok":{"$undefined":true},"post":true,"stdout":"\n✓ null\n\n"}
-{"fn":"success","args":[["a",1]],"ok":{"$undefined":true},"post":true,"stdout":"\n✓ a,1\n\n"}
-{"fn":"success","args":[true],"ok":{"$undefined":true},"post":true,"stdout":"\n✓ true\n\n"}
-{"fn":"success","args":["x"],"ok":{"$undefined":true},"post":true,"stdout":"\n✓ x\n\n"}
-{"fn":"success","args":[0],"ok":{"$undefined":true},"post":true,"stdout":"\n✓ 0\n\n"}
-{"fn":"success","args":[{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true,"stdout":"\n✓ [object Object]\n\n"}
-{"fn":"success","args":[[]],"ok":{"$undefined":true},"post":true,"stdout":"\n✓ \n\n"}
-{"fn":"success","args":[{}],"ok":{"$undefined":true},"post":true,"stdout":"\n✓ [object Object]\n\n"}
-{"fn":"success","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$undefined":true},"post":true,"stdout":"\n✓ [object Object]\n\n"}
-{"fn":"success","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$undefined":true},"post":true,"stdout":"\n✓ [object Object]\n\n"}
-{"fn":"success","args":[[3,1,2]],"ok":{"$undefined":true},"post":true,"stdout":"\n✓ 3,1,2\n\n"}
-{"fn":"error","args":[["a",1]],"ok":{"$undefined":true},"post":true,"stdout":"\n✗ a,1\n\n"}
-{"fn":"error","args":[0],"ok":{"$undefined":true},"post":true,"stdout":"\n✗ 0\n\n"}
-{"fn":"error","args":[{"a":"b"}],"ok":{"$undefined":true},"post":true,"stdout":"\n✗ [object Object]\n\n"}
-{"fn":"error","args":[null],"ok":{"$undefined":true},"post":true,"stdout":"\n✗ null\n\n"}
-{"fn":"error","args":[true],"ok":{"$undefined":true},"post":true,"stdout":"\n✗ true\n\n"}
-{"fn":"error","args":[[]],"ok":{"$undefined":true},"post":true,"stdout":"\n✗ \n\n"}
-{"fn":"error","args":["x"],"ok":{"$undefined":true},"post":true,"stdout":"\n✗ x\n\n"}
-{"fn":"error","args":[{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true,"stdout":"\n✗ [object Object]\n\n"}
-{"fn":"error","args":[{}],"ok":{"$undefined":true},"post":true,"stdout":"\n✗ [object Object]\n\n"}
-{"fn":"error","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$undefined":true},"post":true,"stdout":"\n✗ [object Object]\n\n"}
-{"fn":"error","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$undefined":true},"post":true,"stdout":"\n✗ [object Object]\n\n"}
-{"fn":"error","args":[[3,1,2]],"ok":{"$undefined":true},"post":true,"stdout":"\n✗ 3,1,2\n\n"}
-{"fn":"info","args":[true],"ok":{"$undefined":true},"post":true,"stdout":"\ntrue\n\n"}
-{"fn":"info","args":[[]],"ok":{"$undefined":true},"post":true,"stdout":"\n\n\n"}
-{"fn":"info","args":[{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true,"stdout":"\n[object Object]\n\n"}
-{"fn":"info","args":["x"],"ok":{"$undefined":true},"post":true,"stdout":"\nx\n\n"}
-{"fn":"info","args":[0],"ok":{"$undefined":true},"post":true,"stdout":"\n0\n\n"}
-{"fn":"info","args":[{}],"ok":{"$undefined":true},"post":true,"stdout":"\n[object Object]\n\n"}
-{"fn":"info","args":[["a",1]],"ok":{"$undefined":true},"post":true,"stdout":"\na,1\n\n"}
-{"fn":"info","args":[null],"ok":{"$undefined":true},"post":true,"stdout":"\nnull\n\n"}
-{"fn":"info","args":[{"a":"b"}],"ok":{"$undefined":true},"post":true,"stdout":"\n[object Object]\n\n"}
-{"fn":"info","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$undefined":true},"post":true,"stdout":"\n[object Object]\n\n"}
-{"fn":"info","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$undefined":true},"post":true,"stdout":"\n[object Object]\n\n"}
-{"fn":"info","args":[[3,1,2]],"ok":{"$undefined":true},"post":true,"stdout":"\n3,1,2\n\n"}
-{"fn":"warn","args":[["a",1]],"ok":{"$undefined":true},"post":true,"stdout":"\n⚠ a,1\n\n"}
-{"fn":"warn","args":[[]],"ok":{"$undefined":true},"post":true,"stdout":"\n⚠ \n\n"}
-{"fn":"warn","args":[0],"ok":{"$undefined":true},"post":true,"stdout":"\n⚠ 0\n\n"}
-{"fn":"warn","args":["x"],"ok":{"$undefined":true},"post":true,"stdout":"\n⚠ x\n\n"}
-{"fn":"warn","args":[{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true,"stdout":"\n⚠ [object Object]\n\n"}
-{"fn":"warn","args":[true],"ok":{"$undefined":true},"post":true,"stdout":"\n⚠ true\n\n"}
-{"fn":"warn","args":[{"a":"b"}],"ok":{"$undefined":true},"post":true,"stdout":"\n⚠ [object Object]\n\n"}
-{"fn":"warn","args":[null],"ok":{"$undefined":true},"post":true,"stdout":"\n⚠ null\n\n"}
-{"fn":"warn","args":[{}],"ok":{"$undefined":true},"post":true,"stdout":"\n⚠ [object Object]\n\n"}
-{"fn":"warn","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$undefined":true},"post":true,"stdout":"\n⚠ [object Object]\n\n"}
-{"fn":"warn","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$undefined":true},"post":true,"stdout":"\n⚠ [object Object]\n\n"}
-{"fn":"warn","args":[[3,1,2]],"ok":{"$undefined":true},"post":true,"stdout":"\n⚠ 3,1,2\n\n"}
-{"fn":"gray","args":[0],"ok":{"$undefined":true},"post":true,"stdout":"0\n"}
-{"fn":"gray","args":[[]],"ok":{"$undefined":true},"post":true,"stdout":"\n"}
-{"fn":"gray","args":[{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true,"stdout":"[object Object]\n"}
-{"fn":"gray","args":[null],"ok":{"$undefined":true},"post":true,"stdout":"null\n"}
-{"fn":"gray","args":[["a",1]],"ok":{"$undefined":true},"post":true,"stdout":"a,1\n"}
-{"fn":"gray","args":[true],"ok":{"$undefined":true},"post":true,"stdout":"true\n"}
-{"fn":"gray","args":[{}],"ok":{"$undefined":true},"post":true,"stdout":"[object Object]\n"}
-{"fn":"gray","args":[{"a":"b"}],"ok":{"$undefined":true},"post":true,"stdout":"[object Object]\n"}
-{"fn":"gray","args":["x"],"ok":{"$undefined":true},"post":true,"stdout":"x\n"}
-{"fn":"gray","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$undefined":true},"post":true,"stdout":"[object Object]\n"}
-{"fn":"gray","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$undefined":true},"post":true,"stdout":"[object Object]\n"}
-{"fn":"gray","args":[[3,1,2]],"ok":{"$undefined":true},"post":true,"stdout":"3,1,2\n"}
-{"fn":"printSection","args":[true],"ok":{"$undefined":true},"post":true,"stdout":"\ntrue\n\n"}
-{"fn":"printSection","args":[{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true,"stdout":"\n[object Object]\n\n"}
-{"fn":"printSection","args":[["a",1]],"ok":{"$undefined":true},"post":true,"stdout":"\na,1\n\n"}
-{"fn":"printSection","args":[null],"ok":{"$undefined":true},"post":true,"stdout":"\nnull\n\n"}
-{"fn":"printSection","args":["x"],"ok":{"$undefined":true},"post":true,"stdout":"\nx\n\n"}
-{"fn":"printSection","args":[0],"ok":{"$undefined":true},"post":true,"stdout":"\n0\n\n"}
-{"fn":"printSection","args":[[]],"ok":{"$undefined":true},"post":true,"stdout":"\n\n\n"}
-{"fn":"printSection","args":[{}],"ok":{"$undefined":true},"post":true,"stdout":"\n[object Object]\n\n"}
-{"fn":"printSection","args":[{"a":"b"}],"ok":{"$undefined":true},"post":true,"stdout":"\n[object Object]\n\n"}
-{"fn":"printSection","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$undefined":true},"post":true,"stdout":"\n[object Object]\n\n"}
-{"fn":"printSection","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$undefined":true},"post":true,"stdout":"\n[object Object]\n\n"}
-{"fn":"printSection","args":[[3,1,2]],"ok":{"$undefined":true},"post":true,"stdout":"\n3,1,2\n\n"}
-{"fn":"printKeyValue","args":[true,{},false],"ok":{"$undefined":true},"post":true,"stdout":"  true: [object Object]\n"}
-{"fn":"printKeyValue","args":["x",{"a":"b"},{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  x: [object Object]\n"}
-{"fn":"printKeyValue","args":["x",null,{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  x: null\n"}
-{"fn":"printKeyValue","args":[{"a":"b"},0,true],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: 0\n"}
-{"fn":"printKeyValue","args":[0,{"a":{"b":"c"}},false],"ok":{"$undefined":true},"post":true,"stdout":"  0: [object Object]\n"}
-{"fn":"printKeyValue","args":[[],{},true],"ok":{"$undefined":true},"post":true,"stdout":"  : [object Object]\n"}
-{"fn":"printKeyValue","args":["x",{"a":{"b":"c"}},true],"ok":{"$undefined":true},"post":true,"stdout":"  x: [object Object]\n"}
-{"fn":"printKeyValue","args":[[],[],true],"ok":{"$undefined":true},"post":true,"stdout":"  : \n"}
-{"fn":"printKeyValue","args":[[],{"a":"b"},true],"ok":{"$undefined":true},"post":true,"stdout":"  : [object Object]\n"}
-{"fn":"printKeyValue","args":[{"a":"b"},null,true],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: null\n"}
-{"fn":"printKeyValue","args":[null,{"a":{"b":"c"}},false],"ok":{"$undefined":true},"post":true,"stdout":"  null: [object Object]\n"}
-{"fn":"printKeyValue","args":[true,{"a":{"b":"c"}},true],"ok":{"$undefined":true},"post":true,"stdout":"  true: [object Object]\n"}
-{"fn":"printKeyValue","args":[null,{},{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  null: [object Object]\n"}
-{"fn":"printKeyValue","args":["x",["a",1],{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  x: a,1\n"}
-{"fn":"printKeyValue","args":[[],{"a":"b"},false],"ok":{"$undefined":true},"post":true,"stdout":"  : [object Object]\n"}
-{"fn":"printKeyValue","args":[0,{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true,"stdout":"  0: [object Object]\n"}
-{"fn":"printKeyValue","args":[{"a":"b"},{"a":{"b":"c"}},false],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: [object Object]\n"}
-{"fn":"printKeyValue","args":[null,"x",false],"ok":{"$undefined":true},"post":true,"stdout":"  null: x\n"}
-{"fn":"printKeyValue","args":[0,"x",{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  0: x\n"}
-{"fn":"printKeyValue","args":[{},0,false],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: 0\n"}
-{"fn":"printKeyValue","args":[["a",1],["a",1],false],"ok":{"$undefined":true},"post":true,"stdout":"  a,1: a,1\n"}
-{"fn":"printKeyValue","args":[{"a":{"b":"c"}},"x",true],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: x\n"}
-{"fn":"printKeyValue","args":[null,{},false],"ok":{"$undefined":true},"post":true,"stdout":"  null: [object Object]\n"}
-{"fn":"printKeyValue","args":[[],{"a":{"b":"c"}},{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  : [object Object]\n"}
-{"fn":"printKeyValue","args":[null,{"a":"b"},{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  null: [object Object]\n"}
-{"fn":"printKeyValue","args":[{"a":{"b":"c"}},null,false],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: null\n"}
-{"fn":"printKeyValue","args":[null,["a",1]],"ok":{"$undefined":true},"post":true,"stdout":"  null: a,1\n"}
-{"fn":"printKeyValue","args":[["a",1],[],{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  a,1: \n"}
-{"fn":"printKeyValue","args":["x",{},true],"ok":{"$undefined":true},"post":true,"stdout":"  x: [object Object]\n"}
-{"fn":"printKeyValue","args":[0,"x"],"ok":{"$undefined":true},"post":true,"stdout":"  0: x\n"}
-{"fn":"printKeyValue","args":[{},"x"],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: x\n"}
-{"fn":"printKeyValue","args":[{},{"a":{"b":"c"}},false],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: [object Object]\n"}
-{"fn":"printKeyValue","args":[{"a":"b"},true,false],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: true\n"}
-{"fn":"printKeyValue","args":[{},"x",true],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: x\n"}
-{"fn":"printKeyValue","args":[[],0,false],"ok":{"$undefined":true},"post":true,"stdout":"  : 0\n"}
-{"fn":"printKeyValue","args":[true,0,false],"ok":{"$undefined":true},"post":true,"stdout":"  true: 0\n"}
-{"fn":"printKeyValue","args":[[],{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true,"stdout":"  : [object Object]\n"}
-{"fn":"printKeyValue","args":[["a",1],[]],"ok":{"$undefined":true},"post":true,"stdout":"  a,1: \n"}
-{"fn":"printKeyValue","args":[[],null,true],"ok":{"$undefined":true},"post":true,"stdout":"  : null\n"}
-{"fn":"printKeyValue","args":[{"a":{"b":"c"}},[],false],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: \n"}
-{"fn":"printKeyValue","args":[{},0,{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: 0\n"}
-{"fn":"printKeyValue","args":[null,{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true,"stdout":"  null: [object Object]\n"}
-{"fn":"printKeyValue","args":[true,0],"ok":{"$undefined":true},"post":true,"stdout":"  true: 0\n"}
-{"fn":"printKeyValue","args":[["a",1],0,true],"ok":{"$undefined":true},"post":true,"stdout":"  a,1: 0\n"}
-{"fn":"printKeyValue","args":[{"a":"b"},0],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: 0\n"}
-{"fn":"printKeyValue","args":[null,null,true],"ok":{"$undefined":true},"post":true,"stdout":"  null: null\n"}
-{"fn":"printKeyValue","args":[0,true],"ok":{"$undefined":true},"post":true,"stdout":"  0: true\n"}
-{"fn":"printKeyValue","args":[{},true,true],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: true\n"}
-{"fn":"printKeyValue","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},false],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: [object Object]\n"}
-{"fn":"printKeyValue","args":[0,0,true],"ok":{"$undefined":true},"post":true,"stdout":"  0: 0\n"}
-{"fn":"printKeyValue","args":[0,{},true],"ok":{"$undefined":true},"post":true,"stdout":"  0: [object Object]\n"}
-{"fn":"printKeyValue","args":[{"a":"b"},"x",true],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: x\n"}
-{"fn":"printKeyValue","args":[0,[],true],"ok":{"$undefined":true},"post":true,"stdout":"  0: \n"}
-{"fn":"printKeyValue","args":[[],null,{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  : null\n"}
-{"fn":"printKeyValue","args":[["a",1],{},true],"ok":{"$undefined":true},"post":true,"stdout":"  a,1: [object Object]\n"}
-{"fn":"printKeyValue","args":[{"a":"b"},["a",1],true],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: a,1\n"}
-{"fn":"printKeyValue","args":["x",[],true],"ok":{"$undefined":true},"post":true,"stdout":"  x: \n"}
-{"fn":"printKeyValue","args":[{},{"a":{"b":"c"}},{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: [object Object]\n"}
-{"fn":"printKeyValue","args":[0,null,true],"ok":{"$undefined":true},"post":true,"stdout":"  0: null\n"}
-{"fn":"printKeyValue","args":[["a",1],{},false],"ok":{"$undefined":true},"post":true,"stdout":"  a,1: [object Object]\n"}
-{"fn":"printKeyValue","args":[true,{"a":{"b":"c"}},false],"ok":{"$undefined":true},"post":true,"stdout":"  true: [object Object]\n"}
-{"fn":"printKeyValue","args":[{},{"a":"b"},true],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: [object Object]\n"}
-{"fn":"printKeyValue","args":[["a",1],null,false],"ok":{"$undefined":true},"post":true,"stdout":"  a,1: null\n"}
-{"fn":"printKeyValue","args":["x",0,false],"ok":{"$undefined":true},"post":true,"stdout":"  x: 0\n"}
-{"fn":"printKeyValue","args":[{},{},true],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: [object Object]\n"}
-{"fn":"printKeyValue","args":[{},{"a":{"b":"c"}},true],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: [object Object]\n"}
-{"fn":"printKeyValue","args":[[],[]],"ok":{"$undefined":true},"post":true,"stdout":"  : \n"}
-{"fn":"printKeyValue","args":[{"a":{"b":"c"}},["a",1],true],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: a,1\n"}
-{"fn":"printKeyValue","args":["x",null,false],"ok":{"$undefined":true},"post":true,"stdout":"  x: null\n"}
-{"fn":"printKeyValue","args":[["a",1],{"a":"b"},true],"ok":{"$undefined":true},"post":true,"stdout":"  a,1: [object Object]\n"}
-{"fn":"printKeyValue","args":[{},true],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: true\n"}
-{"fn":"printKeyValue","args":[{"a":"b"},{"a":{"b":"c"}},true],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: [object Object]\n"}
-{"fn":"printKeyValue","args":["x",["a",1],false],"ok":{"$undefined":true},"post":true,"stdout":"  x: a,1\n"}
-{"fn":"printKeyValue","args":[[],["a",1],false],"ok":{"$undefined":true},"post":true,"stdout":"  : a,1\n"}
-{"fn":"printKeyValue","args":[true,{"a":"b"},true],"ok":{"$undefined":true},"post":true,"stdout":"  true: [object Object]\n"}
-{"fn":"printKeyValue","args":[true,0,true],"ok":{"$undefined":true},"post":true,"stdout":"  true: 0\n"}
-{"fn":"printKeyValue","args":[null,true,false],"ok":{"$undefined":true},"post":true,"stdout":"  null: true\n"}
-{"fn":"printKeyValue","args":["x",true,false],"ok":{"$undefined":true},"post":true,"stdout":"  x: true\n"}
-{"fn":"printKeyValue","args":[{"a":"b"},"x",false],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: x\n"}
-{"fn":"printKeyValue","args":[{},["a",1],{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: a,1\n"}
-{"fn":"printKeyValue","args":[true,0,{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  true: 0\n"}
-{"fn":"printKeyValue","args":[[],true,{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  : true\n"}
-{"fn":"printKeyValue","args":[{"a":"b"},["a",1],false],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: a,1\n"}
-{"fn":"printKeyValue","args":["x",null],"ok":{"$undefined":true},"post":true,"stdout":"  x: null\n"}
-{"fn":"printKeyValue","args":[true,{},true],"ok":{"$undefined":true},"post":true,"stdout":"  true: [object Object]\n"}
-{"fn":"printKeyValue","args":[[],true,true],"ok":{"$undefined":true},"post":true,"stdout":"  : true\n"}
-{"fn":"printKeyValue","args":[["a",1],{"a":{"b":"c"}},false],"ok":{"$undefined":true},"post":true,"stdout":"  a,1: [object Object]\n"}
-{"fn":"printKeyValue","args":[{"a":"b"},{},true],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: [object Object]\n"}
-{"fn":"printKeyValue","args":[0,[],false],"ok":{"$undefined":true},"post":true,"stdout":"  0: \n"}
-{"fn":"printKeyValue","args":[null,"x",true],"ok":{"$undefined":true},"post":true,"stdout":"  null: x\n"}
-{"fn":"printKeyValue","args":["x","x",false],"ok":{"$undefined":true},"post":true,"stdout":"  x: x\n"}
-{"fn":"printKeyValue","args":[{},true,false],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: true\n"}
-{"fn":"printKeyValue","args":[{"a":"b"},[],false],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: \n"}
-{"fn":"printKeyValue","args":[["a",1],{"a":"b"},false],"ok":{"$undefined":true},"post":true,"stdout":"  a,1: [object Object]\n"}
-{"fn":"printKeyValue","args":[{"a":"b"},null],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: null\n"}
-{"fn":"printKeyValue","args":[0,"x",true],"ok":{"$undefined":true},"post":true,"stdout":"  0: x\n"}
-{"fn":"printKeyValue","args":[true,"x",true],"ok":{"$undefined":true},"post":true,"stdout":"  true: x\n"}
-{"fn":"printKeyValue","args":[null,true,true],"ok":{"$undefined":true},"post":true,"stdout":"  null: true\n"}
-{"fn":"printKeyValue","args":[["a",1],{"a":{"b":"c"}},true],"ok":{"$undefined":true},"post":true,"stdout":"  a,1: [object Object]\n"}
-{"fn":"printKeyValue","args":[{"a":"b"},true,true],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: true\n"}
-{"fn":"printKeyValue","args":[0,{"a":{"b":"c"}},true],"ok":{"$undefined":true},"post":true,"stdout":"  0: [object Object]\n"}
-{"fn":"printKeyValue","args":[true,null,true],"ok":{"$undefined":true},"post":true,"stdout":"  true: null\n"}
-{"fn":"printKeyValue","args":[{},0,true],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: 0\n"}
-{"fn":"printKeyValue","args":[{},null,true],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: null\n"}
-{"fn":"printKeyValue","args":[{"a":{"b":"c"}},{"a":"b"},true],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: [object Object]\n"}
-{"fn":"printKeyValue","args":[0,{"a":"b"},{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  0: [object Object]\n"}
-{"fn":"printKeyValue","args":[{"a":{"b":"c"}},true],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: true\n"}
-{"fn":"printKeyValue","args":[true,null],"ok":{"$undefined":true},"post":true,"stdout":"  true: null\n"}
-{"fn":"printKeyValue","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: [object Object]\n"}
-{"fn":"printKeyValue","args":[0,true,true],"ok":{"$undefined":true},"post":true,"stdout":"  0: true\n"}
-{"fn":"printKeyValue","args":[["a",1],"x"],"ok":{"$undefined":true},"post":true,"stdout":"  a,1: x\n"}
-{"fn":"printKeyValue","args":[{"a":{"b":"c"}},"x",false],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: x\n"}
-{"fn":"printKeyValue","args":[null,{}],"ok":{"$undefined":true},"post":true,"stdout":"  null: [object Object]\n"}
-{"fn":"printKeyValue","args":[{},["a",1]],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: a,1\n"}
-{"fn":"printKeyValue","args":[["a",1],"x",true],"ok":{"$undefined":true},"post":true,"stdout":"  a,1: x\n"}
-{"fn":"printKeyValue","args":[0,true,{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  0: true\n"}
-{"fn":"printKeyValue","args":[["a",1],[],false],"ok":{"$undefined":true},"post":true,"stdout":"  a,1: \n"}
-{"fn":"printKeyValue","args":[{"a":{"b":"c"}},[],true],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: \n"}
-{"fn":"printKeyValue","args":[{"a":"b"},{},false],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: [object Object]\n"}
-{"fn":"printKeyValue","args":[[],true,false],"ok":{"$undefined":true},"post":true,"stdout":"  : true\n"}
-{"fn":"printKeyValue","args":[{"a":{"b":"c"}},"x"],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: x\n"}
-{"fn":"printKeyValue","args":[0,true,false],"ok":{"$undefined":true},"post":true,"stdout":"  0: true\n"}
-{"fn":"printKeyValue","args":[{"a":{"b":"c"}},true,{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: true\n"}
-{"fn":"printKeyValue","args":[0,0,{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  0: 0\n"}
-{"fn":"printKeyValue","args":[null,{},true],"ok":{"$undefined":true},"post":true,"stdout":"  null: [object Object]\n"}
-{"fn":"printKeyValue","args":[{"a":{"b":"c"}},{},{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: [object Object]\n"}
-{"fn":"printKeyValue","args":[{"a":{"b":"c"}},0,true],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: 0\n"}
-{"fn":"printKeyValue","args":[[],{"a":{"b":"c"}},false],"ok":{"$undefined":true},"post":true,"stdout":"  : [object Object]\n"}
-{"fn":"printKeyValue","args":[null,["a",1],true],"ok":{"$undefined":true},"post":true,"stdout":"  null: a,1\n"}
-{"fn":"printKeyValue","args":["x",{"a":"b"},false],"ok":{"$undefined":true},"post":true,"stdout":"  x: [object Object]\n"}
-{"fn":"printKeyValue","args":[[],{"a":{"b":"c"}},true],"ok":{"$undefined":true},"post":true,"stdout":"  : [object Object]\n"}
-{"fn":"printKeyValue","args":[{"a":{"b":"c"}},["a",1],false],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: a,1\n"}
-{"fn":"printKeyValue","args":[true,"x",{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  true: x\n"}
-{"fn":"printKeyValue","args":[["a",1],["a",1]],"ok":{"$undefined":true},"post":true,"stdout":"  a,1: a,1\n"}
-{"fn":"printKeyValue","args":[{"a":"b"},[],{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: \n"}
-{"fn":"printKeyValue","args":[[],{}],"ok":{"$undefined":true},"post":true,"stdout":"  : [object Object]\n"}
-{"fn":"printKeyValue","args":[null,null,false],"ok":{"$undefined":true},"post":true,"stdout":"  null: null\n"}
-{"fn":"printKeyValue","args":["x",true,{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  x: true\n"}
-{"fn":"printKeyValue","args":["x",0,true],"ok":{"$undefined":true},"post":true,"stdout":"  x: 0\n"}
-{"fn":"printKeyValue","args":[{"a":{"b":"c"}},{},true],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: [object Object]\n"}
-{"fn":"printKeyValue","args":[{"a":"b"},null,{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: null\n"}
-{"fn":"printKeyValue","args":[{"a":{"b":"c"}},0],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: 0\n"}
-{"fn":"printKeyValue","args":[0,["a",1],false],"ok":{"$undefined":true},"post":true,"stdout":"  0: a,1\n"}
-{"fn":"printKeyValue","args":[true,{"a":{"b":"c"}},{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  true: [object Object]\n"}
-{"fn":"printKeyValue","args":[["a",1],true,true],"ok":{"$undefined":true},"post":true,"stdout":"  a,1: true\n"}
-{"fn":"printKeyValue","args":[{"a":"b"},{"a":"b"},false],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: [object Object]\n"}
-{"fn":"printKeyValue","args":[null,{"a":"b"},true],"ok":{"$undefined":true},"post":true,"stdout":"  null: [object Object]\n"}
-{"fn":"printKeyValue","args":[true,"x",false],"ok":{"$undefined":true},"post":true,"stdout":"  true: x\n"}
-{"fn":"printKeyValue","args":[{"a":{"b":"c"}},{"a":"b"},false],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: [object Object]\n"}
-{"fn":"printKeyValue","args":[{},"x",false],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: x\n"}
-{"fn":"printKeyValue","args":[null,0,false],"ok":{"$undefined":true},"post":true,"stdout":"  null: 0\n"}
-{"fn":"printKeyValue","args":[{"a":"b"},{},{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: [object Object]\n"}
-{"fn":"printKeyValue","args":["x",{},false],"ok":{"$undefined":true},"post":true,"stdout":"  x: [object Object]\n"}
-{"fn":"printKeyValue","args":["x",{"a":{"b":"c"}},false],"ok":{"$undefined":true},"post":true,"stdout":"  x: [object Object]\n"}
-{"fn":"printKeyValue","args":[{"a":{"b":"c"}},[],{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: \n"}
-{"fn":"printKeyValue","args":[null,{"a":"b"},false],"ok":{"$undefined":true},"post":true,"stdout":"  null: [object Object]\n"}
-{"fn":"printKeyValue","args":[["a",1],"x",false],"ok":{"$undefined":true},"post":true,"stdout":"  a,1: x\n"}
-{"fn":"printKeyValue","args":[null,[],false],"ok":{"$undefined":true},"post":true,"stdout":"  null: \n"}
-{"fn":"printKeyValue","args":[["a",1],["a",1],{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  a,1: a,1\n"}
-{"fn":"printKeyValue","args":["x",{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true,"stdout":"  x: [object Object]\n"}
-{"fn":"printKeyValue","args":[["a",1],{},{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  a,1: [object Object]\n"}
-{"fn":"printKeyValue","args":["x",0],"ok":{"$undefined":true},"post":true,"stdout":"  x: 0\n"}
-{"fn":"printKeyValue","args":[["a",1],["a",1],true],"ok":{"$undefined":true},"post":true,"stdout":"  a,1: a,1\n"}
-{"fn":"printKeyValue","args":["x",{"a":"b"},true],"ok":{"$undefined":true},"post":true,"stdout":"  x: [object Object]\n"}
-{"fn":"printKeyValue","args":[[],["a",1],true],"ok":{"$undefined":true},"post":true,"stdout":"  : a,1\n"}
-{"fn":"printKeyValue","args":[{"a":"b"},[],true],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: \n"}
-{"fn":"printKeyValue","args":[{},{"a":"b"},false],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: [object Object]\n"}
-{"fn":"printKeyValue","args":[true,true],"ok":{"$undefined":true},"post":true,"stdout":"  true: true\n"}
-{"fn":"printKeyValue","args":[{"a":"b"},[]],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: \n"}
-{"fn":"printKeyValue","args":[{},{}],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: [object Object]\n"}
-{"fn":"printKeyValue","args":[{"a":"b"},null,false],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: null\n"}
-{"fn":"printKeyValue","args":[true,[],false],"ok":{"$undefined":true},"post":true,"stdout":"  true: \n"}
-{"fn":"printKeyValue","args":[[],["a",1]],"ok":{"$undefined":true},"post":true,"stdout":"  : a,1\n"}
-{"fn":"printKeyValue","args":[[],{},false],"ok":{"$undefined":true},"post":true,"stdout":"  : [object Object]\n"}
-{"fn":"printKeyValue","args":[{"a":{"b":"c"}},{},false],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: [object Object]\n"}
-{"fn":"printKeyValue","args":[{},["a",1],true],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: a,1\n"}
-{"fn":"printKeyValue","args":[{},{},{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: [object Object]\n"}
-{"fn":"printKeyValue","args":[0,{"a":"b"},true],"ok":{"$undefined":true},"post":true,"stdout":"  0: [object Object]\n"}
-{"fn":"printKeyValue","args":["x",{"a":{"b":"c"}},{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  x: [object Object]\n"}
-{"fn":"printKeyValue","args":[[],"x",{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  : x\n"}
-{"fn":"printKeyValue","args":[[],"x",true],"ok":{"$undefined":true},"post":true,"stdout":"  : x\n"}
-{"fn":"printKeyValue","args":[{},[],false],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: \n"}
-{"fn":"printKeyValue","args":[{"a":{"b":"c"}},[]],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: \n"}
-{"fn":"printKeyValue","args":[{"a":"b"},"x",{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: x\n"}
-{"fn":"printKeyValue","args":[null,0,{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  null: 0\n"}
-{"fn":"printKeyValue","args":[["a",1],0],"ok":{"$undefined":true},"post":true,"stdout":"  a,1: 0\n"}
-{"fn":"printKeyValue","args":[[],null,false],"ok":{"$undefined":true},"post":true,"stdout":"  : null\n"}
-{"fn":"printKeyValue","args":[true,[],{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  true: \n"}
-{"fn":"printKeyValue","args":[[],true],"ok":{"$undefined":true},"post":true,"stdout":"  : true\n"}
-{"fn":"printKeyValue","args":[0,{"a":{"b":"c"}},{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  0: [object Object]\n"}
-{"fn":"printKeyValue","args":[{"a":{"b":"c"}},null,true],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: null\n"}
-{"fn":"printKeyValue","args":[0,"x",false],"ok":{"$undefined":true},"post":true,"stdout":"  0: x\n"}
-{"fn":"printKeyValue","args":[{},[],true],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: \n"}
-{"fn":"printKeyValue","args":[0,0],"ok":{"$undefined":true},"post":true,"stdout":"  0: 0\n"}
-{"fn":"printKeyValue","args":["x","x",true],"ok":{"$undefined":true},"post":true,"stdout":"  x: x\n"}
-{"fn":"printKeyValue","args":[["a",1],"x",{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  a,1: x\n"}
-{"fn":"printKeyValue","args":[{},{},false],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: [object Object]\n"}
-{"fn":"printKeyValue","args":[{},["a",1],false],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: a,1\n"}
-{"fn":"printKeyValue","args":[[],{"a":"b"},{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  : [object Object]\n"}
-{"fn":"printKeyValue","args":[[],{"a":"b"}],"ok":{"$undefined":true},"post":true,"stdout":"  : [object Object]\n"}
-{"fn":"printKeyValue","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{},false],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: [object Object]\n"}
-{"fn":"printKeyValue","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{},false],"ok":{"$undefined":true},"post":true,"stdout":"  [object Object]: [object Object]\n"}
-{"fn":"printKeyValue","args":[[3,1,2],{},false],"ok":{"$undefined":true},"post":true,"stdout":"  3,1,2: [object Object]\n"}
-{"fn":"printKeyValue","args":[true,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},false],"ok":{"$undefined":true},"post":true,"stdout":"  true: [object Object]\n"}
-{"fn":"printKeyValue","args":[true,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},false],"ok":{"$undefined":true},"post":true,"stdout":"  true: [object Object]\n"}
-{"fn":"printKeyValue","args":[true,[3,1,2],false],"ok":{"$undefined":true},"post":true,"stdout":"  true: 3,1,2\n"}
-{"fn":"printKeyValue","args":[true,{},{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  true: [object Object]\n"}
-{"fn":"printList","args":[null,true],"error":"Cannot read properties of null (reading 'forEach')","error_type":"TypeError","post":true}
-{"fn":"printList","args":[true],"error":"items.forEach is not a function","error_type":"TypeError","post":true}
-{"fn":"printList","args":[{"a":{"b":"c"}},true],"error":"items.forEach is not a function","error_type":"TypeError","post":true}
-{"fn":"printList","args":[{"a":{"b":"c"}},false],"error":"items.forEach is not a function","error_type":"TypeError","post":true}
-{"fn":"printList","args":["x",true],"error":"items.forEach is not a function","error_type":"TypeError","post":true}
-{"fn":"printList","args":[null,false],"error":"Cannot read properties of null (reading 'forEach')","error_type":"TypeError","post":true}
-{"fn":"printList","args":["x",false],"error":"items.forEach is not a function","error_type":"TypeError","post":true}
-{"fn":"printList","args":[{},false],"error":"items.forEach is not a function","error_type":"TypeError","post":true}
-{"fn":"printList","args":[true,true],"error":"items.forEach is not a function","error_type":"TypeError","post":true}
-{"fn":"printList","args":[[],true],"ok":{"$undefined":true},"post":true}
-{"fn":"printList","args":[{"a":"b"}],"error":"items.forEach is not a function","error_type":"TypeError","post":true}
-{"fn":"printList","args":[[]],"ok":{"$undefined":true},"post":true}
-{"fn":"printList","args":[["a",1],false],"ok":{"$undefined":true},"post":true,"stdout":"  ✗ a\n  ✗ 1\n"}
-{"fn":"printList","args":[0,{"$undefined":true}],"error":"items.forEach is not a function","error_type":"TypeError","post":true}
-{"fn":"printList","args":[{"a":{"b":"c"}},{"$undefined":true}],"error":"items.forEach is not a function","error_type":"TypeError","post":true}
-{"fn":"printList","args":[true,{"$undefined":true}],"error":"items.forEach is not a function","error_type":"TypeError","post":true}
-{"fn":"printList","args":[[],false],"ok":{"$undefined":true},"post":true}
-{"fn":"printList","args":[["a",1],true],"ok":{"$undefined":true},"post":true,"stdout":"  ✓ a\n  ✓ 1\n"}
-{"fn":"printList","args":[{},true],"error":"items.forEach is not a function","error_type":"TypeError","post":true}
-{"fn":"printList","args":[["a",1]],"ok":{"$undefined":true},"post":true,"stdout":"  ✗ a\n  ✗ 1\n"}
-{"fn":"printList","args":[{},{"$undefined":true}],"error":"items.forEach is not a function","error_type":"TypeError","post":true}
-{"fn":"printList","args":[[],{"$undefined":true}],"ok":{"$undefined":true},"post":true}
-{"fn":"printList","args":[{"a":"b"},true],"error":"items.forEach is not a function","error_type":"TypeError","post":true}
-{"fn":"printList","args":[{"a":"b"},false],"error":"items.forEach is not a function","error_type":"TypeError","post":true}
-{"fn":"printList","args":[["a",1],{"$undefined":true}],"ok":{"$undefined":true},"post":true,"stdout":"  ✗ a\n  ✗ 1\n"}
-{"fn":"printList","args":[0],"error":"items.forEach is not a function","error_type":"TypeError","post":true}
-{"fn":"printList","args":[true,false],"error":"items.forEach is not a function","error_type":"TypeError","post":true}
-{"fn":"printList","args":[{"a":{"b":"c"}}],"error":"items.forEach is not a function","error_type":"TypeError","post":true}
-{"fn":"printList","args":[0,false],"error":"items.forEach is not a function","error_type":"TypeError","post":true}
-{"fn":"printList","args":["x"],"error":"items.forEach is not a function","error_type":"TypeError","post":true}
-{"fn":"printList","args":[0,true],"error":"items.forEach is not a function","error_type":"TypeError","post":true}
-{"fn":"printList","args":[{"a":"b"},{"$undefined":true}],"error":"items.forEach is not a function","error_type":"TypeError","post":true}
-{"fn":"printList","args":[null],"error":"Cannot read properties of null (reading 'forEach')","error_type":"TypeError","post":true}
-{"fn":"printList","args":[null,{"$undefined":true}],"error":"Cannot read properties of null (reading 'forEach')","error_type":"TypeError","post":true}
-{"fn":"printList","args":["x",{"$undefined":true}],"error":"items.forEach is not a function","error_type":"TypeError","post":true}
-{"fn":"printList","args":[{}],"error":"items.forEach is not a function","error_type":"TypeError","post":true}
-{"fn":"printList","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},true],"error":"items.forEach is not a function","error_type":"TypeError","post":true}
-{"fn":"printList","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},true],"error":"items.forEach is not a function","error_type":"TypeError","post":true}
-{"fn":"printList","args":[[3,1,2],true],"ok":{"$undefined":true},"post":true,"stdout":"  ✓ 3\n  ✓ 1\n  ✓ 2\n"}
+{"fn":"generateCodeChallenge","args":["x"],"ok":"LXEWQrcmsEQBYnyp-6wy9chTD7GQPMTbAiWHF5IaSIE"}
+{"fn":"generateCodeChallenge","args":[null],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received null"}
+{"fn":"generateCodeChallenge","args":[{"a":{"b":"c"}}],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received an instance of Object"}
+{"fn":"generateCodeChallenge","args":[{}],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received an instance of Object"}
+{"fn":"generateCodeChallenge","args":[true],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received type boolean (true)"}
+{"fn":"generateCodeChallenge","args":[[]],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received an instance of Array"}
+{"fn":"generateCodeChallenge","args":[["a",1]],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received an instance of Array"}
+{"fn":"generateCodeChallenge","args":[{"a":"b"}],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received an instance of Object"}
+{"fn":"generateCodeChallenge","args":[0],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received type number (0)"}
+{"fn":"generateCodeChallenge","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received an instance of Object"}
+{"fn":"generateCodeChallenge","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received an instance of Object"}
+{"fn":"generateCodeChallenge","args":[[3,1,2]],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received an instance of Array"}
+{"fn":"success","args":[{"a":"b"}],"ok":{"$undefined":true}}
+{"fn":"success","args":[null],"ok":{"$undefined":true}}
+{"fn":"success","args":[["a",1]],"ok":{"$undefined":true}}
+{"fn":"success","args":[true],"ok":{"$undefined":true}}
+{"fn":"success","args":["x"],"ok":{"$undefined":true}}
+{"fn":"success","args":[0],"ok":{"$undefined":true}}
+{"fn":"success","args":[{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"success","args":[[]],"ok":{"$undefined":true}}
+{"fn":"success","args":[{}],"ok":{"$undefined":true}}
+{"fn":"success","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$undefined":true}}
+{"fn":"success","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$undefined":true}}
+{"fn":"success","args":[[3,1,2]],"ok":{"$undefined":true}}
+{"fn":"error","args":[["a",1]],"ok":{"$undefined":true}}
+{"fn":"error","args":[0],"ok":{"$undefined":true}}
+{"fn":"error","args":[{"a":"b"}],"ok":{"$undefined":true}}
+{"fn":"error","args":[null],"ok":{"$undefined":true}}
+{"fn":"error","args":[true],"ok":{"$undefined":true}}
+{"fn":"error","args":[[]],"ok":{"$undefined":true}}
+{"fn":"error","args":["x"],"ok":{"$undefined":true}}
+{"fn":"error","args":[{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"error","args":[{}],"ok":{"$undefined":true}}
+{"fn":"error","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$undefined":true}}
+{"fn":"error","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$undefined":true}}
+{"fn":"error","args":[[3,1,2]],"ok":{"$undefined":true}}
+{"fn":"info","args":[true],"ok":{"$undefined":true}}
+{"fn":"info","args":[[]],"ok":{"$undefined":true}}
+{"fn":"info","args":[{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"info","args":["x"],"ok":{"$undefined":true}}
+{"fn":"info","args":[0],"ok":{"$undefined":true}}
+{"fn":"info","args":[{}],"ok":{"$undefined":true}}
+{"fn":"info","args":[["a",1]],"ok":{"$undefined":true}}
+{"fn":"info","args":[null],"ok":{"$undefined":true}}
+{"fn":"info","args":[{"a":"b"}],"ok":{"$undefined":true}}
+{"fn":"info","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$undefined":true}}
+{"fn":"info","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$undefined":true}}
+{"fn":"info","args":[[3,1,2]],"ok":{"$undefined":true}}
+{"fn":"warn","args":[["a",1]],"ok":{"$undefined":true}}
+{"fn":"warn","args":[[]],"ok":{"$undefined":true}}
+{"fn":"warn","args":[0],"ok":{"$undefined":true}}
+{"fn":"warn","args":["x"],"ok":{"$undefined":true}}
+{"fn":"warn","args":[{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"warn","args":[true],"ok":{"$undefined":true}}
+{"fn":"warn","args":[{"a":"b"}],"ok":{"$undefined":true}}
+{"fn":"warn","args":[null],"ok":{"$undefined":true}}
+{"fn":"warn","args":[{}],"ok":{"$undefined":true}}
+{"fn":"warn","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$undefined":true}}
+{"fn":"warn","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$undefined":true}}
+{"fn":"warn","args":[[3,1,2]],"ok":{"$undefined":true}}
+{"fn":"gray","args":[0],"ok":{"$undefined":true}}
+{"fn":"gray","args":[[]],"ok":{"$undefined":true}}
+{"fn":"gray","args":[{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"gray","args":[null],"ok":{"$undefined":true}}
+{"fn":"gray","args":[["a",1]],"ok":{"$undefined":true}}
+{"fn":"gray","args":[true],"ok":{"$undefined":true}}
+{"fn":"gray","args":[{}],"ok":{"$undefined":true}}
+{"fn":"gray","args":[{"a":"b"}],"ok":{"$undefined":true}}
+{"fn":"gray","args":["x"],"ok":{"$undefined":true}}
+{"fn":"gray","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$undefined":true}}
+{"fn":"gray","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$undefined":true}}
+{"fn":"gray","args":[[3,1,2]],"ok":{"$undefined":true}}
+{"fn":"printSection","args":[true],"ok":{"$undefined":true}}
+{"fn":"printSection","args":[{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"printSection","args":[["a",1]],"ok":{"$undefined":true}}
+{"fn":"printSection","args":[null],"ok":{"$undefined":true}}
+{"fn":"printSection","args":["x"],"ok":{"$undefined":true}}
+{"fn":"printSection","args":[0],"ok":{"$undefined":true}}
+{"fn":"printSection","args":[[]],"ok":{"$undefined":true}}
+{"fn":"printSection","args":[{}],"ok":{"$undefined":true}}
+{"fn":"printSection","args":[{"a":"b"}],"ok":{"$undefined":true}}
+{"fn":"printSection","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$undefined":true}}
+{"fn":"printSection","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$undefined":true}}
+{"fn":"printSection","args":[[3,1,2]],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[true,{},false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":["x",{"a":"b"},{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":["x",null,{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":"b"},0,true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[0,{"a":{"b":"c"}},false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[[],{},true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":["x",{"a":{"b":"c"}},true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[[],[],true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[[],{"a":"b"},true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":"b"},null,true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[null,{"a":{"b":"c"}},false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[true,{"a":{"b":"c"}},true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[null,{},{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":["x",["a",1],{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[[],{"a":"b"},false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[0,{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":"b"},{"a":{"b":"c"}},false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[null,"x",false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[0,"x",{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{},0,false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[["a",1],["a",1],false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":{"b":"c"}},"x",true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[null,{},false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[[],{"a":{"b":"c"}},{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[null,{"a":"b"},{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":{"b":"c"}},null,false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[null,["a",1]],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[["a",1],[],{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":["x",{},true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[0,"x"],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{},"x"],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{},{"a":{"b":"c"}},false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":"b"},true,false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{},"x",true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[[],0,false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[true,0,false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[[],{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[["a",1],[]],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[[],null,true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":{"b":"c"}},[],false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{},0,{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[null,{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[true,0],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[["a",1],0,true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":"b"},0],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[null,null,true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[0,true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{},true,true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[0,0,true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[0,{},true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":"b"},"x",true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[0,[],true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[[],null,{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[["a",1],{},true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":"b"},["a",1],true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":["x",[],true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{},{"a":{"b":"c"}},{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[0,null,true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[["a",1],{},false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[true,{"a":{"b":"c"}},false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{},{"a":"b"},true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[["a",1],null,false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":["x",0,false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{},{},true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{},{"a":{"b":"c"}},true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[[],[]],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":{"b":"c"}},["a",1],true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":["x",null,false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[["a",1],{"a":"b"},true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{},true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":"b"},{"a":{"b":"c"}},true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":["x",["a",1],false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[[],["a",1],false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[true,{"a":"b"},true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[true,0,true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[null,true,false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":["x",true,false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":"b"},"x",false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{},["a",1],{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[true,0,{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[[],true,{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":"b"},["a",1],false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":["x",null],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[true,{},true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[[],true,true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[["a",1],{"a":{"b":"c"}},false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":"b"},{},true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[0,[],false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[null,"x",true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":["x","x",false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{},true,false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":"b"},[],false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[["a",1],{"a":"b"},false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":"b"},null],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[0,"x",true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[true,"x",true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[null,true,true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[["a",1],{"a":{"b":"c"}},true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":"b"},true,true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[0,{"a":{"b":"c"}},true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[true,null,true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{},0,true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{},null,true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":{"b":"c"}},{"a":"b"},true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[0,{"a":"b"},{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":{"b":"c"}},true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[true,null],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[0,true,true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[["a",1],"x"],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":{"b":"c"}},"x",false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[null,{}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{},["a",1]],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[["a",1],"x",true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[0,true,{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[["a",1],[],false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":{"b":"c"}},[],true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":"b"},{},false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[[],true,false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":{"b":"c"}},"x"],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[0,true,false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":{"b":"c"}},true,{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[0,0,{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[null,{},true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":{"b":"c"}},{},{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":{"b":"c"}},0,true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[[],{"a":{"b":"c"}},false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[null,["a",1],true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":["x",{"a":"b"},false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[[],{"a":{"b":"c"}},true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":{"b":"c"}},["a",1],false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[true,"x",{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[["a",1],["a",1]],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":"b"},[],{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[[],{}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[null,null,false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":["x",true,{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":["x",0,true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":{"b":"c"}},{},true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":"b"},null,{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":{"b":"c"}},0],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[0,["a",1],false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[true,{"a":{"b":"c"}},{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[["a",1],true,true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":"b"},{"a":"b"},false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[null,{"a":"b"},true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[true,"x",false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":{"b":"c"}},{"a":"b"},false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{},"x",false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[null,0,false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":"b"},{},{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":["x",{},false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":["x",{"a":{"b":"c"}},false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":{"b":"c"}},[],{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[null,{"a":"b"},false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[["a",1],"x",false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[null,[],false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[["a",1],["a",1],{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":["x",{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[["a",1],{},{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":["x",0],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[["a",1],["a",1],true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":["x",{"a":"b"},true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[[],["a",1],true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":"b"},[],true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{},{"a":"b"},false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[true,true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":"b"},[]],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{},{}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":"b"},null,false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[true,[],false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[[],["a",1]],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[[],{},false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":{"b":"c"}},{},false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{},["a",1],true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{},{},{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[0,{"a":"b"},true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":["x",{"a":{"b":"c"}},{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[[],"x",{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[[],"x",true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{},[],false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":{"b":"c"}},[]],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":"b"},"x",{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[null,0,{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[["a",1],0],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[[],null,false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[true,[],{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[[],true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[0,{"a":{"b":"c"}},{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"a":{"b":"c"}},null,true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[0,"x",false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{},[],true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[0,0],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":["x","x",true],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[["a",1],"x",{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{},{},false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{},["a",1],false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[[],{"a":"b"},{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[[],{"a":"b"}],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{},false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{},false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[[3,1,2],{},false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[true,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[true,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[true,[3,1,2],false],"ok":{"$undefined":true}}
+{"fn":"printKeyValue","args":[true,{},{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printList","args":[null,true],"error":"Cannot read properties of null (reading 'forEach')"}
+{"fn":"printList","args":[true],"error":"items.forEach is not a function"}
+{"fn":"printList","args":[{"a":{"b":"c"}},true],"error":"items.forEach is not a function"}
+{"fn":"printList","args":[{"a":{"b":"c"}},false],"error":"items.forEach is not a function"}
+{"fn":"printList","args":["x",true],"error":"items.forEach is not a function"}
+{"fn":"printList","args":[null,false],"error":"Cannot read properties of null (reading 'forEach')"}
+{"fn":"printList","args":["x",false],"error":"items.forEach is not a function"}
+{"fn":"printList","args":[{},false],"error":"items.forEach is not a function"}
+{"fn":"printList","args":[true,true],"error":"items.forEach is not a function"}
+{"fn":"printList","args":[[],true],"ok":{"$undefined":true}}
+{"fn":"printList","args":[{"a":"b"}],"error":"items.forEach is not a function"}
+{"fn":"printList","args":[[]],"ok":{"$undefined":true}}
+{"fn":"printList","args":[["a",1],false],"ok":{"$undefined":true}}
+{"fn":"printList","args":[0,{"$undefined":true}],"error":"items.forEach is not a function"}
+{"fn":"printList","args":[{"a":{"b":"c"}},{"$undefined":true}],"error":"items.forEach is not a function"}
+{"fn":"printList","args":[true,{"$undefined":true}],"error":"items.forEach is not a function"}
+{"fn":"printList","args":[[],false],"ok":{"$undefined":true}}
+{"fn":"printList","args":[["a",1],true],"ok":{"$undefined":true}}
+{"fn":"printList","args":[{},true],"error":"items.forEach is not a function"}
+{"fn":"printList","args":[["a",1]],"ok":{"$undefined":true}}
+{"fn":"printList","args":[{},{"$undefined":true}],"error":"items.forEach is not a function"}
+{"fn":"printList","args":[[],{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printList","args":[{"a":"b"},true],"error":"items.forEach is not a function"}
+{"fn":"printList","args":[{"a":"b"},false],"error":"items.forEach is not a function"}
+{"fn":"printList","args":[["a",1],{"$undefined":true}],"ok":{"$undefined":true}}
+{"fn":"printList","args":[0],"error":"items.forEach is not a function"}
+{"fn":"printList","args":[true,false],"error":"items.forEach is not a function"}
+{"fn":"printList","args":[{"a":{"b":"c"}}],"error":"items.forEach is not a function"}
+{"fn":"printList","args":[0,false],"error":"items.forEach is not a function"}
+{"fn":"printList","args":["x"],"error":"items.forEach is not a function"}
+{"fn":"printList","args":[0,true],"error":"items.forEach is not a function"}
+{"fn":"printList","args":[{"a":"b"},{"$undefined":true}],"error":"items.forEach is not a function"}
+{"fn":"printList","args":[null],"error":"Cannot read properties of null (reading 'forEach')"}
+{"fn":"printList","args":[null,{"$undefined":true}],"error":"Cannot read properties of null (reading 'forEach')"}
+{"fn":"printList","args":["x",{"$undefined":true}],"error":"items.forEach is not a function"}
+{"fn":"printList","args":[{}],"error":"items.forEach is not a function"}
+{"fn":"printList","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},true],"error":"items.forEach is not a function"}
+{"fn":"printList","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},true],"error":"items.forEach is not a function"}
+{"fn":"printList","args":[[3,1,2],true],"ok":{"$undefined":true}}

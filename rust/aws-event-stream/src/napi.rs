@@ -55,6 +55,18 @@ pub fn encode_event_frame(headers: String, payload: String) -> napi::Result<Stri
     })
 }
 
+/// `parseEventFrame`. JSON path only — `data` is a `Uint8Array`, which the
+/// binary wire cannot express, so there is no `parseEventFrameWire`.
+#[napi(js_name = "parseEventFrame")]
+pub fn parse_event_frame(data: String, limits: String) -> napi::Result<String> {
+    run(move || {
+        let data = crate::js::from_json(&data)?;
+        let limits = crate::js::from_json(&limits)?;
+        let out = port::parse_event_frame(data, limits)?;
+        crate::js::to_json(&out)
+    })
+}
+
 // ---- the binary wire ------------------------------------------------------------------------
 
 type WireBuffers = (

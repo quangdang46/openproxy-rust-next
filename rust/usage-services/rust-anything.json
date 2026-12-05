@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
   "unit": "open-sse/services/usage/",
   "language": "ts",
   "kind": "napi",
@@ -25,66 +25,6 @@
       "uses_instanceof": false
     },
     {
-      "name": "fetchAntigravityWeeklyQuota",
-      "file": "open-sse/services/usage/antigravity-weekly.js",
-      "line": 123,
-      "params": [
-        {
-          "name": "accessToken",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "projectId",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "unknown",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "getClaudeUsage",
-      "file": "open-sse/services/usage/claude.js",
-      "line": 31,
-      "params": [
-        {
-          "name": "accessToken",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "unknown",
-          "optional": true,
-          "rest": false
-        },
-        {
-          "name": "options",
-          "ts_type": "unknown",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
       "name": "parseClaudeResetGrants",
       "file": "open-sse/services/usage/claude.js",
       "line": 158,
@@ -103,330 +43,6 @@
       "uses_instanceof": false
     },
     {
-      "name": "consumeClaudeResetGrant",
-      "file": "open-sse/services/usage/claude.js",
-      "line": 185,
-      "params": [
-        {
-          "name": "accessToken",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "grantId",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "unknown",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "getClinepassUsage",
-      "file": "open-sse/services/usage/clinepass.js",
-      "line": 54,
-      "params": [
-        {
-          "name": "accessToken",
-          "ts_type": "string|null|undefined",
-          "optional": true,
-          "rest": false
-        },
-        {
-          "name": "apiKey",
-          "ts_type": "string|null|undefined",
-          "optional": true,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "object|null",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "getCodeBuddyCnUsage",
-      "file": "open-sse/services/usage/codebuddy-cn.js",
-      "line": 140,
-      "params": [
-        {
-          "name": "accessToken",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "apiKey",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "providerSpecificData",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "unknown",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "getCodeBuddyIntlUsage",
-      "file": "open-sse/services/usage/codebuddy-cn.js",
-      "line": 144,
-      "params": [
-        {
-          "name": "accessToken",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "apiKey",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "providerSpecificData",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "unknown",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "getCodexUsage",
-      "file": "open-sse/services/usage/codex.js",
-      "line": 107,
-      "params": [
-        {
-          "name": "accessToken",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "unknown",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "getCodexRateLimitResetCredits",
-      "file": "open-sse/services/usage/codex.js",
-      "line": 145,
-      "params": [
-        {
-          "name": "accessToken",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "unknown",
-          "optional": true,
-          "rest": false
-        },
-        {
-          "name": "providerSpecificData",
-          "ts_type": "unknown",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "consumeCodexRateLimitResetCredit",
-      "file": "open-sse/services/usage/codex.js",
-      "line": 188,
-      "params": [
-        {
-          "name": "accessToken",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "redeemRequestId",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "unknown",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "getCommandCodeUsage",
-      "file": "open-sse/services/usage/commandcode.js",
-      "line": 81,
-      "params": [
-        {
-          "name": "apiKey",
-          "ts_type": "string|null|undefined",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "object|null",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "getCursorUsage",
-      "file": "open-sse/services/usage/cursor.js",
-      "line": 174,
-      "params": [
-        {
-          "name": "accessToken",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "providerSpecificData",
-          "ts_type": "unknown",
-          "optional": true,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "unknown",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "getDeepseekUsage",
-      "file": "open-sse/services/usage/deepseek.js",
-      "line": 43,
-      "params": [
-        {
-          "name": "apiKey",
-          "ts_type": "string|null|undefined",
-          "optional": true,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "object|null",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "getGitHubUsage",
-      "file": "open-sse/services/usage/github.js",
-      "line": 19,
-      "params": [
-        {
-          "name": "accessToken",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "providerSpecificData",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "unknown",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
       "name": "parseGlmQuotaResponse",
       "file": "open-sse/services/usage/glm.js",
       "line": 19,
@@ -440,66 +56,6 @@
       ],
       "returns": "unknown",
       "is_async": false,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "getGlmUsage",
-      "file": "open-sse/services/usage/glm.js",
-      "line": 64,
-      "params": [
-        {
-          "name": "apiKey",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "provider",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "unknown",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "getGeminiUsage",
-      "file": "open-sse/services/usage/google.js",
-      "line": 22,
-      "params": [
-        {
-          "name": "accessToken",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "providerSpecificData",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "unknown",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false
@@ -524,60 +80,6 @@
       ],
       "returns": "unknown",
       "is_async": false,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "fetchGrokCliCreditsConfig",
-      "file": "open-sse/services/usage/grok-cli.js",
-      "line": 305,
-      "params": [
-        {
-          "name": "accessToken",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "unknown",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "{ percentUsed: number, resetAt: string|null } | null",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "getGrokCliUsage",
-      "file": "open-sse/services/usage/grok-cli.js",
-      "line": 349,
-      "params": [
-        {
-          "name": "accessToken",
-          "ts_type": "string",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "providerSpecificData",
-          "ts_type": "object|null",
-          "optional": true,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "object|null",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false
@@ -625,30 +127,6 @@
       "uses_instanceof": false
     },
     {
-      "name": "getGroqUsage",
-      "file": "open-sse/services/usage/groq.js",
-      "line": 68,
-      "params": [
-        {
-          "name": "apiKey",
-          "ts_type": "string|null|undefined",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "object|null",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
       "name": "formatKimiUsageError",
       "file": "open-sse/services/usage/kimi.js",
       "line": 33,
@@ -668,252 +146,6 @@
       ],
       "returns": "unknown",
       "is_async": false,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "getKimiUsage",
-      "file": "open-sse/services/usage/kimi.js",
-      "line": 103,
-      "params": [
-        {
-          "name": "accessToken",
-          "ts_type": "string|null|undefined",
-          "optional": true,
-          "rest": false
-        },
-        {
-          "name": "apiKey",
-          "ts_type": "string|null|undefined",
-          "optional": true,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "object|null",
-          "optional": true,
-          "rest": false
-        },
-        {
-          "name": "providerSpecificData",
-          "ts_type": "object|null",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "getKiroUsage",
-      "file": "open-sse/services/usage/kiro.js",
-      "line": 51,
-      "params": [
-        {
-          "name": "accessToken",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "providerSpecificData",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "unknown",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "getMiniMaxUsage",
-      "file": "open-sse/services/usage/minimax.js",
-      "line": 133,
-      "params": [
-        {
-          "name": "apiKey",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "provider",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "unknown",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "getIflowUsage",
-      "file": "open-sse/services/usage/misc.js",
-      "line": 18,
-      "params": [
-        {
-          "name": "accessToken",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "getOllamaUsage",
-      "file": "open-sse/services/usage/misc.js",
-      "line": 70,
-      "params": [
-        {
-          "name": "apiKey",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "providerSpecificData",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "unknown",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "getVercelAiGatewayUsage",
-      "file": "open-sse/services/usage/misc.js",
-      "line": 236,
-      "params": [
-        {
-          "name": "apiKey",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "unknown",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "getQoderUsage",
-      "file": "open-sse/services/usage/misc.js",
-      "line": 305,
-      "params": [
-        {
-          "name": "accessToken",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "unknown",
-          "optional": true,
-          "rest": false
-        },
-        {
-          "name": "providerId",
-          "ts_type": "string",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "getOpenCodeGoUsage",
-      "file": "open-sse/services/usage/opencode-go.js",
-      "line": 25,
-      "params": [
-        {
-          "name": "apiKey",
-          "ts_type": "unknown",
-          "optional": true,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "unknown",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "getOpenCodeZenUsage",
-      "file": "open-sse/services/usage/opencode-zen.js",
-      "line": 25,
-      "params": [
-        {
-          "name": "apiKey",
-          "ts_type": "unknown",
-          "optional": true,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "unknown",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false
@@ -974,96 +206,6 @@
       ],
       "returns": "unknown",
       "is_async": false,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "fetchWithTimeout",
-      "file": "open-sse/services/usage/shared.js",
-      "line": 62,
-      "params": [
-        {
-          "name": "url",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "opts",
-          "ts_type": "unknown",
-          "optional": false,
-          "rest": false
-        },
-        {
-          "name": "ms",
-          "ts_type": "number",
-          "optional": true,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "unknown",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "getSyntheticUsage",
-      "file": "open-sse/services/usage/synthetic.js",
-      "line": 17,
-      "params": [
-        {
-          "name": "apiKey",
-          "ts_type": "string|null|undefined",
-          "optional": true,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "object|null",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "getXiaomiMimoUsage",
-      "file": "open-sse/services/usage/xiaomi-mimo.js",
-      "line": 22,
-      "params": [
-        {
-          "name": "accessToken",
-          "ts_type": "string|null|undefined",
-          "optional": true,
-          "rest": false
-        },
-        {
-          "name": "providerSpecificData",
-          "ts_type": "object|null",
-          "optional": true,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "object|null",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false
@@ -1139,36 +281,6 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false
-    },
-    {
-      "name": "getZedUsage",
-      "file": "open-sse/services/usage/zed.js",
-      "line": 190,
-      "params": [
-        {
-          "name": "accessToken",
-          "ts_type": "string|null|undefined",
-          "optional": true,
-          "rest": false
-        },
-        {
-          "name": "providerSpecificData",
-          "ts_type": "object|null|undefined",
-          "optional": true,
-          "rest": false
-        },
-        {
-          "name": "proxyOptions",
-          "ts_type": "object|null|undefined",
-          "optional": true,
-          "rest": false
-        }
-      ],
-      "returns": "unknown",
-      "is_async": true,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
     }
   ],
   "classes": [],
@@ -1195,187 +307,187 @@
       "name": "fetchAntigravityWeeklyQuota",
       "file": "open-sse/services/usage/antigravity-weekly.js",
       "line": 123,
-      "reason": "async fetch + weeklyCache Map + Date.now TTL \u2014 network + module state stays JS"
+      "reason": "async fetch + weeklyCache Map + Date.now TTL \u00e2\u20ac\u201d network + module state stays JS"
     },
     {
       "name": "getClaudeUsage",
       "file": "open-sse/services/usage/claude.js",
       "line": 31,
-      "reason": "async fetch to Anthropic usage/settings endpoints \u2014 network stays JS"
+      "reason": "async fetch to Anthropic usage/settings endpoints \u00e2\u20ac\u201d network stays JS"
     },
     {
       "name": "consumeClaudeResetGrant",
       "file": "open-sse/services/usage/claude.js",
       "line": 185,
-      "reason": "async POST consume reset grant + crypto.randomUUID \u2014 network stays JS"
+      "reason": "async POST consume reset grant + crypto.randomUUID \u00e2\u20ac\u201d network stays JS"
     },
     {
       "name": "getClinepassUsage",
       "file": "open-sse/services/usage/clinepass.js",
       "line": 54,
-      "reason": "async fetch to cline.bot usage-limits \u2014 network stays JS"
+      "reason": "async fetch to cline.bot usage-limits \u00e2\u20ac\u201d network stays JS"
     },
     {
       "name": "getCodeBuddyCnUsage",
       "file": "open-sse/services/usage/codebuddy-cn.js",
       "line": 140,
-      "reason": "async fetch to Tencent copilot billing \u2014 network stays JS"
+      "reason": "async fetch to Tencent copilot billing \u00e2\u20ac\u201d network stays JS"
     },
     {
       "name": "getCodeBuddyIntlUsage",
       "file": "open-sse/services/usage/codebuddy-cn.js",
       "line": 144,
-      "reason": "async fetch to codebuddy.ai billing \u2014 network stays JS"
+      "reason": "async fetch to codebuddy.ai billing \u00e2\u20ac\u201d network stays JS"
     },
     {
       "name": "getCodexUsage",
       "file": "open-sse/services/usage/codex.js",
       "line": 107,
-      "reason": "async fetch to chatgpt.com wham/usage \u2014 network stays JS"
+      "reason": "async fetch to chatgpt.com wham/usage \u00e2\u20ac\u201d network stays JS"
     },
     {
       "name": "getCodexRateLimitResetCredits",
       "file": "open-sse/services/usage/codex.js",
       "line": 145,
-      "reason": "async fetch wham reset-credits \u2014 network stays JS"
+      "reason": "async fetch wham reset-credits \u00e2\u20ac\u201d network stays JS"
     },
     {
       "name": "consumeCodexRateLimitResetCredit",
       "file": "open-sse/services/usage/codex.js",
       "line": 188,
-      "reason": "async POST consume reset credit \u2014 network stays JS"
+      "reason": "async POST consume reset credit \u00e2\u20ac\u201d network stays JS"
     },
     {
       "name": "getCommandCodeUsage",
       "file": "open-sse/services/usage/commandcode.js",
       "line": 81,
-      "reason": "async fetch commandcode usage \u2014 network stays JS"
+      "reason": "async fetch commandcode usage \u00e2\u20ac\u201d network stays JS"
     },
     {
       "name": "getCursorUsage",
       "file": "open-sse/services/usage/cursor.js",
       "line": 174,
-      "reason": "async fetch api2.cursor.sh Connect JSON \u2014 network stays JS"
+      "reason": "async fetch api2.cursor.sh Connect JSON \u00e2\u20ac\u201d network stays JS"
     },
     {
       "name": "getDeepseekUsage",
       "file": "open-sse/services/usage/deepseek.js",
       "line": 43,
-      "reason": "async fetch deepseek balance \u2014 network stays JS"
+      "reason": "async fetch deepseek balance \u00e2\u20ac\u201d network stays JS"
     },
     {
       "name": "getGitHubUsage",
       "file": "open-sse/services/usage/github.js",
       "line": 19,
-      "reason": "async fetch api.github.com copilot usage \u2014 network stays JS"
+      "reason": "async fetch api.github.com copilot usage \u00e2\u20ac\u201d network stays JS"
     },
     {
       "name": "getGlmUsage",
       "file": "open-sse/services/usage/glm.js",
       "line": 64,
-      "reason": "async fetch GLM quota endpoint \u2014 network stays JS"
+      "reason": "async fetch GLM quota endpoint \u00e2\u20ac\u201d network stays JS"
     },
     {
       "name": "getGeminiUsage",
       "file": "open-sse/services/usage/google.js",
       "line": 22,
-      "reason": "async fetch Gemini quota \u2014 network stays JS"
+      "reason": "async fetch Gemini quota \u00e2\u20ac\u201d network stays JS"
     },
     {
       "name": "fetchGrokCliCreditsConfig",
       "file": "open-sse/services/usage/grok-cli.js",
       "line": 305,
-      "reason": "async gRPC-web fetch + decode \u2014 network stays JS"
+      "reason": "async gRPC-web fetch + decode \u00e2\u20ac\u201d network stays JS"
     },
     {
       "name": "getGrokCliUsage",
       "file": "open-sse/services/usage/grok-cli.js",
       "line": 349,
-      "reason": "async fetch billing/user endpoints \u2014 network stays JS"
+      "reason": "async fetch billing/user endpoints \u00e2\u20ac\u201d network stays JS"
     },
     {
       "name": "getGroqUsage",
       "file": "open-sse/services/usage/groq.js",
       "line": 68,
-      "reason": "async fetch Groq models/quota \u2014 network stays JS"
+      "reason": "async fetch Groq models/quota \u00e2\u20ac\u201d network stays JS"
     },
     {
       "name": "getKimiUsage",
       "file": "open-sse/services/usage/kimi.js",
       "line": 103,
-      "reason": "async fetch api.kimi.com usages \u2014 network stays JS"
+      "reason": "async fetch api.kimi.com usages \u00e2\u20ac\u201d network stays JS"
     },
     {
       "name": "getKiroUsage",
       "file": "open-sse/services/usage/kiro.js",
       "line": 51,
-      "reason": "async fetch Kiro usage limits \u2014 network stays JS"
+      "reason": "async fetch Kiro usage limits \u00e2\u20ac\u201d network stays JS"
     },
     {
       "name": "getMiniMaxUsage",
       "file": "open-sse/services/usage/minimax.js",
       "line": 133,
-      "reason": "async fetch MiniMax quota endpoints \u2014 network stays JS"
+      "reason": "async fetch MiniMax quota endpoints \u00e2\u20ac\u201d network stays JS"
     },
     {
       "name": "getIflowUsage",
       "file": "open-sse/services/usage/misc.js",
       "line": 18,
-      "reason": "async fetch iflow usage \u2014 network stays JS"
+      "reason": "async fetch iflow usage \u00e2\u20ac\u201d network stays JS"
     },
     {
       "name": "getOllamaUsage",
       "file": "open-sse/services/usage/misc.js",
       "line": 70,
-      "reason": "async fetch Ollama usage \u2014 network stays JS"
+      "reason": "async fetch Ollama usage \u00e2\u20ac\u201d network stays JS"
     },
     {
       "name": "getVercelAiGatewayUsage",
       "file": "open-sse/services/usage/misc.js",
       "line": 236,
-      "reason": "async fetch Vercel AI gateway credits \u2014 network stays JS"
+      "reason": "async fetch Vercel AI gateway credits \u00e2\u20ac\u201d network stays JS"
     },
     {
       "name": "getQoderUsage",
       "file": "open-sse/services/usage/misc.js",
       "line": 305,
-      "reason": "async fetch Qoder quota \u2014 network stays JS"
+      "reason": "async fetch Qoder quota \u00e2\u20ac\u201d network stays JS"
     },
     {
       "name": "getOpenCodeGoUsage",
       "file": "open-sse/services/usage/opencode-go.js",
       "line": 25,
-      "reason": "async fetch opencode.ai usage \u2014 network stays JS"
+      "reason": "async fetch opencode.ai usage \u00e2\u20ac\u201d network stays JS"
     },
     {
       "name": "getOpenCodeZenUsage",
       "file": "open-sse/services/usage/opencode-zen.js",
       "line": 25,
-      "reason": "async fetch opencode.ai usage \u2014 network stays JS"
+      "reason": "async fetch opencode.ai usage \u00e2\u20ac\u201d network stays JS"
     },
     {
       "name": "fetchWithTimeout",
       "file": "open-sse/services/usage/shared.js",
       "line": 62,
-      "reason": "async proxyAwareFetch + AbortController/setTimeout \u2014 network stays JS"
+      "reason": "async proxyAwareFetch + AbortController/setTimeout \u00e2\u20ac\u201d network stays JS"
     },
     {
       "name": "getSyntheticUsage",
       "file": "open-sse/services/usage/synthetic.js",
       "line": 17,
-      "reason": "async fetch synthetic.new quotas \u2014 network stays JS"
+      "reason": "async fetch synthetic.new quotas \u00e2\u20ac\u201d network stays JS"
     },
     {
       "name": "getXiaomiMimoUsage",
       "file": "open-sse/services/usage/xiaomi-mimo.js",
       "line": 22,
-      "reason": "async fetch Xiaomi MiMo usage \u2014 network stays JS"
+      "reason": "async fetch Xiaomi MiMo usage \u00e2\u20ac\u201d network stays JS"
     },
     {
       "name": "getZedUsage",
       "file": "open-sse/services/usage/zed.js",
       "line": 190,
-      "reason": "async fetchZedAuthenticatedUser + parse \u2014 network stays JS"
+      "reason": "async fetchZedAuthenticatedUser + parse \u00e2\u20ac\u201d network stays JS"
     }
   ]
 }

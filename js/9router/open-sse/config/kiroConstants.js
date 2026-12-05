@@ -15,8 +15,7 @@
  * fiction. The suffix is stripped before the request leaves this process.
  */
 
-import { extractThinking, parseSuffix } from "../translator/concerns/thinkingUnified.js";
-import { effortToBudget } from "../translator/concerns/thinking.js";
+import rustOpenSseConfig from "../../rust-runtime/open-sse-config.js"
 
 export const KIRO_AGENTIC_SUFFIX = "-agentic";
 export const KIRO_THINKING_SUFFIX = "-thinking";
@@ -39,9 +38,9 @@ export const KIRO_DEFAULT_PROFILE_ARNS = {
 export const KIRO_DEFAULT_PROFILE_ARN = KIRO_DEFAULT_PROFILE_ARNS["builder-id"];
 
 /** Resolve the shared default profileArn for a given auth method. */
+// Rust port: rust/open-sse-config. The JS body is disabled; Rust errors propagate.
 export function resolveDefaultProfileArn(authMethod) {
-  const social = authMethod === "google" || authMethod === "github";
-  return social ? KIRO_DEFAULT_PROFILE_ARNS.social : KIRO_DEFAULT_PROFILE_ARNS["builder-id"];
+  return rustOpenSseConfig.resolveDefaultProfileArn(authMethod);
 }
 
 export const KIRO_THINKING_BUDGET_DEFAULT = 16000;
@@ -72,79 +71,27 @@ const ANTHROPIC_SNAPSHOT_SUFFIX = /-\d{8}$/;
  * @param {string} model
  * @returns {string}
  */
+// Rust port: rust/open-sse-config. The JS body is disabled; Rust errors propagate.
 export function normalizeKiroUpstreamModelId(model) {
-  if (typeof model !== "string" || model === "") return model;
-
-  const id = model.toLowerCase().replace(ANTHROPIC_SNAPSHOT_SUFFIX, "");
-
-  if (id.includes("sonnet")) {
-    if (id.includes("5.5") || id.includes("5-5")) return "claude-sonnet-5.5";
-    if (id.includes("4.6") || id.includes("4-6")) return "claude-sonnet-4.6";
-    if (id.includes("sonnet-5") || id.includes("sonnet.5")) return "claude-sonnet-5";
-    if (id.includes("4.5") || id.includes("4-5")) return "claude-sonnet-4.5";
-    if (id.includes("sonnet-4") || id.includes("sonnet.4")) return "claude-sonnet-4";
-    return "claude-sonnet-4.5";
-  }
-  if (id.includes("fable")) return "claude-fable-5";
-  if (id.includes("opus")) {
-    if (id.includes("5.5") || id.includes("5-5")) return "claude-opus-5.5";
-    if (id.includes("opus-5") || id.includes("opus.5") || id.includes("opus 5")) return "claude-opus-5";
-    if (id.includes("4.8") || id.includes("4-8")) return "claude-opus-4.8";
-    if (id.includes("4.7") || id.includes("4-7")) return "claude-opus-4.7";
-    if (id.includes("4.5") || id.includes("4-5")) return "claude-opus-4.5";
-    return "claude-opus-4.6";
-  }
-  if (id.includes("haiku")) {
-    return id.includes("5.5") || id.includes("5-5") ? "claude-haiku-5.5" : "claude-haiku-4.5";
-  }
-  if (id === "auto") return "auto";
-  if (id.includes("deepseek")) return "deepseek-3.2";
-  if (id.includes("glm")) return "glm-5";
-  if (id.includes("minimax")) {
-    return id.includes("2.5") || id.includes("2-5") ? "minimax-m2.5" : "minimax-m2.1";
-  }
-  if (id.includes("qwen")) return "qwen3-coder-next";
-  if (id.includes("kimi")) return "kimi-k3";
-  if (id.includes("gpt")) {
-    if (id.includes("terra")) return "gpt-5.6-terra";
-    if (id.includes("luna")) return "gpt-5.6-luna";
-    if (id.includes("sol") || id.includes("5.6") || id.includes("5-6")) return "gpt-5.6-sol";
-    return model;
-  }
-  return model;
+  // Original JS returned non-string inputs untouched; the Rust port takes
+  // `String`, so preserve the passthrough here in the shim.
+  if (typeof model !== "string") return model;
+  return rustOpenSseConfig.normalizeKiroUpstreamModelId(model);
 }
 
 /**
  * Resolve a Kiro model after consuming the generic model(level) suffix.
  * The suffix is a 9router request override, not part of Kiro's upstream model id.
  */
+// Rust port: rust/open-sse-config. The JS body is disabled; Rust errors propagate.
 export function resolveKiroModelIntent(model) {
-  const { cleanModel, override } = parseSuffix(model);
-  return {
-    model: cleanModel,
-    ...resolveKiroModel(cleanModel),
-    thinkingOverride: override,
-  };
+  return rustOpenSseConfig.resolveKiroModelIntent(model);
 }
 
 /** Apply a parsed model(level) override without mutating the caller's body. */
+// Rust port: rust/open-sse-config. The JS body is disabled; Rust errors propagate.
 export function applyKiroThinkingOverride(body, override) {
-  if (!override) return body;
-
-  const next = { ...body };
-  if (override.mode === "budget") {
-    delete next.output_config;
-    delete next.reasoning_effort;
-    delete next.reasoning;
-    next.thinking = { type: "enabled", budget_tokens: override.budget };
-    return next;
-  }
-
-  next.output_config = {
-    ...(body.output_config || {}),
-    effort: override.mode === "level" ? override.level : override.mode,
-  };
-  return next;
+  return rustOpenSseConfig.applyKiroThinkingOverride(body, override);
 }
 
 export const KIRO_AGENTIC_SYSTEM_PROMPT = `
@@ -212,31 +159,9 @@ REMEMBER: When in doubt, write LESS per operation. Multiple small operations > o
  * @param {string} [model] Model id the caller asked for
  * @returns {number|null} budget to inject, or null when thinking is disabled
  */
+// Rust port: rust/open-sse-config. The JS body is disabled; Rust errors propagate.
 export function resolveKiroThinkingBudget(body, headers, model) {
-  const cfg = extractThinking(body);
-  if (cfg) {
-    if (cfg.mode === "none") return null;
-    if (cfg.mode === "level" && cfg.level === "disabled") return null;
-    if (cfg.mode === "budget") return cfg.budget;
-    if (cfg.mode === "level") return effortToBudget(cfg.level) ?? KIRO_THINKING_BUDGET_DEFAULT;
-    return KIRO_THINKING_BUDGET_DEFAULT;
-  }
-
-  if (headers) {
-    const beta = pickHeader(headers, "anthropic-beta");
-    if (typeof beta === "string" && beta.toLowerCase().includes("interleaved-thinking")) {
-      return KIRO_THINKING_BUDGET_DEFAULT;
-    }
-  }
-
-  if (containsThinkingModeTag(body)) return KIRO_THINKING_BUDGET_DEFAULT;
-
-  if (typeof model === "string" && model) {
-    const m = model.toLowerCase();
-    if (m.includes("thinking") || m.includes("-reason")) return KIRO_THINKING_BUDGET_DEFAULT;
-  }
-
-  return null;
+  return rustOpenSseConfig.resolveKiroThinkingBudget(body, headers, model);
 }
 
 function parseClaudeVersion(model) {
@@ -254,18 +179,9 @@ function kiroModelLacksXhigh(model) {
   return !v || (v.major === 4 && v.minor !== null && v.minor <= 6);
 }
 
+// Rust port: rust/open-sse-config. The JS body is disabled; Rust errors propagate.
 export function extractKiroEffortLevel(body, model) {
-  const effort =
-    body?.output_config?.effort ??
-    body?.reasoning_effort ??
-    (typeof body?.reasoning === "object" ? body.reasoning?.effort : null);
-  if (typeof effort !== "string") return null;
-  const normalized = effort.toLowerCase();
-  if (normalized === "none" || normalized === "off" || normalized === "disabled") return null;
-  if (normalized === "xhigh") return kiroModelLacksXhigh(model) ? "high" : "xhigh";
-  if (normalized === "max") return "max";
-  if (["low", "medium", "high"].includes(normalized)) return normalized;
-  return null;
+  return rustOpenSseConfig.extractKiroEffortLevel(body, model);
 }
 
 function extractKiroGptEffortLevel(body) {
@@ -283,54 +199,29 @@ function extractKiroGptEffortLevel(body) {
   return null;
 }
 
+// Rust port: rust/open-sse-config. The JS body is disabled; Rust errors propagate.
 export function buildKiroAdditionalModelRequestFields(body, effortPath = "output_config", model) {
-  const effort = effortPath === "reasoning"
-    ? extractKiroGptEffortLevel(body)
-    : extractKiroEffortLevel(body, model);
-  if (!effort) return undefined;
-  if (effortPath === "reasoning") {
-    // Mirrors Kiro CLI/KAS buildEffortRequestFields("reasoning") for GPT.
-    return { reasoning: { effort } };
-  }
-  // Mirrors Kiro CLI/KAS buildEffortRequestFields("output_config").
-  return {
-    thinking: { type: "adaptive", display: "summarized" },
-    output_config: { effort },
-  };
+  return rustOpenSseConfig.buildKiroAdditionalModelRequestFields(body, effortPath, model);
 }
 
+// Rust port: rust/open-sse-config. The JS body is disabled; Rust errors propagate.
 export function resolveKiroEffortPath(model) {
-  if (typeof model !== "string") return null;
-  const normalized = model.toLowerCase().replace(/-/g, ".");
-  if (/(?:^|[/.])gpt[/.]5[/.]6(?:[/.]|$)/.test(normalized)) {
-    return "reasoning";
-  }
-  if (!normalized.includes("claude")) return null;
-  const v = parseClaudeVersion(model);
-  if (!v) return null;
-  const { major, minor } = v;
-  const dateSuffixMinor = minor !== null && minor >= 1000;
-  // Kiro rejected additionalModelRequestFields on legacy 4.5 models in live smoke.
-  // Default future Claude/Kiro models to supported so new model releases do not
-  // need a code allowlist update.
-  return major < 4 || (major === 4 && (minor === null || minor <= 5 || dateSuffixMinor))
-    ? null
-    : "output_config";
+  return rustOpenSseConfig.resolveKiroEffortPath(model);
 }
 
+// Rust port: rust/open-sse-config. The JS body is disabled; Rust errors propagate.
 export function supportsKiroAdditionalModelRequestFields(model) {
-  return resolveKiroEffortPath(model) !== null;
+  return rustOpenSseConfig.supportsKiroAdditionalModelRequestFields(model);
 }
 
+// Rust port: rust/open-sse-config. The JS body is disabled; Rust errors propagate.
 export function usesKiroNativeGptEffort(body, model) {
-  return resolveKiroEffortPath(model) === "reasoning"
-    && extractKiroGptEffortLevel(body) !== null;
+  return rustOpenSseConfig.usesKiroNativeGptEffort(body, model);
 }
 
+// Rust port: rust/open-sse-config. The JS body is disabled; Rust errors propagate.
 export function buildKiroAdditionalModelRequestFieldsForModel(body, model) {
-  const effortPath = resolveKiroEffortPath(model);
-  if (!effortPath) return undefined;
-  return buildKiroAdditionalModelRequestFields(body, effortPath, model);
+  return rustOpenSseConfig.buildKiroAdditionalModelRequestFieldsForModel(body, model);
 }
 
 /**
@@ -342,8 +233,9 @@ export function buildKiroAdditionalModelRequestFieldsForModel(body, model) {
  * @param {string} [model] Model id the caller asked for (post-strip ok)
  * @returns {boolean}
  */
+// Rust port: rust/open-sse-config. The JS body is disabled; Rust errors propagate.
 export function isThinkingEnabled(body, headers, model) {
-  return resolveKiroThinkingBudget(body, headers, model) !== null;
+  return rustOpenSseConfig.isThinkingEnabled(body, headers, model);
 }
 
 /**
@@ -354,8 +246,11 @@ export function isThinkingEnabled(body, headers, model) {
  * @param {string} model
  * @returns {boolean}
  */
+// Rust port: rust/open-sse-config. The JS body is disabled; Rust errors propagate.
+// Guard: the bridge only carries strings for this export — JS returns false for non-strings.
 export function isAgenticModel(model) {
-  return typeof model === "string" && model.endsWith(KIRO_AGENTIC_SUFFIX);
+  if (typeof model !== "string") return false;
+  return rustOpenSseConfig.isAgenticModel(model);
 }
 
 /**
@@ -364,9 +259,11 @@ export function isAgenticModel(model) {
  * @param {string} model
  * @returns {string}
  */
+// Rust port: rust/open-sse-config. The JS body is disabled; Rust errors propagate.
+// Guard: the bridge only carries strings for this export — JS returns non-string input untouched.
 export function stripAgenticSuffix(model) {
-  if (!isAgenticModel(model)) return model;
-  return model.slice(0, -KIRO_AGENTIC_SUFFIX.length);
+  if (typeof model !== "string") return model;
+  return rustOpenSseConfig.stripAgenticSuffix(model);
 }
 
 /**
@@ -381,8 +278,11 @@ export function stripAgenticSuffix(model) {
  * @param {string} model Model id with `-agentic` already stripped
  * @returns {boolean}
  */
+// Rust port: rust/open-sse-config. The JS body is disabled; Rust errors propagate.
+// Guard: the bridge only carries strings for this export — JS returns false for non-strings.
 export function isThinkingModel(model) {
-  return typeof model === "string" && model.endsWith(KIRO_THINKING_SUFFIX);
+  if (typeof model !== "string") return false;
+  return rustOpenSseConfig.isThinkingModel(model);
 }
 
 /**
@@ -391,9 +291,11 @@ export function isThinkingModel(model) {
  * @param {string} model
  * @returns {string}
  */
+// Rust port: rust/open-sse-config. The JS body is disabled; Rust errors propagate.
+// Guard: the bridge only carries strings for this export — JS returns non-string input untouched.
 export function stripThinkingSuffix(model) {
-  if (!isThinkingModel(model)) return model;
-  return model.slice(0, -KIRO_THINKING_SUFFIX.length);
+  if (typeof model !== "string") return model;
+  return rustOpenSseConfig.stripThinkingSuffix(model);
 }
 
 /**
@@ -412,19 +314,11 @@ export function stripThinkingSuffix(model) {
  * @param {string} model
  * @returns {{ upstream: string, agentic: boolean, thinking: boolean }}
  */
+// Rust port: rust/open-sse-config. The JS body is disabled; Rust errors propagate.
+// Guard: the bridge only carries strings for this export — JS resolves non-strings to { upstream: model, agentic: false, thinking: false }.
 export function resolveKiroModel(model) {
-  let upstream = model;
-  let agentic = false;
-  let thinking = false;
-  if (isAgenticModel(upstream)) {
-    agentic = true;
-    upstream = stripAgenticSuffix(upstream);
-  }
-  if (isThinkingModel(upstream)) {
-    thinking = true;
-    upstream = stripThinkingSuffix(upstream);
-  }
-  return { upstream: normalizeKiroUpstreamModelId(upstream), agentic, thinking };
+  if (typeof model !== "string") return { upstream: model, agentic: false, thinking: false };
+  return rustOpenSseConfig.resolveKiroModel(model);
 }
 
 /**
@@ -433,9 +327,9 @@ export function resolveKiroModel(model) {
  *
  * @param {number} [budget=KIRO_THINKING_BUDGET_DEFAULT]
  */
+// Rust port: rust/open-sse-config. The JS body is disabled; Rust errors propagate.
 export function buildThinkingSystemPrefix(budget = KIRO_THINKING_BUDGET_DEFAULT) {
-  const safeBudget = Math.max(1, Math.min(32000, Number(budget) || KIRO_THINKING_BUDGET_DEFAULT));
-  return `<thinking_mode>enabled</thinking_mode>\n<max_thinking_length>${safeBudget}</max_thinking_length>`;
+  return rustOpenSseConfig.buildThinkingSystemPrefix(budget);
 }
 
 function pickHeader(headers, name) {

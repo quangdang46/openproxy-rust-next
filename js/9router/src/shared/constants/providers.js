@@ -1,6 +1,7 @@
 // Provider definitions
 import REGISTRY from "open-sse/providers/registry/index.js";
 import { RISK_NOTICE } from "@/shared/constants/providersDisplay.js";
+import rustSharedConstants from "../../../rust-runtime/shared-constants.js"
 
 const MEDIA_ENTRY_KEYS = [
   "serviceKinds", "ttsConfig", "sttConfig", "embeddingConfig",
@@ -88,16 +89,17 @@ export const OPENAI_COMPATIBLE_PREFIX = "openai-compatible-";
 export const ANTHROPIC_COMPATIBLE_PREFIX = "anthropic-compatible-";
 export const CUSTOM_EMBEDDING_PREFIX = "custom-embedding-";
 
+// Rust port: rust/shared-constants. The JS bodies are disabled; Rust errors propagate.
 export function isOpenAICompatibleProvider(providerId) {
-  return typeof providerId === "string" && providerId.startsWith(OPENAI_COMPATIBLE_PREFIX);
+  return rustSharedConstants.isOpenAICompatibleProvider(providerId);
 }
 
 export function isAnthropicCompatibleProvider(providerId) {
-  return typeof providerId === "string" && providerId.startsWith(ANTHROPIC_COMPATIBLE_PREFIX);
+  return rustSharedConstants.isAnthropicCompatibleProvider(providerId);
 }
 
 export function isCustomEmbeddingProvider(providerId) {
-  return typeof providerId === "string" && providerId.startsWith(CUSTOM_EMBEDDING_PREFIX);
+  return rustSharedConstants.isCustomEmbeddingProvider(providerId);
 }
 
 // All providers (combined)

@@ -1,18 +1,22 @@
 //! The Rust port of `open-sse/utils/claudeCliVersion.js`.
 //!
-//! `getClaudeCliVersion` is ported. `setClaudeCliFallback`,
+//! `getClaudeCliVersion` is ported, plus the two state mutators the JS
+//! module needs to keep a single source of truth:
+//! `setClaudeCliFallback` (raises the floor) and the `current = version`
+//! write inside `lookup` (exposed as `set_claude_cli_current`).
 //! `applyClaudeCliVersion` and `ensureClaudeCliVersion` stay JS-side
 //! (`js_only` in `rust-anything.json`): the first two were flagged by the
 //! bridge (`instanceof`/`Headers` cannot cross), the last is an async network
 //! lookup through an injectable `fetchImpl` plus `AbortController`/`setTimeout`.
+//! The fetch path keeps only its scheduling state (`nextCheckAt`, `inflight`)
+//! in JS; every version read/write goes through this module's `STATE`.
 //!
 //! State note: the original keeps `fallback`, `current`, `nextCheckAt` and
-//! `inflight` as module state, mutated by the JS-side `lookup`/`setClaudeCliFallback`.
-//! The Rust port mirrors `fallback`/`current` in a `Mutex`, but nothing in Rust
-//! writes them yet — `current` stays `None`, so `get` observes exactly what the
-//! original returns before its first successful lookup. Enabling this export
-//! while the JS-side mutators remain JS would split the state; see the status
-//! fragment.
+//! `inflight` as module state. `fallback`/`current` live in the `Mutex`
+//! below and are written by `set_claude_cli_fallback` /
+//! `set_claude_cli_current`; `nextCheckAt`/`inflight` are pure fetch
+//! scheduling and remain JS-side (nothing but `ensureClaudeCliVersion`
+//! reads them).
 
 #![forbid(unsafe_code)]
 
@@ -59,16 +63,16 @@ fn cmp(a: &str, b: &str) -> i64 {
 /// `pinned` — computed once at module load in the original from
 /// `process.env.CLAUDE_CLI_VERSION`. Read lazily on first call here; the only
 /// divergence is an env change between module load and first call.
-static PINNED: LazyLock<Option<String>> = LazyLock::new(|| {
+pub static PINNED: LazyLock<Option<String>> = LazyLock::new(|| {
     std::env::var("CLAUDE_CLI_VERSION")
         .ok()
         .filter(|v| is_version(v))
 });
 
 struct CliVersionState {
-    /// `let fallback = "2.1.322"` — raised by JS-side `setClaudeCliFallback`.
+    /// `let fallback = "2.1.322"` — raised by `setClaudeCliFallback`.
     fallback: String,
-    /// `let current = null` — set by JS-side `lookup` on a successful fetch.
+    /// `let current = null` — set by `lookup` on a successful fetch.
     current: Option<String>,
 }
 
@@ -97,4 +101,27 @@ pub fn get_claude_cli_version() -> Result<serde_json::Value, String> {
         _ => st.fallback.clone(),
     };
     Ok(Value::String(out))
+}
+
+/// Port of `setClaudeCliFallback` (`claudeCliVersion.js:33`): raises
+/// `fallback` only when `version` matches `VERSION_RE` and compares greater
+/// than the current fallback. Returns `null` — the JS function returns
+/// `undefined`, which the JSON wire surfaces as `null`.
+pub fn set_claude_cli_fallback(version: &str) -> Result<serde_json::Value, String> {
+    if is_version(version) {
+        let mut st = state();
+        if cmp(version, &st.fallback) > 0 {
+            st.fallback = version.to_string();
+        }
+    }
+    Ok(Value::Null)
+}
+
+/// Port of the `current = version` write inside `lookup`
+/// (`claudeCliVersion.js:50`): records the last successful npm lookup
+/// result. Unconditional — the JS validates `VERSION_RE` before assigning,
+/// so this stores whatever it is given, matching the original.
+pub fn set_claude_cli_current(version: &str) -> Result<serde_json::Value, String> {
+    state().current = Some(version.to_string());
+    Ok(Value::Null)
 }

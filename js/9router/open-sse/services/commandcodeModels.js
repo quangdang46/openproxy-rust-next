@@ -15,7 +15,7 @@ import commandcodeProvider from "../providers/registry/commandcode.js";
 // fetch half (resolveCommandCodeModels) and COMMANDCODE_MODELS_URL stay
 // JS-side.
 const require = createRequire(import.meta.url);
-const rustCCM = require("../../../../rust/commandcode-models/index.cjs");
+import rustCCM from "../../rust-runtime/commandcode-models.js"
 
 // The port reports V8-style "TypeError: …" reasons; restore the class.
 function callRust(fn, ...args) {

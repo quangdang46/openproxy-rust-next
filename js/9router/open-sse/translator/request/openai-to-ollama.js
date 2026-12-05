@@ -5,7 +5,7 @@ import { openaiToOllamaRequest as origOpenaiToOllamaRequest } from "./.openai-to
 import { revive } from "../../../../../rust/openai-to-ollama/revive.mjs";
 
 const require = createRequire(import.meta.url);
-const rustOllama = require("../../../../../rust/openai-to-ollama/index.cjs");
+import rustOllama from "../../../rust-runtime/openai-to-ollama.js"
 
 // Mirrors index.cjs's wDyn encoder: returns false for anything the wire
 // cannot represent. `seen` tracks the current recursion path only, so DAG

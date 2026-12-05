@@ -4,22 +4,17 @@
 // forwarded (the caller can inline remote media as data URLs upstream).
 // Images are sniffed for format + dimensions before upload.
 
+import { createRequire } from "node:module";
+
 import { sniffImageFormat, sniffImageDimensions, MAX_IMAGE_DECODE_EDGE, MAX_IMAGE_PIXELS } from "./imageSniff.js";
+
+const require = createRequire(import.meta.url);
+import rustAttachments from "../../../rust-runtime/chatgpt-web-attachments.js"
 
 export const MAX_CHATGPT_WEB_ATTACHMENTS = 10;
 export const MAX_CHATGPT_WEB_IMAGE_BYTES = 20 * 1024 * 1024;
 export const MAX_CHATGPT_WEB_FILE_BYTES = 50 * 1024 * 1024;
 export const MAX_CHATGPT_WEB_TOTAL_ATTACHMENT_BYTES = 50 * 1024 * 1024;
-
-const MAX_FILENAME_CHARS = 180;
-
-const IMAGE_EXTENSIONS = {
-  "image/gif": "gif",
-  "image/jpeg": "jpg",
-  "image/jpg": "jpg",
-  "image/png": "png",
-  "image/webp": "webp",
-};
 
 export class ChatGptWebAttachmentError extends Error {
   constructor(message) {
@@ -29,125 +24,14 @@ export class ChatGptWebAttachmentError extends Error {
   }
 }
 
-function isRecord(value) {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function optionalString(value) {
-  return typeof value === "string" && value.trim() ? value.trim() : undefined;
-}
-
-function sanitizeFilename(value, fallback) {
-  const leaf = (value ?? "")
-    .split(/[\\/]/)
-    .pop()
-    ?.replace(/[\u0000-\u001f\u007f]/g, "")
-    .trim();
-  const safe = leaf || fallback;
-  return safe.slice(0, MAX_FILENAME_CHARS);
-}
-
-function mimeFromDataUrl(ref) {
-  const match = /^data:([^;,]+);base64,/i.exec(ref);
-  return match?.[1]?.trim().toLowerCase();
-}
-
-function extensionForImageRef(ref) {
-  const mime = mimeFromDataUrl(ref);
-  if (mime && IMAGE_EXTENSIONS[mime]) return IMAGE_EXTENSIONS[mime];
-  try {
-    const match = /\.([a-zA-Z0-9]{2,5})$/.exec(new URL(ref).pathname);
-    if (match && ["gif", "jpeg", "jpg", "png", "webp"].includes(match[1].toLowerCase())) {
-      return match[1].toLowerCase().replace("jpeg", "jpg");
-    }
-  } catch {
-    // Data URLs and malformed URLs fall back to PNG; resolution validates the source later.
-  }
-  return "png";
-}
-
-function filePayload(part) {
-  return isRecord(part.file) ? part.file : part;
-}
-
-function fileSourceFromPart(part) {
-  const file = filePayload(part);
-  const fileData = optionalString(file.file_data ?? part.file_data);
-  const mimeType = optionalString(file.mime_type ?? part.mime_type)?.toLowerCase();
-  let ref = fileData;
-  if (!ref) {
-    throw new ChatGptWebAttachmentError("ChatGPT Web file input requires base64 file_data");
-  }
-  if (!ref.toLowerCase().startsWith("data:")) {
-    ref = `data:${mimeType ?? "application/octet-stream"};base64,${ref}`;
-  }
-  return {
-    kind: "file",
-    ref,
-    name: sanitizeFilename(optionalString(file.filename ?? part.filename), "attachment.bin"),
-    ...(mimeType ? { mimeType } : {}),
-  };
-}
-
+// Rust port: rust/chatgpt-web-attachments. The JS body is disabled; Rust errors propagate.
 export function isChatGptWebAttachmentContentPart(value) {
-  if (typeof value === "string") return value.toLowerCase().startsWith("data:image/");
-  if (!isRecord(value)) return false;
-  const type = optionalString(value.type)?.toLowerCase();
-  return ["file", "image", "image_url", "input_file", "input_image"].includes(type ?? "");
+  return rustAttachments.isChatGptWebAttachmentContentPart(value);
 }
 
-function extractImageAttachmentSources(messages) {
-  const sources = [];
-  for (const [messageIndex, message] of (messages || []).entries()) {
-    if (!Array.isArray(message?.content)) continue;
-    for (const [partIndex, part] of message.content.entries()) {
-      if (!isRecord(part)) continue;
-      const type = optionalString(part.type)?.toLowerCase();
-      let ref;
-      if (type === "image_url" && isRecord(part.image_url)) ref = optionalString(part.image_url.url);
-      else if (type === "input_image") ref = optionalString(part.image_url ?? part.url);
-      else if (type === "image" && typeof part.source === "string") ref = optionalString(part.source);
-      if (!ref) continue;
-      const explicitName = optionalString(part.filename ?? part.name);
-      const index = sources.length + 1;
-      const mimeType = mimeFromDataUrl(ref);
-      sources.push({
-        kind: "image",
-        ref,
-        name: sanitizeFilename(explicitName, `image-${index}.${extensionForImageRef(ref)}`),
-        ...(mimeType ? { mimeType } : {}),
-        messageIndex,
-        partIndex,
-      });
-    }
-  }
-  return sources;
-}
-
-function extractFileAttachmentSources(messages) {
-  const sources = [];
-  for (const message of messages || []) {
-    if (!Array.isArray(message?.content)) continue;
-    for (const part of message.content) {
-      if (!isRecord(part)) continue;
-      const type = optionalString(part.type)?.toLowerCase();
-      if (type === "file" || type === "input_file") sources.push(fileSourceFromPart(part));
-    }
-  }
-  return sources;
-}
-
+// Rust port: rust/chatgpt-web-attachments. The JS body is disabled; Rust errors propagate.
 export function extractChatGptWebAttachmentSources(messages) {
-  const sources = [
-    ...extractImageAttachmentSources(messages),
-    ...extractFileAttachmentSources(messages),
-  ];
-  if (sources.length > MAX_CHATGPT_WEB_ATTACHMENTS) {
-    throw new ChatGptWebAttachmentError(
-      `ChatGPT Web accepts at most ${MAX_CHATGPT_WEB_ATTACHMENTS} attachments per request`
-    );
-  }
-  return sources;
+  return rustAttachments.extractChatGptWebAttachmentSources(messages);
 }
 
 function decodeDataUrl(ref) {

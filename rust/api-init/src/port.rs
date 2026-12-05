@@ -7,7 +7,6 @@
 
 #![forbid(unsafe_code)]
 
-
 /// Port of `GET` (`src/app/api/init/route.js:2`).
 pub async fn get() -> Result<serde_json::Value, String> {
     unimplemented!("port `GET` from src/app/api/init/route.js")

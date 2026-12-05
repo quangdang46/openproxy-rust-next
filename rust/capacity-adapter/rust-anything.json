@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
   "unit": "open-sse/services/capacityAdapter.js",
   "language": "ts",
   "kind": "napi",
@@ -181,14 +181,14 @@
       "name": "augmentModelsWithCapacityAdapter",
       "file": "open-sse/services/capacityAdapter.js",
       "line": 92,
-      "reason": "calls getCapabilitiesForModel per model (888-line capabilities module) \u2014 stays JS"
+      "reason": "calls getCapabilitiesForModel per model (888-line capabilities module) — stays JS"
     },
     {
       "name": "withCapacityAdapterStripping",
       "file": "open-sse/services/capacityAdapter.js",
       "line": 158,
-      "reason": "wraps a callback + calls getCapabilitiesForModel per model \u2014 stays JS"
+      "reason": "wraps a callback + calls getCapabilitiesForModel per model — stays JS"
     }
   ],
-  "notes": "5 pure sync exports ported. stripHistoryForContext returns an indices plan {key,indices} (or null for the unchanged case) \u2014 the index.cjs wrapper rebuilds {...body,[key]:arr[indices]} preserving === body and shared element refs. Wire limitations (shared object identity for Set-dedup, prototypes/Object.create(null), custom toString) documented in parity-manual.mjs."
+  "notes": "5 pure sync exports ported. stripHistoryForContext returns an indices plan {key,indices} (or null for the unchanged case) — the index.cjs wrapper rebuilds {...body,[key]:arr[indices]} preserving === body and shared element refs. Wire limitations (shared object identity for Set-dedup, prototypes/Object.create(null), custom toString) documented in parity-manual.mjs."
 }

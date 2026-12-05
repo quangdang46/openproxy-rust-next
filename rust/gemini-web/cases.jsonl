@@ -1,88 +1,88 @@
-{"fn":"buildImagePrompt","args":[[],["a",1]],"ok":"Generate an image (aspect ratio a,1): ","post":true}
-{"fn":"buildImagePrompt","args":[[],true],"ok":"Generate an image (aspect ratio true): ","post":true}
-{"fn":"buildImagePrompt","args":[{"a":{"b":"c"}},"x"],"ok":"Generate an image (aspect ratio x): [object Object]","post":true}
-{"fn":"buildImagePrompt","args":[["a",1],null],"ok":"Generate an image: a,1","post":true}
-{"fn":"buildImagePrompt","args":[{"a":"b"},["a",1]],"ok":"Generate an image (aspect ratio a,1): [object Object]","post":true}
-{"fn":"buildImagePrompt","args":[true,"x"],"ok":"Generate an image (aspect ratio x): true","post":true}
-{"fn":"buildImagePrompt","args":[[],[]],"ok":"Generate an image (aspect ratio ): ","post":true}
-{"fn":"buildImagePrompt","args":[{},null],"ok":"Generate an image: [object Object]","post":true}
-{"fn":"buildImagePrompt","args":[{"a":"b"},0],"ok":"Generate an image: [object Object]","post":true}
-{"fn":"buildImagePrompt","args":[null,[]],"ok":"Generate an image (aspect ratio ): null","post":true}
-{"fn":"buildImagePrompt","args":[["a",1],true],"ok":"Generate an image (aspect ratio true): a,1","post":true}
-{"fn":"buildImagePrompt","args":[{},{"a":"b"}],"ok":"Generate an image (aspect ratio [object Object]): [object Object]","post":true}
-{"fn":"buildImagePrompt","args":[0,"x"],"ok":"Generate an image (aspect ratio x): 0","post":true}
-{"fn":"buildImagePrompt","args":[0,null],"ok":"Generate an image: 0","post":true}
-{"fn":"buildImagePrompt","args":[0,{}],"ok":"Generate an image (aspect ratio [object Object]): 0","post":true}
-{"fn":"buildImagePrompt","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":"Generate an image (aspect ratio [object Object]): [object Object]","post":true}
-{"fn":"buildImagePrompt","args":[true,null],"ok":"Generate an image: true","post":true}
-{"fn":"buildImagePrompt","args":["x",0],"ok":"Generate an image: x","post":true}
-{"fn":"buildImagePrompt","args":[true,["a",1]],"ok":"Generate an image (aspect ratio a,1): true","post":true}
-{"fn":"buildImagePrompt","args":[{},{}],"ok":"Generate an image (aspect ratio [object Object]): [object Object]","post":true}
-{"fn":"buildImagePrompt","args":[true,{"a":"b"}],"ok":"Generate an image (aspect ratio [object Object]): true","post":true}
-{"fn":"buildImagePrompt","args":[{"a":"b"},null],"ok":"Generate an image: [object Object]","post":true}
-{"fn":"buildImagePrompt","args":["x",{"a":{"b":"c"}}],"ok":"Generate an image (aspect ratio [object Object]): x","post":true}
-{"fn":"buildImagePrompt","args":[["a",1],{}],"ok":"Generate an image (aspect ratio [object Object]): a,1","post":true}
-{"fn":"buildImagePrompt","args":[{},[]],"ok":"Generate an image (aspect ratio ): [object Object]","post":true}
-{"fn":"buildImagePrompt","args":[null,{}],"ok":"Generate an image (aspect ratio [object Object]): null","post":true}
-{"fn":"buildImagePrompt","args":[[],0],"ok":"Generate an image: ","post":true}
-{"fn":"buildImagePrompt","args":[true,true],"ok":"Generate an image (aspect ratio true): true","post":true}
-{"fn":"buildImagePrompt","args":[{"a":{"b":"c"}},true],"ok":"Generate an image (aspect ratio true): [object Object]","post":true}
-{"fn":"buildImagePrompt","args":["x","x"],"ok":"Generate an image (aspect ratio x): x","post":true}
-{"fn":"buildImagePrompt","args":[null,{"a":"b"}],"ok":"Generate an image (aspect ratio [object Object]): null","post":true}
-{"fn":"buildImagePrompt","args":[["a",1],["a",1]],"ok":"Generate an image (aspect ratio a,1): a,1","post":true}
-{"fn":"buildImagePrompt","args":[["a",1],{"a":"b"}],"ok":"Generate an image (aspect ratio [object Object]): a,1","post":true}
-{"fn":"buildImagePrompt","args":[["a",1],0],"ok":"Generate an image: a,1","post":true}
-{"fn":"buildImagePrompt","args":["x",true],"ok":"Generate an image (aspect ratio true): x","post":true}
-{"fn":"buildImagePrompt","args":[0,true],"ok":"Generate an image (aspect ratio true): 0","post":true}
-{"fn":"buildImagePrompt","args":[{"a":{"b":"c"}},[]],"ok":"Generate an image (aspect ratio ): [object Object]","post":true}
-{"fn":"buildImagePrompt","args":[true,{"a":{"b":"c"}}],"ok":"Generate an image (aspect ratio [object Object]): true","post":true}
-{"fn":"buildImagePrompt","args":["x",{"a":"b"}],"ok":"Generate an image (aspect ratio [object Object]): x","post":true}
-{"fn":"buildImagePrompt","args":[null,null],"ok":"Generate an image: null","post":true}
-{"fn":"buildImagePrompt","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":"Generate an image (aspect ratio [object Object]): [object Object]","post":true}
-{"fn":"buildImagePrompt","args":[true,0],"ok":"Generate an image: true","post":true}
-{"fn":"buildImagePrompt","args":["x",{}],"ok":"Generate an image (aspect ratio [object Object]): x","post":true}
-{"fn":"buildImagePrompt","args":[{"a":"b"},true],"ok":"Generate an image (aspect ratio true): [object Object]","post":true}
-{"fn":"buildImagePrompt","args":[[],null],"ok":"Generate an image: ","post":true}
-{"fn":"buildImagePrompt","args":[[],{"a":{"b":"c"}}],"ok":"Generate an image (aspect ratio [object Object]): ","post":true}
-{"fn":"buildImagePrompt","args":[null,["a",1]],"ok":"Generate an image (aspect ratio a,1): null","post":true}
-{"fn":"buildImagePrompt","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":"Generate an image (aspect ratio [object Object]): [object Object]","post":true}
-{"fn":"buildImagePrompt","args":["x",["a",1]],"ok":"Generate an image (aspect ratio a,1): x","post":true}
-{"fn":"buildImagePrompt","args":[null,{"a":{"b":"c"}}],"ok":"Generate an image (aspect ratio [object Object]): null","post":true}
-{"fn":"buildImagePrompt","args":[true,[]],"ok":"Generate an image (aspect ratio ): true","post":true}
-{"fn":"buildImagePrompt","args":[{},true],"ok":"Generate an image (aspect ratio true): [object Object]","post":true}
-{"fn":"buildImagePrompt","args":[0,["a",1]],"ok":"Generate an image (aspect ratio a,1): 0","post":true}
-{"fn":"buildImagePrompt","args":[["a",1],{"a":{"b":"c"}}],"ok":"Generate an image (aspect ratio [object Object]): a,1","post":true}
-{"fn":"buildImagePrompt","args":[null,0],"ok":"Generate an image: null","post":true}
-{"fn":"buildImagePrompt","args":[0,{"a":"b"}],"ok":"Generate an image (aspect ratio [object Object]): 0","post":true}
-{"fn":"buildImagePrompt","args":[{"a":{"b":"c"}},null],"ok":"Generate an image: [object Object]","post":true}
-{"fn":"buildImagePrompt","args":[{},0],"ok":"Generate an image: [object Object]","post":true}
-{"fn":"buildImagePrompt","args":[{"a":"b"},"x"],"ok":"Generate an image (aspect ratio x): [object Object]","post":true}
-{"fn":"buildImagePrompt","args":[{},"x"],"ok":"Generate an image (aspect ratio x): [object Object]","post":true}
-{"fn":"buildImagePrompt","args":[[],{}],"ok":"Generate an image (aspect ratio [object Object]): ","post":true}
-{"fn":"buildImagePrompt","args":[0,0],"ok":"Generate an image: 0","post":true}
-{"fn":"buildImagePrompt","args":[{},["a",1]],"ok":"Generate an image (aspect ratio a,1): [object Object]","post":true}
-{"fn":"buildImagePrompt","args":[true,{}],"ok":"Generate an image (aspect ratio [object Object]): true","post":true}
-{"fn":"buildImagePrompt","args":[{"a":{"b":"c"}},["a",1]],"ok":"Generate an image (aspect ratio a,1): [object Object]","post":true}
-{"fn":"buildImagePrompt","args":["x",null],"ok":"Generate an image: x","post":true}
-{"fn":"buildImagePrompt","args":[["a",1],"x"],"ok":"Generate an image (aspect ratio x): a,1","post":true}
-{"fn":"buildImagePrompt","args":[{"a":"b"},{}],"ok":"Generate an image (aspect ratio [object Object]): [object Object]","post":true}
-{"fn":"buildImagePrompt","args":[null,true],"ok":"Generate an image (aspect ratio true): null","post":true}
-{"fn":"buildImagePrompt","args":[[],"x"],"ok":"Generate an image (aspect ratio x): ","post":true}
-{"fn":"buildImagePrompt","args":[0,{"a":{"b":"c"}}],"ok":"Generate an image (aspect ratio [object Object]): 0","post":true}
-{"fn":"buildImagePrompt","args":[{},{"a":{"b":"c"}}],"ok":"Generate an image (aspect ratio [object Object]): [object Object]","post":true}
-{"fn":"buildImagePrompt","args":[{"a":"b"},[]],"ok":"Generate an image (aspect ratio ): [object Object]","post":true}
-{"fn":"buildImagePrompt","args":[["a",1],[]],"ok":"Generate an image (aspect ratio ): a,1","post":true}
-{"fn":"buildImagePrompt","args":[null,"x"],"ok":"Generate an image (aspect ratio x): null","post":true}
-{"fn":"buildImagePrompt","args":[{"a":"b"},{"a":"b"}],"ok":"Generate an image (aspect ratio [object Object]): [object Object]","post":true}
-{"fn":"buildImagePrompt","args":[[],{"a":"b"}],"ok":"Generate an image (aspect ratio [object Object]): ","post":true}
-{"fn":"buildImagePrompt","args":[{"a":{"b":"c"}},{}],"ok":"Generate an image (aspect ratio [object Object]): [object Object]","post":true}
-{"fn":"buildImagePrompt","args":[{"a":{"b":"c"}},0],"ok":"Generate an image: [object Object]","post":true}
-{"fn":"buildImagePrompt","args":["x",[]],"ok":"Generate an image (aspect ratio ): x","post":true}
-{"fn":"buildImagePrompt","args":[0,[]],"ok":"Generate an image (aspect ratio ): 0","post":true}
-{"fn":"buildImagePrompt","args":["x","X"],"ok":"Generate an image (aspect ratio X): x","post":true}
-{"fn":"buildImagePrompt","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},["a",1]],"ok":"Generate an image (aspect ratio a,1): [object Object]","post":true}
-{"fn":"buildImagePrompt","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},["a",1]],"ok":"Generate an image (aspect ratio a,1): [object Object]","post":true}
-{"fn":"buildImagePrompt","args":[[3,1,2],["a",1]],"ok":"Generate an image (aspect ratio a,1): 3,1,2","post":true}
-{"fn":"buildImagePrompt","args":[[],{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":"Generate an image (aspect ratio [object Object]): ","post":true}
-{"fn":"buildImagePrompt","args":[[],{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":"Generate an image (aspect ratio [object Object]): ","post":true}
-{"fn":"buildImagePrompt","args":[[],[3,1,2]],"ok":"Generate an image (aspect ratio 3,1,2): ","post":true}
+{"fn":"buildImagePrompt","args":[[],["a",1]],"ok":"Generate an image (aspect ratio a,1): "}
+{"fn":"buildImagePrompt","args":[[],true],"ok":"Generate an image (aspect ratio true): "}
+{"fn":"buildImagePrompt","args":[{"a":{"b":"c"}},"x"],"ok":"Generate an image (aspect ratio x): [object Object]"}
+{"fn":"buildImagePrompt","args":[["a",1],null],"ok":"Generate an image: a,1"}
+{"fn":"buildImagePrompt","args":[{"a":"b"},["a",1]],"ok":"Generate an image (aspect ratio a,1): [object Object]"}
+{"fn":"buildImagePrompt","args":[true,"x"],"ok":"Generate an image (aspect ratio x): true"}
+{"fn":"buildImagePrompt","args":[[],[]],"ok":"Generate an image (aspect ratio ): "}
+{"fn":"buildImagePrompt","args":[{},null],"ok":"Generate an image: [object Object]"}
+{"fn":"buildImagePrompt","args":[{"a":"b"},0],"ok":"Generate an image: [object Object]"}
+{"fn":"buildImagePrompt","args":[null,[]],"ok":"Generate an image (aspect ratio ): null"}
+{"fn":"buildImagePrompt","args":[["a",1],true],"ok":"Generate an image (aspect ratio true): a,1"}
+{"fn":"buildImagePrompt","args":[{},{"a":"b"}],"ok":"Generate an image (aspect ratio [object Object]): [object Object]"}
+{"fn":"buildImagePrompt","args":[0,"x"],"ok":"Generate an image (aspect ratio x): 0"}
+{"fn":"buildImagePrompt","args":[0,null],"ok":"Generate an image: 0"}
+{"fn":"buildImagePrompt","args":[0,{}],"ok":"Generate an image (aspect ratio [object Object]): 0"}
+{"fn":"buildImagePrompt","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":"Generate an image (aspect ratio [object Object]): [object Object]"}
+{"fn":"buildImagePrompt","args":[true,null],"ok":"Generate an image: true"}
+{"fn":"buildImagePrompt","args":["x",0],"ok":"Generate an image: x"}
+{"fn":"buildImagePrompt","args":[true,["a",1]],"ok":"Generate an image (aspect ratio a,1): true"}
+{"fn":"buildImagePrompt","args":[{},{}],"ok":"Generate an image (aspect ratio [object Object]): [object Object]"}
+{"fn":"buildImagePrompt","args":[true,{"a":"b"}],"ok":"Generate an image (aspect ratio [object Object]): true"}
+{"fn":"buildImagePrompt","args":[{"a":"b"},null],"ok":"Generate an image: [object Object]"}
+{"fn":"buildImagePrompt","args":["x",{"a":{"b":"c"}}],"ok":"Generate an image (aspect ratio [object Object]): x"}
+{"fn":"buildImagePrompt","args":[["a",1],{}],"ok":"Generate an image (aspect ratio [object Object]): a,1"}
+{"fn":"buildImagePrompt","args":[{},[]],"ok":"Generate an image (aspect ratio ): [object Object]"}
+{"fn":"buildImagePrompt","args":[null,{}],"ok":"Generate an image (aspect ratio [object Object]): null"}
+{"fn":"buildImagePrompt","args":[[],0],"ok":"Generate an image: "}
+{"fn":"buildImagePrompt","args":[true,true],"ok":"Generate an image (aspect ratio true): true"}
+{"fn":"buildImagePrompt","args":[{"a":{"b":"c"}},true],"ok":"Generate an image (aspect ratio true): [object Object]"}
+{"fn":"buildImagePrompt","args":["x","x"],"ok":"Generate an image (aspect ratio x): x"}
+{"fn":"buildImagePrompt","args":[null,{"a":"b"}],"ok":"Generate an image (aspect ratio [object Object]): null"}
+{"fn":"buildImagePrompt","args":[["a",1],["a",1]],"ok":"Generate an image (aspect ratio a,1): a,1"}
+{"fn":"buildImagePrompt","args":[["a",1],{"a":"b"}],"ok":"Generate an image (aspect ratio [object Object]): a,1"}
+{"fn":"buildImagePrompt","args":[["a",1],0],"ok":"Generate an image: a,1"}
+{"fn":"buildImagePrompt","args":["x",true],"ok":"Generate an image (aspect ratio true): x"}
+{"fn":"buildImagePrompt","args":[0,true],"ok":"Generate an image (aspect ratio true): 0"}
+{"fn":"buildImagePrompt","args":[{"a":{"b":"c"}},[]],"ok":"Generate an image (aspect ratio ): [object Object]"}
+{"fn":"buildImagePrompt","args":[true,{"a":{"b":"c"}}],"ok":"Generate an image (aspect ratio [object Object]): true"}
+{"fn":"buildImagePrompt","args":["x",{"a":"b"}],"ok":"Generate an image (aspect ratio [object Object]): x"}
+{"fn":"buildImagePrompt","args":[null,null],"ok":"Generate an image: null"}
+{"fn":"buildImagePrompt","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":"Generate an image (aspect ratio [object Object]): [object Object]"}
+{"fn":"buildImagePrompt","args":[true,0],"ok":"Generate an image: true"}
+{"fn":"buildImagePrompt","args":["x",{}],"ok":"Generate an image (aspect ratio [object Object]): x"}
+{"fn":"buildImagePrompt","args":[{"a":"b"},true],"ok":"Generate an image (aspect ratio true): [object Object]"}
+{"fn":"buildImagePrompt","args":[[],null],"ok":"Generate an image: "}
+{"fn":"buildImagePrompt","args":[[],{"a":{"b":"c"}}],"ok":"Generate an image (aspect ratio [object Object]): "}
+{"fn":"buildImagePrompt","args":[null,["a",1]],"ok":"Generate an image (aspect ratio a,1): null"}
+{"fn":"buildImagePrompt","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":"Generate an image (aspect ratio [object Object]): [object Object]"}
+{"fn":"buildImagePrompt","args":["x",["a",1]],"ok":"Generate an image (aspect ratio a,1): x"}
+{"fn":"buildImagePrompt","args":[null,{"a":{"b":"c"}}],"ok":"Generate an image (aspect ratio [object Object]): null"}
+{"fn":"buildImagePrompt","args":[true,[]],"ok":"Generate an image (aspect ratio ): true"}
+{"fn":"buildImagePrompt","args":[{},true],"ok":"Generate an image (aspect ratio true): [object Object]"}
+{"fn":"buildImagePrompt","args":[0,["a",1]],"ok":"Generate an image (aspect ratio a,1): 0"}
+{"fn":"buildImagePrompt","args":[["a",1],{"a":{"b":"c"}}],"ok":"Generate an image (aspect ratio [object Object]): a,1"}
+{"fn":"buildImagePrompt","args":[null,0],"ok":"Generate an image: null"}
+{"fn":"buildImagePrompt","args":[0,{"a":"b"}],"ok":"Generate an image (aspect ratio [object Object]): 0"}
+{"fn":"buildImagePrompt","args":[{"a":{"b":"c"}},null],"ok":"Generate an image: [object Object]"}
+{"fn":"buildImagePrompt","args":[{},0],"ok":"Generate an image: [object Object]"}
+{"fn":"buildImagePrompt","args":[{"a":"b"},"x"],"ok":"Generate an image (aspect ratio x): [object Object]"}
+{"fn":"buildImagePrompt","args":[{},"x"],"ok":"Generate an image (aspect ratio x): [object Object]"}
+{"fn":"buildImagePrompt","args":[[],{}],"ok":"Generate an image (aspect ratio [object Object]): "}
+{"fn":"buildImagePrompt","args":[0,0],"ok":"Generate an image: 0"}
+{"fn":"buildImagePrompt","args":[{},["a",1]],"ok":"Generate an image (aspect ratio a,1): [object Object]"}
+{"fn":"buildImagePrompt","args":[true,{}],"ok":"Generate an image (aspect ratio [object Object]): true"}
+{"fn":"buildImagePrompt","args":[{"a":{"b":"c"}},["a",1]],"ok":"Generate an image (aspect ratio a,1): [object Object]"}
+{"fn":"buildImagePrompt","args":["x",null],"ok":"Generate an image: x"}
+{"fn":"buildImagePrompt","args":[["a",1],"x"],"ok":"Generate an image (aspect ratio x): a,1"}
+{"fn":"buildImagePrompt","args":[{"a":"b"},{}],"ok":"Generate an image (aspect ratio [object Object]): [object Object]"}
+{"fn":"buildImagePrompt","args":[null,true],"ok":"Generate an image (aspect ratio true): null"}
+{"fn":"buildImagePrompt","args":[[],"x"],"ok":"Generate an image (aspect ratio x): "}
+{"fn":"buildImagePrompt","args":[0,{"a":{"b":"c"}}],"ok":"Generate an image (aspect ratio [object Object]): 0"}
+{"fn":"buildImagePrompt","args":[{},{"a":{"b":"c"}}],"ok":"Generate an image (aspect ratio [object Object]): [object Object]"}
+{"fn":"buildImagePrompt","args":[{"a":"b"},[]],"ok":"Generate an image (aspect ratio ): [object Object]"}
+{"fn":"buildImagePrompt","args":[["a",1],[]],"ok":"Generate an image (aspect ratio ): a,1"}
+{"fn":"buildImagePrompt","args":[null,"x"],"ok":"Generate an image (aspect ratio x): null"}
+{"fn":"buildImagePrompt","args":[{"a":"b"},{"a":"b"}],"ok":"Generate an image (aspect ratio [object Object]): [object Object]"}
+{"fn":"buildImagePrompt","args":[[],{"a":"b"}],"ok":"Generate an image (aspect ratio [object Object]): "}
+{"fn":"buildImagePrompt","args":[{"a":{"b":"c"}},{}],"ok":"Generate an image (aspect ratio [object Object]): [object Object]"}
+{"fn":"buildImagePrompt","args":[{"a":{"b":"c"}},0],"ok":"Generate an image: [object Object]"}
+{"fn":"buildImagePrompt","args":["x",[]],"ok":"Generate an image (aspect ratio ): x"}
+{"fn":"buildImagePrompt","args":[0,[]],"ok":"Generate an image (aspect ratio ): 0"}
+{"fn":"buildImagePrompt","args":["x","X"],"ok":"Generate an image (aspect ratio X): x"}
+{"fn":"buildImagePrompt","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},["a",1]],"ok":"Generate an image (aspect ratio a,1): [object Object]"}
+{"fn":"buildImagePrompt","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},["a",1]],"ok":"Generate an image (aspect ratio a,1): [object Object]"}
+{"fn":"buildImagePrompt","args":[[3,1,2],["a",1]],"ok":"Generate an image (aspect ratio a,1): 3,1,2"}
+{"fn":"buildImagePrompt","args":[[],{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":"Generate an image (aspect ratio [object Object]): "}
+{"fn":"buildImagePrompt","args":[[],{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":"Generate an image (aspect ratio [object Object]): "}
+{"fn":"buildImagePrompt","args":[[],[3,1,2]],"ok":"Generate an image (aspect ratio 3,1,2): "}

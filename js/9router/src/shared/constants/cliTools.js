@@ -1,3 +1,5 @@
+import rustSharedConstants from "../../../rust-runtime/shared-constants.js"
+
 // MITM Tools — IDE tools intercepted via MITM proxy
 export const MITM_TOOLS = {
   antigravity: {
@@ -607,17 +609,6 @@ gemini extensions install https://github.com/manalkaff/opendesign
 };
 
 // Get all provider models for mapping dropdown
-export const getProviderModelsForMapping = (providers) => {
-  const result = [];
-  providers.forEach(conn => {
-    if (conn.isActive && (conn.testStatus === "active" || conn.testStatus === "success")) {
-      result.push({
-        connectionId: conn.id,
-        provider: conn.provider,
-        name: conn.name,
-        models: conn.models || [],
-      });
-    }
-  });
-  return result;
-};
+// Rust port: rust/shared-constants. The JS body is disabled; Rust errors propagate.
+export const getProviderModelsForMapping = (providers) =>
+  rustSharedConstants.getProviderModelsForMapping(providers);

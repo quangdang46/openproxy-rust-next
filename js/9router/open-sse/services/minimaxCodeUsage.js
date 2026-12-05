@@ -9,9 +9,7 @@
 
 import { createHash } from "node:crypto";
 import { getLeaseToken, isLeaseConnection } from "./minimaxCodeLease.js";
-import { createRequire } from "node:module";
-const require = createRequire(import.meta.url);
-const rustUsage = require("../../../../rust/minimax-code-usage/index.cjs");
+import rustUsage from "../../rust-runtime/minimax-code-usage.js"
 
 const SIGN_SECRET = "I*7Cf%WZ#S&%1RlZJ&C2";
 

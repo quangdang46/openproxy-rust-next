@@ -82,9 +82,7 @@ fn js_to_string(v: &Value) -> String {
 /// `storageState?.cookies` must be an array; each entry needs a truthy `name`
 /// (any JS type — coerced via template literal) and a string `value`.
 pub fn cookie_header(storage_state: serde_json::Value) -> Result<serde_json::Value, String> {
-    let cookies = storage_state
-        .get("cookies")
-        .and_then(|c| c.as_array());
+    let cookies = storage_state.get("cookies").and_then(|c| c.as_array());
     let mut parts: Vec<String> = Vec::new();
     if let Some(list) = cookies {
         for cookie in list {
@@ -97,9 +95,7 @@ pub fn cookie_header(storage_state: serde_json::Value) -> Result<serde_json::Val
             }
             // `typeof cookie.value === "string"` — marker strings count.
             let value = cookie.get("value");
-            let value_is_string = value
-                .map(|v| js_typeof(v) == "string")
-                .unwrap_or(false);
+            let value_is_string = value.map(|v| js_typeof(v) == "string").unwrap_or(false);
             if !value_is_string {
                 continue;
             }

@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
   "unit": "src/app/api/providers/test-batch/",
   "language": "ts",
   "kind": "napi",
@@ -26,7 +26,7 @@
       "type_params": [],
       "uses_instanceof": false,
       "prints": true,
-      "reason": "Next.js route handler: getProviderConnections DB read + testSingleConnection live network probes + NextResponse \u2014 stays JS-side"
+      "reason": "Next.js route handler: getProviderConnections DB read + testSingleConnection live network probes + NextResponse — stays JS-side"
     }
   ],
   "notes": "POST reads request.json(), filters getProviderConnections by mode/providerId via getAuthGroup/isCompatibleProvider (private helpers using FREE_PROVIDERS/OAUTH_PROVIDERS/APIKEY_PROVIDERS constants), then awaits testSingleConnection per conn. All IO-bound; private helpers not exported. record impossible: module imports next/server (ERR_MODULE_NOT_FOUND under plain Node)."

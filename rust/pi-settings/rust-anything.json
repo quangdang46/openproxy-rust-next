@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
   "unit": "src/app/api/cli-tools/pi-settings/",
   "language": "ts",
   "kind": "napi",
@@ -18,7 +18,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "Next.js route handler: child_process exec + fs ~/.pi models.json + resolveCliApiKey + NextResponse \u2014 IO-bound; next/server unresolvable outside Next bundler"
+      "reason": "Next.js route handler: child_process exec + fs ~/.pi models.json + resolveCliApiKey + NextResponse — IO-bound; next/server unresolvable outside Next bundler"
     },
     {
       "name": "POST",
@@ -37,7 +37,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "Next.js route handler: child_process exec + fs ~/.pi models.json + resolveCliApiKey + NextResponse \u2014 IO-bound; next/server unresolvable outside Next bundler"
+      "reason": "Next.js route handler: child_process exec + fs ~/.pi models.json + resolveCliApiKey + NextResponse — IO-bound; next/server unresolvable outside Next bundler"
     },
     {
       "name": "DELETE",
@@ -49,7 +49,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "Next.js route handler: child_process exec + fs ~/.pi models.json + resolveCliApiKey + NextResponse \u2014 IO-bound; next/server unresolvable outside Next bundler"
+      "reason": "Next.js route handler: child_process exec + fs ~/.pi models.json + resolveCliApiKey + NextResponse — IO-bound; next/server unresolvable outside Next bundler"
     }
   ]
 }

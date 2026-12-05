@@ -1,234 +1,317 @@
-//! JS bindings for `gitbook/constants/`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! GitBook constants — i18n navigation helpers.
+//!
+//! Real-Rust port of `gitbook/constants/` (`languages.js`,
+//! `docsConfig.js`), migrated off the rust-anything JS-semantics
+//! scaffold. Exports:
+//! - `t(lang, key)` — `TRANSLATIONS[lang]?.[key] ||
+//!   TRANSLATIONS["en"][key] || key` (`docsConfig.js:217`).
+//! - `get_navigation(lang)` — localized nav tree (`docsConfig.js:222`).
+//! - `is_valid_lang(code)` — `LANG_CODES.includes(code)`
+//!   (`languages.js:13`).
+//! - `get_language(code)` — language record, falling back to the first
+//!   (`en`) entry (`languages.js:17`).
+//!
+//! The data tables (`LANGUAGES`, `NAV_STRUCTURE`, `TRANSLATIONS`) are
+//! embedded in `src/data.rs` / the `LANGUAGES` const below — they were
+//! `const` exports in JS.
+//!
+//! API boundary: arguments are `&serde_json::Value` — the parsed JS
+//! arguments — because JS coerces them with `ToPropertyKey`/`ToString`
+//! (numbers, arrays, objects all stringify before lookup). `t`
+//! returns `Value` because the fallback is the *original* `key`
+//! argument, which may be any JSON value.
+//!
+//! Recorded-case verification: `tests/recorded.rs` replays the
+//! rust-anything `cases.jsonl` corpus (124 cases) through the typed API.
+//!
+//! Documented divergences (`INTENTIONAL_CHANGE` candidates — see
+//! docs/migration/real-crate-migration.md):
+//! - **`Object.prototype` member keys.** JS `TRANSLATIONS["__proto__"]`
+//!   / `["constructor"]` reach live prototype members (truthy
+//!   non-strings); the typed lookup on the JSON table misses and falls
+//!   back to `en`/the key. Unreachable for real lang/key pairs.
+//! - **`String(number)` formatting** approximates JS
+//!   `Number.prototype.toString` (no exponent notation); identical for
+//!   the integer keys this data sees.
+//! - **Wire markers** (`$undefined`, `$utf16`, …) are plain objects to
+//!   real callers; the marker-aware helpers are kept so recorded
+//!   corpora still behave.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,wire,port}.rs` + `src/napi.rs` are the rust-anything
+//! port-format scaffold, compiled only under the non-default
+//! `napi-compat` feature so `index.cjs` keeps working during the
+//! JS→Rust transition. Slated for deletion — see `Cargo.toml`.
 
-use napi_derive::napi;
+mod data;
 
-pub mod js;
-pub mod port;
-pub mod wire;
-
-#[allow(unused_imports)]
+use data::{nav_structure, translations};
+use serde::Serialize;
 use serde_json::Value;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+pub const DEFAULT_LANG: &str = "en";
+
+/// One entry of the JS `LANGUAGES` const (`languages.js`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+pub struct Language {
+    pub code: &'static str,
+    pub name: &'static str,
+    pub native: &'static str,
+    pub flag: &'static str,
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
+/// The JS `LANGUAGES` const (`languages.js`).
+pub const LANGUAGES: &[Language] = &[
+    Language { code: "en", name: "English", native: "English", flag: "🇺🇸" },
+    Language { code: "vi", name: "Vietnamese", native: "Tiếng Việt", flag: "🇻🇳" },
+    Language { code: "zh-CN", name: "Chinese (Simplified)", native: "简体中文", flag: "🇨🇳" },
+    Language { code: "es", name: "Spanish", native: "Español", flag: "🇪🇸" },
+    Language { code: "ja", name: "Japanese", native: "日本語", flag: "🇯🇵" },
+];
+
+// ---------------------------------------------------------------------------
+// JS semantics helpers (plain-JSON subset; marker helpers kept for parity)
+// ---------------------------------------------------------------------------
+
+fn is_undefined(v: &Value) -> bool {
+    v.as_object()
+        .is_some_and(|o| o.len() == 1 && o.get("$undefined") == Some(&Value::Bool(true)))
+}
+
+/// Approximation of JS `String(number)` — see divergences.
+fn js_number_to_string(n: f64) -> String {
+    if n.is_nan() {
+        return "NaN".to_string();
+    }
+    if n.is_infinite() {
+        return if n > 0.0 { "Infinity".into() } else { "-Infinity".into() };
+    }
+    if n == n.trunc() && n.abs() < 1e21 {
+        format!("{n:.0}")
+    } else {
+        format!("{n}")
     }
 }
 
-/// `t`.
-#[napi(js_name = "t")]
-pub fn t(lang: String, key: String) -> napi::Result<String> {
-    run(move || {
-        let lang = crate::js::from_json(&lang)?;
-        let key = crate::js::from_json(&key)?;
-        let out = port::t(lang, key)?;
-        crate::js::to_json(&out)
-    })
+/// `v` as a JS number (`$num` marker or plain number).
+fn as_number(v: &Value) -> Option<f64> {
+    match v {
+        Value::Number(n) => n.as_f64(),
+        Value::Object(o) if o.len() == 1 => o.get("$num").and_then(|x| x.as_f64()),
+        _ => None,
+    }
 }
 
-/// `getNavigation`.
-#[napi(js_name = "getNavigation")]
-pub fn get_navigation(lang: String) -> napi::Result<String> {
-    run(move || {
-        let lang = crate::js::from_json(&lang)?;
-        let out = port::get_navigation(lang)?;
-        crate::js::to_json(&out)
-    })
-}
-
-/// `isValidLang`.
-#[napi(js_name = "isValidLang")]
-pub fn is_valid_lang(code: String) -> napi::Result<String> {
-    run(move || {
-        let code = crate::js::from_json(&code)?;
-        let out = port::is_valid_lang(code)?;
-        crate::js::to_json(&out)
-    })
-}
-
-/// `getLanguage`.
-#[napi(js_name = "getLanguage")]
-pub fn get_language(code: String) -> napi::Result<String> {
-    run(move || {
-        let code = crate::js::from_json(&code)?;
-        let out = port::get_language(code)?;
-        crate::js::to_json(&out)
-    })
-}
-
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-}
-
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    mut len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        if let Some((_, _, old)) = w.as_mut() {
-            // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-            let old = unsafe { old.as_mut() };
-            if let Some(owner) = old.get_mut(1) {
-                *owner = 0;
-            }
-        }
-        // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-        if let Some(owner) = unsafe { len.as_mut() }.get_mut(1) {
-            *owner = 1;
-        }
-        *w = Some((input, output, len));
-    });
-}
-
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
-
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
+/// JS `ToString` for `Array.prototype.join`/template elements:
+/// null/undefined → "", objects → "[object Object]" (markers excepted).
+fn elem_to_string(v: &Value) -> String {
+    match v {
+        Value::Null => String::new(),
+        Value::Bool(b) => b.to_string(),
+        Value::Number(_) => as_number(v).map(js_number_to_string).unwrap_or_default(),
+        Value::String(s) => s.clone(),
+        Value::Array(a) => a.iter().map(elem_to_string).collect::<Vec<_>>().join(","),
+        Value::Object(o) => {
+            if is_undefined(v) {
+                String::new()
+            } else if let Some(Value::String(s)) =
+                (o.len() == 1).then(|| o.get("$utf16")).flatten()
+            {
+                s.clone()
+            } else if o.len() == 1 {
+                if let Some(n) = as_number(v) {
+                    js_number_to_string(n)
+                } else {
+                    "[object Object]".to_string()
                 }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
+            } else {
+                "[object Object]".to_string()
             }
-            Ok(()) => {}
         }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
+    }
+}
+
+/// JS `ToPropertyKey` for `obj[key]` bracket access (hint-string
+/// ToPrimitive).
+fn prop_key(v: &Value) -> String {
+    match v {
+        Value::String(s) => s.clone(),
+        Value::Number(_) => as_number(v).map(js_number_to_string).unwrap_or_default(),
+        Value::Bool(b) => b.to_string(),
+        Value::Null => "null".to_string(),
+        Value::Array(a) => a.iter().map(elem_to_string).collect::<Vec<_>>().join(","),
+        Value::Object(o) => {
+            if is_undefined(v) {
+                "undefined".to_string()
+            } else if let Some(Value::String(s)) =
+                (o.len() == 1).then(|| o.get("$utf16")).flatten()
+            {
+                s.clone()
+            } else if o.len() == 1 {
+                if let Some(n) = as_number(v) {
+                    js_number_to_string(n)
+                } else {
+                    "[object Object]".to_string()
+                }
+            } else {
+                "[object Object]".to_string()
+            }
         }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
+    }
 }
 
-static S_T_0: wire::Schema = wire::Schema::Dyn;
-static S_T_1: wire::Schema = wire::Schema::Dyn;
-static S_T_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `t` over the binary wire.
-#[napi(js_name = "tWire")]
-pub fn t_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let lang: serde_json::Value = wire::read_value(r, &S_T_0)?;
-        let key: serde_json::Value = wire::read_value(r, &S_T_1)?;
-        let out = &port::t(lang, key)?;
-        wire::write_value(w, out, &S_T_OUT)?;
-        Ok(())
-    })
+/// JS truthiness (`||`, `&&`, `!`).
+fn js_truthy(v: &Value) -> bool {
+    match v {
+        Value::Null => false,
+        Value::Bool(b) => *b,
+        Value::Number(_) => as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
+        Value::String(s) => !s.is_empty(),
+        Value::Object(_) => !is_undefined(v),
+        Value::Array(_) => true,
+    }
 }
 
-static S_GET_NAVIGATION_0: wire::Schema = wire::Schema::Dyn;
-static S_GET_NAVIGATION_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `getNavigation` over the binary wire.
-#[napi(js_name = "getNavigationWire")]
-pub fn get_navigation_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let lang: serde_json::Value = wire::read_value(r, &S_GET_NAVIGATION_0)?;
-        let out = &port::get_navigation(lang)?;
-        wire::write_value(w, out, &S_GET_NAVIGATION_OUT)?;
-        Ok(())
-    })
+/// Strict string equality (`Array.prototype.includes` /
+/// `SameValueZero`): only an actual string (or `$utf16` marker) equal
+/// to `s` matches — no coercion.
+fn strict_string_eq(v: &Value, s: &str) -> bool {
+    match v {
+        Value::String(x) => x == s,
+        Value::Object(o) if o.len() == 1 => o
+            .get("$utf16")
+            .and_then(Value::as_str)
+            .is_some_and(|u| u == s),
+        _ => false,
+    }
 }
 
-static S_IS_VALID_LANG_0: wire::Schema = wire::Schema::Dyn;
-static S_IS_VALID_LANG_OUT: wire::Schema = wire::Schema::Dyn;
+// ---------------------------------------------------------------------------
+// Typed API
+// ---------------------------------------------------------------------------
 
-/// `isValidLang` over the binary wire.
-#[napi(js_name = "isValidLangWire")]
-pub fn is_valid_lang_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let code: serde_json::Value = wire::read_value(r, &S_IS_VALID_LANG_0)?;
-        let out = &port::is_valid_lang(code)?;
-        wire::write_value(w, out, &S_IS_VALID_LANG_OUT)?;
-        Ok(())
-    })
+/// Port of `t` (`gitbook/constants/docsConfig.js:217`).
+///
+/// `TRANSLATIONS[lang]?.[key] || TRANSLATIONS[DEFAULT_LANG][key] || key`.
+/// Returns the matched translation, else the *original* `key` argument
+/// (which may be any JSON value — hence `Value`).
+pub fn t(lang: &Value, key: &Value) -> Value {
+    let tr = translations();
+    let lang_key = prop_key(lang);
+    let key_key = prop_key(key);
+
+    // TRANSLATIONS[lang]?.[key]
+    let first = tr
+        .get(&lang_key)
+        .filter(|v| !v.is_null() && !is_undefined(v))
+        .and_then(|o| o.get(&key_key));
+    if first.is_some_and(js_truthy) {
+        return first.cloned().unwrap_or(Value::Null);
+    }
+
+    // TRANSLATIONS[DEFAULT_LANG][key]
+    let fallback = tr.get(DEFAULT_LANG).and_then(|o| o.get(&key_key));
+    if fallback.is_some_and(js_truthy) {
+        return fallback.cloned().unwrap_or(Value::Null);
+    }
+
+    key.clone()
 }
 
-static S_GET_LANGUAGE_0: wire::Schema = wire::Schema::Dyn;
-static S_GET_LANGUAGE_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `getLanguage` over the binary wire.
-#[napi(js_name = "getLanguageWire")]
-pub fn get_language_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let code: serde_json::Value = wire::read_value(r, &S_GET_LANGUAGE_0)?;
-        let out = &port::get_language(code)?;
-        wire::write_value(w, out, &S_GET_LANGUAGE_OUT)?;
-        Ok(())
-    })
+/// One item of a localized nav section.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct NavItem {
+    pub key: String,
+    pub slug: String,
+    pub title: String,
 }
+
+/// One section of the localized nav tree.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct NavSection {
+    pub key: String,
+    pub title: String,
+    pub items: Vec<NavItem>,
+}
+
+/// Port of `getNavigation` (`gitbook/constants/docsConfig.js:222`):
+/// `NAV_STRUCTURE.map(section => ({ key, title: t(lang, key), items:
+/// items.map(item => ({ key, slug, title: t(lang, key) })) }))`.
+pub fn get_navigation(lang: &Value) -> Vec<NavSection> {
+    let nav = nav_structure();
+    let sections = nav.as_array().cloned().unwrap_or_default();
+    let mut out = Vec::with_capacity(sections.len());
+    for section in &sections {
+        let s_key = section.get("key").cloned().unwrap_or(Value::Null);
+        let title = title_of(t(lang, &s_key));
+        let items = section
+            .get("items")
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default();
+        let mut mapped = Vec::with_capacity(items.len());
+        for item in &items {
+            let i_key = item.get("key").cloned().unwrap_or(Value::Null);
+            let slug = item
+                .get("slug")
+                .and_then(Value::as_str)
+                .unwrap_or_default()
+                .to_string();
+            let i_title = title_of(t(lang, &i_key));
+            mapped.push(NavItem {
+                key: prop_key(&i_key),
+                slug,
+                title: i_title,
+            });
+        }
+        out.push(NavSection {
+            key: prop_key(&s_key),
+            title,
+            items: mapped,
+        });
+    }
+    out
+}
+
+/// `t()` results for nav keys are always strings in practice (the keys
+/// are string literals); coerce defensively via `ToPropertyKey`.
+fn title_of(v: Value) -> String {
+    match v {
+        Value::String(s) => s,
+        other => prop_key(&other),
+    }
+}
+
+/// Port of `isValidLang` (`gitbook/constants/languages.js:13`):
+/// `LANG_CODES.includes(code)` — strict string equality, no coercion.
+pub fn is_valid_lang(code: &Value) -> bool {
+    LANGUAGES.iter().any(|l| strict_string_eq(code, l.code))
+}
+
+/// Port of `getLanguage` (`gitbook/constants/languages.js:17`): the
+/// matching `LANGUAGES` entry, or the first (`en`) entry as fallback.
+pub fn get_language(code: &Value) -> Language {
+    LANGUAGES
+        .iter()
+        .find(|l| strict_string_eq(code, l.code))
+        .or_else(|| LANGUAGES.first())
+        .copied()
+        .unwrap_or(Language {
+            code: DEFAULT_LANG,
+            name: "English",
+            native: "English",
+            flag: "🇺🇸",
+        })
+}
+
+// ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
+
+#[cfg(feature = "napi-compat")]
+pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
+#[cfg(feature = "napi-compat")]
+pub mod port;
+#[cfg(feature = "napi-compat")]
+pub(crate) mod wire;

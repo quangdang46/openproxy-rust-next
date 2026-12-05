@@ -1,0 +1,691 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "src/app/api/cli-tools/hermes-settings/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "hermes-settings",
+  "exports": [
+    {
+      "name": "getHermesRoot",
+      "file": "src/app/api/cli-tools/hermes-settings/hermesProfiles.js",
+      "line": 19,
+      "params": [
+        {
+          "name": "root",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getProfilesRoot",
+      "file": "src/app/api/cli-tools/hermes-settings/hermesProfiles.js",
+      "line": 20,
+      "params": [
+        {
+          "name": "root",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isValidProfileName",
+      "file": "src/app/api/cli-tools/hermes-settings/hermesProfiles.js",
+      "line": 22,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "resolveHermesHome",
+      "file": "src/app/api/cli-tools/hermes-settings/hermesProfiles.js",
+      "line": 31,
+      "params": [
+        {
+          "name": "profile",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "root",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "auxRoleRe",
+      "file": "src/app/api/cli-tools/hermes-settings/hermesYaml.js",
+      "line": 22,
+      "params": [
+        {
+          "name": "role",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "buildModelBlock",
+      "file": "src/app/api/cli-tools/hermes-settings/hermesYaml.js",
+      "line": 24,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "baseUrl",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "buildDelegationBlock",
+      "file": "src/app/api/cli-tools/hermes-settings/hermesYaml.js",
+      "line": 27,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "baseUrl",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "buildAuxRoleBlock",
+      "file": "src/app/api/cli-tools/hermes-settings/hermesYaml.js",
+      "line": 30,
+      "params": [
+        {
+          "name": "role",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "baseUrl",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseModelBlock",
+      "file": "src/app/api/cli-tools/hermes-settings/hermesYaml.js",
+      "line": 43,
+      "params": [
+        {
+          "name": "yaml",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "upsertModelBlock",
+      "file": "src/app/api/cli-tools/hermes-settings/hermesYaml.js",
+      "line": 55,
+      "params": [
+        {
+          "name": "yaml",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "newBlock",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "upsertDelegationBlock",
+      "file": "src/app/api/cli-tools/hermes-settings/hermesYaml.js",
+      "line": 63,
+      "params": [
+        {
+          "name": "yaml",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "newBlock",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "removeDelegationBlock",
+      "file": "src/app/api/cli-tools/hermes-settings/hermesYaml.js",
+      "line": 68,
+      "params": [
+        {
+          "name": "yaml",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "upsertAuxRole",
+      "file": "src/app/api/cli-tools/hermes-settings/hermesYaml.js",
+      "line": 70,
+      "params": [
+        {
+          "name": "yaml",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "role",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "roleBlock",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "removeAuxRole",
+      "file": "src/app/api/cli-tools/hermes-settings/hermesYaml.js",
+      "line": 81,
+      "params": [
+        {
+          "name": "yaml",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "role",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseAuxRoles",
+      "file": "src/app/api/cli-tools/hermes-settings/hermesYaml.js",
+      "line": 90,
+      "params": [
+        {
+          "name": "yaml",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseDelegationBlock",
+      "file": "src/app/api/cli-tools/hermes-settings/hermesYaml.js",
+      "line": 103,
+      "params": [
+        {
+          "name": "yaml",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "removeModelBlock",
+      "file": "src/app/api/cli-tools/hermes-settings/hermesYaml.js",
+      "line": 110,
+      "params": [
+        {
+          "name": "yaml",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "upsertEnvVar",
+      "file": "src/app/api/cli-tools/hermes-settings/hermesYaml.js",
+      "line": 117,
+      "params": [
+        {
+          "name": "envText",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "key",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "removeEnvVar",
+      "file": "src/app/api/cli-tools/hermes-settings/hermesYaml.js",
+      "line": 124,
+      "params": [
+        {
+          "name": "envText",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "key",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "has9RouterConfig",
+      "file": "src/app/api/cli-tools/hermes-settings/hermesYaml.js",
+      "line": 130,
+      "params": [
+        {
+          "name": "modelCfg",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isCustomBlock",
+      "file": "src/app/api/cli-tools/hermes-settings/hermesYaml.js",
+      "line": 137,
+      "params": [
+        {
+          "name": "cfg",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseSttBlock",
+      "file": "src/app/api/cli-tools/hermes-settings/hermesYaml.js",
+      "line": 165,
+      "params": [
+        {
+          "name": "yaml",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "is9RouterStt",
+      "file": "src/app/api/cli-tools/hermes-settings/hermesYaml.js",
+      "line": 196,
+      "params": [
+        {
+          "name": "cfg",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "buildSttBlock",
+      "file": "src/app/api/cli-tools/hermes-settings/hermesYaml.js",
+      "line": 199,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "baseUrl",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "upsertStt9Router",
+      "file": "src/app/api/cli-tools/hermes-settings/hermesYaml.js",
+      "line": 230,
+      "params": [
+        {
+          "name": "yaml",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "baseUrl",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "removeStt9Router",
+      "file": "src/app/api/cli-tools/hermes-settings/hermesYaml.js",
+      "line": 249,
+      "params": [
+        {
+          "name": "yaml",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "dirExists",
+      "file": "src/app/api/cli-tools/hermes-settings/hermesProfiles.js",
+      "line": 48,
+      "params": [
+        {
+          "name": "dir",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "fs.stat IO — stays JS-side"
+    },
+    {
+      "name": "isProfileHome",
+      "file": "src/app/api/cli-tools/hermes-settings/hermesProfiles.js",
+      "line": 58,
+      "params": [
+        {
+          "name": "dir",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "fs.stat IO over IDENTITY_FILES — stays JS-side"
+    },
+    {
+      "name": "listProfiles",
+      "file": "src/app/api/cli-tools/hermes-settings/hermesProfiles.js",
+      "line": 112,
+      "params": [
+        {
+          "name": "root",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "fs.readdir/readFile IO — stays JS-side"
+    },
+    {
+      "name": "GET",
+      "file": "src/app/api/cli-tools/hermes-settings/route.js",
+      "line": 106,
+      "params": [
+        {
+          "name": "request",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "Next.js route handler: child_process exec + fs + NextResponse — stays JS-side"
+    },
+    {
+      "name": "POST",
+      "file": "src/app/api/cli-tools/hermes-settings/route.js",
+      "line": 193,
+      "params": [
+        {
+          "name": "request",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "Next.js route handler: request.json + fs writes + NextResponse — stays JS-side"
+    },
+    {
+      "name": "DELETE",
+      "file": "src/app/api/cli-tools/hermes-settings/route.js",
+      "line": 270,
+      "params": [
+        {
+          "name": "request",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "Next.js route handler: fs reads/writes + NextResponse — stays JS-side"
+    }
+  ]
+}

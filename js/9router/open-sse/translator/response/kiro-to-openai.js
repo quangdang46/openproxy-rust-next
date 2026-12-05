@@ -5,7 +5,7 @@ import { kiroToOpenAIResponse as origKiroToOpenAIResponse } from "./.kiro-to-ope
 import { revive } from "../../../../../rust/kiro-to-openai/revive.mjs";
 
 const require = createRequire(import.meta.url);
-const rustKiro = require("../../../../../rust/kiro-to-openai/index.cjs");
+import rustKiro from "../../../rust-runtime/kiro-to-openai.js"
 
 // Mirrors index.cjs's wDyn encoder: returns false for anything the wire
 // cannot represent. `seen` tracks the current recursion path only, so DAG

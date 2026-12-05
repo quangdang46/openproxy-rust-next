@@ -12,7 +12,7 @@ import { createRequire } from "node:module";
 // js_only: encodeRequest/buildChatRequest/generateCursorBody/generateToolResultBody
 // (uuidv4), wrapConnectRPCFrame/parseConnectRPCFrame (zlib), encodeMetadata (env/date).
 const require = createRequire(import.meta.url);
-const rustCPB = require("../../../../rust/cursor-protobuf/index.cjs");
+import rustCPB from "../../rust-runtime/cursor-protobuf.js"
 
 const DEBUG = process.env.CURSOR_PROTOBUF_DEBUG === "1";
 const log = (tag, ...args) => DEBUG && console.log(`[PROTOBUF:${tag}]`, ...args);

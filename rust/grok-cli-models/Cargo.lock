@@ -134,13 +134,12 @@ dependencies = [
 
 [[package]]
 name = "grokclimodels-rs"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "js-bridge",
  "napi",
  "napi-build",
  "napi-derive",
- "serde",
  "serde_json",
 ]
 

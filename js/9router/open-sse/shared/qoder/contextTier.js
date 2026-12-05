@@ -19,10 +19,7 @@
  * Pure functions, no I/O — the executor wires them into buildQoderRequestBody.
  */
 
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustQoderContextTier = require("../../../../../rust/qoder-context-tier/index.cjs");
+import rustQoderContextTier from "../../../rust-runtime/qoder-context-tier.js"
 
 /** "200K" | "1M" | "204800" | 204800 → integer token count (0 when unparseable). */
 // Rust port: rust/qoder-context-tier. The JS body is disabled; Rust errors propagate.

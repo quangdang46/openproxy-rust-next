@@ -1,15 +1,5 @@
 {
   "unit": "open-sse/services/usage/",
-  "files": 917,
-  "fingerprint": "6a4719f815b89e40",
-  "loosened": {
-    "float_tolerance": null,
-    "ignore_key_order": false,
-    "messages": false
-  },
-  "cases": 6476,
-  "cases_hash": "65ce79b17b358cbd",
-  "generated": 6476,
-  "dropped": 0,
-  "inapplicable": 0
+  "files": 24,
+  "fingerprint": "889ed8b0dd929d1c"
 }

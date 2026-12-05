@@ -5,6 +5,7 @@ import { XAI_CONFIG, XAI_PKCE_VERIFIER_BYTES } from "../constants/xai.js";
 import { startLocalServer } from "../utils/server.js";
 import { generateCodeVerifier, generateCodeChallenge, generateState } from "../utils/pkce.js";
 import { spinner as createSpinner } from "../utils/ui.js";
+import rustOauthServices from "../../../../rust-runtime/oauth-services.js"
 
 /**
  * xAI (Grok) OAuth Service
@@ -19,31 +20,11 @@ import { spinner as createSpinner } from "../utils/ui.js";
  *  5. id_token email decode (no signature verify, mirrors Go)
  */
 
-const BASE64_BLOCK_SIZE = 4;
-
 let cachedDiscovery = null;
 
+// Rust port: rust/oauth-services. The JS body is disabled; Rust errors propagate.
 export function validateOAuthEndpoint(rawUrl, field) {
-  const value = String(rawUrl || "").trim();
-  if (!value) throw new Error(`xai discovery ${field} is empty`);
-
-  let parsed;
-  try {
-    parsed = new URL(value);
-  } catch (err) {
-    throw new Error(`xai discovery ${field} is invalid: ${err.message}`);
-  }
-
-  if (parsed.protocol !== "https:") {
-    throw new Error(`xai discovery ${field} must use https: ${value}`);
-  }
-
-  const host = parsed.hostname.toLowerCase().trim();
-  if (host !== "x.ai" && !host.endsWith(".x.ai")) {
-    throw new Error(`xai discovery ${field} host ${host} is not on x.ai`);
-  }
-
-  return value;
+  return rustOauthServices.validateOAuthEndpoint(rawUrl, field);
 }
 
 /**
@@ -79,19 +60,9 @@ export async function discoverEndpoints() {
  * Decode the `email` claim from an id_token JWT. No signature verification —
  * mirrors CLIProxyAPI Go behavior. Returns undefined if not parseable.
  */
+// Rust port: rust/oauth-services. The JS body is disabled; Rust errors propagate.
 export function decodeIdTokenEmail(idToken) {
-  if (!idToken || typeof idToken !== "string") return undefined;
-  const parts = idToken.split(".");
-  if (parts.length !== 3) return undefined;
-  try {
-    const base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
-    const padding = (BASE64_BLOCK_SIZE - (base64.length % BASE64_BLOCK_SIZE)) % BASE64_BLOCK_SIZE;
-    const json = Buffer.from(base64 + "=".repeat(padding), "base64").toString("utf8");
-    const payload = JSON.parse(json);
-    return payload.email || payload.preferred_username || payload.sub || undefined;
-  } catch {
-    return undefined;
-  }
+  return rustOauthServices.decodeIdTokenEmail(idToken);
 }
 
 export class XaiService extends OAuthService {

@@ -1,0 +1,101 @@
+{"fn":"resolveModelOptions","args":["x",{"a":{"b":"c"}}],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":[null,[]],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":[{"a":"b"},[]],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[{"a":{"b":"c"}},[]],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[null,true],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":[0,["a",1]],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":[{"a":{"b":"c"}},null],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[0,0],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":[{},"x"],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[null,{}],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":[null,"x"],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":[0,true],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":[null,{"a":"b"}],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":[{},{"a":"b"}],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[true,0],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[{"a":{"b":"c"}},["a",1]],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":["x",{"a":"b"}],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":[{"a":{"b":"c"}},true],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[{"a":{"b":"c"}},0],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[[],[]],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[null,{"a":{"b":"c"}}],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":[{},{"a":{"b":"c"}}],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[["a",1],{"a":{"b":"c"}}],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[{},0],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[true,true],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":["x",null],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":["x","x"],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":["x",0],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":[["a",1],"x"],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[{"a":"b"},true],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[["a",1],{}],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[true,{"a":{"b":"c"}}],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":["x",true],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":[{"a":"b"},0],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[["a",1],[]],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[{},null],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[0,"x"],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":[true,[]],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[{"a":"b"},["a",1]],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[[],true],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[["a",1],{"a":"b"}],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[[],null],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[null,0],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":[{},{}],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[["a",1],null],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[{"a":"b"},"x"],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[true,{"a":"b"}],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[{"a":"b"},{}],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[["a",1],["a",1]],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[{"a":{"b":"c"}},{"a":"b"}],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[[],"x"],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[[],{"a":"b"}],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[0,null],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":[0,{"a":{"b":"c"}}],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":[["a",1],0],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[{"a":"b"},{"a":{"b":"c"}}],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[{"a":{"b":"c"}},{}],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[0,{}],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":[true,null],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[0,[]],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":[[],{"a":{"b":"c"}}],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[true,["a",1]],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[{"a":{"b":"c"}},"x"],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":["x",["a",1]],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":[true,"x"],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[{},["a",1]],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[{"a":"b"},null],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[[],0],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[true,{}],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[null,null],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":["x",{}],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":[null,["a",1]],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":["x",[]],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":[{},[]],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[{"a":"b"},{"a":"b"}],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[{},true],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[[],["a",1]],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[["a",1],true],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[[],{}],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":["X","x"],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":[0,{"a":"b"}],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":["x","X"],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":{"b":"c"}}],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":{"b":"c"}}],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":[[3,1,2],{"a":{"b":"c"}}],"error":"(model || \"\").toLowerCase is not a function"}
+{"fn":"resolveModelOptions","args":["x",{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":["x",{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"resolveModelOptions","args":["x",[3,1,2]],"ok":{"modelType":"default","thinkingEnabled":false,"searchEnabled":false}}
+{"fn":"parseDeepSeekErrorPayload","args":[null],"ok":null}
+{"fn":"parseDeepSeekErrorPayload","args":[{"a":"b"}],"ok":null}
+{"fn":"parseDeepSeekErrorPayload","args":[{}],"ok":null}
+{"fn":"parseDeepSeekErrorPayload","args":[[]],"ok":null}
+{"fn":"parseDeepSeekErrorPayload","args":[{"a":{"b":"c"}}],"ok":null}
+{"fn":"parseDeepSeekErrorPayload","args":["x"],"ok":null}
+{"fn":"parseDeepSeekErrorPayload","args":[true],"ok":null}
+{"fn":"parseDeepSeekErrorPayload","args":[["a",1]],"ok":null}
+{"fn":"parseDeepSeekErrorPayload","args":[0],"ok":null}
+{"fn":"parseDeepSeekErrorPayload","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":null}
+{"fn":"parseDeepSeekErrorPayload","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":null}
+{"fn":"parseDeepSeekErrorPayload","args":[[3,1,2]],"ok":null}

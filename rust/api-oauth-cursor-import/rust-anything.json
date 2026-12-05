@@ -1,24 +1,24 @@
 {
- "schema": "rust-anything/bridge@1",
- "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
- "unit": "src/app/api/oauth/cursor/import/",
- "language": "ts",
- "kind": "napi",
- "crate_name": "api-oauth-cursor-import",
- "exports": [],
- "classes": [],
- "js_only": [
-  {
-   "name": "POST",
-   "file": "src/app/api/oauth/cursor/import/route.js",
-   "line": 13,
-   "reason": "Next.js route handler: request.json(), CursorService token validation, createProviderConnection DB write, NextResponse \u2014 framework IO, stays in JS"
-  },
-  {
-   "name": "GET",
-   "file": "src/app/api/oauth/cursor/import/route.js",
-   "line": 77,
-   "reason": "Next.js route handler returning NextResponse.json with CursorService instructions \u2014 framework IO, stays in JS"
-  }
- ]
+  "schema": "rust-anything/bridge@1",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
+  "unit": "src/app/api/oauth/cursor/import/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "api-oauth-cursor-import",
+  "exports": [],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "POST",
+      "file": "src/app/api/oauth/cursor/import/route.js",
+      "line": 13,
+      "reason": "Next.js route handler: request.json(), CursorService token validation, createProviderConnection DB write, NextResponse — framework IO, stays in JS"
+    },
+    {
+      "name": "GET",
+      "file": "src/app/api/oauth/cursor/import/route.js",
+      "line": 77,
+      "reason": "Next.js route handler returning NextResponse.json with CursorService instructions — framework IO, stays in JS"
+    }
+  ]
 }

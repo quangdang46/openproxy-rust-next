@@ -489,11 +489,11 @@ fn kiro_model_parts(model: &Value) -> (Value, bool, bool) {
             agentic = true;
             current = json!(s[..s.len() - KIRO_AGENTIC_SUFFIX.len()]);
         }
-        if let Some(s2) = js_str(&current) {
-            if s2.ends_with(KIRO_THINKING_SUFFIX) {
-                thinking = true;
-                current = json!(s2[..s2.len() - KIRO_THINKING_SUFFIX.len()]);
-            }
+        if let Some(s2) = js_str(&current)
+            && s2.ends_with(KIRO_THINKING_SUFFIX)
+        {
+            thinking = true;
+            current = json!(s2[..s2.len() - KIRO_THINKING_SUFFIX.len()]);
         }
         if let Some(s3) = js_str(&current) {
             return (

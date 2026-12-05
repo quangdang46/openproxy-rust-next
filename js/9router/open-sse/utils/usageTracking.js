@@ -9,7 +9,7 @@
 import { createRequire } from "node:module";
 import { FORMATS } from "../translator/formats.js";
 const require = createRequire(import.meta.url);
-const rustUsageTracking = require("../../../../rust/usage-tracking/index.cjs");
+import rustUsageTracking from "../../rust-runtime/usage-tracking.js"
 
 // Legacy per-chunk usage console line; off by default (superseded by "📊 done")
 const DEBUG_USAGE = process.env.LOG_USAGE_VERBOSE === "1";

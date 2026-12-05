@@ -1,293 +1,151 @@
-//! JS bindings for `open-sse/executors/chatgpt-web/firstParty.js`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! Typed API for `open-sse/executors/chatgpt-web/firstParty.js` — the
+//! ChatGPT Web first-party module contract scanner, asset-candidate
+//! filters, bridge-load-failure describer, and direct-model resolver.
+//!
+//! # Crate layout
+//!
+//! - The functions below are the supported, typed Rust API (default
+//!   build). `port` stays compiled unconditionally: it is the verified
+//!   pure-Rust engine (no napi dependencies) the typed API delegates
+//!   to — see `docs/migration/real-crate-migration.md` §6a / the
+//!   `web-tools` precedent.
+//! - `js`/`utf16` are the wire-marker/UTF-16 helpers `port` needs.
+//! - `wire` + `napi` exist only under the non-default `napi-compat`
+//!   feature — the transition bridge for `index.cjs` (GOAL.md
+//!   directive 4).
+//!
+//! # JS semantics preserved by `port`
+//!
+//! The original operates on raw JS values: `source.match` /
+//! `signals.length` / `signals.find` property-access TypeErrors,
+//! `js_to_string` coercion of non-string args, iterable protocols
+//! (strings iterate code points, `$map`/`$set`/`$bytes` markers),
+//! SameValueZero dedupe, and `new URL` resolution. The typed API
+//! below takes Rust types for the supported paths; the full
+//! JS-value semantics remain in [`port`].
 
-use napi_derive::napi;
+#![allow(non_snake_case)]
+
+use serde_json::Value;
 
 pub mod js;
 pub mod port;
-pub mod wire;
-
-#[allow(unused_imports)]
-use serde_json::Value;
 pub mod utf16;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+#[cfg(feature = "napi-compat")]
+pub mod wire;
+#[cfg(feature = "napi-compat")]
+mod napi;
+
+/// `parseChatGptWebFirstPartyModuleContract` — scans a first-party
+/// module's source text for the five contract regexes
+/// (`finalizeRequirements`, `proofManager`, `turnstileManager`,
+/// `requestClient`, `buildSentinelHeaders`) and resolves each local
+/// binding to its exported name. Returns the contract object
+/// `{finalizeRequirements, proofManager, turnstileManager,
+/// requestClient, buildSentinelHeaders}`.
+///
+/// Errors carry the JS text verbatim (`Error: ChatGPT Web first-party
+/// module contract was not found`, `... exports were not found`).
+/// The typed API takes `&str`; non-string `source` TypeErrors stay in
+/// [`port::parse_chat_gpt_web_first_party_module_contract`].
+pub fn parse_module_contract(source: &str) -> Result<Value, String> {
+    port::parse_chat_gpt_web_first_party_module_contract(Value::String(source.to_string()))
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// `collectChatGptWebFirstPartyAssetCandidates` over typed URL lists:
+/// concatenates `resource_urls` then `module_preload_urls`,
+/// SameValueZero-dedupes, and keeps only `https://chatgpt.com` asset
+/// URLs (same path rules as the JS original).
+///
+/// The JS original accepts any iterable (strings iterate code
+/// points); the typed API covers the array-of-strings path — other
+/// iterable shapes stay in
+/// [`port::collect_chat_gpt_web_first_party_asset_candidates`].
+pub fn collect_asset_candidates(
+    resource_urls: &[String],
+    module_preload_urls: &[String],
+) -> Vec<String> {
+    let to_values = |items: &[String]| {
+        Value::Array(items.iter().map(|s| Value::String(s.clone())).collect())
+    };
+    port::collect_chat_gpt_web_first_party_asset_candidates(
+        to_values(resource_urls),
+        to_values(module_preload_urls),
+    )
+    .ok()
+    .and_then(|v| v.as_array().cloned())
+    .unwrap_or_default()
+    .iter()
+    .filter_map(|v| v.as_str().map(str::to_string))
+    .collect()
 }
 
-/// `parseChatGptWebFirstPartyModuleContract`.
-#[napi(js_name = "parseChatGptWebFirstPartyModuleContract")]
-pub fn parse_chat_gpt_web_first_party_module_contract(source: String) -> napi::Result<String> {
-    run(move || {
-        let source = crate::js::from_json(&source)?;
-        let out = port::parse_chat_gpt_web_first_party_module_contract(source)?;
-        crate::js::to_json(&out)
-    })
+/// `extractChatGptWebFirstPartyAssetReferences` — scans `source`
+/// (JavaScript module text) for `"./name.js"`/`'./name.js'` literals
+/// and resolves each against `parent_asset_url`, keeping only
+/// `https://chatgpt.com` asset URLs, de-duplicated in first-seen
+/// order. An unparseable parent URL yields an empty list (the JS
+/// `new URL` throw is caught per-match).
+///
+/// The JS original coerces both args via `ToString`; the typed API
+/// takes `&str` — non-string coercions stay in
+/// [`port::extract_chat_gpt_web_first_party_asset_references`].
+pub fn extract_asset_references(source: &str, parent_asset_url: &str) -> Vec<String> {
+    port::extract_chat_gpt_web_first_party_asset_references(
+        Value::String(source.to_string()),
+        Value::String(parent_asset_url.to_string()),
+    )
+    .ok()
+    .and_then(|v| v.as_array().cloned())
+    .unwrap_or_default()
+    .iter()
+    .filter_map(|v| v.as_str().map(str::to_string))
+    .collect()
 }
 
-/// `collectChatGptWebFirstPartyAssetCandidates`.
-#[napi(js_name = "collectChatGptWebFirstPartyAssetCandidates")]
-pub fn collect_chat_gpt_web_first_party_asset_candidates(
-    resource_urls: String,
-    module_preload_urls: String,
-) -> napi::Result<String> {
-    run(move || {
-        let resource_urls = crate::js::from_json(&resource_urls)?;
-        let module_preload_urls = crate::js::from_json(&module_preload_urls)?;
-        let out = port::collect_chat_gpt_web_first_party_asset_candidates(
-            resource_urls,
-            module_preload_urls,
-        )?;
-        crate::js::to_json(&out)
-    })
+/// One captured page signal for [`describe_bridge_load_failure`] —
+/// the `{kind, detail}` shape the JS original reads off each entry.
+/// `kind` is `"csp"` or `"requestfailed"` (other values rank last);
+/// `detail` is emitted verbatim via the JS `String()` coercion — pass
+/// an already-stringified detail.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct BridgeSignal {
+    pub kind: String,
+    pub detail: String,
 }
 
-/// `extractChatGptWebFirstPartyAssetReferences`.
-#[napi(js_name = "extractChatGptWebFirstPartyAssetReferences")]
-pub fn extract_chat_gpt_web_first_party_asset_references(
-    source: String,
-    parent_asset_url: String,
-) -> napi::Result<String> {
-    run(move || {
-        let source = crate::js::from_json(&source)?;
-        let parent_asset_url = crate::js::from_json(&parent_asset_url)?;
-        let out =
-            port::extract_chat_gpt_web_first_party_asset_references(source, parent_asset_url)?;
-        crate::js::to_json(&out)
-    })
+/// `describeBridgeLoadFailure` — builds the diagnostic message for a
+/// failed first-party bridge load. Empty input →
+/// `"ChatGPT Web first-party bridge module failed to load (no CSP
+/// violation, failed request or page error was captured)"`; otherwise
+/// the first `csp` signal (else first `requestfailed`, else index 0)
+/// is rendered as `"... failed to load: {kind}: {detail}"`.
+///
+/// The JS original throws TypeErrors for nullish/non-array `signals`
+/// (`length`/`find` property access); a Rust slice is always a real
+/// array, so those paths stay in
+/// [`port::describe_bridge_load_failure`].
+pub fn describe_bridge_load_failure(signals: &[BridgeSignal]) -> String {
+    let input = Value::Array(
+        signals
+            .iter()
+            .map(|s| {
+                serde_json::json!({"kind": s.kind, "detail": s.detail})
+            })
+            .collect(),
+    );
+    port::describe_bridge_load_failure(input)
+        .ok()
+        .and_then(|v| v.as_str().map(str::to_string))
+        .unwrap_or_default()
 }
 
-/// `describeBridgeLoadFailure`.
-#[napi(js_name = "describeBridgeLoadFailure")]
-pub fn describe_bridge_load_failure(signals: String) -> napi::Result<String> {
-    run(move || {
-        let signals = crate::js::from_json(&signals)?;
-        let out = port::describe_bridge_load_failure(signals)?;
-        crate::js::to_json(&out)
-    })
-}
-
-/// `directModel`.
-#[napi(js_name = "directModel")]
-pub fn direct_model(selection: String) -> napi::Result<String> {
-    run(move || {
-        let selection = crate::js::from_json(&selection)?;
-        let out = port::direct_model(selection)?;
-        crate::js::to_json(&out)
-    })
-}
-
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-}
-
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    mut len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        if let Some((_, _, old)) = w.as_mut() {
-            // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-            let old = unsafe { old.as_mut() };
-            if let Some(owner) = old.get_mut(1) {
-                *owner = 0;
-            }
-        }
-        // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-        if let Some(owner) = unsafe { len.as_mut() }.get_mut(1) {
-            *owner = 1;
-        }
-        *w = Some((input, output, len));
-    });
-}
-
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
-
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
-                }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
-            }
-            Ok(()) => {}
-        }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
-        }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
-}
-
-static S_PARSE_CHAT_GPT_WEB_FIRST_PARTY_MODULE_CONTRACT_0: wire::Schema = wire::Schema::Dyn;
-static S_PARSE_CHAT_GPT_WEB_FIRST_PARTY_MODULE_CONTRACT_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `parseChatGptWebFirstPartyModuleContract` over the binary wire.
-#[napi(js_name = "parseChatGptWebFirstPartyModuleContractWire")]
-pub fn parse_chat_gpt_web_first_party_module_contract_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let source: serde_json::Value =
-            wire::read_value(r, &S_PARSE_CHAT_GPT_WEB_FIRST_PARTY_MODULE_CONTRACT_0)?;
-        let out = &port::parse_chat_gpt_web_first_party_module_contract(source)?;
-        wire::write_value(
-            w,
-            out,
-            &S_PARSE_CHAT_GPT_WEB_FIRST_PARTY_MODULE_CONTRACT_OUT,
-        )?;
-        Ok(())
-    })
-}
-
-static S_COLLECT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_CANDIDATES_0: wire::Schema = wire::Schema::Dyn;
-static S_COLLECT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_CANDIDATES_1: wire::Schema = wire::Schema::Dyn;
-static S_COLLECT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_CANDIDATES_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `collectChatGptWebFirstPartyAssetCandidates` over the binary wire.
-#[napi(js_name = "collectChatGptWebFirstPartyAssetCandidatesWire")]
-pub fn collect_chat_gpt_web_first_party_asset_candidates_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let resource_urls: serde_json::Value =
-            wire::read_value(r, &S_COLLECT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_CANDIDATES_0)?;
-        let module_preload_urls: serde_json::Value =
-            wire::read_value(r, &S_COLLECT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_CANDIDATES_1)?;
-        let out = &port::collect_chat_gpt_web_first_party_asset_candidates(
-            resource_urls,
-            module_preload_urls,
-        )?;
-        wire::write_value(
-            w,
-            out,
-            &S_COLLECT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_CANDIDATES_OUT,
-        )?;
-        Ok(())
-    })
-}
-
-static S_EXTRACT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_REFERENCES_0: wire::Schema = wire::Schema::Dyn;
-static S_EXTRACT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_REFERENCES_1: wire::Schema = wire::Schema::Dyn;
-static S_EXTRACT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_REFERENCES_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `extractChatGptWebFirstPartyAssetReferences` over the binary wire.
-#[napi(js_name = "extractChatGptWebFirstPartyAssetReferencesWire")]
-pub fn extract_chat_gpt_web_first_party_asset_references_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let source: serde_json::Value =
-            wire::read_value(r, &S_EXTRACT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_REFERENCES_0)?;
-        let parent_asset_url: serde_json::Value =
-            wire::read_value(r, &S_EXTRACT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_REFERENCES_1)?;
-        let out =
-            &port::extract_chat_gpt_web_first_party_asset_references(source, parent_asset_url)?;
-        wire::write_value(
-            w,
-            out,
-            &S_EXTRACT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_REFERENCES_OUT,
-        )?;
-        Ok(())
-    })
-}
-
-static S_DESCRIBE_BRIDGE_LOAD_FAILURE_0: wire::Schema = wire::Schema::Dyn;
-static S_DESCRIBE_BRIDGE_LOAD_FAILURE_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `describeBridgeLoadFailure` over the binary wire.
-#[napi(js_name = "describeBridgeLoadFailureWire")]
-pub fn describe_bridge_load_failure_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let signals: serde_json::Value = wire::read_value(r, &S_DESCRIBE_BRIDGE_LOAD_FAILURE_0)?;
-        let out = &port::describe_bridge_load_failure(signals)?;
-        wire::write_value(w, out, &S_DESCRIBE_BRIDGE_LOAD_FAILURE_OUT)?;
-        Ok(())
-    })
-}
-
-static S_DIRECT_MODEL_0: wire::Schema = wire::Schema::Dyn;
-static S_DIRECT_MODEL_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `directModel` over the binary wire.
-#[napi(js_name = "directModelWire")]
-pub fn direct_model_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let selection: serde_json::Value = wire::read_value(r, &S_DIRECT_MODEL_0)?;
-        let out = &port::direct_model(selection)?;
-        wire::write_value(w, out, &S_DIRECT_MODEL_OUT)?;
-        Ok(())
-    })
+/// `directModel` — resolves a chat `selection` spec to the upstream
+/// model + reason. `selection` is a JSON document (`{kind,
+/// thinkEnabled?, modelLabel?, effortIndex?}`); the JS original's
+/// property-access semantics on missing/non-object selections stay
+/// in [`port::direct_model`].
+pub fn direct_model(selection: &Value) -> Result<Value, String> {
+    port::direct_model(selection.clone())
 }

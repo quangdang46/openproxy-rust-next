@@ -1,373 +1,137 @@
-{"fn":"normalizeChatGptWebStorageState","args":[{"a":{"b":"c"}}],"error":"ChatGPT Web browser storage state is invalid","error_type":"Error","post":true}
-{"fn":"normalizeChatGptWebStorageState","args":["x"],"error":"ChatGPT Web browser storage state is invalid","error_type":"Error","post":true}
-{"fn":"normalizeChatGptWebStorageState","args":[{}],"error":"ChatGPT Web browser storage state is invalid","error_type":"Error","post":true}
-{"fn":"normalizeChatGptWebStorageState","args":[0],"error":"ChatGPT Web browser storage state is invalid","error_type":"Error","post":true}
-{"fn":"normalizeChatGptWebStorageState","args":[["a",1]],"error":"ChatGPT Web browser storage state is invalid","error_type":"Error","post":true}
-{"fn":"normalizeChatGptWebStorageState","args":[null],"error":"ChatGPT Web browser storage state is invalid","error_type":"Error","post":true}
-{"fn":"normalizeChatGptWebStorageState","args":[true],"error":"ChatGPT Web browser storage state is invalid","error_type":"Error","post":true}
-{"fn":"normalizeChatGptWebStorageState","args":[[]],"error":"ChatGPT Web browser storage state is invalid","error_type":"Error","post":true}
-{"fn":"normalizeChatGptWebStorageState","args":[{"a":"b"}],"error":"ChatGPT Web browser storage state is invalid","error_type":"Error","post":true}
-{"fn":"normalizeChatGptWebStorageState","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"ChatGPT Web browser storage state is invalid","error_type":"Error","post":true}
-{"fn":"normalizeChatGptWebStorageState","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"ChatGPT Web browser storage state is invalid","error_type":"Error","post":true}
-{"fn":"normalizeChatGptWebStorageState","args":[[3,1,2]],"error":"ChatGPT Web browser storage state is invalid","error_type":"Error","post":true}
-{"fn":"chatGptWebStorageStateFromCookieHeader","args":[true],"error":"raw.trim is not a function","error_type":"TypeError","post":true}
-{"fn":"chatGptWebStorageStateFromCookieHeader","args":[0],"error":"raw.trim is not a function","error_type":"TypeError","post":true}
-{"fn":"chatGptWebStorageStateFromCookieHeader","args":[null],"error":"Cannot read properties of null (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"chatGptWebStorageStateFromCookieHeader","args":[[]],"error":"raw.trim is not a function","error_type":"TypeError","post":true}
-{"fn":"chatGptWebStorageStateFromCookieHeader","args":[["a",1]],"error":"raw.trim is not a function","error_type":"TypeError","post":true}
-{"fn":"chatGptWebStorageStateFromCookieHeader","args":[{"a":{"b":"c"}}],"error":"raw.trim is not a function","error_type":"TypeError","post":true}
-{"fn":"chatGptWebStorageStateFromCookieHeader","args":[{}],"error":"raw.trim is not a function","error_type":"TypeError","post":true}
-{"fn":"chatGptWebStorageStateFromCookieHeader","args":["x"],"ok":{"cookies":[{"name":"__Secure-next-auth.session-token","value":"x","domain":".chatgpt.com","path":"/","expires":-1,"httpOnly":true,"secure":true,"sameSite":"Lax"}],"origins":[]},"post":true}
-{"fn":"chatGptWebStorageStateFromCookieHeader","args":[{"a":"b"}],"error":"raw.trim is not a function","error_type":"TypeError","post":true}
-{"fn":"chatGptWebStorageStateFromCookieHeader","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"raw.trim is not a function","error_type":"TypeError","post":true}
-{"fn":"chatGptWebStorageStateFromCookieHeader","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"raw.trim is not a function","error_type":"TypeError","post":true}
-{"fn":"chatGptWebStorageStateFromCookieHeader","args":[[3,1,2]],"error":"raw.trim is not a function","error_type":"TypeError","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[[],null],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[null,{"a":"b"}],"error":"ChatGPT Web clean-room adapter requires messages","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[0,null],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[null,[]],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":{"b":"c"}},{"a":"b"}],"error":"ChatGPT Web clean-room adapter requires messages","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":"b"},true],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[0,{"a":{"b":"c"}}],"error":"ChatGPT Web clean-room adapter requires messages","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[["a",1],{}],"error":"ChatGPT Web clean-room adapter requires messages","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[0,0],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[[],[]],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":["x",{"a":{"b":"c"}}],"error":"ChatGPT Web clean-room adapter requires messages","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":["x",true],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[{},[]],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[null,{"a":{"b":"c"}}],"error":"ChatGPT Web clean-room adapter requires messages","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":{"b":"c"}},{}],"error":"ChatGPT Web clean-room adapter requires messages","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[null,["a",1]],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[[],true],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[{},["a",1]],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":{"b":"c"}},true],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[[],{"a":{"b":"c"}}],"error":"ChatGPT Web clean-room adapter requires messages","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[[],0],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":"b"},["a",1]],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[null,0],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":"b"},null],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[{},null],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":{"b":"c"}},null],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[true,true],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[[],{}],"error":"ChatGPT Web clean-room adapter requires messages","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":{"b":"c"}},["a",1]],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[{},{"a":{"b":"c"}}],"error":"ChatGPT Web clean-room adapter requires messages","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":"b"},{}],"error":"ChatGPT Web clean-room adapter requires messages","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[true,{"a":"b"}],"error":"ChatGPT Web clean-room adapter requires messages","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":["x","x"],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[true,"x"],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[null,"x"],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":"b"},0],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":"b"},[]],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[0,["a",1]],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[["a",1],null],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":["x",{}],"error":"ChatGPT Web clean-room adapter requires messages","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":"b"},{"a":"b"}],"error":"ChatGPT Web clean-room adapter requires messages","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":{"b":"c"}},[]],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":{"b":"c"}},"x"],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[true,["a",1]],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[true,0],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[true,[]],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":"b"},"x"],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[0,true],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":["x",{"a":"b"}],"error":"ChatGPT Web clean-room adapter requires messages","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[{},true],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[0,{"a":"b"}],"error":"ChatGPT Web clean-room adapter requires messages","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[0,"x"],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":["x",["a",1]],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[{},0],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[[],{"a":"b"}],"error":"ChatGPT Web clean-room adapter requires messages","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[0,{}],"error":"ChatGPT Web clean-room adapter requires messages","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[{},"x"],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[0,[]],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[true,{}],"error":"ChatGPT Web clean-room adapter requires messages","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[[],["a",1]],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[true,{"a":{"b":"c"}}],"error":"ChatGPT Web clean-room adapter requires messages","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[true,null],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":["x",[]],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[["a",1],{"a":{"b":"c"}}],"error":"ChatGPT Web clean-room adapter requires messages","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[[],"x"],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[["a",1],["a",1]],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[null,true],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":["x",null],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[["a",1],0],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[null,null],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[null,{}],"error":"ChatGPT Web clean-room adapter requires messages","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[["a",1],"x"],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[["a",1],true],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[["a",1],{"a":"b"}],"error":"ChatGPT Web clean-room adapter requires messages","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[["a",1],[]],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":{"b":"c"}},0],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[{},{}],"error":"ChatGPT Web clean-room adapter requires messages","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":["x",0],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":"b"},{"a":{"b":"c"}}],"error":"ChatGPT Web clean-room adapter requires messages","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[{},{"a":"b"}],"error":"ChatGPT Web clean-room adapter requires messages","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"ChatGPT Web clean-room adapter requires messages","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":["X","x"],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":["x","X"],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},null],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},null],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[[3,1,2],null],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[[],{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"ChatGPT Web clean-room adapter requires messages","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[[],{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"ChatGPT Web clean-room adapter requires messages","error_type":"Error","post":true}
-{"fn":"prepareChatGptWebBrowserRequest","args":[[],[3,1,2]],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"resolveChatGptWebPluginHints","args":[{"a":{"b":"c"}}],"ok":[],"post":true}
-{"fn":"resolveChatGptWebPluginHints","args":[true],"ok":[],"post":true}
-{"fn":"resolveChatGptWebPluginHints","args":[["a",1]],"ok":[],"post":true}
-{"fn":"resolveChatGptWebPluginHints","args":[0],"ok":[],"post":true}
-{"fn":"resolveChatGptWebPluginHints","args":[[]],"ok":[],"post":true}
-{"fn":"resolveChatGptWebPluginHints","args":[null],"ok":[],"post":true}
-{"fn":"resolveChatGptWebPluginHints","args":["x"],"ok":[],"post":true}
-{"fn":"resolveChatGptWebPluginHints","args":[{}],"ok":[],"post":true}
-{"fn":"resolveChatGptWebPluginHints","args":[{"a":"b"}],"ok":[],"post":true}
-{"fn":"resolveChatGptWebPluginHints","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":[],"post":true}
-{"fn":"resolveChatGptWebPluginHints","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":[],"post":true}
-{"fn":"resolveChatGptWebPluginHints","args":[[3,1,2]],"ok":[],"post":true}
-{"fn":"readStorageState","args":[{}],"error":"ChatGPT Web browser storage state is invalid","error_type":"Error","post":true}
-{"fn":"readStorageState","args":[0],"error":"ChatGPT Web browser storage state is invalid","error_type":"Error","post":true}
-{"fn":"readStorageState","args":["x"],"error":"ChatGPT Web browser storage state is invalid","error_type":"Error","post":true}
-{"fn":"readStorageState","args":[null],"error":"Cannot read properties of null (reading 'providerSpecificData')","error_type":"TypeError","post":true}
-{"fn":"readStorageState","args":[{"a":"b"}],"error":"ChatGPT Web browser storage state is invalid","error_type":"Error","post":true}
-{"fn":"readStorageState","args":[[]],"error":"ChatGPT Web browser storage state is invalid","error_type":"Error","post":true}
-{"fn":"readStorageState","args":[["a",1]],"error":"ChatGPT Web browser storage state is invalid","error_type":"Error","post":true}
-{"fn":"readStorageState","args":[true],"error":"ChatGPT Web browser storage state is invalid","error_type":"Error","post":true}
-{"fn":"readStorageState","args":[{"a":{"b":"c"}}],"error":"ChatGPT Web browser storage state is invalid","error_type":"Error","post":true}
-{"fn":"readStorageState","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"ChatGPT Web browser storage state is invalid","error_type":"Error","post":true}
-{"fn":"readStorageState","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"ChatGPT Web browser storage state is invalid","error_type":"Error","post":true}
-{"fn":"readStorageState","args":[[3,1,2]],"error":"ChatGPT Web browser storage state is invalid","error_type":"Error","post":true}
-{"fn":"createDefaultSession","args":[{}],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received undefined","error_type":"TypeError","post":true}
-{"fn":"createDefaultSession","args":["x"],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received undefined","error_type":"TypeError","post":true}
-{"fn":"createDefaultSession","args":[true],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received undefined","error_type":"TypeError","post":true}
-{"fn":"createDefaultSession","args":[[]],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received undefined","error_type":"TypeError","post":true}
-{"fn":"createDefaultSession","args":[0],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received undefined","error_type":"TypeError","post":true}
-{"fn":"createDefaultSession","args":[{"a":{"b":"c"}}],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received undefined","error_type":"TypeError","post":true}
-{"fn":"createDefaultSession","args":[["a",1]],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received undefined","error_type":"TypeError","post":true}
-{"fn":"createDefaultSession","args":[null],"error":"Cannot read properties of null (reading 'connectionId')","error_type":"TypeError","post":true}
-{"fn":"createDefaultSession","args":[{"a":"b"}],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received undefined","error_type":"TypeError","post":true}
-{"fn":"createDefaultSession","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received undefined","error_type":"TypeError","post":true}
-{"fn":"createDefaultSession","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received undefined","error_type":"TypeError","post":true}
-{"fn":"createDefaultSession","args":[[3,1,2]],"error":"The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received undefined","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},"x",true,[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[[],{"a":"b"},[],["a",1]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[null,{},0,["a",1]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[0,true,[],"x"],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[true,"x",true],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":["x",0,true],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":"b"},true,"x",true],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[null,"x",0,true],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[["a",1],["a",1],["a",1],"x"],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":["x",0,{"a":"b"},{"$undefined":true}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[["a",1],{"a":{"b":"c"}},{},[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[null,{},{"a":"b"},{"$undefined":true}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{},"x",true],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":["x",{"a":{"b":"c"}},[],{"a":{"b":"c"}}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[true,["a",1],[],{"a":{"b":"c"}}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":"b"},null,true,{"a":"b"}],"error":"Cannot read properties of null (reading 'text')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[0,{},[],{"a":"b"}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":"b"},{"a":{"b":"c"}},"x"],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[0,null,{"a":"b"},[]],"error":"Cannot read properties of null (reading 'text')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[0,{},[],{"$undefined":true}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[0,{},true,["a",1]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},[],["a",1],{"a":{"b":"c"}}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[["a",1],0,["a",1],{"a":{"b":"c"}}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[0,"x",{"a":"b"},{}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":["x",["a",1],true,0],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[null,{},true,{"a":"b"}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[["a",1],true,true,[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":["x",{"a":{"b":"c"}},"x",0],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[["a",1],[],"x",{"$undefined":true}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":["x",[],["a",1],{"a":{"b":"c"}}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{},true,[],0],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[null,{"a":{"b":"c"}},{},["a",1]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},true,null,null],"error":"Cannot read properties of null (reading 'id')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":"b"},{},{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[[],"x",[],{"$undefined":true}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":"b"},true,true,0],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[[],{"a":{"b":"c"}},["a",1],{"a":{"b":"c"}}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},{},{},true],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[[],{},{"a":{"b":"c"}},["a",1]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},0,{},{"a":{"b":"c"}}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[null,["a",1],0,{"a":"b"}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":["x",true,[],{}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},0,null,null],"error":"Cannot read properties of null (reading 'id')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[[],true,null,"x"],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[["a",1],{"a":"b"},{"a":{"b":"c"}},0],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":"b"},{"a":{"b":"c"}},0,0],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[true,true,[],{"$undefined":true}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":"b"},["a",1],0,["a",1]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},"x",[],true],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},null,{"a":"b"},{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'text')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[[],{},null,["a",1]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[true,true,[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[true,"x",{"a":"b"},{"a":"b"}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":"b"},{"a":"b"},{"a":"b"},[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[true,"x",null,true],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[0,true,[],0],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[["a",1],"x",0,null],"error":"Cannot read properties of null (reading 'id')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[null,null,{},{}],"error":"Cannot read properties of null (reading 'text')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[["a",1],null,{},["a",1]],"error":"Cannot read properties of null (reading 'text')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{},"x",["a",1],[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[[],[],{},"x"],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[null,["a",1],"x",0],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":["x",{"a":"b"},[],["a",1]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{},true,"x",0],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[null,"x",{},null],"error":"Cannot read properties of null (reading 'id')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[null,null,["a",1]],"error":"Cannot read properties of null (reading 'text')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{},{"a":{"b":"c"}},{"a":"b"},["a",1]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[null,"x",null,"x"],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[[],{},null,null],"error":"Cannot read properties of null (reading 'id')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[null,{},"x",{"$undefined":true}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[["a",1],["a",1],{"a":"b"},{}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":"b"},true,{},null],"error":"Cannot read properties of null (reading 'id')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":"b"},0,0,"x"],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[["a",1],[],{"a":{"b":"c"}},null],"error":"Cannot read properties of null (reading 'id')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[true,null,true,"x"],"error":"Cannot read properties of null (reading 'text')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":["x",0,{"a":{"b":"c"}},true],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":"b"},["a",1],{"a":{"b":"c"}},["a",1]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},0,"x",[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[["a",1],{},null,null],"error":"Cannot read properties of null (reading 'id')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[true,["a",1],["a",1],["a",1]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{},{"a":"b"},{"a":"b"},[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},"x",["a",1],["a",1]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},0,{},{}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},true,[],{"a":{"b":"c"}}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[0,{"a":{"b":"c"}},true,{}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[["a",1],0,{"a":{"b":"c"}},{"a":"b"}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":"b"},{},["a",1],[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},null,["a",1],0],"error":"Cannot read properties of null (reading 'text')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":"b"},0,true,0],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[["a",1],true,{"a":{"b":"c"}},"x"],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[[],true,{"a":"b"},{}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[0,0,null,["a",1]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},true,{"a":"b"},null],"error":"Cannot read properties of null (reading 'id')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},0,null,true],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[[],["a",1],{"a":{"b":"c"}},true],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{},[],[],["a",1]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":"b"},[],true,"x"],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[["a",1],true,{},[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[["a",1],["a",1],null,"x"],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":"b"},{},true,{"a":{"b":"c"}}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[["a",1],null,null,{"a":"b"}],"error":"Cannot read properties of null (reading 'text')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[0,["a",1],true,{"a":{"b":"c"}}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[0,null,["a",1],{"$undefined":true}],"error":"Cannot read properties of null (reading 'text')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[0,0,{},{"$undefined":true}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[["a",1],"x","x",{"a":{"b":"c"}}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[[],{"a":{"b":"c"}},{"a":"b"},true],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{},"x",{},null],"error":"Cannot read properties of null (reading 'id')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[[],{"a":{"b":"c"}},{"a":"b"},null],"error":"Cannot read properties of null (reading 'id')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[0,{},{},{"a":{"b":"c"}}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":["x",{"a":{"b":"c"}},"x",[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":"b"},"x","x",0],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[null,{},"x","x"],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":["x",true,true],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[["a",1],"x",[],true],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[0,{"a":"b"},[],{}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":"b"},{"a":{"b":"c"}},0,{"a":{"b":"c"}}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{},{},["a",1],null],"error":"Cannot read properties of null (reading 'id')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[true,[],["a",1],{"a":"b"}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[["a",1],"x",{},true],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[["a",1],"x",0,true],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":"b"},0,[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},["a",1],"x"],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":["x",[],{}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{},{},0,[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[true,true,"x","x"],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{},["a",1],true,null],"error":"Cannot read properties of null (reading 'id')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[0,[],{"a":{"b":"c"}},[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[true,null,null],"error":"Cannot read properties of null (reading 'text')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[["a",1],true,{},{}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{},[],true,[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":"b"},{},{"a":"b"},"x"],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[true,true,true,null],"error":"Cannot read properties of null (reading 'id')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[["a",1],0,{"a":"b"},[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[true,["a",1],0,[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":["x",{"a":"b"},{},{}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[null,"x","x",{"$undefined":true}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[[],true,[],"x"],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[[],"x",{},null],"error":"Cannot read properties of null (reading 'id')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{},0,null,{"a":"b"}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[0,{"a":{"b":"c"}},{"a":"b"},{}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[0,{"a":"b"},["a",1]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{},null,"x",[]],"error":"Cannot read properties of null (reading 'text')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{},true,[],["a",1]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[0,"x",[],"x"],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},null,null],"error":"Cannot read properties of null (reading 'text')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[["a",1],{},["a",1],{"a":"b"}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[[],null,null,{}],"error":"Cannot read properties of null (reading 'text')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":["x",0,["a",1],true],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{},0,{},{}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[true,{},{"a":"b"}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},0,{},{"a":"b"}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[null,{"a":"b"},{"a":{"b":"c"}},0],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},{},null,{"a":"b"}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[["a",1],{"a":{"b":"c"}},[],{"a":"b"}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{},"x",{},true],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":"b"},{},{},true],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[null,null,null,["a",1]],"error":"Cannot read properties of null (reading 'text')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},{"a":"b"},null,["a",1]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},null,[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[[],0,null,["a",1]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":"b"},{"a":"b"},null,{"a":"b"}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":"b"},[],"x",0],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[["a",1],[],true,["a",1]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":"b"},[],0,0],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[0,"x",0,{"a":"b"}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{},"x",null,{"$undefined":true}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[true,0,true,null],"error":"Cannot read properties of null (reading 'id')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[null,{"a":{"b":"c"}},{"a":{"b":"c"}},null],"error":"Cannot read properties of null (reading 'id')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":["x",{"a":{"b":"c"}},"x",{"a":{"b":"c"}}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":"b"},null,["a",1],{}],"error":"Cannot read properties of null (reading 'text')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[[],[],{"a":"b"},["a",1]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[0,null,null],"error":"Cannot read properties of null (reading 'text')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":["x",{},[],{"$undefined":true}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[null,true,null,{"$undefined":true}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[null,{"a":"b"},{},0],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},0,{"$undefined":true}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":["x",true,null,"x"],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[0,{"a":{"b":"c"}},{"a":"b"},["a",1]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":"b"},{"a":{"b":"c"}},null,true],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":"b"},true,["a",1],true],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":["x",["a",1],{"a":{"b":"c"}},true],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{},["a",1],["a",1]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":["x","x",{"a":{"b":"c"}},["a",1]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":"b"},null,true,{"$undefined":true}],"error":"Cannot read properties of null (reading 'text')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},"x",{"a":{"b":"c"}},{}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":["x",null,"x",0],"error":"Cannot read properties of null (reading 'text')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":"b"},{"a":"b"},null],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[0,"x",null],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":"b"},0,null,[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":["x",0,{"a":"b"},[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[["a",1],["a",1],["a",1],0],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[["a",1],null,{},true],"error":"Cannot read properties of null (reading 'text')","error_type":"TypeError","post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[null,{},null,0],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":["x",{"a":{"b":"c"}},["a",1],[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[0,{"a":"b"},{"a":{"b":"c"}},{"a":"b"}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},{"a":"b"},0,0],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":["x",{"a":{"b":"c"}},[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[["a",1],["a",1],"x",{"$undefined":true}],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":["x",0,{},true],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{},0,["a",1],0],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},"x",true,[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},"x",true,[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[[3,1,2],"x",true,[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{},"x",true,[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},true,[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},true,[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},[3,1,2],true,[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},{},true,[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},"x",{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},"x",{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},"x",[3,1,2],[]],"ok":{},"post":true}
-{"fn":"buildChatGptWebOpenAiResponse","args":[{"a":{"b":"c"}},"x",{},[]],"ok":{},"post":true}
-{"fn":"executeChatGptWebCleanRoom","args":[{"a":{"b":"c"}}],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"executeChatGptWebCleanRoom","args":[true],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"executeChatGptWebCleanRoom","args":[{"a":"b"}],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"executeChatGptWebCleanRoom","args":[{}],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"executeChatGptWebCleanRoom","args":[["a",1]],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"executeChatGptWebCleanRoom","args":[0],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"executeChatGptWebCleanRoom","args":[[]],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"executeChatGptWebCleanRoom","args":[null],"error":"Cannot read properties of null (reading 'model')","error_type":"TypeError","post":true}
-{"fn":"executeChatGptWebCleanRoom","args":["x"],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"executeChatGptWebCleanRoom","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"executeChatGptWebCleanRoom","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
-{"fn":"executeChatGptWebCleanRoom","args":[[3,1,2]],"error":"ChatGPT Web clean-room adapter requires an object body","error_type":"Error","post":true}
+{"fn":"normalizeChatGptWebStorageState","args":[{"a":{"b":"c"}}],"error":"ChatGPT Web browser storage state is invalid"}
+{"fn":"normalizeChatGptWebStorageState","args":["x"],"error":"ChatGPT Web browser storage state is invalid"}
+{"fn":"normalizeChatGptWebStorageState","args":[{}],"error":"ChatGPT Web browser storage state is invalid"}
+{"fn":"normalizeChatGptWebStorageState","args":[0],"error":"ChatGPT Web browser storage state is invalid"}
+{"fn":"normalizeChatGptWebStorageState","args":[["a",1]],"error":"ChatGPT Web browser storage state is invalid"}
+{"fn":"normalizeChatGptWebStorageState","args":[null],"error":"ChatGPT Web browser storage state is invalid"}
+{"fn":"normalizeChatGptWebStorageState","args":[true],"error":"ChatGPT Web browser storage state is invalid"}
+{"fn":"normalizeChatGptWebStorageState","args":[[]],"error":"ChatGPT Web browser storage state is invalid"}
+{"fn":"normalizeChatGptWebStorageState","args":[{"a":"b"}],"error":"ChatGPT Web browser storage state is invalid"}
+{"fn":"normalizeChatGptWebStorageState","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"ChatGPT Web browser storage state is invalid"}
+{"fn":"normalizeChatGptWebStorageState","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"ChatGPT Web browser storage state is invalid"}
+{"fn":"normalizeChatGptWebStorageState","args":[[3,1,2]],"error":"ChatGPT Web browser storage state is invalid"}
+{"fn":"chatGptWebStorageStateFromCookieHeader","args":[true],"error":"raw.trim is not a function"}
+{"fn":"chatGptWebStorageStateFromCookieHeader","args":[0],"error":"raw.trim is not a function"}
+{"fn":"chatGptWebStorageStateFromCookieHeader","args":[null],"error":"Cannot read properties of null (reading 'trim')"}
+{"fn":"chatGptWebStorageStateFromCookieHeader","args":[[]],"error":"raw.trim is not a function"}
+{"fn":"chatGptWebStorageStateFromCookieHeader","args":[["a",1]],"error":"raw.trim is not a function"}
+{"fn":"chatGptWebStorageStateFromCookieHeader","args":[{"a":{"b":"c"}}],"error":"raw.trim is not a function"}
+{"fn":"chatGptWebStorageStateFromCookieHeader","args":[{}],"error":"raw.trim is not a function"}
+{"fn":"chatGptWebStorageStateFromCookieHeader","args":["x"],"ok":{"cookies":[{"name":"__Secure-next-auth.session-token","value":"x","domain":".chatgpt.com","path":"/","expires":-1,"httpOnly":true,"secure":true,"sameSite":"Lax"}],"origins":[]}}
+{"fn":"chatGptWebStorageStateFromCookieHeader","args":[{"a":"b"}],"error":"raw.trim is not a function"}
+{"fn":"chatGptWebStorageStateFromCookieHeader","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"raw.trim is not a function"}
+{"fn":"chatGptWebStorageStateFromCookieHeader","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"raw.trim is not a function"}
+{"fn":"chatGptWebStorageStateFromCookieHeader","args":[[3,1,2]],"error":"raw.trim is not a function"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[[],null],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[null,{"a":"b"}],"error":"ChatGPT Web clean-room adapter requires messages"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[0,null],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[null,[]],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":{"b":"c"}},{"a":"b"}],"error":"ChatGPT Web clean-room adapter requires messages"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":"b"},true],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[0,{"a":{"b":"c"}}],"error":"ChatGPT Web clean-room adapter requires messages"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[["a",1],{}],"error":"ChatGPT Web clean-room adapter requires messages"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[0,0],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[[],[]],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":["x",{"a":{"b":"c"}}],"error":"ChatGPT Web clean-room adapter requires messages"}
+{"fn":"prepareChatGptWebBrowserRequest","args":["x",true],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[{},[]],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[null,{"a":{"b":"c"}}],"error":"ChatGPT Web clean-room adapter requires messages"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":{"b":"c"}},{}],"error":"ChatGPT Web clean-room adapter requires messages"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[null,["a",1]],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[[],true],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[{},["a",1]],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":{"b":"c"}},true],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[[],{"a":{"b":"c"}}],"error":"ChatGPT Web clean-room adapter requires messages"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[[],0],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":"b"},["a",1]],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[null,0],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":"b"},null],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[{},null],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":{"b":"c"}},null],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[true,true],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[[],{}],"error":"ChatGPT Web clean-room adapter requires messages"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":{"b":"c"}},["a",1]],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[{},{"a":{"b":"c"}}],"error":"ChatGPT Web clean-room adapter requires messages"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":"b"},{}],"error":"ChatGPT Web clean-room adapter requires messages"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[true,{"a":"b"}],"error":"ChatGPT Web clean-room adapter requires messages"}
+{"fn":"prepareChatGptWebBrowserRequest","args":["x","x"],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[true,"x"],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[null,"x"],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":"b"},0],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":"b"},[]],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[0,["a",1]],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[["a",1],null],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":["x",{}],"error":"ChatGPT Web clean-room adapter requires messages"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":"b"},{"a":"b"}],"error":"ChatGPT Web clean-room adapter requires messages"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":{"b":"c"}},[]],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":{"b":"c"}},"x"],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[true,["a",1]],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[true,0],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[true,[]],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":"b"},"x"],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[0,true],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":["x",{"a":"b"}],"error":"ChatGPT Web clean-room adapter requires messages"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[{},true],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[0,{"a":"b"}],"error":"ChatGPT Web clean-room adapter requires messages"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[0,"x"],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":["x",["a",1]],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[{},0],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[[],{"a":"b"}],"error":"ChatGPT Web clean-room adapter requires messages"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[0,{}],"error":"ChatGPT Web clean-room adapter requires messages"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[{},"x"],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[0,[]],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[true,{}],"error":"ChatGPT Web clean-room adapter requires messages"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[[],["a",1]],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[true,{"a":{"b":"c"}}],"error":"ChatGPT Web clean-room adapter requires messages"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[true,null],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":["x",[]],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[["a",1],{"a":{"b":"c"}}],"error":"ChatGPT Web clean-room adapter requires messages"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[[],"x"],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[["a",1],["a",1]],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[null,true],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":["x",null],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[["a",1],0],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[null,null],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[null,{}],"error":"ChatGPT Web clean-room adapter requires messages"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[["a",1],"x"],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[["a",1],true],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[["a",1],{"a":"b"}],"error":"ChatGPT Web clean-room adapter requires messages"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[["a",1],[]],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":{"b":"c"}},0],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[{},{}],"error":"ChatGPT Web clean-room adapter requires messages"}
+{"fn":"prepareChatGptWebBrowserRequest","args":["x",0],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":"b"},{"a":{"b":"c"}}],"error":"ChatGPT Web clean-room adapter requires messages"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[{},{"a":"b"}],"error":"ChatGPT Web clean-room adapter requires messages"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"ChatGPT Web clean-room adapter requires messages"}
+{"fn":"prepareChatGptWebBrowserRequest","args":["X","x"],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":["x","X"],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},null],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},null],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[[3,1,2],null],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[[],{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"ChatGPT Web clean-room adapter requires messages"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[[],{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"ChatGPT Web clean-room adapter requires messages"}
+{"fn":"prepareChatGptWebBrowserRequest","args":[[],[3,1,2]],"error":"ChatGPT Web clean-room adapter requires an object body"}
+{"fn":"resolveChatGptWebPluginHints","args":[{"a":{"b":"c"}}],"ok":[]}
+{"fn":"resolveChatGptWebPluginHints","args":[true],"ok":[]}
+{"fn":"resolveChatGptWebPluginHints","args":[["a",1]],"ok":[]}
+{"fn":"resolveChatGptWebPluginHints","args":[0],"ok":[]}
+{"fn":"resolveChatGptWebPluginHints","args":[[]],"ok":[]}
+{"fn":"resolveChatGptWebPluginHints","args":[null],"ok":[]}
+{"fn":"resolveChatGptWebPluginHints","args":["x"],"ok":[]}
+{"fn":"resolveChatGptWebPluginHints","args":[{}],"ok":[]}
+{"fn":"resolveChatGptWebPluginHints","args":[{"a":"b"}],"ok":[]}
+{"fn":"resolveChatGptWebPluginHints","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":[]}
+{"fn":"resolveChatGptWebPluginHints","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":[]}
+{"fn":"resolveChatGptWebPluginHints","args":[[3,1,2]],"ok":[]}
+{"fn":"readStorageState","args":[{}],"error":"ChatGPT Web browser storage state is invalid"}
+{"fn":"readStorageState","args":[0],"error":"ChatGPT Web browser storage state is invalid"}
+{"fn":"readStorageState","args":["x"],"error":"ChatGPT Web browser storage state is invalid"}
+{"fn":"readStorageState","args":[null],"error":"Cannot read properties of null (reading 'providerSpecificData')"}
+{"fn":"readStorageState","args":[{"a":"b"}],"error":"ChatGPT Web browser storage state is invalid"}
+{"fn":"readStorageState","args":[[]],"error":"ChatGPT Web browser storage state is invalid"}
+{"fn":"readStorageState","args":[["a",1]],"error":"ChatGPT Web browser storage state is invalid"}
+{"fn":"readStorageState","args":[true],"error":"ChatGPT Web browser storage state is invalid"}
+{"fn":"readStorageState","args":[{"a":{"b":"c"}}],"error":"ChatGPT Web browser storage state is invalid"}
+{"fn":"readStorageState","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"ChatGPT Web browser storage state is invalid"}
+{"fn":"readStorageState","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"ChatGPT Web browser storage state is invalid"}
+{"fn":"readStorageState","args":[[3,1,2]],"error":"ChatGPT Web browser storage state is invalid"}

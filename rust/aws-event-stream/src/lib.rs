@@ -7,11 +7,10 @@
 //! Frame layout:
 //! `[totalLength u32][headersLength u32][preludeCrc u32][headers][payload][messageCrc u32]`
 //!
-//! `parseEventFrame` stays JS — it needs `instanceof Uint8Array`
-//! identity that cannot cross the bridge (`js_only` in
-//! `rust-anything.json`). The JS wrapper
-//! (`js/9router/open-sse/utils/awsEventStream.js`) still delegates to
-//! this crate's `napi-compat` bridge.
+//! `parseEventFrame` is ported on the `napi-compat` wire path
+//! (`port::parse_event_frame`, `src/port.rs`) — the `instanceof
+//! Uint8Array` guard is expressible there because `Uint8Array` crosses
+//! as the `{"$bytes": …}` marker. It has no typed-API equivalent yet.
 //!
 //! Recorded-case verification: `tests/recorded.rs` replays the
 //! rust-anything `cases.jsonl` corpus (123 cases) through the typed API.
@@ -94,9 +93,7 @@ pub enum EncodeError {
 impl std::fmt::Display for EncodeError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Self::NullHeaders => {
-                f.write_str("Cannot convert undefined or null to object")
-            }
+            Self::NullHeaders => f.write_str("Cannot convert undefined or null to object"),
         }
     }
 }
@@ -257,12 +254,7 @@ pub fn encode_event_frame(
         Value::String(s) => s
             .encode_utf16()
             .enumerate()
-            .map(|(i, u)| {
-                (
-                    i.to_string(),
-                    Value::String(String::from_utf16_lossy(&[u])),
-                )
-            })
+            .map(|(i, u)| (i.to_string(), Value::String(String::from_utf16_lossy(&[u]))))
             .collect(),
         Value::Array(items) => items
             .iter()

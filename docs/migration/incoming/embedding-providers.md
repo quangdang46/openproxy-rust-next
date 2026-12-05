@@ -2,9 +2,12 @@
 
 | Module | Spec | PR | JS disabled | Tests | Status |
 |--------|------|----|-------------|-------|--------|
-| `open-sse/handlers/embeddingProviders/` (`bearerAuth`, `getEmbeddingAdapter`) | behavioral-spec/04-core-engine | local | no (pending enable) | diff 93/93, gate pass | RUST_PASS |
+| `open-sse/handlers/embeddingProviders/` (`bearerAuth`, `getEmbeddingAdapter`) | behavioral-spec/04-core-engine | local | yes | diff 93/93, gate pass | RUST_PASS |
 
-Notes: Agent-14. 233 LOC, 8 files. Ported the two function exports;
+Notes: Agent-14. Windows re-verify: fingerprint went stale (349-file
+closure hash, JS content unchanged — git clean); refreshed via `record`
+then restored the curated cases.jsonl so all 93 cases kept — diff 93/93,
+gate all-pass on Windows. 233 LOC, 8 files. Ported the two function exports;
 `MissingBaseUrlError` stays js_only (class extending Error — bridge
 auto-marked). Adapter objects return four arrow-function props which
 serialize on the wire as `{"$function":"<name>"}` markers — every adapter

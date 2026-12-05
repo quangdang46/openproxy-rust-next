@@ -9,9 +9,7 @@
 //
 // Ported to the `grok-web-tools-rs` native crate (all seven exports).
 
-import { createRequire } from "node:module";
-const require = createRequire(import.meta.url);
-const native = require("../../../../rust/grok-web-tools/index.cjs");
+import native from "../../rust-runtime/grok-web-tools.js"
 
 export function buildToolRegistry(body) {
   return native.buildToolRegistry(body);

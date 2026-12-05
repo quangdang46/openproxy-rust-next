@@ -1,7 +1,4 @@
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustConcerns = require("../../../../../rust/translator-concerns/index.cjs");
+import rustConcerns from "../../../rust-runtime/translator-concerns.js"
 
 // Build a base64 data URI from mime + base64 payload (ported to Rust)
 export function encodeDataUri(...args) {

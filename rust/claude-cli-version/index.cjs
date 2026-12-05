@@ -62,6 +62,8 @@ const fromUnits = (units) => {
 module.exports = { ...native }
 const specs = {
   getClaudeCliVersion: [[], 'json', false],
+  setClaudeCliFallback: [[], 'json', false],
+  setClaudeCliCurrent: [[], 'json', false],
 }
 const classes = {
 

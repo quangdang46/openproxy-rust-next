@@ -1,0 +1,91 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "open-sse/translator/deepseekWebToolBinding.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "deepseek-web-tool-binding",
+  "exports": [
+    {
+      "name": "asRecord",
+      "file": "open-sse/translator/deepseekWebToolBinding.js",
+      "line": 17,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "hasMalformedDeepSeekToolMarkup",
+      "file": "open-sse/translator/deepseekWebToolBinding.js",
+      "line": 109,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "hasMalformedDeepSeekToolIntent",
+      "file": "open-sse/translator/deepseekWebToolBinding.js",
+      "line": 119,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "requestedTools",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "validateToolArguments",
+      "file": "open-sse/translator/deepseekWebToolBinding.js",
+      "line": 28,
+      "reason": "needs Ajv JSON-Schema validation (ajv.compile + WeakMap cache) \u2014 no Rust equivalent; stays JS"
+    },
+    {
+      "name": "finalizeBoundCalls",
+      "file": "open-sse/translator/deepseekWebToolBinding.js",
+      "line": 63,
+      "reason": "calls validateToolArguments (Ajv) + getToolNonce (WeakMap/Math.random nonce stays JS in web-tools)"
+    },
+    {
+      "name": "finalizeParsedToolCalls",
+      "file": "open-sse/translator/deepseekWebToolBinding.js",
+      "line": 84,
+      "reason": "calls validateToolArguments (Ajv) + getToolNonce (WeakMap/Math.random nonce stays JS in web-tools)"
+    }
+  ]
+}

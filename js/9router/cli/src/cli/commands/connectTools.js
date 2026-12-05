@@ -13,6 +13,8 @@ const fs = require("fs");
 const path = require("path");
 const os = require("os");
 
+const rustConnectTools = require("../../rust").loadRust("cli-cmd-connectTools");
+
 const home = () => os.homedir();
 const v1 = (baseUrl) => (baseUrl.endsWith("/v1") ? baseUrl : `${baseUrl}/v1`);
 const isStr = (v) => typeof v === "string" && v.length > 0;
@@ -542,16 +544,12 @@ const TOOL_ALIASES = {
   "pi-coding-agent": "pi", "oh-my-pi": "omp",
 };
 
+// Rust port: rust/cli-cmd-connectTools. The JS body is disabled; Rust errors
+// propagate. Rust resolves the requested ids (aliases, "all", validation) and
+// returns tool projections; the live TOOLS objects (with apply/show/reset
+// methods, which cannot cross N-API) are re-attached by id here.
 function resolveTools(list) {
-  const ids = new Set();
-  for (const raw of list) {
-    const id = String(raw).trim().toLowerCase();
-    if (!id) continue;
-    if (id === "all") { TOOL_IDS.forEach((t) => ids.add(t)); continue; }
-    const real = TOOL_ALIASES[id] || id;
-    if (!TOOL_IDS.includes(real)) throw new Error(`Unknown tool "${raw}". Supported: ${TOOL_IDS.join(", ")}, all`);
-    ids.add(real);
-  }
+  const ids = new Set(rustConnectTools.resolveTools(list).map((t) => t.id));
   return TOOLS.filter((t) => ids.has(t.id));
 }
 

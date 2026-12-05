@@ -15,7 +15,7 @@ import { createRequire } from "node:module";
 import { cursorToOpenAIResponse as origCursorToOpenAIResponse } from "./.cursor-to-openai.orig.js";
 
 const require = createRequire(import.meta.url);
-const rustCursor = require("../../../../../rust/cursor-resp/index.cjs");
+import rustCursor from "../../../rust-runtime/cursor-resp.js"
 
 // Mirrors index.cjs's wDyn encoder: returns false for anything the wire
 // cannot represent. `seen` tracks the current recursion path only, so DAG

@@ -556,25 +556,25 @@ pub fn is_valid_model(
     model_id: serde_json::Value,
 ) -> Result<serde_json::Value, String> {
     let _ = (&alias_or_id, &model_id);
-    unimplemented!("port `isValidModel` from src/shared/constants/models.js")
+    Err("js_only: isValidModel (src/shared/constants/models.js) stays JS — needs provider/model data tables".to_string())
 }
 /// Port of `getProviderByAlias` (`src/shared/constants/providers.js:114`).
 pub fn get_provider_by_alias(alias: serde_json::Value) -> Result<serde_json::Value, String> {
     let _ = &alias;
-    unimplemented!("port `getProviderByAlias` from src/shared/constants/providers.js")
+    Err("js_only: getProviderByAlias (src/shared/constants/providers.js) stays JS — needs provider/model data tables".to_string())
 }
 /// Port of `resolveProviderId` (`src/shared/constants/providers.js:124`).
 pub fn resolve_provider_id(alias_or_id: serde_json::Value) -> Result<serde_json::Value, String> {
     let _ = &alias_or_id;
-    unimplemented!("port `resolveProviderId` from src/shared/constants/providers.js")
+    Err("js_only: resolveProviderId (src/shared/constants/providers.js) stays JS — needs provider/model data tables".to_string())
 }
 /// Port of `getProviderAlias` (`src/shared/constants/providers.js:130`).
 pub fn get_provider_alias(provider_id: serde_json::Value) -> Result<serde_json::Value, String> {
     let _ = &provider_id;
-    unimplemented!("port `getProviderAlias` from src/shared/constants/providers.js")
+    Err("js_only: getProviderAlias (src/shared/constants/providers.js) stays JS — needs provider/model data tables".to_string())
 }
 /// Port of `getProvidersByKind` (`src/shared/constants/providers.js:149`).
 pub fn get_providers_by_kind(kind: serde_json::Value) -> Result<serde_json::Value, String> {
     let _ = &kind;
-    unimplemented!("port `getProvidersByKind` from src/shared/constants/providers.js")
+    Err("js_only: getProvidersByKind (src/shared/constants/providers.js) stays JS — needs provider/model data tables".to_string())
 }

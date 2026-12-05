@@ -1,4 +1,4 @@
-import streamHelpersRust from "../../../../rust/stream-helpers/index.cjs";
+import streamHelpersRust from "../../rust-runtime/stream-helpers.js";
 
 /**
  * SSE stream helpers. Rust port: `rust/stream-helpers`.

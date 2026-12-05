@@ -1,4 +1,4 @@
-import awsSigv4Rust from "../../../../rust/aws-sigv4/index.cjs";
+import awsSigv4Rust from "../../rust-runtime/aws-sigv4.js";
 
 /**
  * AWS Signature Version 4 request signing.

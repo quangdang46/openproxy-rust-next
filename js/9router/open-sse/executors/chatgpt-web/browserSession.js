@@ -6,15 +6,15 @@
 // port keeps just the direct `/f/conversation` path used by the clean-room
 // adapter (the shared-WebSocket handoff flow is not wired here).
 
-import { ChatGptWebDeltaV1Decoder, parseChatGptWebEncodedItem } from "./deltaV1.js";
+import { createRequire } from "node:module";
+
 import { executeChatGptWebFirstPartyTurn } from "./firstParty.js";
+
+const require = createRequire(import.meta.url);
+import rustBrowserSession from "../../../rust-runtime/chatgpt-web-browser-session.js"
 
 const CHATGPT_WEB_ORIGIN = "https://chatgpt.com";
 const DEFAULT_TURN_TIMEOUT_MS = 180000;
-
-function isRecord(value) {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
 
 function requirePrompt(value) {
   if (typeof value !== "string" || !value.trim()) {
@@ -35,89 +35,10 @@ function requireFirstPartyUrl(value) {
   }
 }
 
-function maybeTerminalResult(snapshot, conversationId, turnExchangeId) {
-  if (!isRecord(snapshot) || !isRecord(snapshot.message)) return null;
-  const message = snapshot.message;
-  const author = isRecord(message.author) ? message.author : null;
-  const content = isRecord(message.content) ? message.content : null;
-  const parts = Array.isArray(content?.parts) ? content.parts : [];
-  if (
-    author?.role !== "assistant" ||
-    content?.content_type !== "text" ||
-    !parts.every((part) => typeof part === "string") ||
-    message.status !== "finished_successfully" ||
-    message.end_turn !== true
-  ) {
-    return null;
-  }
-  return {
-    conversationId,
-    turnExchangeId,
-    text: parts.join(""),
-    status: message.status,
-    endTurn: true,
-  };
-}
-
-function terminalResult(snapshot, conversationId, turnExchangeId) {
-  const result = maybeTerminalResult(snapshot, conversationId, turnExchangeId);
-  if (result) return result;
-  if (!isRecord(snapshot) || !isRecord(snapshot.message)) {
-    const rootKeys = isRecord(snapshot) ? Object.keys(snapshot).sort().join(",") : "non-object";
-    throw new Error(`ChatGPT Web assistant document is incomplete (root=${rootKeys})`);
-  }
-  const message = snapshot.message;
-  const author = isRecord(message.author) ? message.author : null;
-  const content = isRecord(message.content) ? message.content : null;
-  const parts = Array.isArray(content?.parts) ? content.parts : [];
-  const summary = JSON.stringify({
-    messageKeys: Object.keys(message).sort(),
-    role: author?.role ?? null,
-    contentType: content?.content_type ?? null,
-    partCount: parts.length,
-    partTypes: parts.map((part) => typeof part),
-    status: message.status ?? null,
-    endTurn: message.end_turn ?? null,
-  });
-  throw new Error(`ChatGPT Web assistant document is incomplete (${summary})`);
-}
-
-function encodeParsedEvent(event) {
-  const eventLine = event.event === "message" ? "" : `event: ${event.event}\n`;
-  return `${eventLine}data: ${event.data}\n\n`;
-}
-
 /** Decode the direct first-party `/f/conversation` SSE body. */
+// Rust port: rust/chatgpt-web-browser-session. The JS body is disabled; Rust errors propagate.
 export function parseChatGptWebDirectConversation(sseText) {
-  if (typeof sseText !== "string" || !sseText.trim()) {
-    throw new Error("ChatGPT Web direct conversation returned an empty stream");
-  }
-  let decoder = new ChatGptWebDeltaV1Decoder();
-  let conversationId = "";
-  let turnExchangeId = "";
-  let latestTerminal = null;
-  for (const event of parseChatGptWebEncodedItem(sseText)) {
-    if (isRecord(event.json)) {
-      if (typeof event.json.conversation_id === "string") {
-        conversationId = event.json.conversation_id;
-      }
-      if (typeof event.json.turn_exchange_id === "string") {
-        turnExchangeId = event.json.turn_exchange_id;
-      }
-    }
-    if (event.event === "delta_encoding") {
-      latestTerminal =
-        maybeTerminalResult(decoder.snapshot(), conversationId, turnExchangeId) ?? latestTerminal;
-      decoder = new ChatGptWebDeltaV1Decoder();
-    }
-    decoder.ingest(encodeParsedEvent(event));
-    latestTerminal =
-      maybeTerminalResult(decoder.snapshot(), conversationId, turnExchangeId) ?? latestTerminal;
-  }
-  const result =
-    maybeTerminalResult(decoder.snapshot(), conversationId, turnExchangeId) ?? latestTerminal;
-  if (!result) return terminalResult(decoder.snapshot(), conversationId, turnExchangeId);
-  return { ...result, conversationId, turnExchangeId };
+  return rustBrowserSession.parseChatGptWebDirectConversation(sseText);
 }
 
 /**

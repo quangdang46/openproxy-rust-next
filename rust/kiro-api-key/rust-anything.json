@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
   "unit": "src/app/api/oauth/kiro/api-key/",
   "language": "ts",
   "kind": "napi",
@@ -26,7 +26,7 @@
       "type_params": [],
       "uses_instanceof": false,
       "prints": true,
-      "reason": "Next.js route handler: KiroService.validateApiKey live network + createProviderConnection DB write + NextResponse \u2014 stays JS-side"
+      "reason": "Next.js route handler: KiroService.validateApiKey live network + createProviderConnection DB write + NextResponse — stays JS-side"
     }
   ],
   "notes": "POST validates apiKey via KiroService.validateApiKey (Amazon Q surface), persists via createProviderConnection with authMethod=api_key. All IO-bound. record impossible: module imports next/server (ERR_MODULE_NOT_FOUND under plain Node)."

@@ -3,6 +3,7 @@
 // The web endpoint (`/api/v0/chat/completion`) accepts only a flat `prompt` string
 // guarded by a DeepSeekHashV1 proof-of-work header; auth is the `userToken` from
 // DeepSeek localStorage exchanged for a short-lived access token via /users/current.
+import { createRequire } from "node:module";
 import { BaseExecutor } from "./base.js";
 import { ACCEPT_ENCODING } from "../utils/zstdCompat.js";
 import { SSE_DONE, SSE_HEADERS_NO_BUFFER } from "../utils/sseConstants.js";
@@ -26,6 +27,9 @@ import {
   createFinishOnceGuard,
   createFinishedDrainScheduler,
 } from "./deepseek-web-done-terminator.js";
+
+const require = createRequire(import.meta.url);
+import rustDeepseekWeb from "../../rust-runtime/executors-deepseek_web.js"
 
 export const DEEPSEEK_WEB_BASE = "https://chat.deepseek.com";
 const DEEPSEEK_API_BASE = `${DEEPSEEK_WEB_BASE}/api`;
@@ -65,17 +69,9 @@ function evictOldest(cache) {
 
 // ── Helpers ──────────────────────────────────────────────────────────────
 
+// Rust port: rust/executors-deepseek_web. The JS body is disabled; Rust errors propagate.
 export function extractUserToken(credentials) {
-  const raw = credentials?.apiKey || credentials?.accessToken;
-  if (typeof raw !== "string" || raw.length === 0) return null;
-  // Handle JSON-wrapped tokens (DeepSeek stores token as {"value":"..."})
-  try {
-    const parsed = JSON.parse(raw);
-    if (typeof parsed?.value === "string") return parsed.value;
-  } catch {
-    // not JSON, use raw
-  }
-  return raw;
+  return rustDeepseekWeb.extractUserToken(credentials);
 }
 
 function errorResponse(status, message, dsCode) {
@@ -482,25 +478,6 @@ async function collectSSEContent(deepseekStream, model) {
 
 // ── Prompt builder (DeepSeek native format) ────────────────────────────
 
-function extractMessageText(content) {
-  if (Array.isArray(content)) {
-    return content
-      .filter((item) => item.type === "text")
-      .map((item) => item.text)
-      .join("\n");
-  }
-  return String(content || "");
-}
-
-// With no explicit `historyWindow`, genuinely multi-turn conversations (any
-// assistant turn present, or more than one user turn) auto-replay a bounded
-// trajectory instead of only the last user message, so agentic clients that
-// never send OpenAI-native `tools[]` don't silently lose the original task
-// after a couple of tool-result turns. This cap keeps the auto-replay bounded
-// for very long agent sessions; set `historyWindow` explicitly on the
-// connection to raise or lower it.
-const DEFAULT_AUTO_HISTORY_WINDOW = 20;
-
 /**
  * Build the single prompt string the DeepSeek web API accepts.
  *
@@ -509,59 +486,11 @@ const DEFAULT_AUTO_HISTORY_WINDOW = 20;
  * user message. For multi-turn, `historyWindow > 0` stitches the last N
  * non-system messages into a role-tagged transcript (rolling-window memory);
  * when unset we auto-apply a bounded window instead of dropping every earlier turn.
+ *
+ * Rust port: rust/executors-deepseek_web. The JS body is disabled; Rust errors propagate.
  */
 export function messagesToPrompt(messages, historyWindow = 0) {
-  if (messages.length === 0) return "";
-  const systemParts = [];
-  const conversation = [];
-  const callNameById = new Map();
-  let lastUserContent = "";
-  for (const m of messages) {
-    const text = extractMessageText(m.content).trim();
-    if (m.role === "system") {
-      if (text) systemParts.push(text);
-    } else if (m.role === "user" || m.role === "assistant") {
-      if (text) conversation.push({ role: m.role, text });
-      if (m.role === "user") lastUserContent = text;
-      const calls = Array.isArray(m.tool_calls) ? m.tool_calls : [];
-      for (const c of calls) {
-        if (c?.id && typeof c.function?.name === "string") callNameById.set(c.id, c.function.name);
-      }
-    } else if (m.role === "tool") {
-      // Tool results have no native slot in deepseek-web's single-prompt format. Fold
-      // them into the transcript as plain text so the model sees the tool output.
-      if (text) {
-        const name = (m.tool_call_id && callNameById.get(m.tool_call_id)) || m.name || "tool";
-        conversation.push({ role: "tool", text: `(${name}) ${text}` });
-      }
-    }
-  }
-
-  const parts = [];
-  if (systemParts.length > 0) {
-    parts.push(systemParts.join("\n\n"));
-  }
-
-  const effectiveWindow =
-    historyWindow > 0 ? historyWindow : conversation.length > 1 ? DEFAULT_AUTO_HISTORY_WINDOW : 0;
-
-  if (effectiveWindow > 0 && conversation.length > 1) {
-    const recent = conversation.slice(-effectiveWindow);
-    const transcript = recent
-      .map((turn) =>
-        turn.role === "assistant"
-          ? `Assistant: ${turn.text}`
-          : turn.role === "tool"
-            ? `Tool result ${turn.text}`
-            : `User: ${turn.text}`
-      )
-      .join("\n\n");
-    parts.push(transcript);
-  } else if (lastUserContent) {
-    parts.push(lastUserContent);
-  }
-
-  return parts.join("\n\n").replace(/!\[.*?\]\(.*?\)/g, "");
+  return rustDeepseekWeb.messagesToPrompt(messages, historyWindow);
 }
 
 // ── DeepSeek API calls (Bearer token auth) ──────────────────────────────

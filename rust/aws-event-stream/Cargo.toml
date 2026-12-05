@@ -16,8 +16,7 @@ default = []
 # serde_json::Value in, bytes/typed errors out) and does not depend on
 # it. Sunset: delete this feature, src/{js,utf16,wire,port}.rs,
 # src/napi.rs, index.cjs once the JS wrapper
-# (js/9router/open-sse/utils/awsEventStream.js) is retired — note
-# parseEventFrame stays JS regardless (instanceof Uint8Array).
+# (js/9router/open-sse/utils/awsEventStream.js) is retired.
 napi-compat = ["dep:napi", "dep:napi-derive"]
 
 [dependencies]

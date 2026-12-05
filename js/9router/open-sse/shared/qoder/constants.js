@@ -14,10 +14,7 @@
  * QODER_* constants below keep the intl defaults for backward compatibility.
  */
 
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustQoderConstants = require("../../../../../rust/qoder-constants/index.cjs");
+import rustQoderConstants from "../../../rust-runtime/qoder-constants.js"
 
 export const QODER_REGION_INTL = "intl";
 export const QODER_REGION_CN = "cn";

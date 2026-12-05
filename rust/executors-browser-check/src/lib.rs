@@ -1,184 +1,68 @@
-//! JS bindings for `open-sse/executors/browserExecutableCheck.js`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! Typed API for `open-sse/executors/browserExecutableCheck.js` — the two
+//! pure Playwright error-message classifiers.
+//!
+//! # Crate layout
+//!
+//! - The functions below are the supported, typed Rust API (default build).
+//!   They delegate to `port`, the verified pure-Rust port engine (kept
+//!   compiled unconditionally — it has no napi dependencies; see
+//!   `docs/migration/real-crate-migration.md` §6a / the `web-tools`
+//!   precedent).
+//! - `js`/`utf16` are the wire-marker/UTF-16 helpers `port` needs.
+//! - `wire` + `napi` (the `#[napi]` exports and binary wire) exist only
+//!   under the non-default `napi-compat` feature — the transition bridge
+//!   for `index.cjs` (GOAL.md directive 4).
+//!
+//! # Domain notes
+//!
+//! JS `message` is `error.message`-style text. The JS original returns
+//! `false` for falsy input and calls `message.toLowerCase()` unconditionally
+//! on truthy input — a truthy non-string raises `TypeError`, which is
+//! unrepresentable in the `&str` API (documented divergence; real callers
+//! pass `Error.message` strings or nothing).
+//!
+//! `resolveSystemChromeExecutable` (fs/env) and `launchChromiumWithFallback`
+//! (Playwright launch + console.warn) stay JS-side (`js_only` in
+//! `rust-anything.json`).
 
-use napi_derive::napi;
+// The crate/lib name keeps the source file's camelCase
+// (`browserExecutableCheck`) so the built `.node` filename matches
+// `index.cjs`; allow the resulting non-snake-case lint on the crate name.
+#![allow(non_snake_case)]
+
+use serde_json::Value;
 
 pub mod js;
 pub mod port;
-pub mod wire;
-
-#[allow(unused_imports)]
-use serde_json::Value;
 pub mod utf16;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+#[cfg(feature = "napi-compat")]
+pub mod wire;
+#[cfg(feature = "napi-compat")]
+mod napi;
+
+fn port_bool(result: Result<Value, String>) -> bool {
+    // A `&str` input can never reach the port's TypeError path.
+    result
+        .ok()
+        .and_then(|v| v.as_bool())
+        .unwrap_or(false)
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// `isMissingBrowserExecutable(message)` — true when a Playwright/browser
+/// launch error message indicates the browser executable is not installed
+/// (`"executable doesn't exist"`, `"ExecutableNotFound"`, `"playwright
+/// install"`, or `chromium` + `download`). Matching is on the
+/// lowercased message; empty input → `false`.
+pub fn is_missing_browser_executable(message: &str) -> bool {
+    port_bool(port::is_missing_browser_executable(Value::String(
+        message.to_string(),
+    )))
 }
 
-/// `isMissingBrowserExecutable`.
-#[napi(js_name = "isMissingBrowserExecutable")]
-pub fn is_missing_browser_executable(message: String) -> napi::Result<String> {
-    run(move || {
-        let message = crate::js::from_json(&message)?;
-        let out = port::is_missing_browser_executable(message)?;
-        crate::js::to_json(&out)
-    })
-}
-
-/// `isMissingDisplay`.
-#[napi(js_name = "isMissingDisplay")]
-pub fn is_missing_display(message: String) -> napi::Result<String> {
-    run(move || {
-        let message = crate::js::from_json(&message)?;
-        let out = port::is_missing_display(message)?;
-        crate::js::to_json(&out)
-    })
-}
-
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-}
-
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    mut len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        if let Some((_, _, old)) = w.as_mut() {
-            // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-            let old = unsafe { old.as_mut() };
-            if let Some(owner) = old.get_mut(1) {
-                *owner = 0;
-            }
-        }
-        // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-        if let Some(owner) = unsafe { len.as_mut() }.get_mut(1) {
-            *owner = 1;
-        }
-        *w = Some((input, output, len));
-    });
-}
-
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
-
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
-                }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
-            }
-            Ok(()) => {}
-        }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
-        }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
-}
-
-static S_IS_MISSING_BROWSER_EXECUTABLE_0: wire::Schema = wire::Schema::Dyn;
-static S_IS_MISSING_BROWSER_EXECUTABLE_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `isMissingBrowserExecutable` over the binary wire.
-#[napi(js_name = "isMissingBrowserExecutableWire")]
-pub fn is_missing_browser_executable_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let message: serde_json::Value = wire::read_value(r, &S_IS_MISSING_BROWSER_EXECUTABLE_0)?;
-        let out = &port::is_missing_browser_executable(message)?;
-        wire::write_value(w, out, &S_IS_MISSING_BROWSER_EXECUTABLE_OUT)?;
-        Ok(())
-    })
-}
-
-static S_IS_MISSING_DISPLAY_0: wire::Schema = wire::Schema::Dyn;
-static S_IS_MISSING_DISPLAY_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `isMissingDisplay` over the binary wire.
-#[napi(js_name = "isMissingDisplayWire")]
-pub fn is_missing_display_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let message: serde_json::Value = wire::read_value(r, &S_IS_MISSING_DISPLAY_0)?;
-        let out = &port::is_missing_display(message)?;
-        wire::write_value(w, out, &S_IS_MISSING_DISPLAY_OUT)?;
-        Ok(())
-    })
+/// `isMissingDisplay(message)` — true when the error indicates no X
+/// display (`xserver`, `x server`, `headed browser without`, `$display`).
+/// Matching is on the lowercased message; empty input → `false`.
+pub fn is_missing_display(message: &str) -> bool {
+    port_bool(port::is_missing_display(Value::String(message.to_string())))
 }

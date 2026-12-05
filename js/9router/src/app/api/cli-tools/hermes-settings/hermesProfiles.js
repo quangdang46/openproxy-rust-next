@@ -7,20 +7,47 @@
 // identity files below; a bare directory left by logging/cron is ignored (docs: Profiles).
 // Everything is derived from files on disk — no `hermes` subprocess is spawned, so there is
 // no shell interpolation surface at all.
+//
+// Ported to Rust (rust/hermes-settings): getHermesRoot, getProfilesRoot,
+// isValidProfileName, resolveHermesHome delegate to the native module. The fs-touching
+// helpers (dirExists, isProfileHome, listProfiles) stay JS-side — they are js_only.
+import { createRequire } from "node:module";
 import fs from "fs/promises";
 import path from "path";
-import os from "os";
 import { parseModelBlock, parseDelegationBlock, parseAuxRoles, has9RouterConfig } from "./hermesYaml.js";
+
+const require = createRequire(import.meta.url);
+import rustHermesSettings from "../../../../../rust-runtime/hermes-settings.js"
+
+const {
+  getHermesRoot: rustGetHermesRoot,
+  getProfilesRoot: rustGetProfilesRoot,
+  isValidProfileName: rustIsValidProfileName,
+  resolveHermesHome: rustResolveHermesHome,
+} = rustHermesSettings;
+
+// The JSON-path exports surface Rust errors as `Error` with a "TypeError: …"
+// reason; restore the original exception type (same mapping as index.cjs).
+const JS_ERRORS = /^(TypeError|RangeError|SyntaxError|ReferenceError|URIError|EvalError): ([\s\S]*)$/;
+const ERROR_CTORS = { TypeError, RangeError, SyntaxError, ReferenceError, URIError, EvalError };
+function rustCall(fn, ...args) {
+  try {
+    return fn(...args);
+  } catch (e) {
+    const m = JS_ERRORS.exec(e?.message ?? "");
+    if (m) throw new ERROR_CTORS[m[1]](m[2]);
+    throw e;
+  }
+}
 
 // Profile names become directory names and command aliases — keep them inert.
 export const PROFILE_NAME_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
 export const IDENTITY_FILES = ["config.yaml", ".env", "SOUL.md", "profile.yaml", "auth.json", "state.db"];
 
-export const getHermesRoot = (root) => root || path.join(os.homedir(), ".hermes");
-export const getProfilesRoot = (root) => path.join(getHermesRoot(root), "profiles");
+export const getHermesRoot = (root) => rustCall(rustGetHermesRoot, root);
+export const getProfilesRoot = (root) => rustCall(rustGetProfilesRoot, root);
 
-export const isValidProfileName = (name) =>
-  typeof name === "string" && PROFILE_NAME_RE.test(name) && name.toLowerCase() !== "default";
+export const isValidProfileName = (name) => rustCall(rustIsValidProfileName, name);
 
 /**
  * Resolve a profile name to its home directory.
@@ -28,22 +55,7 @@ export const isValidProfileName = (name) =>
  * - otherwise → <root>/profiles/<name>, with strict name validation + containment check
  * Throws Error(msg) on an invalid name so the route can answer 400 without touching the fs.
  */
-export const resolveHermesHome = (profile, root) => {
-  const base = getHermesRoot(root);
-  const name = typeof profile === "string" ? profile.trim() : "";
-  if (!name || name === "default") {
-    return { name: "default", dir: base, configPath: path.join(base, "config.yaml"), envPath: path.join(base, ".env"), isDefault: true };
-  }
-  if (!isValidProfileName(name)) {
-    throw new Error("Invalid Hermes profile name (letters, digits, - and _ only, max 64 chars)");
-  }
-  const profilesRoot = path.resolve(getProfilesRoot(base));
-  const dir = path.resolve(path.join(profilesRoot, name));
-  if (dir !== profilesRoot && !dir.startsWith(profilesRoot + path.sep)) {
-    throw new Error("Invalid Hermes profile path");
-  }
-  return { name, dir, configPath: path.join(dir, "config.yaml"), envPath: path.join(dir, ".env"), isDefault: false };
-};
+export const resolveHermesHome = (profile, root) => rustCall(rustResolveHermesHome, profile, root);
 
 export const dirExists = async (dir) => {
   try {

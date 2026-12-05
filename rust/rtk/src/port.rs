@@ -356,7 +356,7 @@ pub fn format_rtk_log(stats: serde_json::Value) -> Result<serde_json::Value, Str
         serde_json::Number::from_f64(hits_arr.len() as f64).unwrap_or(serde_json::Number::from(0)),
     ));
     Ok(Value::String(format!(
-        "[RTK] saved {}B / {}B ({}) via [{}] hits={}",
+        "[RTK] saved {}B / {}B ({}%) via [{}] hits={}",
         js_to_string(&number_value(saved)),
         js_to_string(&bytes_before),
         pct,
@@ -426,7 +426,7 @@ pub fn format_headroom_log(stats: serde_json::Value) -> Result<serde_json::Value
         String::new()
     };
     let msg = format!(
-        "reported token delta={} before={}{} ({})",
+        "reported token delta={} before={}{} ({}%)",
         js_to_string(&delta),
         js_to_string(&before),
         after_part,

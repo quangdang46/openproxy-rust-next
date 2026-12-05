@@ -15,6 +15,7 @@ import {
 import { MEMORY_CONFIG } from "../config/runtimeConfig.js";
 import { resolveSessionId } from "../utils/sessionManager.js";
 import { getConsistentMachineId } from "../shared/machineId.js";
+import rustGrokCli from "../../rust-runtime/executors-grok_cli.js"
 
 // Server-generated item id prefixes that /responses cannot resolve when store=false
 const SERVER_ID_PATTERN = /^(rs|fc|resp|msg)_/;
@@ -69,16 +70,9 @@ let requestTurnStore = new WeakMap();
  * Official CLI sets x-grok-turn-idx to the 1-based conversation turn (≈ user messages).
  * HAR: first chat turn → "1".
  */
+// Rust port: rust/executors-grok_cli. The JS body is disabled; Rust errors propagate.
 export function countGrokCliUserTurns(input) {
-  if (!Array.isArray(input)) return 1;
-  let n = 0;
-  for (const item of input) {
-    if (!item || typeof item !== "object" || Array.isArray(item)) continue;
-    const type = typeof item.type === "string" ? item.type : "";
-    // Responses message items (type omitted or "message") with role user
-    if (item.role === "user" && (!type || type === "message")) n += 1;
-  }
-  return Math.max(1, n);
+  return rustGrokCli.countGrokCliUserTurns(input);
 }
 
 /**
@@ -121,11 +115,9 @@ export function _getGrokCliTurnStoreSize() {
   return sessionTurnStore.size;
 }
 
+// Rust port: rust/executors-grok_cli. The JS body is disabled; Rust errors propagate.
 export function normalizeGrokCliEffort(value) {
-  const effort = typeof value === "string" ? value.trim().toLowerCase() : "";
-  if (effort === "max") return "xhigh";
-  if (EFFORT_LEVELS.includes(effort)) return effort;
-  return "high";
+  return rustGrokCli.normalizeGrokCliEffort(value);
 }
 
 export { supportsGrokCliReasoningEffort } from "../config/grokCli.js";
@@ -148,76 +140,13 @@ export function resolveGrokCliSessionId(credentials, body) {
   });
 }
 
-function stringifyGrokCliToolOutput(output) {
-  if (typeof output === "string") return output;
-  if (output === undefined) return "";
-  return JSON.stringify(output);
-}
-
 function isNativeGrokCliItemId(id) {
   return typeof id === "string" && GROK_CLI_NATIVE_ITEM_ID.test(id);
 }
 
-function normalizeGrokCliInputItem(item) {
-  if (!item || typeof item !== "object" || Array.isArray(item)) return item;
-  const { internal_chat_message_metadata_passthrough: _metadata, ...clean } = item;
-
-  if (item.type === "reasoning") {
-    if (!isNativeGrokCliItemId(item.id) || typeof item.encrypted_content !== "string") return null;
-    return clean;
-  }
-
-  if (item.type === "custom_tool_call") {
-    const callId = item.call_id || item.id;
-    const name = typeof item.name === "string" ? item.name.trim() : "";
-    if (!callId || !name) return null;
-    return {
-      type: "function_call",
-      call_id: callId,
-      name,
-      arguments: JSON.stringify({ input: stringifyGrokCliToolOutput(item.input ?? item.arguments) }),
-    };
-  }
-
-  if (item.type === "custom_tool_call_output" || item.type === "function_call_output") {
-    const callId = item.call_id || item.id;
-    if (!callId) return null;
-    return {
-      type: "function_call_output",
-      call_id: callId,
-      output: stringifyGrokCliToolOutput(item.output),
-    };
-  }
-
-  if (item.type === "function_call") {
-    const callId = item.call_id || item.id;
-    const name = typeof item.name === "string" ? item.name.trim() : "";
-    if (!callId || !name) return null;
-    return {
-      type: "function_call",
-      ...(isNativeGrokCliItemId(item.id) ? { id: item.id } : {}),
-      call_id: callId,
-      name,
-      arguments: typeof item.arguments === "string" ? item.arguments : JSON.stringify(item.arguments ?? {}),
-      ...(typeof item.status === "string" ? { status: item.status } : {}),
-    };
-  }
-
-  return clean;
-}
-
+// Rust port: rust/executors-grok_cli. The JS body is disabled; Rust errors propagate.
 export function normalizeGrokCliInput(body) {
-  if (!Array.isArray(body?.input)) return body;
-  const normalized = body.input.map(normalizeGrokCliInputItem).filter(Boolean);
-  const callIds = new Set(
-    normalized
-      .filter((item) => item?.type === "function_call" && item.call_id)
-      .map((item) => item.call_id)
-  );
-  body.input = normalized.filter(
-    (item) => item?.type !== "function_call_output" || callIds.has(item.call_id)
-  );
-  return body;
+  return rustGrokCli.normalizeGrokCliInput(body);
 }
 
 function stripStoredItemReferences(body) {

@@ -2,6 +2,7 @@ import { BaseExecutor } from "./base.js";
 import { proxyAwareFetch } from "../utils/proxyFetch.js";
 import { PROVIDERS } from "../config/providers.js";
 import { randomUUID } from "node:crypto";
+import rustWindsurf from "../../rust-runtime/executors-windsurf.js"
 
 // WindsurfExecutor — Codeium gRPC-web chat.
 //
@@ -22,104 +23,9 @@ const WS_IDE_VERSION = "3.14.0";
 const WS_EXT_VERSION = "3.14.0";
 const WS_LOCALE = "en-US";
 
-// ─── Model alias map (catalog name → Windsurf wire name) ─────────────────────
-const MODEL_ALIAS_MAP = {
-  // ── Cognition SWE ───────────────────────────────────────────────────────
-  "swe-1.6-fast": "swe-1-6-fast",
-  "swe-1.6": "swe-1-6",
-  "swe-1.5-fast": "swe-1-5-fast",
-  "swe-1.5": "swe-1-5",
-  // ── Claude Opus 4.7 — effort-tiered ─────────────────────────────────────
-  "claude-opus-4.7-max": "claude-opus-4-7-max",
-  "claude-opus-4.7-xhigh": "claude-opus-4-7-xhigh",
-  "claude-opus-4.7-high": "claude-opus-4-7-high",
-  "claude-opus-4.7-medium": "claude-opus-4-7-medium",
-  "claude-opus-4.7-low": "claude-opus-4-7-low",
-  "claude-opus-4.7-review": "opus-4-7-review",
-  // ── Claude Opus/Sonnet 4.6 ──────────────────────────────────────────────
-  "claude-sonnet-4.6-thinking-1m": "claude-sonnet-4-6-thinking-1m",
-  "claude-sonnet-4.6-1m": "claude-sonnet-4-6-1m",
-  "claude-sonnet-4.6-thinking": "claude-sonnet-4-6-thinking",
-  "claude-sonnet-4.6": "claude-sonnet-4-6",
-  "claude-opus-4.6-thinking": "claude-opus-4-6-thinking",
-  "claude-opus-4.6": "claude-opus-4-6",
-  // ── Claude 4.5 ──────────────────────────────────────────────────────────
-  "claude-opus-4.5-thinking": "MODEL_CLAUDE_4_5_OPUS_THINKING",
-  "claude-opus-4.5": "MODEL_CLAUDE_4_5_OPUS",
-  "claude-sonnet-4.5-thinking": "MODEL_PRIVATE_3",
-  "claude-sonnet-4.5": "MODEL_PRIVATE_2",
-  "claude-haiku-4.5": "MODEL_PRIVATE_11",
-  // ── GPT-5.5 ─────────────────────────────────────────────────────────────
-  "gpt-5.5-xhigh-fast": "gpt-5-5-xhigh-priority",
-  "gpt-5.5-high-fast": "gpt-5-5-high-priority",
-  "gpt-5.5-medium-fast": "gpt-5-5-medium-priority",
-  "gpt-5.5-low-fast": "gpt-5-5-low-priority",
-  "gpt-5.5-none-fast": "gpt-5-5-none-priority",
-  "gpt-5.5-xhigh": "gpt-5-5-xhigh",
-  "gpt-5.5-high": "gpt-5-5-high",
-  "gpt-5.5-medium": "gpt-5-5-medium",
-  "gpt-5.5-low": "gpt-5-5-low",
-  "gpt-5.5-none": "gpt-5-5-none",
-  "gpt-5.5-review": "gpt-5-5-review",
-  "gpt-5.5": "gpt-5-5-medium",
-  // ── GPT-5.4 ─────────────────────────────────────────────────────────────
-  "gpt-5.4-xhigh-fast": "gpt-5-4-xhigh-priority",
-  "gpt-5.4-high-fast": "gpt-5-4-high-priority",
-  "gpt-5.4-medium-fast": "gpt-5-4-medium-priority",
-  "gpt-5.4-low-fast": "gpt-5-4-low-priority",
-  "gpt-5.4-none-fast": "gpt-5-4-none-priority",
-  "gpt-5.4-xhigh": "gpt-5-4-xhigh",
-  "gpt-5.4-high": "gpt-5-4-high",
-  "gpt-5.4-medium": "gpt-5-4-medium",
-  "gpt-5.4-low": "gpt-5-4-low",
-  "gpt-5.4-none": "gpt-5-4-none",
-  "gpt-5.4-mini-xhigh": "gpt-5-4-mini-xhigh",
-  "gpt-5.4-mini-high": "gpt-5-4-mini-high",
-  "gpt-5.4-mini-medium": "gpt-5-4-mini-medium",
-  "gpt-5.4-mini-low": "gpt-5-4-mini-low",
-  "gpt-5.4": "gpt-5-4-medium",
-  // ── GPT-5.3-Codex ───────────────────────────────────────────────────────
-  "gpt-5.3-codex-xhigh-fast": "gpt-5-3-codex-xhigh-priority",
-  "gpt-5.3-codex-high-fast": "gpt-5-3-codex-high-priority",
-  "gpt-5.3-codex-medium-fast": "gpt-5-3-codex-medium-priority",
-  "gpt-5.3-codex-low-fast": "gpt-5-3-codex-low-priority",
-  "gpt-5.3-codex-xhigh": "gpt-5-3-codex-xhigh",
-  "gpt-5.3-codex-high": "gpt-5-3-codex-high",
-  "gpt-5.3-codex-medium": "gpt-5-3-codex-medium",
-  "gpt-5.3-codex-low": "gpt-5-3-codex-low",
-  "gpt-5.3-codex": "gpt-5-3-codex-medium",
-  // ── GPT-5.2 ─────────────────────────────────────────────────────────────
-  "gpt-5.2-xhigh": "MODEL_GPT_5_2_XHIGH",
-  "gpt-5.2-high": "MODEL_GPT_5_2_HIGH",
-  "gpt-5.2-medium": "MODEL_GPT_5_2_MEDIUM",
-  "gpt-5.2-low": "MODEL_GPT_5_2_LOW",
-  "gpt-5.2-none": "MODEL_GPT_5_2_NONE",
-  "gpt-5.2": "MODEL_GPT_5_2_MEDIUM",
-  // ── GPT-5 ───────────────────────────────────────────────────────────────
-  "gpt-5": "gpt-5",
-  // ── GPT-4.1 / 4o ────────────────────────────────────────────────────────
-  "gpt-4.1": "MODEL_CHAT_GPT_4_1_2025_04_14",
-  "gpt-4.1-mini": "gpt-4.1-mini",
-  "gpt-4o": "MODEL_CHAT_GPT_4O_2024_08_06",
-  // ── Gemini ──────────────────────────────────────────────────────────────
-  "gemini-3.1-pro-high": "gemini-3-1-pro-high",
-  "gemini-3.1-pro-low": "gemini-3-1-pro-low",
-  "gemini-3.1-pro": "gemini-3-1-pro-high",
-  "gemini-3.0-flash-high": "MODEL_GOOGLE_GEMINI_3_0_FLASH_HIGH",
-  "gemini-3.0-flash-medium": "MODEL_GOOGLE_GEMINI_3_0_FLASH_MEDIUM",
-  "gemini-3.0-flash-low": "MODEL_GOOGLE_GEMINI_3_0_FLASH_LOW",
-  "gemini-3.0-flash-minimal": "MODEL_GOOGLE_GEMINI_3_0_FLASH_MINIMAL",
-  "gemini-3.0-flash": "MODEL_GOOGLE_GEMINI_3_0_FLASH_HIGH",
-  "gemini-2.5-pro": "MODEL_GOOGLE_GEMINI_2_5_PRO",
-  // ── Others ──────────────────────────────────────────────────────────────
-  "deepseek-v4": "deepseek-v4",
-  "kimi-k2.6": "kimi-k2-6",
-  "kimi-k2.5": "kimi-k2-5",
-  "glm-5.1": "glm-5-1",
-};
-
+// Rust port: rust/executors-windsurf. The JS body is disabled; Rust errors propagate.
 export function resolveWsModelId(model) {
-  return MODEL_ALIAS_MAP[model] ?? model;
+  return rustWindsurf.resolveWsModelId(model);
 }
 
 // ─── Minimal protobuf encoder ────────────────────────────────────────────────
@@ -206,13 +112,9 @@ export function buildGetChatMessageRequest(apiKey, model, messages) {
 
 // ─── gRPC-web framing ────────────────────────────────────────────────────────
 
+// Rust port: rust/executors-windsurf. The JS body is disabled; Rust errors propagate.
 export function grpcWebFrame(payload) {
-  const frame = new Uint8Array(5 + payload.length);
-  frame[0] = 0x00; // no compression
-  const view = new DataView(frame.buffer);
-  view.setUint32(1, payload.length, false); // big-endian length
-  frame.set(payload, 5);
-  return frame;
+  return rustWindsurf.grpcWebFrame(payload);
 }
 
 // ─── Protobuf response decoder ───────────────────────────────────────────────
@@ -222,132 +124,14 @@ export function grpcWebFrame(payload) {
 //   field 3 → DoneChunk    { field 1: UsageStats{ field1: prompt, field2: completion } }
 //   field 4 → ErrorChunk   { field 1: string message }
 
-function readVarint(buf, offset) {
-  let result = 0;
-  let shift = 0;
-  while (offset < buf.length) {
-    const b = buf[offset++];
-    result |= (b & 0x7f) << shift;
-    if ((b & 0x80) === 0) break;
-    shift += 7;
-  }
-  return [result >>> 0, offset];
-}
-
-function decodeStringField(buf, targetField) {
-  let offset = 0;
-  while (offset < buf.length) {
-    let tag;
-    [tag, offset] = readVarint(buf, offset);
-    const fieldNum = tag >>> 3;
-    const wireType = tag & 0x07;
-    if (wireType === 2) {
-      let len;
-      [len, offset] = readVarint(buf, offset);
-      const payload = buf.slice(offset, offset + len);
-      offset += len;
-      if (fieldNum === targetField) return TEXT_DEC.decode(payload);
-    } else if (wireType === 0) {
-      let v;
-      [v, offset] = readVarint(buf, offset);
-    } else if (wireType === 1) {
-      offset += 8;
-    } else if (wireType === 5) {
-      offset += 4;
-    } else {
-      break;
-    }
-  }
-  return null;
-}
-
-function decodeDoneChunk(buf) {
-  // DoneChunk: field 1 = UsageStats (nested)
-  // UsageStats: field 1 = prompt_tokens (varint), field 2 = completion_tokens (varint)
-  let offset = 0;
-  let usageBytes = null;
-  while (offset < buf.length) {
-    let tag;
-    [tag, offset] = readVarint(buf, offset);
-    const fieldNum = tag >>> 3;
-    const wireType = tag & 0x07;
-    if (wireType === 2) {
-      let len;
-      [len, offset] = readVarint(buf, offset);
-      if (fieldNum === 1) usageBytes = buf.slice(offset, offset + len);
-      offset += len;
-    } else if (wireType === 0) {
-      let v;
-      [v, offset] = readVarint(buf, offset);
-    } else {
-      break;
-    }
-  }
-  if (!usageBytes) return [0, 0];
-  let promptTokens = 0;
-  let completionTokens = 0;
-  offset = 0;
-  while (offset < usageBytes.length) {
-    let tag;
-    [tag, offset] = readVarint(usageBytes, offset);
-    const fieldNum = tag >>> 3;
-    const wireType = tag & 0x07;
-    if (wireType === 0) {
-      let v;
-      [v, offset] = readVarint(usageBytes, offset);
-      if (fieldNum === 1) promptTokens = v;
-      else if (fieldNum === 2) completionTokens = v;
-    } else if (wireType === 2) {
-      let len;
-      [len, offset] = readVarint(usageBytes, offset);
-      offset += len;
-    } else {
-      break;
-    }
-  }
-  return [promptTokens, completionTokens];
-}
-
+// Rust port: rust/executors-windsurf. The JS body is disabled; Rust errors propagate.
 export function decodeCompletionChunk(buf) {
-  let offset = 0;
-  while (offset < buf.length) {
-    let tag;
-    [tag, offset] = readVarint(buf, offset);
-    const fieldNum = tag >>> 3;
-    const wireType = tag & 0x07;
-
-    if (wireType === 2) {
-      let len;
-      [len, offset] = readVarint(buf, offset);
-      const payload = buf.slice(offset, offset + len);
-      offset += len;
-
-      if (fieldNum === 1) {
-        const text = decodeStringField(payload, 1);
-        if (text !== null) return { kind: "content", text };
-      } else if (fieldNum === 3) {
-        const usage = decodeDoneChunk(payload);
-        return { kind: "done", promptTokens: usage[0], completionTokens: usage[1] };
-      } else if (fieldNum === 4) {
-        const msg = decodeStringField(payload, 1);
-        return { kind: "error", message: msg ?? "unknown windsurf error" };
-      }
-      // field 2 = ToolCallChunk — not yet handled; skip
-    } else if (wireType === 0) {
-      let v;
-      [v, offset] = readVarint(buf, offset);
-    } else if (wireType === 1) {
-      offset += 8;
-    } else if (wireType === 5) {
-      offset += 4;
-    } else {
-      break;
-    }
-  }
-  return { kind: "unknown" };
+  return rustWindsurf.decodeCompletionChunk(buf);
 }
 
 // ─── OpenAI messages → Windsurf wire ─────────────────────────────────────────
+
+// ─── WindsurfExecutor ────────────────────────────────────────────────────────
 
 function openAIMessagesToWs(messages) {
   const out = [];

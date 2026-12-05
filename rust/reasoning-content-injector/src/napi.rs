@@ -1,7 +1,8 @@
-//! Generated N-API bindings for `open-sse/utils/reasoningContentInjector.js`,
-//! moved verbatim out of `lib.rs` for the `napi-compat` transition.
-//! Regenerate with `rust-anything refresh` after changing them; scheduled for
-//! deletion with the feature (see `Cargo.toml`).
+//! NAPI bindings for `open-sse/utils/reasoningContentInjector.js`,
+//! preserved verbatim from the rust-anything scaffold for the
+//! `napi-compat` transition feature. Regenerate-era code — do not
+//! extend; this module is scheduled for deletion with the feature
+//! (see `Cargo.toml`).
 
 use napi_derive::napi;
 

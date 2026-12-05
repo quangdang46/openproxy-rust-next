@@ -1,5 +1,6 @@
 import { setClaudeCliFallback } from "../utils/claudeCliVersion.js";
 import { platform, arch } from "os";
+import rustProviderRegistry from "../../rust-runtime/provider-registry.js"
 
 // === OS/Arch helpers (Stainless fingerprint) ===
 export function mapStainlessOs() {
@@ -71,14 +72,14 @@ const ANTHROPIC_BETA_HEAVY_AGENT = ["advanced-tool-use-2025-11-20", "effort-2025
 // client explicitly requested with `thinking.display: "summarized"`.
 const ANTHROPIC_BETA_REDACT_THINKING = "redact-thinking-2026-02-12";
 
+// Rust port: rust/provider-registry. The JS body is disabled; Rust errors propagate.
 export function wantsThinkingSummaries(body) {
-  return body?.thinking?.display === "summarized";
+  return rustProviderRegistry.wantsThinkingSummaries(body);
 }
 
+// Rust port: rust/provider-registry. The JS body is disabled; Rust errors propagate.
 export function selectAnthropicBeta(model = "", body = null) {
-  const flags = ANTHROPIC_BETA_BASE.filter((flag) => flag !== ANTHROPIC_BETA_REDACT_THINKING || !wantsThinkingSummaries(body));
-  if (/^claude-(opus|sonnet)/.test(model)) flags.push(...ANTHROPIC_BETA_HEAVY_AGENT);
-  return flags.join(",");
+  return rustProviderRegistry.selectAnthropicBeta(model, body);
 }
 
 export function mergeAnthropicBeta(...values) {

@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
   "unit": "src/app/api/pxpipe/stop/",
   "language": "ts",
   "kind": "napi",
@@ -12,7 +12,7 @@
       "name": "POST",
       "file": "src/app/api/pxpipe/stop/route.js",
       "line": 9,
-      "reason": "Next.js route handler \u2014 pxpipe loader/service in-process module state \u2014 IO-bound, stays JS"
+      "reason": "Next.js route handler — pxpipe loader/service in-process module state — IO-bound, stays JS"
     }
   ]
 }

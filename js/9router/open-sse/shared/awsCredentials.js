@@ -21,10 +21,7 @@ import {
   AWS_CREDENTIAL_REFRESH_LEAD_MS,
   AWS_PROFILE_PATTERN,
 } from "../config/awsConstants.js";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustAwsCredentials = require("../../../../rust/aws-credentials/index.cjs");
+import rustAwsCredentials from "../../rust-runtime/aws-credentials.js"
 
 /**
  * Which mode a connection is configured for. A named profile wins over stray static keys,

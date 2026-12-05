@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
   "unit": "src/mitm/dns/",
   "language": "ts",
   "kind": "napi",
@@ -12,25 +12,25 @@
       "name": "addDNSEntry",
       "file": "src/mitm/dns/dnsConfig.js",
       "line": 146,
-      "reason": "fs.readFileSync/write + execWithPassword/atomicWriteHostsWin/runElevatedPowerShell \u2014 fs/process IO"
+      "reason": "fs.readFileSync/write + execWithPassword/atomicWriteHostsWin/runElevatedPowerShell — fs/process IO"
     },
     {
       "name": "removeDNSEntry",
       "file": "src/mitm/dns/dnsConfig.js",
       "line": 185,
-      "reason": "fs.readFileSync/write + execWithPassword/atomicWriteHostsWin/runElevatedPowerShell \u2014 fs/process IO"
+      "reason": "fs.readFileSync/write + execWithPassword/atomicWriteHostsWin/runElevatedPowerShell — fs/process IO"
     },
     {
       "name": "removeAllDNSEntries",
       "file": "src/mitm/dns/dnsConfig.js",
       "line": 220,
-      "reason": "loops removeDNSEntry \u2014 fs/process IO"
+      "reason": "loops removeDNSEntry — fs/process IO"
     },
     {
       "name": "removeAllDNSEntriesSync",
       "file": "src/mitm/dns/dnsConfig.js",
       "line": 234,
-      "reason": "fs.existsSync/readFileSync/writeFileSync + execSync DNS flush \u2014 fs/process IO"
+      "reason": "fs.existsSync/readFileSync/writeFileSync + execSync DNS flush — fs/process IO"
     },
     {
       "name": "execWithPassword",
@@ -55,7 +55,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "spawns sudo/sh via child_process and pipes the sudo password on stdin \u2014 process IO"
+      "reason": "spawns sudo/sh via child_process and pipes the sudo password on stdin — process IO"
     },
     {
       "name": "isSudoAvailable",
@@ -67,7 +67,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "execSync(\"command -v sudo\") \u2014 process IO + IS_WIN env"
+      "reason": "execSync(\"command -v sudo\") — process IO + IS_WIN env"
     },
     {
       "name": "canRunSudoWithoutPassword",
@@ -79,7 +79,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "execSync(\"sudo -n true\") \u2014 process IO"
+      "reason": "execSync(\"sudo -n true\") — process IO"
     },
     {
       "name": "isSudoPasswordRequired",
@@ -110,7 +110,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "fs.readFileSync(HOSTS_FILE) \u2014 fs IO + env-derived HOSTS_FILE"
+      "reason": "fs.readFileSync(HOSTS_FILE) — fs IO + env-derived HOSTS_FILE"
     },
     {
       "name": "checkAllDNSStatus",
@@ -122,7 +122,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "fs.readFileSync(HOSTS_FILE) \u2014 fs IO + env-derived HOSTS_FILE"
+      "reason": "fs.readFileSync(HOSTS_FILE) — fs IO + env-derived HOSTS_FILE"
     }
   ]
 }

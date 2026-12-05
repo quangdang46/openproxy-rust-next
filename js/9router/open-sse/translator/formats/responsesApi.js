@@ -16,7 +16,7 @@ import { createRequire } from "node:module";
 import * as origResponsesApi from "./.responsesApi.orig.js";
 
 const require = createRequire(import.meta.url);
-const rustResponsesApi = require("../../../../../rust/responsesapi-rs/index.cjs");
+import rustResponsesApi from "../../../rust-runtime/responsesapi-rs.js"
 
 export const MAX_RESPONSES_CALL_ID_LEN = 64;
 

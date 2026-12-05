@@ -1,0 +1,102 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next",
+  "unit": "rust/executors-antigravity/oracle.mjs",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "executors-antigravity",
+  "exports": [
+    {
+      "name": "sanitizeFunctionName",
+      "file": "rust/executors-antigravity/oracle.mjs",
+      "line": 40,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "stripBlacklisted",
+      "file": "rust/executors-antigravity/oracle.mjs",
+      "line": 50,
+      "params": [
+        {
+          "name": "obj",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isImageModel",
+      "file": "rust/executors-antigravity/oracle.mjs",
+      "line": 56,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseImageConfig",
+      "file": "rust/executors-antigravity/oracle.mjs",
+      "line": 64,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "uuidFromSeed",
+      "file": "rust/executors-antigravity/oracle.mjs",
+      "line": 85,
+      "params": [
+        {
+          "name": "seed",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

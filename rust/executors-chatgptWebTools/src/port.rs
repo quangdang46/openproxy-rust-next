@@ -15,5 +15,5 @@ pub async fn build_tool_mode_response(
     meta: serde_json::Value,
 ) -> Result<serde_json::Value, String> {
     let _ = (&buffered_json, &requested_tools, &stream, &meta);
-    unimplemented!("port `buildToolModeResponse` from open-sse/executors/chatgptWebTools.js")
+    Err("js_only: buildToolModeResponse — takes/returns fetch `Response` objects and ReadableStream (applyToolCallsToJsonResponse/toolCompletionToSseStream) plus delegates to translator/webTools.js buildToolAwareResult (ported in rust/web-tools, no path-dep) — streams/Response cannot cross the JSON wire; stays JS-side".into())
 }

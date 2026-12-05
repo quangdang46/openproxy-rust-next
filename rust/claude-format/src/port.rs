@@ -156,15 +156,11 @@ fn js_str(v: &Value) -> Option<String> {
 
 /// `block.type === "…"` / ROLE comparisons: strict string equality.
 fn type_is(v: &Value, s: &str) -> bool {
-    prop(v, "type")
-        .and_then(js_str)
-        .is_some_and(|t| t == s)
+    prop(v, "type").and_then(js_str).is_some_and(|t| t == s)
 }
 
 fn role_is(v: &Value, role: &str) -> bool {
-    prop(v, "role")
-        .and_then(js_str)
-        .is_some_and(|r| r == role)
+    prop(v, "role").and_then(js_str).is_some_and(|r| r == role)
 }
 
 /// JS `String(v)` / template-literal coercion (subset needed here).
@@ -229,20 +225,14 @@ fn js_to_string_nn_empty(v: Option<&Value>) -> String {
 fn is_js_ws(c: char) -> bool {
     matches!(
         c,
-        '\t' | '\n'
-            | '\u{000b}'
-            | '\u{000c}'
-            | '\r'
-            | ' '
-            | '\u{00a0}'
-            | '\u{1680}'
-            | '\u{2000}'..='\u{200a}'
-            | '\u{2028}'
-            | '\u{2029}'
-            | '\u{202f}'
-            | '\u{205f}'
-            | '\u{3000}'
-            | '\u{feff}'
+        '\t' | '\n' | '\u{000b}' | '\u{000c}' | '\r' | ' ' | '\u{00a0}' | '\u{1680}' | '\u{2000}'
+            ..='\u{200a}'
+                | '\u{2028}'
+                | '\u{2029}'
+                | '\u{202f}'
+                | '\u{205f}'
+                | '\u{3000}'
+                | '\u{feff}'
     )
 }
 
@@ -382,12 +372,10 @@ fn normalize_message_content(msg: &mut Value) {
         Some(c) => js_typeof(c) == "object" && !matches!(c, Value::Array(_)),
         None => false,
     };
-    if is_bare {
-        if let Some(c) = obj_get_mut(msg, "content") {
-            obj_remove(c, "cache_control");
-            let inner = c.clone();
-            *c = Value::Array(vec![inner]);
-        }
+    if is_bare && let Some(c) = obj_get_mut(msg, "content") {
+        obj_remove(c, "cache_control");
+        let inner = c.clone();
+        *c = Value::Array(vec![inner]);
     }
 }
 
@@ -418,10 +406,11 @@ fn count_cache_control_blocks(body: &Value) -> usize {
                         }
                     }
                 }
-                Some(c) if js_typeof(c) == "object" => {
-                    if prop(c, "cache_control").is_some_and(js_truthy) {
-                        n += 1;
-                    }
+                Some(c)
+                    if js_typeof(c) == "object"
+                        && prop(c, "cache_control").is_some_and(js_truthy) =>
+                {
+                    n += 1;
                 }
                 _ => {}
             }
@@ -732,9 +721,7 @@ pub fn has_valid_content(msg: serde_json::Value) -> Result<serde_json::Value, St
 }
 
 /// Port of `fixToolUseOrdering` (`open-sse/translator/formats/claude.js:116`).
-pub fn fix_tool_use_ordering(
-    messages: serde_json::Value,
-) -> Result<serde_json::Value, String> {
+pub fn fix_tool_use_ordering(messages: serde_json::Value) -> Result<serde_json::Value, String> {
     // `messages.length <= 1` — length read throws on null/undefined; other
     // non-arrays have undefined length → `undefined <= 1` is false → proceed.
     if is_undef(&messages) {
@@ -757,10 +744,7 @@ pub fn fix_tool_use_ordering(
     // iterate code points; everything else throws `messages is not iterable`.
     let items: Vec<Value> = match &messages {
         Value::Array(a) => a.clone(),
-        Value::String(s) => s
-            .chars()
-            .map(|c| Value::String(c.to_string()))
-            .collect(),
+        Value::String(s) => s.chars().map(|c| Value::String(c.to_string())).collect(),
         _ => return Err("TypeError: messages is not iterable".to_string()),
     };
 
@@ -789,9 +773,7 @@ pub fn fix_tool_use_ordering(
                     if type_is(&block, BLOCK_TOOL_USE) {
                         found_tool_use = true;
                         new_content.push(block);
-                    } else if is_thinking_block(&block) {
-                        new_content.push(block);
-                    } else if !found_tool_use {
+                    } else if is_thinking_block(&block) || !found_tool_use {
                         new_content.push(block);
                     }
                 }
@@ -810,8 +792,12 @@ pub fn fix_tool_use_ordering(
         req_prop(&msg, "role")?;
         let merge = match merged.last() {
             Some(last) => {
-                let lr = prop(last, "role").cloned().unwrap_or_else(crate::js::undefined);
-                let mr = prop(&msg, "role").cloned().unwrap_or_else(crate::js::undefined);
+                let lr = prop(last, "role")
+                    .cloned()
+                    .unwrap_or_else(crate::js::undefined);
+                let mr = prop(&msg, "role")
+                    .cloned()
+                    .unwrap_or_else(crate::js::undefined);
                 js_strict_eq(&lr, &mr)
             }
             None => false,
@@ -854,7 +840,9 @@ pub fn fix_tool_use_ordering(
                     "text": crate::js::undefined()
                 })],
             };
-            let role = prop(&msg, "role").cloned().unwrap_or_else(crate::js::undefined);
+            let role = prop(&msg, "role")
+                .cloned()
+                .unwrap_or_else(crate::js::undefined);
             let mut m = Map::new();
             m.insert("role".to_string(), role);
             m.insert("content".to_string(), Value::Array(content));
@@ -887,10 +875,11 @@ pub fn normalize_claude_passthrough(
         .and_then(js_str)
         .is_some_and(|t| t == "adaptive");
     let haiku_old = is_adaptive_thinking_unsupported(&model_s);
-    if adaptive && haiku_old {
-        if let Some(t) = obj_get_mut(&mut b, "thinking") {
-            *t = json!({ "type": "enabled", "budget_tokens": 10000 });
-        }
+    if adaptive
+        && haiku_old
+        && let Some(t) = obj_get_mut(&mut b, "thinking")
+    {
+        *t = json!({ "type": "enabled", "budget_tokens": 10000 });
     }
 
     // 2. strip output_config.effort for Haiku <5
@@ -918,11 +907,11 @@ pub fn normalize_claude_passthrough(
         .cloned();
 
     // 3. wrap bare content-block objects
-    if prop(&b, "messages").is_some_and(|m| m.is_array()) {
-        if let Some(arr) = obj_get_mut(&mut b, "messages").and_then(|m| m.as_array_mut()) {
-            for msg in arr.iter_mut() {
-                normalize_message_content(msg);
-            }
+    if prop(&b, "messages").is_some_and(|m| m.is_array())
+        && let Some(arr) = obj_get_mut(&mut b, "messages").and_then(|m| m.as_array_mut())
+    {
+        for msg in arr.iter_mut() {
+            normalize_message_content(msg);
         }
     }
 
@@ -949,7 +938,9 @@ pub fn normalize_claude_passthrough(
                             js_str(b).unwrap_or_default()
                         } else {
                             // `b?.text || ""` — falsy → "", truthy → String(v)
-                            let t = prop(b, "text").cloned().unwrap_or_else(crate::js::undefined);
+                            let t = prop(b, "text")
+                                .cloned()
+                                .unwrap_or_else(crate::js::undefined);
                             if js_truthy(&t) {
                                 js_to_string(&t)
                             } else {
@@ -1005,8 +996,7 @@ pub fn normalize_claude_passthrough(
                 continue;
             }
             // `!Array.isArray(msg.content)` — plain read
-            let content_is_array = req_prop(msg, "content")?
-                .is_some_and(|c| c.is_array());
+            let content_is_array = req_prop(msg, "content")?.is_some_and(|c| c.is_array());
             if !content_is_array {
                 continue;
             }
@@ -1042,25 +1032,25 @@ pub fn normalize_claude_passthrough(
             if let Some(c) = obj_get_mut(msg, "content") {
                 *c = Value::Array(kept);
             }
-            if thinking_enabled && !has_kept_thinking && has_tool_use {
-                if let Some(c) = obj_get_mut(msg, "content").and_then(|c| c.as_array_mut()) {
-                    c.insert(0, thinking_placeholder());
-                }
+            if thinking_enabled
+                && !has_kept_thinking
+                && has_tool_use
+                && let Some(c) = obj_get_mut(msg, "content").and_then(|c| c.as_array_mut())
+            {
+                c.insert(0, thinking_placeholder());
             }
         }
     }
 
     // orphaned tool_result cleanup for dropped server_tool_use ids
-    if !dropped_server_tool_use_ids.is_empty()
-        && prop(&b, "messages").is_some_and(|m| m.is_array())
+    if !dropped_server_tool_use_ids.is_empty() && prop(&b, "messages").is_some_and(|m| m.is_array())
     {
         let arr = obj_get_mut(&mut b, "messages")
             .and_then(|m| m.as_array_mut())
             .unwrap();
         for msg in arr.iter_mut() {
             // `!Array.isArray(msg.content)` — plain read throws on nullish msg
-            let content_is_array = req_prop(msg, "content")?
-                .is_some_and(|c| c.is_array());
+            let content_is_array = req_prop(msg, "content")?.is_some_and(|c| c.is_array());
             if !content_is_array {
                 continue;
             }
@@ -1089,7 +1079,7 @@ pub fn normalize_claude_passthrough(
             req_prop(&msg, "content")?;
             match prop(&msg, "content") {
                 Some(c) if js_typeof(c) == "string" => {
-                    if js_str_trim(&c).is_empty() {
+                    if js_str_trim(c).is_empty() {
                         continue 'msgs;
                     }
                     out.push(msg);
@@ -1278,11 +1268,11 @@ pub fn anchor_claude_cache(body: serde_json::Value) -> Result<serde_json::Value,
     }
 
     // normalize bare content-block objects first
-    if prop(&b, "messages").is_some_and(|m| m.is_array()) {
-        if let Some(arr) = obj_get_mut(&mut b, "messages").and_then(|m| m.as_array_mut()) {
-            for msg in arr.iter_mut() {
-                normalize_message_content(msg);
-            }
+    if prop(&b, "messages").is_some_and(|m| m.is_array())
+        && let Some(arr) = obj_get_mut(&mut b, "messages").and_then(|m| m.as_array_mut())
+    {
+        for msg in arr.iter_mut() {
+            normalize_message_content(msg);
         }
     }
 
@@ -1355,8 +1345,7 @@ pub fn anchor_claude_cache(body: serde_json::Value) -> Result<serde_json::Value,
             let mut anchored = false;
             for msg in msgs.iter_mut().rev() {
                 // `!Array.isArray(msg.content)` — plain read throws on nullish
-                let content_is_array = req_prop(msg, "content")?
-                    .is_some_and(|c| c.is_array());
+                let content_is_array = req_prop(msg, "content")?.is_some_and(|c| c.is_array());
                 if !content_is_array {
                     continue;
                 }
@@ -1391,9 +1380,8 @@ pub fn anchor_claude_cache(body: serde_json::Value) -> Result<serde_json::Value,
 pub fn hoist_tool_result_images(body: serde_json::Value) -> Result<serde_json::Value, String> {
     let mut b = body;
     // `!Array.isArray(body?.messages)` → unchanged (body may be nullish)
-    let msgs_is_array = !b.is_null()
-        && !is_undef(&b)
-        && prop(&b, "messages").is_some_and(|m| m.is_array());
+    let msgs_is_array =
+        !b.is_null() && !is_undef(&b) && prop(&b, "messages").is_some_and(|m| m.is_array());
     if !msgs_is_array {
         return Ok(b);
     }

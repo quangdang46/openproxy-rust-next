@@ -1,48 +1,35 @@
 "use strict";
 
+const rustMitm = require("../../rust-runtime/mitm.js");
+
 // Rewrite Antigravity IDE markers on generation requests so upstream AG 2.x
 // backend accepts them. Catalog and other passthrough requests retain the
 // client's current identity. Hardcoded MVP — toggle/version configurable later.
 
 const ANTIGRAVITY_IDE_VERSION = "2.24.0";
-const ANTIGRAVITY_IDE_VERSION_OVERRIDE_ENABLED = true;
 
-function shouldRewriteMetadata(metadata) {
-  if (!metadata || typeof metadata !== "object" || Array.isArray(metadata)) return false;
-  if (String(metadata.ideName || "").toLowerCase() === "antigravity") return true;
-  if (String(metadata.ideType || "").toUpperCase() === "ANTIGRAVITY") return true;
-  return Object.prototype.hasOwnProperty.call(metadata, "ideVersion");
-}
-
+// Rust port: rust/mitm. The JS body is disabled; Rust errors propagate.
 function rewriteAntigravityUserAgent(userAgent, version) {
-  if (typeof userAgent !== "string" || !userAgent.includes("antigravity/")) return userAgent;
-  return userAgent.replace(/antigravity\/[^\s]+/, `antigravity/${version}`);
+  return rustMitm.rewriteAntigravityUserAgent(userAgent, version);
 }
 
+// Rust port: rust/mitm. The JS body is disabled; Rust errors propagate.
+// The bridge cannot return the same Buffer instance, so restore object
+// identity when the bytes are unchanged (callers rely on `===`).
 function applyAntigravityIdeVersionOverride(bodyBuffer, headers, requestUrl) {
-  const isGenerationEndpoint = requestUrl?.includes(":generateContent") ||
-    requestUrl?.includes(":streamGenerateContent");
-  if (!ANTIGRAVITY_IDE_VERSION_OVERRIDE_ENABLED || !isGenerationEndpoint) {
-    return { bodyBuffer, headers, applied: false, version: ANTIGRAVITY_IDE_VERSION };
+  const result = rustMitm.applyAntigravityIdeVersionOverride(bodyBuffer, headers, requestUrl);
+  const out = result && result.bodyBuffer;
+  if (out && bodyBuffer && out.length === bodyBuffer.length &&
+      Buffer.from(out).equals(Buffer.from(bodyBuffer))) {
+    result.bodyBuffer = bodyBuffer;
   }
-
-  const nextHeaders = { ...headers };
-  const nextUserAgent = rewriteAntigravityUserAgent(nextHeaders["user-agent"], ANTIGRAVITY_IDE_VERSION);
-  const userAgentChanged = nextUserAgent !== nextHeaders["user-agent"];
-  if (userAgentChanged) nextHeaders["user-agent"] = nextUserAgent;
-
-  try {
-    const parsed = JSON.parse(bodyBuffer.toString());
-    if (!shouldRewriteMetadata(parsed?.metadata)) {
-      return { bodyBuffer, headers: nextHeaders, applied: userAgentChanged, version: ANTIGRAVITY_IDE_VERSION };
-    }
-
-    parsed.metadata.ideVersion = ANTIGRAVITY_IDE_VERSION;
-    const nextBodyBuffer = Buffer.from(JSON.stringify(parsed));
-    return { bodyBuffer: nextBodyBuffer, headers: nextHeaders, applied: true, version: ANTIGRAVITY_IDE_VERSION };
-  } catch {
-    return { bodyBuffer, headers: nextHeaders, applied: userAgentChanged, version: ANTIGRAVITY_IDE_VERSION };
+  const outHeaders = result && result.headers;
+  if (outHeaders && headers && typeof headers === "object" &&
+      Object.keys(outHeaders).length === Object.keys(headers).length &&
+      Object.entries(outHeaders).every(([k, v]) => headers[k] === v)) {
+    result.headers = headers;
   }
+  return result;
 }
 
 module.exports = {

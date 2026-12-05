@@ -1,5 +1,6 @@
 import { execFileSync, execSync } from "child_process";
 import path from "path";
+import rustHeadroom from "../../../rust-runtime/headroom.js"
 
 // Extras that improve headroom compression quality. `proxy` is the base;
 // `code` adds tree-sitter AST compression; `ml` adds Kompress-v2 HF model.
@@ -44,7 +45,6 @@ const EXTENDED_PATH = [...EXTRA_BINS, process.env.PATH || ""].filter(Boolean).jo
 const PYTHON_CANDIDATES = ["python3.13", "python3.12", "python3.11", "python3.10", "python3", "python"];
 const MIN_VERSION = [3, 10];
 const HEADROOM_HEALTH_TIMEOUT_MS = 1500;
-const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "::1", "[::1]", "0.0.0.0"]);
 
 export const DEFAULT_HEADROOM_URL = process.env.HEADROOM_URL || "http://localhost:8787";
 
@@ -132,13 +132,9 @@ export async function probeProxyRunning(url) {
   }
 }
 
+// Rust port: rust/headroom. The JS body is disabled; Rust errors propagate.
 export function isLoopbackHeadroomUrl(url) {
-  try {
-    const parsed = new URL(url);
-    return LOOPBACK_HOSTS.has(parsed.hostname);
-  } catch {
-    return false;
-  }
+  return rustHeadroom.isLoopbackHeadroomUrl(url);
 }
 
 // Aggregate status for the dashboard: installed, running, python interpreter.

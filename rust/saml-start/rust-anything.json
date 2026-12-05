@@ -1,31 +1,31 @@
 {
- "schema": "rust-anything/bridge@1",
- "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
- "unit": "src/app/api/auth/saml/start/",
- "language": "ts",
- "kind": "napi",
- "crate_name": "saml-start",
- "exports": [],
- "classes": [],
- "js_only": [
-  {
-   "name": "GET",
-   "file": "src/app/api/auth/saml/start/route.js",
-   "line": 7,
-   "params": [
+  "schema": "rust-anything/bridge@1",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
+  "unit": "src/app/api/auth/saml/start/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "saml-start",
+  "exports": [],
+  "classes": [],
+  "js_only": [
     {
-     "name": "request",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "GET",
+      "file": "src/app/api/auth/saml/start/route.js",
+      "line": 7,
+      "params": [
+        {
+          "name": "request",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "SAML start route: getSettings (SQLite), buildSamlAuthorizeUrl (SAML crypto/HTTP), cookies().set, NextResponse.redirect — IO stays JS-side"
     }
-   ],
-   "returns": "unknown",
-   "is_async": true,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "SAML start route: getSettings (SQLite), buildSamlAuthorizeUrl (SAML crypto/HTTP), cookies().set, NextResponse.redirect \u2014 IO stays JS-side"
-  }
- ]
+  ]
 }

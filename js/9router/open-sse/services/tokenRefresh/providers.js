@@ -3,6 +3,7 @@ import { OAUTH_ENDPOINTS, GITHUB_COPILOT, buildKimiHeaders } from "../../config/
 import { proxyAwareFetch } from "../../utils/proxyFetch.js";
 import { dedupRefresh } from "./dedup.js";
 import { buildExternalIdpRefreshParams } from "../../../src/lib/oauth/kiroExternalIdp.js";
+import rustTokenRefreshProviders from "../../../rust-runtime/token-refresh-providers.js"
 
 let _xaiServiceSingleton = null;
 export async function refreshXaiToken(refreshToken, log) {
@@ -233,25 +234,9 @@ export async function refreshGoogleToken(refreshToken, clientId, clientSecret, l
   }, log);
 }
 
+// Rust port: rust/token-refresh-providers. The JS body is disabled; Rust errors propagate.
 export function classifyOAuthRefreshError(errorText = "", status = 0) {
-  let parsed = null;
-  try {
-    parsed = errorText ? JSON.parse(errorText) : null;
-  } catch {
-    parsed = null;
-  }
-
-  const code = parsed?.error?.code || parsed?.error || parsed?.error_code || "";
-  const description = parsed?.error_description || parsed?.message || errorText || "";
-  const combined = `${code} ${description}`.toLowerCase();
-  const permanent = [
-    "refresh_token_expired",
-    "refresh_token_reused",
-    "refresh_token_invalidated",
-    "invalid_grant",
-  ].some((marker) => combined.includes(marker));
-
-  return { status, code, description, permanent };
+  return rustTokenRefreshProviders.classifyOAuthRefreshError(errorText, status);
 }
 
 export async function refreshCodexToken(refreshToken, log) {
@@ -690,8 +675,9 @@ export async function refreshTraeToken(refreshToken, credentials, log) {
 // Zed access_token is long-lived; auth flow returns no refresh_token.
 // No refresh possible — re-login required when token expires/revoked.
 // Mirrors cursor/kilocode null-refresh pattern.
+// Rust port: rust/token-refresh-providers. The JS body is disabled; Rust errors propagate.
 export function refreshZedToken() {
-  return null;
+  return rustTokenRefreshProviders.refreshZedToken();
 }
 
 // Windsurf apiKey is the long-lived terminal credential (no OAuth2 refresh_token

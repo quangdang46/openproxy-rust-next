@@ -3,21 +3,23 @@
 // deepseekWebTools.js re-exports the public detectors.
 
 import Ajv2020 from "ajv/dist/2020.js";
+import { createRequire } from "node:module";
 
 import {
-  getRequestedToolNames,
   getToolNonce,
   parseLooseJsonObject,
-  resolveRequestedToolName,
 } from "./webTools.js";
+
+const require = createRequire(import.meta.url);
+import rustDeepseekWebToolBinding from "../../rust-runtime/deepseek-web-tool-binding.js"
 
 const ajv = new Ajv2020({ strict: false, allErrors: false, validateFormats: false });
 const toolValidatorCache = new WeakMap();
 
-export function asRecord(value) {
-  return value && typeof value === "object" && !Array.isArray(value)
-    ? value
-    : null;
+// Rust port: rust/deepseek-web-tool-binding. The JS bodies are disabled;
+// Rust errors propagate (index.cjs restores TypeError/RangeError/etc.).
+export function asRecord(...args) {
+  return rustDeepseekWebToolBinding.asRecord(...args);
 }
 
 function requestedToolDefinition(requestedTools, name) {
@@ -106,27 +108,11 @@ export function finalizeParsedToolCalls(rawText, parsed, requestedTools) {
   return { content: parsed.content, toolCalls: cleaned };
 }
 
-export function hasMalformedDeepSeekToolMarkup(text) {
-  if (typeof text !== "string" || !text.trim()) return false;
-  // `\s*`: DeepSeek emits both `<|DSML| invoke` and the no-space `<|DSML|invoke`.
-  if (/<\/?(?:｜｜|\|\|?)DSML(?:｜｜|\|\|?)\s*(?:calls|invoke|parameter)\b/i.test(text)) {
-    return true;
-  }
-  return /<\/?(?:tool|tool_call)(?::|\s|>)/i.test(text);
+export function hasMalformedDeepSeekToolMarkup(...args) {
+  return rustDeepseekWebToolBinding.hasMalformedDeepSeekToolMarkup(...args);
 }
 
 /** True only for output shapes that express tool intent but failed safe parsing. */
-export function hasMalformedDeepSeekToolIntent(text, requestedTools) {
-  if (hasMalformedDeepSeekToolMarkup(text)) return true;
-  if (typeof text !== "string" || !text.trim()) return false;
-
-  const parsed = parseLooseJsonObject(text);
-  if (!parsed || parsed.arguments === undefined) return false;
-  const emittedName =
-    [parsed.name, parsed.command].find(
-      (value) => typeof value === "string" && value.length > 0
-    ) ?? null;
-  return (
-    !!emittedName && !!resolveRequestedToolName(emittedName, getRequestedToolNames(requestedTools))
-  );
+export function hasMalformedDeepSeekToolIntent(...args) {
+  return rustDeepseekWebToolBinding.hasMalformedDeepSeekToolIntent(...args);
 }

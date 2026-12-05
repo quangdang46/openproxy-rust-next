@@ -1,240 +1,461 @@
-//! JS bindings for `open-sse/executors/cursor.js`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! Cursor executor pure helpers — `open-sse/executors/cursor.js`.
+//!
+//! Real-Rust port migrated off the rust-anything JS-semantics scaffold.
+//! Reference behavior: the JS module at
+//! `js/9router/open-sse/executors/cursor.js`.
+//!
+//! Ported surface (the `CursorExecutor` http2/SSE class and
+//! `buildAgentRunFrame` — `crypto.randomUUID()` + `encodeMcpTools` —
+//! stay JS, `js_only` in `rust-anything.json`):
+//!
+//! - [`is_agent_capable_request`] — every message must have only text
+//!   content (or none) for the agent-capable fast path.
+//! - [`encode_kv_client_message`] — protobuf `KvClientMessage` wrapped
+//!   in a connect-RPC frame; returns the raw frame bytes.
+//! - [`tail_only_cursor_messages`] — trims long sessions to the latest
+//!   turn, keeping unmarked system messages plus a `[9router]` note.
+//!
+//! Boundary types: request/response payloads are `&serde_json::Value`
+//! because the JS originals accept arbitrary parsed JSON and apply
+//! full JS coercion (`?.`, truthiness, `String()`, `Number()`).
+//! `encode_kv_client_message` returns `Vec<u8>` — the recorded wire
+//! shape is `{"$bytes": […]}` (`to_value_bytes` helper reproduces it
+//! for tests/JS callers).
+//!
+//! Recorded-case verification: `tests/recorded.rs` replays the
+//! rust-anything `cases.jsonl` corpus (239 cases); `tests/unit.rs`
+//! covers the domain semantics.
+//!
+//! Documented divergences (`INTENTIONAL_CHANGE` candidates — see
+//! docs/migration/real-crate-migration.md):
+//! - **Wire-marker objects** (`{"$undefined":…}`, `{"$num":…}`, `{"$bigint":…}`,
+//!   `{"$utf16":…}`, `{"$bytes":…}`, `{"$buffer":…}`, `{"$date":…}`, `{"$map":…}`,
+//!   `{"$set":…}`) are rust-anything wire artifacts; the typed API
+//!   treats them as ordinary objects. Marker-bearing cases are skipped
+//!   and counted. Notably `Uint8Array` payloads (`$bytes`/`$buffer`)
+//!   have no JSON representation — string payloads still encode their
+//!   UTF-16→UTF-8 bytes exactly.
+//! - **`js_str_to_number`** mirrors the scaffold port (Rust `trim`,
+//!   ASCII-lowercase `Infinity`, `0x`/`0o`/`0b` radix via `i64`,
+//!   `f64` parse) — exotic JS-whitespace forms can diverge; unreachable
+//!   with real payloads.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,utf16,wire,port}.rs` + `src/napi.rs` are the rust-anything
+//! port-format scaffold, compiled only under the non-default
+//! `napi-compat` feature so `index.cjs` keeps working during the
+//! JS→Rust transition. They contain the JS-semantics engine and are
+//! slated for deletion — see the feature comment in `Cargo.toml`.
 
-use napi_derive::napi;
-
+#[cfg(feature = "napi-compat")]
 pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
+#[cfg(feature = "napi-compat")]
 pub mod port;
-pub mod wire;
-
-#[allow(unused_imports)]
-use serde_json::Value;
+#[cfg(feature = "napi-compat")]
 pub mod utf16;
+#[cfg(feature = "napi-compat")]
+pub(crate) mod wire;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
-}
+use serde_json::{Map, Value};
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
+// ─── JS value model (plain-JSON domain) ──────────────────────────────────────
+
+/// JS truthiness over plain JSON: `null`, `false`, `0`, `-0`, `NaN` and
+/// `""` are falsy; everything else (incl. empty arrays/objects) truthy.
+fn js_truthy(v: &Value) -> bool {
+    match v {
+        Value::Null => false,
+        Value::Bool(b) => *b,
+        Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0 && !f.is_nan()),
+        Value::String(s) => !s.is_empty(),
+        Value::Array(_) | Value::Object(_) => true,
     }
 }
 
-/// `isAgentCapableRequest`.
-#[napi(js_name = "isAgentCapableRequest")]
-pub fn is_agent_capable_request(body: String) -> napi::Result<String> {
-    run(move || {
-        let body = crate::js::from_json(&body)?;
-        let out = port::is_agent_capable_request(body)?;
-        crate::js::to_json(&out)
-    })
+/// `obj?.key` — optional chaining: null/absent → `None`; only plain
+/// objects have properties (arrays/primitives yield `None`, matching
+/// JS `undefined` for named keys).
+fn opt_get<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
+    if v.is_null() {
+        return None;
+    }
+    v.as_object()?.get(key)
 }
 
-/// `buildAgentRunFrame`.
-#[napi(js_name = "buildAgentRunFrame")]
-pub fn build_agent_run_frame(
-    messages: String,
-    model: String,
-    tools: String,
-    reasoning_effort: String,
-) -> napi::Result<String> {
-    run(move || {
-        let messages = crate::js::from_json(&messages)?;
-        let model = crate::js::from_json(&model)?;
-        let tools = crate::js::from_json(&tools)?;
-        let reasoning_effort = crate::js::from_json(&reasoning_effort)?;
-        let out = port::build_agent_run_frame(messages, model, tools, reasoning_effort)?;
-        crate::js::to_json(&out)
-    })
+/// `.length` under optional chaining: strings/arrays → element count
+/// (UTF-16 units for strings); objects → their `length` property or
+/// `undefined`; null/absent → `None`.
+fn length_of(v: &Value) -> Option<Value> {
+    if v.is_null() {
+        return None;
+    }
+    match v {
+        Value::String(s) => Some(Value::from(s.encode_utf16().count() as u64)),
+        Value::Array(a) => Some(Value::from(a.len() as u64)),
+        Value::Object(o) => o.get("length").cloned().or(Some(Value::Null)),
+        _ => None,
+    }
 }
 
-/// `encodeKvClientMessage`.
-#[napi(js_name = "encodeKvClientMessage")]
-pub fn encode_kv_client_message(
-    kv_id: String,
-    result_field: String,
-    result_payload: String,
-    metadata: String,
-) -> napi::Result<String> {
-    run(move || {
-        let kv_id = crate::js::from_json(&kv_id)?;
-        let result_field = crate::js::from_json(&result_field)?;
-        let result_payload = crate::js::from_json(&result_payload)?;
-        let metadata = crate::js::from_json(&metadata)?;
-        let out = port::encode_kv_client_message(kv_id, result_field, result_payload, metadata)?;
-        crate::js::to_json(&out)
-    })
+// ─── JS coercions ─────────────────────────────────────────────────────────────
+
+/// JS string→number (trim, Infinity, hex/octal/binary, decimal/exponent).
+/// Mirrors the scaffold port: Rust `trim`, ASCII-lowercase `Infinity`,
+/// `0x`/`0o`/`0b` radix via `i64`, `f64` parse.
+fn js_str_to_number(s: &str) -> f64 {
+    let t = s.trim();
+    if t.is_empty() {
+        return 0.0;
+    }
+    let lower = t.to_ascii_lowercase();
+    if lower == "infinity" || lower == "+infinity" {
+        return f64::INFINITY;
+    }
+    if lower == "-infinity" {
+        return f64::NEG_INFINITY;
+    }
+    if let Some(hex) = lower.strip_prefix("0x") {
+        return i64::from_str_radix(hex, 16)
+            .map(|n| n as f64)
+            .unwrap_or(f64::NAN);
+    }
+    if let Some(oct) = lower.strip_prefix("0o") {
+        return i64::from_str_radix(oct, 8)
+            .map(|n| n as f64)
+            .unwrap_or(f64::NAN);
+    }
+    if let Some(bin) = lower.strip_prefix("0b") {
+        return i64::from_str_radix(bin, 2)
+            .map(|n| n as f64)
+            .unwrap_or(f64::NAN);
+    }
+    t.parse::<f64>().unwrap_or(f64::NAN)
 }
 
-/// `tailOnlyCursorMessages`.
-#[napi(js_name = "tailOnlyCursorMessages")]
-pub fn tail_only_cursor_messages(messages: String) -> napi::Result<String> {
-    run(move || {
-        let messages = crate::js::from_json(&messages)?;
-        let out = port::tail_only_cursor_messages(messages)?;
-        crate::js::to_json(&out)
-    })
-}
-
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-}
-
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    mut len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        if let Some((_, _, old)) = w.as_mut() {
-            // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-            let old = unsafe { old.as_mut() };
-            if let Some(owner) = old.get_mut(1) {
-                *owner = 0;
-            }
-        }
-        // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-        if let Some(owner) = unsafe { len.as_mut() }.get_mut(1) {
-            *owner = 1;
-        }
-        *w = Some((input, output, len));
-    });
-}
-
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
-
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
+/// JS `String(v)` over plain JSON.
+fn js_to_string(v: &Value) -> String {
+    match v {
+        Value::String(s) => s.clone(),
+        Value::Number(n) => n
+            .as_f64()
+            .map(js_bridge::js::number_to_string)
+            .unwrap_or_default(),
+        Value::Bool(b) => b.to_string(),
+        Value::Null => "null".into(),
+        Value::Array(items) => {
+            let mut out = String::new();
+            for (i, x) in items.iter().enumerate() {
+                if i > 0 {
+                    out.push(',');
                 }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
+                // JS array join: null/undefined → "".
+                if !x.is_null() {
+                    out.push_str(&js_to_string(x));
+                }
             }
-            Ok(()) => {}
+            out
         }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
+        Value::Object(_) => "[object Object]".into(),
+    }
+}
+
+/// JS `Number(v)` / numeric coercion for the plain-JSON domain.
+fn js_to_number(v: &Value) -> f64 {
+    match v {
+        Value::Number(n) => n.as_f64().unwrap_or(f64::NAN),
+        Value::Bool(b) => {
+            if *b {
+                1.0
+            } else {
+                0.0
+            }
         }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
+        Value::String(s) => js_str_to_number(s),
+        Value::Null => 0.0,
+        Value::Array(_) => js_str_to_number(&js_to_string(v)),
+        Value::Object(_) => f64::NAN,
+    }
 }
 
-static S_IS_AGENT_CAPABLE_REQUEST_0: wire::Schema = wire::Schema::Dyn;
-static S_IS_AGENT_CAPABLE_REQUEST_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `isAgentCapableRequest` over the binary wire.
-#[napi(js_name = "isAgentCapableRequestWire")]
-pub fn is_agent_capable_request_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let body: serde_json::Value = wire::read_value(r, &S_IS_AGENT_CAPABLE_REQUEST_0)?;
-        let out = &port::is_agent_capable_request(body)?;
-        wire::write_value(w, out, &S_IS_AGENT_CAPABLE_REQUEST_OUT)?;
-        Ok(())
-    })
+/// ECMAScript ToInt32.
+fn to_int32(v: f64) -> i32 {
+    if !v.is_finite() {
+        return 0;
+    }
+    let t = v.trunc();
+    let m = t - (t / 4294967296.0).trunc() * 4294967296.0;
+    let m = if m >= 2f64.powi(31) {
+        m - 4294967296.0
+    } else if m < -2f64.powi(31) {
+        m + 4294967296.0
+    } else {
+        m
+    };
+    m as i32
 }
 
-static S_ENCODE_KV_CLIENT_MESSAGE_0: wire::Schema = wire::Schema::Dyn;
-static S_ENCODE_KV_CLIENT_MESSAGE_1: wire::Schema = wire::Schema::Dyn;
-static S_ENCODE_KV_CLIENT_MESSAGE_2: wire::Schema = wire::Schema::Dyn;
-static S_ENCODE_KV_CLIENT_MESSAGE_3: wire::Schema = wire::Schema::Dyn;
-static S_ENCODE_KV_CLIENT_MESSAGE_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `encodeKvClientMessage` over the binary wire.
-#[napi(js_name = "encodeKvClientMessageWire")]
-pub fn encode_kv_client_message_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let kv_id: serde_json::Value = wire::read_value(r, &S_ENCODE_KV_CLIENT_MESSAGE_0)?;
-        let result_field: serde_json::Value = wire::read_value(r, &S_ENCODE_KV_CLIENT_MESSAGE_1)?;
-        let result_payload: serde_json::Value = wire::read_value(r, &S_ENCODE_KV_CLIENT_MESSAGE_2)?;
-        let metadata: serde_json::Value = wire::read_value(r, &S_ENCODE_KV_CLIENT_MESSAGE_3)?;
-        let out = &port::encode_kv_client_message(kv_id, result_field, result_payload, metadata)?;
-        wire::write_value(w, out, &S_ENCODE_KV_CLIENT_MESSAGE_OUT)?;
-        Ok(())
-    })
+/// ECMAScript ToUint32.
+fn to_uint32(v: f64) -> u32 {
+    to_int32(v) as u32
 }
 
-static S_TAIL_ONLY_CURSOR_MESSAGES_0: wire::Schema = wire::Schema::Dyn;
-static S_TAIL_ONLY_CURSOR_MESSAGES_OUT: wire::Schema = wire::Schema::Dyn;
+// ─── cursorProtobuf codec subset (encodeField/encodeVarint semantics) ─────────
 
-/// `tailOnlyCursorMessages` over the binary wire.
-#[napi(js_name = "tailOnlyCursorMessagesWire")]
-pub fn tail_only_cursor_messages_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let messages: serde_json::Value = wire::read_value(r, &S_TAIL_ONLY_CURSOR_MESSAGES_0)?;
-        let out = &port::tail_only_cursor_messages(messages)?;
-        wire::write_value(w, out, &S_TAIL_ONLY_CURSOR_MESSAGES_OUT)?;
-        Ok(())
-    })
+const WT_VARINT: i64 = 0;
+const WT_LEN: i64 = 2;
+
+fn encode_varint_inner(v0: f64) -> Vec<u8> {
+    let mut v = v0;
+    let mut bytes: Vec<u8> = Vec::new();
+    while v >= 128.0 {
+        bytes.push(((to_int32(v) & 0x7F) | 0x80) as u8);
+        v = (to_uint32(v) >> 7) as f64;
+    }
+    bytes.push((to_int32(v) & 0x7F) as u8);
+    bytes
+}
+
+/// `encodeField(fieldNum, wireType, value)` — VARINT and LEN arms only
+/// (the only wire types cursor.js uses here). `field_num`/`wire_type`
+/// go through `Number()` coercion; the strict `wireType === 0|2`
+/// checks are numeric equality on the *original* value.
+fn encode_field(field_num: &Value, wire_type: &Value, value: &Value) -> Vec<u8> {
+    let fnum = to_int32(js_to_number(field_num));
+    let wtype = to_int32(js_to_number(wire_type));
+    let tag = (fnum.wrapping_shl(3)) | wtype;
+    let mut tag_bytes = encode_varint_inner(tag as f64);
+
+    let wt_strict = |n: i64| -> bool {
+        matches!(wire_type, Value::Number(x) if x.as_f64() == Some(n as f64))
+    };
+    if wt_strict(WT_VARINT) {
+        let mut out = std::mem::take(&mut tag_bytes);
+        out.extend(encode_varint_inner(js_to_number(value)));
+        return out;
+    }
+    if wt_strict(WT_LEN) {
+        let data: Vec<u8> = match value {
+            // LEN strings encode their UTF-16→UTF-8 bytes.
+            Value::String(s) => s.clone().into_bytes(),
+            // Uint8Array/Buffer payloads have no JSON representation —
+            // plain objects encode as empty (the scaffold's non-marker
+            // object arm did the same).
+            Value::Object(_) | Value::Array(_) | Value::Number(_) | Value::Bool(_)
+            | Value::Null => Vec::new(),
+        };
+        let mut out = std::mem::take(&mut tag_bytes);
+        out.extend(encode_varint_inner(data.len() as f64));
+        out.extend(data);
+        return out;
+    }
+    // FIXED64/FIXED32 unsupported here — cursor.js only uses LEN/VARINT.
+    tag_bytes
+}
+
+fn concat(parts: &[Vec<u8>]) -> Vec<u8> {
+    let mut out = Vec::new();
+    for p in parts {
+        out.extend_from_slice(p);
+    }
+    out
+}
+
+// ─── UTF-16 helpers ───────────────────────────────────────────────────────────
+
+/// Strict `v === "lit"` for strings.
+fn str_eq(v: &Value, lit: &str) -> bool {
+    matches!(v, Value::String(s) if s == lit)
+}
+
+/// `m?.role === ROLE.X` — optional chaining + strict string equality.
+fn role_is(m: &Value, role: &str) -> bool {
+    opt_get(m, "role").is_some_and(|r| str_eq(r, role))
+}
+
+// ─── Exports ─────────────────────────────────────────────────────────────────
+
+/// `isAgentCapableRequest(body)` — true when `body.messages` is a
+/// non-empty array whose every message has only text content (or no
+/// content). Infallible: `?.`/`== null` never throw.
+pub fn is_agent_capable_request(body: &Value) -> bool {
+    // `body?.messages`
+    let Some(Value::Array(items)) = opt_get(body, "messages") else {
+        return false;
+    };
+    if items.is_empty() {
+        return false;
+    }
+    // body.messages.every(...)
+    for m in items {
+        // `message?.content`
+        match opt_get(m, "content") {
+            Some(Value::Array(parts)) => {
+                // content.every(isTextPart): `!part || part.type === "text" ||
+                // typeof part === "string"`. `!part` short-circuits, so
+                // `part.type` is only read on truthy values.
+                for part in parts {
+                    let is_text_part = if !js_truthy(part) {
+                        true
+                    } else {
+                        opt_get(part, "type").is_some_and(|t| str_eq(t, "text"))
+                            || matches!(part, Value::String(_))
+                    };
+                    if !is_text_part {
+                        return false;
+                    }
+                }
+            }
+            Some(c) => {
+                // `message?.content == null || typeof message.content === "string"`
+                if !(c.is_null() || matches!(c, Value::String(_))) {
+                    return false;
+                }
+            }
+            None => {
+                // `message?.content == null` → true → this message passes.
+            }
+        }
+    }
+    true
+}
+
+/// `encodeKvClientMessage(kvId, resultField, resultPayload, metadata)` —
+/// protobuf `KvClientMessage` wrapped in a connect-RPC frame.
+///
+/// Returns the raw frame bytes (`flags=0` + big-endian u32 length +
+/// payload). `result_field` is the protobuf field number for the
+/// payload (callers pass `1` or `2`); `metadata` is emitted as field 4
+/// only when truthy with a truthy `.length`.
+///
+/// Infallible over plain JSON: the scaffold's only error path was
+/// BigInt mixing, which cannot occur without wire markers.
+pub fn encode_kv_client_message(
+    kv_id: &Value,
+    result_field: &Value,
+    result_payload: &Value,
+    metadata: &Value,
+) -> Vec<u8> {
+    let mut parts: Vec<Vec<u8>> = Vec::new();
+    // `if (kvId)` — JS truthiness; field 1 VARINT.
+    if js_truthy(kv_id) {
+        parts.push(encode_field(&Value::from(1), &Value::from(0), kv_id));
+    }
+    // `resultPayload || new Uint8Array()` — empty payload encodes as a
+    // zero-length LEN field.
+    let empty_payload = Value::Array(Vec::new());
+    let payload = if js_truthy(result_payload) {
+        result_payload
+    } else {
+        &empty_payload
+    };
+    parts.push(encode_field(result_field, &Value::from(2), payload));
+    // `metadata && metadata.length` — a missing/non-numeric length is falsy.
+    let meta_len_truthy = length_of(metadata).as_ref().is_some_and(js_truthy);
+    if js_truthy(metadata) && meta_len_truthy {
+        parts.push(encode_field(&Value::from(4), &Value::from(2), metadata));
+    }
+
+    // agentMessage(3, concatBuffers(...parts)) = encodeField(3, LEN, bytes)
+    let inner = concat(&parts);
+    let mut agent_field = encode_varint_inner((3i64 << 3 | 2) as f64);
+    agent_field.extend(encode_varint_inner(inner.len() as f64));
+    agent_field.extend(inner);
+
+    // wrapConnectRPCFrame(payload, compress=false): flags + BE32 len + payload
+    let mut frame = Vec::with_capacity(5 + agent_field.len());
+    frame.push(0u8);
+    let n = agent_field.len() as u32;
+    frame.push((n >> 24) as u8);
+    frame.push((n >> 16) as u8);
+    frame.push((n >> 8) as u8);
+    frame.push(n as u8);
+    frame.extend(agent_field);
+    frame
+}
+
+/// `tailOnlyCursorMessages(messages)` — trims long sessions to the
+/// latest turn. Returns the input unchanged when it is not a non-empty
+/// array (`messages || []` for falsy non-arrays).
+pub fn tail_only_cursor_messages(messages: &Value) -> Value {
+    // `if (!Array.isArray(messages) || messages.length === 0) return messages || [];`
+    let Value::Array(items) = messages else {
+        return if js_truthy(messages) {
+            messages.clone()
+        } else {
+            Value::Array(Vec::new())
+        };
+    };
+    if items.is_empty() {
+        return if js_truthy(messages) {
+            messages.clone()
+        } else {
+            Value::Array(Vec::new())
+        };
+    }
+
+    // systemMessages: role === "system" && !String(content || "").includes("[9router]")
+    let mut system_out: Vec<Value> = Vec::new();
+    let mut chat: Vec<&Value> = Vec::new();
+    for m in items {
+        if role_is(m, "system") {
+            // `String(message?.content || "")` — content falsy → "".
+            let hay = match opt_get(m, "content") {
+                Some(c) if js_truthy(c) => js_to_string(c),
+                _ => String::new(),
+            };
+            if !hay.contains("[9router]") {
+                system_out.push(m.clone());
+            }
+            // [9router]-marked system messages are dropped entirely.
+        } else {
+            chat.push(m);
+        }
+    }
+
+    // anchor: last index with role user|tool
+    let mut anchor: i64 = chat.len() as i64 - 1;
+    for i in (0..chat.len()).rev() {
+        if role_is(chat[i], "user") || role_is(chat[i], "tool") {
+            anchor = i as i64;
+            break;
+        }
+    }
+    let tail_start = if anchor > 0
+        && chat
+            .get((anchor - 1) as usize)
+            .is_some_and(|m| role_is(m, "assistant"))
+    {
+        anchor - 1
+    } else {
+        anchor
+    };
+    let start = tail_start.max(0) as usize;
+    let tail: Vec<Value> = chat[start..].iter().map(|m| (*m).clone()).collect();
+
+    let note_content = format!(
+        "[9router] Long session: {} messages trimmed to the latest turn. Answer the current request; re-read files if needed.",
+        items.len()
+    );
+    let mut note = Map::new();
+    note.insert("role".to_string(), Value::String("system".into()));
+    note.insert("content".to_string(), Value::String(note_content));
+
+    let mut out = system_out;
+    out.push(Value::Object(note));
+    out.extend(tail);
+    Value::Array(out)
+}
+
+/// The recorded wire shape for [`encode_kv_client_message`]'s result:
+/// `{"$bytes": [b0, b1, …]}`.
+pub fn bytes_to_value(bytes: &[u8]) -> Value {
+    let mut o = Map::new();
+    o.insert(
+        "$bytes".into(),
+        Value::Array(bytes.iter().map(|b| Value::from(*b)).collect()),
+    );
+    Value::Object(o)
 }

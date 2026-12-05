@@ -1,39 +1,5 @@
 {
   "unit": "src/mitm/",
-  "files": 35,
-  "fingerprint": "c4a9176eca00d053",
-  "loosened": {
-    "float_tolerance": null,
-    "ignore_key_order": false,
-    "messages": false
-  },
-  "cases": 502,
-  "cases_hash": "e8db2eca3f5ef5c0",
-  "coverage": {
-    "lines": 291,
-    "reached": 204,
-    "files": [
-      {
-        "file": "src/mitm/antigravityIdeVersion.js",
-        "lines": 43,
-        "reached": 22,
-        "missed": "10-15, 19, 29-32, 34-35, 37-38, 40-45"
-      },
-      {
-        "file": "src/mitm/config.js",
-        "lines": 176,
-        "reached": 162,
-        "missed": "13, 45-47, 173-174, 178-185"
-      },
-      {
-        "file": "src/mitm/winElevated.js",
-        "lines": 72,
-        "reached": 20,
-        "missed": "9-19, 35-36, 38, 40-52, 54-61, 63-79"
-      }
-    ]
-  },
-  "generated": 502,
-  "dropped": 0,
-  "inapplicable": 0
+  "files": 17,
+  "fingerprint": "9938202fb0a64311"
 }

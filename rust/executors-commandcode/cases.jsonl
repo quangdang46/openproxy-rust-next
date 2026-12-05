@@ -1,0 +1,29 @@
+{"fn":"parseCommandCodeError","args":[{"a":"b"}],"ok":{"statusCode":503,"message":"unknown","type":"server_error"}}
+{"fn":"parseCommandCodeError","args":[true],"ok":{"statusCode":503,"message":"CommandCode upstream error","type":"server_error"}}
+{"fn":"parseCommandCodeError","args":[{}],"ok":{"statusCode":503,"message":"unknown","type":"server_error"}}
+{"fn":"parseCommandCodeError","args":[{"a":{"b":"c"}}],"ok":{"statusCode":503,"message":"unknown","type":"server_error"}}
+{"fn":"parseCommandCodeError","args":[0],"ok":{"statusCode":503,"message":"CommandCode upstream error","type":"server_error"}}
+{"fn":"parseCommandCodeError","args":[["a",1]],"ok":{"statusCode":503,"message":"unknown","type":"server_error"}}
+{"fn":"parseCommandCodeError","args":[null],"ok":{"statusCode":503,"message":"CommandCode upstream error","type":"server_error"}}
+{"fn":"parseCommandCodeError","args":[[]],"ok":{"statusCode":503,"message":"unknown","type":"server_error"}}
+{"fn":"parseCommandCodeError","args":["x"],"ok":{"statusCode":503,"message":"CommandCode upstream error","type":"server_error"}}
+{"fn":"parseCommandCodeError","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"statusCode":503,"message":"unknown","type":"server_error"}}
+{"fn":"parseCommandCodeError","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"statusCode":503,"message":"unknown","type":"server_error"}}
+{"fn":"parseCommandCodeError","args":[[3,1,2]],"ok":{"statusCode":503,"message":"unknown","type":"server_error"}}
+{"fn":"parseCommandCodeError","args":[null],"ok":{"statusCode":503,"message":"CommandCode upstream error","type":"server_error"}}
+{"fn":"parseCommandCodeError","args":["err string"],"ok":{"statusCode":503,"message":"CommandCode upstream error","type":"server_error"}}
+{"fn":"parseCommandCodeError","args":[{"error":{"message":"rate limit exceeded","statusCode":429}}],"ok":{"statusCode":429,"message":"rate limit exceeded","type":"server_error"}}
+{"fn":"parseCommandCodeError","args":[{"error":"too many requests"}],"ok":{"statusCode":429,"message":"too many requests","type":"rate_limit_error"}}
+{"fn":"parseCommandCodeError","args":[{"message":"Unauthorized: invalid api key"}],"ok":{"statusCode":401,"message":"Unauthorized: invalid api key","type":"authentication_error"}}
+{"fn":"parseCommandCodeError","args":[{"error":{"message":"billing issue","type":"custom_type","status":402}}],"ok":{"statusCode":402,"message":"billing issue","type":"custom_type"}}
+{"fn":"parseCommandCodeError","args":[{"error":{"message":"quota exceeded"}}],"ok":{"statusCode":403,"message":"quota exceeded","type":"permission_error"}}
+{"fn":"parseCommandCodeError","args":[{"error":{"message":"resource not found"}}],"ok":{"statusCode":404,"message":"resource not found","type":"invalid_request_error"}}
+{"fn":"parseCommandCodeError","args":[{"error":{"message":"service unavailable","statusCode":"500"}}],"ok":{"statusCode":500,"message":"service unavailable","type":"server_error"}}
+{"fn":"parseCommandCodeError","args":[{"error":{"message":"weird","type":"my_type"},"statusCode":418}],"ok":{"statusCode":418,"message":"weird","type":"my_type"}}
+{"fn":"parseCommandCodeError","args":[{"error":{"message":"plain","type":"t"},"statusCode":200}],"ok":{"statusCode":503,"message":"plain","type":"t"}}
+{"fn":"parseCommandCodeError","args":[{"error":{"message":"obj err","statusCode":"abc"}}],"ok":{"statusCode":503,"message":"obj err","type":"server_error"}}
+{"fn":"parseCommandCodeError","args":[{"error":{"message":"nested","status":503},"statusCode":429}],"ok":{"statusCode":429,"message":"nested","type":"server_error"}}
+{"fn":"parseCommandCodeError","args":[{"error":[1,2],"message":"fallback msg"}],"ok":{"statusCode":503,"message":"[1,2]","type":"server_error"}}
+{"fn":"parseCommandCodeError","args":[{"error":{"statusCode":404}}],"ok":{"statusCode":404,"message":"{\"statusCode\":404}","type":"server_error"}}
+{"fn":"parseCommandCodeError","args":[{"error":{"message":5}}],"error":"message.toLowerCase is not a function"}
+{"fn":"parseCommandCodeError","args":[{"error":{"message":"RATE LIMIT","statusCode":0}}],"ok":{"statusCode":429,"message":"RATE LIMIT","type":"rate_limit_error"}}

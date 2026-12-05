@@ -10,6 +10,7 @@
     "src",
     "hooks",
     "app",
+    "vendor",
     "README.md",
     "LICENSE"
   ],
@@ -20,6 +21,7 @@
     "pack:cli": "npm run build && npm pack --pack-destination ..",
     "publish:cli": "npm run build && npm publish",
     "postinstall": "node hooks/postinstall.js",
+    "prepack": "node scripts/vendor-rust.js",
     "prepublishOnly": "npm run build"
   },
   "dependencies": {

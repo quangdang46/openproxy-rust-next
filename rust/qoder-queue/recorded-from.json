@@ -1,33 +1,5 @@
 {
   "unit": "open-sse/shared/qoder/queue.js",
-  "files": 3,
-  "fingerprint": "d39124c8f1102d9b",
-  "loosened": {
-    "float_tolerance": null,
-    "ignore_key_order": false,
-    "messages": false
-  },
-  "cases": 135,
-  "cases_hash": "fa83389ff3b14a4d",
-  "coverage": {
-    "lines": 384,
-    "reached": 289,
-    "files": [
-      {
-        "file": "open-sse/shared/qoder/queue.js",
-        "lines": 95,
-        "reached": 85,
-        "missed": "80-83, 90-95"
-      },
-      {
-        "file": "/Users/tranquangdang21/Projects/openproxy-rust-next/rust/qoder-queue/index.cjs",
-        "lines": 289,
-        "reached": 204,
-        "missed": "9-20, 24-35, 38-40, 42-46, 66, 72-79, 98-102, 109-113, 146, 157-160, 168, 171, 173-175, 196-199, 220-223, 245, 269-272, 289-299"
-      }
-    ]
-  },
-  "generated": 135,
-  "dropped": 0,
-  "inapplicable": 0
+  "files": 1,
+  "fingerprint": "8c612264edc0baa0"
 }

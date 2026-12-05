@@ -23,13 +23,17 @@
  */
 
 import { proxyAwareFetch } from "../../utils/proxyFetch.js";
-import { U, parseResetTime, toFiniteNumber } from "./shared.js";
+import { U, toFiniteNumber } from "./shared.js";
+import { createRequire } from "node:module";
 import {
   GROK_CLI_CLIENT_IDENTIFIER,
   GROK_CLI_USER_AGENT,
   GROK_CLI_VERSION,
 } from "../../config/grokCli.js";
 import { decodeGrokCreditsFrame } from "./grokCliQuotaFrame.js";
+
+const require = createRequire(import.meta.url);
+import rustUsageServices from "../../../rust-runtime/usage-services.js"
 
 const USAGE = U("grok-cli");
 const BILLING_URL = USAGE.url || "https://cli-chat-proxy.grok.com/v1/billing?format=credits";
@@ -41,15 +45,6 @@ const GRPC_CREDITS_URL =
 // Empty gRPC-web request frame (flag 0 + length 0). Without it upstream returns
 // grpc-status 13 "Missing request message." with a 0-byte body.
 const GRPC_WEB_EMPTY_REQUEST_FRAME = Buffer.from([0, 0, 0, 0, 0]);
-
-/** Unwrap protobuf-json `{ val: n }` or plain numbers/strings. */
-function unwrapVal(value, fallback = 0) {
-  if (value == null) return fallback;
-  if (typeof value === "object" && !Array.isArray(value) && "val" in value) {
-    return toFiniteNumber(value.val, fallback);
-  }
-  return toFiniteNumber(value, fallback);
-}
 
 function buildGrokCliHeaders(accessToken, providerSpecificData = {}) {
   const psd = providerSpecificData || {};
@@ -67,28 +62,6 @@ function buildGrokCliHeaders(accessToken, providerSpecificData = {}) {
   if (email) headers["x-email"] = email;
   if (userId) headers["x-userid"] = userId;
   return headers;
-}
-
-function subscriptionTier(user, config) {
-  const rawTier =
-    user?.subscriptionTier ??
-    user?.subscription_tier ??
-    user?.subscription?.tier ??
-    config?.subscriptionTier ??
-    config?.subscription_tier;
-  return typeof rawTier === "string" ? rawTier.trim() : "";
-}
-
-function resolvePlan(user, config) {
-  const tier = subscriptionTier(user, config);
-  if (tier) {
-    return tier
-      .replace(/[_-]+/g, " ")
-      .replace(/\b\w/g, (c) => c.toUpperCase());
-  }
-  if (user?.hasGrokCodeAccess === true) return "Grok Code";
-  if (config?.isUnifiedBillingUser === true) return "Grok Build";
-  return "Grok Build";
 }
 
 // Display only; upstream remains authoritative for access and quota enforcement.
@@ -138,163 +111,9 @@ function makeQuota({ used, total, resetAt, unlimited = false }) {
  * Map billing JSON → normalized quotas object for the dashboard.
  * Returns { quotas, periodEnd, exhaustedHint } or empty quotas when nothing usable.
  */
+// Rust port: rust/usage-services. The JS body is disabled; Rust errors propagate.
 export function parseGrokCliBilling(billing, user = null) {
-  const root = billing && typeof billing === "object" ? billing : {};
-  const config =
-    root.config && typeof root.config === "object" && !Array.isArray(root.config)
-      ? root.config
-      : root;
-
-  const periodEnd =
-    parseResetTime(config.billingPeriodEnd) ||
-    parseResetTime(config.billing_period_end) ||
-    parseResetTime(config.currentPeriod?.end) ||
-    parseResetTime(config.resetAt || config.resetsAt || config.periodEnd) ||
-    parseResetTime(root.billingPeriodEnd) ||
-    parseResetTime(root.billing_period_end) ||
-    parseResetTime(root.resetAt || root.resetsAt || root.periodEnd) ||
-    null;
-
-  const quotas = {};
-  const tier = subscriptionTier(user, config);
-  const subscriptionAccess = Boolean(tier) && !/^(free|none|null)$/i.test(tier);
-
-  // Current Grok Build responses expose included monthly usage at top level.
-  const monthlyLimit = unwrapVal(
-    config.monthlyLimit ?? config.monthly_limit ?? root.monthlyLimit ?? root.monthly_limit,
-    NaN,
-  );
-  const includedUsed = unwrapVal(
-    config.includedUsed ?? config.included_used ?? root.includedUsed ?? root.included_used,
-    NaN,
-  );
-  const totalUsed = unwrapVal(
-    config.totalUsed ?? config.total_used ?? root.totalUsed ?? root.total_used,
-    NaN,
-  );
-  if (Number.isFinite(monthlyLimit) && monthlyLimit > 0) {
-    quotas["Monthly included"] = makeQuota({
-      used: Number.isFinite(includedUsed)
-        ? includedUsed
-        : Number.isFinite(totalUsed)
-          ? totalUsed
-          : 0,
-      total: monthlyLimit,
-      resetAt: periodEnd,
-    });
-  }
-
-  // Primary: on-demand spending window (subscription / promo credits)
-  const onDemandCap = unwrapVal(config.onDemandCap ?? root.onDemandCap, NaN);
-  const onDemandUsed = unwrapVal(config.onDemandUsed ?? root.onDemandUsed, NaN);
-  if (Number.isFinite(onDemandCap) && onDemandCap > 0) {
-    const used = Number.isFinite(onDemandUsed) ? Math.max(0, onDemandUsed) : 0;
-    quotas["On-demand"] = makeQuota({
-      used,
-      total: onDemandCap,
-      resetAt: periodEnd,
-    });
-  } else if (
-    !subscriptionAccess &&
-    Number.isFinite(onDemandCap) &&
-    onDemandCap === 0 &&
-    Number.isFinite(onDemandUsed)
-  ) {
-    // Cap 0 is the exhausted free/promo state (chat returns 402 spending-limit).
-    // UI treats total===0 as unlimited, so use a synthetic 1/1 depleted row.
-    quotas["On-demand"] = {
-      used: 1,
-      total: 1,
-      remainingPercentage: 0,
-      resetAt: periodEnd,
-      unlimited: false,
-    };
-  }
-
-  // Prepaid top-up balance (remaining credits; no fixed allotment known)
-  const prepaid = unwrapVal(config.prepaidBalance ?? root.prepaidBalance, NaN);
-  if (Number.isFinite(prepaid) && prepaid > 0) {
-    // Show full bar against the current balance (0 spent of this remaining pot).
-    quotas["Prepaid"] = {
-      used: 0,
-      total: prepaid,
-      remainingPercentage: 100,
-      resetAt: null,
-      unlimited: false,
-    };
-  }
-
-  // SuperGrok weekly shared-pool usage (subscription tier). creditUsagePercent is
-  // the single total used %; productUsage is a breakdown legend, NOT independent
-  // quotas — never split it into separate bars.
-  const usedPct = unwrapVal(
-    config.creditUsagePercent ?? config.credit_usage_percent ?? root.creditUsagePercent,
-    NaN,
-  );
-  if (Number.isFinite(usedPct) && usedPct >= 0) {
-    quotas["Weekly SuperGrok"] = makeQuota({
-      used: Math.max(0, Math.min(100, usedPct)),
-      total: 100,
-      resetAt: periodEnd,
-    });
-  }
-
-  // Opportunistic richer credit envelopes (future / other account types)
-  const creditBags = [
-    root.credits,
-    root.creditBalance,
-    root.usage,
-    config.credits,
-    config.includedCredits,
-    config.subscriptionCredits,
-  ].filter((bag) => bag && typeof bag === "object" && !Array.isArray(bag));
-
-  for (const bag of creditBags) {
-    const total = unwrapVal(
-      bag.total ?? bag.limit ?? bag.cap ?? bag.allocation ?? bag.amount,
-      NaN,
-    );
-    const used = unwrapVal(bag.used ?? bag.spent ?? bag.consumed, NaN);
-    const remaining = unwrapVal(bag.remaining ?? bag.balance ?? bag.left, NaN);
-    if (Number.isFinite(total) && total > 0) {
-      const resolvedUsed = Number.isFinite(used)
-        ? used
-        : Number.isFinite(remaining)
-          ? Math.max(0, total - remaining)
-          : 0;
-      if (!quotas.Credits) {
-        quotas.Credits = makeQuota({
-          used: resolvedUsed,
-          total,
-          resetAt: parseResetTime(bag.resetAt || bag.resetsAt || bag.end) || periodEnd,
-        });
-      }
-    } else if (Number.isFinite(remaining) && remaining >= 0 && !quotas.Credits) {
-      quotas.Credits = {
-        used: 0,
-        total: remaining > 0 ? remaining : 1,
-        remainingPercentage: remaining > 0 ? 100 : 0,
-        resetAt: periodEnd,
-        unlimited: false,
-      };
-    }
-  }
-
-  // Exhausted when every finite quota bar is at 0% remaining
-  const exhausted =
-    Object.keys(quotas).length > 0 &&
-    Object.values(quotas).every(
-      (q) => q.unlimited !== true && (q.remainingPercentage ?? 100) <= 0,
-    );
-
-  return {
-    plan: resolvePlan(user, config),
-    quotas,
-    periodEnd,
-    exhausted,
-    subscriptionAccess,
-    rawConfig: config,
-  };
+  return rustUsageServices.parseGrokCliBilling(billing, user);
 }
 
 /**

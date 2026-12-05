@@ -6,10 +6,7 @@
 // The mutation crosses the bridge as replayable edits (`{"$ref": i}` items
 // resolve against the array being replaced; N-API cannot mutate the caller).
 
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustConcerns = require("../../../../../rust/translator-concerns/index.cjs");
+import rustConcerns from "../../../rust-runtime/translator-concerns.js"
 
 const { stripUnsupportedModalitiesEdits } = rustConcerns;
 

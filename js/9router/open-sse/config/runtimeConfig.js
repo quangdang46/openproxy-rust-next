@@ -1,3 +1,5 @@
+import rustOpenSseConfig from "../../rust-runtime/open-sse-config.js"
+
 // HTTP status codes
 export const HTTP_STATUS = {
   BAD_REQUEST: 400,
@@ -132,14 +134,9 @@ export const DEFAULT_RETRY_CONFIG = {
   504: { attempts: 2, delayMs: 3000 }
 };
 
-// Normalize a retry entry to { attempts, delayMs }
+// Rust port: rust/open-sse-config. The JS body is disabled; Rust errors propagate.
 export function resolveRetryEntry(entry) {
-  if (entry == null) return { attempts: 0, delayMs: RETRY_CONFIG.delayMs };
-  if (typeof entry === "number") return { attempts: entry, delayMs: RETRY_CONFIG.delayMs };
-  return {
-    attempts: entry.attempts || 0,
-    delayMs: entry.delayMs != null ? entry.delayMs : RETRY_CONFIG.delayMs
-  };
+  return rustOpenSseConfig.resolveRetryEntry(entry);
 }
 
 // Requests containing these texts will bypass provider

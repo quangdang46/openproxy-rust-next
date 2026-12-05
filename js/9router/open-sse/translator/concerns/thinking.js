@@ -3,10 +3,7 @@
 // Provider-specific application lives in thinkingUnified.js; this file is maps-only.
 // The mapping functions are ported to Rust (rust/translator-concerns).
 
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustConcerns = require("../../../../../rust/translator-concerns/index.cjs");
+import rustConcerns from "../../../rust-runtime/translator-concerns.js"
 
 // Discrete effort levels, ordered low→high.
 export const EFFORT_LEVELS = ["minimal", "low", "medium", "high", "xhigh", "max"];

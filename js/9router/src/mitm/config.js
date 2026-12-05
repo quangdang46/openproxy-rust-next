@@ -1,6 +1,7 @@
 // All intercepted domains + URL patterns per tool
 
 const fs = require("fs");
+const rustMitm = require("../../rust-runtime/mitm.js");
 
 const IS_DEV = process.env.NODE_ENV === "development";
 
@@ -38,14 +39,9 @@ const URL_PATTERNS = {
  * to `POST /` + `x-amz-target: KiroRuntimeService.GenerateAssistantResponse`
  * (verified via live mitmproxy capture of Kiro IDE 1.0.228).
  */
+// Rust port: rust/mitm. The JS body is disabled; Rust errors propagate.
 function isChatRequest(tool, req) {
-  const patterns = URL_PATTERNS[tool] || [];
-  if (patterns.some((p) => (req.url || "").includes(p))) return true;
-  if (tool === "kiro") {
-    const target = String(req.headers?.["x-amz-target"] || "");
-    return target.includes("GenerateAssistantResponse");
-  }
-  return false;
+  return rustMitm.isChatRequest(tool, req);
 }
 
 // Synonym map: rawModel from request → canonical alias key in mitmAlias DB
@@ -137,56 +133,15 @@ const LOG_BLACKLIST_URL_PARTS = [
   "fetchUserInfo",
 ];
 
+// Rust port: rust/mitm. The JS body is disabled; Rust errors propagate.
 function getToolForHost(host) {
-  const h = (host || "").split(":")[0];
-  if (h === "api.individual.githubcopilot.com") return "copilot";
-  if (h === "daily-cloudcode-pa.googleapis.com" || h === "cloudcode-pa.googleapis.com") return "antigravity";
-  if (h === "q.us-east-1.amazonaws.com" || h === "codewhisperer.us-east-1.amazonaws.com" || h === "runtime.us-east-1.kiro.dev") return "kiro";
-  if (h === "api2.cursor.sh") return "cursor";
-  return null;
-}
-
-function isBinaryData(buffer) {
-  if (!buffer || buffer.length === 0) return false;
-  const sample = buffer.slice(0, Math.min(100, buffer.length));
-  let nonPrintable = 0;
-  for (let i = 0; i < sample.length; i++) {
-    const byte = sample[i];
-    if (byte < 0x20 && byte !== 0x09 && byte !== 0x0A && byte !== 0x0D) {
-      nonPrintable++;
-    }
-    if (byte > 0x7E) nonPrintable++;
-  }
-  return (nonPrintable / sample.length) > 0.3;
+  return rustMitm.getToolForHost(host);
 }
 
 // Extract model from URL path (Gemini), body (OpenAI/Anthropic), or Kiro conversationState.
+// Rust port: rust/mitm. The JS body is disabled; Rust errors propagate.
 function extractModel(url, body) {
-  const urlMatch = url.match(/\/models\/([^/:]+)/);
-  const urlModel = urlMatch?.[1] || null;
-
-  if (isBinaryData(body)) return urlModel;
-
-  try {
-    const parsed = JSON.parse(body.toString());
-    if (parsed.conversationState) {
-      return parsed.conversationState.currentMessage?.userInputMessage?.modelId || null;
-    }
-    const model = urlModel || parsed.model || null;
-    const cleanModelName = String(model).replace(/^models\//, "");
-    if (cleanModelName === "gemini-3.6-flash-tiered" || cleanModelName === "gemini-3.7-flash-tiered" || cleanModelName === "gemini-3.8-flash-tiered") {
-      const ver = cleanModelName.includes("3.8") ? "3.8" : cleanModelName.includes("3.7") ? "3.7" : "3.6";
-      const rawLevel = parsed.request?.generationConfig?.thinkingConfig?.thinkingLevel
-        || parsed.generationConfig?.thinkingConfig?.thinkingLevel;
-      const level = ["high", "medium", "low"].includes(String(rawLevel).toLowerCase())
-        ? String(rawLevel).toLowerCase()
-        : "medium";
-      return `gemini-${ver}-flash-${level}`;
-    }
-    return model;
-  } catch {
-    return urlModel;
-  }
+  return rustMitm.extractModel(url, body);
 }
 
 module.exports = { IS_DEV, LSOF_BIN, TARGET_HOSTS, URL_PATTERNS, MODEL_SYNONYMS, MODEL_PATTERNS, MODEL_NO_MAP, LOG_BLACKLIST_URL_PARTS, getToolForHost, isChatRequest, extractModel };

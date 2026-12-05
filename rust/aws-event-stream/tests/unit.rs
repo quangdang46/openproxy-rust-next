@@ -69,7 +69,11 @@ fn integer_keys_sort_first() {
     while i < headers.len() {
         let nl = headers[i] as usize;
         names.push(String::from_utf8_lossy(&headers[i + 1..i + 1 + nl]).into_owned());
-        i += 1 + nl + 1 + 2 + u16::from_be_bytes([headers[i + 1 + nl + 1], headers[i + 1 + nl + 2]]) as usize;
+        i += 1
+            + nl
+            + 1
+            + 2
+            + u16::from_be_bytes([headers[i + 1 + nl + 1], headers[i + 1 + nl + 2]]) as usize;
     }
     assert_eq!(names, ["1", "2", "10", "z"]);
 }

@@ -2,11 +2,12 @@
  * Shared usage helpers (cross-provider)
  */
 
-import { PROVIDERS } from "../../providers/index.js";
 import { proxyAwareFetch } from "../../utils/proxyFetch.js";
+import rustUsageServices from "../../../rust-runtime/usage-services.js"
 
 // usage endpoints: single source from registry transport.usage
-export const U = (id) => PROVIDERS[id]?.usage || {};
+// Rust port: rust/usage-services. The JS body is disabled; Rust errors propagate.
+export const U = (id) => rustUsageServices.U(id);
 
 /**
  * Parse reset date/time to ISO string
@@ -42,21 +43,14 @@ export function parseResetTime(resetValue) {
   }
 }
 
+// Rust port: rust/usage-services. The JS body is disabled; Rust errors propagate.
 export function toFiniteNumber(value, fallback = 0) {
-  if (typeof value === "number" && Number.isFinite(value)) return value;
-  if (typeof value === "string" && value.trim()) {
-    const parsed = Number(value);
-    if (Number.isFinite(parsed)) return parsed;
-  }
-  return fallback;
+  return rustUsageServices.toFiniteNumber(value, fallback);
 }
 
+// Rust port: rust/usage-services. The JS body is disabled; Rust errors propagate.
 export function normalizeCloudCodeProjectId(project) {
-  if (typeof project === "string") return project.trim() || null;
-  if (project && typeof project === "object" && typeof project.id === "string") {
-    return project.id.trim() || null;
-  }
-  return null;
+  return rustUsageServices.normalizeCloudCodeProjectId(project);
 }
 
 export async function fetchWithTimeout(url, opts, ms = 10000, proxyOptions = null) {

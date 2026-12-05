@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
   "unit": "open-sse/utils/stream.js",
   "language": "ts",
   "kind": "napi",
@@ -26,7 +26,7 @@
       "type_params": [],
       "uses_instanceof": false,
       "prints": true,
-      "reason": "SSE TransformStream/Response construction \u2014 streams cannot cross the bridge; stays JS"
+      "reason": "SSE TransformStream/Response construction — streams cannot cross the bridge; stays JS"
     },
     {
       "name": "createSSETransformStreamWithLogger",
@@ -111,7 +111,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "SSE TransformStream + request-logger closure \u2014 streams/callbacks cannot cross; stays JS"
+      "reason": "SSE TransformStream + request-logger closure — streams/callbacks cannot cross; stays JS"
     },
     {
       "name": "createPassthroughStreamWithLogger",
@@ -172,7 +172,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "SSE TransformStream + request-logger closure \u2014 streams/callbacks cannot cross; stays JS"
+      "reason": "SSE TransformStream + request-logger closure — streams/callbacks cannot cross; stays JS"
     }
   ]
 }

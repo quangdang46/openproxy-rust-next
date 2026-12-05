@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
   "unit": "open-sse/utils/opencodeFingerprint.js",
   "language": "ts",
   "kind": "napi",
@@ -247,7 +247,7 @@
       "name": "applyEnvFingerprint",
       "file": "open-sse/utils/opencodeFingerprint.js",
       "line": 367,
-      "reason": "ENV_FINGERPRINT_PROMPT embeds process.platform/os.tmpdir()/process.cwd() at module load \u2014 environment-bound, not wire-representable"
+      "reason": "ENV_FINGERPRINT_PROMPT embeds process.platform/os.tmpdir()/process.cwd() at module load — environment-bound, not wire-representable"
     },
     {
       "name": "applyFingerprintTools",
@@ -259,13 +259,13 @@
       "name": "recordRenamedToolNames",
       "file": "open-sse/utils/opencodeFingerprint.js",
       "line": 433,
-      "reason": "module-level WeakMap keyed on body object identity \u2014 cannot cross the wire"
+      "reason": "module-level WeakMap keyed on body object identity — cannot cross the wire"
     },
     {
       "name": "takeRenamedToolNames",
       "file": "open-sse/utils/opencodeFingerprint.js",
       "line": 439,
-      "reason": "module-level WeakMap keyed on body object identity \u2014 cannot cross the wire"
+      "reason": "module-level WeakMap keyed on body object identity — cannot cross the wire"
     }
   ],
   "notes": "6 of 10 function exports ported. Mutation-plan bridge: appendMissingFingerprintTools -> {appended,added} (adapter pushes onto caller array); retargetToolChoice -> null|new tool_choice (adapter assigns body.tool_choice); aliasHistoryToolCalls -> {input,messages} null=untouched; concealFingerprintToolNames -> {tools:$passthrough-when-unchanged,map:$map}; restoreToolNames -> $passthrough whole-result sentinel. isFingerprintDefinition compares JSON.stringify equality via canonical key-ordered tree (integer-index keys first); $bigint parameters -> TypeError 'Do not know how to serialize a BigInt'. retargetToolChoice requires TRUTHY alias (Map(''=>'read') does not retarget) while aliasHistoryToolCalls applies even falsy aliases (has/get only). /terminal/i is ASCII-case-insensitive substring on the TRIMMED toolNameOf name; gated alias run_command/run_command2...; fingerprint dedup drops later same-key tools entirely. toolNameOf trims BOTH tool.name and function.name; blank tool.name falls through to function.name; function.name trims but may return ''. All six exports deterministic -> all recorded."

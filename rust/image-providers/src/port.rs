@@ -20,7 +20,7 @@ use serde_json::Value;
 /// `provider in ADAPTERS` (`index.js:55`): own keys of the adapter map plus
 /// the `Object.prototype` members `in` also sees. `ADAPTERS` is a plain
 /// object literal, so its prototype is `Object.prototype`.
-const ADAPTER_KEYS: &[&str] = &[
+pub const IMAGE_PROVIDER_IDS: &[&str] = &[
     "openai",
     "minimax",
     "openrouter",
@@ -51,7 +51,7 @@ const ADAPTER_KEYS: &[&str] = &[
 
 /// Own + inherited enumerable-and-nonenumerable string keys reachable via
 /// `in` on a plain object: `Object.prototype` members.
-const OBJECT_PROTO_KEYS: &[&str] = &[
+pub const OBJECT_PROTO_KEYS: &[&str] = &[
     "constructor",
     "hasOwnProperty",
     "isPrototypeOf",
@@ -126,7 +126,7 @@ fn to_property_key_primitive(v: &Value) -> String {
 /// `ToPropertyKey`, so numbers/booleans/null/objects all become strings.
 pub fn is_image_provider(provider: serde_json::Value) -> Result<serde_json::Value, String> {
     let key = to_property_key(&provider);
-    let hit = ADAPTER_KEYS.contains(&key.as_str()) || OBJECT_PROTO_KEYS.contains(&key.as_str());
+    let hit = IMAGE_PROVIDER_IDS.contains(&key.as_str()) || OBJECT_PROTO_KEYS.contains(&key.as_str());
     Ok(Value::Bool(hit))
 }
 

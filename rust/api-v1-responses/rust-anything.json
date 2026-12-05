@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
   "unit": "src/app/api/v1/responses/",
   "language": "ts",
   "kind": "napi",
@@ -12,13 +12,13 @@
       "name": "POST",
       "file": "src/app/api/v1/responses/route.js",
       "line": 27,
-      "reason": "delegates to handleChat (open-sse chat pipeline) \u2014 IO-bound, stays JS"
+      "reason": "delegates to handleChat (open-sse chat pipeline) — IO-bound, stays JS"
     },
     {
       "name": "OPTIONS",
       "file": "src/app/api/v1/responses/route.js",
       "line": 13,
-      "reason": "returns a Fetch Response object (cannot cross the JSON recording boundary) and the module import chain (handleChat/open-sse) is not loadable by the recorder \u2014 stays JS"
+      "reason": "returns a Fetch Response object (cannot cross the JSON recording boundary) and the module import chain (handleChat/open-sse) is not loadable by the recorder — stays JS"
     }
   ]
 }

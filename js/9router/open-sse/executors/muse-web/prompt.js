@@ -7,10 +7,7 @@
 // Rust port: rust/muse-web-prompt. Flattening logic is disabled in JS;
 // Rust errors propagate.
 
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustMuseWebPrompt = require("../../../../../rust/muse-web-prompt/index.cjs");
+import rustMuseWebPrompt from "../../../rust-runtime/muse-web-prompt.js"
 
 /**
  * Role/text pairs, using the same text extraction as `flattenMessages`.

@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
   "unit": "src/dashboardGuard.js",
   "language": "ts",
   "kind": "napi",
@@ -25,7 +25,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "NextRequest arg (headers.get method) + process.env NINEROUTER_PEER_TOKEN/NODE_ENV \u2014 not JSON-portable"
+      "reason": "NextRequest arg (headers.get method) + process.env NINEROUTER_PEER_TOKEN/NODE_ENV — not JSON-portable"
     },
     {
       "name": "proxy",
@@ -44,7 +44,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "Next.js middleware: nextUrl/cookies/NextResponse + settings DB + JWT verify \u2014 stays JS-side"
+      "reason": "Next.js middleware: nextUrl/cookies/NextResponse + settings DB + JWT verify — stays JS-side"
     },
     {
       "name": "isAuthenticated",
@@ -63,7 +63,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "cookies().get + getSettings DB + verifyDashboardAuthToken \u2014 IO-bound, stays JS-side"
+      "reason": "cookies().get + getSettings DB + verifyDashboardAuthToken — IO-bound, stays JS-side"
     }
   ]
 }

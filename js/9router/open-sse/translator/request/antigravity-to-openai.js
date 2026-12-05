@@ -5,7 +5,7 @@ import { antigravityToOpenAIRequest as origAntigravityToOpenAIRequest } from "./
 import { revive } from "../../../../../rust/antigravity-to-openai-request/revive.mjs";
 
 const require = createRequire(import.meta.url);
-const rustAntigravity = require("../../../../../rust/antigravity-to-openai-request/index.cjs");
+import rustAntigravity from "../../../rust-runtime/antigravity-to-openai-request.js"
 
 // Mirrors index.cjs's wDyn encoder: returns false for anything the wire
 // cannot represent. `seen` tracks the current recursion path only, so DAG

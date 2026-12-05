@@ -11,10 +11,7 @@
 
 import { createHash, randomUUID } from "crypto";
 import { PROVIDERS } from "../config/providers.js";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustHeaders = require("../../../../rust/commandcode-headers/index.cjs");
+import rustHeaders from "../../rust-runtime/commandcode-headers.js"
 
 /** slugify(path) with @sindresorhus/slugify defaults: "/home/u/My Project" → "home-u-my-project".
  *  Ported to Rust (rust/commandcode-headers): transliteration table + NFD +

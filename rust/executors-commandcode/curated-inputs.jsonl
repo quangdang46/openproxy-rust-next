@@ -1,0 +1,17 @@
+{"fn":"parseCommandCodeError","args":[null]}
+{"fn":"parseCommandCodeError","args":["err string"]}
+{"fn":"parseCommandCodeError","args":[{"error":{"message":"rate limit exceeded","statusCode":429}}]}
+{"fn":"parseCommandCodeError","args":[{"error":"too many requests"}]}
+{"fn":"parseCommandCodeError","args":[{"message":"Unauthorized: invalid api key"}]}
+{"fn":"parseCommandCodeError","args":[{"error":{"message":"billing issue","type":"custom_type","status":402}}]}
+{"fn":"parseCommandCodeError","args":[{"error":{"message":"quota exceeded"}}]}
+{"fn":"parseCommandCodeError","args":[{"error":{"message":"resource not found"}}]}
+{"fn":"parseCommandCodeError","args":[{"error":{"message":"service unavailable","statusCode":"500"}}]}
+{"fn":"parseCommandCodeError","args":[{"error":{"message":"weird","type":"my_type"},"statusCode":418}]}
+{"fn":"parseCommandCodeError","args":[{"error":{"message":"plain","type":"t"},"statusCode":200}]}
+{"fn":"parseCommandCodeError","args":[{"error":{"message":"obj err","statusCode":"abc"}}]}
+{"fn":"parseCommandCodeError","args":[{"error":{"message":"nested","status":503},"statusCode":429}]}
+{"fn":"parseCommandCodeError","args":[{"error":[1,2],"message":"fallback msg"}]}
+{"fn":"parseCommandCodeError","args":[{"error":{"statusCode":404}}]}
+{"fn":"parseCommandCodeError","args":[{"error":{"message":5}}]}
+{"fn":"parseCommandCodeError","args":[{"error":{"message":"RATE LIMIT","statusCode":0}}]}

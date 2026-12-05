@@ -6,10 +6,7 @@
 // fixMissingToolResponses. The mutating helpers replay `edits`/`items`
 // returned by the port (N-API cannot mutate the caller's body).
 
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustConcerns = require("../../../../../rust/translator-concerns/index.cjs");
+import rustConcerns from "../../../rust-runtime/translator-concerns.js"
 
 const { ensureToolCallIdsEdits, fixMissingToolResponsesEdits } = rustConcerns;
 

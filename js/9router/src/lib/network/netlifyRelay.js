@@ -13,7 +13,7 @@
 // Manual digest deploys run no build step, so the function is served from its
 // default endpoint: <site>/.netlify/functions/relay.
 
-import { createHash } from "node:crypto";
+import rustNetlify from "../../../rust-runtime/network-lib.js"
 
 export const NETLIFY_API = "https://api.netlify.com/api/v1";
 export const NETLIFY_FUNCTION_NAME = "relay";
@@ -95,35 +95,24 @@ export const NETLIFY_INDEX_HTML = `<!doctype html>
 <html><head><meta charset="utf-8"><title>9Router Relay</title></head>
 <body><p>9Router relay function lives at <code>/.netlify/functions/relay</code>.</p></body></html>
 `;
+// Rust port: rust/network-lib. The JS bodies are disabled; Rust errors propagate.
 export function sha1Hex(bytes) {
-  return createHash("sha1").update(bytes).digest("hex");
+  return rustNetlify.sha1Hex(bytes);
 }
 
 export function sha256Hex(bytes) {
-  return createHash("sha256").update(bytes).digest("hex");
+  return rustNetlify.sha256Hex(bytes);
+}
+
+// Rust port: rust/network-lib. The JS body is disabled; Rust errors propagate.
+export function crc32(bytes) {
+  return rustNetlify.crc32(bytes);
 }
 
 // ─── Minimal stored (uncompressed) ZIP writer ──────────────────────────
 // No compression dependency needed: the relay bundle is ~1.5 KB. Stored
 // entries are plain CRC32 + headers, verifiable with any unzip tool.
-const CRC_TABLE = (() => {
-  const table = new Uint32Array(256);
-  for (let n = 0; n < 256; n += 1) {
-    let c = n;
-    for (let k = 0; k < 8; k += 1) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
-    table[n] = c >>> 0;
-  }
-  return table;
-})();
-
-export function crc32(bytes) {
-  let crc = 0xffffffff;
-  for (let i = 0; i < bytes.length; i += 1) {
-    crc = CRC_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
-  }
-  return (crc ^ 0xffffffff) >>> 0;
-}
-
+// (`crc32` itself is ported to rust/network-lib.)
 export function buildStoredZip(files) {
   const encoder = new TextEncoder();
   const chunks = [];
@@ -174,25 +163,19 @@ export function buildStoredZip(files) {
 
 // Zipped single-file bundle Netlify expects for `runtime=js` function uploads.
 export function buildRelayFunctionZip() {
-  const content = new TextEncoder().encode(NETLIFY_RELAY_FUNCTION_CODE);
-  const zip = buildStoredZip([{ name: `${NETLIFY_FUNCTION_NAME}.js`, data: content }]);
-  return { zip, sha256: sha256Hex(zip) };
+  return rustNetlify.buildRelayFunctionZip();
 }
 
 export function buildIndexFile() {
-  const content = new TextEncoder().encode(NETLIFY_INDEX_HTML);
-  return { content, sha1: sha1Hex(content) };
+  return rustNetlify.buildIndexFile();
 }
 
 export function buildRelayUrl(siteUrl) {
-  return `${String(siteUrl || "").replace(/\/$/, "")}${NETLIFY_FUNCTION_PATH}`;
+  return rustNetlify.buildRelayUrl(siteUrl);
 }
 
 export function netlifyHeaders(token) {
-  return {
-    Authorization: `Bearer ${token}`,
-    "User-Agent": "9Router",
-  };
+  return rustNetlify.netlifyHeaders(token);
 }
 
 export async function pollDeployReady(deployId, token, fetchImpl = fetch, maxMs = 120000, intervalMs = 3000) {

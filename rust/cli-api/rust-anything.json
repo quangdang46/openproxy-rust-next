@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
   "unit": "cli/src/cli/api/",
   "language": "ts",
   "kind": "napi",
@@ -24,7 +24,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "getProviderById",
@@ -43,7 +43,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "testProvider",
@@ -62,7 +62,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "deleteProvider",
@@ -81,7 +81,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "getProviderModels",
@@ -100,7 +100,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "testConnection",
@@ -119,7 +119,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "deleteConnection",
@@ -138,7 +138,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "updateConnection",
@@ -163,7 +163,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "getOAuthAuthUrl",
@@ -182,7 +182,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "exchangeOAuthCode",
@@ -207,7 +207,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "getOAuthDeviceCode",
@@ -226,7 +226,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "pollOAuthToken",
@@ -251,7 +251,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "createApiKeyProvider",
@@ -270,7 +270,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "getApiKeys",
@@ -282,7 +282,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "createApiKey",
@@ -301,7 +301,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "deleteApiKey",
@@ -320,7 +320,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "getCombos",
@@ -332,7 +332,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "getComboById",
@@ -351,7 +351,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "createCombo",
@@ -370,7 +370,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "updateCombo",
@@ -395,7 +395,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "deleteCombo",
@@ -414,7 +414,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "getCliToolSettings",
@@ -439,7 +439,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "applyCliToolSettings",
@@ -464,7 +464,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "resetCliToolSettings",
@@ -489,7 +489,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "listHermesProfiles",
@@ -501,7 +501,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "getSettings",
@@ -513,7 +513,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "updateSettings",
@@ -532,7 +532,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "resetPassword",
@@ -544,7 +544,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "getTunnelStatus",
@@ -556,7 +556,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "enableTunnel",
@@ -568,7 +568,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "disableTunnel",
@@ -580,7 +580,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "getModels",
@@ -592,7 +592,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "getAvailableModels",
@@ -604,7 +604,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "getProviderNodes",
@@ -616,7 +616,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "createProviderNode",
@@ -635,7 +635,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "updateProviderNode",
@@ -660,7 +660,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "deleteProviderNode",
@@ -679,7 +679,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     },
     {
       "name": "validateProviderNode",
@@ -698,7 +698,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) \u2014 makeRequest stays JS"
+      "reason": "CLI HTTP client wrapper: network I/O + fs/env (machine-id, cli-secret) — makeRequest stays JS"
     }
   ]
 }

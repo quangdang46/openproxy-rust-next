@@ -1,5 +1,5 @@
 import crypto from "crypto";
-import { XIAOMI_MIMO_CONFIG } from "../constants/oauth.js";
+import rustOauthProviders from "../../../../rust-runtime/oauth-providers.js"
 
 // ───────────────────────────────────────────────────────────────────────────
 // Xiaomi MiMo OAuth helpers
@@ -40,54 +40,9 @@ export function generateKeyPair() {
  * @param {string} encryptedB64  — the `u` query param value (base64)
  * @returns {{ uid: string, sk: string, url?: string }}
  */
+// Rust port: rust/oauth-providers. The JS body is disabled; Rust errors propagate.
 export function decryptCallback(privateKeyDer, encryptedB64) {
-  const raw = Buffer.from(encryptedB64, "base64");
-
-  if (raw.length < 12 + 32 + 16 + 1) {
-    throw new Error(`Encrypted payload too short: ${raw.length} bytes`);
-  }
-
-  const nonce = raw.subarray(0, 12);
-  const ephemeralPubRaw = raw.subarray(12, 44);
-  const ciphertextAndTag = raw.subarray(44);
-  const tag = ciphertextAndTag.subarray(ciphertextAndTag.length - 16);
-  const ciphertext = ciphertextAndTag.subarray(0, ciphertextAndTag.length - 16);
-
-  // Reconstruct the ephemeral public key as SPKI DER for Node crypto.
-  // X25519 SPKI prefix: 302a300506032b656e032100
-  const ephemeralPub = crypto.createPublicKey({
-    key: Buffer.concat([
-      Buffer.from("302a300506032b656e032100", "hex"),
-      ephemeralPubRaw,
-    ]),
-    format: "der",
-    type: "spki",
-  });
-
-  const privateKey = crypto.createPrivateKey({
-    key: privateKeyDer,
-    format: "der",
-    type: "pkcs8",
-  });
-
-  const sharedSecret = crypto.diffieHellman({ privateKey, publicKey: ephemeralPub });
-  const derivedKey = crypto.createHash("sha256").update(sharedSecret).digest();
-
-  const decipher = crypto.createDecipheriv("aes-256-gcm", derivedKey, nonce);
-  decipher.setAuthTag(tag);
-  const decrypted = Buffer.concat([decipher.update(ciphertext), decipher.final()]);
-
-  const parsed = JSON.parse(decrypted.toString("utf-8"));
-
-  if (!parsed || typeof parsed !== "object") {
-    throw new Error("Decrypted payload is not a valid object");
-  }
-
-  return {
-    uid: parsed.uid || null,
-    sk: parsed.sk || null,
-    url: parsed.url || XIAOMI_MIMO_CONFIG.defaultBaseUrl,
-  };
+  return rustOauthProviders.decryptCallback(privateKeyDer, encryptedB64);
 }
 
 /**
@@ -97,14 +52,9 @@ export function decryptCallback(privateKeyDer, encryptedB64) {
  * @param {string} [keyName] — optional stable key name
  * @returns {string}
  */
+// Rust port: rust/oauth-providers. The JS body is disabled; Rust errors propagate.
 export function buildAuthorizeUrl(publicKey, redirectUri, keyName) {
-  const params = new URLSearchParams({
-    pk: publicKey,
-    redirect_uri: redirectUri,
-    kn: XIAOMI_MIMO_CONFIG.kn,
-  });
-  if (keyName) params.set("key_name", keyName);
-  return `${XIAOMI_MIMO_CONFIG.platformUrl}/authorize?${params.toString()}`;
+  return rustOauthProviders.buildAuthorizeUrl(publicKey, redirectUri, keyName);
 }
 
 /**

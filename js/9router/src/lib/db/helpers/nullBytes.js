@@ -1,7 +1,4 @@
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustDbHelpers = require("../../../../../../rust/db-helpers/index.cjs");
+import rustDbHelpers from "../../../../rust-runtime/db-helpers.js"
 
 /**
  * SQLite binds TEXT as a NUL-terminated C string, so a bound string that
@@ -27,6 +24,9 @@ const rustDbHelpers = require("../../../../../../rust/db-helpers/index.cjs");
  * @returns {unknown}
  */
 // Rust port: rust/db-helpers. The JS body is disabled; Rust errors propagate.
+// Non-strings pass through untouched — including object identity (Buffers,
+// Dates, …), which a native round-trip cannot preserve.
 export function stripNullBytes(value) {
+  if (typeof value !== "string") return value;
   return rustDbHelpers.stripNullBytes(value);
 }

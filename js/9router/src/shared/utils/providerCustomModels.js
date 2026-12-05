@@ -1,62 +1,13 @@
-function modelType(model) {
-  return model?.kind || model?.type || "llm";
-}
+import rustSharedUtils from "../../../rust-runtime/shared-utils.js"
 
+// Rust port: rust/shared-utils. The JS body is disabled; Rust errors propagate.
+// The non-Qoder passthrough stays in JS so callers keep the same array
+// reference (the wire returns a serialized copy).
 export function applyQoderModelNames(models, customModels, providerAlias) {
   if (providerAlias !== "qd" && providerAlias !== "qdcn") return models;
-  const names = new Map(customModels
-    .filter((model) => model.providerAlias === providerAlias && modelType(model) === "llm" && model.name && model.name !== model.id)
-    .map((model) => [model.id, model.name]));
-  return models.map((model) => names.has(model.id) ? { ...model, name: names.get(model.id) } : model);
+  return rustSharedUtils.applyQoderModelNames(models, customModels, providerAlias);
 }
 
-export function getProviderCustomModelRows({
-  customModels = [],
-  modelAliases = {},
-  providerAlias,
-  builtInModels = [],
-  type = "llm",
-  includeLegacyAliases = true,
-}) {
-  const builtInIds = new Set(builtInModels.map((model) => model.id));
-  const seenFullModels = new Set();
-  const rows = [];
-
-  for (const model of customModels) {
-    if (!model?.id || model.providerAlias !== providerAlias) continue;
-    const rowType = modelType(model);
-    if (type && rowType !== type) continue;
-    if (builtInIds.has(model.id)) continue;
-
-    const fullModel = `${providerAlias}/${model.id}`;
-    if (seenFullModels.has(fullModel)) continue;
-    seenFullModels.add(fullModel);
-    rows.push({
-      id: model.id,
-      name: model.name || model.id,
-      fullModel,
-      source: "custom",
-      type: rowType,
-    });
-  }
-
-  if (!includeLegacyAliases) return rows;
-
-  const prefix = `${providerAlias}/`;
-  for (const [alias, fullModel] of Object.entries(modelAliases || {})) {
-    if (typeof fullModel !== "string" || !fullModel.startsWith(prefix)) continue;
-    const id = fullModel.slice(prefix.length);
-    if (!id || builtInIds.has(id) || seenFullModels.has(fullModel)) continue;
-
-    seenFullModels.add(fullModel);
-    rows.push({
-      id,
-      alias,
-      fullModel,
-      source: "legacyAlias",
-      type: type || "llm",
-    });
-  }
-
-  return rows;
+export function getProviderCustomModelRows(args) {
+  return rustSharedUtils.getProviderCustomModelRows(args);
 }

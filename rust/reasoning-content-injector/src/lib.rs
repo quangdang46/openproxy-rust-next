@@ -1,189 +1,75 @@
-//! Reasoning-content placeholder injection — real Rust API for 9router
-//! `open-sse/utils/reasoningContentInjector.js` (`injectReasoningContent`).
+//! Reasoning-content placeholder injection — real-Rust port of 9router
+//! `open-sse/utils/reasoningContentInjector.js`
+//! (`injectReasoningContent`), migrated off the rust-anything
+//! JS-semantics scaffold. Reference behavior:
+//! `js/9router/open-sse/utils/reasoningContentInjector.js` (a thin
+//! re-export of this crate's `index.cjs`).
 //!
-//! Some thinking-mode providers require non-empty `reasoning_content` on
-//! assistant messages; OpenAI-format clients omit it, so the injector copies
-//! each eligible message with `reasoning_content: " "` (never mutating input).
-//! The source of truth is `js/9router/open-sse/utils/reasoningContentInjector.js`
-//! plus `docs/behavioral-spec/04-core-engine/reasoning-content-injector.md`.
+//! Semantics, mirroring the recorded JS original:
+//! - `injectReasoningContent({ provider, model, body })` destructures its
+//!   argument; `null`/`undefined` throw a `TypeError`, primitives yield
+//!   all-`undefined` fields.
+//! - **Provider rule** (`PROVIDERS[p]?.reasoningInject`, all four
+//!   registry entries use `scope: "all"`): `deepseek`, `minimax`,
+//!   `minimax-cn`, `opencode` — looked up by JS `ToPropertyKey`.
+//! - **Model rule** (`MODEL_RULES`, first match wins): model ids starting
+//!   `kimi-` (case-insensitive) → `"toolCalls"` scope; containing
+//!   `deepseek` → `"all"`. The provider rule wins when both match.
+//! - **DeepSeek v4 Pro alias**: provider `"deepseek"` + model
+//!   `deepseek-v4-pro-max`/`deepseek-v4-pro-none` rewrites `body.model`
+//!   to `deepseek-v4-pro`, sets `extra_body.thinking.type`
+//!   (`enabled`/`disabled`) and `reasoning_effort` (`"max"`/removed).
+//! - **Injection**: when `body.messages` is truthy, every assistant
+//!   message without a non-empty `reasoning_content` gets
+//!   `reasoning_content: " "` — for `"toolCalls"` scope only when
+//!   `tool_calls` is a non-empty array. The message is spread-copied
+//!   (`{ ...m, reasoning_content }`).
+//! - No rule → the body is returned unchanged.
 //!
-//! # API
+//! Recorded-case verification: `tests/recorded.rs` replays the
+//! rust-anything `cases.jsonl` corpus (53 cases) through
+//! [`inject_reasoning_content`]; `tests/unit.rs` covers the domain
+//! semantics.
 //!
-//! [`inject_reasoning_content`] takes [`InjectInput`] (typed provider/model,
-//! body kept as `serde_json::Value` — a genuine arbitrary-JSON boundary) and
-//! returns [`InjectionResult`] with the transformed body. The rule is exposed
-//! via [`InjectInput::rule()`] (provider rules win over model rules) and the
-//! DeepSeek V4 alias via [`InjectInput::deepseek_alias()`]; both are computed
-//! on the same inputs as the original function and applied in the same order
-//! (alias first, then message injection). Duplicate-free and idempotent on
-//! message objects: those with an existing non-empty string
-//! `reasoning_content` are left untouched.
-//!
-//! # Intentional divergences (`INTENTIONAL_CHANGE` candidates)
-//!
-//! - **Wire-marker objects** (`{"$undefined":…}`, `{"$num":…}`, `{"$utf16":…}`,
-//!   `{"$bytes":…}`, `{"$map":…}`, `{"$set":…}`, `{"$date":…}`) are
-//!   rust-anything transport encodings, not real API payloads. The typed API
-//!   treats them as ordinary JSON objects; recorded cases containing them are
-//!   skipped and counted in `tests/recorded.rs`. The JS wrapper's
-//!   `napi-compat` path still understands them.
-//! - **JS coercions** (`ToPropertyKey`/`String()` on numbers, booleans,
-//!   arrays and objects for provider/model lookups and regex matches) are not
-//!   reproduced: provider and model keys must be strings in the typed API.
-//!   Case-insensitive matching of `/^kimi-/i` and `/deepseek/i` on strings is
-//!   preserved with ECMAScript single-char `Canonicalize`.
-//! - **Non-object inputs** (primitives/arrays as the argument, and destructure
-//!   `null`/`undefined` TypeErrors) are unrepresentable in [`InjectInput`];
-//!   they stay in the `napi-compat` scaffold and the recorded test skips them.
-//! - **Truthy non-array `messages`** throws an error carrying the bare V8
-//!   message (`TypeError: body.messages.map is not a function`) — plain JSON
-//!   objects/strings/numbers reach it; wire-marker byte arrays (`Uint8Array`,
-//!   which has `.map`) are unrepresentable and skipped.
-//! - Only string assistant `reasoning_content` counts as existing; a
-//!   wire-encoded string (`{"$utf16":[…]}`) is an ordinary object here and is
-//!   overwritten with the placeholder.
+//! Documented divergences (`INTENTIONAL_CHANGE` candidates — see
+//! docs/migration/real-crate-migration.md):
+//! - **Plain-JSON domain.** Wire-marker objects (`{"$undefined":…}`,
+//!   `{"$num":…}`, `{"$utf16":…}`, `{"$bytes":…}`, `{"$map":…}`,
+//!   `{"$set":…}`, `{"$date":…}`) are a rust-anything transport
+//!   artifact; the typed API treats them as ordinary objects. Recorded
+//!   cases containing markers are skipped and counted.
+//! - **`Option<Value>` result.** JS `undefined` results (falsy/absent
+//!   `body` with no applicable transform) model as `None`; `null`
+//!   bodies model as `Some(Value::Null)`.
+//! - **`null` argument.** JS throws `TypeError` destructuring `null`;
+//!   [`inject_reasoning_content`] returns `Err` with the same message
+//!   prefix. An `undefined` argument is unrepresentable — `None` fields
+//!   model it and yield `Ok(None)`.
+//! - **`body.messages` non-array truthy values** (string/number/object)
+//!   reproduce the JS `TypeError: body.messages.map is not a function`.
 //!
 //! ## Transition artifacts
 //!
 //! `src/{js,utf16,wire,port}.rs` + `src/napi.rs` are the rust-anything
-//! port-format scaffold, compiled only under the non-default `napi-compat`
-//! feature so `index.cjs` and the JS wrapper keep working during the
-//! JS→Rust transition. The scaffold is slated for deletion — see the feature
-//! comment in `Cargo.toml`. Until then this crate cannot carry
-//! `#![forbid(unsafe_code)]` (the wire uses `unsafe` buffer access).
+//! port-format scaffold, compiled only under the non-default
+//! `napi-compat` feature so `index.cjs` /
+//! `js/9router/open-sse/utils/reasoningContentInjector.js` keep working
+//! during the JS→Rust transition. The scaffold is slated for deletion —
+//! see the feature comment in `Cargo.toml`.
+
+// The real API above is `unsafe`-free. The `napi-compat` transition
+// module retains the scaffold's `unsafe` buffer access, so the crate
+// cannot carry `#![forbid(unsafe_code)]` until that feature is deleted.
 
 use serde_json::{Map, Value};
 
-/// The injected placeholder (one space — non-empty, so upstream validation
-/// accepts it while the model sees no meaningful reasoning text).
-pub const PLACEHOLDER: &str = " ";
-/// The canonical model id written by the DeepSeek V4 pro alias.
-pub const DEEPSEEK_V4_PRO: &str = "deepseek-v4-pro";
+const PLACEHOLDER: &str = " ";
+const DEEPSEEK_V4_PRO: &str = "deepseek-v4-pro";
 
-/// Which assistant messages receive the placeholder.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum InjectionRule {
-    /// Only assistant messages carrying a non-empty `tool_calls` array.
-    ToolCalls,
-    /// Every assistant message without existing reasoning.
-    All,
-}
+// ---- JS-semantics helpers (plain JSON only) --------------------------------
 
-/// Registered provider rules: only these four registry entries define
-/// `reasoningInject`, all with `{ scope: "all" }`.
-const PROVIDER_RULES: &[&str] = &["deepseek", "minimax", "minimax-cn", "opencode"];
-
-/// `provider` / `model` / request body from `injectReasoningContent({…})`.
-/// `None` provider/model models JS `undefined` (absent member).
-#[derive(Debug, Clone, PartialEq)]
-pub struct InjectInput {
-    pub provider: Option<String>,
-    pub model: Option<String>,
-    pub body: Value,
-}
-
-impl InjectInput {
-    /// Build from an arbitrary JSON argument, preserving plain-JSON string
-    /// members. Returns `None` for the JS destructure TypeErrors (`null`,
-    /// `undefined`) and for non-object arguments, which are outside the typed
-    /// domain (the `napi-compat` scaffold still handles them).
-    pub fn from_value(v: &Value) -> Option<Self> {
-        let obj = v.as_object()?;
-        let string = |key: &str| obj.get(key).and_then(Value::as_str).map(str::to_owned);
-        Some(Self {
-            provider: string("provider"),
-            model: string("model"),
-            body: obj.get("body").cloned().unwrap_or(Value::Null),
-        })
-    }
-
-    /// `providerRule || modelRule` — provider rules always win.
-    pub fn rule(&self) -> Option<InjectionRule> {
-        if self
-            .provider
-            .as_deref()
-            .is_some_and(|p| PROVIDER_RULES.contains(&p))
-        {
-            return Some(InjectionRule::All);
-        }
-        let Some(model) = &self.model else {
-            return None;
-        };
-        if ci_starts_with(model, "kimi-") {
-            Some(InjectionRule::ToolCalls)
-        } else if ci_contains(model, "deepseek") {
-            Some(InjectionRule::All)
-        } else {
-            None
-        }
-    }
-
-    /// `applyDeepSeekV4ProAlias` — runs for every call, before injection,
-    /// only when the provider is exactly `"deepseek"` and one of the two V4
-    /// pro aliases matches the model.
-    pub fn deepseek_alias(&self) -> Option<DeepSeekAlias> {
-        if self.provider.as_deref() != Some("deepseek") {
-            return None;
-        }
-        match self.model.as_deref()? {
-            "deepseek-v4-pro-max" => Some(DeepSeekAlias::Max),
-            "deepseek-v4-pro-none" => Some(DeepSeekAlias::None),
-            _ => None,
-        }
-    }
-}
-
-/// The two DeepSeek V4 pro model aliases (both rewrite `model` to
-/// `deepseek-v4-pro` and set `extra_body.thinking.type`).
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum DeepSeekAlias {
-    /// `thinking.type: "enabled"`, `reasoning_effort: "max"`.
-    Max,
-    /// `thinking.type: "disabled"`, `reasoning_effort` removed.
-    None,
-}
-
-/// Result of the transform; `body` is the JS-shaped object to send upstream.
-#[derive(Debug, Clone, PartialEq)]
-pub struct InjectionResult {
-    pub body: Value,
-}
-
-impl InjectionResult {
-    /// The transformed body. Kept as a method so callers can pass the result
-    /// around without committing to JSON serialization.
-    pub fn into_body(self) -> Value {
-        self.body
-    }
-}
-
-/// ECMAScript `Canonicalize` for case-insensitive regex matching: the single
-/// char of `toUppercase()` when it has exactly one, else the char itself.
-fn canon(c: char) -> char {
-    let mut it = c.to_uppercase();
-    match (it.next(), it.next()) {
-        (Some(u), None) => u,
-        _ => c,
-    }
-}
-
-fn ci_starts_with(text: &str, prefix: &str) -> bool {
-    let text: Vec<char> = text.chars().map(canon).collect();
-    let prefix: Vec<char> = prefix.chars().map(canon).collect();
-    text.len() >= prefix.len() && text[..prefix.len()] == prefix[..]
-}
-
-fn ci_contains(text: &str, needle: &str) -> bool {
-    let text: Vec<char> = text.chars().map(canon).collect();
-    let needle: Vec<char> = needle.chars().map(canon).collect();
-    if needle.is_empty() {
-        return true;
-    }
-    text.windows(needle.len()).any(|w| w == needle)
-}
-
-/// JS truthiness on plain JSON.
-fn truthy(v: &Value) -> bool {
+/// JS truthiness for plain JSON values.
+fn js_truthy(v: &Value) -> bool {
     match v {
         Value::Null => false,
         Value::Bool(b) => *b,
@@ -193,14 +79,141 @@ fn truthy(v: &Value) -> bool {
     }
 }
 
-/// Own-enumerable spread of plain JSON: objects copy entries, arrays spread to
-/// index keys, other types contribute nothing. Wire markers are ordinary
-/// objects in the typed domain, so `{"$bytes":[…]}` stays an object (documented
-/// divergence).
-fn spread_object(v: &Value) -> Map<String, Value> {
+fn js_truthy_opt(v: Option<&Value>) -> bool {
+    v.is_some_and(js_truthy)
+}
+
+/// Named property read; only plain objects have members.
+fn prop<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
     match v {
-        Value::Object(m) => m.clone(),
-        Value::Array(a) => a
+        Value::Object(m) => m.get(key),
+        _ => None,
+    }
+}
+
+/// `String(v)` coercion for the regex `.test()` argument (plain JSON).
+fn js_to_string(v: &Value) -> String {
+    match v {
+        Value::Null => "null".to_string(),
+        Value::Bool(b) => b.to_string(),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::String(s) => s.clone(),
+        Value::Array(items) => items
+            .iter()
+            .map(|x| {
+                if x.is_null() {
+                    String::new()
+                } else {
+                    js_to_string(x)
+                }
+            })
+            .collect::<Vec<_>>()
+            .join(","),
+        Value::Object(_) => "[object Object]".to_string(),
+    }
+}
+
+/// JS `ToPropertyKey` for registry lookups (plain JSON).
+fn to_property_key(v: &Value) -> String {
+    match v {
+        Value::String(s) => s.clone(),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Bool(b) => b.to_string(),
+        Value::Null => "null".to_string(),
+        Value::Array(items) => items
+            .iter()
+            .map(|x| {
+                if x.is_null() {
+                    String::new()
+                } else {
+                    to_property_key(x)
+                }
+            })
+            .collect::<Vec<_>>()
+            .join(","),
+        Value::Object(_) => "[object Object]".to_string(),
+    }
+}
+
+/// `PROVIDERS[p]?.reasoningInject` — only four registry entries define
+/// it, all `{ scope: "all" }`.
+fn provider_rule(provider: Option<&Value>) -> Option<&'static str> {
+    let key = provider.map(to_property_key).unwrap_or_else(|| "undefined".into());
+    match key.as_str() {
+        "deepseek" | "minimax" | "minimax-cn" | "opencode" => Some("all"),
+        _ => None,
+    }
+}
+
+/// ECMAScript `Canonicalize` for case-insensitive matching: the single
+/// char of `toUppercase()` when it has exactly one, else the char itself.
+fn canon(c: char) -> char {
+    let mut it = c.to_uppercase();
+    match (it.next(), it.next()) {
+        (Some(u), None) => u,
+        _ => c,
+    }
+}
+
+fn canon_chars(s: &str) -> Vec<char> {
+    s.chars().map(canon).collect()
+}
+
+fn ci_starts_with(text: &str, prefix: &str) -> bool {
+    let t = canon_chars(text);
+    let p = canon_chars(prefix);
+    t.len() >= p.len() && t[..p.len()] == p[..]
+}
+
+fn ci_contains(text: &str, needle: &str) -> bool {
+    let t = canon_chars(text);
+    let n = canon_chars(needle);
+    if n.is_empty() {
+        return true;
+    }
+    t.windows(n.len()).any(|w| w == n)
+}
+
+/// `m?.role !== "assistant"` strict check.
+fn is_assistant(m: &Value) -> bool {
+    matches!(prop(m, "role"), Some(Value::String(s)) if s == "assistant")
+}
+
+/// `typeof rc === "string" && rc.length > 0` — any non-empty string.
+fn has_reasoning(m: &Value) -> bool {
+    matches!(prop(m, "reasoning_content"), Some(Value::String(s)) if !s.is_empty())
+}
+
+fn should_inject(m: &Value, scope: &str) -> bool {
+    if !is_assistant(m) {
+        return false;
+    }
+    if has_reasoning(m) {
+        return false;
+    }
+    if scope == "toolCalls" {
+        return matches!(prop(m, "tool_calls"), Some(Value::Array(a)) if !a.is_empty());
+    }
+    true
+}
+
+/// `{ ...v }` — own-enumerable spread semantics for plain JSON: objects
+/// clone, arrays spread to index keys, strings to UTF-16-unit index
+/// keys, everything else to `{}`.
+fn object_spread(v: &Value) -> Map<String, Value> {
+    match v {
+        Value::Object(o) => o.clone(),
+        Value::String(s) => s
+            .encode_utf16()
+            .enumerate()
+            .map(|(i, u)| {
+                (
+                    i.to_string(),
+                    Value::String(String::from_utf16_lossy(&[u])),
+                )
+            })
+            .collect(),
+        Value::Array(items) => items
             .iter()
             .enumerate()
             .map(|(i, x)| (i.to_string(), x.clone()))
@@ -209,127 +222,145 @@ fn spread_object(v: &Value) -> Map<String, Value> {
     }
 }
 
-/// `{ ...m, reasoning_content: " " }` for a plain object message.
-fn inject_message(m: &Value) -> Value {
-    let mut out = spread_object(m);
-    out.insert("reasoning_content".into(), Value::from(PLACEHOLDER));
+/// `{ ...m, reasoning_content: PLACEHOLDER }`.
+fn inject_marker(m: &Value) -> Value {
+    let mut out = object_spread(m);
+    out.insert(
+        "reasoning_content".to_string(),
+        Value::String(PLACEHOLDER.to_string()),
+    );
     Value::Object(out)
 }
 
-/// `m?.role === "assistant"` — strict string equality on plain JSON.
-fn is_assistant(m: &Value) -> bool {
-    m.as_object()
-        .and_then(|o| o.get("role"))
-        .and_then(Value::as_str)
-        == Some("assistant")
+/// `body?.messages` truthiness gate, then `.map`. `body` is `None` for
+/// JS `undefined`.
+fn apply_rule(body: Option<&Value>, scope: Option<&str>) -> Result<Option<Value>, String> {
+    let Some(scope) = scope else {
+        return Ok(body.cloned());
+    };
+    let Some(body_v) = body else {
+        return Ok(None);
+    };
+    let messages = prop(body_v, "messages");
+    if !js_truthy_opt(messages) {
+        return Ok(Some(body_v.clone()));
+    }
+    let messages = messages.unwrap();
+    let mapped = match messages {
+        Value::Array(items) => Value::Array(
+            items
+                .iter()
+                .map(|m| {
+                    if should_inject(m, scope) {
+                        inject_marker(m)
+                    } else {
+                        m.clone()
+                    }
+                })
+                .collect(),
+        ),
+        _ => {
+            return Err("TypeError: body.messages.map is not a function".to_string());
+        }
+    };
+    let mut out = object_spread(body_v);
+    out.insert("messages".to_string(), mapped);
+    Ok(Some(Value::Object(out)))
 }
 
-/// `typeof rc === "string" && rc.length > 0` on plain JSON (JS length counts
-/// UTF-16 units; a non-empty Rust string always has at least one unit).
-fn has_reasoning(m: &Value) -> bool {
-    m.as_object()
-        .and_then(|o| o.get("reasoning_content"))
-        .and_then(Value::as_str)
-        .is_some_and(|s| !s.is_empty())
-}
-
-fn should_inject(m: &Value, rule: InjectionRule) -> bool {
-    if !is_assistant(m) || has_reasoning(m) {
-        return false;
-    }
-    match rule {
-        InjectionRule::All => true,
-        InjectionRule::ToolCalls => m
-            .as_object()
-            .and_then(|o| o.get("tool_calls"))
-            .and_then(Value::as_array)
-            .is_some_and(|a| !a.is_empty()),
-    }
-}
-
-/// The alias part of the JS function: rebuild `extra_body`/`thinking` with
-/// spread semantics and write the canonical model / effort fields.
-fn apply_alias(alias: DeepSeekAlias, body: &Value) -> Value {
-    if !truthy(body) {
-        return body.clone();
-    }
-    let (thinking_type, effort) = match alias {
-        DeepSeekAlias::Max => ("enabled", Some("max")),
-        DeepSeekAlias::None => ("disabled", None),
+/// Port of `applyDeepSeekV4ProAlias`.
+fn apply_deepseek_alias(
+    provider: Option<&Value>,
+    model: Option<&Value>,
+    body: Option<&Value>,
+) -> Option<Value> {
+    let alias = model.and_then(|m| match to_property_key(m).as_str() {
+        "deepseek-v4-pro-max" => Some(("enabled", Some("max"))),
+        "deepseek-v4-pro-none" => Some(("disabled", None)),
+        _ => None,
+    });
+    let is_deepseek = matches!(provider, Some(Value::String(s)) if s == "deepseek");
+    // No alias / falsy body → return `body` unchanged (JS early return).
+    let Some((thinking_type, effort)) = alias.filter(|_| is_deepseek) else {
+        return body.cloned();
+    };
+    let Some(body) = body.filter(|b| js_truthy(b)) else {
+        return body.cloned();
     };
 
-    let empty = Value::Object(Map::new());
-    let extra_body_raw = body
-        .as_object()
-        .and_then(|o| o.get("extra_body"))
-        .filter(|v| truthy(v))
-        .unwrap_or(&empty);
-    let thinking_raw = extra_body_raw
-        .as_object()
-        .and_then(|o| o.get("thinking"))
-        .filter(|v| truthy(v))
-        .unwrap_or(&empty);
+    // extra_body: {...(body.extra_body || {}), thinking: {...(eb?.thinking || {}), type}}
+    let eb_raw = prop(body, "extra_body")
+        .filter(|v| js_truthy(v))
+        .cloned()
+        .unwrap_or_else(|| Value::Object(Map::new()));
+    let thinking_raw = prop(&eb_raw, "thinking")
+        .filter(|v| js_truthy(v))
+        .cloned()
+        .unwrap_or_else(|| Value::Object(Map::new()));
+    let mut thinking = object_spread(&thinking_raw);
+    thinking.insert("type".to_string(), Value::String(thinking_type.to_string()));
+    let mut extra_body = object_spread(&eb_raw);
+    extra_body.insert("thinking".to_string(), Value::Object(thinking));
 
-    let mut thinking = spread_object(thinking_raw);
-    thinking.insert("type".into(), Value::from(thinking_type));
-    let mut extra_body = spread_object(extra_body_raw);
-    extra_body.insert("thinking".into(), Value::Object(thinking));
-
-    let mut next = spread_object(body);
-    next.insert("model".into(), Value::from(DEEPSEEK_V4_PRO));
-    next.insert("extra_body".into(), Value::Object(extra_body));
+    let mut next = object_spread(body);
+    next.insert(
+        "model".to_string(),
+        Value::String(DEEPSEEK_V4_PRO.to_string()),
+    );
+    next.insert("extra_body".to_string(), Value::Object(extra_body));
     match effort {
         Some(e) => {
-            next.insert("reasoning_effort".into(), Value::from(e));
+            next.insert("reasoning_effort".to_string(), Value::String(e.to_string()));
         }
         None => {
             next.shift_remove("reasoning_effort");
         }
     }
-    Value::Object(next)
+    Some(Value::Object(next))
 }
 
-/// Port of `injectReasoningContent` over the typed domain.
+/// `MODEL_RULES.find(r => r.match(model))` — first match wins.
+/// `match: m => /re/i.test(m || "")` — falsy model tests `""`.
+fn model_rule(model: Option<&Value>) -> Option<&'static str> {
+    let m = model.filter(|v| js_truthy(v))?;
+    let s = js_to_string(m);
+    if ci_starts_with(&s, "kimi-") {
+        return Some("toolCalls");
+    }
+    if ci_contains(&s, "deepseek") {
+        return Some("all");
+    }
+    None
+}
+
+/// Port of `injectReasoningContent`
+/// (`open-sse/utils/reasoningContentInjector.js`).
 ///
-/// `Err` carries the bare V8 message when `body.messages` is truthy but has
-/// no `.map` (JS throws a `TypeError`).
-pub fn inject_reasoning_content(input: &InjectInput) -> Result<InjectionResult, String> {
-    let alias_body = match input.deepseek_alias() {
-        Some(alias) => apply_alias(alias, &input.body),
-        None => input.body.clone(),
+/// `arg` is the destructured `{ provider, model, body }` argument:
+/// `null` reproduces the JS `TypeError`; a non-object argument yields
+/// all-`undefined` fields (→ `Ok(None)`). The return is `None` for a JS
+/// `undefined` result.
+pub fn inject_reasoning_content(arg: &Value) -> Result<Option<Value>, String> {
+    if arg.is_null() {
+        return Err(
+            "TypeError: Cannot destructure property 'provider' of 'object null' as it is null."
+                .to_string(),
+        );
+    }
+    let get = |key: &str| -> Option<&Value> {
+        match arg {
+            Value::Object(o) => o.get(key),
+            _ => None,
+        }
     };
+    let provider = get("provider");
+    let model = get("model");
+    let body = get("body");
 
-    let Some(rule) = input.rule() else {
-        return Ok(InjectionResult { body: alias_body });
-    };
-    let messages = alias_body
-        .as_object()
-        .and_then(|o| o.get("messages"))
-        .filter(|v| truthy(v));
-    let Some(messages) = messages else {
-        return Ok(InjectionResult { body: alias_body });
-    };
-    let Some(items) = messages.as_array() else {
-        return Err("TypeError: body.messages.map is not a function".into());
-    };
-    let mapped = Value::Array(
-        items
-            .iter()
-            .map(|m| {
-                if should_inject(m, rule) {
-                    inject_message(m)
-                } else {
-                    m.clone()
-                }
-            })
-            .collect(),
-    );
-
-    let mut out = spread_object(&alias_body);
-    out.insert("messages".into(), mapped);
-    Ok(InjectionResult {
-        body: Value::Object(out),
-    })
+    // JS: const rule = providerRule || modelRule  (provider rule wins)
+    let rule_scope = provider_rule(provider).or_else(|| model_rule(model));
+    let next_body = apply_deepseek_alias(provider, model, body);
+    apply_rule(next_body.as_ref(), rule_scope)
 }
 
 // ---- transition-only NAPI bridge (feature `napi-compat`) --------------------

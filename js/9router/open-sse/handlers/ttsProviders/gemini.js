@@ -1,6 +1,10 @@
 // Gemini TTS — generateContent with AUDIO modality returns PCM L16, wrap as WAV
 import { Buffer } from "node:buffer";
+import { createRequire } from "node:module";
 import { PROVIDER_MEDIA, PROVIDER_MODELS } from "../../providers/index.js";
+
+const require = createRequire(import.meta.url);
+import rustTtsProviders from "../../../rust-runtime/tts-providers.js"
 
 const TTS_CFG = PROVIDER_MEDIA["gemini"]?.ttsConfig || {};
 const TTS_BASE = TTS_CFG.baseUrl;
@@ -89,40 +93,7 @@ export default {
   },
 };
 
-// Voice fetcher — return prebuilt voices (Gemini has no list API)
-const PREBUILT_VOICES = [
-  { id: "Zephyr", lang: "en", gender: "Female" },
-  { id: "Puck", lang: "en", gender: "Male" },
-  { id: "Charon", lang: "en", gender: "Male" },
-  { id: "Kore", lang: "en", gender: "Female" },
-  { id: "Fenrir", lang: "en", gender: "Male" },
-  { id: "Leda", lang: "en", gender: "Female" },
-  { id: "Orus", lang: "en", gender: "Male" },
-  { id: "Aoede", lang: "en", gender: "Female" },
-  { id: "Callirrhoe", lang: "en", gender: "Female" },
-  { id: "Autonoe", lang: "en", gender: "Female" },
-  { id: "Enceladus", lang: "en", gender: "Male" },
-  { id: "Iapetus", lang: "en", gender: "Male" },
-  { id: "Umbriel", lang: "en", gender: "Male" },
-  { id: "Algieba", lang: "en", gender: "Male" },
-  { id: "Despina", lang: "en", gender: "Female" },
-  { id: "Erinome", lang: "en", gender: "Female" },
-  { id: "Algenib", lang: "en", gender: "Male" },
-  { id: "Rasalgethi", lang: "en", gender: "Male" },
-  { id: "Laomedeia", lang: "en", gender: "Female" },
-  { id: "Achernar", lang: "en", gender: "Female" },
-  { id: "Alnilam", lang: "en", gender: "Male" },
-  { id: "Schedar", lang: "en", gender: "Male" },
-  { id: "Gacrux", lang: "en", gender: "Female" },
-  { id: "Pulcherrima", lang: "en", gender: "Female" },
-  { id: "Achird", lang: "en", gender: "Male" },
-  { id: "Zubenelgenubi", lang: "en", gender: "Male" },
-  { id: "Vindemiatrix", lang: "en", gender: "Female" },
-  { id: "Sadachbia", lang: "en", gender: "Male" },
-  { id: "Sadaltager", lang: "en", gender: "Male" },
-  { id: "Sulafat", lang: "en", gender: "Female" },
-];
-
+// Rust port: rust/tts-providers. The JS body is disabled; Rust errors propagate.
 export async function fetchGeminiVoices() {
-  return PREBUILT_VOICES.map((v) => ({ voice_id: v.id, name: v.id, labels: { language: v.lang, gender: v.gender } }));
+  return rustTtsProviders.fetchGeminiVoices();
 }

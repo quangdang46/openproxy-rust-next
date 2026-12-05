@@ -5,8 +5,6 @@
 
 #![forbid(unsafe_code)]
 
-
-
 /// Port of `OPTIONS` (`src/app/api/v1/videos/extensions/route.js:3`).
 pub async fn options() -> Result<serde_json::Value, String> {
     unimplemented!("port `OPTIONS` from src/app/api/v1/videos/extensions/route.js")

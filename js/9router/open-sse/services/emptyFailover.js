@@ -7,7 +7,7 @@ import { createRequire } from "node:module";
 import { EMPTY_PEEK_DEADLINE_MS } from "../config/runtimeConfig.js";
 
 const require = createRequire(import.meta.url);
-const rustEF = require("../../../../rust/empty-failover/index.cjs");
+import rustEF from "../../rust-runtime/empty-failover.js"
 
 // The port reports V8-style "TypeError: …" reasons; restore the class.
 function callRust(fn, ...args) {

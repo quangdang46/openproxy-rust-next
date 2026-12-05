@@ -22,9 +22,7 @@ const CASES: &str = include_str!("../cases.jsonl");
 fn has_foreign_marker(v: &Value) -> bool {
     match v {
         Value::Object(o) => {
-            let foreign = o
-                .keys()
-                .any(|k| k.starts_with('$') && k != "$undefined");
+            let foreign = o.keys().any(|k| k.starts_with('$') && k != "$undefined");
             foreign || o.values().any(has_foreign_marker)
         }
         Value::Array(a) => a.iter().any(has_foreign_marker),
@@ -125,9 +123,8 @@ fn recorded_cases_match() {
                                 expected.len(),
                                 actual.len()
                             )),
-                            Err(e) => mismatches.push(format!(
-                                "encodeEventFrame {args:?}: unexpected error {e}"
-                            )),
+                            Err(e) => mismatches
+                                .push(format!("encodeEventFrame {args:?}: unexpected error {e}")),
                         }
                     }
                     (None, Some(err)) => {

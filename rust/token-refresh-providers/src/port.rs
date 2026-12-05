@@ -222,30 +222,13 @@ pub fn refresh_zed_token() -> Result<Value, String> {
 
 // ---- js_only stubs (see rust-anything.json) -------------------------------------
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /// Port of `refreshXaiToken` (`open-sse/services/tokenRefresh/providers.js:8`).
 pub async fn refresh_xai_token(
     refresh_token: serde_json::Value,
     log: serde_json::Value,
 ) -> Result<serde_json::Value, String> {
     let _ = (&refresh_token, &log);
-    unimplemented!("port `refreshXaiToken` from open-sse/services/tokenRefresh/providers.js")
+    js_only("refreshXaiToken")
 }
 /// Port of `refreshAccessToken` (`open-sse/services/tokenRefresh/providers.js:85`).
 pub async fn refresh_access_token(
@@ -255,7 +238,7 @@ pub async fn refresh_access_token(
     log: serde_json::Value,
 ) -> Result<serde_json::Value, String> {
     let _ = (&provider, &refresh_token, &credentials, &log);
-    unimplemented!("port `refreshAccessToken` from open-sse/services/tokenRefresh/providers.js")
+    js_only("refreshAccessToken")
 }
 /// Port of `refreshKimiToken` (`open-sse/services/tokenRefresh/providers.js:146`).
 pub async fn refresh_kimi_token(
@@ -264,7 +247,7 @@ pub async fn refresh_kimi_token(
     log: serde_json::Value,
 ) -> Result<serde_json::Value, String> {
     let _ = (&refresh_token, &credentials, &log);
-    unimplemented!("port `refreshKimiToken` from open-sse/services/tokenRefresh/providers.js")
+    js_only("refreshKimiToken")
 }
 /// Port of `refreshClineToken` (`open-sse/services/tokenRefresh/providers.js:150`).
 pub async fn refresh_cline_token(
@@ -272,7 +255,7 @@ pub async fn refresh_cline_token(
     log: serde_json::Value,
 ) -> Result<serde_json::Value, String> {
     let _ = (&refresh_token, &log);
-    unimplemented!("port `refreshClineToken` from open-sse/services/tokenRefresh/providers.js")
+    js_only("refreshClineToken")
 }
 /// Port of `refreshClaudeOAuthToken` (`open-sse/services/tokenRefresh/providers.js:198`).
 pub async fn refresh_claude_o_auth_token(
@@ -280,9 +263,7 @@ pub async fn refresh_claude_o_auth_token(
     log: serde_json::Value,
 ) -> Result<serde_json::Value, String> {
     let _ = (&refresh_token, &log);
-    unimplemented!(
-        "port `refreshClaudeOAuthToken` from open-sse/services/tokenRefresh/providers.js"
-    )
+    js_only("refreshClaudeOAuthToken")
 }
 /// Port of `refreshGoogleToken` (`open-sse/services/tokenRefresh/providers.js:202`).
 pub async fn refresh_google_token(
@@ -292,7 +273,7 @@ pub async fn refresh_google_token(
     log: serde_json::Value,
 ) -> Result<serde_json::Value, String> {
     let _ = (&refresh_token, &client_id, &client_secret, &log);
-    unimplemented!("port `refreshGoogleToken` from open-sse/services/tokenRefresh/providers.js")
+    js_only("refreshGoogleToken")
 }
 /// Port of `refreshCodexToken` (`open-sse/services/tokenRefresh/providers.js:257`).
 pub async fn refresh_codex_token(
@@ -300,7 +281,7 @@ pub async fn refresh_codex_token(
     log: serde_json::Value,
 ) -> Result<serde_json::Value, String> {
     let _ = (&refresh_token, &log);
-    unimplemented!("port `refreshCodexToken` from open-sse/services/tokenRefresh/providers.js")
+    js_only("refreshCodexToken")
 }
 /// Port of `refreshKiroToken` (`open-sse/services/tokenRefresh/providers.js:326`).
 pub async fn refresh_kiro_token(
@@ -315,7 +296,7 @@ pub async fn refresh_kiro_token(
         &log,
         &proxy_options,
     );
-    unimplemented!("port `refreshKiroToken` from open-sse/services/tokenRefresh/providers.js")
+    js_only("refreshKiroToken")
 }
 /// Port of `refreshIflowToken` (`open-sse/services/tokenRefresh/providers.js:459`).
 pub async fn refresh_iflow_token(
@@ -323,7 +304,7 @@ pub async fn refresh_iflow_token(
     log: serde_json::Value,
 ) -> Result<serde_json::Value, String> {
     let _ = (&refresh_token, &log);
-    unimplemented!("port `refreshIflowToken` from open-sse/services/tokenRefresh/providers.js")
+    js_only("refreshIflowToken")
 }
 /// Port of `refreshGitHubToken` (`open-sse/services/tokenRefresh/providers.js:464`).
 pub async fn refresh_git_hub_token(
@@ -331,7 +312,7 @@ pub async fn refresh_git_hub_token(
     log: serde_json::Value,
 ) -> Result<serde_json::Value, String> {
     let _ = (&refresh_token, &log);
-    unimplemented!("port `refreshGitHubToken` from open-sse/services/tokenRefresh/providers.js")
+    js_only("refreshGitHubToken")
 }
 /// Port of `refreshCopilotToken` (`open-sse/services/tokenRefresh/providers.js:468`).
 pub async fn refresh_copilot_token(
@@ -339,7 +320,7 @@ pub async fn refresh_copilot_token(
     log: serde_json::Value,
 ) -> Result<serde_json::Value, String> {
     let _ = (&github_access_token, &log);
-    unimplemented!("port `refreshCopilotToken` from open-sse/services/tokenRefresh/providers.js")
+    js_only("refreshCopilotToken")
 }
 /// Port of `refreshCodebuddyToken` (`open-sse/services/tokenRefresh/providers.js:515`).
 pub async fn refresh_codebuddy_token(
@@ -347,7 +328,7 @@ pub async fn refresh_codebuddy_token(
     log: serde_json::Value,
 ) -> Result<serde_json::Value, String> {
     let _ = (&refresh_token, &log);
-    unimplemented!("port `refreshCodebuddyToken` from open-sse/services/tokenRefresh/providers.js")
+    js_only("refreshCodebuddyToken")
 }
 /// Port of `refreshCodebuddyIntlToken` (`open-sse/services/tokenRefresh/providers.js:566`).
 pub async fn refresh_codebuddy_intl_token(
@@ -355,9 +336,7 @@ pub async fn refresh_codebuddy_intl_token(
     log: serde_json::Value,
 ) -> Result<serde_json::Value, String> {
     let _ = (&refresh_token, &log);
-    unimplemented!(
-        "port `refreshCodebuddyIntlToken` from open-sse/services/tokenRefresh/providers.js"
-    )
+    js_only("refreshCodebuddyIntlToken")
 }
 /// Port of `refreshTraeToken` (`open-sse/services/tokenRefresh/providers.js:619`).
 pub async fn refresh_trae_token(
@@ -366,7 +345,7 @@ pub async fn refresh_trae_token(
     log: serde_json::Value,
 ) -> Result<serde_json::Value, String> {
     let _ = (&refresh_token, &credentials, &log);
-    unimplemented!("port `refreshTraeToken` from open-sse/services/tokenRefresh/providers.js")
+    js_only("refreshTraeToken")
 }
 /// Port of `refreshWindsurfToken` (`open-sse/services/tokenRefresh/providers.js:701`).
 pub async fn refresh_windsurf_token(
@@ -374,7 +353,7 @@ pub async fn refresh_windsurf_token(
     log: serde_json::Value,
 ) -> Result<serde_json::Value, String> {
     let _ = (&credentials, &log);
-    unimplemented!("port `refreshWindsurfToken` from open-sse/services/tokenRefresh/providers.js")
+    js_only("refreshWindsurfToken")
 }
 /// Port of `refreshMiniMaxCodeToken` (`open-sse/services/tokenRefresh/providers.js:722`).
 pub async fn refresh_mini_max_code_token(
@@ -383,9 +362,7 @@ pub async fn refresh_mini_max_code_token(
     log: serde_json::Value,
 ) -> Result<serde_json::Value, String> {
     let _ = (&provider, &refresh_token, &log);
-    unimplemented!(
-        "port `refreshMiniMaxCodeToken` from open-sse/services/tokenRefresh/providers.js"
-    )
+    js_only("refreshMiniMaxCodeToken")
 }
 /// Port of `refreshNousToken` (`open-sse/services/tokenRefresh/providers.js:772`).
 pub async fn refresh_nous_token(
@@ -393,5 +370,5 @@ pub async fn refresh_nous_token(
     log: serde_json::Value,
 ) -> Result<serde_json::Value, String> {
     let _ = (&refresh_token, &log);
-    unimplemented!("port `refreshNousToken` from open-sse/services/tokenRefresh/providers.js")
+    js_only("refreshNousToken")
 }

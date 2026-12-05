@@ -6,6 +6,7 @@
 
 import { getProviderModels } from "open-sse/config/providerModels.js";
 import { CLI_TOOLS } from "@/shared/constants/cliTools";
+import rustSrcLib from "../../rust-runtime/src-lib.js"
 
 export const VALID_COMBO_NAME_REGEX = /^[a-zA-Z0-9_.\-]+$/;
 export const PRESET_SOURCES = new Set(["cursor", "claude"]);
@@ -23,8 +24,9 @@ const CLAUDE_EXTRA_ALIAS_TARGETS = {
  * @param {string} name
  * @returns {boolean}
  */
+// Rust port: rust/src-lib. The JS body is disabled; Rust errors propagate.
 export function isValidComboPresetName(name) {
-  return typeof name === "string" && name.length > 0 && VALID_COMBO_NAME_REGEX.test(name);
+  return rustSrcLib.isValidComboPresetName(name);
 }
 
 /**

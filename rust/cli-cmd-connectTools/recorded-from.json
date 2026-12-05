@@ -1,27 +1,5 @@
 {
   "unit": "cli/src/cli/commands/connectTools.js",
   "files": 1,
-  "fingerprint": "d5b8f02f52ec4818",
-  "loosened": {
-    "float_tolerance": null,
-    "ignore_key_order": false,
-    "messages": false
-  },
-  "cases": 12,
-  "cases_hash": "999b779954179f5d",
-  "coverage": {
-    "lines": 527,
-    "reached": 161,
-    "files": [
-      {
-        "file": "cli/src/cli/commands/connectTools.js",
-        "lines": 527,
-        "reached": 161,
-        "missed": "21-23, 25-32, 38-40, 43-52, 57-59, 75-87, 89-94, 96-105, 118-122, 124-143, 145-165, 167-179, 191-193, 195-212, 214-222, 224-235, 248-250, 252-272, 274-280, 282-291, 303-305, 307-318, 320-323, 325-332, 345-350, 352-354, 356-363, 377-379, 381-392, 394-404, 406-424, 431-433, 441-444, 446-458, 460-467, 469-476, 486-495, 502-516, 518-524, 526-534, 553-554"
-      }
-    ]
-  },
-  "generated": 12,
-  "dropped": 0,
-  "inapplicable": 0
+  "fingerprint": "97ed1d9e44610816"
 }

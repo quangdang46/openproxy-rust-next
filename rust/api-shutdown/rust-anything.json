@@ -1,0 +1,24 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "src/app/api/shutdown/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "api-shutdown",
+  "exports": [],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "POST",
+      "file": "src/app/api/shutdown/route.js",
+      "line": 4,
+      "params": [],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "Next.js route handler: process.env + next/headers auth + process.exit/setTimeout — IO/env-bound; next/server unresolvable outside Next bundler"
+    }
+  ]
+}

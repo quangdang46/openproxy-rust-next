@@ -1,183 +1,184 @@
-//! JS bindings for `open-sse/handlers/embeddingProviders/`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! Embedding-provider helpers — `bearerAuth` + adapter dispatch.
+//!
+//! Real-Rust port of the pure exports of 9router
+//! `open-sse/handlers/embeddingProviders/`, migrated off the
+//! rust-anything JS-semantics scaffold. Reference behavior:
+//! `js/9router/open-sse/handlers/embeddingProviders/_base.js` and
+//! `index.js` (the JS `getEmbeddingAdapter` wrapper stays — see below).
+//!
+//! - [`bearer_auth`] — `bearerAuth` (`_base.js:2`):
+//!   `{ "Authorization": `Bearer ${creds.apiKey || creds.accessToken}` }`.
+//! - [`get_embedding_adapter`] — the `ADAPTERS[provider]` dispatch of
+//!   `index.js:11-35`, returned as the typed [`EmbeddingAdapter`] enum
+//!   instead of the JS adapter objects (whose `buildUrl`/`buildHeaders`/
+//!   `buildBody`/`normalize` methods depend on other units' module state
+//!   and stay JS — see `rust-anything.json` and the NOTE in `index.js`).
+//!
+//! API boundary: credential fields are `Option<serde_json::Value>`
+//! because JS `apiKey || accessToken` + template `ToString` accept any
+//! JSON value; the provider argument is `&str` (real callers pass
+//! provider ids).
+//!
+//! Recorded-case verification: `tests/recorded.rs` replays the
+//! rust-anything `cases.jsonl` corpus (93 cases) through the typed API.
+//!
+//! Documented divergences (`INTENTIONAL_CHANGE` candidates — see
+//! docs/migration/real-crate-migration.md):
+//! - **`bearer_auth` returns the header *value*.** JS returns
+//!   `{"Authorization": "Bearer …"}`; callers wrap it in the header
+//!   name. `null`/`undefined` creds throw `TypeError` in JS —
+//!   unrepresentable in `&BearerCredentials` (primitive non-object creds
+//!   collapse to both-`None`, which yields the same `"Bearer
+//!   undefined"` as `{}`).
+//! - **`get_embedding_adapter` returns an enum, not callable adapter
+//!   objects.** The JS objects' methods stay JS-side; the enum names
+//!   which adapter the dispatch selects. Keys that hit
+//!   `Object.prototype` members in JS (`"__proto__"` → `Object.prototype`,
+//!   `"constructor"`/`"toString"`/… → `$function` markers) are **not
+//!   adapters** — the typed API returns `None` for them
+//!   (`INTENTIONAL_CHANGE`: unreachable for real provider ids).
+//! - **`provider` must be a string.** Non-string JS inputs can still
+//!   dispatch (e.g. `String` objects, `$utf16` markers) or throw
+//!   (`provider?.startsWith is not a function` for objects with a
+//!   non-callable `startsWith` prop) — unrepresentable in `&str`.
+//! - **Wire markers** (`$utf16`, `$num`, …) are unrepresentable in plain
+//!   `serde_json::Value` fields used by the typed API.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,wire,port}.rs` + `src/napi.rs` are the rust-anything
+//! port-format scaffold, compiled only under the non-default
+//! `napi-compat` feature so `index.cjs` keeps working during the
+//! JS→Rust transition (`bearerAuth` is the only export the JS wrapper
+//! delegates today). Slated for deletion — see `Cargo.toml`.
 
-use napi_derive::napi;
-
-pub mod js;
-pub mod port;
-pub mod wire;
-
-#[allow(unused_imports)]
 use serde_json::Value;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+/// `OPENAI_COMPAT_PROVIDERS` (`index.js:11-19`) — each maps to
+/// `createOpenAIEmbeddingAdapter(id)`.
+const OPENAI_COMPAT_PROVIDERS: &[&str] = &[
+    "openai",
+    "openrouter",
+    "mistral",
+    "voyage-ai",
+    "fireworks",
+    "together",
+    "nebius",
+    "nvidia",
+    "jina-ai",
+    "vercel-ai-gateway",
+];
+
+/// The adapter `getEmbeddingAdapter` selects for a provider id.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum EmbeddingAdapter {
+    /// One of the 10 `OPENAI_COMPAT_PROVIDERS` ids — carries the provider
+    /// id (`createOpenAIEmbeddingAdapter(id)`).
+    OpenAiCompatible(String),
+    /// `"gemini"` or `"google_ai_studio"` → the gemini adapter.
+    Gemini,
+    /// `"github"` → the github adapter.
+    Github,
+    /// `"selfhosted-embedding"` → the selfhosted-embedding adapter.
+    SelfHostedEmbedding,
+    /// `"ollama-local"` → the ollama-local adapter.
+    OllamaLocal,
+    /// `"openai-compatible-*"` or `"custom-embedding-*"` prefix →
+    /// `openaiCompatNode`.
+    OpenAiCompatNode,
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
+/// Credential fields `bearerAuth` reads off the provider credentials
+/// object (`creds.apiKey`, `creds.accessToken`).
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct BearerCredentials {
+    /// `creds.apiKey` — preferred when truthy.
+    pub api_key: Option<Value>,
+    /// `creds.accessToken` — fallback (returned verbatim even when falsy).
+    pub access_token: Option<Value>,
+}
+
+/// JS truthiness for plain `serde_json::Value`.
+fn js_falsy(v: &Value) -> bool {
+    match v {
+        Value::Null => true,
+        Value::Bool(b) => !*b,
+        Value::Number(n) => n.as_f64().is_none_or(|f| f == 0.0 || f.is_nan()),
+        Value::String(s) => s.is_empty(),
+        Value::Array(_) | Value::Object(_) => false,
     }
 }
 
-/// `bearerAuth`.
-#[napi(js_name = "bearerAuth")]
-pub fn bearer_auth(creds: String) -> napi::Result<String> {
-    run(move || {
-        let creds = crate::js::from_json(&creds)?;
-        let out = port::bearer_auth(creds)?;
-        crate::js::to_json(&out)
-    })
-}
-
-/// `getEmbeddingAdapter`.
-#[napi(js_name = "getEmbeddingAdapter")]
-pub fn get_embedding_adapter(provider: String) -> napi::Result<String> {
-    run(move || {
-        let provider = crate::js::from_json(&provider)?;
-        let out = port::get_embedding_adapter(provider)?;
-        crate::js::to_json(&out)
-    })
-}
-
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-}
-
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    mut len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        if let Some((_, _, old)) = w.as_mut() {
-            // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-            let old = unsafe { old.as_mut() };
-            if let Some(owner) = old.get_mut(1) {
-                *owner = 0;
-            }
-        }
-        // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-        if let Some(owner) = unsafe { len.as_mut() }.get_mut(1) {
-            *owner = 1;
-        }
-        *w = Some((input, output, len));
-    });
-}
-
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
-
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
+/// JS `ToString` for the template-literal context on plain JSON:
+/// primitives verbatim, arrays comma-join (nullish → `""`), objects →
+/// `"[object Object]"`.
+fn js_to_string(v: &Value) -> String {
+    match v {
+        Value::Null => "null".to_string(),
+        Value::Bool(b) => b.to_string(),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::String(s) => s.clone(),
+        Value::Array(items) => items
+            .iter()
+            .map(|x| {
+                if x.is_null() {
+                    String::new()
+                } else {
+                    js_to_string(x)
                 }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
-            }
-            Ok(()) => {}
-        }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
-        }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
+            })
+            .collect::<Vec<_>>()
+            .join(","),
+        Value::Object(_) => "[object Object]".to_string(),
+    }
 }
 
-static S_BEARER_AUTH_0: wire::Schema = wire::Schema::Dyn;
-static S_BEARER_AUTH_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `bearerAuth` over the binary wire.
-#[napi(js_name = "bearerAuthWire")]
-pub fn bearer_auth_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let creds: serde_json::Value = wire::read_value(r, &S_BEARER_AUTH_0)?;
-        let out = &port::bearer_auth(creds)?;
-        wire::write_value(w, out, &S_BEARER_AUTH_OUT)?;
-        Ok(())
-    })
+/// Port of `bearerAuth` (`_base.js:2`).
+///
+/// Returns the `Authorization` header **value** — `"Bearer {token}"`.
+/// `api_key` wins when truthy; otherwise `access_token` is used verbatim
+/// (even when falsy, e.g. `null` → `"Bearer null"`). Both absent →
+/// `"Bearer undefined"` (JS `undefined` → `"undefined"`).
+pub fn bearer_auth(creds: &BearerCredentials) -> String {
+    let chosen = match creds.api_key.as_ref() {
+        Some(v) if !js_falsy(v) => Some(v),
+        _ => creds.access_token.as_ref(),
+    };
+    // `undefined` (absent field) ToString's to "undefined".
+    let token = chosen.map(js_to_string).unwrap_or_else(|| "undefined".to_string());
+    format!("Bearer {token}")
 }
 
-static S_GET_EMBEDDING_ADAPTER_0: wire::Schema = wire::Schema::Dyn;
-static S_GET_EMBEDDING_ADAPTER_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `getEmbeddingAdapter` over the binary wire.
-#[napi(js_name = "getEmbeddingAdapterWire")]
-pub fn get_embedding_adapter_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let provider: serde_json::Value = wire::read_value(r, &S_GET_EMBEDDING_ADAPTER_0)?;
-        let out = &port::get_embedding_adapter(provider)?;
-        wire::write_value(w, out, &S_GET_EMBEDDING_ADAPTER_OUT)?;
-        Ok(())
-    })
+/// Port of `getEmbeddingAdapter` (`index.js:29`) — the dispatch, as a
+/// typed enum.
+///
+/// Order: exact `ADAPTERS` own-key match first (case-sensitive), then
+/// the `openai-compatible-`/`custom-embedding-` prefix check →
+/// [`EmbeddingAdapter::OpenAiCompatNode`], else `None`.
+pub fn get_embedding_adapter(provider: &str) -> Option<EmbeddingAdapter> {
+    if OPENAI_COMPAT_PROVIDERS.contains(&provider) {
+        return Some(EmbeddingAdapter::OpenAiCompatible(provider.to_string()));
+    }
+    match provider {
+        "gemini" | "google_ai_studio" => return Some(EmbeddingAdapter::Gemini),
+        "github" => return Some(EmbeddingAdapter::Github),
+        "selfhosted-embedding" => return Some(EmbeddingAdapter::SelfHostedEmbedding),
+        "ollama-local" => return Some(EmbeddingAdapter::OllamaLocal),
+        _ => {}
+    }
+    if provider.starts_with("openai-compatible-") || provider.starts_with("custom-embedding-") {
+        return Some(EmbeddingAdapter::OpenAiCompatNode);
+    }
+    None
 }
+
+// ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
+
+#[cfg(feature = "napi-compat")]
+pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
+#[cfg(feature = "napi-compat")]
+pub mod port;
+#[cfg(feature = "napi-compat")]
+pub(crate) mod wire;

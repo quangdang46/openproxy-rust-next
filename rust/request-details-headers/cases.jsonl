@@ -1,0 +1,33 @@
+{"fn":"sanitizeHeaders","args":[{"Content-Type":"application/json","Authorization":"Bearer sk-secret","X-Api-Key":"key123","Cookie":"session=abc","X-Custom-Token":"tok","Accept":"*/*","x-api-key-extra":"e","APIKEY":"k","apikey2":"k2","monkey":"m","authorization2":"a2"}],"ok":{"Content-Type":"application/json","Accept":"*/*","APIKEY":"k","apikey2":"k2","monkey":"m"}}
+{"fn":"sanitizeHeaders","args":[{}],"ok":{}}
+{"fn":"sanitizeHeaders","args":[null],"ok":{}}
+{"fn":"sanitizeHeaders","args":[[]],"ok":{}}
+{"fn":"sanitizeHeaders","args":[["a","b"]],"ok":{"0":"a","1":"b"}}
+{"fn":"sanitizeHeaders","args":[0],"ok":{}}
+{"fn":"sanitizeHeaders","args":[1],"ok":{}}
+{"fn":"sanitizeHeaders","args":[0],"ok":{}}
+{"fn":"sanitizeHeaders","args":[{"$num":"NaN"}],"ok":{}}
+{"fn":"sanitizeHeaders","args":[{"$num":"Infinity"}],"ok":{}}
+{"fn":"sanitizeHeaders","args":[true],"ok":{}}
+{"fn":"sanitizeHeaders","args":[false],"ok":{}}
+{"fn":"sanitizeHeaders","args":[""],"ok":{}}
+{"fn":"sanitizeHeaders","args":["headers"],"ok":{}}
+{"fn":"sanitizeHeaders","args":[{"$undefined":true}],"ok":{}}
+{"fn":"sanitizeHeaders","args":[{"$bigint":"123"}],"ok":{}}
+{"fn":"sanitizeHeaders","args":[{"$utf16":[104,105]}],"ok":{}}
+{"fn":"sanitizeHeaders","args":[{"$date":"2020-01-01T00:00:00.000Z"}],"ok":{}}
+{"fn":"sanitizeHeaders","args":[{"$map":[["a",1]]}],"ok":{}}
+{"fn":"sanitizeHeaders","args":[{"$set":[1,2]}],"ok":{}}
+{"fn":"sanitizeHeaders","args":[{"$bytes":[65,66,67]}],"ok":{"0":65,"1":66,"2":67}}
+{"fn":"sanitizeHeaders","args":[{"$buffer":[1,2,3]}],"ok":{"0":1,"1":2,"2":3}}
+{"fn":"sanitizeHeaders","args":[{"1":"one","2":"two","10":"ten","4294967294":"max","b":1,"a":3,"01":"zeroone","4294967295":"excluded","-1":"neg","1.5":"frac"," 1":"space"}],"ok":{"1":"one","2":"two","10":"ten","4294967294":"max","b":1,"a":3,"01":"zeroone","4294967295":"excluded","-1":"neg","1.5":"frac"," 1":"space"}}
+{"fn":"sanitizeHeaders","args":[{"AUTHORIZATION":"x","Authorization ":"y","Proxy-Authorization":"z","www-authenticate":"w","X-API-KEY":"k","x-api-key2":"k","TOKENIZE":"t","CsRf-ToKeN":"c","COOKIE2":"c2","api-key-id":"a","Api-Key":"b","kept":"v","nested":{"token":"inner","ok":1}}],"ok":{"www-authenticate":"w","kept":"v","nested":{"token":"inner","ok":1}}}
+{"fn":"sanitizeHeaders","args":[{"a":{"$undefined":true},"b":{"$num":"NaN"},"c":{"$date":"2020-01-01T00:00:00.000Z"},"d":[1,{"$map":[["x",1]]}]}],"ok":{"a":{"$undefined":true},"b":{"$num":"NaN"},"c":{"$date":"2020-01-01T00:00:00.000Z"},"d":[1,{"$map":[["x",1]]}]}}
+{"fn":"sanitizeHeaders","args":[{"__proto__":"p","constructor":"c","hasOwnProperty":"h","toString":"t","valueOf":"v"}],"ok":{"__proto__":"p","constructor":"c","hasOwnProperty":"h","toString":"t","valueOf":"v"}}
+{"fn":"sanitizeHeaders","args":[{"İ":"turkish","TOKEN":"upper","Straße":"ss","ﬀ":"ff"}],"ok":{"İ":"turkish","Straße":"ss","ﬀ":"ff"}}
+{"fn":"sanitizeHeaders","args":[{"a":2}],"ok":{"a":2}}
+{"fn":"sanitizeHeaders","args":[],"ok":{}}
+{"fn":"sanitizeHeaders","args":[{"$function":"f"}],"ok":{"$function":"f"}}
+{"fn":"sanitizeHeaders","args":[{"$date":"x","keep":1}],"ok":{}}
+{"fn":"sanitizeHeaders","args":[{"$num":"NaN","keep":1}],"ok":{}}
+{"fn":"sanitizeHeaders","args":[{"$bytes":[84,79,75,69,78],"keep":1}],"ok":{"0":84,"1":79,"2":75,"3":69,"4":78}}

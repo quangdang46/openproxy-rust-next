@@ -14,7 +14,7 @@
  * mutate `opts.messages`, so the port returns `edits` which are replayed here;
  * Rust errors surface as errors (no JS fallback).
  */
-import deduperRust from "../../../../rust/tool-deduper/index.cjs";
+import deduperRust from "../../rust-runtime/tool-deduper.js";
 
 const { dedupeToolsEdits } = deduperRust;
 

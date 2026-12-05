@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
   "unit": "src/app/api/headroom/stop/",
   "language": "ts",
   "kind": "napi",
@@ -21,5 +21,5 @@
       "reason": "Next.js route handler: stopHeadroomProxy() child_process/fs side effects + NextResponse.json"
     }
   ],
-  "notes": "All exports are IO-bound Next.js route handlers (fs/DB/child_process/network/Response); nothing portable. `rust-anything record` cannot import the module: `next/server` is unresolvable under plain Node (ERR_MODULE_NOT_FOUND), so 0 cases can be recorded and gate cannot pass \u2014 expected. Crate retained as js_only marker; enable must keep JS handlers."
+  "notes": "All exports are IO-bound Next.js route handlers (fs/DB/child_process/network/Response); nothing portable. `rust-anything record` cannot import the module: `next/server` is unresolvable under plain Node (ERR_MODULE_NOT_FOUND), so 0 cases can be recorded and gate cannot pass — expected. Crate retained as js_only marker; enable must keep JS handlers."
 }

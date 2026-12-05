@@ -6,7 +6,7 @@ import { openaiToCommandCodeRequest as origOpenaiToCommandCodeRequest } from "./
 import { revive } from "../../../../../rust/openai-to-commandcode/revive.mjs";
 
 const require = createRequire(import.meta.url);
-const rustCommandCode = require("../../../../../rust/openai-to-commandcode/index.cjs");
+import rustCommandCode from "../../../rust-runtime/openai-to-commandcode.js"
 
 // Mirrors index.cjs's wDyn encoder: returns false for anything the wire
 // cannot represent. `seen` tracks the current recursion path only, so DAG

@@ -20,7 +20,7 @@ import {
 // reorderByCapabilities (needs getCapabilitiesForModel per model), the
 // rotation-state fns, and the chat/fusion orchestrators stay JS-side.
 const require = createRequire(import.meta.url);
-const rustCU = require("../../../../rust/combo-utils/index.cjs");
+import rustCU from "../../rust-runtime/combo-utils.js"
 
 // The port reports V8-style "TypeError: …" reasons; restore the class.
 function callRust(fn, ...args) {

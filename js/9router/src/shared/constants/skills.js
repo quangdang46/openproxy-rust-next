@@ -1,6 +1,8 @@
 // Agent Skills metadata — single source of truth for /dashboard/skills page.
 // Each skill = 1 raw GitHub URL the user copies and pastes to any AI agent.
 
+import rustSharedConstants from "../../../rust-runtime/shared-constants.js"
+
 const REPO = "decolua/9router";
 const BRANCH = "master";
 const SKILL_PATH = "skills";
@@ -69,10 +71,11 @@ export const SKILLS = [
   },
 ];
 
+// Rust port: rust/shared-constants. The JS bodies are disabled; Rust errors propagate.
 export function getSkillRawUrl(id) {
-  return `${SKILLS_RAW_BASE}/${id}/SKILL.md`;
+  return rustSharedConstants.getSkillRawUrl(id);
 }
 
 export function getSkillBlobUrl(id) {
-  return `${SKILLS_BLOB_BASE}/${id}/SKILL.md`;
+  return rustSharedConstants.getSkillBlobUrl(id);
 }

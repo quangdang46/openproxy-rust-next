@@ -1,22 +1,19 @@
 import { SAML } from "@node-saml/node-saml";
 import { getSettings } from "../db/repos/settingsRepo.js";
 
+import rustLibAuth from "../../../rust-runtime/lib-auth.js"
+
 /**
  * Formats a raw Base64 string or unformatted X.509 certificate into standard PEM format.
  * @param {string} certStr
  * @returns {string}
  */
+// Rust port: rust/lib-auth. The JS body is disabled; Rust errors propagate.
+// The `!certStr || typeof !== "string"` guard is the original's own input
+// contract (recorded domain is strings); the formatting logic is all Rust.
 export function formatX509Certificate(certStr) {
   if (!certStr || typeof certStr !== "string") return "";
-  const clean = certStr
-    .replace(/-----BEGIN CERTIFICATE-----/gi, "")
-    .replace(/-----END CERTIFICATE-----/gi, "")
-    .replace(/[^A-Za-z0-9+/=]/g, "");
-
-  if (!clean) return "";
-
-  const lines = clean.match(/.{1,64}/g) || [];
-  return `-----BEGIN CERTIFICATE-----\n${lines.join("\n")}\n-----END CERTIFICATE-----`;
+  return rustLibAuth.formatX509Certificate(certStr);
 }
 
 /**
@@ -24,8 +21,9 @@ export function formatX509Certificate(certStr) {
  * @param {object} settings
  * @returns {boolean}
  */
+// Rust port: rust/lib-auth. The JS body is disabled; Rust errors propagate.
 export function isSamlConfigured(settings) {
-  return Boolean(settings?.samlEntryPoint && settings?.samlCert);
+  return rustLibAuth.isSamlConfigured(settings);
 }
 
 /**
@@ -179,47 +177,9 @@ export function generateSamlMetadata(origin, settings) {
  * @param {object} settings
  * @returns {string}
  */
+// Rust port: rust/lib-auth. The JS body is disabled; Rust errors propagate.
 export function pickSamlEmail(profile = {}, settings = {}) {
-  if (!profile) return "";
-
-  // 1. Configured custom attribute
-  const customAttr = settings.samlAttributeEmail;
-  if (customAttr && profile[customAttr]) {
-    const val = profile[customAttr];
-    return Array.isArray(val) ? val[0] : String(val);
-  }
-
-  // 2. Common email claims
-  const emailKeys = [
-    "email",
-    "emailAddress",
-    "mail",
-    "nameID",
-    "nameId",
-    "upn",
-    "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
-    "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
-    "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn",
-  ];
-
-  for (const key of emailKeys) {
-    if (profile[key]) {
-      const val = profile[key];
-      return Array.isArray(val) ? val[0] : String(val);
-    }
-  }
-
-  // 3. Fallback: check attributes object if present
-  if (profile.attributes) {
-    for (const key of emailKeys) {
-      if (profile.attributes[key]) {
-        const val = profile.attributes[key];
-        return Array.isArray(val) ? val[0] : String(val);
-      }
-    }
-  }
-
-  return "";
+  return rustLibAuth.pickSamlEmail(profile, settings);
 }
 
 /**
@@ -228,41 +188,7 @@ export function pickSamlEmail(profile = {}, settings = {}) {
  * @param {object} settings
  * @returns {string}
  */
+// Rust port: rust/lib-auth. The JS body is disabled; Rust errors propagate.
 export function pickSamlDisplayName(profile = {}, settings = {}) {
-  if (!profile) return "";
-
-  // 1. Configured custom attribute
-  const customAttr = settings.samlAttributeName;
-  if (customAttr && profile[customAttr]) {
-    const val = profile[customAttr];
-    return Array.isArray(val) ? val[0] : String(val);
-  }
-
-  // 2. Common name claims
-  const nameKeys = [
-    "displayName",
-    "name",
-    "cn",
-    "commonName",
-    "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
-    "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/givenname",
-  ];
-
-  for (const key of nameKeys) {
-    if (profile[key]) {
-      const val = profile[key];
-      return Array.isArray(val) ? val[0] : String(val);
-    }
-  }
-
-  // 3. Combined givenName + surname
-  if (profile.givenName || profile.sn || profile.surname) {
-    const given = profile.givenName || "";
-    const surname = profile.sn || profile.surname || "";
-    const combined = `${given} ${surname}`.trim();
-    if (combined) return combined;
-  }
-
-  // 4. Fallback to email
-  return pickSamlEmail(profile, settings);
+  return rustLibAuth.pickSamlDisplayName(profile, settings);
 }

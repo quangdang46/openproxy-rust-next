@@ -22,7 +22,7 @@ import { readNumbered } from "./filters/readNumbered.js";
 import { searchList } from "./filters/searchList.js";
 
 const require = createRequire(import.meta.url);
-const rustAuto = require("../../../../rust/rtk-autodetect/index.cjs");
+import rustAuto from "../../rust-runtime/rtk-autodetect.js"
 
 const BY_NAME = {
   [FILTERS.GIT_LOG]: gitLog,

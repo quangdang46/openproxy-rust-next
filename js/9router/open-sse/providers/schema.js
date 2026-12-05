@@ -1,5 +1,6 @@
 // Provider transport schema: shared defaults + endpoint defaults + resolver (skeleton, not wired)
 import { DEFAULT_RETRY_CONFIG, FETCH_CONNECT_TIMEOUT_MS } from "../config/runtimeConfig.js";
+import rustProviderRegistry from "../../rust-runtime/provider-registry.js"
 
 /**
  * RegistryEntry shape — full contract for registry/{id}.js. See REGISTRY_TEMPLATE.js for a worked example.
@@ -70,14 +71,7 @@ export const ENDPOINT_DEFAULTS = {
 };
 
 // Deep-merge a provider entry over PROVIDER_DEFAULTS (defensive for missing transport)
+// Rust port: rust/provider-registry. The JS body is disabled; Rust errors propagate.
 export function resolveProvider(entry) {
-  const transport = (entry && entry.transport) || {};
-  return {
-    ...PROVIDER_DEFAULTS,
-    ...transport,
-    headers: { ...PROVIDER_DEFAULTS.headers, ...transport.headers },
-    auth: { ...PROVIDER_DEFAULTS.auth, ...transport.auth },
-    quirks: { ...PROVIDER_DEFAULTS.quirks, ...transport.quirks },
-    retry: { ...PROVIDER_DEFAULTS.retry, ...transport.retry }
-  };
+  return rustProviderRegistry.resolveProvider(entry);
 }

@@ -4,10 +4,7 @@
 // parity checks (turn merging, tool pairing, id repair, schema normalization,
 // validation error codes).
 
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustConcerns = require("../../../../../rust/translator-concerns/index.cjs");
+import rustConcerns from "../../../rust-runtime/translator-concerns.js"
 
 /**
  * Kiro rejects user turns with empty `content`, so a turn that only carries

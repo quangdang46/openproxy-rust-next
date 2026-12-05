@@ -1,15 +1,14 @@
-//! NAPI bindings for `open-sse/shared/qoder/constants.js`, preserved from
-//! the rust-anything scaffold for the `napi-compat` transition feature.
-//! Regenerate-era code — do not extend; scheduled for deletion with the
-//! feature (see `Cargo.toml`).
-//!
-//! NAPI macro-expanded exports are invisible to clippy, so the generated
-//! functions look dead under `-D warnings`; allow it in this scaffold only.
-#![allow(dead_code)]
+//! NAPI bindings for `open-sse/shared/qoder/constants.js`, preserved verbatim
+//! from the rust-anything scaffold for the `napi-compat` transition
+//! feature. Regenerate-era code — do not extend; scheduled for deletion
+//! with the feature (see `Cargo.toml`).
 
 use napi_derive::napi;
 
 use crate::{port, wire};
+
+#[allow(unused_imports)]
+use serde_json::Value;
 
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
     payload

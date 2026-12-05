@@ -1,100 +1,100 @@
 {
- "schema": "rust-anything/bridge@1",
- "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
- "unit": "open-sse/executors/opencode.js",
- "language": "ts",
- "kind": "napi",
- "crate_name": "executors-opencode",
- "exports": [],
- "classes": [],
- "js_only": [
-  {
-   "name": "OpenCodeExecutor",
-   "file": "open-sse/executors/opencode.js",
-   "line": 406,
-   "reason": "class: extends another class, async or generator method `execute`"
-  },
-  {
-   "name": "generateSessionId",
-   "file": "open-sse/executors/opencode.js",
-   "line": 101,
-   "params": [
+  "schema": "rust-anything/bridge@1",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
+  "unit": "open-sse/executors/opencode.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "executors-opencode",
+  "exports": [],
+  "classes": [],
+  "js_only": [
     {
-     "name": "timestamp",
-     "ts_type": "unknown",
-     "optional": true,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "module counter + unstableRandom (crypto.randomBytes) + Date.now \u2014 nondeterministic/stateful"
-  },
-  {
-   "name": "translateSessionId",
-   "file": "open-sse/executors/opencode.js",
-   "line": 128,
-   "params": [
-    {
-     "name": "sessionId",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "OpenCodeExecutor",
+      "file": "open-sse/executors/opencode.js",
+      "line": 406,
+      "reason": "class: extends another class, async or generator method `execute`"
     },
     {
-     "name": "clientTool",
-     "ts_type": "string",
-     "optional": true,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "module translatedOpencodeSessions Map + Date.now + unstableRandom + setInterval \u2014 mutable module state"
-  },
-  {
-   "name": "stableSessionId",
-   "file": "open-sse/executors/opencode.js",
-   "line": 194,
-   "params": [
+      "name": "generateSessionId",
+      "file": "open-sse/executors/opencode.js",
+      "line": 101,
+      "params": [
+        {
+          "name": "timestamp",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "module counter + unstableRandom (crypto.randomBytes) + Date.now — nondeterministic/stateful"
+    },
     {
-     "name": "credentials",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "module stableOpencodeSessions Map + Date.now + unstableRandom \u2014 mutable module state"
-  },
-  {
-   "name": "forgetOpencodeSession",
-   "file": "open-sse/executors/opencode.js",
-   "line": 216,
-   "params": [
+      "name": "translateSessionId",
+      "file": "open-sse/executors/opencode.js",
+      "line": 128,
+      "params": [
+        {
+          "name": "sessionId",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "clientTool",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "module translatedOpencodeSessions Map + Date.now + unstableRandom + setInterval — mutable module state"
+    },
     {
-     "name": "sessionId",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "stableSessionId",
+      "file": "open-sse/executors/opencode.js",
+      "line": 194,
+      "params": [
+        {
+          "name": "credentials",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "module stableOpencodeSessions Map + Date.now + unstableRandom — mutable module state"
+    },
+    {
+      "name": "forgetOpencodeSession",
+      "file": "open-sse/executors/opencode.js",
+      "line": 216,
+      "params": [
+        {
+          "name": "sessionId",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "mutates module session Maps — returns bool only observable via later calls; state cannot cross bridge"
     }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "mutates module session Maps \u2014 returns bool only observable via later calls; state cannot cross bridge"
-  }
- ]
+  ]
 }

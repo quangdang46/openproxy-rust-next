@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
   "unit": "open-sse/executors/gemini-web/modeSelection.js",
   "language": "ts",
   "kind": "napi",
@@ -139,7 +139,7 @@
       "name": "selectGeminiUiMode",
       "file": "open-sse/executors/gemini-web/modeSelection.js",
       "line": 78,
-      "reason": "page.waitForSelector/click + readIndicatorText \u2014 Playwright page-bound"
+      "reason": "page.waitForSelector/click + readIndicatorText — Playwright page-bound"
     },
     {
       "name": "selectGeminiModel",

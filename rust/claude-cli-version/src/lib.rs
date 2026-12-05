@@ -1,157 +1,116 @@
-//! JS bindings for `open-sse/utils/claudeCliVersion.js`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
-
-use napi_derive::napi;
+//! Typed API for `open-sse/utils/claudeCliVersion.js` — the pinned/latest
+//! Claude CLI version resolver.
+//!
+//! # Crate layout
+//!
+//! - The functions below are the supported, typed Rust API (default
+//!   build). `port` stays compiled unconditionally: it is the verified
+//!   pure-Rust engine (no napi dependencies) and owns the module state
+//!   `get_claude_cli_version` reads — see
+//!   `docs/migration/real-crate-migration.md` §6a / the `web-tools`
+//!   precedent.
+//! - `js`/`utf16` are the wire-marker/UTF-16 helpers `port` needs.
+//! - `wire` + `napi` exist only under the non-default `napi-compat`
+//!   feature — the transition bridge for `index.cjs` (GOAL.md directive 4).
+//!
+//! # Domain notes / module-state ownership
+//!
+//! The JS module keeps `fallback`, `current`, `nextCheckAt` and `inflight`
+//! as module state. `fallback` and `current` are owned by [`port`]'s
+//! `Mutex` — written by [`set_claude_cli_fallback`] and
+//! [`set_claude_cli_current`] (the JS `lookup` fetch path calls the latter
+//! on success; `ensureClaudeCliVersion`/`applyClaudeCliVersion` stay JS-side
+//! adapter code). `nextCheckAt`/`inflight` are pure fetch scheduling and
+//! remain JS-side; nothing but `ensureClaudeCliVersion` reads them.
+//! [`get_claude_cli_version`] is therefore the single source of truth for
+//! the effective version — no state split.
+//!
+//! `pinned` is computed once at module load in the original from
+//! `process.env.CLAUDE_CLI_VERSION`; the port reads it lazily on first
+//! call — the only divergence is an env change between module load and
+//! first call.
 
 pub mod js;
 pub mod port;
-pub mod wire;
-
-#[allow(unused_imports)]
-use serde_json::Value;
 pub mod utf16;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
-}
+#[cfg(feature = "napi-compat")]
+pub mod wire;
+#[cfg(feature = "napi-compat")]
+mod napi;
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
+/// JS default for the mutable `fallback` (`"2.1.322"` in the original —
+/// raised by `setClaudeCliFallback`, which stays JS-side).
+pub const DEFAULT_CLAUDE_CLI_FALLBACK: &str = "2.1.322";
+
+/// `VERSION_RE = /^\d+\.\d+\.\d+$/` — exactly three dot-separated
+/// non-empty all-digit parts.
+pub fn is_claude_cli_version(value: &str) -> bool {
+    let mut parts = value.split('.');
+    let mut count = 0;
+    for part in parts.by_ref() {
+        count += 1;
+        if part.is_empty() || !part.bytes().all(|b| b.is_ascii_digit()) {
+            return false;
+        }
     }
+    count == 3
 }
 
-/// `getClaudeCliVersion`.
-#[napi(js_name = "getClaudeCliVersion")]
-pub fn get_claude_cli_version() -> napi::Result<String> {
-    run(move || {
-        let out = port::get_claude_cli_version()?;
-        crate::js::to_json(&out)
-    })
-}
-
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-}
-
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    mut len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        if let Some((_, _, old)) = w.as_mut() {
-            // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-            let old = unsafe { old.as_mut() };
-            if let Some(owner) = old.get_mut(1) {
-                *owner = 0;
-            }
+/// `cmp(a, b)` — numeric compare of the three dot-separated version
+/// parts. Returns `-1`, `0` or `1`. Non-`x.y.z` inputs compare part-wise
+/// with missing/non-numeric parts as `NaN` (which never equals, so the
+/// first differing position decides) — matching the original, which only
+/// calls this on `is_version`-validated strings.
+pub fn compare_claude_cli_versions(a: &str, b: &str) -> i8 {
+    let pa: Vec<f64> = a.split('.').map(|p| p.parse().unwrap_or(f64::NAN)).collect();
+    let pb: Vec<f64> = b.split('.').map(|p| p.parse().unwrap_or(f64::NAN)).collect();
+    for i in 0..3 {
+        let (x, y) = (
+            pa.get(i).copied().unwrap_or(f64::NAN),
+            pb.get(i).copied().unwrap_or(f64::NAN),
+        );
+        if x != y {
+            return if x < y { -1 } else { 1 };
         }
-        // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-        if let Some(owner) = unsafe { len.as_mut() }.get_mut(1) {
-            *owner = 1;
-        }
-        *w = Some((input, output, len));
-    });
+    }
+    0
 }
 
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
+/// The `CLAUDE_CLI_VERSION` env pin, when set to a valid `x.y.z` version.
+/// Read lazily once (the original computes `pinned` at module load).
+pub fn pinned_claude_cli_version() -> Option<String> {
+    port::PINNED.clone()
 }
 
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
-                }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
-            }
-            Ok(()) => {}
-        }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
-        }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
+/// `getClaudeCliVersion()` — the effective Claude CLI version string:
+/// the env pin when set, else `max(current, fallback)` where `current`
+/// is the last lookup result recorded via [`set_claude_cli_current`]
+/// (`None` before the first successful fetch) and `fallback` defaults to
+/// [`DEFAULT_CLAUDE_CLI_FALLBACK`].
+pub fn get_claude_cli_version() -> String {
+    port::get_claude_cli_version()
+        .ok()
+        .map(|v| {
+            crate::js::string_units(&v)
+                .map(|u| String::from_utf16_lossy(&u))
+                .unwrap_or_default()
+        })
+        .filter(|s| !s.is_empty())
+        .unwrap_or_else(|| DEFAULT_CLAUDE_CLI_FALLBACK.to_string())
 }
 
-static S_GET_CLAUDE_CLI_VERSION_OUT: wire::Schema = wire::Schema::Dyn;
+/// `setClaudeCliFallback(version)` — raises the fallback floor when
+/// `version` is a valid `x.y.z` greater than the current fallback
+/// (`claudeCliVersion.js:33`). No-op otherwise, like the original.
+pub fn set_claude_cli_fallback(version: &str) {
+    let _ = port::set_claude_cli_fallback(version);
+}
 
-/// `getClaudeCliVersion` over the binary wire.
-#[napi(js_name = "getClaudeCliVersionWire")]
-pub fn get_claude_cli_version_wire() -> napi::Result<f64> {
-    wire_io(|_r, w| {
-        let out = &port::get_claude_cli_version()?;
-        wire::write_value(w, out, &S_GET_CLAUDE_CLI_VERSION_OUT)?;
-        Ok(())
-    })
+/// `setClaudeCliCurrent(version)` — records the last successful npm
+/// lookup result (`current = version` inside `lookup`,
+/// `claudeCliVersion.js:50`). Unconditional; the JS fetch path validates
+/// `VERSION_RE` before calling.
+pub fn set_claude_cli_current(version: &str) {
+    let _ = port::set_claude_cli_current(version);
 }

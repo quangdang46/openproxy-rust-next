@@ -1,126 +1,126 @@
 {
- "schema": "rust-anything/bridge@1",
- "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
- "unit": "src/lib/tunnel/cloudflare/",
- "language": "ts",
- "kind": "napi",
- "crate_name": "tunnel-cloudflare",
- "exports": [],
- "classes": [],
- "js_only": [
-  {
-   "name": "setUnexpectedExitHandler",
-   "file": "src/lib/tunnel/cloudflare/cloudflared.js",
-   "line": 191,
-   "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
-  },
-  {
-   "name": "spawnQuickTunnel",
-   "file": "src/lib/tunnel/cloudflare/cloudflared.js",
-   "line": 275,
-   "reason": "calls its parameter `onUrlUpdate`: a function value cannot cross the bridge"
-  },
-  {
-   "name": "killCloudflared",
-   "file": "src/lib/tunnel/cloudflare/cloudflared.js",
-   "line": 420,
-   "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
-  },
-  {
-   "name": "setTunnelUnexpectedExitCallback",
-   "file": "src/lib/tunnel/cloudflare/manager.js",
-   "line": 20,
-   "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
-  },
-  {
-   "name": "enableTunnel",
-   "file": "src/lib/tunnel/cloudflare/manager.js",
-   "line": 34,
-   "reason": "prints (`console.error`): the recording only compares return values, not output"
-  },
-  {
-   "name": "disableTunnel",
-   "file": "src/lib/tunnel/cloudflare/manager.js",
-   "line": 113,
-   "reason": "prints (`console.warn`): the recording only compares return values, not output"
-  },
-  {
-   "name": "savePid",
-   "file": "src/lib/tunnel/cloudflare/pid.js",
-   "line": 7,
-   "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
-  },
-  {
-   "name": "getDownloadStatus",
-   "file": "src/lib/tunnel/cloudflare/cloudflared.js",
-   "line": 59,
-   "reason": "reads module-level dlState written by the JS downloadFile \u2014 module state stays in JS"
-  },
-  {
-   "name": "ensureCloudflared",
-   "file": "src/lib/tunnel/cloudflare/cloudflared.js",
-   "line": 139,
-   "reason": "fs mkdir/unlink, https download, execSync tar, chmod \u2014 process/fs/network IO"
-  },
-  {
-   "name": "spawnCloudflared",
-   "file": "src/lib/tunnel/cloudflare/cloudflared.js",
-   "line": 195,
-   "reason": "child_process.spawn of the cloudflared binary + stdout/stderr/exit event handling"
-  },
-  {
-   "name": "isCloudflaredRunning",
-   "file": "src/lib/tunnel/cloudflare/cloudflared.js",
-   "line": 440,
-   "reason": "reads pid file + process.kill(pid,0) probe"
-  },
-  {
-   "name": "probeUrlAlive",
-   "file": "src/lib/tunnel/cloudflare/healthCheck.js",
-   "line": 4,
-   "reason": "dns.resolve4 + fetch health probe with AbortSignal timeout"
-  },
-  {
-   "name": "waitForHealth",
-   "file": "src/lib/tunnel/cloudflare/healthCheck.js",
-   "line": 21,
-   "reason": "setTimeout polling loop over probeUrlAlive until deadline"
-  },
-  {
-   "name": "getTunnelService",
-   "file": "src/lib/tunnel/cloudflare/manager.js",
-   "line": 15,
-   "reason": "returns the JS module-level svc state object"
-  },
-  {
-   "name": "isTunnelManuallyDisabled",
-   "file": "src/lib/tunnel/cloudflare/manager.js",
-   "line": 16,
-   "reason": "reads JS module-level svc.cancelToken"
-  },
-  {
-   "name": "isTunnelReconnecting",
-   "file": "src/lib/tunnel/cloudflare/manager.js",
-   "line": 17,
-   "reason": "reads JS module-level svc.spawnInProgress"
-  },
-  {
-   "name": "getTunnelStatus",
-   "file": "src/lib/tunnel/cloudflare/manager.js",
-   "line": 132,
-   "reason": "getSettings DB read + loadState file + isCloudflaredRunning pid probe"
-  },
-  {
-   "name": "loadPid",
-   "file": "src/lib/tunnel/cloudflare/pid.js",
-   "line": 12,
-   "reason": "fs.existsSync/readFileSync of cloudflared.pid"
-  },
-  {
-   "name": "clearPid",
-   "file": "src/lib/tunnel/cloudflare/pid.js",
-   "line": 19,
-   "reason": "fs.existsSync/unlinkSync of cloudflared.pid"
-  }
- ]
+  "schema": "rust-anything/bridge@1",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
+  "unit": "src/lib/tunnel/cloudflare/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "tunnel-cloudflare",
+  "exports": [],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "setUnexpectedExitHandler",
+      "file": "src/lib/tunnel/cloudflare/cloudflared.js",
+      "line": 191,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "spawnQuickTunnel",
+      "file": "src/lib/tunnel/cloudflare/cloudflared.js",
+      "line": 275,
+      "reason": "calls its parameter `onUrlUpdate`: a function value cannot cross the bridge"
+    },
+    {
+      "name": "killCloudflared",
+      "file": "src/lib/tunnel/cloudflare/cloudflared.js",
+      "line": 420,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "setTunnelUnexpectedExitCallback",
+      "file": "src/lib/tunnel/cloudflare/manager.js",
+      "line": 20,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "enableTunnel",
+      "file": "src/lib/tunnel/cloudflare/manager.js",
+      "line": 34,
+      "reason": "prints (`console.error`): the recording only compares return values, not output"
+    },
+    {
+      "name": "disableTunnel",
+      "file": "src/lib/tunnel/cloudflare/manager.js",
+      "line": 113,
+      "reason": "prints (`console.warn`): the recording only compares return values, not output"
+    },
+    {
+      "name": "savePid",
+      "file": "src/lib/tunnel/cloudflare/pid.js",
+      "line": 7,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "getDownloadStatus",
+      "file": "src/lib/tunnel/cloudflare/cloudflared.js",
+      "line": 59,
+      "reason": "reads module-level dlState written by the JS downloadFile — module state stays in JS"
+    },
+    {
+      "name": "ensureCloudflared",
+      "file": "src/lib/tunnel/cloudflare/cloudflared.js",
+      "line": 139,
+      "reason": "fs mkdir/unlink, https download, execSync tar, chmod — process/fs/network IO"
+    },
+    {
+      "name": "spawnCloudflared",
+      "file": "src/lib/tunnel/cloudflare/cloudflared.js",
+      "line": 195,
+      "reason": "child_process.spawn of the cloudflared binary + stdout/stderr/exit event handling"
+    },
+    {
+      "name": "isCloudflaredRunning",
+      "file": "src/lib/tunnel/cloudflare/cloudflared.js",
+      "line": 440,
+      "reason": "reads pid file + process.kill(pid,0) probe"
+    },
+    {
+      "name": "probeUrlAlive",
+      "file": "src/lib/tunnel/cloudflare/healthCheck.js",
+      "line": 4,
+      "reason": "dns.resolve4 + fetch health probe with AbortSignal timeout"
+    },
+    {
+      "name": "waitForHealth",
+      "file": "src/lib/tunnel/cloudflare/healthCheck.js",
+      "line": 21,
+      "reason": "setTimeout polling loop over probeUrlAlive until deadline"
+    },
+    {
+      "name": "getTunnelService",
+      "file": "src/lib/tunnel/cloudflare/manager.js",
+      "line": 15,
+      "reason": "returns the JS module-level svc state object"
+    },
+    {
+      "name": "isTunnelManuallyDisabled",
+      "file": "src/lib/tunnel/cloudflare/manager.js",
+      "line": 16,
+      "reason": "reads JS module-level svc.cancelToken"
+    },
+    {
+      "name": "isTunnelReconnecting",
+      "file": "src/lib/tunnel/cloudflare/manager.js",
+      "line": 17,
+      "reason": "reads JS module-level svc.spawnInProgress"
+    },
+    {
+      "name": "getTunnelStatus",
+      "file": "src/lib/tunnel/cloudflare/manager.js",
+      "line": 132,
+      "reason": "getSettings DB read + loadState file + isCloudflaredRunning pid probe"
+    },
+    {
+      "name": "loadPid",
+      "file": "src/lib/tunnel/cloudflare/pid.js",
+      "line": 12,
+      "reason": "fs.existsSync/readFileSync of cloudflared.pid"
+    },
+    {
+      "name": "clearPid",
+      "file": "src/lib/tunnel/cloudflare/pid.js",
+      "line": 19,
+      "reason": "fs.existsSync/unlinkSync of cloudflared.pid"
+    }
+  ]
 }

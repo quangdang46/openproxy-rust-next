@@ -1,3 +1,5 @@
+import rustGeminiWeb from "../../../rust-runtime/gemini-web.js"
+
 // Gemini Web image generation (DOM capture).
 //
 // Ask the web UI to generate an image, wait for the generated <img> to land in
@@ -84,9 +86,9 @@ async function fetchImageAsBase64(page, src) {
   return { b64: result.b64, mime: result.mime };
 }
 
+// Rust port: rust/gemini-web. The JS body is disabled; Rust errors propagate.
 export function buildImagePrompt(prompt, size) {
-  const hints = size ? ` (aspect ratio ${size})` : "";
-  return `Generate an image${hints}: ${prompt}`;
+  return rustGeminiWeb.buildImagePrompt(prompt, size);
 }
 
 /**

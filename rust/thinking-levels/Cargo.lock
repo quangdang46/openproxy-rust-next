@@ -279,6 +279,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "provider-capabilities-rs"
+version = "0.1.0"
+dependencies = [
+ "js-bridge",
+ "napi",
+ "napi-build",
+ "napi-derive",
+ "regex",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "quote"
 version = "1.0.47"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -391,14 +404,14 @@ dependencies = [
 
 [[package]]
 name = "thinking-levels-rs"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "js-bridge",
  "napi",
  "napi-build",
  "napi-derive",
+ "provider-capabilities-rs",
  "regex",
- "serde",
  "serde_json",
 ]
 

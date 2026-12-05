@@ -111,14 +111,11 @@ fn imul(a: u32, b: u32) -> u32 {
 pub fn sentinel_hash(input: serde_json::Value) -> Result<serde_json::Value, String> {
     // `input.length` — property read. null/undefined throw before the loop.
     if input.is_null() {
-        return Err(
-            "TypeError: Cannot read properties of null (reading 'length')".to_string()
-        );
+        return Err("TypeError: Cannot read properties of null (reading 'length')".to_string());
     }
     if crate::js::is_undefined(&input) {
         return Err(
-            "TypeError: Cannot read properties of undefined (reading 'length')"
-                .to_string(),
+            "TypeError: Cannot read properties of undefined (reading 'length')".to_string(),
         );
     }
 
@@ -153,11 +150,7 @@ pub fn sentinel_hash(input: serde_json::Value) -> Result<serde_json::Value, Stri
                     // for strings. Guard anyway for exotic length coercions.
                     u.get(i as usize).copied().unwrap_or(u16::MAX)
                 }
-                None => {
-                    return Err(
-                        "TypeError: input.charCodeAt is not a function".to_string()
-                    )
-                }
+                None => return Err("TypeError: input.charCodeAt is not a function".to_string()),
             };
             h ^= code as u32;
             h = imul(h, 0x1000193);

@@ -11,7 +11,32 @@ mod pinned;
 
 use regex::Regex;
 use serde_json::{Map, Value, json};
+use std::cell::Cell;
 use std::sync::LazyLock;
+
+thread_local! {
+    /// Typed-API entropy channel: when set, `now_millis()` reads this epoch-ms
+    /// value instead of the clock (`pinned::now_ms()` / `Date.now()`). Used by
+    /// `api` for the `msg_`/`toolu_`/`call_…_<ts>` id fallbacks so callers can
+    /// supply deterministic timestamps. Scoped and thread-local — nested
+    /// calls restore the previous value.
+    static NOW_MS_OVERRIDE: Cell<Option<f64>> = const { Cell::new(None) };
+}
+
+/// Run `f` with `now_millis()` reading `now_ms` (epoch milliseconds) when
+/// `Some`, `pinned::now_ms()` when `None`. Any previous override is restored
+/// when `f` returns, so nested calls compose.
+pub(crate) fn with_now_ms<T>(now_ms: Option<f64>, f: impl FnOnce() -> T) -> T {
+    struct Guard(Option<f64>);
+    impl Drop for Guard {
+        fn drop(&mut self) {
+            NOW_MS_OVERRIDE.with(|c| c.set(self.0));
+        }
+    }
+    let prev = NOW_MS_OVERRIDE.with(|c| c.replace(now_ms));
+    let _guard = Guard(prev);
+    f()
+}
 
 static RE_DATA_URI: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?s)^data:([^;]+);base64,(.+)$").unwrap());
@@ -2812,8 +2837,11 @@ fn validate_kiro_conversation_inner(
 // ---------------------------------------------------------------------------
 
 fn now_millis() -> u64 {
-    // `Date.now()` — pinned while `record`/`diff`/`gate` run (pinned.json).
-    pinned::now_ms() as u64
+    // `Date.now()` — the typed API's `Entropy::now_ms` override wins, then the
+    // pinned record clock, then the real clock.
+    NOW_MS_OVERRIDE
+        .with(|c| c.get())
+        .map_or_else(|| pinned::now_ms() as u64, |n| n as u64)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -2847,8 +2875,15 @@ fn parse_tool_arguments(value: &Value) -> Value {
     if !js_truthy(value) {
         return json!({});
     }
+    // `$utf16`/`$num` markers are JS strings/numbers, not objects — they take
+    // the JSON.parse path like their JS counterparts.
+    let is_object = match value {
+        Value::Array(_) => true,
+        Value::Object(_) => js_str(value).is_none() && crate::js::as_number(value).is_none(),
+        _ => false,
+    };
     // `typeof value === "object"` → returned as-is (arrays, Map, Uint8Array…)
-    if matches!(value, Value::Object(_) | Value::Array(_)) {
+    if is_object {
         return value.clone();
     }
     // JSON.parse coerces its argument with ToString first.

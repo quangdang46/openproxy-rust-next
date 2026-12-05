@@ -15,6 +15,8 @@
 
 #![forbid(unsafe_code)]
 
+use std::collections::HashMap;
+
 use serde_json::{Map, Value, json};
 
 use crate::js;
@@ -146,10 +148,11 @@ fn strict_eq(a: &Value, b: &Value) -> bool {
                 // JS `===` on numbers: NaN !== NaN, -0 === +0.
                 return x == y;
             }
-            if let (Some(x), Some(y)) = (units_of(a), units_of(b)) {
-                if js_typeof(a) == "string" && js_typeof(b) == "string" {
-                    return x == y;
-                }
+            if let (Some(x), Some(y)) = (units_of(a), units_of(b))
+                && js_typeof(a) == "string"
+                && js_typeof(b) == "string"
+            {
+                return x == y;
             }
             if let (Value::String(x), Value::String(y)) = (a, b) {
                 return x == y;
@@ -192,7 +195,7 @@ fn array_index(key: &str) -> Option<usize> {
     Some(n as usize)
 }
 
-fn prop<'a>(v: &'a Value, key: &str) -> Value {
+fn prop(v: &Value, key: &str) -> Value {
     get_prop(v, key)
 }
 
@@ -207,11 +210,7 @@ fn opt_prop(v: &Value, key: &str) -> Value {
 
 /// First truthy (`||`) value, else `fallback`.
 fn or_else<'a>(primary: &'a Value, fallback: &'a Value) -> &'a Value {
-    if truthy(primary) {
-        primary
-    } else {
-        fallback
-    }
+    if truthy(primary) { primary } else { fallback }
 }
 
 // ————————————————————————————————————————————————————————————————————
@@ -248,7 +247,10 @@ fn js_lower_units(units: &[u16]) -> Vec<u16> {
         let u = units[i];
         if (0xD800..0xDC00).contains(&u) && i + 1 < units.len() && (0xDC00..0xE000).contains(&u) {
             // Valid surrogate pair → scalar char.
-            if let Some(c) = char::decode_utf16([u, units[i + 1]]).next().and_then(Result::ok) {
+            if let Some(c) = char::decode_utf16([u, units[i + 1]])
+                .next()
+                .and_then(Result::ok)
+            {
                 for lc in c.to_lowercase() {
                     let mut buf = [0u16; 2];
                     out.extend(lc.encode_utf16(&mut buf).iter().copied());
@@ -290,7 +292,10 @@ fn contains_ci(haystack: &[u16], needle: &[u16]) -> bool {
 
 /// `/^\d+$/` on a JS string.
 fn is_all_digits(units: &[u16]) -> bool {
-    !units.is_empty() && units.iter().all(|u| (b'0' as u16..=b'9' as u16).contains(u))
+    !units.is_empty()
+        && units
+            .iter()
+            .all(|u| (b'0' as u16..=b'9' as u16).contains(u))
 }
 
 /// JS `Number(str)` for a string's UTF-16 units.
@@ -331,19 +336,25 @@ fn js_string_to_number(units: &[u16]) -> f64 {
     }
     if let Some(hex) = rest.strip_prefix("0x").or_else(|| rest.strip_prefix("0X")) {
         if !hex.is_empty() && hex.bytes().all(|b| b.is_ascii_hexdigit()) {
-            return u128::from_str_radix(hex, 16).map(|v| v as f64).unwrap_or(f64::INFINITY);
+            return u128::from_str_radix(hex, 16)
+                .map(|v| v as f64)
+                .unwrap_or(f64::INFINITY);
         }
         return f64::NAN;
     }
     if let Some(bin) = rest.strip_prefix("0b").or_else(|| rest.strip_prefix("0B")) {
         if !bin.is_empty() && bin.bytes().all(|b| b == b'0' || b == b'1') {
-            return u128::from_str_radix(bin, 2).map(|v| v as f64).unwrap_or(f64::INFINITY);
+            return u128::from_str_radix(bin, 2)
+                .map(|v| v as f64)
+                .unwrap_or(f64::INFINITY);
         }
         return f64::NAN;
     }
     if let Some(oct) = rest.strip_prefix("0o").or_else(|| rest.strip_prefix("0O")) {
         if !oct.is_empty() && oct.bytes().all(|b| (b'0'..=b'7').contains(&b)) {
-            return u128::from_str_radix(oct, 8).map(|v| v as f64).unwrap_or(f64::INFINITY);
+            return u128::from_str_radix(oct, 8)
+                .map(|v| v as f64)
+                .unwrap_or(f64::INFINITY);
         }
         return f64::NAN;
     }
@@ -370,7 +381,6 @@ fn js_string_to_number(units: &[u16]) -> f64 {
     if int_digits == 0 && frac_digits == 0 {
         return f64::NAN;
     }
-    let mut exp: i64 = 0;
     if i < bytes.len() && (bytes[i] == b'e' || bytes[i] == b'E') {
         i += 1;
         let mut esign = 1i64;
@@ -387,7 +397,9 @@ fn js_string_to_number(units: &[u16]) -> f64 {
         if i == es {
             return f64::NAN;
         }
-        exp = esign * s[es..i].parse::<i64>().unwrap_or(i64::MAX);
+        // The exponent digits were validated above; Rust's `f64` parse handles
+        // e-notation natively, so the exponent value is not needed separately.
+        let _ = esign * s[es..i].parse::<i64>().unwrap_or(i64::MAX);
     }
     if i != bytes.len() {
         return f64::NAN;
@@ -451,11 +463,7 @@ fn to_number(v: &Value) -> f64 {
 /// `Number(x) || fallbackNum` pattern helper: ToNumber then `|| 0`-style.
 fn number_or(v: &Value, fallback: f64) -> f64 {
     let n = to_number(v);
-    if truthy(&js::number(n)) {
-        n
-    } else {
-        fallback
-    }
+    if truthy(&js::number(n)) { n } else { fallback }
 }
 
 /// `Math.max(0, x)` with JS `+0`/`-0` semantics (x already finite).
@@ -482,11 +490,7 @@ fn js_max(a: f64, b: f64) -> f64 {
         }
         return a;
     }
-    if a > b {
-        a
-    } else {
-        b
-    }
+    if a > b { a } else { b }
 }
 
 fn js_min(a: f64, b: f64) -> f64 {
@@ -503,11 +507,7 @@ fn js_min(a: f64, b: f64) -> f64 {
         }
         return a;
     }
-    if a < b {
-        a
-    } else {
-        b
-    }
+    if a < b { a } else { b }
 }
 
 fn num_out(n: f64) -> Value {
@@ -596,7 +596,7 @@ fn js_date_parse(units: &[u16]) -> Option<f64> {
     if b.len() < 10 {
         return None;
     }
-    let dig = |i: usize| -> Option<i64> {
+    let _dig = |i: usize| -> Option<i64> {
         if i + 1 < b.len() && b[i].is_ascii_digit() && b[i + 1].is_ascii_digit() {
             Some(((b[i] - b'0') * 10 + (b[i + 1] - b'0')) as i64)
         } else {
@@ -724,7 +724,7 @@ fn js_date_parse(units: &[u16]) -> Option<f64> {
                 if oh > 23 || om > 59 || p != tb.len() {
                     return None;
                 }
-                ms -= sign * (oh * 3_600_000 + om * 60_000) as f64;
+                ms -= (sign * (oh * 3_600_000 + om * 60_000)) as f64;
             }
             _ => return None,
         }
@@ -808,11 +808,7 @@ fn parse_reset_time(v: &Value) -> Value {
 /// `parseResetTime(...) || fallback` chains used across providers.
 fn parse_reset_time_or(v: &Value, fallback: &Value) -> Value {
     let r = parse_reset_time(v);
-    if truthy(&r) {
-        r
-    } else {
-        fallback.clone()
-    }
+    if truthy(&r) { r } else { fallback.clone() }
 }
 
 // ————————————————————————————————————————————————————————————————————
@@ -888,9 +884,27 @@ pub fn parse_weekly_quota_summary(
         pattern: u8,
     }
     const CONFIGS: &[GroupConfig] = &[
-        GroupConfig { weekly_key: "gemini_argon_weekly", weekly_name: "Gemini 4 Argon (Weekly)", session_key: "gemini_argon_session", session_name: "Gemini 4 Argon (5h)", pattern: 0 },
-        GroupConfig { weekly_key: "gemini_weekly", weekly_name: "Gemini (Weekly)", session_key: "gemini_session", session_name: "Gemini (5h)", pattern: 1 },
-        GroupConfig { weekly_key: "claude_gpt_weekly", weekly_name: "Claude & GPT (Weekly)", session_key: "claude_gpt_session", session_name: "Claude & GPT (5h)", pattern: 2 },
+        GroupConfig {
+            weekly_key: "gemini_argon_weekly",
+            weekly_name: "Gemini 4 Argon (Weekly)",
+            session_key: "gemini_argon_session",
+            session_name: "Gemini 4 Argon (5h)",
+            pattern: 0,
+        },
+        GroupConfig {
+            weekly_key: "gemini_weekly",
+            weekly_name: "Gemini (Weekly)",
+            session_key: "gemini_session",
+            session_name: "Gemini (5h)",
+            pattern: 1,
+        },
+        GroupConfig {
+            weekly_key: "claude_gpt_weekly",
+            weekly_name: "Claude & GPT (Weekly)",
+            session_key: "claude_gpt_session",
+            session_name: "Claude & GPT (5h)",
+            pattern: 2,
+        },
     ];
     fn needle(s: &str) -> Vec<u16> {
         s.encode_utf16().collect()
@@ -902,7 +916,7 @@ pub fn parse_weekly_quota_summary(
             continue;
         }
         let display_name_v = prop(group, "displayName");
-        let display_name = to_string_units(&or_else(&display_name_v, &Value::String(String::new())));
+        let display_name = to_string_units(or_else(&display_name_v, &Value::String(String::new())));
 
         let buckets_v = prop(group, "buckets");
         let Value::Array(buckets) = buckets_v else {
@@ -914,7 +928,7 @@ pub fn parse_weekly_quota_summary(
             }
             // String(bucket.window || "").toLowerCase()
             let window_raw = prop(bucket, "window");
-            let window_str = to_string_units(&or_else(&window_raw, &Value::String(String::new())));
+            let window_str = to_string_units(or_else(&window_raw, &Value::String(String::new())));
             let window_type = js_lower_units(&window_str);
             // `${bucket.bucketId || ""} ${bucket.displayName || ""}`.toLowerCase()
             let bucket_text_v = {
@@ -982,7 +996,10 @@ pub fn parse_weekly_quota_summary(
                 entry.insert("used".into(), num_out(used));
                 entry.insert("total".into(), num_out(total));
                 entry.insert("resetAt".into(), reset_at);
-                entry.insert("remainingPercentage".into(), num_out(remaining_fraction * 100.0));
+                entry.insert(
+                    "remainingPercentage".into(),
+                    num_out(remaining_fraction * 100.0),
+                );
                 entry.insert("unlimited".into(), Value::Bool(false));
                 entry.insert("displayName".into(), Value::String(disp_name.to_string()));
                 result.insert(key.to_string(), Value::Object(entry));
@@ -996,16 +1013,6 @@ pub fn parse_weekly_quota_summary(
 fn contains_units(haystack: &[u16], needle_ascii: &str) -> bool {
     let n: Vec<u16> = needle_ascii.encode_utf16().collect();
     haystack.windows(n.len()).any(|w| w == n.as_slice())
-}
-
-/// Port of `fetchAntigravityWeeklyQuota` (`open-sse/services/usage/antigravity-weekly.js:123`).
-pub async fn fetch_antigravity_weekly_quota(
-    access_token: serde_json::Value,
-    project_id: serde_json::Value,
-    proxy_options: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    let _ = (&access_token, &project_id, &proxy_options);
-    unimplemented!("port `fetchAntigravityWeeklyQuota` from open-sse/services/usage/antigravity-weekly.js")
 }
 
 /// Port of `parseClaudeResetGrants` (`open-sse/services/usage/claude.js:158`).
@@ -1047,19 +1054,19 @@ pub fn parse_claude_reset_grants(block: serde_json::Value) -> Result<serde_json:
     }
 
     let empty = Value::Null;
-    let next_id = next.map(|g| prop(g, "id")).unwrap_or_else(|| undef());
-    let next_ends = next.map(|g| prop(g, "ends_at")).unwrap_or_else(|| undef());
-    let next_clears = next.map(|g| prop(g, "clears")).unwrap_or_else(|| undef());
-    let next_clears = or_else(&next_clears, &Value::Array(vec![]));
+    let next_id = next.map(|g| prop(g, "id")).unwrap_or_else(undef);
+    let next_ends = next.map(|g| prop(g, "ends_at")).unwrap_or_else(undef);
+    let next_clears = next.map(|g| prop(g, "clears")).unwrap_or_else(undef);
+    let next_clears = or_else(&next_clears, &Value::Array(vec![])).clone();
 
     let mut grants_out = Vec::new();
-    for g in all_grants {
+    for g in &all_grants {
         let id = opt_prop(g, "id");
         if !truthy(&id) {
             continue;
         }
         let label_v = prop(g, "label");
-        let label = or_else(&label_v, &Value::String(String::new()));
+        let label = or_else(&label_v, &Value::String(String::new())).clone();
         let clears_v = prop(g, "clears");
         let clears = if matches!(clears_v, Value::Array(_)) {
             clears_v
@@ -1077,21 +1084,35 @@ pub fn parse_claude_reset_grants(block: serde_json::Value) -> Result<serde_json:
         m.insert("resetsTotal".into(), num_out(rt));
         m.insert(
             "startsAt".into(),
-            if is_nullish(&starts) || !truthy(&starts) { Value::Null } else { starts },
+            if is_nullish(&starts) || !truthy(&starts) {
+                Value::Null
+            } else {
+                starts
+            },
         );
         m.insert(
             "endsAt".into(),
-            if is_nullish(&ends) || !truthy(&ends) { Value::Null } else { ends },
+            if is_nullish(&ends) || !truthy(&ends) {
+                Value::Null
+            } else {
+                ends
+            },
         );
         m.insert("clears".into(), clears);
-        m.insert("paused".into(), Value::Bool(strict_eq(&prop(g, "paused"), &Value::Bool(true))));
+        m.insert(
+            "paused".into(),
+            Value::Bool(strict_eq(&prop(g, "paused"), &Value::Bool(true))),
+        );
         m.insert(
             "usableNow".into(),
             Value::Bool(strict_eq(&prop(g, "usable_now"), &Value::Bool(true))),
         );
         m.insert(
             "useRequiresLimit".into(),
-            Value::Bool(!strict_eq(&prop(g, "use_requires_limit"), &Value::Bool(false))),
+            Value::Bool(!strict_eq(
+                &prop(g, "use_requires_limit"),
+                &Value::Bool(false),
+            )),
         );
         grants_out.push(Value::Object(m));
     }
@@ -1100,11 +1121,19 @@ pub fn parse_claude_reset_grants(block: serde_json::Value) -> Result<serde_json:
     out.insert("availableCount".into(), num_out(available));
     out.insert(
         "nextGrantId".into(),
-        if truthy(&next_id) { next_id } else { Value::Null },
+        if truthy(&next_id) {
+            next_id
+        } else {
+            Value::Null
+        },
     );
     out.insert(
         "expiresAt".into(),
-        if truthy(&next_ends) { next_ends } else { Value::Null },
+        if truthy(&next_ends) {
+            next_ends
+        } else {
+            Value::Null
+        },
     );
     out.insert("clears".into(), next_clears.clone());
     let cd = prop(&block, "cooldown_until");
@@ -1120,135 +1149,6 @@ pub fn parse_claude_reset_grants(block: serde_json::Value) -> Result<serde_json:
     out.insert("grants".into(), Value::Array(grants_out));
     let _ = empty;
     Ok(Value::Object(out))
-}
-
-/// Port of `getClaudeUsage` (`open-sse/services/usage/claude.js:31`).
-pub async fn get_claude_usage(
-    access_token: serde_json::Value,
-    proxy_options: Option<serde_json::Value>,
-    options: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    let _ = (&access_token, &proxy_options, &options);
-    unimplemented!("port `getClaudeUsage` from open-sse/services/usage/claude.js")
-}
-
-/// Port of `consumeClaudeResetGrant` (`open-sse/services/usage/claude.js:185`).
-pub async fn consume_claude_reset_grant(
-    access_token: serde_json::Value,
-    grant_id: serde_json::Value,
-    proxy_options: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    let _ = (&access_token, &grant_id, &proxy_options);
-    unimplemented!("port `consumeClaudeResetGrant` from open-sse/services/usage/claude.js")
-}
-
-/// Port of `getClinepassUsage` (`open-sse/services/usage/clinepass.js:54`).
-pub async fn get_clinepass_usage(
-    access_token: Option<String>,
-    api_key: Option<String>,
-    proxy_options: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    let _ = (&access_token, &api_key, &proxy_options);
-    unimplemented!("port `getClinepassUsage` from open-sse/services/usage/clinepass.js")
-}
-
-/// Port of `getCodeBuddyCnUsage` (`open-sse/services/usage/codebuddy-cn.js:140`).
-pub async fn get_code_buddy_cn_usage(
-    access_token: serde_json::Value,
-    api_key: serde_json::Value,
-    provider_specific_data: serde_json::Value,
-    proxy_options: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    let _ = (
-        &access_token,
-        &api_key,
-        &provider_specific_data,
-        &proxy_options,
-    );
-    unimplemented!("port `getCodeBuddyCnUsage` from open-sse/services/usage/codebuddy-cn.js")
-}
-
-/// Port of `getCodeBuddyIntlUsage` (`open-sse/services/usage/codebuddy-cn.js:144`).
-pub async fn get_code_buddy_intl_usage(
-    access_token: serde_json::Value,
-    api_key: serde_json::Value,
-    provider_specific_data: serde_json::Value,
-    proxy_options: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    let _ = (
-        &access_token,
-        &api_key,
-        &provider_specific_data,
-        &proxy_options,
-    );
-    unimplemented!("port `getCodeBuddyIntlUsage` from open-sse/services/usage/codebuddy-cn.js")
-}
-
-/// Port of `getCodexUsage` (`open-sse/services/usage/codex.js:107`).
-pub async fn get_codex_usage(
-    access_token: serde_json::Value,
-    proxy_options: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    let _ = (&access_token, &proxy_options);
-    unimplemented!("port `getCodexUsage` from open-sse/services/usage/codex.js")
-}
-
-/// Port of `getCodexRateLimitResetCredits` (`open-sse/services/usage/codex.js:145`).
-pub async fn get_codex_rate_limit_reset_credits(
-    access_token: serde_json::Value,
-    proxy_options: Option<serde_json::Value>,
-    provider_specific_data: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    let _ = (&access_token, &proxy_options, &provider_specific_data);
-    unimplemented!("port `getCodexRateLimitResetCredits` from open-sse/services/usage/codex.js")
-}
-
-/// Port of `consumeCodexRateLimitResetCredit` (`open-sse/services/usage/codex.js:188`).
-pub async fn consume_codex_rate_limit_reset_credit(
-    access_token: serde_json::Value,
-    redeem_request_id: serde_json::Value,
-    proxy_options: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    let _ = (&access_token, &redeem_request_id, &proxy_options);
-    unimplemented!("port `consumeCodexRateLimitResetCredit` from open-sse/services/usage/codex.js")
-}
-
-/// Port of `getCommandCodeUsage` (`open-sse/services/usage/commandcode.js:81`).
-pub async fn get_command_code_usage(
-    api_key: Option<String>,
-    proxy_options: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    let _ = (&api_key, &proxy_options);
-    unimplemented!("port `getCommandCodeUsage` from open-sse/services/usage/commandcode.js")
-}
-
-/// Port of `getCursorUsage` (`open-sse/services/usage/cursor.js:174`).
-pub async fn get_cursor_usage(
-    access_token: serde_json::Value,
-    provider_specific_data: Option<serde_json::Value>,
-    proxy_options: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    let _ = (&access_token, &provider_specific_data, &proxy_options);
-    unimplemented!("port `getCursorUsage` from open-sse/services/usage/cursor.js")
-}
-
-/// Port of `getDeepseekUsage` (`open-sse/services/usage/deepseek.js:43`).
-pub async fn get_deepseek_usage(
-    api_key: Option<String>,
-    proxy_options: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    let _ = (&api_key, &proxy_options);
-    unimplemented!("port `getDeepseekUsage` from open-sse/services/usage/deepseek.js")
-}
-
-/// Port of `getGitHubUsage` (`open-sse/services/usage/github.js:19`).
-pub async fn get_git_hub_usage(
-    access_token: serde_json::Value,
-    provider_specific_data: serde_json::Value,
-    proxy_options: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    let _ = (&access_token, &provider_specific_data, &proxy_options);
-    unimplemented!("port `getGitHubUsage` from open-sse/services/usage/github.js")
 }
 
 /// Port of `parseGlmQuotaResponse` (`open-sse/services/usage/glm.js:19`).
@@ -1350,26 +1250,6 @@ pub fn parse_glm_quota_response(json_in: serde_json::Value) -> Result<serde_json
     Ok(Value::Object(out))
 }
 
-/// Port of `getGlmUsage` (`open-sse/services/usage/glm.js:64`).
-pub async fn get_glm_usage(
-    api_key: serde_json::Value,
-    provider: serde_json::Value,
-    proxy_options: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    let _ = (&api_key, &provider, &proxy_options);
-    unimplemented!("port `getGlmUsage` from open-sse/services/usage/glm.js")
-}
-
-/// Port of `getGeminiUsage` (`open-sse/services/usage/google.js:22`).
-pub async fn get_gemini_usage(
-    access_token: serde_json::Value,
-    provider_specific_data: serde_json::Value,
-    proxy_options: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    let _ = (&access_token, &provider_specific_data, &proxy_options);
-    unimplemented!("port `getGeminiUsage` from open-sse/services/usage/google.js")
-}
-
 /// `toFiniteNumber` core returning a raw f64 (used by internal helpers).
 fn to_finite_f64(v: &Value, fallback: f64) -> f64 {
     if js_typeof(v) == "number" {
@@ -1422,9 +1302,9 @@ pub fn parse_grok_cli_billing(
             let a = prop(&config, "resetAt");
             let b = prop(&config, "resetsAt");
             let c = prop(&config, "periodEnd");
-            let e = Value::String(String::new());
+            let _e = Value::String(String::new());
             let first = or_else(&a, &b);
-            or_else(first, &c)
+            or_else(first, &c).clone()
         },
         prop(&root, "billingPeriodEnd"),
         prop(&root, "billing_period_end"),
@@ -1433,7 +1313,7 @@ pub fn parse_grok_cli_billing(
             let b = prop(&root, "resetsAt");
             let c = prop(&root, "periodEnd");
             let first = or_else(&a, &b);
-            or_else(first, &c)
+            or_else(first, &c).clone()
         },
     ];
     let mut period_end = Value::Null;
@@ -1507,7 +1387,8 @@ pub fn parse_grok_cli_billing(
                     i += 1;
                 }
             }
-            let is_word = |u: u16| u.is_ascii_alphanumeric() || u == b'_' as u16;
+            let is_word =
+                |u: u16| (u <= 0x7F && (u as u8).is_ascii_alphanumeric()) || u == b'_' as u16;
             for j in 0..units.len() {
                 if is_word(units[j]) && (j == 0 || !is_word(units[j - 1])) {
                     units[j] = (units[j] as u8).to_ascii_uppercase() as u16;
@@ -1529,7 +1410,11 @@ pub fn parse_grok_cli_billing(
         let fin = |x: f64| if x.is_finite() { x } else { 0.0 };
         let safe_total = max_zero(fin(total));
         let safe_used = max_zero(fin(used));
-        let reset = if truthy(reset_at) { reset_at.clone() } else { Value::Null };
+        let reset = if truthy(reset_at) {
+            reset_at.clone()
+        } else {
+            Value::Null
+        };
         if unlimited || safe_total == 0.0 {
             let mut m = Map::new();
             m.insert("used".into(), num_out(safe_used));
@@ -1557,8 +1442,8 @@ pub fn parse_grok_cli_billing(
     let tier = subscription_tier(&user, &config);
     let tier_lower = js_lower_string(&tier.encode_utf16().collect::<Vec<_>>());
     let tier_lower_s = String::from_utf16_lossy(&tier_lower);
-    let subscription_access =
-        !tier.is_empty() && !(tier_lower_s == "free" || tier_lower_s == "none" || tier_lower_s == "null");
+    let subscription_access = !tier.is_empty()
+        && !(tier_lower_s == "free" || tier_lower_s == "none" || tier_lower_s == "null");
 
     fn nc<'a>(a: &'a Value, b: &'a Value, c: &'a Value, d: &'a Value) -> &'a Value {
         // `a ?? b ?? c ?? d` — first non-nullish; caller passes real values.
@@ -1684,7 +1569,12 @@ pub fn parse_grok_cli_billing(
     if used_pct.is_finite() && used_pct >= 0.0 {
         quotas.insert(
             "Weekly SuperGrok".into(),
-            make_quota_grok(js_max(0.0, js_min(100.0, used_pct)), 100.0, &period_end, false),
+            make_quota_grok(
+                js_max(0.0, js_min(100.0, used_pct)),
+                100.0,
+                &period_end,
+                false,
+            ),
         );
     }
 
@@ -1711,9 +1601,14 @@ pub fn parse_grok_cli_billing(
             f64::NAN,
         );
         // note: JS chain is total ?? limit ?? cap ?? allocation ?? amount
-        let total = if [opt_prop(bag, "total"), opt_prop(bag, "limit"), opt_prop(bag, "cap"), opt_prop(bag, "allocation")]
-            .iter()
-            .all(is_nullish)
+        let total = if [
+            opt_prop(bag, "total"),
+            opt_prop(bag, "limit"),
+            opt_prop(bag, "cap"),
+            opt_prop(bag, "allocation"),
+        ]
+        .iter()
+        .all(is_nullish)
         {
             unwrap_val(&opt_prop(bag, "amount"), f64::NAN)
         } else {
@@ -1751,7 +1646,7 @@ pub fn parse_grok_cli_billing(
                     let b = prop(bag, "resetsAt");
                     let c = prop(bag, "end");
                     let first = or_else(&a, &b);
-                    or_else(first, &c)
+                    or_else(first, &c).clone()
                 };
                 let reset_at = parse_reset_time_or(&reset_chain, &period_end);
                 quotas.insert(
@@ -1794,28 +1689,12 @@ pub fn parse_grok_cli_billing(
     out.insert("quotas".into(), Value::Object(quotas));
     out.insert("periodEnd".into(), period_end);
     out.insert("exhausted".into(), Value::Bool(exhausted));
-    out.insert("subscriptionAccess".into(), Value::Bool(subscription_access));
+    out.insert(
+        "subscriptionAccess".into(),
+        Value::Bool(subscription_access),
+    );
     out.insert("rawConfig".into(), config);
     Ok(Value::Object(out))
-}
-
-/// Port of `fetchGrokCliCreditsConfig` (`open-sse/services/usage/grok-cli.js:305`).
-pub async fn fetch_grok_cli_credits_config(
-    access_token: serde_json::Value,
-    proxy_options: Option<serde_json::Value>,
-) -> Result<Option<serde_json::Value>, String> {
-    let _ = (&access_token, &proxy_options);
-    unimplemented!("port `fetchGrokCliCreditsConfig` from open-sse/services/usage/grok-cli.js")
-}
-
-/// Port of `getGrokCliUsage` (`open-sse/services/usage/grok-cli.js:349`).
-pub async fn get_grok_cli_usage(
-    access_token: String,
-    provider_specific_data: Option<serde_json::Value>,
-    proxy_options: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    let _ = (&access_token, &provider_specific_data, &proxy_options);
-    unimplemented!("port `getGrokCliUsage` from open-sse/services/usage/grok-cli.js")
 }
 
 // ——— grokCliQuotaFrame.js — gRPC-web frame + protobuf decoder ———
@@ -1838,7 +1717,7 @@ fn buffer_bytes(v: &Value) -> Option<Vec<u8>> {
 
 struct Field {
     wire_type: u8,
-    value: f64,   // varint
+    value: f64,     // varint
     bytes: Vec<u8>, // fixed/len-delimited
 }
 
@@ -1877,7 +1756,11 @@ fn read_field(buf: &[u8], offset: usize) -> Option<(u32, Field, usize)> {
             let (value, next) = read_varint(buf, next)?;
             Some((
                 field_number,
-                Field { wire_type, value, bytes: vec![] },
+                Field {
+                    wire_type,
+                    value,
+                    bytes: vec![],
+                },
                 next,
             ))
         }
@@ -1889,7 +1772,11 @@ fn read_field(buf: &[u8], offset: usize) -> Option<(u32, Field, usize)> {
             }
             Some((
                 field_number,
-                Field { wire_type, value: 0.0, bytes: buf[body..body + len].to_vec() },
+                Field {
+                    wire_type,
+                    value: 0.0,
+                    bytes: buf[body..body + len].to_vec(),
+                },
                 body + len,
             ))
         }
@@ -1899,7 +1786,11 @@ fn read_field(buf: &[u8], offset: usize) -> Option<(u32, Field, usize)> {
             }
             Some((
                 field_number,
-                Field { wire_type, value: 0.0, bytes: buf[next..next + 8].to_vec() },
+                Field {
+                    wire_type,
+                    value: 0.0,
+                    bytes: buf[next..next + 8].to_vec(),
+                },
                 next + 8,
             ))
         }
@@ -1909,7 +1800,11 @@ fn read_field(buf: &[u8], offset: usize) -> Option<(u32, Field, usize)> {
             }
             Some((
                 field_number,
-                Field { wire_type, value: 0.0, bytes: buf[next..next + 4].to_vec() },
+                Field {
+                    wire_type,
+                    value: 0.0,
+                    bytes: buf[next..next + 4].to_vec(),
+                },
                 next + 4,
             ))
         }
@@ -1917,8 +1812,8 @@ fn read_field(buf: &[u8], offset: usize) -> Option<(u32, Field, usize)> {
     }
 }
 
-fn decode_fields(buf: &[u8]) -> Option<Map<String, Field>> {
-    let mut fields = Map::new();
+fn decode_fields(buf: &[u8]) -> Option<HashMap<String, Field>> {
+    let mut fields = HashMap::new();
     let mut offset = 0usize;
     while offset < buf.len() {
         let (num, field, next) = read_field(buf, offset)?;
@@ -1928,7 +1823,7 @@ fn decode_fields(buf: &[u8]) -> Option<Map<String, Field>> {
     Some(fields)
 }
 
-fn field_get<'a>(fields: &'a Map<String, Field>, n: u32) -> Option<&'a Field> {
+fn field_get(fields: &HashMap<String, Field>, n: u32) -> Option<&Field> {
     fields.get(&n.to_string())
 }
 
@@ -1941,7 +1836,12 @@ fn probe_header(bytes: &[u8], offset: usize) -> Option<(u8, usize, usize)> {
         return None;
     }
     let payload_start = offset + 5;
-    let payload_length = u32::from_be_bytes([bytes[offset + 1], bytes[offset + 2], bytes[offset + 3], bytes[offset + 4]]) as usize;
+    let payload_length = u32::from_be_bytes([
+        bytes[offset + 1],
+        bytes[offset + 2],
+        bytes[offset + 3],
+        bytes[offset + 4],
+    ]) as usize;
     if payload_length > bytes.len() - payload_start {
         return None;
     }
@@ -2030,12 +1930,8 @@ pub fn probe_frame_header(
         return Ok(None);
     }
     let payload_start = o + 5;
-    let payload_length = u32::from_be_bytes([
-        bytes[o + 1],
-        bytes[o + 2],
-        bytes[o + 3],
-        bytes[o + 4],
-    ]) as f64;
+    let payload_length =
+        u32::from_be_bytes([bytes[o + 1], bytes[o + 2], bytes[o + 3], bytes[o + 4]]) as f64;
     if payload_length > bytes.len() as f64 - payload_start as f64 {
         return Ok(None);
     }
@@ -2088,18 +1984,12 @@ pub fn decode_grok_credits_frame(
         return Ok(None);
     }
     let mut m = Map::new();
-    m.insert("percentUsed".into(), num_out(js_min(100.0, usage_ratio * 100.0)));
+    m.insert(
+        "percentUsed".into(),
+        num_out(js_min(100.0, usage_ratio * 100.0)),
+    );
     m.insert("resetAt".into(), extract_reset_at(field_get(&ci, 5)));
     Ok(Some(Value::Object(m)))
-}
-
-/// Port of `getGroqUsage` (`open-sse/services/usage/groq.js:68`).
-pub async fn get_groq_usage(
-    api_key: Option<String>,
-    proxy_options: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    let _ = (&api_key, &proxy_options);
-    unimplemented!("port `getGroqUsage` from open-sse/services/usage/groq.js")
 }
 
 /// Port of `formatKimiUsageError` (`open-sse/services/usage/kimi.js:33`).
@@ -2160,7 +2050,7 @@ pub fn format_kimi_usage_error(
         let e = Value::String(String::new());
         let first = or_else(&lm_d, &lm_0);
         let first = or_else(first, &pm);
-        or_else(first, &e)
+        or_else(first, &e).clone()
     };
 
     let status_401 = js::as_number(&status) == Some(401.0) && js_typeof(&status) == "number";
@@ -2172,15 +2062,20 @@ pub fn format_kimi_usage_error(
 
     let reason_is_perm = js_typeof(&reason) == "string"
         && units_of(&reason)
-            .map(|u| u == "REASON_FEATURE_NO_PERMISSION".encode_utf16().collect::<Vec<_>>())
+            .map(|u| {
+                u == "REASON_FEATURE_NO_PERMISSION"
+                    .encode_utf16()
+                    .collect::<Vec<_>>()
+            })
             .unwrap_or(false);
 
     if js::as_number(&status) == Some(403.0) && js_typeof(&status) == "number" {
         // regex test on `${parsed?.code||""} ${localized} ${responseText||""}`
         let code_v = opt_prop(&parsed, "code");
-        let code_v = or_else(&code_v, &Value::String(String::new()));
-        let rt_v = or_else(&response_text, &Value::String(String::new()));
-        let mut combined = to_string_units(&code_v);
+        let empty_v = Value::String(String::new());
+        let code_v = or_else(&code_v, &empty_v);
+        let rt_v = or_else(&response_text, &empty_v);
+        let mut combined = to_string_units(code_v);
         combined.push(b' ' as u16);
         combined.extend(to_string_units(&localized));
         combined.push(b' ' as u16);
@@ -2201,7 +2096,8 @@ pub fn format_kimi_usage_error(
     }
 
     // snippet = (localized || responseText || "").slice(0, 100)
-    let src = or_else(&localized, &or_else(&response_text, &Value::String(String::new())));
+    let empty_v = Value::String(String::new());
+    let src = or_else(&localized, or_else(&response_text, &empty_v));
     // .slice exists on strings and arrays; other types throw TypeError.
     let snippet_units: Vec<u16> = match js_typeof(src) {
         "string" => {
@@ -2211,36 +2107,44 @@ pub fn format_kimi_usage_error(
         "object" if matches!(src, Value::Array(_)) => {
             // Array.prototype.slice(0,100) then String() join — approximate by
             // joining the first 100 elements' ToString with ",".
-            if let Value::Array(items) = src {
-                let mut out = Vec::new();
-                for (i, it) in items.iter().take(100).enumerate() {
-                    if i > 0 {
-                        out.push(b',' as u16);
-                    }
-                    if !is_nullish(it) {
-                        out.extend(to_string_units(it));
-                    }
+            // INFALLIBLE: the match guard already established `src` is an array.
+            let Value::Array(items) = src else {
+                return Err("TypeError: src.slice is not a function".into());
+            };
+            let mut out = Vec::new();
+            for (i, it) in items.iter().take(100).enumerate() {
+                if i > 0 {
+                    out.push(b',' as u16);
                 }
-                out
-            } else {
-                unreachable!()
+                if !is_nullish(it) {
+                    out.extend(to_string_units(it));
+                }
             }
+            out
         }
         _ => {
             return Err(format!(
                 "TypeError: {}.slice is not a function",
                 js_typeof(src)
-            ))
+            ));
         }
     };
-    let snippet = js::utf16_string(&snippet_units);
-    let snippet_truthy = !snippet_units.is_empty();
+    let _snippet = js::utf16_string(&snippet_units);
+    // `snippet ? ... : ...` tests the sliced VALUE: a string is truthy when
+    // non-empty, but `Array.prototype.slice` always returns a truthy array —
+    // even `[]` takes the `: ` branch and stringifies to "".
+    let snippet_truthy = match js_typeof(src) {
+        "object" if matches!(src, Value::Array(_)) => true,
+        _ => !snippet_units.is_empty(),
+    };
     let status_str = to_string_value(&status);
     let status_units = units_of(&status_str).unwrap_or_default();
     let status_lossy = String::from_utf16_lossy(&status_units);
     if snippet_truthy {
         // `Kimi Coding connected. API Error ${status}: ${snippet}`
-        let mut u = "Kimi Coding connected. API Error ".encode_utf16().collect::<Vec<_>>();
+        let mut u = "Kimi Coding connected. API Error "
+            .encode_utf16()
+            .collect::<Vec<_>>();
         u.extend(status_units.iter().copied());
         u.extend(": ".encode_utf16());
         u.extend(snippet_units.iter().copied());
@@ -2253,95 +2157,6 @@ pub fn format_kimi_usage_error(
                 .collect::<Vec<_>>(),
         ))
     }
-}
-
-/// Port of `getKimiUsage` (`open-sse/services/usage/kimi.js:103`).
-pub async fn get_kimi_usage(
-    access_token: Option<String>,
-    api_key: Option<String>,
-    proxy_options: Option<serde_json::Value>,
-    provider_specific_data: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    let _ = (
-        &access_token,
-        &api_key,
-        &proxy_options,
-        &provider_specific_data,
-    );
-    unimplemented!("port `getKimiUsage` from open-sse/services/usage/kimi.js")
-}
-
-/// Port of `getKiroUsage` (`open-sse/services/usage/kiro.js:51`).
-pub async fn get_kiro_usage(
-    access_token: serde_json::Value,
-    provider_specific_data: serde_json::Value,
-    proxy_options: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    let _ = (&access_token, &provider_specific_data, &proxy_options);
-    unimplemented!("port `getKiroUsage` from open-sse/services/usage/kiro.js")
-}
-
-/// Port of `getMiniMaxUsage` (`open-sse/services/usage/minimax.js:133`).
-pub async fn get_mini_max_usage(
-    api_key: serde_json::Value,
-    provider: serde_json::Value,
-    proxy_options: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    let _ = (&api_key, &provider, &proxy_options);
-    unimplemented!("port `getMiniMaxUsage` from open-sse/services/usage/minimax.js")
-}
-
-/// Port of `getIflowUsage` (`open-sse/services/usage/misc.js:18`).
-pub async fn get_iflow_usage(access_token: serde_json::Value) -> Result<serde_json::Value, String> {
-    let _ = &access_token;
-    unimplemented!("port `getIflowUsage` from open-sse/services/usage/misc.js")
-}
-
-/// Port of `getOllamaUsage` (`open-sse/services/usage/misc.js:70`).
-pub async fn get_ollama_usage(
-    api_key: serde_json::Value,
-    provider_specific_data: serde_json::Value,
-    proxy_options: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    let _ = (&api_key, &provider_specific_data, &proxy_options);
-    unimplemented!("port `getOllamaUsage` from open-sse/services/usage/misc.js")
-}
-
-/// Port of `getVercelAiGatewayUsage` (`open-sse/services/usage/misc.js:236`).
-pub async fn get_vercel_ai_gateway_usage(
-    api_key: serde_json::Value,
-    proxy_options: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    let _ = (&api_key, &proxy_options);
-    unimplemented!("port `getVercelAiGatewayUsage` from open-sse/services/usage/misc.js")
-}
-
-/// Port of `getQoderUsage` (`open-sse/services/usage/misc.js:305`).
-pub async fn get_qoder_usage(
-    access_token: serde_json::Value,
-    proxy_options: Option<serde_json::Value>,
-    provider_id: Option<String>,
-) -> Result<serde_json::Value, String> {
-    let _ = (&access_token, &proxy_options, &provider_id);
-    unimplemented!("port `getQoderUsage` from open-sse/services/usage/misc.js")
-}
-
-/// Port of `getOpenCodeGoUsage` (`open-sse/services/usage/opencode-go.js:25`).
-pub async fn get_open_code_go_usage(
-    api_key: Option<serde_json::Value>,
-    proxy_options: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    let _ = (&api_key, &proxy_options);
-    unimplemented!("port `getOpenCodeGoUsage` from open-sse/services/usage/opencode-go.js")
-}
-
-/// Port of `getOpenCodeZenUsage` (`open-sse/services/usage/opencode-zen.js:25`).
-pub async fn get_open_code_zen_usage(
-    api_key: Option<serde_json::Value>,
-    proxy_options: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    let _ = (&api_key, &proxy_options);
-    unimplemented!("port `getOpenCodeZenUsage` from open-sse/services/usage/opencode-zen.js")
 }
 
 /// Port of `U` (`open-sse/services/usage/shared.js:9`).
@@ -2365,20 +2180,12 @@ pub fn to_finite_number(
     let fb = fallback.unwrap_or(0.0);
     let out = if js_typeof(&value) == "number" {
         let n = js::as_number(&value).unwrap_or(f64::NAN);
-        if n.is_finite() {
-            n
-        } else {
-            fb
-        }
+        if n.is_finite() { n } else { fb }
     } else if js_typeof(&value) == "string" {
         let units = units_of(&value).unwrap_or_default();
         if !js_trim(&units).is_empty() {
             let n = js_string_to_number(&units);
-            if n.is_finite() {
-                n
-            } else {
-                fb
-            }
+            if n.is_finite() { n } else { fb }
         } else {
             fb
         }
@@ -2412,36 +2219,6 @@ pub fn normalize_cloud_code_project_id(
         }
     }
     Ok(Value::Null)
-}
-
-/// Port of `fetchWithTimeout` (`open-sse/services/usage/shared.js:62`).
-pub async fn fetch_with_timeout(
-    url: serde_json::Value,
-    opts: serde_json::Value,
-    ms: Option<f64>,
-    proxy_options: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    let _ = (&url, &opts, &ms, &proxy_options);
-    unimplemented!("port `fetchWithTimeout` from open-sse/services/usage/shared.js")
-}
-
-/// Port of `getSyntheticUsage` (`open-sse/services/usage/synthetic.js:17`).
-pub async fn get_synthetic_usage(
-    api_key: Option<String>,
-    proxy_options: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    let _ = (&api_key, &proxy_options);
-    unimplemented!("port `getSyntheticUsage` from open-sse/services/usage/synthetic.js")
-}
-
-/// Port of `getXiaomiMimoUsage` (`open-sse/services/usage/xiaomi-mimo.js:22`).
-pub async fn get_xiaomi_mimo_usage(
-    access_token: Option<String>,
-    provider_specific_data: Option<serde_json::Value>,
-    proxy_options: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    let _ = (&access_token, &provider_specific_data, &proxy_options);
-    unimplemented!("port `getXiaomiMimoUsage` from open-sse/services/usage/xiaomi-mimo.js")
 }
 
 /// Port of `formatZedPlanLabel` (`open-sse/services/usage/zed.js:13`).
@@ -2583,11 +2360,7 @@ pub fn parse_zed_usage_limit(limit: serde_json::Value) -> Result<serde_json::Val
     let limited = {
         let a = prop(&limit, "limited");
         let b = prop(&limit, "Limited");
-        if is_nullish(&a) {
-            b
-        } else {
-            a
-        }
+        if is_nullish(&a) { b } else { a }
     };
     if js_typeof(&limited) == "number" {
         let n = js::as_number(&limited).unwrap_or(f64::NAN);
@@ -2605,7 +2378,9 @@ pub fn is_zed_token_billing_model_requests_limit(
     let info = parse_zed_usage_limit(limit_raw)?;
     let unl = prop(&info, "unlimited");
     let total = js::as_number(&prop(&info, "total")).unwrap_or(f64::NAN);
-    Ok(Value::Bool(!strict_eq(&unl, &Value::Bool(true)) && total == 0.0))
+    Ok(Value::Bool(
+        !strict_eq(&unl, &Value::Bool(true)) && total == 0.0,
+    ))
 }
 
 /// Port of `parseZedAuthenticatedUserUsage` (`open-sse/services/usage/zed.js:116`).
@@ -2631,10 +2406,7 @@ pub fn parse_zed_authenticated_user_usage(
             &opt_prop(&plan, "subscription_period"),
             "ended_at",
         ));
-        let b = parse_reset_time(&opt_prop(
-            &opt_prop(&plan, "subscriptionPeriod"),
-            "endedAt",
-        ));
+        let b = parse_reset_time(&opt_prop(&opt_prop(&plan, "subscriptionPeriod"), "endedAt"));
         if truthy(&a) {
             a
         } else if truthy(&b) {
@@ -2645,7 +2417,11 @@ pub fn parse_zed_authenticated_user_usage(
     };
 
     let usage_in = prop(&plan, "usage");
-    let usage = if truthy(&usage_in) { usage_in } else { json!({}) };
+    let usage = if truthy(&usage_in) {
+        usage_in
+    } else {
+        json!({})
+    };
     let mut quotas = Map::new();
 
     // makeZedQuotaRow
@@ -2659,7 +2435,11 @@ pub fn parse_zed_authenticated_user_usage(
         });
         let unl = prop(&info, "unlimited");
         let total = js::as_number(&prop(&info, "total")).unwrap_or(0.0);
-        let reset = if truthy(reset_at) { reset_at.clone() } else { Value::Null };
+        let reset = if truthy(reset_at) {
+            reset_at.clone()
+        } else {
+            Value::Null
+        };
         if strict_eq(&unl, &Value::Bool(true)) {
             let mut m = Map::new();
             m.insert("used".into(), num_out(used));
@@ -2683,7 +2463,10 @@ pub fn parse_zed_authenticated_user_usage(
         let mut m = Map::new();
         m.insert("used".into(), num_out(clamped));
         m.insert("total".into(), num_out(total));
-        m.insert("remainingPercentage".into(), num_out((remaining / total) * 100.0));
+        m.insert(
+            "remainingPercentage".into(),
+            num_out((remaining / total) * 100.0),
+        );
         m.insert("resetAt".into(), reset);
         m.insert("unlimited".into(), Value::Bool(false));
         Value::Object(m)
@@ -2703,9 +2486,9 @@ pub fn parse_zed_authenticated_user_usage(
     let ep = {
         let a = prop(&usage, "edit_predictions");
         let b = prop(&usage, "editPredictions");
-        or_else(&a, &b)
+        or_else(&a, &b).clone()
     };
-    let ep = or_else(&ep, &json!({}));
+    // `if (editPredictions)` — undefined stays falsy; do NOT default to {}.
     if truthy(&ep) {
         quotas.insert(
             "Edit Predictions".into(),
@@ -2716,9 +2499,9 @@ pub fn parse_zed_authenticated_user_usage(
     let mr = {
         let a = prop(&usage, "model_requests");
         let b = prop(&usage, "modelRequests");
-        or_else(&a, &b)
+        or_else(&a, &b).clone()
     };
-    let mr = or_else(&mr, &json!({}));
+    // `if (modelRequests)` — undefined stays falsy; do NOT default to {}.
     if truthy(&mr) {
         let mr_limit = prop(&mr, "limit");
         let limit_raw = if !is_nullish(&mr_limit) {
@@ -2740,18 +2523,6 @@ pub fn parse_zed_authenticated_user_usage(
                 "Hosted Model Requests".into(),
                 make_zed_quota_row(&prop(&mr, "used"), &limit_raw, &reset_at),
             );
-        }
-        // tokenBillingNote uses `??` chain
-        let mr_limit2 = prop(&mr, "limit");
-        let ubl2 = usage_bucket_limit(&mr);
-        let limit2 = if !is_nullish(&mr_limit2) {
-            mr_limit2
-        } else {
-            opt_prop(&ubl2, "limit")
-        };
-        let is_tok = is_zed_token_billing_model_requests_limit(limit2)?;
-        if strict_eq(&is_tok, &Value::Bool(true)) {
-            // handled below via token_billing_note flag
         }
     }
 
@@ -2810,18 +2581,12 @@ pub fn parse_zed_authenticated_user_usage(
     out.insert("trialStarted".into(), Value::Bool(trial_active));
     out.insert(
         "planId".into(),
-        if truthy(&plan_id) { plan_id } else { Value::Null },
+        if truthy(&plan_id) {
+            plan_id
+        } else {
+            Value::Null
+        },
     );
     out.insert("resetAt".into(), reset_at);
     Ok(Value::Object(out))
-}
-
-/// Port of `getZedUsage` (`open-sse/services/usage/zed.js:190`).
-pub async fn get_zed_usage(
-    access_token: Option<String>,
-    provider_specific_data: Option<serde_json::Value>,
-    proxy_options: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    let _ = (&access_token, &provider_specific_data, &proxy_options);
-    unimplemented!("port `getZedUsage` from open-sse/services/usage/zed.js")
 }

@@ -1,27 +1,5 @@
 {
   "unit": "src/lib/network/",
   "files": 5,
-  "fingerprint": "9e0d17ecb57396a1",
-  "loosened": {
-    "float_tolerance": null,
-    "ignore_key_order": false,
-    "messages": false
-  },
-  "cases": 74,
-  "cases_hash": "af856960414c518c",
-  "coverage": {
-    "lines": 190,
-    "reached": 176,
-    "files": [
-      {
-        "file": "src/lib/network/netlifyRelay.js",
-        "lines": 190,
-        "reached": 176,
-        "missed": "199-212"
-      }
-    ]
-  },
-  "generated": 74,
-  "dropped": 0,
-  "inapplicable": 0
+  "fingerprint": "70f69a1ce09c3221"
 }

@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
   "unit": "open-sse/services/minimaxCodeUsage.js",
   "language": "ts",
   "kind": "napi",
@@ -49,7 +49,7 @@
       "name": "signedAccountRequest",
       "file": "open-sse/services/minimaxCodeUsage.js",
       "line": 32,
-      "reason": "md5 signing + URL/URLSearchParams + process.platform + Date.now/tz env \u2014 needs injected clock/platform; covered indirectly via consumer tests"
+      "reason": "md5 signing + URL/URLSearchParams + process.platform + Date.now/tz env — needs injected clock/platform; covered indirectly via consumer tests"
     },
     {
       "name": "getMiniMaxCodeIdentity",

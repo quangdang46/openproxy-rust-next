@@ -1,0 +1,166 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "src/sse/services/antigravityQuota.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "sse-antigravity-quota",
+  "exports": [
+    {
+      "name": "getAntigravityModelFamily",
+      "file": "src/sse/services/antigravityQuota.js",
+      "line": 55,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getAntigravityModelQuota",
+      "file": "src/sse/services/antigravityQuota.js",
+      "line": 75,
+      "params": [
+        {
+          "name": "quotas",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "clearAntigravityStrikes",
+      "file": "src/sse/services/antigravityQuota.js",
+      "line": 172,
+      "params": [
+        {
+          "name": "connectionId",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "mutates module-level strikeCounts/strikeBlocks/quotaCache Maps \u2014 stays JS"
+    },
+    {
+      "name": "getAntigravityQuotaCache",
+      "file": "src/sse/services/antigravityQuota.js",
+      "line": 197,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "returns live quotaCache Map reference \u2014 stays JS"
+    },
+    {
+      "name": "refreshAntigravityQuota",
+      "file": "src/sse/services/antigravityQuota.js",
+      "line": 206,
+      "params": [
+        {
+          "name": "connectionId",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "accessToken",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "providerSpecificData",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "object|null",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "async: resolveConnectionProxyConfig + getAntigravityUsage network + inflight Map dedup \u2014 stays JS"
+    },
+    {
+      "name": "handleAntigravityQuotaError",
+      "file": "src/sse/services/antigravityQuota.js",
+      "line": 262,
+      "params": [
+        {
+          "name": "connectionId",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "status",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "accessToken",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "providerSpecificData",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "number|null",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "async: strike-breaker state machine over module Maps + quota refresh \u2014 stays JS"
+    }
+  ]
+}

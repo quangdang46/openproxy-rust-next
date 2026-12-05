@@ -7,6 +7,7 @@
 Notes: All three exports are Next.js route handlers over
 `@/lib/disabledModelsDb` (`getDisabledModels`/`disableModels`/`enableModels`)
 + `NextResponse.json`/`console.log` — DB-backed, not bridgeable → all
-`js_only`. `exports: []`; port.rs holds `Err("js_only: …")` stubs. `record`
-fails on `next/server` resolution. Gate: all checks pass except
-`recording`/`behavior` (expected). `enable` must NOT be run.
+`js_only`. `exports: []`; port.rs holds compiling `unimplemented!` stubs.
+`record` produces 0 cases (all exports js_only — verified "Recorded 0
+cases"). Gate: all checks pass except `recording`/`behavior` (expected).
+`enable` must NOT be run.

@@ -3,6 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 const { execSync } = require("child_process");
+const { copyRustArtifacts } = require("../../scripts/rust-artifacts.cjs");
 
 const cliDir = path.resolve(__dirname, "..");
 const appDir = path.resolve(cliDir, "..");
@@ -240,6 +241,13 @@ function buildCliPackage() {
     process.exit(1);
   }
   console.log("✅ Copied standalone build\n");
+
+  // Step 3rust: rust-anything .node binaries can't be webpack-bundled or nft-traced
+  // (they live outside the project root); copy referenced crates into app/rust so
+  // rust-runtime/load.js resolves them at runtime (cwd = cliAppDir).
+  console.log("3️⃣ rust Copying rust-anything native artifacts...");
+  copyRustArtifacts({ projectRoot: appDir, repoRoot: path.resolve(appDir, "..", ".."), destDir: cliAppDir });
+  console.log("");
 
   // Step 3a: Copy custom server (injects real socket IP, strips spoofable XFF).
   const customServerSrc = path.join(appDir, "custom-server.js");

@@ -8,9 +8,7 @@
 // oracle together with rust/qoder-cosy/oracle.mjs, which pins the three
 // nondeterminism sources — uuidv4, Date.now, RSA padding — for recording).
 
-import { createRequire } from "node:module";
-const require = createRequire(import.meta.url);
-const rustQoderCosy = require("../../../../../rust/qoder-cosy/index.cjs");
+import rustQoderCosy from "../../../rust-runtime/qoder-cosy.js"
 
 /** Generate a fresh machine UUID (persisted on the connection record). */
 export function generateMachineId() {

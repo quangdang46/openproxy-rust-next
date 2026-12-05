@@ -1,3 +1,5 @@
+import rustMuseWeb from "../../../rust-runtime/muse-web.js"
+
 // muse.ai session facts: cookie parsing and the /api/session renewal flow.
 //
 // Everything here was observed from the public web client and may change
@@ -42,62 +44,30 @@ export class MuseWebTimeoutError extends Error {
   }
 }
 
-const COOKIE_ATTR_NAMES = new Set([
-  "path",
-  "domain",
-  "expires",
-  "max-age",
-  "secure",
-  "httponly",
-  "samesite",
-]);
-
 /**
  * Parse a raw Cookie header string into [{ name, value }] pairs, skipping
  * cookie attributes (Path, Domain, Expires, ...) that are not pairs.
  */
+// Rust port: rust/muse-web. The JS body is disabled; Rust errors propagate.
 export function parseCookiePairs(raw) {
-  return String(raw || "")
-    .split(";")
-    .map((part) => part.trim())
-    .filter(Boolean)
-    .map((part) => {
-      const eq = part.indexOf("=");
-      if (eq === -1) return null;
-      const name = part.slice(0, eq).trim();
-      const value = part.slice(eq + 1).trim();
-      if (!name || !value) return null;
-      if (COOKIE_ATTR_NAMES.has(name.toLowerCase())) return null;
-      return { name, value };
-    })
-    .filter(Boolean);
+  return rustMuseWeb.parseCookiePairs(raw);
 }
 
+// Rust port: rust/muse-web. The JS body is disabled; Rust errors propagate.
 export function cookieHeaderOf(pairs) {
-  return pairs
-    .filter((p) => p.value)
-    .map((p) => `${p.name}=${p.value}`)
-    .join("; ");
+  return rustMuseWeb.cookieHeaderOf(pairs);
 }
 
 /** Missing required session cookies (empty list when the session looks complete). */
+// Rust port: rust/muse-web. The JS body is disabled; Rust errors propagate.
 export function missingSessionCookies(pairs) {
-  const names = new Set(pairs.map((p) => p.name));
-  return SESSION_COOKIES.filter((name) => !names.has(name));
+  return rustMuseWeb.missingSessionCookies(pairs);
 }
 
 /** Playwright addCookies() shape for the .muse.ai domain. */
+// Rust port: rust/muse-web. The JS body is disabled; Rust errors propagate.
 export function toMuseCookies(header) {
-  return parseCookiePairs(header).map(({ name, value }) => ({
-    name,
-    value,
-    domain: ".muse.ai",
-    path: "/",
-    secure: true,
-    httpOnly: false,
-    sameSite: "Lax",
-    expires: -1,
-  }));
+  return rustMuseWeb.toMuseCookies(header);
 }
 
 function readSetCookies(response) {

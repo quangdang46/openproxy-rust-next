@@ -7,10 +7,7 @@
 // lazy refine semantics and the pre-caps kiro gate keep their exact order.
 // Rust errors propagate.
 
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustThinkingLevels = require("../../../../rust/thinking-levels/index.cjs");
+import rustThinkingLevels from "../../rust-runtime/thinking-levels.js"
 
 export function getThinkingLevels(provider, model) {
   return rustThinkingLevels.getThinkingLevels(provider, model);

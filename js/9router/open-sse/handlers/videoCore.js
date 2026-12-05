@@ -3,6 +3,7 @@ import { HTTP_STATUS } from "../config/runtimeConfig.js";
 import { refreshTokenByProvider } from "../services/tokenRefresh.js";
 import { PROVIDER_MEDIA } from "../providers/index.js";
 import { getVideoAdapter } from "./videoProviders/index.js";
+import rustVideoCore from "../../rust-runtime/video-core.js"
 
 // Upstream fetch deadline for video job submission/polling (the job itself is
 // async upstream — this only bounds the HTTP round-trip, not video rendering).
@@ -14,8 +15,10 @@ const VIDEO_FETCH_TIMEOUT_MS = Number(process.env.VIDEO_FETCH_TIMEOUT_MS || 1200
 // which upstream rejects before job creation).
 export const VIDEO_ACTIONS = new Set(["generations", "edits", "extensions"]);
 
+// Rust port: rust/video-core. `handleVideoProxyCore` (fetch/token-refresh
+// IO) and the VIDEO_ACTIONS set stay JS.
 export function getVideoConfig(provider) {
-  return PROVIDER_MEDIA[provider]?.videoConfig || null;
+  return rustVideoCore.getVideoConfig(provider);
 }
 
 function isExecutorDrivenVideo(provider) {
@@ -93,16 +96,9 @@ async function executeExecutorDrivenVideo({ provider, rawBody, credentials, sign
 }
 
 /** Strip bearer tokens / obvious secrets from text destined for clients or logs. */
+// Rust port: rust/video-core.
 export function sanitizeSecrets(text, credentials = null) {
-  if (!text) return text;
-  let out = String(text).replace(/Bearer\s+[A-Za-z0-9._~+/=-]{8,}/gi, "Bearer [redacted]");
-  for (const key of ["accessToken", "refreshToken", "apiKey"]) {
-    const secret = credentials?.[key];
-    if (typeof secret === "string" && secret.length >= 8) {
-      out = out.split(secret).join("[redacted]");
-    }
-  }
-  return out;
+  return rustVideoCore.sanitizeSecrets(text, credentials);
 }
 
 function buildUpstreamUrl(config, action, requestId) {

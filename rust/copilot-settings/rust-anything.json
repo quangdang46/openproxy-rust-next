@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
   "unit": "src/app/api/cli-tools/copilot-settings/",
   "language": "ts",
   "kind": "napi",
@@ -19,7 +19,7 @@
       "type_params": [],
       "uses_instanceof": false,
       "prints": true,
-      "reason": "Next.js route handler: fs/os chatLanguageModels.json + resolveCliApiKey + NextResponse \u2014 stays JS-side"
+      "reason": "Next.js route handler: fs/os chatLanguageModels.json + resolveCliApiKey + NextResponse — stays JS-side"
     },
     {
       "name": "POST",
@@ -39,7 +39,7 @@
       "type_params": [],
       "uses_instanceof": false,
       "prints": true,
-      "reason": "Next.js route handler: fs/os chatLanguageModels.json + resolveCliApiKey + NextResponse \u2014 stays JS-side"
+      "reason": "Next.js route handler: fs/os chatLanguageModels.json + resolveCliApiKey + NextResponse — stays JS-side"
     },
     {
       "name": "DELETE",
@@ -52,7 +52,7 @@
       "type_params": [],
       "uses_instanceof": false,
       "prints": true,
-      "reason": "Next.js route handler: fs/os chatLanguageModels.json + resolveCliApiKey + NextResponse \u2014 stays JS-side"
+      "reason": "Next.js route handler: fs/os chatLanguageModels.json + resolveCliApiKey + NextResponse — stays JS-side"
     }
   ]
 }

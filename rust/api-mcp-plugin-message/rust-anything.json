@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
   "unit": "src/app/api/mcp/[plugin]/message/",
   "language": "ts",
   "kind": "napi",
@@ -12,7 +12,7 @@
       "name": "POST",
       "file": "src/app/api/mcp/[plugin]/message/route.js",
       "line": 7,
-      "reason": "Next.js route handler \u2014 stdioSseBridge child-process messaging + request.json \u2014 IO-bound, stays JS"
+      "reason": "Next.js route handler — stdioSseBridge child-process messaging + request.json — IO-bound, stays JS"
     }
   ]
 }

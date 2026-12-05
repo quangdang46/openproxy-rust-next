@@ -6,6 +6,8 @@
 // pinned), bridge them onto `window`, and drive the request path through them.
 // The hot path never touches the composer, model picker, or bearer tokens.
 
+import rustFirstParty from "../../../rust-runtime/chatgpt-web-first-party.js"
+
 const CHATGPT_ORIGIN = "https://chatgpt.com";
 const CHATGPT_ASSET_PATH_RE =
   /^\/(?:cdn|unauth-mweb|auth-mweb)\/(?:assets|scripts)\/[A-Za-z0-9._-]+\.js$/;
@@ -44,42 +46,9 @@ function exportedName(source, localName) {
  * markers. Minified local/export names are deliberately not pinned and may
  * change on every deployment.
  */
+// Rust port: rust/chatgpt-web-first-party. The JS body is disabled; Rust errors propagate.
 export function parseChatGptWebFirstPartyModuleContract(source) {
-  const finalizeLocal = source.match(
-    /function ([A-Za-z_$][\w$]*)\(e=!1,t=`none`(?:,n=[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)?)?\)\{return [A-Za-z_$][\w$]*\(`finalized`,e,t(?:,n)?\)\}/
-  )?.[1];
-  const enforcement = source.match(
-    /Promise\.all\(\[([A-Za-z_$][\w$]*)\.getEnforcementToken\(t,\{forceSync:!0\}\),([A-Za-z_$][\w$]*)\.getEnforcementToken\(t\)\]\)/
-  );
-  const requestClientLocal = source.match(
-    /([A-Za-z_$][\w$]*)\.safePost\(`\/sentinel\/chat-requirements\/prepare`/
-  )?.[1];
-  const headerBuilderLocal = source.match(
-    /function ([A-Za-z_$][\w$]*)\(e,t,n,r,i,a\)\{let o=\{\};return e\?\.token\?o\[`OpenAI-Sentinel-Chat-Requirements-Token`\]/
-  )?.[1];
-  const proofLocal = enforcement?.[1];
-  const turnstileLocal = enforcement?.[2];
-  if (
-    !finalizeLocal ||
-    !proofLocal ||
-    !turnstileLocal ||
-    !requestClientLocal ||
-    !headerBuilderLocal
-  ) {
-    throw new Error("ChatGPT Web first-party module contract was not found");
-  }
-
-  const contract = {
-    finalizeRequirements: exportedName(source, finalizeLocal),
-    proofManager: exportedName(source, proofLocal),
-    turnstileManager: exportedName(source, turnstileLocal),
-    requestClient: exportedName(source, requestClientLocal),
-    buildSentinelHeaders: exportedName(source, headerBuilderLocal),
-  };
-  if (Object.values(contract).some((value) => value === null)) {
-    throw new Error("ChatGPT Web first-party module contract exports were not found");
-  }
-  return contract;
+  return rustFirstParty.parseChatGptWebFirstPartyModuleContract(source);
 }
 
 function parsePartialChatGptWebFirstPartyModuleContract(source) {
@@ -149,35 +118,15 @@ function requireChatGptAssetUrl(value) {
   return url.toString();
 }
 
+// Rust port: rust/chatgpt-web-first-party. The JS body is disabled; Rust errors propagate.
 export function collectChatGptWebFirstPartyAssetCandidates(resourceUrls, modulePreloadUrls) {
-  return Array.from(new Set([...resourceUrls, ...modulePreloadUrls])).filter((url) => {
-    try {
-      const parsed = new URL(url);
-      return parsed.origin === CHATGPT_ORIGIN && CHATGPT_ASSET_PATH_RE.test(parsed.pathname);
-    } catch {
-      return false;
-    }
-  });
+  return rustFirstParty.collectChatGptWebFirstPartyAssetCandidates(resourceUrls, modulePreloadUrls);
 }
 
 /** Find first-party chunks referenced by an already-loaded ChatGPT module. */
+// Rust port: rust/chatgpt-web-first-party. The JS body is disabled; Rust errors propagate.
 export function extractChatGptWebFirstPartyAssetReferences(source, parentAssetUrl) {
-  const references = [];
-  const seen = new Set();
-  const pattern = /["']\.\/([A-Za-z0-9_-]+\.js)["']/g;
-  for (let match = pattern.exec(source); match; match = pattern.exec(source)) {
-    let assetUrl;
-    try {
-      assetUrl = requireChatGptAssetUrl(new URL(`./${match[1]}`, parentAssetUrl).toString());
-    } catch {
-      continue;
-    }
-    if (!seen.has(assetUrl)) {
-      seen.add(assetUrl);
-      references.push(assetUrl);
-    }
-  }
-  return references;
+  return rustFirstParty.extractChatGptWebFirstPartyAssetReferences(source, parentAssetUrl);
 }
 
 async function readAssetSource(url) {
@@ -438,16 +387,9 @@ export function collectBridgeFailureSignals(page, assetUrl) {
  * violation wins when present: it is the one cause that is a property of
  * chatgpt.com rather than of this install.
  */
+// Rust port: rust/chatgpt-web-first-party. The JS body is disabled; Rust errors propagate.
 export function describeBridgeLoadFailure(signals) {
-  const base = "ChatGPT Web first-party bridge module failed to load";
-  if (signals.length === 0) {
-    return `${base} (no CSP violation, failed request or page error was captured)`;
-  }
-  const ranked =
-    signals.find((signal) => signal.kind === "csp") ??
-    signals.find((signal) => signal.kind === "requestfailed") ??
-    signals[0];
-  return `${base}: ${ranked.kind}: ${ranked.detail}`;
+  return rustFirstParty.describeBridgeLoadFailure(signals);
 }
 
 export async function ensureFirstPartyBridge(page) {
@@ -517,11 +459,9 @@ export async function ensureFirstPartyBridge(page) {
   }
 }
 
+// Rust port: rust/chatgpt-web-first-party. The JS body is disabled; Rust errors propagate.
 export function directModel(selection) {
-  if (selection.kind === "free") return { model: "auto", reason: selection.thinkEnabled };
-  const base = selection.modelLabel === "GPT-5.6 Sol" ? "gpt-5-6" : "gpt-5-5";
-  if (selection.effortIndex === 4) return { model: `${base}-pro`, reason: false };
-  return { model: base, reason: selection.effortIndex > 0 };
+  return rustFirstParty.directModel(selection);
 }
 
 async function registerAttachments(page, requestId, attachments) {

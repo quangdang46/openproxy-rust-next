@@ -3,7 +3,11 @@
 // (must include the durable Clerk `__client` cookie). A short-lived `__session`
 // JWT is minted from Clerk per request; the account uid comes from the minted
 // token's claims. Ported from OmniRoute's uc persona paths.
+import { createRequire } from "node:module";
 import { BaseExecutor } from "./base.js";
+
+const require = createRequire(import.meta.url);
+import rustUcWeb from "../../rust-runtime/executors-uc-web.js"
 
 const UC_ORIGIN = "https://uncensored.com";
 const UC_CLERK_FAPI = "https://clerk.uncensored.com";
@@ -106,12 +110,14 @@ const UC_VIDEO_MODELS = {
   "wan/v2.2-a14b": { name: "Wan v2.2-a14b", t2v: true, i2v: true },
 };
 
+// Rust port: rust/executors-uc-web. The JS body is disabled; Rust errors propagate.
 export function listUcImageModels() {
-  return Object.entries(UC_IMAGE_MODELS).map(([id, spec]) => ({ id, ...spec }));
+  return rustUcWeb.listUcImageModels();
 }
 
+// Rust port: rust/executors-uc-web. The JS body is disabled; Rust errors propagate.
 export function listUcVideoModels() {
-  return Object.entries(UC_VIDEO_MODELS).map(([id, spec]) => ({ id, ...spec }));
+  return rustUcWeb.listUcVideoModels();
 }
 
 function parseCookieJar(header) {

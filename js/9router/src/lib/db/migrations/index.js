@@ -5,7 +5,7 @@ import { createRequire } from "node:module";
 import m001 from "./001-initial.js";
 
 const require = createRequire(import.meta.url);
-const rustMigrations = require("../../../../../../rust/db-migrations/index.cjs");
+import rustMigrations from "../../../../rust-runtime/db-migrations.js"
 
 export const MIGRATIONS = [m001].sort((a, b) => a.version - b.version);
 

@@ -1,4 +1,4 @@
-import sseRust from "../../../../rust/sse/index.cjs";
+import sseRust from "../../rust-runtime/sse.js";
 
 /**
  * SSE frame builders. Rust port: `rust/sse`.

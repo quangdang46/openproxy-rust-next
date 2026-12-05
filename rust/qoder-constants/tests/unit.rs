@@ -1,129 +1,165 @@
-//! Typed domain tests for the Qoder constants API.
+//! Typed domain tests for the qoder-constants real API.
 
 use qoder_constants_rs::{
-    CN_BASES, Credentials, Endpoint, INTL_BASES, Region, StaticModelKey, inference_base, login_url,
-    open_api_base, region_bases, region_of, static_model_config,
+    QoderRegion, RegionBases, get_qoder_static_model_config, qoder_device_token_url,
+    qoder_inference_base, qoder_job_token_exchange_url, qoder_login_url, qoder_model_list_url,
+    qoder_open_api_base, qoder_quota_usage_url, qoder_refresh_token_url, qoder_region_bases,
+    qoder_region_of, qoder_user_info_url, qoder_website_url,
 };
 use serde_json::{Value, json};
 
-#[test]
-fn region_detection_is_exact_string_equality() {
-    assert_eq!(region_of("qoder-cn"), Region::Cn);
-    for other in ["qoder", "qoder-cn ", "", "QODER-CN"] {
-        assert_eq!(region_of(other), Region::Intl, "{other}");
-    }
-    assert_eq!(Region::from_key("cn"), Region::Cn);
-    assert_eq!(Region::from_key("CN"), Region::Intl);
-    assert_eq!(Region::from_key("toString"), Region::Intl);
-    assert_eq!(Region::Intl.as_str(), "intl");
-    assert_eq!(Region::Cn.to_string(), "cn");
+fn s(v: &str) -> Value {
+    Value::String(v.into())
 }
 
 #[test]
-fn region_bases_and_endpoints() {
-    let intl = region_bases(Region::Intl);
-    assert_eq!(intl.chat, "https://api3.qoder.sh");
-    assert_eq!(intl.chat_alt, "https://api2.qoder.sh");
-    assert_eq!(intl.open_api, "https://openapi.qoder.sh");
-    assert_eq!(intl.center, "https://center.qoder.sh");
-    assert_eq!(login_url(Region::Cn), CN_BASES.login);
-    assert_eq!(open_api_base(Region::Cn), "https://openapi.qoder.com.cn");
+fn region_bases_cn_and_intl() {
+    assert_eq!(qoder_region_bases(&s("cn")), Some(RegionBases::CN));
+    assert_eq!(qoder_region_bases(&s("intl")), Some(RegionBases::INTL));
+    // Unknown keys fall back to intl.
+    assert_eq!(qoder_region_bases(&s("mars")), Some(RegionBases::INTL));
+    assert_eq!(qoder_region_bases(&Value::Null), Some(RegionBases::INTL));
+    // ToPropertyKey coercion: ["cn"] → "cn".
+    assert_eq!(qoder_region_bases(&json!(["cn"])), Some(RegionBases::CN));
+    // Prototype-member keys hit the inherited member → None.
+    assert_eq!(qoder_region_bases(&s("__proto__")), None);
+    assert_eq!(qoder_region_bases(&s("constructor")), None);
+    assert_eq!(qoder_region_bases(&s("toString")), None);
+}
+
+#[test]
+fn region_bases_to_value_shape() {
+    let v = RegionBases::INTL.to_value();
+    assert_eq!(v["chat"], s("https://api3.qoder.sh"));
+    assert_eq!(v["chatAlt"], s("https://api2.qoder.sh"));
+    assert_eq!(v["openApi"], s("https://openapi.qoder.sh"));
+    assert_eq!(v["center"], s("https://center.qoder.sh"));
+    assert_eq!(v["login"], s("https://qoder.com/device/selectAccounts"));
+    assert_eq!(v["website"], s("https://qoder.com"));
+}
+
+#[test]
+fn region_of_is_strict() {
+    assert_eq!(qoder_region_of(&s("qoder-cn")), QoderRegion::Cn);
+    assert_eq!(qoder_region_of(&s("qoder-cn ")), QoderRegion::Intl);
+    assert_eq!(qoder_region_of(&json!(["qoder-cn"])), QoderRegion::Intl);
+    assert_eq!(qoder_region_of(&Value::Null), QoderRegion::Intl);
+    assert_eq!(qoder_region_of(&json!(0)), QoderRegion::Intl);
+}
+
+#[test]
+fn url_functions() {
     assert_eq!(
-        Endpoint::RefreshToken.url(Region::Intl),
-        "https://center.qoder.sh/algo/api/v3/user/refresh_token"
+        qoder_device_token_url(&s("cn")),
+        "https://openapi.qoder.com.cn/api/v1/deviceToken/poll"
     );
     assert_eq!(
-        Endpoint::ModelList.url(Region::Cn),
+        qoder_user_info_url(&s("intl")),
+        "https://openapi.qoder.sh/api/v1/userinfo"
+    );
+    assert_eq!(
+        qoder_quota_usage_url(&s("cn")),
+        "https://openapi.qoder.com.cn/api/v2/quota/usage"
+    );
+    assert_eq!(
+        qoder_refresh_token_url(&s("cn")),
+        "https://gateway.qoder.com.cn/algo/api/v3/user/refresh_token"
+    );
+    assert_eq!(
+        qoder_job_token_exchange_url(&s("intl")),
+        "https://openapi.qoder.sh/api/v1/jobToken/exchange"
+    );
+    assert_eq!(
+        qoder_model_list_url(&s("cn")),
         "https://gateway.qoder.com.cn/algo/api/v2/model/list"
     );
+    // Direct-member functions return Option (None = JS undefined).
     assert_eq!(
-        Endpoint::DeviceToken.url(Region::Intl),
-        "https://openapi.qoder.sh/api/v1/deviceToken/poll"
+        qoder_open_api_base(&s("cn")),
+        Some("https://openapi.qoder.com.cn")
     );
     assert_eq!(
-        INTL_BASES.to_value()["chatAlt"],
-        json!("https://api2.qoder.sh")
+        qoder_login_url(&s("intl")),
+        Some("https://qoder.com/device/selectAccounts")
     );
-}
-
-#[test]
-fn unknown_region_key_falls_back_to_intl() {
-    for key in ["x", "", "CN", "__proto__", "constructor"] {
-        let region = Region::from_key(key);
-        assert_eq!(region, Region::Intl, "{key}");
-        assert_eq!(region.bases().chat, INTL_BASES.chat);
-    }
-}
-
-#[test]
-fn inference_base_selects_job_token_alternate() {
-    let jt = Credentials {
-        access_token: Some("jt-abc".into()),
-        ..Credentials::default()
-    };
-    assert_eq!(inference_base(&jt, None), INTL_BASES.chat_alt);
-    let dt = Credentials {
-        access_token: Some("dt-abc".into()),
-        ..Credentials::default()
-    };
-    assert_eq!(inference_base(&dt, None), INTL_BASES.chat);
-    assert_eq!(inference_base(&jt, Some(Region::Cn)), CN_BASES.chat);
-    assert_eq!(inference_base(&dt, Some(Region::Cn)), CN_BASES.chat);
-}
-
-#[test]
-fn inference_base_api_key_and_pt_fallback() {
-    let pt = Credentials {
-        api_key: Some("pt-abc".into()),
-        access_token: Some("jt-abc".into()),
-    };
-    // A truthy apiKey shadows jt- accessToken; pt- stays on api3.
-    assert_eq!(inference_base(&pt, None), INTL_BASES.chat);
-    let api_jt = Credentials {
-        api_key: Some("jt-key".into()),
-        ..Credentials::default()
-    };
-    assert_eq!(inference_base(&api_jt, None), INTL_BASES.chat_alt);
-    let empty_api = Credentials {
-        api_key: Some("".into()),
-        access_token: Some("jt-abc".into()),
-    };
-    assert_eq!(inference_base(&empty_api, None), INTL_BASES.chat_alt);
-}
-
-#[test]
-fn credentials_from_plain_json() {
-    let c = Credentials::from_value(&json!({"apiKey": 0, "accessToken": "jt-x"})).unwrap();
-    assert_eq!(c.api_key, None);
-    assert_eq!(c.access_token.as_deref(), Some("jt-x"));
-    let c = Credentials::from_value(&json!({"$undefined": true})).unwrap();
-    assert_eq!(c, Credentials::default());
-    let c = Credentials::from_value(&json!(["x"])).unwrap();
-    assert_eq!(c, Credentials::default());
-    assert!(Credentials::from_value(&json!({"accessToken": 42})).is_err());
-}
-
-#[test]
-fn static_model_config_is_a_fresh_block_with_caller_key() {
+    assert_eq!(qoder_website_url(&s("cn")), Some("https://qoder.com.cn"));
+    // Prototype hit: member functions → None, interpolating ones → "undefined/...".
+    assert_eq!(qoder_open_api_base(&s("__proto__")), None);
+    assert_eq!(qoder_login_url(&s("hasOwnProperty")), None);
     assert_eq!(
-        StaticModelKey::from_key("smodel"),
-        Some(StaticModelKey::Sonus)
+        qoder_device_token_url(&s("__proto__")),
+        "undefined/api/v1/deviceToken/poll"
     );
     assert_eq!(
-        StaticModelKey::from_key("cmodel"),
-        Some(StaticModelKey::Cantus)
+        qoder_model_list_url(&s("valueOf")),
+        "undefined/algo/api/v2/model/list"
     );
-    assert_eq!(StaticModelKey::from_key("toString"), None);
-    let cfg = static_model_config(&Value::from("smodel")).unwrap();
-    assert_eq!(cfg.to_value()["display_name"], json!("Sonus"));
-    assert_eq!(cfg.to_value()["max_input_tokens"], json!(180000));
-    assert_eq!(cfg.format, json!("openai"));
-    assert_eq!(cfg.source, json!("system"));
-    assert_eq!(cfg.is_vl, json!(true));
-    assert_eq!(cfg.is_reasoning, json!(true));
-    let cfg = static_model_config(&Value::from("cmodel")).unwrap();
-    assert_eq!(cfg.to_value()["display_name"], json!("Cantus"));
-    assert_eq!(cfg.to_value()["key"], json!("cmodel"));
-    assert_eq!(static_model_config(&Value::from("x")), None);
-    assert_eq!(static_model_config(&Value::Null), None);
+}
+
+#[test]
+fn inference_base_region_and_tokens() {
+    // CN region wins regardless of credentials.
+    assert_eq!(
+        qoder_inference_base(&Value::Null, Some(&s("cn"))).unwrap(),
+        "https://gateway.qoder.com.cn"
+    );
+    // jt- apiKey → api2 (intl only).
+    assert_eq!(
+        qoder_inference_base(&json!({"apiKey": "jt-abc"}), None).unwrap(),
+        "https://api2.qoder.sh"
+    );
+    // pt- apiKey falls through to api3.
+    assert_eq!(
+        qoder_inference_base(&json!({"apiKey": "pt-abc"}), None).unwrap(),
+        "https://api3.qoder.sh"
+    );
+    // apiKey non-jt but accessToken jt- → api2.
+    assert_eq!(
+        qoder_inference_base(
+            &json!({"apiKey": "sk-1", "accessToken": "jt-xyz"}),
+            Some(&Value::Null)
+        )
+        .unwrap(),
+        "https://api2.qoder.sh"
+    );
+    // dt- device token → api3.
+    assert_eq!(
+        qoder_inference_base(&json!({"apiKey": "dt-abc"}), None).unwrap(),
+        "https://api3.qoder.sh"
+    );
+    // accessToken truthy non-string → TypeError (only reached when the
+    // effective raw token is a non-pt string).
+    assert!(qoder_inference_base(&json!({"apiKey": "abc", "accessToken": 5}), None).is_err());
+    // Falsy accessToken → "" → no throw.
+    assert_eq!(
+        qoder_inference_base(&json!({"apiKey": "abc", "accessToken": ""}), None).unwrap(),
+        "https://api3.qoder.sh"
+    );
+}
+
+#[test]
+fn static_model_config() {
+    let smodel = get_qoder_static_model_config(&s("smodel")).unwrap();
+    assert_eq!(smodel["key"], s("smodel"));
+    assert_eq!(smodel["display_name"], s("Sonus"));
+    assert_eq!(smodel["is_vl"], Value::Bool(true));
+    assert_eq!(smodel["is_reasoning"], Value::Bool(true));
+    assert_eq!(smodel["max_input_tokens"], json!(180000));
+    assert_eq!(smodel["format"], s("openai"));
+
+    let cmodel = get_qoder_static_model_config(&s("cmodel")).unwrap();
+    assert_eq!(cmodel["display_name"], s("Cantus"));
+
+    // Caller's key echoed verbatim — array key coerces via ToPropertyKey.
+    let keyed = get_qoder_static_model_config(&json!(["smodel"])).unwrap();
+    assert_eq!(keyed["key"], json!(["smodel"]));
+    assert_eq!(keyed["display_name"], s("Sonus"));
+
+    // Prototype-member key → {key} only.
+    let proto = get_qoder_static_model_config(&s("__proto__")).unwrap();
+    assert_eq!(proto, json!({"key": "__proto__"}));
+
+    // Unknown keys → null.
+    assert_eq!(get_qoder_static_model_config(&s("gpt-4")), None);
+    assert_eq!(get_qoder_static_model_config(&Value::Null), None);
 }

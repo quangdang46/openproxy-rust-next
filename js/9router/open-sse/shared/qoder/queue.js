@@ -21,10 +21,7 @@
  * tree and parses JSON-encoded string fields as it goes.
  */
 
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustQoderQueue = require("../../../../../rust/qoder-queue/index.cjs");
+import rustQoderQueue from "../../../rust-runtime/qoder-queue.js"
 
 export const QODER_QUEUE_CODE = "10605";
 export const QODER_MODEL_QUEUE_MAX_WAIT_ENV = "QODER_MODEL_QUEUE_MAX_WAIT_MS";

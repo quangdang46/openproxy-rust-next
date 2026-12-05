@@ -1,8 +1,6 @@
 //! JS bindings for `cli/src/cli/commands/show.js`: generated from the signatures in `port.rs` by rust-anything.
 //! Regenerate with `rust-anything refresh` after changing them.
 
-use napi_derive::napi;
-
 pub mod js;
 pub mod port;
 pub mod utf16;
@@ -38,21 +36,5 @@ async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -
     }
 }
 
-/// `run`.
-#[napi(js_name = "run")]
-pub async fn run(argv: String) -> napi::Result<String> {
-    run_async(async move {
-        let argv = crate::js::from_json(&argv)?;
-        let mut stdout = String::new();
-        let (ret, error): (serde_json::Value, Option<String>) =
-            match port::run(argv, &mut stdout).await {
-                Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-                Err(e) => (crate::js::undefined(), Some(e)),
-            };
-        let mut after = serde_json::Map::new();
-        crate::js::to_json(
-            &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
-        )
-    })
-    .await
-}
+// `run` is js_only (TOOLS-registry/fs IO) — no napi export; the JS original
+// stays in place. port.rs keeps the stub for reference.

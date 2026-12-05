@@ -1,0 +1,12 @@
+{"fn":"flattenQuery","args":[{}],"error":"messages is not iterable"}
+{"fn":"flattenQuery","args":["x"],"ok":"[{\"type\":\"text\",\"data\":{\"content\":\"\"}}]"}
+{"fn":"flattenQuery","args":[null],"error":"messages is not iterable"}
+{"fn":"flattenQuery","args":[{"a":"b"}],"error":"messages is not iterable"}
+{"fn":"flattenQuery","args":[0],"error":"messages is not iterable"}
+{"fn":"flattenQuery","args":[["a",1]],"ok":"[{\"type\":\"text\",\"data\":{\"content\":\"\\n\\n\"}}]"}
+{"fn":"flattenQuery","args":[{"a":{"b":"c"}}],"error":"messages is not iterable"}
+{"fn":"flattenQuery","args":[[]],"ok":"[{\"type\":\"text\",\"data\":{\"content\":\"\"}}]"}
+{"fn":"flattenQuery","args":[true],"error":"messages is not iterable"}
+{"fn":"flattenQuery","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"messages is not iterable"}
+{"fn":"flattenQuery","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"messages is not iterable"}
+{"fn":"flattenQuery","args":[[3,1,2]],"ok":"[{\"type\":\"text\",\"data\":{\"content\":\"\\n\\n\\n\\n\"}}]"}

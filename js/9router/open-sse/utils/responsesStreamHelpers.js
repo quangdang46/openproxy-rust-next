@@ -1,10 +1,7 @@
 // Helpers for OpenAI Responses API streaming termination + event framing
 import { FORMATS } from "../translator/formats.js";
 import { formatSSE } from "./streamHelpers.js";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustHelpers = require("../../../../rust/responses-stream-helpers/index.cjs");
+import rustHelpers from "../../rust-runtime/responses-stream-helpers.js"
 
 // Ported to Rust: rust/responses-stream-helpers (pure event-name/status logic;
 // the terminal-event set lives in the Rust port).

@@ -1,150 +1,150 @@
 {
- "schema": "rust-anything/bridge@1",
- "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
- "unit": "open-sse/executors/grok-cli.js",
- "language": "ts",
- "kind": "napi",
- "crate_name": "executors-grok_cli",
- "exports": [
-  {
-   "name": "countGrokCliUserTurns",
-   "file": "open-sse/executors/grok-cli.js",
-   "line": 72,
-   "params": [
+  "schema": "rust-anything/bridge@1",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
+  "unit": "open-sse/executors/grok-cli.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "executors-grok_cli",
+  "exports": [
     {
-     "name": "input",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  },
-  {
-   "name": "normalizeGrokCliEffort",
-   "file": "open-sse/executors/grok-cli.js",
-   "line": 124,
-   "params": [
-    {
-     "name": "value",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  },
-  {
-   "name": "normalizeGrokCliInput",
-   "file": "open-sse/executors/grok-cli.js",
-   "line": 209,
-   "params": [
-    {
-     "name": "body",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "mutates": [
-    "body"
-   ]
-  }
- ],
- "classes": [],
- "js_only": [
-  {
-   "name": "GrokCliExecutor",
-   "file": "open-sse/executors/grok-cli.js",
-   "line": 340,
-   "reason": "class: extends another class, async or generator method `refreshCredentials`, async or generator method `execute`"
-  },
-  {
-   "name": "_resetGrokCliTurnStore",
-   "file": "open-sse/executors/grok-cli.js",
-   "line": 115,
-   "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
-  },
-  {
-   "name": "resolveGrokCliTurnIdx",
-   "file": "open-sse/executors/grok-cli.js",
-   "line": 89,
-   "params": [
-    {
-     "name": "sessionId",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "countGrokCliUserTurns",
+      "file": "open-sse/executors/grok-cli.js",
+      "line": 72,
+      "params": [
+        {
+          "name": "input",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
     },
     {
-     "name": "input",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "normalizeGrokCliEffort",
+      "file": "open-sse/executors/grok-cli.js",
+      "line": 124,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
     },
     {
-     "name": "requestKey",
-     "ts_type": "unknown",
-     "optional": true,
-     "rest": false
+      "name": "normalizeGrokCliInput",
+      "file": "open-sse/executors/grok-cli.js",
+      "line": 209,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "mutates": [
+        "body"
+      ]
     }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "module sessionTurnStore Map + requestTurnStore WeakMap + Date.now + MEMORY_CONFIG TTL \u2014 mutable module state"
-  },
-  {
-   "name": "_getGrokCliTurnStoreSize",
-   "file": "open-sse/executors/grok-cli.js",
-   "line": 120,
-   "params": [],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "reads module sessionTurnStore size \u2014 mutable module state"
-  },
-  {
-   "name": "resolveGrokCliSessionId",
-   "file": "open-sse/executors/grok-cli.js",
-   "line": 133,
-   "params": [
+  ],
+  "classes": [],
+  "js_only": [
     {
-     "name": "credentials",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "GrokCliExecutor",
+      "file": "open-sse/executors/grok-cli.js",
+      "line": 340,
+      "reason": "class: extends another class, async or generator method `refreshCredentials`, async or generator method `execute`"
     },
     {
-     "name": "body",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "_resetGrokCliTurnStore",
+      "file": "open-sse/executors/grok-cli.js",
+      "line": 115,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "resolveGrokCliTurnIdx",
+      "file": "open-sse/executors/grok-cli.js",
+      "line": 89,
+      "params": [
+        {
+          "name": "sessionId",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "input",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "requestKey",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "module sessionTurnStore Map + requestTurnStore WeakMap + Date.now + MEMORY_CONFIG TTL — mutable module state"
+    },
+    {
+      "name": "_getGrokCliTurnStoreSize",
+      "file": "open-sse/executors/grok-cli.js",
+      "line": 120,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "reads module sessionTurnStore size — mutable module state"
+    },
+    {
+      "name": "resolveGrokCliSessionId",
+      "file": "open-sse/executors/grok-cli.js",
+      "line": 133,
+      "params": [
+        {
+          "name": "credentials",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "delegates to open-sse/utils/sessionManager.js resolveSessionId — already ported in rust/session-manager (cannot path-dep)"
     }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "delegates to open-sse/utils/sessionManager.js resolveSessionId \u2014 already ported in rust/session-manager (cannot path-dep)"
-  }
- ]
+  ]
 }

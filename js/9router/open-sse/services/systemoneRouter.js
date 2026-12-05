@@ -9,7 +9,7 @@ import { createRequire } from "node:module";
 // The four pure sync exports are ported to Rust (rust/systemone-router). The
 // sticky-session store fns and the tuning consts stay JS-side.
 const require = createRequire(import.meta.url);
-const rustSOR = require("../../../../rust/systemone-router/index.cjs");
+import rustSOR from "../../rust-runtime/systemone-router.js"
 
 // The port reports V8-style "TypeError: …" reasons; restore the class.
 function callRust(fn, ...args) {

@@ -1,140 +1,140 @@
 {
- "schema": "rust-anything/bridge@1",
- "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
- "unit": "open-sse/executors/perplexity-web.js",
- "language": "ts",
- "kind": "napi",
- "crate_name": "executors-perplexity_web",
- "exports": [
-  {
-   "name": "parseOpenAIMessages",
-   "file": "open-sse/executors/perplexity-web.js",
-   "line": 138,
-   "params": [
+  "schema": "rust-anything/bridge@1",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
+  "unit": "open-sse/executors/perplexity-web.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "executors-perplexity_web",
+  "exports": [
     {
-     "name": "messages",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  },
-  {
-   "name": "buildQuery",
-   "file": "open-sse/executors/perplexity-web.js",
-   "line": 195,
-   "params": [
-    {
-     "name": "parsed",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "parseOpenAIMessages",
+      "file": "open-sse/executors/perplexity-web.js",
+      "line": 138,
+      "params": [
+        {
+          "name": "messages",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
     },
     {
-     "name": "followUpUuid",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "buildQuery",
+      "file": "open-sse/executors/perplexity-web.js",
+      "line": 195,
+      "params": [
+        {
+          "name": "parsed",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "followUpUuid",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "tools",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
     },
     {
-     "name": "tools",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  },
-  {
-   "name": "formatToolsHint",
-   "file": "open-sse/executors/perplexity-web.js",
-   "line": 184,
-   "params": [
-    {
-     "name": "tools",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  },
-  {
-   "name": "sessionKey",
-   "file": "open-sse/executors/perplexity-web.js",
-   "line": 40,
-   "params": [
-    {
-     "name": "history",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  }
- ],
- "classes": [],
- "js_only": [
-  {
-   "name": "PerplexityWebExecutor",
-   "file": "open-sse/executors/perplexity-web.js",
-   "line": 391,
-   "reason": "class: extends another class, async or generator method `execute`"
-  },
-  {
-   "name": "buildPplxRequestBody",
-   "file": "open-sse/executors/perplexity-web.js",
-   "line": 160,
-   "params": [
-    {
-     "name": "query",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "formatToolsHint",
+      "file": "open-sse/executors/perplexity-web.js",
+      "line": 184,
+      "params": [
+        {
+          "name": "tools",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
     },
     {
-     "name": "mode",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    },
-    {
-     "name": "modelPref",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    },
-    {
-     "name": "followUpUuid",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "sessionKey",
+      "file": "open-sse/executors/perplexity-web.js",
+      "line": 40,
+      "params": [
+        {
+          "name": "history",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
     }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "crypto.randomUUID() x2 + Intl timezone \u2014 nondeterministic; stays JS-side"
-  }
- ]
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "PerplexityWebExecutor",
+      "file": "open-sse/executors/perplexity-web.js",
+      "line": 391,
+      "reason": "class: extends another class, async or generator method `execute`"
+    },
+    {
+      "name": "buildPplxRequestBody",
+      "file": "open-sse/executors/perplexity-web.js",
+      "line": 160,
+      "params": [
+        {
+          "name": "query",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "mode",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "modelPref",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "followUpUuid",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "crypto.randomUUID() x2 + Intl timezone — nondeterministic; stays JS-side"
+    }
+  ]
 }

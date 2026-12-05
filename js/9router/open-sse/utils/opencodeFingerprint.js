@@ -26,7 +26,7 @@ import { createRequire } from "node:module";
 // retargetToolChoice, aliasHistoryToolCalls, restoreToolNames. The env-prompt
 // and WeakMap orchestrators stay JS-side (process.env/os bound, identity-keyed).
 const require = createRequire(import.meta.url);
-const rustOF = require("../../../../rust/opencode-fingerprint/index.cjs");
+import rustOF from "../../rust-runtime/opencode-fingerprint.js"
 
 /** Names required by the upstream free-tier gate. */
 export const OPENCODE_FINGERPRINT_TOOLS = ["read", "shell"];

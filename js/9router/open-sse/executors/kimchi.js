@@ -1,5 +1,6 @@
 import { DefaultExecutor } from "./default.js";
 import { getCachedKimchiModelMetadata } from "../services/kimchiModels.js";
+import rustKimchiStrip from "../../rust-runtime/kimchi-strip.js"
 
 const TOP_LEVEL_OPENAI_GATEWAY_DROPS = [
   "anthropic_version",
@@ -72,18 +73,14 @@ function stripToolArtifacts(body) {
 // runs `injectReasoningContent` first and may inject a 1-char placeholder
 // (" ") for upstream validation; the placeholder is small (no token cost
 // worth stripping) and stripping it would re-trigger upstream to complain
-// about missing reasoning on the next turn. Threshold matches the
-// placeholder length with a safety margin.
-const REASONING_PLACEHOLDER_MAX_LEN = 8;
+// about missing reasoning on the next turn. The placeholder-length
+// threshold lives in the Rust port (rust/kimchi-strip).
 
+// Rust port: rust/kimchi-strip. Mutates `body` in place and returns
+// undefined, exactly like the JS original (the index.cjs shim writes the
+// port's return value back onto the argument).
 export function stripReasoningContent(body) {
-  if (!Array.isArray(body?.messages)) return;
-  for (const msg of body.messages) {
-    if (msg && msg.role === "assistant" && typeof msg.reasoning_content === "string"
-        && msg.reasoning_content.length > REASONING_PLACEHOLDER_MAX_LEN) {
-      delete msg.reasoning_content;
-    }
-  }
+  return rustKimchiStrip.stripReasoningContent(body);
 }
 
 function isAnthropicBackedKimchiModel(model) {

@@ -49,6 +49,7 @@ module.exports = { ...native }
 const specs = {
   crc32: [[1], 'json', false],
   encodeEventFrame: [[1, 1], 'json', false],
+  parseEventFrame: [[1, 1], 'json', false],
 }
 const classes = {
 

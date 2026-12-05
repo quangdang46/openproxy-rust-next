@@ -1,0 +1,141 @@
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "claude", "expiresAt": 1800001440000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "claude", "expiresAt": 1800003240000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "claude", "expiresAt": 1800003600000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "claude", "expiresAt": 1800003960000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "claude", "expiresAt": 1800010800000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "claude", "expiresAt": 1800018000000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "claude", "expiresAt": 1800072000000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "claude", "expiresAt": 1800090000000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "iflow", "expiresAt": 1800001440000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "iflow", "expiresAt": 1800003240000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "iflow", "expiresAt": 1800003600000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "iflow", "expiresAt": 1800003960000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "iflow", "expiresAt": 1800010800000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "iflow", "expiresAt": 1800018000000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "iflow", "expiresAt": 1800072000000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "iflow", "expiresAt": 1800090000000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "codex", "expiresAt": 1800001440000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "codex", "expiresAt": 1800003240000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "codex", "expiresAt": 1800003600000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "codex", "expiresAt": 1800003960000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "codex", "expiresAt": 1800010800000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "codex", "expiresAt": 1800018000000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "codex", "expiresAt": 1800072000000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "codex", "expiresAt": 1800090000000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "kimi", "expiresAt": 1800001440000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "kimi", "expiresAt": 1800003240000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "kimi", "expiresAt": 1800003600000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "kimi", "expiresAt": 1800003960000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "kimi", "expiresAt": 1800010800000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "kimi", "expiresAt": 1800018000000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "kimi", "expiresAt": 1800072000000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "kimi", "expiresAt": 1800090000000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800001440000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800003240000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800003600000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800003960000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800010800000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800018000000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800072000000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800090000000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "constructor", "expiresAt": 1800001440000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "constructor", "expiresAt": 1800003240000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "constructor", "expiresAt": 1800003600000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "constructor", "expiresAt": 1800003960000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "constructor", "expiresAt": 1800010800000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "constructor", "expiresAt": 1800018000000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "constructor", "expiresAt": 1800072000000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "constructor", "expiresAt": 1800090000000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "toString", "expiresAt": 1800001440000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "toString", "expiresAt": 1800003240000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "toString", "expiresAt": 1800003600000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "toString", "expiresAt": 1800003960000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "toString", "expiresAt": 1800010800000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "toString", "expiresAt": 1800018000000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "toString", "expiresAt": 1800072000000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "toString", "expiresAt": 1800090000000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "hasOwnProperty", "expiresAt": 1800001440000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "hasOwnProperty", "expiresAt": 1800003240000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "hasOwnProperty", "expiresAt": 1800003600000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "hasOwnProperty", "expiresAt": 1800003960000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "hasOwnProperty", "expiresAt": 1800010800000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "hasOwnProperty", "expiresAt": 1800018000000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "hasOwnProperty", "expiresAt": 1800072000000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "hasOwnProperty", "expiresAt": 1800090000000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "kimi-coding", "expiresAt": 1800001440000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "kimi-coding", "expiresAt": 1800003240000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "kimi-coding", "expiresAt": 1800003600000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "kimi-coding", "expiresAt": 1800003960000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "kimi-coding", "expiresAt": 1800010800000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "kimi-coding", "expiresAt": 1800018000000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "kimi-coding", "expiresAt": 1800072000000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "kimi-coding", "expiresAt": 1800090000000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "claude", "expiresAt": 1800014400000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "claude", "expiresAt": 1800014399999}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "iflow", "expiresAt": 1800086400000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "iflow", "expiresAt": 1800086399999}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800001800000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800001799999}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": 1799999999000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "claude", "expiresAt": 0}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "OAuth", "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "OAUTH", "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "o_auth", "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "o_au_th", "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": " oauth ", "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth\t", "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "apiKey", "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "", "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": null, "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": 0, "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": false, "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": 123, "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": ["oauth"], "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": {"a": 1}, "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "x", "provider": "unknown", "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": 1, "provider": "unknown", "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": true, "provider": "unknown", "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "", "provider": "unknown", "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": 0, "provider": "unknown", "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": false, "provider": "unknown", "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": null, "provider": "unknown", "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": {"$undefined": true}, "provider": "unknown", "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": null, "tokenExpiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": "", "tokenExpiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": null, "tokenExpiresAt": null}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800003600000, "tokenExpiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800000060.0}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": "2030-01-01T00:00:00Z"}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": "2000-01-01T00:00:00Z"}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": "garbage"}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": " "}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": true}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": false, "tokenExpiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": [2020]}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": {"$num": "NaN"}}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": {"$num": "Infinity"}}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": {"$num": "-Infinity"}}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": -5}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": 1000000000000.0}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": 999999999999}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": null, "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": 0, "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": false, "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "", "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": 123, "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": ["claude"], "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": {"a": 1}, "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": {"$undefined": true}, "expiresAt": 1800000060000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[null, "str", 5, true, [], [1, 2], {"authType": "oauth", "refreshToken": "r", "expiresAt": 1800000001000}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[[{"authType": "oauth", "refreshToken": "r", "expiresAt": 1800000001000, "provider": "claude"}, null, "x", {"authType": "api", "refreshToken": "r", "expiresAt": 1799999999999}]], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "claude", "expiresAt": 1800010800000}, {"authType": "oauth", "refreshToken": "rt", "provider": "iflow", "expiresAt": 1800090000000}, {"authType": "oauth", "refreshToken": "rt", "provider": "codex", "expiresAt": 1800001200000}, {"authType": "oauth", "refreshToken": "rt", "provider": "codex", "expiresAt": 1800002400000}, {"authType": "apiKey", "refreshToken": "r", "expiresAt": 1799999999999}, {"authType": "oauth", "refreshToken": "", "expiresAt": 1799999999999}], 1800000000000]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": "2000-01-01T00:00:00Z"}], {"$undefined": true}]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "claude", "expiresAt": "2999-01-01T00:00:00Z"}], {"$undefined": true}]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "claude", "expiresAt": "2000-01-01T00:00:00Z"}]]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800000060000}], "garbage"]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800000060000}], null]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800000060000}], {"$undefined": true}]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800000060000}], {"$num": "NaN"}]}
+{"fn": "selectConnectionsNeedingRefresh", "args": [[{"authType": "oauth", "refreshToken": "rt", "provider": "unknown", "expiresAt": 1800000060000}], -1]}

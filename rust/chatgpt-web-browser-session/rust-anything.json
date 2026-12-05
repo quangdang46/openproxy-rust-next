@@ -1,43 +1,43 @@
 {
- "schema": "rust-anything/bridge@1",
- "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
- "unit": "open-sse/executors/chatgpt-web/browserSession.js",
- "language": "ts",
- "kind": "napi",
- "crate_name": "chatgpt-web-browser-session",
- "exports": [
-  {
-   "name": "parseChatGptWebDirectConversation",
-   "file": "open-sse/executors/chatgpt-web/browserSession.js",
-   "line": 91,
-   "params": [
+  "schema": "rust-anything/bridge@1",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
+  "unit": "open-sse/executors/chatgpt-web/browserSession.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "chatgpt-web-browser-session",
+  "exports": [
     {
-     "name": "sseText",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "parseChatGptWebDirectConversation",
+      "file": "open-sse/executors/chatgpt-web/browserSession.js",
+      "line": 91,
+      "params": [
+        {
+          "name": "sseText",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
     }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  }
- ],
- "classes": [],
- "js_only": [
-  {
-   "name": "PlaywrightChatGptWebBrowserSession",
-   "file": "open-sse/executors/chatgpt-web/browserSession.js",
-   "line": 128,
-   "reason": "class: async or generator method `start`, async or generator method `submitPrompt`"
-  },
-  {
-   "name": "runChatGptWebBrowserTurn",
-   "file": "open-sse/executors/chatgpt-web/browserSession.js",
-   "line": 181,
-   "reason": "setTimeout/Promise.race timers + Playwright session IO"
-  }
- ]
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "PlaywrightChatGptWebBrowserSession",
+      "file": "open-sse/executors/chatgpt-web/browserSession.js",
+      "line": 128,
+      "reason": "class: async or generator method `start`, async or generator method `submitPrompt`"
+    },
+    {
+      "name": "runChatGptWebBrowserTurn",
+      "file": "open-sse/executors/chatgpt-web/browserSession.js",
+      "line": 181,
+      "reason": "setTimeout/Promise.race timers + Playwright session IO"
+    }
+  ]
 }

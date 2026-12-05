@@ -2,6 +2,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
+import rustMimoAccount from "../../rust-runtime/mimo-account.js"
+
 import { proxyAwareFetch } from "../utils/proxyFetch.js";
 
 /**
@@ -138,9 +140,9 @@ function cookieHeader(jar) {
  * Resolve the account-service base URL for a connection.
  * @param {object|null} providerSpecificData - may carry `region` ("cn"|"sgp"|"ams"|"ru"|"in")
  */
+// Rust port: rust/mimo-account. The JS body is disabled; Rust errors propagate.
 export function resolveMimoServerBase(providerSpecificData = null) {
-  const region = String(providerSpecificData?.region || "").toLowerCase();
-  return API_BASE_BY_REGION[region] || DEFAULT_API_BASE;
+  return rustMimoAccount.resolveMimoServerBase(providerSpecificData);
 }
 
 /**

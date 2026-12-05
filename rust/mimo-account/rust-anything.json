@@ -1,55 +1,55 @@
 {
- "schema": "rust-anything/bridge@1",
- "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
- "unit": "open-sse/shared/mimoAccount.js",
- "language": "ts",
- "kind": "napi",
- "crate_name": "mimo-account",
- "exports": [
-  {
-   "name": "resolveMimoServerBase",
-   "file": "open-sse/shared/mimoAccount.js",
-   "line": 141,
-   "params": [
+  "schema": "rust-anything/bridge@1",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
+  "unit": "open-sse/shared/mimoAccount.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "mimo-account",
+  "exports": [
     {
-     "name": "providerSpecificData",
-     "ts_type": "object|null",
-     "optional": true,
-     "rest": false
+      "name": "resolveMimoServerBase",
+      "file": "open-sse/shared/mimoAccount.js",
+      "line": 141,
+      "params": [
+        {
+          "name": "providerSpecificData",
+          "ts_type": "object|null",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
     }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  }
- ],
- "classes": [],
- "js_only": [
-  {
-   "name": "invalidateMimoAccountCookieCache",
-   "file": "open-sse/shared/mimoAccount.js",
-   "line": 287,
-   "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
-  },
-  {
-   "name": "readDesktopPassToken",
-   "file": "open-sse/shared/mimoAccount.js",
-   "line": 108,
-   "reason": "node:fs read of MiMo Desktop cookie DB"
-  },
-  {
-   "name": "getMimoAccountCookie",
-   "file": "open-sse/shared/mimoAccount.js",
-   "line": 299,
-   "reason": "proxyAwareFetch network IO + module-level cookie cache"
-  },
-  {
-   "name": "getMimoAccountUsage",
-   "file": "open-sse/shared/mimoAccount.js",
-   "line": 313,
-   "reason": "proxyAwareFetch network IO"
-  }
- ]
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "invalidateMimoAccountCookieCache",
+      "file": "open-sse/shared/mimoAccount.js",
+      "line": 287,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "readDesktopPassToken",
+      "file": "open-sse/shared/mimoAccount.js",
+      "line": 108,
+      "reason": "node:fs read of MiMo Desktop cookie DB"
+    },
+    {
+      "name": "getMimoAccountCookie",
+      "file": "open-sse/shared/mimoAccount.js",
+      "line": 299,
+      "reason": "proxyAwareFetch network IO + module-level cookie cache"
+    },
+    {
+      "name": "getMimoAccountUsage",
+      "file": "open-sse/shared/mimoAccount.js",
+      "line": 313,
+      "reason": "proxyAwareFetch network IO"
+    }
+  ]
 }

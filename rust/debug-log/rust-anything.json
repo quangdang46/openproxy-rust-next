@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
   "unit": "open-sse/utils/debugLog.js",
   "language": "ts",
   "kind": "napi",
@@ -32,7 +32,7 @@
       "type_params": [],
       "uses_instanceof": false,
       "prints": true,
-      "reason": "console side effect (console.log) gated on NODE_ENV module state \u2014 stays JS"
+      "reason": "console side effect (console.log) gated on NODE_ENV module state — stays JS"
     }
   ]
 }

@@ -1,0 +1,30 @@
+{"fn":"mergeWithDefaults","args":[null]}
+{"fn":"mergeWithDefaults","args":[{"$undefined":true}]}
+{"fn":"mergeWithDefaults","args":[false]}
+{"fn":"mergeWithDefaults","args":[true]}
+{"fn":"mergeWithDefaults","args":[0]}
+{"fn":"mergeWithDefaults","args":[{"$num":"NaN"}]}
+{"fn":"mergeWithDefaults","args":[{"$num":"42"}]}
+{"fn":"mergeWithDefaults","args":[""]}
+{"fn":"mergeWithDefaults","args":["ab"]}
+{"fn":"mergeWithDefaults","args":["é😀"]}
+{"fn":"mergeWithDefaults","args":[{"$utf16":[104,105]}]}
+{"fn":"mergeWithDefaults","args":[[]]}
+{"fn":"mergeWithDefaults","args":[[1,"x",null,true]]}
+{"fn":"mergeWithDefaults","args":[{}]}
+{"fn":"mergeWithDefaults","args":[{"cloudEnabled":true}]}
+{"fn":"mergeWithDefaults","args":[{"cloudEnabled":null,"stickyRoundRobinLimit":0}]}
+{"fn":"mergeWithDefaults","args":[{"outboundProxyEnabled":{"$undefined":true},"outboundProxyUrl":" http://proxy:8080 "}]}
+{"fn":"mergeWithDefaults","args":[{"outboundProxyEnabled":{"$undefined":true},"outboundProxyUrl":"   "}]}
+{"fn":"mergeWithDefaults","args":[{"outboundProxyEnabled":{"$undefined":true}}]}
+{"fn":"mergeWithDefaults","args":[{"outboundProxyUrl":"http://x"}]}
+{"fn":"mergeWithDefaults","args":[{"capacityAdapter":{"vision":{"models":["oc/mimo-v2.5-free","keep",1,null]},"pdf":{"models":"no"},"x":5,"y":null}}]}
+{"fn":"mergeWithDefaults","args":[{"capacityAdapter":[]}]}
+{"fn":"mergeWithDefaults","args":[{"capacityAdapter":"str"}]}
+{"fn":"mergeWithDefaults","args":[{"capacityAdapter":null}]}
+{"fn":"mergeWithDefaults","args":[{"capacityAdapter":{"vision":{"models":["oc/mimo-v2.5-free"]},"weird":{"models":[1,null,{"$undefined":true}]}}}]}
+{"fn":"mergeWithDefaults","args":[{"zzz":1,"capacityAdapter":{"audioInput":{"models":["oc/mimo-v2.5-free","oc/mimo-v2.5-free"]}}}]}
+{"fn":"mergeWithDefaults","args":[{"providerStrategies":{"a":{"b":1}},"comboStrategies":[]}]}
+{"fn":"mergeWithDefaults","args":[{"headroomUrl":"http://custom:9"}]}
+{"fn":"mergeWithDefaults","args":[{"$bigint":"123"}]}
+{"fn":"mergeWithDefaults","args":[{"$map":[["a",1]]}]}

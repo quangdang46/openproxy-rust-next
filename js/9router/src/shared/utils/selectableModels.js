@@ -1,4 +1,5 @@
 import { applyQoderModelNames } from "@/shared/utils/providerCustomModels";
+import rustSharedUtils from "../../../rust-runtime/shared-utils.js"
 // Model-set resolution for dashboard callers that need "the models a user can
 // currently route to". The rules mirror ModelSelectModal's picker memo (kept in
 // sync by hand for now — adopting this module there is the follow-up that would
@@ -366,16 +367,7 @@ export function buildModelGroups({
  * ("alias/model-id"). Used by "Add All Active Models"; the picker reads groups
  * directly so it keeps names/kinds.
  */
+// Rust port: rust/shared-utils. The JS body is disabled; Rust errors propagate.
 export function collectModelValues(groups) {
-  const values = [];
-  const seen = new Set();
-  Object.values(groups || {}).forEach((group) => {
-    asArray(group?.models).forEach((model) => {
-      const value = typeof model === "string" ? model : model?.value;
-      if (!value || seen.has(value)) return;
-      seen.add(value);
-      values.push(value);
-    });
-  });
-  return values;
+  return rustSharedUtils.collectModelValues(groups);
 }

@@ -12,7 +12,7 @@ import { createRequire } from "node:module";
 import * as origMaxTokens from "./.maxTokens.orig.js";
 
 const require = createRequire(import.meta.url);
-const rustMaxTokens = require("../../../../../rust/max-tokens/index.cjs");
+import rustMaxTokens from "../../../rust-runtime/max-tokens.js"
 
 // Mirrors index.cjs's wDyn encoder: returns false for anything the wire
 // cannot represent. `seen` tracks the current recursion path only, so DAG

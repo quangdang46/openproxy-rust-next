@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
   "unit": "open-sse/utils/cursorChecksum.js",
   "language": "ts",
   "kind": "napi",
@@ -103,8 +103,8 @@
       "name": "buildCursorHeaders",
       "file": "open-sse/utils/cursorChecksum.js",
       "line": 95,
-      "reason": "uses crypto.randomUUID x3, Intl timezone, process.platform/arch \u2014 nondeterministic/env-bound; calls the ported fns internally"
+      "reason": "uses crypto.randomUUID x3, Intl timezone, process.platform/arch — nondeterministic/env-bound; calls the ported fns internally"
     }
   ],
-  "notes": "3 of 4 exports ported; generateCursorChecksum takes trailing `now` (epoch ms) injected via Date.now(). uuid@13 v35 semantics replicated: non-string name = raw valueBytes (arrays/array-likes via ToUint8, {length} objects size buffer via JS `16 + len` concat then ToLength copy), lone-surrogate string -> URIError, null/undefined -> TypeError .length, other primitives -> RangeError offset-is-out-of-bounds. $bytes=Uint8Array join(','), $buffer=UTF-8 decode. Date args in string-concat positions embed host TZ name (unrepresentable) \u2014 excluded from those pools. Recorded cases: deterministic inputs only; checksum cases recorded with the auto-appended Date.now()."
+  "notes": "3 of 4 exports ported; generateCursorChecksum takes trailing `now` (epoch ms) injected via Date.now(). uuid@13 v35 semantics replicated: non-string name = raw valueBytes (arrays/array-likes via ToUint8, {length} objects size buffer via JS `16 + len` concat then ToLength copy), lone-surrogate string -> URIError, null/undefined -> TypeError .length, other primitives -> RangeError offset-is-out-of-bounds. $bytes=Uint8Array join(','), $buffer=UTF-8 decode. Date args in string-concat positions embed host TZ name (unrepresentable) — excluded from those pools. Recorded cases: deterministic inputs only; checksum cases recorded with the auto-appended Date.now()."
 }

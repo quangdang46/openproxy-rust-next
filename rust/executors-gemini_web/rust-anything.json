@@ -1,104 +1,104 @@
 {
- "schema": "rust-anything/bridge@1",
- "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
- "unit": "open-sse/executors/gemini-web.js",
- "language": "ts",
- "kind": "napi",
- "crate_name": "executors-gemini_web",
- "exports": [
-  {
-   "name": "buildGeminiPrompt",
-   "file": "open-sse/executors/gemini-web.js",
-   "line": 103,
-   "params": [
+  "schema": "rust-anything/bridge@1",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
+  "unit": "open-sse/executors/gemini-web.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "executors-gemini_web",
+  "exports": [
     {
-     "name": "messages",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "buildGeminiPrompt",
+      "file": "open-sse/executors/gemini-web.js",
+      "line": 103,
+      "params": [
+        {
+          "name": "messages",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "buildGeminiToolPrompt",
+      "file": "open-sse/executors/gemini-web.js",
+      "line": 160,
+      "params": [
+        {
+          "name": "effectiveMessages",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
     }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  },
-  {
-   "name": "buildGeminiToolPrompt",
-   "file": "open-sse/executors/gemini-web.js",
-   "line": 160,
-   "params": [
+  ],
+  "classes": [],
+  "js_only": [
     {
-     "name": "effectiveMessages",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "GeminiWebExecutor",
+      "file": "open-sse/executors/gemini-web.js",
+      "line": 399,
+      "reason": "class: extends another class, async or generator method `testConnection`, async or generator method `execute`, async or generator method `generateMedia`"
+    },
+    {
+      "name": "buildGeminiToolResponse",
+      "file": "open-sse/executors/gemini-web.js",
+      "line": 206,
+      "params": [
+        {
+          "name": "responseText",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "requestedTools",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "stream",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "cid",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "created",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "async; wraps Response and delegates to chatgptWebTools.buildToolModeResponse → translator/webTools (already ported in rust/web-tools; no path deps) — stays JS-side"
     }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  }
- ],
- "classes": [],
- "js_only": [
-  {
-   "name": "GeminiWebExecutor",
-   "file": "open-sse/executors/gemini-web.js",
-   "line": 399,
-   "reason": "class: extends another class, async or generator method `testConnection`, async or generator method `execute`, async or generator method `generateMedia`"
-  },
-  {
-   "name": "buildGeminiToolResponse",
-   "file": "open-sse/executors/gemini-web.js",
-   "line": 206,
-   "params": [
-    {
-     "name": "responseText",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    },
-    {
-     "name": "requestedTools",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    },
-    {
-     "name": "stream",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    },
-    {
-     "name": "model",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    },
-    {
-     "name": "cid",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    },
-    {
-     "name": "created",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": true,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "async; wraps Response and delegates to chatgptWebTools.buildToolModeResponse \u2192 translator/webTools (already ported in rust/web-tools; no path deps) \u2014 stays JS-side"
-  }
- ]
+  ]
 }

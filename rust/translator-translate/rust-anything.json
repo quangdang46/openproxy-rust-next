@@ -1,0 +1,31 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\dang.tran\\Documents\\Projects\\openproxy-rust-next\\js\\9router",
+  "unit": "src/app/api/translator/translate/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "translator-translate",
+  "exports": [],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "POST",
+      "file": "src/app/api/translator/translate/route.js",
+      "line": 9,
+      "params": [
+        {
+          "name": "request",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "Route handler: open-sse translator/services + localDb + executor buildUrl/buildHeaders — IO-bound; open-sse chain unimportable under plain Node"
+    }
+  ]
+}

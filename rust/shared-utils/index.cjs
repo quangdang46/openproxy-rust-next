@@ -940,3 +940,10 @@ for (const [name, [isAsync, strings]] of Object.entries(guards)) {
     ? { [name]: async function (...a) { check(a); try { return await f(...a) } catch (e) { throw jsError(e) } } }[name]
     : { [name]: function (...a) { check(a); try { return f(...a) } catch (e) { throw jsError(e) } } }[name]
 }
+
+// `cn(...classes)` is variadic: the spec wrapper forwards only the first arg,
+// so collect all call arguments into one JSON array for the Rust port.
+{
+  const call = native.cn
+  module.exports.cn = (...a) => decode(call(encode(a)))
+}

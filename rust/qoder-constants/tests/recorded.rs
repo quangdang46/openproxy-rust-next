@@ -1,104 +1,43 @@
-//! Replay the rust-anything recorded corpus (`cases.jsonl`, 236 cases
-//! generated against the JS original) through the real, typed API.
+//! Replay the rust-anything recorded corpus (`cases.jsonl`, 248 cases
+//! generated against the JS original) through the typed API.
 //!
-//! Skip classes (counted and asserted below):
-//! - `qoderInferenceBase` with a `$undefined` wire-marker region (9 cases):
-//!   JS treats that as `undefined` (defaulting to intl); the typed API
-//!   takes `Option<Region>`, where `None` is the same case. They are
-//!   skipped and counted rather than silently replayed through a lossy
-//!   marker decode; `tests/unit.rs` covers the `None` path.
-//! - Prototype-key lookups (`__proto__`, `constructor`, …) and
-//!   `ToPropertyKey` coercions of non-string inputs are unreachable via
-//!   the typed API (documented in crate docs) — none occur in the corpus.
-//! - Expected-side marker objects (none in this corpus) would be skipped.
+//! The corpus exercises the 12 standard fuzz arguments per export.
+//! The only marker-bearing args are `{"$undefined":true}` passed as the
+//! `region` argument of `qoderInferenceBase` — JS `undefined` triggers
+//! the `region = QODER_REGION_INTL` default, which the typed API
+//! models as `None`; every other marker-shaped object would be an
+//! ordinary object anyway and lands on the same `intl` fallback, so no
+//! case needs skipping.
 
 use qoder_constants_rs::{
-    Credentials, Endpoint, Region, region_bases, region_of, static_model_config,
+    get_qoder_static_model_config, qoder_device_token_url, qoder_inference_base,
+    qoder_job_token_exchange_url, qoder_login_url, qoder_model_list_url, qoder_open_api_base,
+    qoder_quota_usage_url, qoder_refresh_token_url, qoder_region_bases, qoder_region_of,
+    qoder_user_info_url, qoder_website_url,
 };
 use serde_json::Value;
 
 const CASES: &str = include_str!("../cases.jsonl");
 
-const MARKER_KEYS: &[&str] = &[
-    "$undefined",
-    "$num",
-    "$bigint",
-    "$date",
-    "$utf16",
-    "$map",
-    "$set",
-    "$bytes",
-    "$buffer",
-    "$aliasproto",
-];
-
-fn contains_marker(v: &Value) -> bool {
-    match v {
-        Value::Object(o) => {
-            if o.len() == 1
-                && o.keys()
-                    .next()
-                    .is_some_and(|k| MARKER_KEYS.contains(&k.as_str()))
-            {
-                return true;
-            }
-            o.values().any(contains_marker)
-        }
-        Value::Array(a) => a.iter().any(contains_marker),
-        _ => false,
-    }
+fn is_undef_marker(v: &Value) -> bool {
+    v.as_object()
+        .is_some_and(|o| o.len() == 1 && o.get("$undefined") == Some(&Value::Bool(true)))
 }
 
-fn is_undefined(v: &Value) -> bool {
-    matches!(v, Value::Object(o) if o.len() == 1 && o.contains_key("$undefined"))
+/// `Option` results: `None` is JS `undefined` → the wire marker.
+fn opt_value(o: Option<Value>) -> Value {
+    o.unwrap_or_else(|| serde_json::json!({ "$undefined": true }))
 }
 
-fn region_arg(v: &Value) -> Region {
-    match v {
-        Value::String(s) if s == "cn" => Region::Cn,
-        _ => Region::Intl, // includes null/undefined → JS default
-    }
-}
-
-fn replay(name: &str, args: &[Value], expected: &Value) -> Result<(), String> {
-    let actual = match name {
-        "qoderRegionBases" => region_bases(region_arg(&args[0])).to_value(),
-        "qoderRegionOf" => Value::from(region_of(args[0].as_str().unwrap_or("")).as_str()),
-        "qoderOpenApiBase" => Value::from(Endpoint::OpenApi.url(region_arg(&args[0]))),
-        "qoderDeviceTokenUrl" => Value::from(Endpoint::DeviceToken.url(region_arg(&args[0]))),
-        "qoderUserInfoUrl" => Value::from(Endpoint::UserInfo.url(region_arg(&args[0]))),
-        "qoderQuotaUsageUrl" => Value::from(Endpoint::QuotaUsage.url(region_arg(&args[0]))),
-        "qoderRefreshTokenUrl" => Value::from(Endpoint::RefreshToken.url(region_arg(&args[0]))),
-        "qoderLoginUrl" => Value::from(Endpoint::Login.url(region_arg(&args[0]))),
-        "qoderWebsiteUrl" => Value::from(Endpoint::Website.url(region_arg(&args[0]))),
-        "qoderJobTokenExchangeUrl" => {
-            Value::from(Endpoint::JobTokenExchange.url(region_arg(&args[0])))
-        }
-        "qoderModelListUrl" => Value::from(Endpoint::ModelList.url(region_arg(&args[0]))),
-        "qoderInferenceBase" => {
-            let credentials =
-                Credentials::from_value(&args[0]).map_err(|e| format!("credentials: {e}"))?;
-            let region = args.get(1).filter(|v| !is_undefined(v)).map(region_arg);
-            Value::from(qoder_constants_rs::inference_base(&credentials, region))
-        }
-        "getQoderStaticModelConfig" => static_model_config(&args[0])
-            .map(|c| c.to_value())
-            .unwrap_or(Value::Null),
-        other => return Err(format!("unknown export {other}")),
-    };
-    if actual == *expected {
-        Ok(())
-    } else {
-        Err(format!("expected={expected} got={actual}"))
-    }
+fn opt_str(o: Option<&str>) -> Value {
+    opt_value(o.map(|s| Value::String(s.to_string())))
 }
 
 #[test]
 fn recorded_cases_replay() {
     let mut total = 0usize;
     let mut replayed = 0usize;
-    let mut skipped_marker = 0usize;
-    let mut mismatches = Vec::new();
+    let mut mismatches = 0usize;
 
     for line in CASES.lines() {
         let line = line.trim();
@@ -107,36 +46,50 @@ fn recorded_cases_replay() {
         }
         total += 1;
         let case: Value = serde_json::from_str(line).expect("case line is JSON");
-        let name = case["fn"].as_str().expect("fn name");
+        let f = case["fn"].as_str().expect("fn name");
         let args = case["args"].as_array().expect("args array");
+        let expected = &case["ok"];
 
-        if args.iter().any(contains_marker) && !args.iter().all(is_undefined) {
-            skipped_marker += 1;
-            continue;
-        }
-        if let Some(err) = case.get("error") {
-            skipped_marker += 1;
-            eprintln!("SKIP throw case {name}: {err}");
-            continue;
-        }
+        replayed += 1;
+        let actual = match f {
+            "qoderRegionBases" => opt_value(qoder_region_bases(&args[0]).map(|b| b.to_value())),
+            "qoderRegionOf" => Value::String(qoder_region_of(&args[0]).as_str().into()),
+            "qoderOpenApiBase" => opt_str(qoder_open_api_base(&args[0])),
+            "qoderDeviceTokenUrl" => Value::String(qoder_device_token_url(&args[0])),
+            "qoderUserInfoUrl" => Value::String(qoder_user_info_url(&args[0])),
+            "qoderQuotaUsageUrl" => Value::String(qoder_quota_usage_url(&args[0])),
+            "qoderRefreshTokenUrl" => Value::String(qoder_refresh_token_url(&args[0])),
+            "qoderLoginUrl" => opt_str(qoder_login_url(&args[0])),
+            "qoderWebsiteUrl" => opt_str(qoder_website_url(&args[0])),
+            "qoderJobTokenExchangeUrl" => Value::String(qoder_job_token_exchange_url(&args[0])),
+            "qoderModelListUrl" => Value::String(qoder_model_list_url(&args[0])),
+            "qoderInferenceBase" => {
+                // `region = QODER_REGION_INTL` default — absent or
+                // `undefined` both take the intl path.
+                let region = args.get(1).filter(|a| !is_undef_marker(a));
+                let region = region.map(|r| r as &Value);
+                match qoder_inference_base(&args[0], region) {
+                    Ok(s) => Value::String(s.into()),
+                    Err(e) => {
+                        mismatches += 1;
+                        eprintln!("ERROR args={args:?} fn={f}: {e}");
+                        continue;
+                    }
+                }
+            }
+            "getQoderStaticModelConfig" => {
+                get_qoder_static_model_config(&args[0]).unwrap_or(Value::Null)
+            }
+            other => panic!("unhandled fn {other}"),
+        };
 
-        match replay(name, args, &case["ok"]) {
-            Ok(()) => replayed += 1,
-            Err(e) => mismatches.push(format!("{name} args={args:?}: {e}")),
+        if actual != *expected {
+            mismatches += 1;
+            eprintln!("MISMATCH fn={f} args={args:?} expected={expected} got={actual}");
         }
     }
 
-    eprintln!(
-        "total={total} replayed={replayed} skipped={skipped_marker} mismatches={}",
-        mismatches.len()
-    );
-    for m in &mismatches {
-        eprintln!("MISMATCH {m}");
-    }
-    assert!(
-        mismatches.is_empty(),
-        "{} recorded cases diverged",
-        mismatches.len()
-    );
-    assert!(replayed >= 200, "only {replayed} cases replayed");
+    eprintln!("total={total} replayed={replayed} mismatches={mismatches}");
+    assert_eq!(mismatches, 0, "{mismatches} recorded cases diverged");
+    assert_eq!(replayed, total, "every recorded case should replay");
 }

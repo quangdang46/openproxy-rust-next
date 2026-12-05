@@ -3,6 +3,15 @@
 Read `GOAL.md` and this file before starting any work. Also read the
 relevant `docs/behavioral-spec/` entries before modifying a module.
 
+## End-state scope (owner directive 2026-12-04)
+
+The deliverable is clean Rust source ported from 9Router — crates may be
+restructured into idiomatic form; the rust-anything scaffold artifacts
+(`index.cjs`, `rust-anything.json`, `.rust-anything/`) are migration
+tooling, not the product. **Do not integrate into `reference/openproxy`**
+— the owner migrates the clean source into OpenProxy manually afterward.
+js/9router N-API shims are for parity verification during migration only.
+
 ## Mission (summary)
 
 Rebuild the complete 9Router JavaScript backend in Rust, integrated into

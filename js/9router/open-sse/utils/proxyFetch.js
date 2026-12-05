@@ -1,10 +1,9 @@
 import { Readable } from "stream";
+import rustProxyFetch from "../../rust-runtime/proxy-fetch.js"
+
 import {
   MEMORY_CONFIG,
   FRESH_RETRY_KEEPALIVE_TIMEOUT_MS,
-  STALE_SOCKET_ERROR_CODES,
-  NON_STALE_SOCKET_ERROR_CODES,
-  STALE_SOCKET_ERROR_SUBSTRINGS,
   resolveKeepAliveTimeouts,
   isFreshSocketReplayEnabled,
 } from "../config/runtimeConfig.js";
@@ -26,13 +25,26 @@ export function resetDirectDispatchersForTests() {
   proxyDispatchers.clear();
 }
 
+// Error props (name/message/code/cause) are non-enumerable, so a real Error
+// cannot cross the bridge; snapshot the fields the port reads.
+function staleSocketErrorData(error) {
+  if (!error || typeof error !== "object") return error;
+  const snap = (e) => (e && typeof e === "object"
+    ? {
+        name: e.name,
+        message: e.message,
+        code: e.code,
+        cause: e.cause && typeof e.cause === "object"
+          ? { name: e.cause.name, message: e.cause.message, code: e.cause.code }
+          : e.cause,
+      }
+    : e);
+  return snap(error);
+}
+
+// Rust port: rust/proxy-fetch. The JS body is disabled; Rust errors propagate.
 export function isStaleSocketError(error) {
-  if (!error || error.name === "AbortError" || isTlsCertError(error)) return false;
-  const code = error?.cause?.code || error?.code || "";
-  if (NON_STALE_SOCKET_ERROR_CODES.has(code)) return false;
-  if (STALE_SOCKET_ERROR_CODES.has(code)) return true;
-  const msg = `${error?.message || ""} ${error?.cause?.message || ""}`.toLowerCase();
-  return STALE_SOCKET_ERROR_SUBSTRINGS.some((sub) => msg.includes(sub));
+  return rustProxyFetch.isStaleSocketError(staleSocketErrorData(error));
 }
 
 // Always fetch through the package's own undici instance so fetch and the

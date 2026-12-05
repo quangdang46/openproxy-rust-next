@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
   "unit": "open-sse/utils/streamHandler.js",
   "language": "ts",
   "kind": "napi",
@@ -32,7 +32,7 @@
       "type_params": [],
       "uses_instanceof": false,
       "prints": true,
-      "reason": "ReadableStream controller + abort/disconnect callbacks \u2014 streams cannot cross; stays JS"
+      "reason": "ReadableStream controller + abort/disconnect callbacks — streams cannot cross; stays JS"
     },
     {
       "name": "createDisconnectAwareStream",
@@ -63,7 +63,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "pipeThrough/tee stream wiring \u2014 streams cannot cross; stays JS"
+      "reason": "pipeThrough/tee stream wiring — streams cannot cross; stays JS"
     }
   ]
 }

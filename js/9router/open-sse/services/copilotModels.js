@@ -18,7 +18,7 @@ import { refreshCopilotToken } from "./tokenRefresh.js";
 // expandCatalog is ported to Rust (rust/copilot-models). The fetch/cache/
 // token-refresh orchestration in resolveCopilotModels stays JS-side.
 const require = createRequire(import.meta.url);
-const rustCM = require("../../../../rust/copilot-models/index.cjs");
+import rustCM from "../../rust-runtime/copilot-models.js"
 
 // The port reports V8-style "TypeError: …" reasons; restore the class.
 function callRust(fn, ...args) {

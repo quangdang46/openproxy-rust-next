@@ -32,6 +32,7 @@ import {
 } from "./gemini-web/modeSelection.js";
 import { readReplyState, waitForGeminiReply } from "./gemini-web/domCapture.js";
 import { buildImagePrompt, waitForGeminiImage } from "./gemini-web/imageGen.js";
+import rustGeminiWeb from "../../rust-runtime/executors-gemini_web.js"
 
 // ─── Constants ──────────────────────────────────────────────────────────────
 
@@ -100,42 +101,9 @@ function formatStreamChunk(content, model, finishReason = null) {
  *   Current user message:
  *   <last user message>
  */
+// Rust port: rust/executors-gemini_web. The JS body is disabled; Rust errors propagate.
 export function buildGeminiPrompt(messages) {
-  const textMessages = messages.filter(
-    (m) => typeof m.content === "string" && m.content.trim().length > 0
-  );
-
-  const userMessages = textMessages.filter((m) => m.role === "user");
-  const lastUser = userMessages[userMessages.length - 1];
-  const lastUserContent = lastUser?.content ?? "";
-  const lastUserIdx = lastUser ? textMessages.lastIndexOf(lastUser) : -1;
-
-  // Prior conversation = every user/assistant turn before the final user turn.
-  const priorTurns = textMessages.filter(
-    (m, i) => i < lastUserIdx && (m.role === "user" || m.role === "assistant")
-  );
-
-  const systemText = textMessages
-    .filter((m) => m.role === "system")
-    .map((m) => m.content)
-    .join("\n\n");
-
-  // Single-turn (no earlier user/assistant turns) with no system message:
-  // byte-for-byte the original single-message derivation.
-  if (priorTurns.length === 0 && !systemText) return lastUserContent;
-
-  // Single-turn with a system message: prepend it instead of dropping it.
-  if (priorTurns.length === 0) return `System:\n${systemText}\n\n${lastUserContent}`;
-
-  const historyLines = priorTurns.map(
-    (m) => `${m.role === "assistant" ? "Assistant" : "User"}: ${m.content}`
-  );
-
-  const parts = [];
-  if (systemText) parts.push(`System:\n${systemText}`);
-  parts.push(`Previous conversation:\n${historyLines.join("\n\n")}`);
-  parts.push(`Current user message:\n${lastUserContent}`);
-  return parts.join("\n\n");
+  return rustGeminiWeb.buildGeminiPrompt(messages);
 }
 
 /**
@@ -157,43 +125,9 @@ export function buildGeminiPrompt(messages) {
  * with NO message after the result, so slicing at `lastUserIdx` threw away the
  * very turns the fix was for.
  */
+// Rust port: rust/executors-gemini_web. The JS body is disabled; Rust errors propagate.
 export function buildGeminiToolPrompt(effectiveMessages) {
-  const toolPrompt = effectiveMessages
-    .filter((m) => m.role === "system" && typeof m.content === "string")
-    .map((m) => m.content)
-    .join("\n\n");
-  const lastUserIdx = effectiveMessages.map((m) => m.role).lastIndexOf("user");
-  const lastUserMsg = lastUserIdx >= 0 ? effectiveMessages[lastUserIdx] : undefined;
-  const userText = typeof lastUserMsg?.content === "string" ? lastUserMsg.content : "";
-
-  const prior = [];
-  for (const [index, m] of effectiveMessages.entries()) {
-    if (index === lastUserIdx) continue; // rendered below as the current ask
-    if (typeof m.content === "string" && m.content.trim()) {
-      if (m.role === "user") prior.push(`User: ${m.content}`);
-      else if (m.role === "assistant") prior.push(`Assistant: ${m.content}`);
-      else if (m.role === "tool") {
-        const id = typeof m.tool_call_id === "string" ? m.tool_call_id : "";
-        prior.push(id ? `Tool result [${id}]: ${m.content}` : `Tool result: ${m.content}`);
-      }
-    }
-    const calls = Array.isArray(m.tool_calls) ? m.tool_calls : [];
-    for (const call of calls) {
-      const name = typeof call.function?.name === "string" ? call.function.name : "tool";
-      const args = typeof call.function?.arguments === "string" ? call.function.arguments : "{}";
-      const id = typeof call.id === "string" ? ` [${call.id}]` : "";
-      prior.push(`Assistant requested tool${id}: ${name}(${args})`);
-    }
-  }
-
-  // Single-turn: system contract + the current ask.
-  if (prior.length === 0) return toolPrompt ? `${toolPrompt}\n\n${userText}` : userText;
-
-  const parts = [];
-  if (toolPrompt) parts.push(toolPrompt);
-  parts.push(`Previous conversation:\n${prior.join("\n\n")}`);
-  parts.push(`Current user message:\n${userText}`);
-  return parts.join("\n\n");
+  return rustGeminiWeb.buildGeminiToolPrompt(effectiveMessages);
 }
 
 /**

@@ -10,9 +10,6 @@
 // Every export is js_only (see rust-anything.json): the stubs below exist
 // only so the crate binds; the JS wrapper keeps the original handlers.
 
-
-
-
 /// Port of `GET` (`src/app/api/models/alias/route.js:7`).
 ///
 /// The original prints: write what it prints to `stdout`, which the caller then prints. `record` keeps the arguments after each call and the output; `diff` compares both.

@@ -1,49 +1,49 @@
 {
- "schema": "rust-anything/bridge@1",
- "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
- "unit": "open-sse/executors/chatgptWebTools.js",
- "language": "ts",
- "kind": "napi",
- "crate_name": "executors-chatgptWebTools",
- "exports": [],
- "classes": [],
- "js_only": [
-  {
-   "name": "buildToolModeResponse",
-   "file": "open-sse/executors/chatgptWebTools.js",
-   "line": 106,
-   "params": [
+  "schema": "rust-anything/bridge@1",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
+  "unit": "open-sse/executors/chatgptWebTools.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "executors-chatgptWebTools",
+  "exports": [],
+  "classes": [],
+  "js_only": [
     {
-     "name": "bufferedJson",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    },
-    {
-     "name": "requestedTools",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    },
-    {
-     "name": "stream",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    },
-    {
-     "name": "meta",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "buildToolModeResponse",
+      "file": "open-sse/executors/chatgptWebTools.js",
+      "line": 106,
+      "params": [
+        {
+          "name": "bufferedJson",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "requestedTools",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "stream",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "meta",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "delegates to translator/webTools.js buildToolAwareResult — already ported in rust/web-tools; cannot path-dep, reimplementation out of scope — stays JS-side"
     }
-   ],
-   "returns": "unknown",
-   "is_async": true,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "delegates to translator/webTools.js buildToolAwareResult \u2014 already ported in rust/web-tools; cannot path-dep, reimplementation out of scope \u2014 stays JS-side"
-  }
- ]
+  ]
 }

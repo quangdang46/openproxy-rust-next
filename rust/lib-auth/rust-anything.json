@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
   "unit": "src/lib/auth/",
   "language": "ts",
   "kind": "napi",
@@ -254,7 +254,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "jose SignJWT HS256 sign + fs/env JWT secret load \u2014 crypto/IO stays JS"
+      "reason": "jose SignJWT HS256 sign + fs/env JWT secret load — crypto/IO stays JS"
     },
     {
       "name": "verifyDashboardAuthToken",
@@ -273,7 +273,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "jose jwtVerify \u2014 crypto verify stays JS"
+      "reason": "jose jwtVerify — crypto verify stays JS"
     },
     {
       "name": "getDashboardAuthSession",
@@ -292,7 +292,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "jose jwtVerify \u2014 crypto verify stays JS"
+      "reason": "jose jwtVerify — crypto verify stays JS"
     },
     {
       "name": "setDashboardAuthCookie",
@@ -326,7 +326,7 @@
       "mutates": [
         "cookieStore"
       ],
-      "reason": "mutates cookieStore + signs JWT \u2014 IO/crypto stays JS"
+      "reason": "mutates cookieStore + signs JWT — IO/crypto stays JS"
     },
     {
       "name": "clearDashboardAuthCookie",
@@ -348,7 +348,7 @@
       "mutates": [
         "cookieStore"
       ],
-      "reason": "mutates cookieStore object \u2014 JS-side effect"
+      "reason": "mutates cookieStore object — JS-side effect"
     },
     {
       "name": "checkLock",
@@ -367,7 +367,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "module-level `attempts` Map is mutable JS state \u2014 cannot port"
+      "reason": "module-level `attempts` Map is mutable JS state — cannot port"
     },
     {
       "name": "recordFail",
@@ -386,7 +386,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "module-level `attempts` Map is mutable JS state \u2014 cannot port"
+      "reason": "module-level `attempts` Map is mutable JS state — cannot port"
     },
     {
       "name": "getOidcRuntimeConfig",
@@ -398,7 +398,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "reads settings via getSettings() (SQLite) \u2014 IO stays JS"
+      "reason": "reads settings via getSettings() (SQLite) — IO stays JS"
     },
     {
       "name": "fetchOidcDiscovery",
@@ -474,7 +474,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "jose createRemoteJWKSet/jwtVerify \u2014 crypto+network stays JS"
+      "reason": "jose createRemoteJWKSet/jwtVerify — crypto+network stays JS"
     },
     {
       "name": "getSamlRuntimeConfig",
@@ -486,7 +486,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "reads settings via getSettings() (SQLite) \u2014 IO stays JS"
+      "reason": "reads settings via getSettings() (SQLite) — IO stays JS"
     },
     {
       "name": "createSamlInstance",
@@ -511,7 +511,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "returns a @node-saml/node-saml SAML class instance \u2014 JS object stays JS"
+      "reason": "returns a @node-saml/node-saml SAML class instance — JS object stays JS"
     },
     {
       "name": "generateSamlMetadata",
@@ -536,7 +536,7 @@
       "is_generator": false,
       "type_params": [],
       "uses_instanceof": false,
-      "reason": "@node-saml/node-saml generateServiceProviderMetadata \u2014 JS lib stays JS"
+      "reason": "@node-saml/node-saml generateServiceProviderMetadata — JS lib stays JS"
     }
   ]
 }

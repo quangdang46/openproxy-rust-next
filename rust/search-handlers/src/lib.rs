@@ -1,271 +1,135 @@
-//! JS bindings for `open-sse/handlers/search/`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
-
-use napi_derive::napi;
+//! Search handlers — real-Rust port of the pure exports of
+//! `open-sse/handlers/search/`, migrated off the rust-anything
+//! JS-semantics scaffold. Reference behavior: the JS wrappers under
+//! `js/9router/open-sse/handlers/search/`.
+//!
+//! Ported:
+//! - [`parse_domain_filter`] — split a domain filter list into
+//!   `includes`/`excludes` (`-` prefix).
+//! - [`to_page_number`] — `offset`/`maxResults` → 1-based page number
+//!   (`None` ≡ JS `undefined`).
+//! - [`normalize_search_response`] — provider payload → the
+//!   `{results, totalResults}` shape (all 14 provider normalizers in
+//!   `port/normalizers.rs`; `new Date()` reads the pinned clock via
+//!   `port/pinned.rs`, `record --pin-clock`).
+//!
+//! `getProviderSetting`, `resolveBaseUrl`, `buildSearchRequest`,
+//! `handleChatSearch`, `handleSearchCore` stay JS-side (`js_only`:
+//! fetch/AbortController/Response IO and typed params the bridge
+//! cannot see through).
+//!
+//! Recorded-case verification: `tests/recorded.rs` replays the
+//! rust-anything `cases.jsonl` corpus (630 cases) through the typed
+//! API; `tests/unit.rs` covers the domain rules.
+//!
+//! Documented divergences (`INTENTIONAL_CHANGE` candidates — see
+//! docs/migration/real-crate-migration.md):
+//! - **`$num`/`$undefined` wire markers are decoded by the replay
+//!   harness**, not the API: `to_page_number` takes `Option<f64>` /
+//!   `f64`, which *can* express `NaN`, `±Infinity` and `-0.0` — the
+//!   recorded markers map onto them exactly. `parse_domain_filter`
+//!   takes `Option<Vec<String>>`; a non-array `domainFilter` is
+//!   unrepresentable (the JS original would iterate/coerce it).
+//! - **`normalize_search_response` keeps `&Value`** (plan §2.3): the
+//!   14 provider normalizers consume arbitrary upstream payload
+//!   shapes; the output `{results, totalResults}` item shapes vary
+//!   per provider.
+//! - **`provider_id`/`data`/`query`/`search_type` stay `&Value`** —
+//!   arbitrary JSON in the original.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,utf16,port}.rs` are pure Rust (`serde_json`, `futures`-free
+//! port code, `js-bridge`-free helpers) and graduated to the
+//! implementation — the typed API delegates to `port::` directly.
+//! `src/wire.rs` + `src/napi.rs` are the rust-anything N-API/binary-wire
+//! transition glue, compiled only under the non-default `napi-compat`
+//! feature so `index.cjs` / the JS wrappers keep working during the
+//! JS→Rust transition. They are slated for deletion — see the feature
+//! comment in `Cargo.toml`.
 
 pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
 pub mod port;
+pub mod utf16;
+#[cfg(feature = "napi-compat")]
 pub mod wire;
 
-#[allow(unused_imports)]
 use serde_json::Value;
-pub mod utf16;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+/// `{includes, excludes}` — the `parseDomainFilter` result.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct DomainFilter {
+    /// Entries without a `-` prefix, order preserved.
+    pub includes: Vec<String>,
+    /// Entries with the `-` prefix stripped (`d.slice(1)`), order
+    /// preserved.
+    pub excludes: Vec<String>,
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// `parseDomainFilter(domainFilter)` → `{includes, excludes}`.
+///
+/// Port of `parseDomainFilter`
+/// (`open-sse/handlers/search/callers.js:41`). `None` (JS
+/// `undefined`/`null`/empty-array-equivalent) and an empty list both
+/// yield empty `includes`/`excludes`; `-`-prefixed entries land in
+/// `excludes` with the prefix stripped.
+pub fn parse_domain_filter(domain_filter: Option<Vec<String>>) -> Result<DomainFilter, String> {
+    let out = port::parse_domain_filter(domain_filter)?;
+    let includes = out
+        .get("includes")
+        .and_then(Value::as_array)
+        .ok_or_else(|| "parse_domain_filter: missing includes".to_string())?
+        .iter()
+        .map(|v| {
+            v.as_str()
+                .map(str::to_string)
+                .ok_or_else(|| "parse_domain_filter: non-string include".to_string())
+        })
+        .collect::<Result<Vec<_>, _>>()?;
+    let excludes = out
+        .get("excludes")
+        .and_then(Value::as_array)
+        .ok_or_else(|| "parse_domain_filter: missing excludes".to_string())?
+        .iter()
+        .map(|v| {
+            v.as_str()
+                .map(str::to_string)
+                .ok_or_else(|| "parse_domain_filter: non-string exclude".to_string())
+        })
+        .collect::<Result<Vec<_>, _>>()?;
+    Ok(DomainFilter { includes, excludes })
 }
 
-#[allow(dead_code)]
-async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -> napi::Result<T> {
-    use futures::FutureExt as _;
-    match std::panic::AssertUnwindSafe(f).catch_unwind().await {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// `toPageNumber(offset, maxResults)` → `Some(page)` or `None` (JS
+/// `undefined`).
+///
+/// Port of `toPageNumber`
+/// (`open-sse/handlers/search/callers.js:102`). `offset` absent or
+/// `<= 0`, or `maxResults <= 0` → `None`; `NaN` offset flows through
+/// IEEE semantics into `Some(NaN)`, exactly as JS.
+pub fn to_page_number(offset: Option<f64>, max_results: f64) -> Result<Option<f64>, String> {
+    port::to_page_number(offset, max_results)
 }
 
-/// `parseDomainFilter`.
-#[napi(js_name = "parseDomainFilter")]
-pub fn parse_domain_filter(domain_filter: String) -> napi::Result<String> {
-    run(move || {
-        let domain_filter = crate::js::from_json(&domain_filter)?;
-        let out = port::parse_domain_filter(domain_filter)?;
-        crate::js::to_json(&out)
-    })
-}
-
-/// `toPageNumber`.
-#[napi(js_name = "toPageNumber")]
-pub fn to_page_number(
-    offset: Option<f64>,
-    max_results: f64,
-) -> napi::Result<napi::bindgen_prelude::Either<f64, ()>> {
-    run(move || {
-        let out = port::to_page_number(offset, max_results)?;
-        Ok(out.map_or(
-            napi::bindgen_prelude::Either::B(()),
-            napi::bindgen_prelude::Either::A,
-        ))
-    })
-}
-
-/// `handleChatSearch`.
-#[napi(js_name = "handleChatSearch")]
-pub async fn handle_chat_search(arg0: String) -> napi::Result<String> {
-    run_async(async move {
-        let arg0 = crate::js::from_json(&arg0)?;
-        let out = port::handle_chat_search(arg0).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `handleSearchCore`.
-#[napi(js_name = "handleSearchCore")]
-pub async fn handle_search_core(arg0: String) -> napi::Result<String> {
-    run_async(async move {
-        let arg0 = crate::js::from_json(&arg0)?;
-        let out = port::handle_search_core(arg0).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `normalizeSearchResponse`.
-#[napi(js_name = "normalizeSearchResponse")]
+/// `normalizeSearchResponse(providerId, data, query, searchType)` →
+/// the normalized `{results, totalResults}` object.
+///
+/// Port of `normalizeSearchResponse`
+/// (`open-sse/handlers/search/normalizers.js:319`). All four
+/// arguments are arbitrary JSON in the original and stay `&Value`
+/// here (plan §2.3 — provider payloads have no single typed shape).
 pub fn normalize_search_response(
-    provider_id: String,
-    data: String,
-    query: String,
-    search_type: String,
-) -> napi::Result<String> {
-    run(move || {
-        let provider_id = crate::js::from_json(&provider_id)?;
-        let data = crate::js::from_json(&data)?;
-        let query = crate::js::from_json(&query)?;
-        let search_type = crate::js::from_json(&search_type)?;
-        let out = port::normalize_search_response(provider_id, data, query, search_type)?;
-        crate::js::to_json(&out)
-    })
-}
-
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-}
-
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    mut len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        if let Some((_, _, old)) = w.as_mut() {
-            // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-            let old = unsafe { old.as_mut() };
-            if let Some(owner) = old.get_mut(1) {
-                *owner = 0;
-            }
-        }
-        // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-        if let Some(owner) = unsafe { len.as_mut() }.get_mut(1) {
-            *owner = 1;
-        }
-        *w = Some((input, output, len));
-    });
-}
-
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
-
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
-                }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
-            }
-            Ok(()) => {}
-        }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
-        }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
-}
-
-static S_PARSE_DOMAIN_FILTER_OUT: wire::Schema = wire::Schema::Obj(&[
-    ("includes", wire::Schema::List(&wire::Schema::Str16)),
-    ("excludes", wire::Schema::List(&wire::Schema::Str16)),
-]);
-
-/// `parseDomainFilter` over the binary wire.
-#[napi(js_name = "parseDomainFilterWire")]
-pub fn parse_domain_filter_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let domain_filter: Option<Vec<String>> = r.opt_js(|r| r.list(|r| r.string16()))?;
-        let out = &port::parse_domain_filter(domain_filter)?;
-        wire::write_value(w, out, &S_PARSE_DOMAIN_FILTER_OUT)?;
-        Ok(())
-    })
-}
-
-/// `toPageNumber` over the binary wire.
-#[napi(js_name = "toPageNumberWire")]
-pub fn to_page_number_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let offset: Option<f64> = r.opt_js(|r| r.f64())?;
-        let max_results: f64 = r.f64()?;
-        let out = &port::to_page_number(offset, max_results)?;
-        match out {
-            Some(x0) => {
-                w.tag(1);
-                w.f64(*x0);
-            }
-            None => w.tag(0),
-        }
-        Ok(())
-    })
-}
-
-static S_NORMALIZE_SEARCH_RESPONSE_0: wire::Schema = wire::Schema::Dyn;
-static S_NORMALIZE_SEARCH_RESPONSE_1: wire::Schema = wire::Schema::Dyn;
-static S_NORMALIZE_SEARCH_RESPONSE_2: wire::Schema = wire::Schema::Dyn;
-static S_NORMALIZE_SEARCH_RESPONSE_3: wire::Schema = wire::Schema::Dyn;
-static S_NORMALIZE_SEARCH_RESPONSE_OUT: wire::Schema = wire::Schema::Obj(&[
-    ("results", wire::Schema::Dyn),
-    ("totalResults", wire::Schema::OptJs(&wire::Schema::Num)),
-    ("pagination", wire::Schema::Dyn),
-]);
-
-/// `normalizeSearchResponse` over the binary wire.
-#[napi(js_name = "normalizeSearchResponseWire")]
-pub fn normalize_search_response_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let provider_id: serde_json::Value = wire::read_value(r, &S_NORMALIZE_SEARCH_RESPONSE_0)?;
-        let data: serde_json::Value = wire::read_value(r, &S_NORMALIZE_SEARCH_RESPONSE_1)?;
-        let query: serde_json::Value = wire::read_value(r, &S_NORMALIZE_SEARCH_RESPONSE_2)?;
-        let search_type: serde_json::Value = wire::read_value(r, &S_NORMALIZE_SEARCH_RESPONSE_3)?;
-        let out = &port::normalize_search_response(provider_id, data, query, search_type)?;
-        wire::write_value(w, out, &S_NORMALIZE_SEARCH_RESPONSE_OUT)?;
-        Ok(())
-    })
+    provider_id: &Value,
+    data: &Value,
+    query: &Value,
+    search_type: &Value,
+) -> Result<Value, String> {
+    port::normalize_search_response(
+        provider_id.clone(),
+        data.clone(),
+        query.clone(),
+        search_type.clone(),
+    )
 }

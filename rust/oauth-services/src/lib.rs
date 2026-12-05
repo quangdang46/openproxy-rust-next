@@ -1,255 +1,308 @@
-//! JS bindings for `src/lib/oauth/services/`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! OAuth service helpers — `buildKimchiAuthUrl`,
+//! `validateOAuthEndpoint`, `decodeIdTokenEmail`.
+//!
+//! Real-Rust port of the pure/sync remainder of
+//! `src/lib/oauth/services/` (`kimchi.js`, `xai.js`), migrated off the
+//! rust-anything JS-semantics scaffold.
+//!
+//! API boundary:
+//! - `build_kimchi_auth_url(callback_url: &Value, state: &Value)
+//!   -> String` — `${KIMCHI_CONFIG.webAppUrl}/cli-auth?callback=…&state=…`
+//!   with `URLSearchParams`-style percent-encoding. Args are `&Value`
+//!   because the JS applies `ToString` to whatever it is given.
+//! - `validate_o_auth_endpoint(raw_url: &Value, field: &Value)
+//!   -> Result<String, String>` — trims `raw_url`, requires a parseable
+//!   `https:` URL whose host is `x.ai` or `*.x.ai`; `field` is
+//!   `ToString`-ed into error messages.
+//! - `decode_id_token_email(id_token: &str) -> Option<Value>` — splits
+//!   the JWT, leniently base64url-decodes the payload, returns the first
+//!   truthy of `email`/`preferred_username`/`sub`, else `None` (the JS
+//!   `undefined`).
+//!
+//! Everything else stays JS-side (`js_only` in `rust-anything.json`):
+//! `generateState` (CSPRNG `randomBytes`), `getResolvedSession` (module
+//! `sessions` Map), `discoverEndpoints` (fetch + `cachedDiscovery`),
+//! and all service classes (async flows / class state).
+//!
+//! Recorded-case verification: `tests/recorded.rs` replays the
+//! rust-anything `cases.jsonl` corpus (188 cases) through the typed API.
+//!
+//! Documented divergences (`INTENTIONAL_CHANGE` candidates — see
+//! docs/migration/real-crate-migration.md):
+//! - **`&Value` args** — JS `ToString`/`String()` coercion is
+//!   reproduced for plain JSON (strings, numbers via JS
+//!   `Number::toString`, booleans, `null`, array `,`-join, object →
+//!   `"[object Object]"`). Wire markers other than `{"$undefined":…}`
+//!   (`$utf16`, `$num`, `$bigint`, `$bytes`) are treated as plain
+//!   objects; corpus args containing them are skipped in replay.
+//! - **`decode_id_token_email` takes `&str`** — JS returns `undefined`
+//!   for non-string input, which the typed signature makes
+//!   unrepresentable (callers pass strings; `None` covers every
+//!   non-match path).
+//! - **Node `new URL` vs the `url` crate** — both reject the same
+//!   inputs for the cases exercised; exotic URL edge cases may differ
+//!   in the `Invalid URL` message (the recorded message is the
+//!   constant `"Invalid URL"` either way).
+//! - **`JSON.parse` of the JWT payload** uses `serde_json`; V8 edge
+//!   cases (lone surrogates, `__proto__`) can diverge — same caveat as
+//!   the scaffold's `port.rs`.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,utf16,wire,port}.rs` + `src/napi.rs` are the rust-anything
+//! port-format scaffold, compiled only under the non-default
+//! `napi-compat` feature so `index.cjs` keeps working during the
+//! JS→Rust transition. Slated for deletion — see `Cargo.toml`.
 
-use napi_derive::napi;
-
-pub mod js;
-pub mod port;
-pub mod wire;
-
-#[allow(unused_imports)]
+use base64::Engine;
+use base64::engine::general_purpose::STANDARD;
 use serde_json::Value;
-pub mod utf16;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+const BASE64_BLOCK_SIZE: usize = 4;
+
+/// `KIMCHI_CONFIG.webAppUrl` — `PROVIDER_OAUTH["kimchi"].webAppUrl` from
+/// `open-sse/providers/registry/kimchi.js:43` via
+/// `src/lib/oauth/constants/oauth.js:124`.
+const KIMCHI_WEB_APP_URL: &str = "https://app.kimchi.dev";
+
+/// Port of `buildKimchiAuthUrl` (`src/lib/oauth/services/kimchi.js:19`).
+///
+/// `new URLSearchParams({ callback: callbackUrl, state })` then
+/// `${KIMCHI_CONFIG.webAppUrl}/cli-auth?${params.toString()}`.
+pub fn build_kimchi_auth_url(callback_url: &Value, state: &Value) -> String {
+    format!(
+        "{KIMCHI_WEB_APP_URL}/cli-auth?callback={}&state={}",
+        urlencoded(&js_to_string(callback_url)),
+        urlencoded(&js_to_string(state))
+    )
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
+/// Port of `validateOAuthEndpoint` (`src/lib/oauth/services/xai.js:26`).
+pub fn validate_o_auth_endpoint(raw_url: &Value, field: &Value) -> Result<String, String> {
+    let value = js_string(raw_url);
+    let value = value.trim().to_string();
+    let field_str = js_to_string(field);
+    if value.is_empty() {
+        return Err(format!("xai discovery {field_str} is empty"));
     }
-}
 
-#[allow(dead_code)]
-async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -> napi::Result<T> {
-    use futures::FutureExt as _;
-    match std::panic::AssertUnwindSafe(f).catch_unwind().await {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
-}
-
-/// `buildKimchiAuthUrl`.
-#[napi(js_name = "buildKimchiAuthUrl")]
-pub fn build_kimchi_auth_url(callback_url: String, state: String) -> napi::Result<String> {
-    run(move || {
-        let callback_url = crate::js::from_json(&callback_url)?;
-        let state = crate::js::from_json(&state)?;
-        let out = port::build_kimchi_auth_url(callback_url, state)?;
-        crate::js::to_json(&out)
-    })
-}
-
-/// `generateState`.
-#[napi(js_name = "generateState")]
-pub fn generate_state() -> napi::Result<String> {
-    run(move || {
-        let out = port::generate_state()?;
-        crate::js::to_json(&out)
-    })
-}
-
-/// `getResolvedSession`.
-#[napi(js_name = "getResolvedSession")]
-pub fn get_resolved_session(state: String) -> napi::Result<String> {
-    run(move || {
-        let state = crate::js::from_json(&state)?;
-        let out = port::get_resolved_session(state)?;
-        crate::js::to_json(&out)
-    })
-}
-
-/// `validateOAuthEndpoint`.
-#[napi(js_name = "validateOAuthEndpoint")]
-pub fn validate_o_auth_endpoint(raw_url: String, field: String) -> napi::Result<String> {
-    run(move || {
-        let raw_url = crate::js::from_json(&raw_url)?;
-        let field = crate::js::from_json(&field)?;
-        let out = port::validate_o_auth_endpoint(raw_url, field)?;
-        crate::js::to_json(&out)
-    })
-}
-
-/// `discoverEndpoints`.
-#[napi(js_name = "discoverEndpoints")]
-pub async fn discover_endpoints() -> napi::Result<String> {
-    run_async(async move {
-        let out = port::discover_endpoints().await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `decodeIdTokenEmail`.
-#[napi(js_name = "decodeIdTokenEmail")]
-pub fn decode_id_token_email(id_token: String) -> napi::Result<String> {
-    run(move || {
-        let id_token = crate::js::from_json(&id_token)?;
-        let out = port::decode_id_token_email(id_token)?;
-        crate::js::to_json(&out)
-    })
-}
-
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-}
-
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    mut len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        if let Some((_, _, old)) = w.as_mut() {
-            // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-            let old = unsafe { old.as_mut() };
-            if let Some(owner) = old.get_mut(1) {
-                *owner = 0;
-            }
-        }
-        // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-        if let Some(owner) = unsafe { len.as_mut() }.get_mut(1) {
-            *owner = 1;
-        }
-        *w = Some((input, output, len));
-    });
-}
-
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
-
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
+    let parsed = match url::Url::parse(&value) {
+        Ok(u) => u,
+        Err(_) => {
+            // Node `new URL` throws `TypeError: Invalid URL`; `.message`
+            // is "Invalid URL".
+            return Err(format!(
+                "xai discovery {field_str} is invalid: Invalid URL"
             ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
+        }
+    };
+
+    if parsed.scheme() != "https" {
+        return Err(format!("xai discovery {field_str} must use https: {value}"));
+    }
+
+    // `parsed.hostname.toLowerCase().trim()` — the url crate already
+    // returns a normalized host; keep the explicit calls to mirror the
+    // source.
+    let host = parsed.host_str().unwrap_or("").to_lowercase();
+    let host = host.trim().to_string();
+    if host != "x.ai" && !host.ends_with(".x.ai") {
+        return Err(format!(
+            "xai discovery {field_str} host {host} is not on x.ai"
+        ));
+    }
+
+    Ok(value)
+}
+
+/// Port of `decodeIdTokenEmail` (`src/lib/oauth/services/xai.js:82`).
+///
+/// `idToken.split(".")` must give exactly 3 parts; part[1] is
+/// base64url→base64 decoded (Node `Buffer.from` leniency: ignore
+/// non-alphabet chars, tolerate missing padding) and JSON.parsed.
+/// Returns the first truthy of `email`/`preferred_username`/`sub`,
+/// else `None` (JS `undefined`).
+pub fn decode_id_token_email(id_token: &str) -> Option<Value> {
+    let parts: Vec<&str> = id_token.split('.').collect();
+    if parts.len() != 3 {
+        return None;
+    }
+    let b64 = parts[1].replace('-', "+").replace('_', "/");
+    let bytes = b64_decode_lenient(&b64)?;
+    let text = String::from_utf8_lossy(&bytes);
+    let payload: Value = serde_json::from_str(&text).ok()?;
+    for key in ["email", "preferred_username", "sub"] {
+        if let Some(v) = prop(&payload, key)
+            && js_truthy(v)
+        {
+            return Some(v.clone());
+        }
+    }
+    None
+}
+
+// ---- plain-JSON JS-semantics helpers -----------------------------------------
+
+fn is_undef_marker(v: &Value) -> bool {
+    v.as_object()
+        .is_some_and(|o| o.len() == 1 && o.contains_key("$undefined"))
+}
+
+/// JS truthiness over plain JSON (+ the `$undefined` wire marker kept
+/// for recorded-corpus parity): `null`, `false`, `0`, `""` falsy;
+/// objects/arrays truthy.
+fn js_truthy(v: &Value) -> bool {
+    match v {
+        Value::Null => false,
+        Value::Bool(b) => *b,
+        Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0),
+        Value::String(s) => !s.is_empty(),
+        Value::Array(_) => true,
+        Value::Object(_) => !is_undef_marker(v),
+    }
+}
+
+/// `obj[key]` on a plain JSON object; `None` for non-objects/missing or
+/// the `$undefined` marker (JS `undefined` property value).
+fn prop<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
+    match v {
+        Value::Object(m) => m.get(key).filter(|x| !is_undef_marker(x)),
+        _ => None,
+    }
+}
+
+/// JS `ToString` for the values `URLSearchParams`/template literals
+/// see: `undefined` → `"undefined"`, `null` → `"null"`, objects →
+/// `"[object Object]"`, arrays join with `","` (nullish elements → `""`).
+fn js_to_string(v: &Value) -> String {
+    if is_undef_marker(v) {
+        return "undefined".to_string();
+    }
+    match v {
+        Value::Null => "null".to_string(),
+        Value::Bool(b) => b.to_string(),
+        Value::Number(n) => number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::String(s) => s.clone(),
+        Value::Array(a) => a
+            .iter()
+            .map(|x| {
+                if x.is_null() || is_undef_marker(x) {
+                    String::new()
+                } else {
+                    js_to_string(x)
                 }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
+            })
+            .collect::<Vec<_>>()
+            .join(","),
+        Value::Object(_) => "[object Object]".to_string(),
+    }
+}
+
+/// JS `String(x || "")` — the `rawUrl || ""` guard.
+fn js_string(v: &Value) -> String {
+    if !js_truthy(v) {
+        return String::new();
+    }
+    js_to_string(v)
+}
+
+/// Node's `Buffer.from(str, "base64")` is lenient: it ignores characters
+/// outside the alphabet and tolerates missing padding.
+fn b64_decode_lenient(input: &str) -> Option<Vec<u8>> {
+    let filtered: String = input
+        .chars()
+        .filter(|c| c.is_ascii_alphanumeric() || *c == '+' || *c == '/' || *c == '=')
+        .collect();
+    let body: String = filtered.chars().filter(|c| *c != '=').collect();
+    let pad = (BASE64_BLOCK_SIZE - (body.len() % BASE64_BLOCK_SIZE)) % BASE64_BLOCK_SIZE;
+    let padded = format!("{body}{}", "=".repeat(pad));
+    STANDARD.decode(padded.as_bytes()).ok()
+}
+
+/// `application/x-www-form-urlencoded` percent-encode, as
+/// `URLSearchParams.prototype.toString` produces: ASCII alphanumerics
+/// and `*`, `-`, `.`, `_` pass through, space becomes `+`, everything
+/// else is UTF-8 percent-encoded.
+fn urlencoded(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    for &b in s.as_bytes() {
+        match b {
+            b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'*' | b'-' | b'.' | b'_' => {
+                out.push(b as char)
             }
-            Ok(()) => {}
+            b' ' => out.push('+'),
+            _ => out.push_str(&format!("%{b:02X}")),
         }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
+    }
+    out
+}
+
+/// JS `Number.prototype.toString()` — copied from the scaffold's
+/// `src/js.rs` (same implementation used across crates).
+fn number_to_string(x: f64) -> String {
+    if x.is_nan() {
+        return "NaN".into();
+    }
+    if x.is_infinite() {
+        return if x > 0.0 { "Infinity" } else { "-Infinity" }.into();
+    }
+    if x == 0.0 {
+        return "0".into();
+    }
+    if x.fract() == 0.0 && x.abs() < 9007199254740992.0 {
+        return (x as i64).to_string();
+    }
+    let json = serde_json::to_string(&x).unwrap_or_default();
+    let (sign, json) = match json.strip_prefix('-') {
+        Some(rest) => ("-", rest),
+        None => ("", json.as_str()),
+    };
+    let (mantissa, exponent) = match json.find(['e', 'E']) {
+        Some(i) => (&json[..i], json[i + 1..].parse::<i64>().unwrap_or(0)),
+        None => (json, 0),
+    };
+    let (int, frac) = mantissa.split_once('.').unwrap_or((mantissa, ""));
+    let all = format!("{int}{frac}");
+    let lead = all.len() - all.trim_start_matches('0').len();
+    let digits = all[lead..].trim_end_matches('0');
+    let k = digits.len() as i64;
+    let n = int.len() as i64 - lead as i64 + exponent;
+    let mut out = String::with_capacity(digits.len() + 8);
+    out.push_str(sign);
+    if k <= n && n <= 21 {
+        out.push_str(digits);
+        out.extend(std::iter::repeat_n('0', (n - k) as usize));
+    } else if 0 < n && n <= 21 {
+        out.push_str(&digits[..n as usize]);
+        out.push('.');
+        out.push_str(&digits[n as usize..]);
+    } else if -6 < n && n <= 0 {
+        out.push_str("0.");
+        out.extend(std::iter::repeat_n('0', (-n) as usize));
+        out.push_str(digits);
+    } else {
+        let e = n - 1;
+        out.push_str(&digits[..1]);
+        if k > 1 {
+            out.push('.');
+            out.push_str(&digits[1..]);
         }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
+        out.push('e');
+        out.push(if e < 0 { '-' } else { '+' });
+        out.push_str(&e.abs().to_string());
+    }
+    out
 }
 
-static S_BUILD_KIMCHI_AUTH_URL_0: wire::Schema = wire::Schema::Dyn;
-static S_BUILD_KIMCHI_AUTH_URL_1: wire::Schema = wire::Schema::Dyn;
-static S_BUILD_KIMCHI_AUTH_URL_OUT: wire::Schema = wire::Schema::Dyn;
+// ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
 
-/// `buildKimchiAuthUrl` over the binary wire.
-#[napi(js_name = "buildKimchiAuthUrlWire")]
-pub fn build_kimchi_auth_url_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let callback_url: serde_json::Value = wire::read_value(r, &S_BUILD_KIMCHI_AUTH_URL_0)?;
-        let state: serde_json::Value = wire::read_value(r, &S_BUILD_KIMCHI_AUTH_URL_1)?;
-        let out = &port::build_kimchi_auth_url(callback_url, state)?;
-        wire::write_value(w, out, &S_BUILD_KIMCHI_AUTH_URL_OUT)?;
-        Ok(())
-    })
-}
-
-static S_VALIDATE_O_AUTH_ENDPOINT_0: wire::Schema = wire::Schema::Dyn;
-static S_VALIDATE_O_AUTH_ENDPOINT_1: wire::Schema = wire::Schema::Dyn;
-static S_VALIDATE_O_AUTH_ENDPOINT_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `validateOAuthEndpoint` over the binary wire.
-#[napi(js_name = "validateOAuthEndpointWire")]
-pub fn validate_o_auth_endpoint_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let raw_url: serde_json::Value = wire::read_value(r, &S_VALIDATE_O_AUTH_ENDPOINT_0)?;
-        let field: serde_json::Value = wire::read_value(r, &S_VALIDATE_O_AUTH_ENDPOINT_1)?;
-        let out = &port::validate_o_auth_endpoint(raw_url, field)?;
-        wire::write_value(w, out, &S_VALIDATE_O_AUTH_ENDPOINT_OUT)?;
-        Ok(())
-    })
-}
-
-static S_DECODE_ID_TOKEN_EMAIL_0: wire::Schema = wire::Schema::Dyn;
-static S_DECODE_ID_TOKEN_EMAIL_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `decodeIdTokenEmail` over the binary wire.
-#[napi(js_name = "decodeIdTokenEmailWire")]
-pub fn decode_id_token_email_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let id_token: serde_json::Value = wire::read_value(r, &S_DECODE_ID_TOKEN_EMAIL_0)?;
-        let out = &port::decode_id_token_email(id_token)?;
-        wire::write_value(w, out, &S_DECODE_ID_TOKEN_EMAIL_OUT)?;
-        Ok(())
-    })
-}
+#[cfg(feature = "napi-compat")]
+pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
+#[cfg(feature = "napi-compat")]
+pub mod port;
+#[cfg(feature = "napi-compat")]
+pub mod utf16;
+#[cfg(feature = "napi-compat")]
+pub(crate) mod wire;

@@ -1,85 +1,85 @@
 {
- "schema": "rust-anything/bridge@1",
- "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
- "unit": "src/lib/tunnel/shared/",
- "language": "ts",
- "kind": "napi",
- "crate_name": "shared",
- "exports": [],
- "classes": [],
- "js_only": [
-  {
-   "name": "ensureTunnelDir",
-   "file": "src/lib/tunnel/shared/state.js",
-   "line": 11,
-   "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
-  },
-  {
-   "name": "saveState",
-   "file": "src/lib/tunnel/shared/state.js",
-   "line": 22,
-   "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
-  },
-  {
-   "name": "clearState",
-   "file": "src/lib/tunnel/shared/state.js",
-   "line": 27,
-   "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
-  },
-  {
-   "name": "generateShortId",
-   "file": "src/lib/tunnel/shared/state.js",
-   "line": 33,
-   "reason": "takes nothing and reads the clock or randomness (`Math.random`): one recorded case is one moment"
-  },
-  {
-   "name": "resolveDns",
-   "file": "src/lib/tunnel/shared/dnsResolver.js",
-   "line": 9,
-   "params": [
+  "schema": "rust-anything/bridge@1",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
+  "unit": "src/lib/tunnel/shared/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "shared",
+  "exports": [],
+  "classes": [],
+  "js_only": [
     {
-     "name": "hostname",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "ensureTunnelDir",
+      "file": "src/lib/tunnel/shared/state.js",
+      "line": 11,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
     },
     {
-     "name": "timeoutMs",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "saveState",
+      "file": "src/lib/tunnel/shared/state.js",
+      "line": 22,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "clearState",
+      "file": "src/lib/tunnel/shared/state.js",
+      "line": 27,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "generateShortId",
+      "file": "src/lib/tunnel/shared/state.js",
+      "line": 33,
+      "reason": "takes nothing and reads the clock or randomness (`Math.random`): one recorded case is one moment"
+    },
+    {
+      "name": "resolveDns",
+      "file": "src/lib/tunnel/shared/dnsResolver.js",
+      "line": 9,
+      "params": [
+        {
+          "name": "hostname",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "timeoutMs",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "dns.promises.Resolver network IO — stays JS"
+    },
+    {
+      "name": "checkInternet",
+      "file": "src/lib/tunnel/shared/internetCheck.js",
+      "line": 9,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "net.Socket TCP connect — stays JS"
+    },
+    {
+      "name": "loadState",
+      "file": "src/lib/tunnel/shared/state.js",
+      "line": 15,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "fs.existsSync/readFileSync/JSON.parse of tunnel state file — IO stays JS"
     }
-   ],
-   "returns": "unknown",
-   "is_async": true,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "dns.promises.Resolver network IO \u2014 stays JS"
-  },
-  {
-   "name": "checkInternet",
-   "file": "src/lib/tunnel/shared/internetCheck.js",
-   "line": 9,
-   "params": [],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "net.Socket TCP connect \u2014 stays JS"
-  },
-  {
-   "name": "loadState",
-   "file": "src/lib/tunnel/shared/state.js",
-   "line": 15,
-   "params": [],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "fs.existsSync/readFileSync/JSON.parse of tunnel state file \u2014 IO stays JS"
-  }
- ]
+  ]
 }

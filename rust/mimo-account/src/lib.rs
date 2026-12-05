@@ -1,159 +1,125 @@
-//! JS bindings for `open-sse/shared/mimoAccount.js`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! Xiaomi MiMo account-service base-URL resolution.
+//!
+//! Real-Rust port of the pure export of 9router
+//! `open-sse/shared/mimoAccount.js` (`resolveMimoServerBase`, `:147`),
+//! migrated off the rust-anything JS-semantics scaffold. Reference
+//! behavior: `js/9router/open-sse/shared/mimoAccount.js` (which delegates
+//! to this crate's `napi-compat` bridge).
+//!
+//! Semantics: `String(providerSpecificData?.region || "").toLowerCase()`
+//! looked up in `API_BASE_BY_REGION` (`:35-41`), falling back to the SGP
+//! (international) cluster — 1:1 with MiMo Desktop's
+//! `API_BASE_BY_REGION`/`DEFAULT_API_BASE`.
+//!
+//! Every other export in the module (`acquireServiceCookie`,
+//! `resolveMimoSession`, the pass-Jar/cache helpers, …) is
+//! fs/network/cache bound and stays JS-only (`js_only` in
+//! `rust-anything.json`).
+//!
+//! API boundary: [`resolve_mimo_server_base`] takes the
+//! `providerSpecificData` object as `Option<&serde_json::Value>` — the
+//! domain genuinely is "a JSON blob that may carry a `region` key".
+//!
+//! Recorded-case verification: `tests/recorded.rs` replays the
+//! rust-anything `cases.jsonl` corpus (25 cases) through the typed API.
+//!
+//! Documented divergences (`INTENTIONAL_CHANGE` candidates — see
+//! docs/migration/real-crate-migration.md):
+//! - **`providerSpecificData` must be a JSON object (or `None`).**
+//!   Non-object JS inputs (`"x"`, `[]`, `5`) have no `.region` → SGP;
+//!   callers should pass `None` for those. `{"$undefined":true}` markers
+//!   and lone-surrogate strings are unrepresentable in plain `Value`.
+//! - **`region` `ToString`/`toLowerCase` on plain JSON.** Arrays join
+//!   with `,` (so `["cn"]` → `"cn"`), objects → `"[object Object]"`,
+//!   numbers → JS number formatting — reproduced for the JSON subset.
+//!   Unicode `toLowerCase` uses Rust's `str::to_lowercase` (full Unicode,
+//!   a superset of what the ASCII region keys need).
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,utf16,wire,port}.rs` + `src/napi.rs` are the rust-anything
+//! port-format scaffold, compiled only under the non-default
+//! `napi-compat` feature so `index.cjs` /
+//! `js/9router/open-sse/shared/mimoAccount.js` keep working during the
+//! JS→Rust transition. Slated for deletion — see `Cargo.toml`.
 
-use napi_derive::napi;
-
-pub mod js;
-pub mod port;
-pub mod wire;
-
-#[allow(unused_imports)]
 use serde_json::Value;
-pub mod utf16;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
-}
+/// `API_BASE_BY_REGION` (`mimoAccount.js:35-41`).
+const API_BASE_CN: &str = "https://mimo-server-cn.xiaomimimo.com";
+const API_BASE_SGP: &str = "https://mimo-server-sgp.xiaomimimo.com";
+const API_BASE_AMS: &str = "https://mimo-server-ams.xiaomimimo.com";
+const API_BASE_RU: &str = "https://mimo-server-ru.xiaomimimo.com";
+const API_BASE_IN: &str = "https://mimo-server-in.xiaomimimo.com";
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
+/// JS truthiness for plain `serde_json::Value`.
+fn js_falsy(v: &Value) -> bool {
+    match v {
+        Value::Null => true,
+        Value::Bool(b) => !*b,
+        Value::Number(n) => n.as_f64().is_none_or(|f| f == 0.0 || f.is_nan()),
+        Value::String(s) => s.is_empty(),
+        Value::Array(_) | Value::Object(_) => false,
     }
 }
 
-/// `resolveMimoServerBase`.
-#[napi(js_name = "resolveMimoServerBase")]
-pub fn resolve_mimo_server_base(provider_specific_data: String) -> napi::Result<String> {
-    run(move || {
-        let provider_specific_data = crate::js::from_json(&provider_specific_data)?;
-        let out = port::resolve_mimo_server_base(provider_specific_data)?;
-        crate::js::to_json(&out)
-    })
-}
-
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-}
-
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    mut len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        if let Some((_, _, old)) = w.as_mut() {
-            // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-            let old = unsafe { old.as_mut() };
-            if let Some(owner) = old.get_mut(1) {
-                *owner = 0;
-            }
-        }
-        // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-        if let Some(owner) = unsafe { len.as_mut() }.get_mut(1) {
-            *owner = 1;
-        }
-        *w = Some((input, output, len));
-    });
-}
-
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
-
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
+/// JS `ToString` for the JSON-representable subset: primitives verbatim,
+/// arrays comma-join (nullish elements → `""`), objects →
+/// `"[object Object]"`.
+fn js_to_string(v: &Value) -> String {
+    match v {
+        Value::Null => "null".to_string(),
+        Value::Bool(b) => b.to_string(),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::String(s) => s.clone(),
+        Value::Array(items) => items
+            .iter()
+            .map(|x| {
+                // Array#join: null/undefined elements → ""; everything
+                // else ToString'd (0/false/"" still produce "0"/"false"/"").
+                if x.is_null() {
+                    String::new()
+                } else {
+                    js_to_string(x)
                 }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
-            }
-            Ok(()) => {}
-        }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
-        }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
+            })
+            .collect::<Vec<_>>()
+            .join(","),
+        Value::Object(_) => "[object Object]".to_string(),
+    }
 }
 
-static S_RESOLVE_MIMO_SERVER_BASE_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `resolveMimoServerBase` over the binary wire.
-#[napi(js_name = "resolveMimoServerBaseWire")]
-pub fn resolve_mimo_server_base_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let provider_specific_data: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
-        let out = &port::resolve_mimo_server_base(provider_specific_data)?;
-        wire::write_value(w, out, &S_RESOLVE_MIMO_SERVER_BASE_OUT)?;
-        Ok(())
-    })
+/// Port of `resolveMimoServerBase` (`open-sse/shared/mimoAccount.js:147`).
+///
+/// `provider_specific_data` is the account's `providerSpecificData` JSON
+/// blob; `None` (or any non-object / missing / falsy `region`) resolves
+/// to the SGP default, matching `providerSpecificData?.region || ""`.
+pub fn resolve_mimo_server_base(provider_specific_data: Option<&Value>) -> &'static str {
+    // `providerSpecificData?.region` — `?.` on null/undefined yields
+    // undefined; on primitives/arrays `.region` is undefined too.
+    let region = provider_specific_data
+        .and_then(|d| d.get("region"))
+        .filter(|v| !js_falsy(v));
+    let key = region.map(js_to_string).unwrap_or_default().to_lowercase();
+    match key.as_str() {
+        "cn" => API_BASE_CN,
+        "ams" => API_BASE_AMS,
+        "ru" => API_BASE_RU,
+        "in" => API_BASE_IN,
+        // "sgp" and every unknown/empty region fall back to the default.
+        _ => API_BASE_SGP,
+    }
 }
+
+// ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
+
+#[cfg(feature = "napi-compat")]
+pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
+#[cfg(feature = "napi-compat")]
+pub mod port;
+#[cfg(feature = "napi-compat")]
+pub mod utf16;
+#[cfg(feature = "napi-compat")]
+pub(crate) mod wire;

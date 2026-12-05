@@ -5,6 +5,7 @@
 import { proxyAwareFetch } from "../../utils/proxyFetch.js";
 import { ANTHROPIC_API_VERSION, CLAUDE_CLI_VERSION } from "../../providers/shared.js";
 import { U, parseResetTime } from "./shared.js";
+import rustUsageServices from "../../../rust-runtime/usage-services.js"
 
 // Claude API config (urls from registry, apiVersion is header logic kept here)
 const CLAUDE_CONFIG = {
@@ -155,30 +156,9 @@ async function fetchClaudeUsageRaw(accessToken, proxyOptions = null) {
 
 // Free "limit reset" grants (Anthropic program id "cedar_ember").
 // Shape: { eligible, next_grant_id, grants: [{ id, resets_left, ends_at, paused, clears }] }
+// Rust port: rust/usage-services. The JS body is disabled; Rust errors propagate.
 export function parseClaudeResetGrants(block) {
-  if (!block?.eligible || !Array.isArray(block.grants)) return null;
-  const grants = block.grants.filter((g) => g?.id && !g.paused && Number(g.resets_left) > 0);
-  const next = grants.find((g) => g.id === block.next_grant_id) || grants[0] || null;
-  return {
-    availableCount: grants.reduce((sum, g) => sum + Number(g.resets_left), 0),
-    nextGrantId: next?.id || null,
-    expiresAt: next?.ends_at || null,
-    clears: next?.clears || [],
-    cooldownUntil: block.cooldown_until || null,
-    weeklyResetsAt: block.weekly_resets_at || null,
-    grants: block.grants.filter((g) => g?.id).map((g) => ({
-      id: g.id,
-      label: g.label || "",
-      resetsLeft: Number(g.resets_left) || 0,
-      resetsTotal: Number(g.resets_total) || 0,
-      startsAt: g.starts_at || null,
-      endsAt: g.ends_at || null,
-      clears: Array.isArray(g.clears) ? g.clears : [],
-      paused: g.paused === true,
-      usableNow: g.usable_now === true,
-      useRequiresLimit: g.use_requires_limit !== false,
-    })),
-  };
+  return rustUsageServices.parseClaudeResetGrants(block);
 }
 
 // Spend one reset grant: refills the limits listed in grant.clears. Irreversible.

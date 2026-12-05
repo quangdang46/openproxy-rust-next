@@ -77,28 +77,28 @@ fn js_to_string_units(v: &Value) -> Vec<u16> {
                 }
                 return out;
             }
-            if let Value::Object(o) = v {
-                if o.len() == 1 {
-                    if let Some(b) = o.get("$num").and_then(|x| x.as_str()) {
-                        let n = match b {
-                            "NaN" => f64::NAN,
-                            "Infinity" => f64::INFINITY,
-                            "-Infinity" => f64::NEG_INFINITY,
-                            "-0" => -0.0,
-                            _ => b.parse::<f64>().unwrap_or(f64::NAN),
-                        };
-                        return crate::js::number_to_string(n).encode_utf16().collect();
-                    }
-                    if let Some(b) = o.get("$bigint").and_then(|x| x.as_str()) {
-                        return b.encode_utf16().collect();
-                    }
-                    if let Some(bytes) = o.get("$buffer").and_then(|x| x.as_array()) {
-                        let raw: Vec<u8> = bytes
-                            .iter()
-                            .filter_map(|x| x.as_u64().map(|n| n as u8))
-                            .collect();
-                        return String::from_utf8_lossy(&raw).encode_utf16().collect();
-                    }
+            if let Value::Object(o) = v
+                && o.len() == 1
+            {
+                if let Some(b) = o.get("$num").and_then(|x| x.as_str()) {
+                    let n = match b {
+                        "NaN" => f64::NAN,
+                        "Infinity" => f64::INFINITY,
+                        "-Infinity" => f64::NEG_INFINITY,
+                        "-0" => -0.0,
+                        _ => b.parse::<f64>().unwrap_or(f64::NAN),
+                    };
+                    return crate::js::number_to_string(n).encode_utf16().collect();
+                }
+                if let Some(b) = o.get("$bigint").and_then(|x| x.as_str()) {
+                    return b.encode_utf16().collect();
+                }
+                if let Some(bytes) = o.get("$buffer").and_then(|x| x.as_array()) {
+                    let raw: Vec<u8> = bytes
+                        .iter()
+                        .filter_map(|x| x.as_u64().map(|n| n as u8))
+                        .collect();
+                    return String::from_utf8_lossy(&raw).encode_utf16().collect();
                 }
             }
             "[object Object]".encode_utf16().collect()
@@ -265,7 +265,9 @@ pub fn resolve_tools(list: serde_json::Value) -> Result<serde_json::Value, Strin
             // throw new Error(`Unknown tool "${raw}". Supported: …, all`)
             let raw_str = String::from_utf16_lossy(&js_to_string_units(raw));
             let supported = TOOL_IDS.join(", ");
-            return Err(format!("Unknown tool \"{raw_str}\". Supported: {supported}, all"));
+            return Err(format!(
+                "Unknown tool \"{raw_str}\". Supported: {supported}, all"
+            ));
         }
         let real_owned = real.to_string();
         if !seen.iter().any(|s| s == &real_owned) {
@@ -276,10 +278,10 @@ pub fn resolve_tools(list: serde_json::Value) -> Result<serde_json::Value, Strin
     // TOOLS.filter((t) => ids.has(t.id)) — TOOLS declaration order.
     let mut out = Vec::new();
     for t in TOOL_IDS {
-        if seen.iter().any(|s| s == t) {
-            if let Some(proj) = tool_projection(t) {
-                out.push(proj);
-            }
+        if seen.iter().any(|s| s == t)
+            && let Some(proj) = tool_projection(t)
+        {
+            out.push(proj);
         }
     }
     Ok(Value::Array(out))
@@ -289,7 +291,12 @@ pub fn resolve_tools(list: serde_json::Value) -> Result<serde_json::Value, Strin
 
 /// `TOOL_IDS` — `TOOLS.map((t) => t.id)` in declaration order.
 pub fn tool_ids() -> serde_json::Value {
-    Value::Array(TOOL_IDS.iter().map(|s| Value::String(s.to_string())).collect())
+    Value::Array(
+        TOOL_IDS
+            .iter()
+            .map(|s| Value::String(s.to_string()))
+            .collect(),
+    )
 }
 
 /// `CLAUDE_MODELS` (connectTools.js:62-67) — `{flag, envKey}` pairs in
@@ -303,9 +310,7 @@ pub fn claude_models() -> serde_json::Value {
             ("haiku", "ANTHROPIC_DEFAULT_HAIKU_MODEL"),
         ]
         .iter()
-        .map(|(flag, env)| {
-            serde_json::json!({ "flag": flag, "envKey": env })
-        })
+        .map(|(flag, env)| serde_json::json!({ "flag": flag, "envKey": env }))
         .collect(),
     )
 }
@@ -321,13 +326,12 @@ pub fn strip_trailing_commas(text: serde_json::Value) -> Result<serde_json::Valu
             // text.replace directly, so non-strings throw.
             return match text {
                 Value::Null => {
-                    Err("TypeError: Cannot read properties of null (reading 'replace')"
-                        .to_string())
+                    Err("TypeError: Cannot read properties of null (reading 'replace')".to_string())
                 }
-                _ if is_undef(&text) => {
-                    Err("TypeError: Cannot read properties of undefined (reading 'replace')"
-                        .to_string())
-                }
+                _ if is_undef(&text) => Err(
+                    "TypeError: Cannot read properties of undefined (reading 'replace')"
+                        .to_string(),
+                ),
                 _ => Err("TypeError: text.replace is not a function".to_string()),
             };
         }
@@ -368,7 +372,9 @@ fn strip_commas(text: &str) -> String {
                 j += 1;
             }
         }
-        let Some((start, end, is_string)) = m else { break };
+        let Some((start, end, is_string)) = m else {
+            break;
+        };
         out.push_str(&text[copied..start]);
         if is_string {
             out.push_str(&text[start..end]);

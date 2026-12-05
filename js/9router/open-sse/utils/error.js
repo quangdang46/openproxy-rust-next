@@ -1,8 +1,5 @@
 import { DEFAULT_ERROR_MESSAGES } from "../config/errorConfig.js";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustError = require("../../../../rust/error-utils/index.cjs");
+import rustError from "../../rust-runtime/error-utils.js"
 
 /**
  * Build OpenAI-compatible error response body

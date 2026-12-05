@@ -1,310 +1,760 @@
-//! JS bindings for `open-sse/executors/muse-web/`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! Muse-web executor helpers — DOM script builders and session-cookie
+//! utilities.
+//!
+//! Real-Rust port of `open-sse/executors/muse-web/` (`dom.js`,
+//! `session.js`), migrated off the rust-anything JS-semantics
+//! scaffold.
+//!
+//! API boundary:
+//! - `fill_input_script(text: &Value) -> Result<String, String>` —
+//!   the `fillInputScript` IIFE source (`text` is `JSON.stringify`-ed).
+//! - `attach_file_script(b64: &Value, mime: &Value, filename: &Value)
+//!   -> Result<String, String>` — the `attachFileScript` IIFE source.
+//! - `fetch_as_base64_script(url: &Value) -> Result<String, String>` —
+//!   the `fetchAsBase64Script` async IIFE source.
+//! - `parse_cookie_pairs(raw: &Value) -> Result<Value, String>` —
+//!   `Set-Cookie`/`Cookie` header → `[{name, value}]` (name/value keep
+//!   the JS string wire form, `$utf16` markers included).
+//! - `cookie_header_of(pairs: &Value) -> Result<String, String>` —
+//!   pairs → `name=value; …` header string.
+//! - `missing_session_cookies(pairs: &Value) -> Result<Vec<String>,
+//!   String>` — `SESSION_COOKIES` names absent from `pairs`.
+//! - `to_muse_cookies(header: &Value) -> Result<Value, String>` —
+//!   header → array of cookie objects with `.muse.ai` defaults.
+//!
+//! `messageTurns`/`flattenMessages` stay js_only (already RUST_PASS via
+//! `rust/muse-web-prompt`); `renewSession` is fetch/network IO; the
+//! error classes stay js_only (see `rust-anything.json`).
+//!
+//! Recorded-case verification: `tests/recorded.rs` replays the
+//! rust-anything `cases.jsonl` corpus (281 cases) through the typed API.
+//!
+//! Documented divergences (`INTENTIONAL_CHANGE` candidates — see
+//! docs/migration/real-crate-migration.md):
+//! - **`&Value` args keep wire markers** (`$utf16`, `$num`,
+//!   `$undefined`, `$bigint`, `$bytes`, `$map`, `$set`, `$date`) so the
+//!   recorded corpus replays verbatim; real callers pass plain JSON.
+//! - **`cookie_header_of` returns `String`** — the JS result is a
+//!   string; lone surrogates (only expressible via `$utf16`) degrade
+//!   via `from_utf16_lossy`. All other cookie fns keep `Value` so
+//!   marker fidelity is preserved.
+//! - **Script builders return `String`** — the JS result is script
+//!   source text; `JSON.stringify` semantics (including `undefined` →
+//!   the literal text `undefined`) are reproduced by `q()`.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,utf16,wire,port}.rs` + `src/napi.rs` are the rust-anything
+//! port-format scaffold, compiled only under the non-default
+//! `napi-compat` feature so `index.cjs` keeps working during the
+//! JS→Rust transition. Slated for deletion — see `Cargo.toml`.
 
-use napi_derive::napi;
+use serde_json::{Map, Value};
 
-pub mod js;
-pub mod port;
-pub mod wire;
+// ============================ JS value helpers ==============================
 
-#[allow(unused_imports)]
-use serde_json::Value;
-pub mod utf16;
-
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+fn is_undef(v: &Value) -> bool {
+    is_undefined(v)
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
+fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
+    let o = v.as_object()?;
+    (o.len() == 1).then(|| o.get(key)).flatten()
+}
+
+fn js_typeof(v: &Value) -> &'static str {
+    match v {
+        Value::Null => "object",
+        Value::Bool(_) => "boolean",
+        Value::Number(_) => "number",
+        Value::String(_) => "string",
+        Value::Array(_) => "object",
+        Value::Object(_) => {
+            if string_units(v).is_some() {
+                "string"
+            } else if as_number(v).is_some() {
+                "number"
+            } else if marker(v, "$bigint").is_some() {
+                "bigint"
+            } else if is_undef(v) {
+                "undefined"
+            } else {
+                "object"
+            }
+        }
     }
 }
 
-/// `fillInputScript`.
-#[napi(js_name = "fillInputScript")]
-pub fn fill_input_script(text: String) -> napi::Result<String> {
-    run(move || {
-        let text = crate::js::from_json(&text)?;
-        let out = port::fill_input_script(text)?;
-        crate::js::to_json(&out)
-    })
+fn is_nullish(v: &Value) -> bool {
+    v.is_null() || is_undef(v)
 }
 
-/// `attachFileScript`.
-#[napi(js_name = "attachFileScript")]
-pub fn attach_file_script(b64: String, mime: String, filename: String) -> napi::Result<String> {
-    run(move || {
-        let b64 = crate::js::from_json(&b64)?;
-        let mime = crate::js::from_json(&mime)?;
-        let filename = crate::js::from_json(&filename)?;
-        let out = port::attach_file_script(b64, mime, filename)?;
-        crate::js::to_json(&out)
-    })
+fn js_truthy(v: &Value) -> bool {
+    if is_undef(v) {
+        return false;
+    }
+    match js_typeof(v) {
+        "undefined" => false,
+        "object" => !v.is_null(),
+        "boolean" => matches!(v, Value::Bool(true)),
+        "number" => as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
+        "bigint" => marker(v, "$bigint")
+            .and_then(|b| b.as_str())
+            .is_some_and(|s| s != "0"),
+        "string" => string_units(v).is_some_and(|u| !u.is_empty()),
+        _ => false,
+    }
 }
 
-/// `fetchAsBase64Script`.
-#[napi(js_name = "fetchAsBase64Script")]
-pub fn fetch_as_base64_script(url: String) -> napi::Result<String> {
-    run(move || {
-        let url = crate::js::from_json(&url)?;
-        let out = port::fetch_as_base64_script(url)?;
-        crate::js::to_json(&out)
-    })
+/// `obj.key` on plain objects only; primitives read as `undefined`.
+fn safe_prop<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
+    match v {
+        Value::Object(o) if !is_undef(v) => o.get(key),
+        _ => None,
+    }
 }
 
-/// `parseCookiePairs`.
-#[napi(js_name = "parseCookiePairs")]
-pub fn parse_cookie_pairs(raw: String) -> napi::Result<String> {
-    run(move || {
-        let raw = crate::js::from_json(&raw)?;
-        let out = port::parse_cookie_pairs(raw)?;
-        crate::js::to_json(&out)
-    })
+/// `v.key` reproducing the V8 property-access TypeError on nullish receivers.
+fn js_prop_read<'a>(v: &'a Value, key: &str) -> Result<Option<&'a Value>, String> {
+    if is_nullish(v) {
+        let kind = if v.is_null() { "null" } else { "undefined" };
+        return Err(format!(
+            "Cannot read properties of {kind} (reading '{key}')"
+        ));
+    }
+    Ok(safe_prop(v, key))
 }
 
-/// `cookieHeaderOf`.
-#[napi(js_name = "cookieHeaderOf")]
-pub fn cookie_header_of(pairs: String) -> napi::Result<String> {
-    run(move || {
-        let pairs = crate::js::from_json(&pairs)?;
-        let out = port::cookie_header_of(pairs)?;
-        crate::js::to_json(&out)
-    })
+// ------------------------------ strings (UTF-16) ----------------------------
+
+const JS_WS: &[u16] = &[
+    0x20, 0x09, 0x0a, 0x0d, 0x0b, 0x0c, 0xa0, 0x1680, 0x2000, 0x2001, 0x2002, 0x2003, 0x2004,
+    0x2005, 0x2006, 0x2007, 0x2008, 0x2009, 0x200a, 0x2028, 0x2029, 0x202f, 0x205f, 0x3000, 0xfeff,
+];
+
+fn is_js_space(u: u16) -> bool {
+    JS_WS.contains(&u)
 }
 
-/// `missingSessionCookies`.
-#[napi(js_name = "missingSessionCookies")]
-pub fn missing_session_cookies(pairs: String) -> napi::Result<String> {
-    run(move || {
-        let pairs = crate::js::from_json(&pairs)?;
-        let out = port::missing_session_cookies(pairs)?;
-        crate::js::to_json(&out)
-    })
+/// `String.prototype.trim` over UTF-16 units.
+fn js_trim(u: &[u16]) -> Vec<u16> {
+    let mut s = 0;
+    let mut e = u.len();
+    while s < e && is_js_space(u[s]) {
+        s += 1;
+    }
+    while e > s && is_js_space(u[e - 1]) {
+        e -= 1;
+    }
+    u[s..e].to_vec()
 }
 
-/// `toMuseCookies`.
-#[napi(js_name = "toMuseCookies")]
-pub fn to_muse_cookies(header: String) -> napi::Result<String> {
-    run(move || {
-        let header = crate::js::from_json(&header)?;
-        let out = port::to_muse_cookies(header)?;
-        crate::js::to_json(&out)
-    })
+fn units(v: &[u16]) -> Value {
+    utf16_string(v)
 }
 
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-}
-
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    mut len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        if let Some((_, _, old)) = w.as_mut() {
-            // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-            let old = unsafe { old.as_mut() };
-            if let Some(owner) = old.get_mut(1) {
-                *owner = 0;
-            }
-        }
-        // SAFETY: the call is synchronous; JS does not touch `wLen` until it returns.
-        if let Some(owner) = unsafe { len.as_mut() }.get_mut(1) {
-            *owner = 1;
-        }
-        *w = Some((input, output, len));
-    });
-}
-
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
-
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
+/// `String(v)` over UTF-16 units (lossless for strings, JS rules for the rest).
+fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
+    match js_typeof(v) {
+        "undefined" => Some("undefined".encode_utf16().collect()),
+        "object" => {
+            if v.is_null() {
+                Some("null".encode_utf16().collect())
+            } else if let Some(units) = string_units(v) {
+                Some(units)
+            } else if marker(v, "$date").is_some() {
+                // Date#toString is locale/TZ dependent; recorded inputs never
+                // depend on the exact text.
+                Some("Invalid Date".encode_utf16().collect())
+            } else if marker(v, "$map").is_some() {
+                Some("[object Map]".encode_utf16().collect())
+            } else if marker(v, "$set").is_some() {
+                Some("[object Set]".encode_utf16().collect())
+            } else if marker(v, "$bigint").is_some() {
+                marker(v, "$bigint")
+                    .and_then(|b| b.as_str())
+                    .map(|s| s.encode_utf16().collect())
+            } else if marker(v, "$bytes").is_some() || marker(v, "$buffer").is_some() {
+                let bytes = marker(v, "$bytes")
+                    .or_else(|| marker(v, "$buffer"))
+                    .and_then(|b| b.as_array())
+                    .cloned()
+                    .unwrap_or_default();
+                Some(
+                    bytes
+                        .iter()
+                        .map(|b| {
+                            as_number(b)
+                                .map(|n| {
+                                    if !n.is_finite() {
+                                        0u8
+                                    } else {
+                                        n.trunc().rem_euclid(256.0) as u8
+                                    }
+                                })
+                                .unwrap_or(0)
+                                .to_string()
+                        })
+                        .collect::<Vec<_>>()
+                        .join(",")
+                        .encode_utf16()
+                        .collect(),
+                )
+            } else {
+                match v {
+                    Value::Array(items) => {
+                        // Array#toString = join(",") — null/undefined → "".
+                        let mut out = String::new();
+                        for (i, x) in items.iter().enumerate() {
+                            if i > 0 {
+                                out.push(',');
+                            }
+                            if !is_nullish(x) {
+                                out.push_str(&js_to_string_lossy(x));
+                            }
+                        }
+                        Some(out.encode_utf16().collect())
+                    }
+                    Value::Object(_) => Some("[object Object]".encode_utf16().collect()),
+                    _ => None,
                 }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
             }
-            Ok(()) => {}
         }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
+        "number" => Some(
+            number_to_string(as_number(v).unwrap_or(f64::NAN))
+                .encode_utf16()
+                .collect(),
+        ),
+        "boolean" => Some(
+            if matches!(v, Value::Bool(true)) {
+                "true"
+            } else {
+                "false"
+            }
+            .encode_utf16()
+            .collect(),
+        ),
+        "string" => Some(string_units(v).unwrap_or_default()),
+        "bigint" => marker(v, "$bigint")
+            .and_then(|b| b.as_str())
+            .map(|s| s.encode_utf16().collect()),
+        _ => None,
+    }
+}
+
+fn js_to_string_lossy(v: &Value) -> String {
+    js_to_string_units(v)
+        .map(|u| String::from_utf16_lossy(&u))
+        .unwrap_or_default()
+}
+
+/// `String(v)` → UTF-16 units; missing (unreachable symbol/function) → "".
+fn js_to_string(v: &Value) -> Vec<u16> {
+    js_to_string_units(v).unwrap_or_default()
+}
+
+// ------------------------------ JSON.stringify ------------------------------
+
+/// JSON string quoting over UTF-16 units: lone surrogates escape as \uXXXX,
+/// surrogate pairs decode to the scalar, control chars use short escapes.
+fn js_json_quote_units(u: &[u16], out: &mut String) {
+    out.push('"');
+    let mut i = 0;
+    while i < u.len() {
+        let c = u[i];
+        i += 1;
+        match c {
+            0x22 => out.push_str("\\\""),
+            0x5c => out.push_str("\\\\"),
+            0x0a => out.push_str("\\n"),
+            0x0d => out.push_str("\\r"),
+            0x09 => out.push_str("\\t"),
+            0x08 => out.push_str("\\b"),
+            0x0c => out.push_str("\\f"),
+            0xd800..=0xdbff if i < u.len() && (0xdc00..=0xdfff).contains(&u[i]) => {
+                let cp = 0x10000 + (((c as u32) - 0xd800) << 10) + ((u[i] as u32) - 0xdc00);
+                i += 1;
+                if let Some(ch) = char::from_u32(cp) {
+                    out.push(ch);
+                }
+            }
+            0xd800..=0xdfff => out.push_str(&format!("\\u{:04x}", c)),
+            c if c < 0x20 => out.push_str(&format!("\\u{:04x}", c)),
+            c => {
+                if let Ok(s) = String::from_utf16(&[c]) {
+                    out.push_str(&s);
+                }
+            }
         }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
+    }
+    out.push('"');
+}
+
+fn js_json_quote_str(s: &str, out: &mut String) {
+    out.push('"');
+    for c in s.chars() {
+        match c {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            '\u{08}' => out.push_str("\\b"),
+            '\u{0c}' => out.push_str("\\f"),
+            c if (c as u32) < 0x20 => out.push_str(&format!("\\u{:04x}", c as u32)),
+            c => out.push(c),
+        }
+    }
+    out.push('"');
+}
+
+/// `JSON.stringify(v)` for the wire value. `Err("__undefined__")` marks the
+/// JS `undefined` result (functions/symbols/undefined at top level).
+fn js_json_write(v: &Value, out: &mut String, depth: usize) -> Result<(), String> {
+    if depth > 10_000 {
+        return Err("Converting circular structure to JSON".into());
+    }
+    // Marker objects first: they name a JS value, not a plain object.
+    if is_undef(v) {
+        return Err("__undefined__".into());
+    }
+    if marker(v, "$bigint").is_some() {
+        return Err("Do not know how to serialize a BigInt".into());
+    }
+    if let Some(n) = as_number(v) {
+        if n.is_nan() || n.is_infinite() {
+            out.push_str("null");
+        } else {
+            out.push_str(&number_to_string(n));
+        }
+        return Ok(());
+    }
+    if let Some(d) = marker(v, "$date").and_then(|d| d.as_str()) {
+        if d == "Invalid" {
+            out.push_str("null");
+        } else {
+            js_json_quote_str(d, out);
+        }
+        return Ok(());
+    }
+    if let Some(b) = marker(v, "$bytes") {
+        // Uint8Array → {"0":b,...}
+        out.push('{');
+        if let Some(arr) = b.as_array() {
+            for (i, x) in arr.iter().enumerate() {
+                if i > 0 {
+                    out.push(',');
+                }
+                out.push('"');
+                out.push_str(&i.to_string());
+                out.push_str("\":");
+                js_json_write(x, out, depth + 1)?;
+            }
+        }
+        out.push('}');
+        return Ok(());
+    }
+    if let Some(b) = marker(v, "$buffer") {
+        // Buffer → {"type":"Buffer","data":[...]}
+        out.push_str("{\"type\":\"Buffer\",\"data\":");
+        js_json_write(b, out, depth + 1)?;
+        out.push('}');
+        return Ok(());
+    }
+    if marker(v, "$map").is_some() || marker(v, "$set").is_some() {
+        // Map/Set have no enumerable own properties → "{}".
+        out.push_str("{}");
+        return Ok(());
+    }
+    // Strings (plain or $utf16-marked) — JSON.stringify escapes lone
+    // surrogates as \uXXXX.
+    if let Some(u) = string_units(v) {
+        js_json_quote_units(&u, out);
+        return Ok(());
+    }
+    match v {
+        Value::Null => out.push_str("null"),
+        Value::Bool(b) => out.push_str(if *b { "true" } else { "false" }),
+        Value::Number(n) => {
+            let f = n.as_f64().unwrap_or(f64::NAN);
+            if f.is_nan() || f.is_infinite() {
+                out.push_str("null");
+            } else {
+                out.push_str(&number_to_string(f));
+            }
+        }
+        Value::String(s) => js_json_quote_str(s, out),
+        Value::Array(arr) => {
+            out.push('[');
+            for (i, x) in arr.iter().enumerate() {
+                if i > 0 {
+                    out.push(',');
+                }
+                match js_json_write(x, out, depth + 1) {
+                    Ok(()) => {}
+                    Err(e) if e == "__undefined__" => out.push_str("null"),
+                    Err(e) => return Err(e),
+                }
+            }
+            out.push(']');
+        }
+        Value::Object(o) => {
+            out.push('{');
+            let mut first = true;
+            for (k, x) in o {
+                // Undefined-valued properties are dropped like JSON.stringify;
+                // a BigInt value throws via js_json_write below.
+                let mut tmp = String::new();
+                match js_json_write(x, &mut tmp, depth + 1) {
+                    Ok(()) => {}
+                    Err(e) if e == "__undefined__" => continue,
+                    Err(e) => return Err(e),
+                }
+                if !first {
+                    out.push(',');
+                }
+                first = false;
+                js_json_quote_str(k, out);
+                out.push(':');
+                out.push_str(&tmp);
+            }
+            out.push('}');
+        }
+    }
+    Ok(())
+}
+
+/// `JSON.stringify(v)` → the script text; JS `undefined` result → "undefined"
+/// (what a template literal renders for it).
+fn q(v: &Value) -> Result<String, String> {
+    if is_undef(v) {
+        return Ok("undefined".to_string());
+    }
+    let mut out = String::new();
+    match js_json_write(v, &mut out, 0) {
+        Ok(()) => Ok(out),
+        Err(e) if e == "__undefined__" => Ok("undefined".to_string()),
+        Err(e) => Err(e),
+    }
+}
+
+// ============================ dom.js script builders ========================
+// Constants inlined from dom.js (INPUT etc.); `q()` is JSON.stringify.
+
+const FILE_INPUT_Q: &str = "\"input[type=\\\"file\\\"]\"";
+
+/// Port of `fillInputScript` (`open-sse/executors/muse-web/dom.js:112`).
+pub fn fill_input_script(text: &Value) -> Result<String, String> {
+    let script = format!(
+        "(() => {{\n  const ta = document.querySelector(\"textarea\");\n  if (!ta) return {{ ok: false, err: 'no-input' }};\n  ta.focus();\n  const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;\n  setter.call(ta, {});\n  ta.dispatchEvent(new Event('input', {{ bubbles: true }}));\n  return {{ ok: true, len: ta.value.length }};\n}})()",
+        q(text)?
+    );
+    Ok(script)
+}
+
+/// Port of `attachFileScript` (`open-sse/executors/muse-web/dom.js:137`).
+pub fn attach_file_script(b64: &Value, mime: &Value, filename: &Value) -> Result<String, String> {
+    let script = format!(
+        "(() => {{\n  try {{\n    const input = document.querySelector({});\n    if (!input) return {{ ok: false, err: 'no-file-input' }};\n    const bin = atob({});\n    const bytes = new Uint8Array(bin.length);\n    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);\n    const dt = new DataTransfer();\n    dt.items.add(new File([bytes], {}, {{ type: {} }}));\n    input.files = dt.files;\n    input.dispatchEvent(new Event('change', {{ bubbles: true }}));\n    return {{ ok: true }};\n  }} catch (e) {{ return {{ ok: false, err: String(e) }}; }}\n}})()",
+        FILE_INPUT_Q,
+        q(b64)?,
+        q(filename)?,
+        q(mime)?
+    );
+    Ok(script)
+}
+
+/// Port of `fetchAsBase64Script` (`open-sse/executors/muse-web/dom.js:154`).
+pub fn fetch_as_base64_script(url: &Value) -> Result<String, String> {
+    let script = format!(
+        "(async () => {{\n  try {{\n    const r = await fetch({});\n    const b = await r.blob();\n    const buf = new Uint8Array(await b.arrayBuffer());\n    let s = '';\n    for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));\n    return {{ ok: true, mime: b.type || '', b64: btoa(s) }};\n  }} catch (e) {{ return {{ ok: false, err: String(e) }}; }}\n}})()",
+        q(url)?
+    );
+    Ok(script)
+}
+
+// ============================ session.js cookie fns ==========================
+
+const SESSION_COOKIES: [&str; 4] = [
+    "hatch_sess",
+    "hatch_gw",
+    "hatch_vml",
+    "hatch_native_auth_device",
+];
+
+const COOKIE_ATTR_NAMES: [&str; 7] = [
+    "path", "domain", "expires", "max-age", "secure", "httponly", "samesite",
+];
+
+const SEMICOLON: u16 = 0x3b; // ';'
+const EQUALS: u16 = 0x3d; // '='
+
+fn split_units(u: &[u16], sep: u16) -> Vec<Vec<u16>> {
+    let mut out = Vec::new();
+    let mut start = 0;
+    for (i, &c) in u.iter().enumerate() {
+        if c == sep {
+            out.push(u[start..i].to_vec());
+            start = i + 1;
+        }
+    }
+    out.push(u[start..].to_vec());
+    out
+}
+
+fn index_of_unit(u: &[u16], needle: u16) -> Option<usize> {
+    u.iter().position(|&c| c == needle)
+}
+
+/// Port of `parseCookiePairs` (`open-sse/executors/muse-web/session.js:59`).
+pub fn parse_cookie_pairs(raw: &Value) -> Result<Value, String> {
+    // String(raw || "") — falsy → "", truthy → String(raw).
+    let s = if js_truthy(raw) {
+        js_to_string(raw)
+    } else {
+        Vec::new()
+    };
+    let mut out = Vec::new();
+    for part in split_units(&s, SEMICOLON) {
+        let part = js_trim(&part);
+        if part.is_empty() {
+            continue;
+        }
+        let Some(eq) = index_of_unit(&part, EQUALS) else {
+            continue;
+        };
+        let name = js_trim(&part[..eq]);
+        let value = js_trim(&part[eq + 1..]);
+        if name.is_empty() || value.is_empty() {
+            continue;
+        }
+        let name_lower = String::from_utf16_lossy(&name).to_lowercase();
+        if COOKIE_ATTR_NAMES.contains(&name_lower.as_str()) {
+            continue;
+        }
+        let mut o = Map::new();
+        o.insert("name".to_string(), units(&name));
+        o.insert("value".to_string(), units(&value));
+        out.push(Value::Object(o));
+    }
+    Ok(Value::Array(out))
+}
+
+/// `pairs.filter(...)`/`pairs.map(...)` receiver check: non-array receivers
+/// fail the way V8 fails the method call.
+fn array_method<'a>(pairs: &'a Value, method: &str) -> Result<&'a Vec<Value>, String> {
+    match pairs {
+        Value::Array(items) => Ok(items),
+        Value::Null => Err(format!(
+            "Cannot read properties of null (reading '{method}')"
+        )),
+        v if is_undef(v) => Err(format!(
+            "Cannot read properties of undefined (reading '{method}')"
+        )),
+        _ => Err(format!("pairs.{method} is not a function")),
+    }
+}
+
+/// `${x}` template interpolation: `String(x)`, with missing props → "undefined".
+fn template_string(v: Option<&Value>) -> Vec<u16> {
+    match v {
+        None => "undefined".encode_utf16().collect(),
+        Some(v) => js_to_string(v),
+    }
+}
+
+/// Port of `cookieHeaderOf` (`open-sse/executors/muse-web/session.js:76`).
+pub fn cookie_header_of(pairs: &Value) -> Result<String, String> {
+    let items = array_method(pairs, "filter")?;
+    let mut parts: Vec<Vec<u16>> = Vec::new();
+    for p in items {
+        // filter: keep pairs whose `value` prop is truthy.
+        let value = js_prop_read(p, "value")?;
+        if !value.is_some_and(js_truthy) {
+            continue;
+        }
+        // map: `${p.name}=${p.value}` — String() coercion of both.
+        let name = js_prop_read(p, "name")?;
+        let mut s = template_string(name);
+        s.push(EQUALS);
+        s.extend(template_string(value));
+        parts.push(s);
+    }
+    // join("; ")
+    let sep: Vec<u16> = "; ".encode_utf16().collect();
+    let mut out: Vec<u16> = Vec::new();
+    for (i, p) in parts.iter().enumerate() {
+        if i > 0 {
+            out.extend(&sep);
+        }
+        out.extend(p);
+    }
+    // JS string result; lone surrogates degrade lossily (documented).
+    Ok(String::from_utf16_lossy(&out))
+}
+
+/// Port of `missingSessionCookies` (`open-sse/executors/muse-web/session.js:84`).
+pub fn missing_session_cookies(pairs: &Value) -> Result<Vec<String>, String> {
+    let items = array_method(pairs, "map")?;
+    // Set of p.name values; only strings can equal a SESSION_COOKIES entry
+    // under SameValueZero.
+    let mut names: Vec<Vec<u16>> = Vec::new();
+    for p in items {
+        let name = js_prop_read(p, "name")?;
+        if let Some(n) = name
+            && let Some(u) = string_units(n)
+            && !names.contains(&u)
+        {
+            names.push(u);
+        }
+    }
+    let mut out = Vec::new();
+    for c in SESSION_COOKIES {
+        let cu: Vec<u16> = c.encode_utf16().collect();
+        if !names.contains(&cu) {
+            out.push(c.to_string());
+        }
+    }
+    Ok(out)
+}
+
+/// Port of `toMuseCookies` (`open-sse/executors/muse-web/session.js:90`).
+pub fn to_muse_cookies(header: &Value) -> Result<Value, String> {
+    let pairs = parse_cookie_pairs(header)?;
+    let Value::Array(items) = pairs else {
+        return Err("pairs.map is not a function".into());
+    };
+    let mut out = Vec::new();
+    for p in &items {
+        let name = safe_prop(p, "name").cloned().unwrap_or(Value::Null);
+        let value = safe_prop(p, "value").cloned().unwrap_or(Value::Null);
+        let mut o = Map::new();
+        o.insert("name".to_string(), name);
+        o.insert("value".to_string(), value);
+        o.insert("domain".to_string(), Value::String(".muse.ai".into()));
+        o.insert("path".to_string(), Value::String("/".into()));
+        o.insert("secure".to_string(), Value::Bool(true));
+        o.insert("httpOnly".to_string(), Value::Bool(false));
+        o.insert("sameSite".to_string(), Value::String("Lax".into()));
+        o.insert("expires".to_string(), Value::from(-1));
+        out.push(Value::Object(o));
+    }
+    Ok(Value::Array(out))
+}
+
+// ---- wire-marker JS-semantics helpers (plain-JSON + recorded markers) -------
+
+/// `{"$undefined":true}` — the JS `undefined` marker.
+fn is_undefined(v: &Value) -> bool {
+    v.as_object().is_some_and(|o| {
+        o.len() == 1 && o.get("$undefined") == Some(&Value::Bool(true))
     })
 }
 
-static S_FILL_INPUT_SCRIPT_0: wire::Schema = wire::Schema::Dyn;
-static S_FILL_INPUT_SCRIPT_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `fillInputScript` over the binary wire.
-#[napi(js_name = "fillInputScriptWire")]
-pub fn fill_input_script_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let text: serde_json::Value = wire::read_value(r, &S_FILL_INPUT_SCRIPT_0)?;
-        let out = &port::fill_input_script(text)?;
-        wire::write_value(w, out, &S_FILL_INPUT_SCRIPT_OUT)?;
-        Ok(())
-    })
+/// The UTF-16 code units of a string value, plain or `{"$utf16":[…]}`.
+fn string_units(value: &Value) -> Option<Vec<u16>> {
+    match value {
+        Value::String(s) => Some(s.encode_utf16().collect()),
+        Value::Object(o) if o.len() == 1 => o
+            .get("$utf16")?
+            .as_array()?
+            .iter()
+            .map(|u| u.as_u64().and_then(|u| u16::try_from(u).ok()))
+            .collect(),
+        _ => None,
+    }
 }
 
-static S_ATTACH_FILE_SCRIPT_0: wire::Schema = wire::Schema::Dyn;
-static S_ATTACH_FILE_SCRIPT_1: wire::Schema = wire::Schema::Dyn;
-static S_ATTACH_FILE_SCRIPT_2: wire::Schema = wire::Schema::Dyn;
-static S_ATTACH_FILE_SCRIPT_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `attachFileScript` over the binary wire.
-#[napi(js_name = "attachFileScriptWire")]
-pub fn attach_file_script_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let b64: serde_json::Value = wire::read_value(r, &S_ATTACH_FILE_SCRIPT_0)?;
-        let mime: serde_json::Value = wire::read_value(r, &S_ATTACH_FILE_SCRIPT_1)?;
-        let filename: serde_json::Value = wire::read_value(r, &S_ATTACH_FILE_SCRIPT_2)?;
-        let out = &port::attach_file_script(b64, mime, filename)?;
-        wire::write_value(w, out, &S_ATTACH_FILE_SCRIPT_OUT)?;
-        Ok(())
-    })
+/// A JS string from UTF-16 code units (same shape as the scaffold's
+/// `js::utf16_string`).
+fn utf16_string(units: &[u16]) -> Value {
+    match String::from_utf16(units) {
+        Ok(s) => Value::String(s),
+        Err(_) => serde_json::json!({ "$utf16": units }),
+    }
 }
 
-static S_FETCH_AS_BASE64_SCRIPT_0: wire::Schema = wire::Schema::Dyn;
-static S_FETCH_AS_BASE64_SCRIPT_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `fetchAsBase64Script` over the binary wire.
-#[napi(js_name = "fetchAsBase64ScriptWire")]
-pub fn fetch_as_base64_script_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let url: serde_json::Value = wire::read_value(r, &S_FETCH_AS_BASE64_SCRIPT_0)?;
-        let out = &port::fetch_as_base64_script(url)?;
-        wire::write_value(w, out, &S_FETCH_AS_BASE64_SCRIPT_OUT)?;
-        Ok(())
-    })
+/// `{"$num": "…"}` → f64 (NaN/±Infinity/-0), plus plain JSON numbers.
+fn as_number(value: &Value) -> Option<f64> {
+    match value {
+        Value::Number(n) => n.as_f64(),
+        Value::Object(o) if o.len() == 1 => match o.get("$num")?.as_str()? {
+            "NaN" => Some(f64::NAN),
+            "Infinity" => Some(f64::INFINITY),
+            "-Infinity" => Some(f64::NEG_INFINITY),
+            "-0" => Some(-0.0),
+            _ => None,
+        },
+        _ => None,
+    }
 }
 
-static S_PARSE_COOKIE_PAIRS_0: wire::Schema = wire::Schema::Dyn;
-static S_PARSE_COOKIE_PAIRS_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `parseCookiePairs` over the binary wire.
-#[napi(js_name = "parseCookiePairsWire")]
-pub fn parse_cookie_pairs_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let raw: serde_json::Value = wire::read_value(r, &S_PARSE_COOKIE_PAIRS_0)?;
-        let out = &port::parse_cookie_pairs(raw)?;
-        wire::write_value(w, out, &S_PARSE_COOKIE_PAIRS_OUT)?;
-        Ok(())
-    })
+/// JS `Number.prototype.toString()` — copied from the scaffold's
+/// `src/js.rs` (same implementation used across crates).
+fn number_to_string(x: f64) -> String {
+    if x.is_nan() {
+        return "NaN".into();
+    }
+    if x.is_infinite() {
+        return if x > 0.0 { "Infinity" } else { "-Infinity" }.into();
+    }
+    if x == 0.0 {
+        return "0".into();
+    }
+    if x.fract() == 0.0 && x.abs() < 9007199254740992.0 {
+        return (x as i64).to_string();
+    }
+    let json = serde_json::to_string(&x).unwrap_or_default();
+    let (sign, json) = match json.strip_prefix('-') {
+        Some(rest) => ("-", rest),
+        None => ("", json.as_str()),
+    };
+    let (mantissa, exponent) = match json.find(['e', 'E']) {
+        Some(i) => (&json[..i], json[i + 1..].parse::<i64>().unwrap_or(0)),
+        None => (json, 0),
+    };
+    let (int, frac) = mantissa.split_once('.').unwrap_or((mantissa, ""));
+    let all = format!("{int}{frac}");
+    let lead = all.len() - all.trim_start_matches('0').len();
+    let digits = all[lead..].trim_end_matches('0');
+    let k = digits.len() as i64;
+    let n = int.len() as i64 - lead as i64 + exponent;
+    let mut out = String::with_capacity(digits.len() + 8);
+    out.push_str(sign);
+    if k <= n && n <= 21 {
+        out.push_str(digits);
+        out.extend(std::iter::repeat_n('0', (n - k) as usize));
+    } else if 0 < n && n <= 21 {
+        out.push_str(&digits[..n as usize]);
+        out.push('.');
+        out.push_str(&digits[n as usize..]);
+    } else if -6 < n && n <= 0 {
+        out.push_str("0.");
+        out.extend(std::iter::repeat_n('0', (-n) as usize));
+        out.push_str(digits);
+    } else {
+        let e = n - 1;
+        out.push_str(&digits[..1]);
+        if k > 1 {
+            out.push('.');
+            out.push_str(&digits[1..]);
+        }
+        out.push('e');
+        out.push(if e < 0 { '-' } else { '+' });
+        out.push_str(&e.abs().to_string());
+    }
+    out
 }
 
-static S_COOKIE_HEADER_OF_0: wire::Schema = wire::Schema::Dyn;
-static S_COOKIE_HEADER_OF_OUT: wire::Schema = wire::Schema::Dyn;
+// ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
 
-/// `cookieHeaderOf` over the binary wire.
-#[napi(js_name = "cookieHeaderOfWire")]
-pub fn cookie_header_of_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let pairs: serde_json::Value = wire::read_value(r, &S_COOKIE_HEADER_OF_0)?;
-        let out = &port::cookie_header_of(pairs)?;
-        wire::write_value(w, out, &S_COOKIE_HEADER_OF_OUT)?;
-        Ok(())
-    })
-}
-
-static S_MISSING_SESSION_COOKIES_0: wire::Schema = wire::Schema::Dyn;
-static S_MISSING_SESSION_COOKIES_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `missingSessionCookies` over the binary wire.
-#[napi(js_name = "missingSessionCookiesWire")]
-pub fn missing_session_cookies_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let pairs: serde_json::Value = wire::read_value(r, &S_MISSING_SESSION_COOKIES_0)?;
-        let out = &port::missing_session_cookies(pairs)?;
-        wire::write_value(w, out, &S_MISSING_SESSION_COOKIES_OUT)?;
-        Ok(())
-    })
-}
-
-static S_TO_MUSE_COOKIES_0: wire::Schema = wire::Schema::Dyn;
-static S_TO_MUSE_COOKIES_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `toMuseCookies` over the binary wire.
-#[napi(js_name = "toMuseCookiesWire")]
-pub fn to_muse_cookies_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let header: serde_json::Value = wire::read_value(r, &S_TO_MUSE_COOKIES_0)?;
-        let out = &port::to_muse_cookies(header)?;
-        wire::write_value(w, out, &S_TO_MUSE_COOKIES_OUT)?;
-        Ok(())
-    })
-}
+#[cfg(feature = "napi-compat")]
+pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
+#[cfg(feature = "napi-compat")]
+pub mod port;
+#[cfg(feature = "napi-compat")]
+pub mod utf16;
+#[cfg(feature = "napi-compat")]
+pub(crate) mod wire;

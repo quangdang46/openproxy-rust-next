@@ -1,193 +1,193 @@
 {
- "schema": "rust-anything/bridge@1",
- "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
- "unit": "open-sse/executors/muse-web/",
- "language": "ts",
- "kind": "napi",
- "crate_name": "muse-web",
- "exports": [
-  {
-   "name": "fillInputScript",
-   "file": "open-sse/executors/muse-web/dom.js",
-   "line": 112,
-   "params": [
+  "schema": "rust-anything/bridge@1",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
+  "unit": "open-sse/executors/muse-web/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "muse-web",
+  "exports": [
     {
-     "name": "text",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  },
-  {
-   "name": "attachFileScript",
-   "file": "open-sse/executors/muse-web/dom.js",
-   "line": 137,
-   "params": [
-    {
-     "name": "b64",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "fillInputScript",
+      "file": "open-sse/executors/muse-web/dom.js",
+      "line": 112,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
     },
     {
-     "name": "mime",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "attachFileScript",
+      "file": "open-sse/executors/muse-web/dom.js",
+      "line": 137,
+      "params": [
+        {
+          "name": "b64",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "mime",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "filename",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
     },
     {
-     "name": "filename",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  },
-  {
-   "name": "fetchAsBase64Script",
-   "file": "open-sse/executors/muse-web/dom.js",
-   "line": 154,
-   "params": [
+      "name": "fetchAsBase64Script",
+      "file": "open-sse/executors/muse-web/dom.js",
+      "line": 154,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
     {
-     "name": "url",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  },
-  {
-   "name": "parseCookiePairs",
-   "file": "open-sse/executors/muse-web/session.js",
-   "line": 59,
-   "params": [
+      "name": "parseCookiePairs",
+      "file": "open-sse/executors/muse-web/session.js",
+      "line": 59,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
     {
-     "name": "raw",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  },
-  {
-   "name": "cookieHeaderOf",
-   "file": "open-sse/executors/muse-web/session.js",
-   "line": 76,
-   "params": [
+      "name": "cookieHeaderOf",
+      "file": "open-sse/executors/muse-web/session.js",
+      "line": 76,
+      "params": [
+        {
+          "name": "pairs",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
     {
-     "name": "pairs",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  },
-  {
-   "name": "missingSessionCookies",
-   "file": "open-sse/executors/muse-web/session.js",
-   "line": 84,
-   "params": [
+      "name": "missingSessionCookies",
+      "file": "open-sse/executors/muse-web/session.js",
+      "line": 84,
+      "params": [
+        {
+          "name": "pairs",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
     {
-     "name": "pairs",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "toMuseCookies",
+      "file": "open-sse/executors/muse-web/session.js",
+      "line": 90,
+      "params": [
+        {
+          "name": "header",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
     }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  },
-  {
-   "name": "toMuseCookies",
-   "file": "open-sse/executors/muse-web/session.js",
-   "line": 90,
-   "params": [
+  ],
+  "classes": [],
+  "js_only": [
     {
-     "name": "header",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "MuseWebAuthError",
+      "file": "open-sse/executors/muse-web/session.js",
+      "line": 20,
+      "reason": "class: extends another class"
+    },
+    {
+      "name": "MuseWebUpstreamError",
+      "file": "open-sse/executors/muse-web/session.js",
+      "line": 26,
+      "reason": "class: extends another class"
+    },
+    {
+      "name": "MuseWebQuotaError",
+      "file": "open-sse/executors/muse-web/session.js",
+      "line": 32,
+      "reason": "class: extends another class"
+    },
+    {
+      "name": "MuseWebTimeoutError",
+      "file": "open-sse/executors/muse-web/session.js",
+      "line": 38,
+      "reason": "class: extends another class"
+    },
+    {
+      "name": "messageTurns",
+      "file": "open-sse/executors/muse-web/prompt.js",
+      "line": 18,
+      "reason": "already RUST_PASS via rust/muse-web-prompt; prompt.js delegates to the Rust crate"
+    },
+    {
+      "name": "flattenMessages",
+      "file": "open-sse/executors/muse-web/prompt.js",
+      "line": 28,
+      "reason": "already RUST_PASS via rust/muse-web-prompt; prompt.js delegates to the Rust crate"
+    },
+    {
+      "name": "renewSession",
+      "file": "open-sse/executors/muse-web/session.js",
+      "line": 134,
+      "reason": "fetch/network IO (session renewal + VM wake) — stays in JS"
     }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  }
- ],
- "classes": [],
- "js_only": [
-  {
-   "name": "MuseWebAuthError",
-   "file": "open-sse/executors/muse-web/session.js",
-   "line": 20,
-   "reason": "class: extends another class"
-  },
-  {
-   "name": "MuseWebUpstreamError",
-   "file": "open-sse/executors/muse-web/session.js",
-   "line": 26,
-   "reason": "class: extends another class"
-  },
-  {
-   "name": "MuseWebQuotaError",
-   "file": "open-sse/executors/muse-web/session.js",
-   "line": 32,
-   "reason": "class: extends another class"
-  },
-  {
-   "name": "MuseWebTimeoutError",
-   "file": "open-sse/executors/muse-web/session.js",
-   "line": 38,
-   "reason": "class: extends another class"
-  },
-  {
-   "name": "messageTurns",
-   "file": "open-sse/executors/muse-web/prompt.js",
-   "line": 18,
-   "reason": "already RUST_PASS via rust/muse-web-prompt; prompt.js delegates to the Rust crate"
-  },
-  {
-   "name": "flattenMessages",
-   "file": "open-sse/executors/muse-web/prompt.js",
-   "line": 28,
-   "reason": "already RUST_PASS via rust/muse-web-prompt; prompt.js delegates to the Rust crate"
-  },
-  {
-   "name": "renewSession",
-   "file": "open-sse/executors/muse-web/session.js",
-   "line": 134,
-   "reason": "fetch/network IO (session renewal + VM wake) \u2014 stays in JS"
-  }
- ]
+  ]
 }

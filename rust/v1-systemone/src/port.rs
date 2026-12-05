@@ -6,8 +6,6 @@
 
 #![forbid(unsafe_code)]
 
-
-
 /// Port of `OPTIONS` (`src/app/api/v1/systemone/route.js:6`).
 pub async fn options() -> Result<serde_json::Value, String> {
     unimplemented!("port `OPTIONS` from src/app/api/v1/systemone/route.js")

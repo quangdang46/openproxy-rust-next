@@ -1,147 +1,147 @@
 {
- "schema": "rust-anything/bridge@1",
- "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
- "unit": "open-sse/handlers/search/",
- "language": "ts",
- "kind": "napi",
- "crate_name": "search-handlers",
- "exports": [
-  {
-   "name": "parseDomainFilter",
-   "file": "open-sse/handlers/search/callers.js",
-   "line": 41,
-   "params": [
+  "schema": "rust-anything/bridge@1",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
+  "unit": "open-sse/handlers/search/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "search-handlers",
+  "exports": [
     {
-     "name": "domainFilter",
-     "ts_type": "string[]",
-     "optional": true,
-     "rest": false
-    }
-   ],
-   "returns": "{includes: string[], excludes: string[]}",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  },
-  {
-   "name": "toPageNumber",
-   "file": "open-sse/handlers/search/callers.js",
-   "line": 102,
-   "params": [
-    {
-     "name": "offset",
-     "ts_type": "number|undefined",
-     "optional": false,
-     "rest": false
+      "name": "parseDomainFilter",
+      "file": "open-sse/handlers/search/callers.js",
+      "line": 41,
+      "params": [
+        {
+          "name": "domainFilter",
+          "ts_type": "string[]",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "{includes: string[], excludes: string[]}",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
     },
     {
-     "name": "maxResults",
-     "ts_type": "number",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "number|undefined",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  },
-  {
-   "name": "normalizeSearchResponse",
-   "file": "open-sse/handlers/search/normalizers.js",
-   "line": 319,
-   "params": [
-    {
-     "name": "providerId",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "toPageNumber",
+      "file": "open-sse/handlers/search/callers.js",
+      "line": 102,
+      "params": [
+        {
+          "name": "offset",
+          "ts_type": "number|undefined",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "maxResults",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "number|undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
     },
     {
-     "name": "data",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "normalizeSearchResponse",
+      "file": "open-sse/handlers/search/normalizers.js",
+      "line": 319,
+      "params": [
+        {
+          "name": "providerId",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "data",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "query",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "searchType",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "{results: Array, totalResults: number|null, pagination?: object}",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "getProviderSetting",
+      "file": "open-sse/handlers/search/callers.js",
+      "line": 54,
+      "reason": "uses `SearchRequestParams`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
     },
     {
-     "name": "query",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "resolveBaseUrl",
+      "file": "open-sse/handlers/search/callers.js",
+      "line": 78,
+      "reason": "uses `SearchProviderConfig`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
     },
     {
-     "name": "searchType",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "{results: Array, totalResults: number|null, pagination?: object}",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  }
- ],
- "classes": [],
- "js_only": [
-  {
-   "name": "getProviderSetting",
-   "file": "open-sse/handlers/search/callers.js",
-   "line": 54,
-   "reason": "uses `SearchRequestParams`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
-  },
-  {
-   "name": "resolveBaseUrl",
-   "file": "open-sse/handlers/search/callers.js",
-   "line": 78,
-   "reason": "uses `SearchProviderConfig`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
-  },
-  {
-   "name": "buildSearchRequest",
-   "file": "open-sse/handlers/search/callers.js",
-   "line": 474,
-   "reason": "uses `SearchProviderConfig`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
-  },
-  {
-   "name": "handleChatSearch",
-   "file": "open-sse/handlers/search/chatSearch.js",
-   "line": 430,
-   "params": [
+      "name": "buildSearchRequest",
+      "file": "open-sse/handlers/search/callers.js",
+      "line": 474,
+      "reason": "uses `SearchProviderConfig`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
     {
-     "name": "arg0",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "Promise<{success:boolean, status?:number, error?:string, data?:object}>",
-   "is_async": true,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "fetch() upstream call + AbortController timer + Date.now \u2014 IO stays JS"
-  },
-  {
-   "name": "handleSearchCore",
-   "file": "open-sse/handlers/search/index.js",
-   "line": 159,
-   "params": [
+      "name": "handleChatSearch",
+      "file": "open-sse/handlers/search/chatSearch.js",
+      "line": 430,
+      "params": [
+        {
+          "name": "arg0",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "Promise<{success:boolean, status?:number, error?:string, data?:object}>",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "fetch() upstream call + AbortController timer + Date.now — IO stays JS"
+    },
     {
-     "name": "arg0",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "handleSearchCore",
+      "file": "open-sse/handlers/search/index.js",
+      "line": 159,
+      "params": [
+        {
+          "name": "arg0",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "fetchPublic() upstream call + Response objects + timers — IO stays JS"
     }
-   ],
-   "returns": "unknown",
-   "is_async": true,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "fetchPublic() upstream call + Response objects + timers \u2014 IO stays JS"
-  }
- ]
+  ]
 }

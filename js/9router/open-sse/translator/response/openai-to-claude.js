@@ -5,7 +5,7 @@ import { openaiToClaudeResponse as origOpenaiToClaudeResponse } from "./.openai-
 import { revive } from "../../../../../rust/openai-to-claude-response/revive.mjs";
 
 const require = createRequire(import.meta.url);
-const rustOpenai = require("../../../../../rust/openai-to-claude-response/index.cjs");
+import rustOpenai from "../../../rust-runtime/openai-to-claude-response.js"
 
 // Mirrors index.cjs's wDyn encoder: returns false for anything the wire
 // cannot represent. `seen` tracks the current recursion path only, so DAG

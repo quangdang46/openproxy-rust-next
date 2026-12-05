@@ -1,3 +1,8 @@
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const rustGitbookConstants = require("../../../../rust/gitbook-constants/index.cjs");
+
 export const DEFAULT_LANG = "en";
 
 export const LANGUAGES = [
@@ -10,10 +15,12 @@ export const LANGUAGES = [
 
 export const LANG_CODES = LANGUAGES.map(l => l.code);
 
+// Rust port: rust/gitbook-constants. The JS body is disabled; Rust errors propagate.
 export function isValidLang(code) {
-  return LANG_CODES.includes(code);
+  return rustGitbookConstants.isValidLang(code);
 }
 
+// Rust port: rust/gitbook-constants. The JS body is disabled; Rust errors propagate.
 export function getLanguage(code) {
-  return LANGUAGES.find(l => l.code === code) || LANGUAGES[0];
+  return rustGitbookConstants.getLanguage(code);
 }

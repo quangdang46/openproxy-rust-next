@@ -1,4 +1,5 @@
 import crypto from "crypto";
+import rustOauthUtils from "../../../../rust-runtime/oauth-utils.js"
 
 /**
  * Generate PKCE code verifier (43-128 characters)
@@ -12,8 +13,9 @@ export function generateCodeVerifier(bytes = 32) {
 /**
  * Generate PKCE code challenge from verifier (S256 method)
  */
+// Rust port: rust/oauth-utils. The JS body is disabled; Rust errors propagate.
 export function generateCodeChallenge(verifier) {
-  return crypto.createHash("sha256").update(verifier).digest("base64url");
+  return rustOauthUtils.generateCodeChallenge(verifier);
 }
 
 /**

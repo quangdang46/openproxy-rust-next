@@ -2,9 +2,7 @@
 // chatgpt-web attachment validation. Pure sniffing lives in the
 // `image-sniff-rs` native crate; the size-limit consts stay JS literals.
 
-import { createRequire } from "node:module";
-const require = createRequire(import.meta.url);
-const native = require("../../../../../rust/image-sniff/index.cjs");
+import native from "../../../rust-runtime/image-sniff.js"
 
 export const MAX_IMAGE_DECODE_EDGE = 11264;
 export const MAX_IMAGE_PIXELS = 40 * 1000 * 1000;

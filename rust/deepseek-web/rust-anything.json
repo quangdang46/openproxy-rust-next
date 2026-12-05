@@ -1,138 +1,138 @@
 {
- "schema": "rust-anything/bridge@1",
- "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
- "unit": "open-sse/executors/deepseek-web/",
- "language": "ts",
- "kind": "napi",
- "crate_name": "deepseek-web",
- "exports": [],
- "classes": [],
- "js_only": [
-  {
-   "name": "requestDeepSeekPowChallenge",
-   "file": "open-sse/executors/deepseek-web/pow.js",
-   "line": 6,
-   "params": [
+  "schema": "rust-anything/bridge@1",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
+  "unit": "open-sse/executors/deepseek-web/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "deepseek-web",
+  "exports": [],
+  "classes": [],
+  "js_only": [
     {
-     "name": "options",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": true,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "fetch() to chat.deepseek.com create_pow_challenge + signal/headers \u2014 network I/O stays JS-side"
-  },
-  {
-   "name": "isThinkingModel",
-   "file": "open-sse/executors/deepseek-web/stream-format.js",
-   "line": 8,
-   "params": [
-    {
-     "name": "model",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "stream-format.js is a pure re-export of the deepseek-stream-format-rs native crate (already RUST_PASS, diff 1387/1387) \u2014 the JS wrapper adds no logic; enable keeps calling the same .node"
-  },
-  {
-   "name": "isSearchModel",
-   "file": "open-sse/executors/deepseek-web/stream-format.js",
-   "line": 12,
-   "params": [
-    {
-     "name": "model",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "stream-format.js is a pure re-export of the deepseek-stream-format-rs native crate (already RUST_PASS, diff 1387/1387) \u2014 the JS wrapper adds no logic; enable keeps calling the same .node"
-  },
-  {
-   "name": "cleanDeepSeekToken",
-   "file": "open-sse/executors/deepseek-web/stream-format.js",
-   "line": 16,
-   "params": [
-    {
-     "name": "text",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "stream-format.js is a pure re-export of the deepseek-stream-format-rs native crate (already RUST_PASS, diff 1387/1387) \u2014 the JS wrapper adds no logic; enable keeps calling the same .node"
-  },
-  {
-   "name": "formatStreamContent",
-   "file": "open-sse/executors/deepseek-web/stream-format.js",
-   "line": 20,
-   "params": [
-    {
-     "name": "raw",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "requestDeepSeekPowChallenge",
+      "file": "open-sse/executors/deepseek-web/pow.js",
+      "line": 6,
+      "params": [
+        {
+          "name": "options",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "fetch() to chat.deepseek.com create_pow_challenge + signal/headers — network I/O stays JS-side"
     },
     {
-     "name": "model",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "stream-format.js is a pure re-export of the deepseek-stream-format-rs native crate (already RUST_PASS, diff 1387/1387) \u2014 the JS wrapper adds no logic; enable keeps calling the same .node"
-  },
-  {
-   "name": "appendSearchCitations",
-   "file": "open-sse/executors/deepseek-web/stream-format.js",
-   "line": 24,
-   "params": [
-    {
-     "name": "searchResults",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "isThinkingModel",
+      "file": "open-sse/executors/deepseek-web/stream-format.js",
+      "line": 8,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "stream-format.js is a pure re-export of the deepseek-stream-format-rs native crate (already RUST_PASS, diff 1387/1387) — the JS wrapper adds no logic; enable keeps calling the same .node"
     },
     {
-     "name": "model",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "isSearchModel",
+      "file": "open-sse/executors/deepseek-web/stream-format.js",
+      "line": 12,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "stream-format.js is a pure re-export of the deepseek-stream-format-rs native crate (already RUST_PASS, diff 1387/1387) — the JS wrapper adds no logic; enable keeps calling the same .node"
+    },
+    {
+      "name": "cleanDeepSeekToken",
+      "file": "open-sse/executors/deepseek-web/stream-format.js",
+      "line": 16,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "stream-format.js is a pure re-export of the deepseek-stream-format-rs native crate (already RUST_PASS, diff 1387/1387) — the JS wrapper adds no logic; enable keeps calling the same .node"
+    },
+    {
+      "name": "formatStreamContent",
+      "file": "open-sse/executors/deepseek-web/stream-format.js",
+      "line": 20,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "stream-format.js is a pure re-export of the deepseek-stream-format-rs native crate (already RUST_PASS, diff 1387/1387) — the JS wrapper adds no logic; enable keeps calling the same .node"
+    },
+    {
+      "name": "appendSearchCitations",
+      "file": "open-sse/executors/deepseek-web/stream-format.js",
+      "line": 24,
+      "params": [
+        {
+          "name": "searchResults",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "stream-format.js is a pure re-export of the deepseek-stream-format-rs native crate (already RUST_PASS, diff 1387/1387) — the JS wrapper adds no logic; enable keeps calling the same .node"
     }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "stream-format.js is a pure re-export of the deepseek-stream-format-rs native crate (already RUST_PASS, diff 1387/1387) \u2014 the JS wrapper adds no logic; enable keeps calling the same .node"
-  }
- ]
+  ]
 }

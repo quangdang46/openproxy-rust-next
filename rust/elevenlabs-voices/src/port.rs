@@ -5,9 +5,11 @@
 
 #![forbid(unsafe_code)]
 
-
 /// Port of `GET` (`src/app/api/media-providers/tts/elevenlabs/voices/route.js:12`).
+/// `js_only`: DB read + `fetchElevenLabsVoices` network call + `Intl.DisplayNames`
+/// — the JS route keeps its own implementation; this stub only satisfies the
+/// generated binding and must never be reached.
 pub async fn get(request: serde_json::Value) -> Result<serde_json::Value, String> {
     let _ = &request;
-    unimplemented!("port `GET` from src/app/api/media-providers/tts/elevenlabs/voices/route.js")
+    Err("js_only: GET stays in JS (DB + network + Intl.DisplayNames)".to_string())
 }

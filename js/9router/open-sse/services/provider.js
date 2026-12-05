@@ -4,10 +4,7 @@
 // changes. `normalizeThinkingConfig` deletes `body.thinking` in place; the
 // port returns an edit list replayed below.
 
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustProvider = require("../../../../rust/provider-utils/index.cjs");
+import rustProvider from "../../rust-runtime/provider-utils.js"
 
 // Resolve the API type (chat vs responses) for an openai-compatible node.
 // The stored apiType on the connection's providerSpecificData (kept in sync with

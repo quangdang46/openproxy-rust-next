@@ -1,92 +1,92 @@
 {
- "schema": "rust-anything/bridge@1",
- "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
- "unit": "open-sse/executors/deepseek-web.js",
- "language": "ts",
- "kind": "napi",
- "crate_name": "executors-deepseek_web",
- "exports": [
-  {
-   "name": "extractUserToken",
-   "file": "open-sse/executors/deepseek-web.js",
-   "line": 68,
-   "params": [
+  "schema": "rust-anything/bridge@1",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
+  "unit": "open-sse/executors/deepseek-web.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "executors-deepseek_web",
+  "exports": [
     {
-     "name": "credentials",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  },
-  {
-   "name": "messagesToPrompt",
-   "file": "open-sse/executors/deepseek-web.js",
-   "line": 513,
-   "params": [
-    {
-     "name": "messages",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "extractUserToken",
+      "file": "open-sse/executors/deepseek-web.js",
+      "line": 68,
+      "params": [
+        {
+          "name": "credentials",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
     },
     {
-     "name": "historyWindow",
-     "ts_type": "number",
-     "optional": true,
-     "rest": false
+      "name": "messagesToPrompt",
+      "file": "open-sse/executors/deepseek-web.js",
+      "line": 513,
+      "params": [
+        {
+          "name": "messages",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "historyWindow",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
     }
-   ],
-   "returns": "unknown",
-   "is_async": false,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false
-  }
- ],
- "classes": [],
- "js_only": [
-  {
-   "name": "DeepSeekWebExecutor",
-   "file": "open-sse/executors/deepseek-web.js",
-   "line": 778,
-   "reason": "class: extends another class, async or generator method `testConnection`, async or generator method `execute`"
-  },
-  {
-   "name": "acquireAccessToken",
-   "file": "open-sse/executors/deepseek-web.js",
-   "line": 569,
-   "params": [
+  ],
+  "classes": [],
+  "js_only": [
     {
-     "name": "userToken",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "DeepSeekWebExecutor",
+      "file": "open-sse/executors/deepseek-web.js",
+      "line": 778,
+      "reason": "class: extends another class, async or generator method `testConnection`, async or generator method `execute`"
     },
     {
-     "name": "signal",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
-    },
-    {
-     "name": "log",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "acquireAccessToken",
+      "file": "open-sse/executors/deepseek-web.js",
+      "line": 569,
+      "params": [
+        {
+          "name": "userToken",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "signal",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "log",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "reason": "fetch() to chat.deepseek.com /api/v0/users/current + module tokenCache — network I/O + mutable state, stays JS-side"
     }
-   ],
-   "returns": "unknown",
-   "is_async": true,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "reason": "fetch() to chat.deepseek.com /api/v0/users/current + module tokenCache \u2014 network I/O + mutable state, stays JS-side"
-  }
- ]
+  ]
 }

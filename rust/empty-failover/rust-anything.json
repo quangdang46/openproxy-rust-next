@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
   "unit": "open-sse/services/emptyFailover.js",
   "language": "ts",
   "kind": "napi",
@@ -91,13 +91,13 @@
       "name": "peekStreamForContent",
       "file": "open-sse/services/emptyFailover.js",
       "line": 152,
-      "reason": "async ReadableStream reader + deadline race \u2014 adapter keeps the stream orchestration and calls the ported scanSSEBuffer"
+      "reason": "async ReadableStream reader + deadline race — adapter keeps the stream orchestration and calls the ported scanSSEBuffer"
     },
     {
       "name": "reconstructStream",
       "file": "open-sse/services/emptyFailover.js",
       "line": 202,
-      "reason": "ReadableStream reconstruction \u2014 pure stream plumbing, no portable logic"
+      "reason": "ReadableStream reconstruction — pure stream plumbing, no portable logic"
     }
   ]
 }

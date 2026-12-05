@@ -4,39 +4,25 @@ const native = require('./chat_core.node')
 // Structured values cross as JSON text. JSON has no `undefined`, NaN, -0, bigint, Date, Map, Set
 // or bytes, and Rust strings no lone surrogates: those travel as one-key marker objects
 // (`{"$undefined": true}`, `{"$num": "NaN"}`, `{"$map": [[k, v]]}`, `{"$bytes": [...]}`, ...),
-// the same markers recordings use. Plain marker-shaped objects are escaped under `$object`.
-const MARKERS = ['$undefined', '$utf16', '$num', '$bigint', '$date', '$bytes', '$buffer', '$map', '$set', '$object']
+// the same markers recordings use.
+const replacer = function (k, v) {
+  const raw = this[k]
+  if (raw instanceof Date) return { $date: Number.isNaN(raw.getTime()) ? 'Invalid' : raw.toISOString() }
+  if (typeof Buffer !== 'undefined' && Buffer.isBuffer(raw)) return { $buffer: Array.from(raw) }
+  if (raw instanceof Uint8Array) return { $bytes: Array.from(raw) }
+  if (raw instanceof Map) return { $map: [...raw] }
+  if (raw instanceof Set) return { $set: [...raw] }
+  return v === undefined ? { $undefined: true }
+    : typeof v === 'bigint' ? { $bigint: String(v) }
+    : typeof v === 'number' ? (Number.isFinite(v) && !Object.is(v, -0) ? v : { $num: Object.is(v, -0) ? '-0' : String(v) })
+    : typeof v === 'string' && !v.isWellFormed() ? { $utf16: Array.from({ length: v.length }, (_, i) => v.charCodeAt(i)) }
+    : v
+}
+const encode = v => JSON.stringify(v, replacer)
 const single = (v, key) => Object.keys(v).length === 1 && key in v
-const looksLikeMarker = v => {
-  const keys = Object.keys(v)
-  return keys.length === 1 && MARKERS.includes(keys[0])
-}
-const enc = (v, key = '', skipToJson = false) => {
-  if (v === undefined) return { $undefined: true }
-  if (typeof v === 'bigint') return { $bigint: String(v) }
-  if (typeof v === 'number') return Number.isFinite(v) && !Object.is(v, -0) ? v : { $num: Object.is(v, -0) ? '-0' : String(v) }
-  if (typeof v === 'string' && !v.isWellFormed()) return { $utf16: Array.from({ length: v.length }, (_, i) => v.charCodeAt(i)) }
-  if (v === null || typeof v !== 'object') return v
-  if (Array.isArray(v)) return v.map((x, i) => enc(x, String(i)))
-  if (v instanceof Date) return { $date: Number.isNaN(v.getTime()) ? 'Invalid' : v.toISOString() }
-  if (typeof Buffer !== 'undefined' && Buffer.isBuffer(v)) return { $buffer: Array.from(v) }
-  if (v instanceof Uint8Array) return { $bytes: Array.from(v) }
-  if (v instanceof Map) return { $map: [...v].map(([k, x]) => [enc(k), enc(x)]) }
-  if (v instanceof Set) return { $set: [...v].map(x => enc(x)) }
-  if (!skipToJson && typeof v.toJSON === 'function') return enc(v.toJSON(key), key, true)
-  const plain = Object.fromEntries(
-    Object.entries(v)
-      .filter(([, x]) => typeof x !== 'function')
-      .map(([k, x]) => [k, enc(x, k)])
-  )
-  return looksLikeMarker(plain) ? { $object: plain } : plain
-}
-const encode = v => JSON.stringify(enc(v))
 const revive = v => Array.isArray(v) ? v.map(revive)
   : v !== null && typeof v === 'object'
-    ? (single(v, '$object') && v.$object !== null && typeof v.$object === 'object' && !Array.isArray(v.$object)
-        ? Object.fromEntries(Object.entries(v.$object).map(([k, x]) => [k, revive(x)]))
-      : single(v, '$undefined') ? undefined
+    ? (single(v, '$undefined') ? undefined
       : single(v, '$utf16') ? fromUnits(v.$utf16)
       : single(v, '$num') ? Number(v.$num)
       : single(v, '$bigint') ? BigInt(v.$bigint)
@@ -61,12 +47,13 @@ const fromUnits = (units) => {
 
 module.exports = { ...native }
 const specs = {
-  translateNonStreamingResponse: [[1, 1, 1, 1], 'json', false],
   extractRequestConfig: [[1, 1], 'json', false],
   extractUsageFromResponse: [[1], 'json', false],
   buildRequestDetail: [[1, 1], 'json', false],
   formatDoneLine: [[1], 'json', false],
+  saveUsageStats: [[1, 1], 'raw', false],
   parseSSEToOpenAIResponse: [[1, 1], 'json', false],
+  translateNonStreamingResponse: [[1, 1, 1, 1], 'json', false],
 }
 const classes = {
 
@@ -93,73 +80,16 @@ for (const [name, [ctor, methods]] of Object.entries(classes)) {
   }
   module.exports[name] = Wrapped
 }
-const effects = {
-  saveUsageStats: [[1], [], false],
-}
-const kindOf = v => Array.isArray(v) ? 'array' : v instanceof Map ? 'map' : v instanceof Set ? 'set'
-  : v instanceof Date ? 'date' : ArrayBuffer.isView(v) ? 'typed'
-  : v !== null && typeof v === 'object' ? 'object' : 'value'
-const merge = (old, fresh) => kindOf(old) !== 'value' && kindOf(old) === kindOf(fresh) && copyBack(old, fresh) ? old : fresh
-const copyBack = (target, source) => {
-  switch (kindOf(target)) {
-    case 'array':
-      target.length = source.length
-      for (let i = 0; i < source.length; i++) target[i] = merge(target[i], source[i])
-      return true
-    case 'object': {
-      const keys = Object.keys(source)
-      const same = Object.keys(target).length === keys.length && Object.keys(target).every((k, i) => k === keys[i])
-      const old = { ...target }
-      if (!same) for (const k of Object.keys(target)) delete target[k]
-      for (const k of keys) target[k] = merge(old[k], source[k])
-      return true
-    }
-    case 'map': {
-      const old = new Map(target)
-      target.clear()
-      for (const [k, v] of source) target.set(k, merge(old.get(k), v))
-      return true
-    }
-    case 'set':
-      target.clear()
-      for (const v of source) target.add(v)
-      return true
-    case 'date':
-      target.setTime(source.getTime())
-      return true
-    case 'typed':
-      if (target.length !== source.length) return false
-      for (let i = 0; i < source.length; i++) target[i] = source[i]
-      return true
-  }
-  return false
-}
-for (const [name, [structured, changed, isAsync]] of Object.entries(effects)) {
-  const call = native[name]
-  const finish = (a, text) => {
-    const r = decode(text)
-    for (const i of changed) if (r.after[i] !== undefined || String(i) in r.after) copyBack(a[i], r.after[i])
-    if (r.stdout) process.stdout.write(r.stdout)
-    if (r.error !== null) throw new Error(r.error)
-    return r.ret
-  }
-  module.exports[name] = isAsync
-    ? async (...a) => finish(a, await call(...prepare(a, structured)))
-    : (...a) => finish(a, call(...prepare(a, structured)))
-}
 
 // The binary wire (see rust-anything's `wire.rs`): arguments are written into `wIn`, results read
 // from `wOut`; both are registered with the native module once.
 let wIn = new Uint8Array(1 << 16), wOut = new Uint8Array(1 << 16)
-// Its own ArrayBuffer: Bun (JavaScriptCore) may relocate a small typed array whose `.buffer`
-// nobody read, and Rust then reads a length of 0 and reports `wire data ended early`.
-const wLen = new Uint32Array(new ArrayBuffer(8))
+const wLen = new Uint32Array(1)
 let iv = new DataView(wIn.buffer), ov = new DataView(wOut.buffer), at = 0, p = 0
 native.rustAnythingWireInit(wIn, wOut, wLen)
 const regrow = () => native.rustAnythingWireInit(wIn, wOut, wLen)
 // Runs a wire function; a result larger than `wOut` is fetched once `wOut` has grown.
 const wireCall = fn => {
-  if (wLen[1] !== 1) regrow()
   wLen[0] = at
   const n = fn()
   if (Number.isNaN(n)) return false
@@ -177,7 +107,6 @@ const wireCall = fn => {
   return true
 }
 
-let busy = false
 const need = n => {
   if (at + n <= wIn.length) return
   const grown = new Uint8Array(Math.max(wIn.length * 2, at + n))
@@ -246,46 +175,8 @@ const rDyn = () => {
     case 4: return rF64()
     case 5: return rUnits(false)
     case 6: { const n = rU32(); const a = new Array(n); for (let i = 0; i < n; i++) a[i] = rDyn(); return a }
-    case 7: { const n = rU32(); const o = {}; for (let i = 0; i < n; i++) { const k = rUnits(false); put(o, k, rDyn()) } return o }
+    case 7: { const n = rU32(); const o = {}; for (let i = 0; i < n; i++) { const k = rUnits(false); o[k] = rDyn() } return o }
   }
-}
-const put = (o, k, v) => {
-  if (k === '__proto__') Object.defineProperty(o, k, { value: v, writable: true, enumerable: true, configurable: true })
-  else o[k] = v
-}
-
-// `translateNonStreamingResponse`: binary wire; the JSON version handles inputs of other shapes.
-{
-const json = module.exports.translateNonStreamingResponse
-const call = native.translateNonStreamingResponseWire
-const encode = (a0, a1, a2, a3) => {
-at = 0
-if (!wDyn(a0)) return false
-if (!wDyn(a1)) return false
-if (!wDyn(a2)) return false
-if (!wDyn(a3)) return false
-return true
-}
-const decode = () => {
-let t
-t = rDyn()
-return t
-}
-module.exports.translateNonStreamingResponse = function translateNonStreamingResponse (a0, a1, a2, a3) {
-  try {
-    if (arguments.length <= 4 && !busy) {
-      busy = true
-      try {
-        if (encode(a0, a1, a2, a3) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
-    return json(...arguments)
-  } catch (e) {
-    throw jsError(e)
-  }
-}
 }
 
 // `extractRequestConfig`: binary wire; the JSON version handles inputs of other shapes.
@@ -305,14 +196,7 @@ return t
 }
 module.exports.extractRequestConfig = function extractRequestConfig (a0, a1) {
   try {
-    if (arguments.length <= 2 && !busy) {
-      busy = true
-      try {
-        if (encode(a0, a1) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
+    if (arguments.length <= 2 && encode(a0, a1) && wireCall(call)) return decode()
     return json(...arguments)
   } catch (e) {
     throw jsError(e)
@@ -336,14 +220,7 @@ return t
 }
 module.exports.extractUsageFromResponse = function extractUsageFromResponse (a0) {
   try {
-    if (arguments.length <= 1 && !busy) {
-      busy = true
-      try {
-        if (encode(a0) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
+    if (arguments.length <= 1 && encode(a0) && wireCall(call)) return decode()
     return json(...arguments)
   } catch (e) {
     throw jsError(e)
@@ -368,14 +245,7 @@ return t
 }
 module.exports.buildRequestDetail = function buildRequestDetail (a0, a1) {
   try {
-    if (arguments.length <= 2 && !busy) {
-      busy = true
-      try {
-        if (encode(a0, a1) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
+    if (arguments.length <= 2 && encode(a0, a1) && wireCall(call)) return decode()
     return json(...arguments)
   } catch (e) {
     throw jsError(e)
@@ -399,14 +269,7 @@ return t
 }
 module.exports.formatDoneLine = function formatDoneLine (a0) {
   try {
-    if (arguments.length <= 1 && !busy) {
-      busy = true
-      try {
-        if (encode(a0) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
+    if (arguments.length <= 1 && encode(a0) && wireCall(call)) return decode()
     return json(...arguments)
   } catch (e) {
     throw jsError(e)
@@ -431,14 +294,34 @@ return t
 }
 module.exports.parseSSEToOpenAIResponse = function parseSSEToOpenAIResponse (a0, a1) {
   try {
-    if (arguments.length <= 2 && !busy) {
-      busy = true
-      try {
-        if (encode(a0, a1) && wireCall(call)) return decode()
-      } finally {
-        busy = false
-      }
-    }
+    if (arguments.length <= 2 && encode(a0, a1) && wireCall(call)) return decode()
+    return json(...arguments)
+  } catch (e) {
+    throw jsError(e)
+  }
+}
+}
+
+// `translateNonStreamingResponse`: binary wire; the JSON version handles inputs of other shapes.
+{
+const json = module.exports.translateNonStreamingResponse
+const call = native.translateNonStreamingResponseWire
+const encode = (a0, a1, a2, a3) => {
+at = 0
+if (!wDyn(a0)) return false
+if (!wDyn(a1)) return false
+if (!wDyn(a2)) return false
+if (!wDyn(a3)) return false
+return true
+}
+const decode = () => {
+let t
+t = rDyn()
+return t
+}
+module.exports.translateNonStreamingResponse = function translateNonStreamingResponse (a0, a1, a2, a3) {
+  try {
+    if (arguments.length <= 4 && encode(a0, a1, a2, a3) && wireCall(call)) return decode()
     return json(...arguments)
   } catch (e) {
     throw jsError(e)

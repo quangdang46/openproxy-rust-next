@@ -15,6 +15,7 @@ export {
 
 import { AI_PROVIDERS, isOpenAICompatibleProvider } from "./providers.js";
 import { PROVIDER_MODELS as MODELS } from "open-sse/config/providerModels.js";
+import rustSharedConstants from "../../../rust-runtime/shared-constants.js"
 
 // Providers that accept any model (passthrough)
 const PASSTHROUGH_PROVIDERS = new Set(
@@ -37,7 +38,9 @@ export const AI_MODELS = Object.entries(MODELS).flatMap(([alias, models]) =>
   models.map(m => ({ provider: alias, model: m.id, name: m.name }))
 );
 
-export const getModelKind = (m, fallback = null) => m?.kind || m?.type || fallback;
+// Rust port: rust/shared-constants. The JS body is disabled; Rust errors propagate.
+export const getModelKind = (m, fallback = null) =>
+  rustSharedConstants.getModelKind(m, fallback);
 
 // Capacity metadata for UI badges — icon + label + color per capability.
 export const CAPACITY_META = {
@@ -61,7 +64,7 @@ export const STT_TRANSPORT_META = {
 
 export const STT_TRANSPORTS = Object.freeze(Object.keys(STT_TRANSPORT_META));
 
+// Rust port: rust/shared-constants. The JS body is disabled; Rust errors propagate.
 export function isSttTransport(transport) {
-  if (typeof transport !== "string") return false;
-  return Object.prototype.hasOwnProperty.call(STT_TRANSPORT_META, transport.trim());
+  return rustSharedConstants.isSttTransport(transport);
 }

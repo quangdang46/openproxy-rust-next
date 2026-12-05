@@ -8,10 +8,7 @@
 // (crypto.randomUUID, Intl timezone, process.platform/arch).
 
 import crypto from "crypto";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustChecksum = require("../../../../rust/cursor-checksum/index.cjs");
+import rustChecksum from "../../rust-runtime/cursor-checksum.js"
 
 function callRust(fn, ...args) {
   try {

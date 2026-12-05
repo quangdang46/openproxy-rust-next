@@ -10,7 +10,8 @@ custom models with aliases/disabled/capabilities from `@/models`,
 capabilities.js`; `PUT` writes model aliases via `setModelAlias`. All data
 access is DB/NextResponse — not bridgeable → all `js_only` per
 api-models-alias/api-health convention. `exports: []`; port.rs holds
-compiling `Err("js_only: …")` stubs. `record` cannot run: `next/server`
-does not resolve under the recorder's ESM loader. Every gate check passes
+compiling `unimplemented!` stubs (never reached — `index.cjs` re-exports
+the JS originals). `record` runs cleanly and produces 0 cases (verified:
+"Recorded 0 cases") — nothing portable to record. Every gate check passes
 except `recording`/`behavior` (impossible with zero portable exports).
 `enable` must NOT be run — nothing to switch on.

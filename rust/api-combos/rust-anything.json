@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
   "unit": "src/app/api/combos/",
   "language": "ts",
   "kind": "napi",
@@ -12,13 +12,13 @@
       "name": "GET",
       "file": "src/app/api/combos/route.js",
       "line": 10,
-      "reason": "Next.js route handler \u2014 getCombos DB read + NextResponse \u2014 IO-bound, stays JS"
+      "reason": "Next.js route handler — getCombos DB read + NextResponse — IO-bound, stays JS"
     },
     {
       "name": "POST",
       "file": "src/app/api/combos/route.js",
       "line": 21,
-      "reason": "Next.js route handler \u2014 request.json + getComboByName/createCombo DB \u2014 IO-bound, stays JS"
+      "reason": "Next.js route handler — request.json + getComboByName/createCombo DB — IO-bound, stays JS"
     }
   ]
 }

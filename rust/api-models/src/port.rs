@@ -10,8 +10,6 @@
 
 #![forbid(unsafe_code)]
 
-
-
 /// Port of `GET` (`src/app/api/models/route.js:9`).
 ///
 /// The original prints: write what it prints to `stdout`, which the caller then prints. `record` keeps the arguments after each call and the output; `diff` compares both.

@@ -1,248 +1,248 @@
-{"fn":"parseOpenAIMessages","args":[null],"error":"messages is not iterable","error_type":"TypeError","post":true}
-{"fn":"parseOpenAIMessages","args":[[]],"ok":{"systemMsg":"","history":[],"currentMsg":""},"post":true}
-{"fn":"parseOpenAIMessages","args":[{"a":{"b":"c"}}],"error":"messages is not iterable","error_type":"TypeError","post":true}
-{"fn":"parseOpenAIMessages","args":[true],"error":"messages is not iterable","error_type":"TypeError","post":true}
-{"fn":"parseOpenAIMessages","args":[{}],"error":"messages is not iterable","error_type":"TypeError","post":true}
-{"fn":"parseOpenAIMessages","args":[0],"error":"messages is not iterable","error_type":"TypeError","post":true}
-{"fn":"parseOpenAIMessages","args":[{"a":"b"}],"error":"messages is not iterable","error_type":"TypeError","post":true}
-{"fn":"parseOpenAIMessages","args":[["a",1]],"ok":{"systemMsg":"","history":[],"currentMsg":""},"post":true}
-{"fn":"parseOpenAIMessages","args":["x"],"ok":{"systemMsg":"","history":[],"currentMsg":""},"post":true}
-{"fn":"parseOpenAIMessages","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"messages is not iterable","error_type":"TypeError","post":true}
-{"fn":"parseOpenAIMessages","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"messages is not iterable","error_type":"TypeError","post":true}
-{"fn":"parseOpenAIMessages","args":[[3,1,2]],"ok":{"systemMsg":"","history":[],"currentMsg":""},"post":true}
-{"fn":"buildQuery","args":["x",{"a":"b"},["a",1]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{},[],{}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":["x",true,true],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":{"b":"c"}},true,{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":"b"},["a",1],[]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[[],["a",1],0],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":{"b":"c"}},true,true],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[null,0,true],"error":"Cannot read properties of null (reading 'systemMsg')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[[],"x",0],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},[]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":"b"},{"a":{"b":"c"}},{"a":"b"}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[null,"x",0],"error":"Cannot read properties of null (reading 'currentMsg')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[["a",1],[],null],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":"b"},null,null],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[{},{"a":{"b":"c"}},"x"],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[["a",1],["a",1],0],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[[],null,0],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[{},[],"x"],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":["x",[],true],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":["x",{"a":"b"},true],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[null,0,[]],"error":"Cannot read properties of null (reading 'systemMsg')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[{"a":{"b":"c"}},{},[]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[null,"x",{}],"error":"Cannot read properties of null (reading 'currentMsg')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":["x",{},"X"],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},true],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":"b"},[],{"a":"b"}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[true,"x",true],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{},["a",1],{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[null,["a",1],0],"error":"Cannot read properties of null (reading 'currentMsg')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[["a",1],null,0],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[true,0,0],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[["a",1],{},{"a":"b"}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":["x",{"a":"b"},null],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[0,null,[]],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[{"a":{"b":"c"}},{},{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":"b"},null,0],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[null,{"a":{"b":"c"}},[]],"error":"Cannot read properties of null (reading 'currentMsg')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[true,{"a":"b"},0],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":{"b":"c"}},[],{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[[],true,{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[null,{},{}],"error":"Cannot read properties of null (reading 'currentMsg')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[true,0,{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[["a",1],[],{}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[0,{"a":"b"},{}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[["a",1],null,true],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[{"a":"b"},[],"x"],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[[],true,true],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[[],true,["a",1]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[null,{"a":"b"},[]],"error":"Cannot read properties of null (reading 'currentMsg')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[{"a":{"b":"c"}},true,"x"],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":"b"},{"a":{"b":"c"}},null],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[true,true,"x"],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[["a",1],{"a":"b"},true],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{},["a",1],0],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{},[],{"a":"b"}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":["x",["a",1],["a",1]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":["x",{},null],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[null,[],{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'currentMsg')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[{},true,{}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":{"b":"c"}},["a",1],{}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[0,0,["a",1]],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[0,{"a":{"b":"c"}},0],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[["a",1],[],[]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":{"b":"c"}},{"a":"b"},true],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[null,[],{}],"error":"Cannot read properties of null (reading 'currentMsg')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[{"a":{"b":"c"}},["a",1],{"a":"b"}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":["x",[],{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[[],null,["a",1]],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[{},["a",1],["a",1]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{},0,{"a":"b"}],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[0,{"a":"b"},0],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[true,true,["a",1]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[[],0,true],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[{},true,{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":["x",{"a":"b"},{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[null,{"a":"b"},true],"error":"Cannot read properties of null (reading 'currentMsg')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[["a",1],"x",true],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":{"b":"c"}},null,{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[{"a":"b"},{"a":"b"},null],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{},{},{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[true,true,{}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[0,[],{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[0,"x",[]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[null,true,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'currentMsg')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[true,[],{}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[true,null,{"a":"b"}],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[{"a":{"b":"c"}},["a",1],null],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[["a",1],null,["a",1]],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[null,true,{}],"error":"Cannot read properties of null (reading 'currentMsg')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[true,true,null],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[[],[],["a",1]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[true,{"a":"b"},[]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[null,{"a":"b"},{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'currentMsg')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[{"a":{"b":"c"}},{},{"a":"b"}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":{"b":"c"}},{"a":"b"},{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[["a",1],"x",{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[null,["a",1],[]],"error":"Cannot read properties of null (reading 'currentMsg')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[null,{},["a",1]],"error":"Cannot read properties of null (reading 'currentMsg')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[[],{"a":"b"},{}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":["x",{"a":{"b":"c"}},"x"],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{},0,["a",1]],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[0,{"a":{"b":"c"}},"x"],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[[],{"a":"b"},"x"],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[null,true,0],"error":"Cannot read properties of null (reading 'currentMsg')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[{},"x",0],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":"b"},{"a":"b"},"x"],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[[],true,{"a":"b"}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[null,null,{}],"error":"Cannot read properties of null (reading 'systemMsg')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[{"a":{"b":"c"}},[],{}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[true,[],{"a":"b"}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[true,{"a":"b"},{}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":["x",{},0],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[[],null,{"a":"b"}],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[true,{"a":{"b":"c"}},0],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[["a",1],[],0],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[true,{},[]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[0,null,{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[["a",1],{},true],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[[],0,{}],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[{"a":{"b":"c"}},{"a":"b"},{}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[true,{},0],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[0,true,true],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[[],[],[]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":{"b":"c"}},0,{}],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":["x",{"a":{"b":"c"}},{}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[null,{"a":{"b":"c"}},"x"],"error":"Cannot read properties of null (reading 'currentMsg')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[["a",1],["a",1],{}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[null,{"a":{"b":"c"}},null],"error":"Cannot read properties of null (reading 'currentMsg')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[0,{"a":"b"},{"a":"b"}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":["x",null,0],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[true,null,true],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[{"a":"b"},null,{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[[],"x",{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{},[],{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":["x",true,"x"],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[0,{"a":{"b":"c"}},["a",1]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[0,"x",{}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":"b"},[],[]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":"b"},true,["a",1]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":"b"},{},true],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[[],0,{"a":"b"}],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[{},null,{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[true,null,"x"],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[{},"x",{"a":"b"}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":"b"},{},{"a":"b"}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[0,0,0],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[["a",1],{"a":"b"},["a",1]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},["a",1]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":{"b":"c"}},true,["a",1]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[null,0,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'systemMsg')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[["a",1],[],{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":{"b":"c"}},{"a":"b"},["a",1]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[["a",1],[],{"a":"b"}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{},["a",1],{}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[["a",1],null,{"a":"b"}],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[{"a":{"b":"c"}},{"a":"b"},null],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[0,["a",1],{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":"b"},{"a":{"b":"c"}},["a",1]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":"b"},"x",{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[["a",1],null,null],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[true,["a",1],0],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[true,true,[]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[null,null,null],"error":"Cannot read properties of null (reading 'systemMsg')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[0,{},{}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[["a",1],{"a":"b"},{"a":"b"}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":"b"},[],{}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":"b"},["a",1],true],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{},[],0],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[[],0,{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[null,[],true],"error":"Cannot read properties of null (reading 'currentMsg')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[[],{},{"a":"b"}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[[],null,true],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[["a",1],"x","x"],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[true,{"a":{"b":"c"}},{"a":"b"}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[["a",1],{},["a",1]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":"b"},0,{"a":"b"}],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[["a",1],{"a":{"b":"c"}},"x"],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[true,{"a":"b"},"x"],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[[],true,null],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[null,0,["a",1]],"error":"Cannot read properties of null (reading 'systemMsg')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[0,{"a":"b"},null],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[null,["a",1],null],"error":"Cannot read properties of null (reading 'currentMsg')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[["a",1],{},{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[["a",1],{"a":"b"},{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[null,"x",{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'currentMsg')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[["a",1],{"a":{"b":"c"}},null],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[["a",1],null,[]],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[0,[],null],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":"b"},{"a":{"b":"c"}},{}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":"b"},{"a":"b"},0],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[0,0,null],"error":"Cannot read properties of undefined (reading 'trim')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[0,true,null],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{},{"a":{"b":"c"}},[]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},0],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[0,true,{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[["a",1],{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[0,[],{"a":"b"}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[[],["a",1],null],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[null,"x",null],"error":"Cannot read properties of null (reading 'currentMsg')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[null,[],{"a":"b"}],"error":"Cannot read properties of null (reading 'currentMsg')","error_type":"TypeError","post":true}
-{"fn":"buildQuery","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":"b"},["a",1]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":"b"},["a",1]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[[3,1,2],{"a":"b"},["a",1]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":[{},{"a":"b"},["a",1]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":["x",{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},["a",1]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":["x",{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},["a",1]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":["x",[3,1,2],["a",1]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":["x",{},["a",1]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":["x",{"a":"b"},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":["x",{"a":"b"},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":["x",{"a":"b"},[3,1,2]],"ok":{"$undefined":true},"post":true}
-{"fn":"buildQuery","args":["x",{"a":"b"},{}],"ok":{"$undefined":true},"post":true}
-{"fn":"formatToolsHint","args":[null],"ok":"","post":true}
-{"fn":"formatToolsHint","args":[{"a":{"b":"c"}}],"ok":"","post":true}
-{"fn":"formatToolsHint","args":["x"],"ok":"","post":true}
-{"fn":"formatToolsHint","args":[[]],"ok":"","post":true}
-{"fn":"formatToolsHint","args":[true],"ok":"","post":true}
-{"fn":"formatToolsHint","args":[["a",1]],"ok":"Available tools (reference only, cannot invoke):\n- unnamed: \n- unnamed: ","post":true}
-{"fn":"formatToolsHint","args":[{"a":"b"}],"ok":"","post":true}
-{"fn":"formatToolsHint","args":[0],"ok":"","post":true}
-{"fn":"formatToolsHint","args":[{}],"ok":"","post":true}
-{"fn":"formatToolsHint","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":"","post":true}
-{"fn":"formatToolsHint","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":"","post":true}
-{"fn":"formatToolsHint","args":[[3,1,2]],"ok":"Available tools (reference only, cannot invoke):\n- unnamed: \n- unnamed: \n- unnamed: ","post":true}
-{"fn":"sessionKey","args":[true],"error":"history.map is not a function","error_type":"TypeError","post":true}
-{"fn":"sessionKey","args":[null],"error":"Cannot read properties of null (reading 'map')","error_type":"TypeError","post":true}
-{"fn":"sessionKey","args":[[]],"ok":"811c9dc5","post":true}
-{"fn":"sessionKey","args":[{"a":"b"}],"error":"history.map is not a function","error_type":"TypeError","post":true}
-{"fn":"sessionKey","args":["x"],"error":"history.map is not a function","error_type":"TypeError","post":true}
-{"fn":"sessionKey","args":[["a",1]],"ok":"1a27d2a1","post":true}
-{"fn":"sessionKey","args":[0],"error":"history.map is not a function","error_type":"TypeError","post":true}
-{"fn":"sessionKey","args":[{}],"error":"history.map is not a function","error_type":"TypeError","post":true}
-{"fn":"sessionKey","args":[{"a":{"b":"c"}}],"error":"history.map is not a function","error_type":"TypeError","post":true}
-{"fn":"sessionKey","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"history.map is not a function","error_type":"TypeError","post":true}
-{"fn":"sessionKey","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"history.map is not a function","error_type":"TypeError","post":true}
-{"fn":"sessionKey","args":[[3,1,2]],"ok":"6e7db774","post":true}
+{"fn":"parseOpenAIMessages","args":[null],"error":"messages is not iterable"}
+{"fn":"parseOpenAIMessages","args":[[]],"ok":{"systemMsg":"","history":[],"currentMsg":""}}
+{"fn":"parseOpenAIMessages","args":[{"a":{"b":"c"}}],"error":"messages is not iterable"}
+{"fn":"parseOpenAIMessages","args":[true],"error":"messages is not iterable"}
+{"fn":"parseOpenAIMessages","args":[{}],"error":"messages is not iterable"}
+{"fn":"parseOpenAIMessages","args":[0],"error":"messages is not iterable"}
+{"fn":"parseOpenAIMessages","args":[{"a":"b"}],"error":"messages is not iterable"}
+{"fn":"parseOpenAIMessages","args":[["a",1]],"ok":{"systemMsg":"","history":[],"currentMsg":""}}
+{"fn":"parseOpenAIMessages","args":["x"],"ok":{"systemMsg":"","history":[],"currentMsg":""}}
+{"fn":"parseOpenAIMessages","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"messages is not iterable"}
+{"fn":"parseOpenAIMessages","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"messages is not iterable"}
+{"fn":"parseOpenAIMessages","args":[[3,1,2]],"ok":{"systemMsg":"","history":[],"currentMsg":""}}
+{"fn":"buildQuery","args":["x",{"a":"b"},["a",1]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{},[],{}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":["x",true,true],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":{"b":"c"}},true,{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":"b"},["a",1],[]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[[],["a",1],0],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":{"b":"c"}},true,true],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[null,0,true],"error":"Cannot read properties of null (reading 'systemMsg')"}
+{"fn":"buildQuery","args":[[],"x",0],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},[]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":"b"},{"a":{"b":"c"}},{"a":"b"}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[null,"x",0],"error":"Cannot read properties of null (reading 'currentMsg')"}
+{"fn":"buildQuery","args":[["a",1],[],null],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":"b"},null,null],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[{},{"a":{"b":"c"}},"x"],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[["a",1],["a",1],0],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[[],null,0],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[{},[],"x"],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":["x",[],true],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":["x",{"a":"b"},true],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[null,0,[]],"error":"Cannot read properties of null (reading 'systemMsg')"}
+{"fn":"buildQuery","args":[{"a":{"b":"c"}},{},[]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[null,"x",{}],"error":"Cannot read properties of null (reading 'currentMsg')"}
+{"fn":"buildQuery","args":["x",{},"X"],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},true],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":"b"},[],{"a":"b"}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[true,"x",true],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{},["a",1],{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[null,["a",1],0],"error":"Cannot read properties of null (reading 'currentMsg')"}
+{"fn":"buildQuery","args":[["a",1],null,0],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[true,0,0],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[["a",1],{},{"a":"b"}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":["x",{"a":"b"},null],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[0,null,[]],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[{"a":{"b":"c"}},{},{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":"b"},null,0],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[null,{"a":{"b":"c"}},[]],"error":"Cannot read properties of null (reading 'currentMsg')"}
+{"fn":"buildQuery","args":[true,{"a":"b"},0],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":{"b":"c"}},[],{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[[],true,{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[null,{},{}],"error":"Cannot read properties of null (reading 'currentMsg')"}
+{"fn":"buildQuery","args":[true,0,{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[["a",1],[],{}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[0,{"a":"b"},{}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[["a",1],null,true],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[{"a":"b"},[],"x"],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[[],true,true],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[[],true,["a",1]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[null,{"a":"b"},[]],"error":"Cannot read properties of null (reading 'currentMsg')"}
+{"fn":"buildQuery","args":[{"a":{"b":"c"}},true,"x"],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":"b"},{"a":{"b":"c"}},null],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[true,true,"x"],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[["a",1],{"a":"b"},true],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{},["a",1],0],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{},[],{"a":"b"}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":["x",["a",1],["a",1]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":["x",{},null],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[null,[],{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'currentMsg')"}
+{"fn":"buildQuery","args":[{},true,{}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":{"b":"c"}},["a",1],{}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[0,0,["a",1]],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[0,{"a":{"b":"c"}},0],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[["a",1],[],[]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":{"b":"c"}},{"a":"b"},true],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[null,[],{}],"error":"Cannot read properties of null (reading 'currentMsg')"}
+{"fn":"buildQuery","args":[{"a":{"b":"c"}},["a",1],{"a":"b"}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":["x",[],{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[[],null,["a",1]],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[{},["a",1],["a",1]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{},0,{"a":"b"}],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[0,{"a":"b"},0],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[true,true,["a",1]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[[],0,true],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[{},true,{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":["x",{"a":"b"},{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[null,{"a":"b"},true],"error":"Cannot read properties of null (reading 'currentMsg')"}
+{"fn":"buildQuery","args":[["a",1],"x",true],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":{"b":"c"}},null,{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[{"a":"b"},{"a":"b"},null],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{},{},{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[true,true,{}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[0,[],{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[0,"x",[]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[null,true,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'currentMsg')"}
+{"fn":"buildQuery","args":[true,[],{}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[true,null,{"a":"b"}],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[{"a":{"b":"c"}},["a",1],null],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[["a",1],null,["a",1]],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[null,true,{}],"error":"Cannot read properties of null (reading 'currentMsg')"}
+{"fn":"buildQuery","args":[true,true,null],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[[],[],["a",1]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[true,{"a":"b"},[]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[null,{"a":"b"},{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'currentMsg')"}
+{"fn":"buildQuery","args":[{"a":{"b":"c"}},{},{"a":"b"}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":{"b":"c"}},{"a":"b"},{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[["a",1],"x",{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[null,["a",1],[]],"error":"Cannot read properties of null (reading 'currentMsg')"}
+{"fn":"buildQuery","args":[null,{},["a",1]],"error":"Cannot read properties of null (reading 'currentMsg')"}
+{"fn":"buildQuery","args":[[],{"a":"b"},{}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":["x",{"a":{"b":"c"}},"x"],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{},0,["a",1]],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[0,{"a":{"b":"c"}},"x"],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[[],{"a":"b"},"x"],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[null,true,0],"error":"Cannot read properties of null (reading 'currentMsg')"}
+{"fn":"buildQuery","args":[{},"x",0],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":"b"},{"a":"b"},"x"],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[[],true,{"a":"b"}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[null,null,{}],"error":"Cannot read properties of null (reading 'systemMsg')"}
+{"fn":"buildQuery","args":[{"a":{"b":"c"}},[],{}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[true,[],{"a":"b"}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[true,{"a":"b"},{}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":["x",{},0],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[[],null,{"a":"b"}],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[true,{"a":{"b":"c"}},0],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[["a",1],[],0],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[true,{},[]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[0,null,{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[["a",1],{},true],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[[],0,{}],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[{"a":{"b":"c"}},{"a":"b"},{}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[true,{},0],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[0,true,true],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[[],[],[]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":{"b":"c"}},0,{}],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":["x",{"a":{"b":"c"}},{}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[null,{"a":{"b":"c"}},"x"],"error":"Cannot read properties of null (reading 'currentMsg')"}
+{"fn":"buildQuery","args":[["a",1],["a",1],{}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[null,{"a":{"b":"c"}},null],"error":"Cannot read properties of null (reading 'currentMsg')"}
+{"fn":"buildQuery","args":[0,{"a":"b"},{"a":"b"}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":["x",null,0],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[true,null,true],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[{"a":"b"},null,{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[[],"x",{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{},[],{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":["x",true,"x"],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[0,{"a":{"b":"c"}},["a",1]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[0,"x",{}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":"b"},[],[]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":"b"},true,["a",1]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":"b"},{},true],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[[],0,{"a":"b"}],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[{},null,{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[true,null,"x"],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[{},"x",{"a":"b"}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":"b"},{},{"a":"b"}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[0,0,0],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[["a",1],{"a":"b"},["a",1]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},["a",1]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":{"b":"c"}},true,["a",1]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[null,0,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'systemMsg')"}
+{"fn":"buildQuery","args":[["a",1],[],{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":{"b":"c"}},{"a":"b"},["a",1]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[["a",1],[],{"a":"b"}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{},["a",1],{}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[["a",1],null,{"a":"b"}],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[{"a":{"b":"c"}},{"a":"b"},null],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[0,["a",1],{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":"b"},{"a":{"b":"c"}},["a",1]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":"b"},"x",{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[["a",1],null,null],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[true,["a",1],0],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[true,true,[]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[null,null,null],"error":"Cannot read properties of null (reading 'systemMsg')"}
+{"fn":"buildQuery","args":[0,{},{}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[["a",1],{"a":"b"},{"a":"b"}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":"b"},[],{}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":"b"},["a",1],true],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{},[],0],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[[],0,{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[null,[],true],"error":"Cannot read properties of null (reading 'currentMsg')"}
+{"fn":"buildQuery","args":[[],{},{"a":"b"}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[[],null,true],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[["a",1],"x","x"],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[true,{"a":{"b":"c"}},{"a":"b"}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[["a",1],{},["a",1]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":"b"},0,{"a":"b"}],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[["a",1],{"a":{"b":"c"}},"x"],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[true,{"a":"b"},"x"],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[[],true,null],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[null,0,["a",1]],"error":"Cannot read properties of null (reading 'systemMsg')"}
+{"fn":"buildQuery","args":[0,{"a":"b"},null],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[null,["a",1],null],"error":"Cannot read properties of null (reading 'currentMsg')"}
+{"fn":"buildQuery","args":[["a",1],{},{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[["a",1],{"a":"b"},{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[null,"x",{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'currentMsg')"}
+{"fn":"buildQuery","args":[["a",1],{"a":{"b":"c"}},null],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[["a",1],null,[]],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[0,[],null],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":"b"},{"a":{"b":"c"}},{}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":"b"},{"a":"b"},0],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[0,0,null],"error":"Cannot read properties of undefined (reading 'trim')"}
+{"fn":"buildQuery","args":[0,true,null],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{},{"a":{"b":"c"}},[]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},0],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[0,true,{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[["a",1],{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[0,[],{"a":"b"}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[[],["a",1],null],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[null,"x",null],"error":"Cannot read properties of null (reading 'currentMsg')"}
+{"fn":"buildQuery","args":[null,[],{"a":"b"}],"error":"Cannot read properties of null (reading 'currentMsg')"}
+{"fn":"buildQuery","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":"b"},["a",1]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":"b"},["a",1]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[[3,1,2],{"a":"b"},["a",1]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":[{},{"a":"b"},["a",1]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":["x",{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},["a",1]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":["x",{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},["a",1]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":["x",[3,1,2],["a",1]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":["x",{},["a",1]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":["x",{"a":"b"},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":["x",{"a":"b"},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":["x",{"a":"b"},[3,1,2]],"ok":{"$undefined":true}}
+{"fn":"buildQuery","args":["x",{"a":"b"},{}],"ok":{"$undefined":true}}
+{"fn":"formatToolsHint","args":[null],"ok":""}
+{"fn":"formatToolsHint","args":[{"a":{"b":"c"}}],"ok":""}
+{"fn":"formatToolsHint","args":["x"],"ok":""}
+{"fn":"formatToolsHint","args":[[]],"ok":""}
+{"fn":"formatToolsHint","args":[true],"ok":""}
+{"fn":"formatToolsHint","args":[["a",1]],"ok":"Available tools (reference only, cannot invoke):\n- unnamed: \n- unnamed: "}
+{"fn":"formatToolsHint","args":[{"a":"b"}],"ok":""}
+{"fn":"formatToolsHint","args":[0],"ok":""}
+{"fn":"formatToolsHint","args":[{}],"ok":""}
+{"fn":"formatToolsHint","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":""}
+{"fn":"formatToolsHint","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":""}
+{"fn":"formatToolsHint","args":[[3,1,2]],"ok":"Available tools (reference only, cannot invoke):\n- unnamed: \n- unnamed: \n- unnamed: "}
+{"fn":"sessionKey","args":[true],"error":"history.map is not a function"}
+{"fn":"sessionKey","args":[null],"error":"Cannot read properties of null (reading 'map')"}
+{"fn":"sessionKey","args":[[]],"ok":"811c9dc5"}
+{"fn":"sessionKey","args":[{"a":"b"}],"error":"history.map is not a function"}
+{"fn":"sessionKey","args":["x"],"error":"history.map is not a function"}
+{"fn":"sessionKey","args":[["a",1]],"ok":"1a27d2a1"}
+{"fn":"sessionKey","args":[0],"error":"history.map is not a function"}
+{"fn":"sessionKey","args":[{}],"error":"history.map is not a function"}
+{"fn":"sessionKey","args":[{"a":{"b":"c"}}],"error":"history.map is not a function"}
+{"fn":"sessionKey","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"history.map is not a function"}
+{"fn":"sessionKey","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"history.map is not a function"}
+{"fn":"sessionKey","args":[[3,1,2]],"ok":"6e7db774"}

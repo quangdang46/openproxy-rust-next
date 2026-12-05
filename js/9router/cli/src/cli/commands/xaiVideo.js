@@ -13,6 +13,8 @@ const https = require("https");
 const fs = require("fs");
 const path = require("path");
 
+const rustXaiVideo = require("../../rust").loadRust("cli-cmd-xaiVideo");
+
 const DEFAULT_PORT = 20128;
 const DEFAULT_HOST = "127.0.0.1";
 const DEFAULT_MODEL = "xai/grok-imagine-video";
@@ -43,8 +45,9 @@ Options:
   -h, --help              Show this help
 `;
 
+// Rust port: rust/cli-cmd-xaiVideo. The JS body is disabled; Rust errors propagate.
 function sanitizeText(text) {
-  return String(text ?? "").replace(/Bearer\s+[A-Za-z0-9._~+/=-]{8,}/gi, "Bearer [redacted]");
+  return rustXaiVideo.sanitizeText(text);
 }
 
 function parseArgs(argv) {

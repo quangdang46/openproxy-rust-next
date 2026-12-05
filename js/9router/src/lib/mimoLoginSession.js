@@ -16,6 +16,8 @@
  * Edge-safe: no Node-only APIs (used from both middleware and API routes).
  */
 
+import rustSrcLib from "../../rust-runtime/src-lib.js"
+
 const ACCOUNT_HOST = "account.xiaomi.com";
 export const SESSION_COOKIE = "9r_mimo_login";
 const SESSION_TTL_MS = 15 * 60 * 1000;
@@ -24,23 +26,6 @@ const API_UA =
 const SSO_UA = "MiClaw/1.0";
 const BROWSER_UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
-
-// Paths that belong to the 9router app itself — never proxy these upstream,
-// even while a login session is active. Everything else is fair game: the
-// login SPA hits evolving endpoints (/pass2/config, /v3/...), so a static
-// allowlist rots fast. (Edge-safe: plain strings only.)
-const APP_PREFIXES = [
-  "/_next/", "/api/", "/dashboard", "/v1/", "/v1beta/",
-  "/login", "/landing", "/__mimo_login/", "/i18n/", "/icons/", "/providers/",
-];
-const APP_FILES = new Set([
-  "/favicon.svg", "/favicon.ico", "/file.svg", "/globe.svg", "/next.svg",
-  "/vercel.svg", "/window.svg", "/sw.js", "/robots.txt", "/manifest.webmanifest",
-]);
-
-const APP_PATH_MATCHES = (pathname) =>
-  APP_FILES.has(pathname) ||
-  APP_PREFIXES.some((p) => pathname === p || pathname.startsWith(p.endsWith("/") ? p : p + "/"));
 
 const MIMO_BASES = {
   cn: "https://mimo-server-cn.xiaomimimo.com",
@@ -54,9 +39,9 @@ const DEFAULT_REGION = "sgp";
 // passToken-prefix -> last failure ts (60s backoff for the service exchange)
 const _exchangeBackoff = new Map();
 
+// Rust port: rust/src-lib. The JS body is disabled; Rust errors propagate.
 export function resolveMimoRegionBase(region) {
-  const r = String(region || "").toLowerCase();
-  return MIMO_BASES[r] || MIMO_BASES[DEFAULT_REGION];
+  return rustSrcLib.resolveMimoRegionBase(region);
 }
 
 /**
@@ -65,6 +50,9 @@ export function resolveMimoRegionBase(region) {
  * rewritten callbacks (start and proxy must agree on the exact same origin,
  * and both see the same Host header).
  */
+// Kept in JS: `request` is a live NextRequest — `headers.get` is a function and
+// cannot cross the N-API boundary, so the Rust port cannot reproduce the
+// Host / x-forwarded-proto reads this function depends on.
 export function originOf(request) {
   const proto = request.nextUrl?.protocol
     || (request.headers?.get?.("x-forwarded-proto") || "http");
@@ -90,16 +78,9 @@ export function beginSession(region) {
   };
 }
 
-const KEEP_ON_OVERFLOW = /^(passToken|userId|cUserId|serviceToken|.*_serviceToken|.*_ph|.*_slh|deviceId)$/;
-// Browser hard limit for one cookie value is 4096 bytes. base64url inflates
-// ~1.34x, so the JSON payload must stay under ~2800 to be safe.
-const COOKIE_JSON_BUDGET = 2800;
-
-function b64urlEncode(str) {
-  const bytes = new TextEncoder().encode(str);
-  let bin = "";
-  for (const b of bytes) bin += String.fromCharCode(b);
-  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+// Rust port: rust/src-lib. The JS body is disabled; Rust errors propagate.
+export function encodeSessionCookie(sess) {
+  return rustSrcLib.encodeSessionCookie(sess);
 }
 
 function b64urlDecode(s) {
@@ -109,17 +90,9 @@ function b64urlDecode(s) {
   return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
 }
 
-export function encodeSessionCookie(sess) {
-  const entries = [...sess.jar.values()].map((c) => [c.name, c.value, c.domain, c.path]);
-  const base = { s: sess.state, r: sess.region, t: sess.createdAt, p: sess.proxyUrl || "" };
-  let payload = JSON.stringify({ ...base, j: entries });
-  if (payload.length > COOKIE_JSON_BUDGET) {
-    // Cookie budget: drop everything but identity/session essentials.
-    payload = JSON.stringify({ ...base, j: entries.filter(([name]) => KEEP_ON_OVERFLOW.test(name)) });
-  }
-  return `v2.${b64urlEncode(payload)}`;
-}
-
+// Kept in JS: the decoded session's `jar` must be a real Map — JS consumers
+// (absorbSetCookies, cookieHeaderFor) call jar.set/delete/values on it, and the
+// Rust port returns the jar as a serialized marker object.
 export function decodeSessionCookie(value) {
   if (!value) return null;
   let payload;
@@ -154,6 +127,8 @@ export function decodeSessionCookie(value) {
 }
 
 /** Read the session straight from an incoming request (any runtime). */
+// Kept in JS: `request.cookies.get` / `request.headers.get` are functions and
+// cannot cross the N-API boundary — the Rust port always returns null here.
 export function sessionFromRequest(request) {
   const raw = request.cookies?.get?.(SESSION_COOKIE)?.value
     ?? parseCookieHeader(request.headers?.get?.("cookie"))?.[SESSION_COOKIE];
@@ -185,8 +160,9 @@ export function attachSessionCookie(response, sess) {
   });
 }
 
+// Rust port: rust/src-lib. The JS body is disabled; Rust errors propagate.
 export function clearedSessionCookie() {
-  return `${SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`;
+  return rustSrcLib.clearedSessionCookie();
 }
 
 // ---------- cookie jar (server-side) ----------
@@ -257,16 +233,9 @@ function cookieHeaderFor(sess, targetUrl) {
 }
 
 /** Extract identity cookies from the account host jar. */
+// Rust port: rust/src-lib. The JS body is disabled; Rust errors propagate.
 export function readSessionIdentity(sess) {
-  const pick = (name) => {
-    for (const c of sess.jar.values()) {
-      if (c.name === name && domainMatch(c.domain, ACCOUNT_HOST)) return c.value;
-    }
-    return null;
-  };
-  const passToken = pick("passToken");
-  if (!passToken || passToken === "EXPIRED") return null;
-  return { passToken, userId: pick("userId"), cUserId: pick("cUserId") };
+  return rustSrcLib.readSessionIdentity(sess);
 }
 
 /**
@@ -339,96 +308,39 @@ export async function ensureServiceSession(sess) {
 
 // ---------- URL rewriting (mimo-server base <-> /__mimo_login/mimo) ----------
 
-function encodingVariants(s) {
-  // The callback/followup params appear raw, url-encoded once, twice...
-  const out = [s];
-  let cur = s;
-  for (let i = 0; i < 3; i++) {
-    cur = encodeURIComponent(cur);
-    out.push(cur);
-  }
-  return out;
-}
-
 /**
  * Rewrite mimo-server base URLs (any encoding depth) in a string.
  * direction "toProxy": mimo-base -> `${origin}/__mimo_login/mimo`
  * direction "toUpstream": reverse.
+ *
+ * Rust port: rust/src-lib. The JS body is disabled; Rust errors propagate.
  */
 export function rewriteMimoBases(text, direction, origin, upstreamBase = null) {
-  if (!text) return text;
-  let out = String(text);
-  const proxyBase = `${origin}/__mimo_login/mimo`;
-  const bases = [...new Set(Object.values(MIMO_BASES))];
-  const fromBases = direction === "toProxy" ? bases : [proxyBase];
-  const toBase = direction === "toProxy" ? proxyBase : (upstreamBase || bases[0]);
-  for (const fromBase of fromBases) {
-    const variants = [
-      fromBase,
-      fromBase.replace("https://", "http://"),
-      fromBase.replace(/^https?:/, ""),
-      fromBase.replaceAll("/", "\\/"),
-      fromBase.replace("https://", "http://").replaceAll("/", "\\/"),
-    ]; // + protocol-relative + json escaped slashes
-    const toVariants = [
-      toBase,
-      toBase.replace("https://", "http://"),
-      toBase,
-      toBase.replaceAll("/", "\\/"),
-      toBase.replaceAll("/", "\\/"),
-    ];
-    for (let vIdx = 0; vIdx < variants.length; vIdx++) {
-      const fromList = encodingVariants(variants[vIdx]);
-      const toList = encodingVariants(toVariants[vIdx]);
-      for (let i = 0; i < fromList.length; i++) {
-        out = out.split(fromList[i]).join(toList[i]);
-      }
-    }
-  }
-
-  // account.xiaomi.com absolute URLs: keep navigation (e.g. identity/authStart
-  // 2FA prompts) on our origin — every path on that host is already proxied
-  // natively. Reverse applies to request URLs/bodies before hitting upstream.
-  const acctOrigins = ["https://account.xiaomi.com", "http://account.xiaomi.com", "//account.xiaomi.com"];
-  if (direction === "toProxy") {
-    const toL = encodingVariants(origin);
-    for (const a of acctOrigins) {
-      const fromL = encodingVariants(a);
-      for (let i = 0; i < fromL.length; i++) out = out.split(fromL[i]).join(toL[i]);
-    }
-  } else {
-    const toA = encodingVariants("https://account.xiaomi.com");
-    const toAEscaped = encodingVariants("https:\\/\\/account.xiaomi.com");
-    const fromL = encodingVariants(origin);
-    const fromLProto = encodingVariants(origin.replace(/^https?:/, ""));
-    const fromLEscaped = encodingVariants(origin.replaceAll("/", "\\/"));
-    for (let i = 0; i < fromL.length; i++) {
-      out = out.split(fromL[i]).join(toA[i]);
-      out = out.split(fromLProto[i]).join(toA[i]);
-      out = out.split(fromLEscaped[i]).join(toAEscaped[i]);
-    }
-  }
-  return out;
+  return rustSrcLib.rewriteMimoBases(text, direction, origin, upstreamBase);
 }
 
 /** Reverse the proxy rewrite in an incoming URL before hitting upstream. */
+// Rust port: rust/src-lib. The JS body is disabled; Rust errors propagate.
 export function deRewriteUrl(rawUrl, origin, upstreamBase = null) {
-  return rewriteMimoBases(rawUrl, "toUpstream", origin, upstreamBase);
+  return rustSrcLib.deRewriteUrl(rawUrl, origin, upstreamBase);
 }
 
+// Rust port: rust/src-lib. The JS body is disabled; Rust errors propagate.
 export function isAccountProxyPath(pathname) {
   // Inverted: proxy EVERYTHING except the app's own paths (only consulted
   // while a login session cookie/param is present).
-  return !APP_PATH_MATCHES(pathname);
+  return rustSrcLib.isAccountProxyPath(pathname);
 }
 
+// Rust port: rust/src-lib. The JS body is disabled; Rust errors propagate.
 export function isMimoTakeoverPath(pathname) {
-  return pathname.startsWith("/__mimo_login/mimo/");
+  return rustSrcLib.isMimoTakeoverPath(pathname);
 }
 
 /** Map /__mimo_login/mimo/* back to the upstream mimo-server path. */
+// Rust port: rust/src-lib. The JS body is disabled; Rust errors propagate.
 export function takeoverUpstreamPath(pathname) {
-  return pathname.slice("/__mimo_login/mimo".length) || "/";
+  return rustSrcLib.takeoverUpstreamPath(pathname);
 }
 
 // ---------- upstream fetch with optional egress proxy ----------

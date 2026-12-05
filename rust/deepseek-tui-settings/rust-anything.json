@@ -1,58 +1,58 @@
 {
- "schema": "rust-anything/bridge@1",
- "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
- "unit": "src/app/api/cli-tools/deepseek-tui-settings/",
- "language": "ts",
- "kind": "napi",
- "crate_name": "deepseek-tui-settings",
- "exports": [],
- "classes": [],
- "js_only": [
-  {
-   "name": "GET",
-   "file": "src/app/api/cli-tools/deepseek-tui-settings/route.js",
-   "line": 106,
-   "params": [],
-   "returns": "unknown",
-   "is_async": true,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "prints": true,
-   "reason": "fs read of ~/.deepseek/config.toml + exec which deepseek \u2014 IO stays JS"
-  },
-  {
-   "name": "POST",
-   "file": "src/app/api/cli-tools/deepseek-tui-settings/route.js",
-   "line": 126,
-   "params": [
+  "schema": "rust-anything/bridge@1",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
+  "unit": "src/app/api/cli-tools/deepseek-tui-settings/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "deepseek-tui-settings",
+  "exports": [],
+  "classes": [],
+  "js_only": [
     {
-     "name": "request",
-     "ts_type": "unknown",
-     "optional": false,
-     "rest": false
+      "name": "GET",
+      "file": "src/app/api/cli-tools/deepseek-tui-settings/route.js",
+      "line": 106,
+      "params": [],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "prints": true,
+      "reason": "fs read of ~/.deepseek/config.toml + exec which deepseek — IO stays JS"
+    },
+    {
+      "name": "POST",
+      "file": "src/app/api/cli-tools/deepseek-tui-settings/route.js",
+      "line": 126,
+      "params": [
+        {
+          "name": "request",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "prints": true,
+      "reason": "fs write config.toml + resolveCliApiKey — IO stays JS"
+    },
+    {
+      "name": "DELETE",
+      "file": "src/app/api/cli-tools/deepseek-tui-settings/route.js",
+      "line": 150,
+      "params": [],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "prints": true,
+      "reason": "fs write reset config — IO stays JS"
     }
-   ],
-   "returns": "unknown",
-   "is_async": true,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "prints": true,
-   "reason": "fs write config.toml + resolveCliApiKey \u2014 IO stays JS"
-  },
-  {
-   "name": "DELETE",
-   "file": "src/app/api/cli-tools/deepseek-tui-settings/route.js",
-   "line": 150,
-   "params": [],
-   "returns": "unknown",
-   "is_async": true,
-   "is_generator": false,
-   "type_params": [],
-   "uses_instanceof": false,
-   "prints": true,
-   "reason": "fs write reset config \u2014 IO stays JS"
-  }
- ]
+  ]
 }

@@ -1,4 +1,5 @@
 const { exec, execSync } = require("child_process");
+const rustMitm = require("../../rust-runtime/mitm.js");
 
 const IS_WIN = process.platform === "win32";
 
@@ -21,8 +22,9 @@ function isAdmin() {
 /**
  * Quote a string safely for PowerShell single-quoted literal.
  */
+// Rust port: rust/mitm. The JS body is disabled; Rust errors propagate.
 function quotePs(value) {
-  return `'${String(value).replace(/'/g, "''")}'`;
+  return rustMitm.quotePs(value);
 }
 
 /**

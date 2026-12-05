@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/Users/tranquangdang21/Projects/openproxy-rust-next/js/9router",
+  "root": "C:/Users/dang.tran/Documents/Projects/openproxy-rust-next/js/9router",
   "unit": "open-sse/services/commandcodeModels.js",
   "language": "ts",
   "kind": "napi",
@@ -49,7 +49,7 @@
       "name": "resolveCommandCodeModels",
       "file": "open-sse/services/commandcodeModels.js",
       "line": 42,
-      "reason": "async fetch with injectable fetchImpl \u2014 adapter keeps orchestration and calls the ported parseCommandCodeModels"
+      "reason": "async fetch with injectable fetchImpl — adapter keeps orchestration and calls the ported parseCommandCodeModels"
     }
   ]
 }

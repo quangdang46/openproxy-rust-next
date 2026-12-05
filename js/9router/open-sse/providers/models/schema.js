@@ -1,8 +1,5 @@
 import { deriveModelName } from "./namePatterns.js";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const rustProviderModels = require("../../../../../rust/provider-models/index.cjs");
+import rustProviderModels from "../../../rust-runtime/provider-models.js"
 
 // Normalize version separators in a model id: hyphen between two digits becomes a dot.
 // Registry ids use dots for versions ("claude-sonnet-4.5") but clients (CLIs, aliases)

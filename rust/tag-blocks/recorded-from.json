@@ -1,27 +1,5 @@
 {
   "unit": "open-sse/utils/tagBlocks.js",
   "files": 1,
-  "fingerprint": "5af7e8200b9a92a6",
-  "loosened": {
-    "float_tolerance": null,
-    "ignore_key_order": false,
-    "messages": false
-  },
-  "cases": 220,
-  "cases_hash": "aa8a0a500975df8f",
-  "coverage": {
-    "lines": 34,
-    "reached": 34,
-    "files": [
-      {
-        "file": "open-sse/utils/tagBlocks.js",
-        "lines": 34,
-        "reached": 34,
-        "missed": ""
-      }
-    ]
-  },
-  "generated": 220,
-  "dropped": 0,
-  "inapplicable": 0
+  "fingerprint": "6184e42c38d13463"
 }

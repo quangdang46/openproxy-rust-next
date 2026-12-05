@@ -169,7 +169,12 @@ thread_local! {
 }
 
 /// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
+// `claude-signature` is linked in with `napi-compat`, which registers its own
+// `rustAnythingWireInit`/`rustAnythingWireFlush` into this cdylib; whichever
+// registration wins is link-order dependent (on Windows the dependency's wins,
+// leaving this crate's WIRE unregistered). These two exports are therefore
+// named uniquely; `index.cjs` calls them by these names.
+#[napi(js_name = "claudeFormatWireInit")]
 pub fn rust_anything_wire_init(
     input: napi::bindgen_prelude::Uint8Array,
     output: napi::bindgen_prelude::Uint8Array,
@@ -193,7 +198,8 @@ pub fn rust_anything_wire_init(
 }
 
 /// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
+// See `claudeFormatWireInit` for why this is not `rustAnythingWireFlush`.
+#[napi(js_name = "claudeFormatWireFlush")]
 pub fn rust_anything_wire_flush() -> f64 {
     let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
     WIRE.with(|w| {
