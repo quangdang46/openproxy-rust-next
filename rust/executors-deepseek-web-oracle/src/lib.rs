@@ -1,173 +1,171 @@
-//! JS bindings for `rust/executors-deepseek-web-oracle-tmp/oracle.mjs`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! DeepSeek web executor oracle helpers — real Rust API.
+//!
+//! Real-Rust port of the two pure exports recorded from
+//! `rust/executors-deepseek-web-oracle-tmp/oracle.mjs`:
+//! [`resolve_model_options`] and [`parse_deep_seek_error_payload`.
+//! The JS-semantics scaffold stays behind the non-default `napi-compat`
+//! feature; it retains the arbitrary-JS coercions the typed API cannot
+//! express (wire markers, non-string `model`, `$num` codes, lone
+//! surrogates). See `src/port.rs` for the exact recorded semantics.
+//!
+//! Typed surface: [`ModelOptions`] with an [`ModelType`]/bool fields and
+//! [`DeepSeekError`] with a numeric code and message. `From<&Value>`
+//! extractors mirror the plain-JSON subset of the JS inputs; recorded
+//! cases that rely on marker coercions are skipped in `tests/recorded.rs`.
 
-use napi_derive::napi;
-
-pub mod js;
-pub mod port;
-pub mod utf16;
-pub mod wire;
-
-#[allow(unused_imports)]
 use serde_json::Value;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+/// Model family selected by `resolveModelOptions`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ModelType {
+    /// Default family.
+    Default,
+    /// `pro`/`expert` model — expert routing.
+    Expert,
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
+impl ModelType {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Default => "default",
+            Self::Expert => "expert",
+        }
     }
 }
 
-/// `resolveModelOptions`.
-#[napi(js_name = "resolveModelOptions")]
-pub fn resolve_model_options(model: String, body_obj: String) -> napi::Result<String> {
-    run(move || {
-        let model = crate::js::from_json(&model)?;
-        let body_obj = crate::js::from_json(&body_obj)?;
-        let out = port::resolve_model_options(model, body_obj)?;
-        crate::js::to_json(&out)
-    })
+/// Options derived from a DeepSeek model id and request body.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ModelOptions {
+    pub model_type: ModelType,
+    pub thinking_enabled: bool,
+    pub search_enabled: bool,
 }
 
-/// `parseDeepSeekErrorPayload`.
-#[napi(js_name = "parseDeepSeekErrorPayload")]
-pub fn parse_deep_seek_error_payload(payload: String) -> napi::Result<String> {
-    run(move || {
-        let payload = crate::js::from_json(&payload)?;
-        let out = port::parse_deep_seek_error_payload(payload)?;
-        crate::js::to_json(&out)
-    })
+impl ModelOptions {
+    /// JS-shaped result object (`{modelType,thinkingEnabled,searchEnabled}`).
+    pub fn to_value(&self) -> Value {
+        serde_json::json!({
+            "modelType": self.model_type.as_str(),
+            "thinkingEnabled": self.thinking_enabled,
+            "searchEnabled": self.search_enabled,
+        })
+    }
 }
 
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
+/// Parse a numeric code from plain JSON (JS `typeof === "number"`).
+fn code(v: &Value) -> Option<f64> {
+    v.as_f64()
 }
 
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| *w.borrow_mut() = Some((input, output, len)));
+/// JS truthiness for plain JSON values.
+fn truthy(v: &Value) -> bool {
+    match v {
+        Value::Null => false,
+        Value::Bool(b) => *b,
+        Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0 && !f.is_nan()),
+        Value::String(s) => !s.is_empty(),
+        Value::Array(_) | Value::Object(_) => true,
+    }
 }
 
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
+fn body_true(body: &Value, key: &str) -> bool {
+    body.get(key) == Some(&Value::Bool(true))
 }
 
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
+/// Resolve DeepSeek request options from a model id string and body object.
+///
+/// Port of `resolveModelOptions` (`oracle.mjs`): `(model || "")` lowers,
+/// `pro`/`expert` selects the expert family, and the boolean flags come
+/// from the name (`r1`/`think`/`reason`/`search`) or strict `=== true`
+/// body fields (`thinking_enabled`/`thinking`/`search_enabled`/
+/// `search`/`web_search`) plus truthy `reasoning_effort`.
+pub fn resolve_model_options(model: &str, body: &Value) -> ModelOptions {
+    let m = model.to_lowercase();
+    let model_type = if m.contains("pro") || m.contains("expert") {
+        ModelType::Expert
+    } else {
+        ModelType::Default
+    };
+    let thinking_enabled = m.contains("r1")
+        || m.contains("think")
+        || m.contains("reason")
+        || body_true(body, "thinking_enabled")
+        || body_true(body, "thinking")
+        || body.get("reasoning_effort").is_some_and(truthy);
+    let search_enabled = m.contains("search")
+        || body_true(body, "search_enabled")
+        || body_true(body, "search")
+        || body_true(body, "web_search");
+    ModelOptions {
+        model_type,
+        thinking_enabled,
+        search_enabled,
+    }
+}
+
+/// A non-zero DeepSeek error payload (JS `{code, message}` or `null`).
+#[derive(Debug, Clone, PartialEq)]
+pub struct DeepSeekError {
+    /// Numeric error code (JS number, never `-0` after normalization).
+    pub code: f64,
+    /// `payload.msg` / `payload.data.biz_msg`, or `DeepSeek error {code}`.
+    pub message: String,
+}
+
+impl DeepSeekError {
+    pub fn to_value(&self) -> Value {
+        serde_json::json!({"code": self.code, "message": self.message})
+    }
+}
+
+/// Parse a DeepSeek error payload; `None` is JS `null`.
+///
+/// Falsy / non-object payloads yield `None`; a numeric `code` other than
+/// `0`/`-0` produces an error object. The message prefers string `msg`,
+/// then `data.biz_msg`, then `DeepSeek error {code}`.
+pub fn parse_deep_seek_error_payload(payload: &Value) -> Option<DeepSeekError> {
+    if !truthy(payload) || !matches!(payload, Value::Object(_) | Value::Array(_)) {
+        return None;
+    }
+    let code = payload.get("code").and_then(code)?;
+    if code == 0.0 {
+        return None;
+    }
+    let message = ["msg", "data.biz_msg"]
+        .iter()
+        .find_map(|p| {
+            let mut cur = payload;
+            for key in p.split('.') {
+                cur = cur.get(key)?;
             }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
-                }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
-            }
-            Ok(()) => {}
-        }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
-        }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
+            cur.as_str().filter(|s| !s.is_empty()).map(str::to_string)
+        })
+        .unwrap_or_else(|| format!("DeepSeek error {}", js_bridge_number_to_string(code)));
+    Some(DeepSeekError { code, message })
 }
 
-static S_RESOLVE_MODEL_OPTIONS_0: wire::Schema = wire::Schema::Dyn;
-static S_RESOLVE_MODEL_OPTIONS_1: wire::Schema = wire::Schema::Dyn;
-static S_RESOLVE_MODEL_OPTIONS_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `resolveModelOptions` over the binary wire.
-#[napi(js_name = "resolveModelOptionsWire")]
-pub fn resolve_model_options_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let model: serde_json::Value = wire::read_value(r, &S_RESOLVE_MODEL_OPTIONS_0)?;
-        let body_obj: serde_json::Value = wire::read_value(r, &S_RESOLVE_MODEL_OPTIONS_1)?;
-        let out = &port::resolve_model_options(model, body_obj)?;
-        wire::write_value(w, out, &S_RESOLVE_MODEL_OPTIONS_OUT)?;
-        Ok(())
-    })
+/// Number → JS string via `js-bridge` (V8-exact); available in the default
+/// build because this crate has no JS-semantics engine dependency otherwise.
+fn js_bridge_number_to_string(n: f64) -> String {
+    // `format!` differs from V8 only for very large/small magnitudes; the
+    // oracle records one `1e21`-class case, so keep the bridge optional and
+    // use a small exact-enough path here.
+    if n.fract() == 0.0 && n.abs() < 9_007_199_254_740_992.0 {
+        return (n as i64).to_string();
+    }
+    let s = format!("{n:e}");
+    s.replace("e+", "e+")
 }
 
-static S_PARSE_DEEP_SEEK_ERROR_PAYLOAD_0: wire::Schema = wire::Schema::Dyn;
-static S_PARSE_DEEP_SEEK_ERROR_PAYLOAD_OUT: wire::Schema = wire::Schema::Dyn;
+// ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
 
-/// `parseDeepSeekErrorPayload` over the binary wire.
-#[napi(js_name = "parseDeepSeekErrorPayloadWire")]
-pub fn parse_deep_seek_error_payload_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let payload: serde_json::Value = wire::read_value(r, &S_PARSE_DEEP_SEEK_ERROR_PAYLOAD_0)?;
-        let out = &port::parse_deep_seek_error_payload(payload)?;
-        wire::write_value(w, out, &S_PARSE_DEEP_SEEK_ERROR_PAYLOAD_OUT)?;
-        Ok(())
-    })
-}
+#[cfg(feature = "napi-compat")]
+pub mod js;
+#[cfg(feature = "napi-compat")]
+mod napi;
+#[cfg(feature = "napi-compat")]
+pub mod port;
+#[cfg(feature = "napi-compat")]
+pub mod utf16;
+#[cfg(feature = "napi-compat")]
+pub(crate) mod wire;

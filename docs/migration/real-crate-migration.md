@@ -833,3 +833,5 @@ Crates converted to the real-API pattern (hybrid: typed API default +
 - **`js_only` exports**: several `RUST_PASS` rows ported only part of a JS
   module. Real-crate migration should track remaining JS exports; the
   crate is "real" only for the ported surface.
+
+- `executors-deepseek-web-oracle` — **real** (2 exports). `resolve_model_options(&str,&Value)->ModelOptions` and `parse_deep_seek_error_payload(&Value)->Option<DeepSeekError>` with typed `ModelType`/error struct; `napi-compat` retains JS coercions/wire markers. 14/101 plain-JSON recorded cases replayed, 4 unit tests.
