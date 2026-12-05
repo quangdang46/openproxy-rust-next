@@ -173,11 +173,11 @@ pub fn extract_client_tool_results(messages: &Value) -> Result<ClientToolResults
                     if matches!(tc, Value::Null) {
                         continue; // tc?.function?.name || tc?.name
                     }
-                    let name = first_truthy([
+                    let name = first_truthy(&[
                         prop(tc, "function").and_then(|f| prop(f, "name")),
                         prop(tc, "name"),
                     ]);
-                    if let (Some(id), Some(name)) = (first_truthy([prop(tc, "id")]), name)
+                    if let (Some(id), Some(name)) = (first_truthy(&[prop(tc, "id")]), name)
                         && let Some(name) = name.as_str()
                     {
                         ids.set(id, name)?;
@@ -188,7 +188,7 @@ pub fn extract_client_tool_results(messages: &Value) -> Result<ClientToolResults
                 for block in content {
                     if strict_eq(prop(block, "type"), "tool_use")
                         && let (Some(id), Some(name)) =
-                            (first_truthy([prop(block, "id")]), first_truthy([prop(block, "name")]))
+                            (first_truthy(&[prop(block, "id")]), first_truthy(&[prop(block, "name")]))
                         && let Some(name) = name.as_str()
                     {
                         ids.set(id, name)?;
@@ -197,7 +197,7 @@ pub fn extract_client_tool_results(messages: &Value) -> Result<ClientToolResults
             }
         }
         if strict_eq(role, "tool")
-            && let Some(id) = first_truthy([prop(&m, "tool_call_id")])
+            && let Some(id) = first_truthy(&[prop(&m, "tool_call_id")])
             && let Some(name) = ids.get(id)
         {
             results.insert(name, content_string_or_json(prop(&m, "content"))?);
@@ -207,7 +207,7 @@ pub fn extract_client_tool_results(messages: &Value) -> Result<ClientToolResults
         {
             for block in content {
                 if strict_eq(prop(block, "type"), "tool_result")
-                    && let Some(id) = first_truthy([prop(block, "tool_use_id")])
+                    && let Some(id) = first_truthy(&[prop(block, "tool_use_id")])
                     && let Some(name) = ids.get(id)
                 {
                     results.insert(name, content_string_or_json(prop(block, "content"))?);
@@ -236,7 +236,7 @@ pub fn build_prompt_text(messages: &Value) -> Result<String, String> {
     let mut sections = Vec::new();
     for m in iterate(messages, "messages")? {
         prop_or_type_error(&m, "role")?;
-        let role = first_truthy([prop(&m, "role")])
+        let role = first_truthy(&[prop(&m, "role")])
             .map(js_string)
             .unwrap_or_else(|| "user".to_string());
         let mut text = message_text(&m, &role)?;
@@ -294,7 +294,7 @@ pub fn extract_result_text(result: Option<&Value>) -> Result<String, String> {
         for m in msgs {
             prop_or_type_error(m, "role")?;
             if strict_eq(prop(m, "role"), "assistant") {
-                let content = first_truthy([prop(m, "content")])
+                let content = first_truthy(&[prop(m, "content")])
                     .map(js_string)
                     .unwrap_or_default();
                 parts.push(content);
@@ -354,8 +354,8 @@ fn strict_eq(v: Option<&Value>, s: &str) -> bool {
     v.and_then(Value::as_str) == Some(s)
 }
 
-fn first_truthy<'a>(values: [Option<&'a Value>; 2]) -> Option<&'a Value> {
-    values.into_iter().flatten().find(|v| !is_falsy(v))
+fn first_truthy<'a>(values: &[Option<&'a Value>]) -> Option<&'a Value> {
+    values.iter().flatten().copied().find(|v| !is_falsy(v))
 }
 
 fn same_key(a: &Value, b: &Value) -> bool {
@@ -462,7 +462,7 @@ fn message_text(m: &Value, role: &str) -> Result<String, String> {
                 }
                 if strict_eq(prop(p, "type"), "text") {
                     text.push_str(
-                        &first_truthy([prop(p, "text")])
+                        &first_truthy(&[prop(p, "text")])
                             .map(js_string)
                             .unwrap_or_default(),
                     );
@@ -494,17 +494,18 @@ fn message_text(m: &Value, role: &str) -> Result<String, String> {
         let mut parts = Vec::new();
         for tc in calls {
             prop_or_type_error(tc, "function")?;
-            let name = first_truthy([
+            let name = first_truthy(&[
                 prop(tc, "function").and_then(|f| prop(f, "name")),
                 prop(tc, "name"),
             ])
             .map(js_string)
             .unwrap_or_else(|| "tool".into());
-            let args = first_truthy([
+            let empty = Value::Object(Map::new());
+            let args = first_truthy(&[
                 prop(tc, "function").and_then(|f| prop(f, "arguments")),
                 prop(tc, "arguments"),
             ])
-            .unwrap_or(&Value::Object(Map::new()));
+            .unwrap_or(&empty);
             let arg_str = match args {
                 Value::String(s) => s.clone(),
                 other => stringify(other)?,
@@ -525,7 +526,7 @@ fn message_text(m: &Value, role: &str) -> Result<String, String> {
             Some(other) => stringify(other)?,
             None => stringify(&Value::String(String::new()))?,
         };
-        let id = first_truthy([prop(m, "tool_call_id")])
+        let id = first_truthy(&[prop(m, "tool_call_id")])
             .map(js_string)
             .unwrap_or_default();
         text = format!("[Tool result id={id}]\n{c}");

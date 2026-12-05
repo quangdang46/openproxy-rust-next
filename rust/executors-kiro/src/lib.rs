@@ -305,7 +305,7 @@ pub fn concat_chunks_value(chunks: &Value, total_bytes: &Value) -> Result<Value,
     let mut offset: f64 = 0.0;
     for chunk in &items {
         let source = typed_array_set_source(chunk)?;
-        let start = to_index(offset)?;
+        let start = to_index(&Value::from(offset))?;
         if start + source.len() > output.len() {
             return Err("offset is out of bounds".into());
         }
@@ -587,7 +587,7 @@ pub fn stop_disposition_value(stop_reason: &Value, has_tool_calls: &Value) -> Di
     });
     let text = js_to_string(stop_reason);
     let reason = match raw {
-        Some(s) => Some(s.as_str()),
+        Some(ref s) => Some(s.as_str()),
         None if js_truthy(stop_reason) => Some(text.as_str()),
         None => None,
     };
@@ -607,7 +607,7 @@ pub fn disposition_severity(disposition: Disposition) -> u8 {
 }
 
 /// `mergeStopReason` (kiro.js:164) on optional string reasons.
-pub fn merge_stop_reason_str(current: Option<&str>, incoming: Option<&str>) -> Option<&str> {
+pub fn merge_stop_reason_str<'a>(current: Option<&'a str>, incoming: Option<&'a str>) -> Option<&'a str> {
     let (Some(current), Some(incoming)) = (current.filter(|s| !s.is_empty()), incoming.filter(|s| !s.is_empty())) else {
         return incoming.filter(|s| !s.is_empty()).or(current.filter(|s| !s.is_empty()));
     };

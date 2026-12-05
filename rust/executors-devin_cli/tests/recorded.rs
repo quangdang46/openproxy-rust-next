@@ -47,10 +47,10 @@ fn replay(name: &str, args: &[Value]) -> Value {
         "fromMcpToolName" => from_mcp_tool_name(args.first())
             .map(Value::String)
             .unwrap_or(Value::Null),
-        "extractClientToolResults" => extract_client_tool_results(args.first())
+        "extractClientToolResults" => extract_client_tool_results(args.first().unwrap_or(&Value::Null))
             .map(|r| r.to_value())
             .unwrap_or(Value::Null),
-        "buildPromptText" => build_prompt_text(args.first())
+        "buildPromptText" => build_prompt_text(args.first().unwrap_or(&Value::Null))
             .map(Value::String)
             .unwrap_or(Value::Null),
         "extractResultText" => extract_result_text(args.first())
@@ -85,7 +85,7 @@ fn recorded_cases_replay() {
         let expected = case.get("ok").cloned().unwrap_or(Value::Null);
         if actual != expected {
             mismatches += 1;
-            eprintln!("MISMATCH {name} args={args} expected={expected} got={actual}");
+            eprintln!("MISMATCH {name} args={args:?} expected={expected} got={actual}");
         }
     }
 

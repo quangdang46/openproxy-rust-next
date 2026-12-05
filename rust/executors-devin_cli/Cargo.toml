@@ -10,12 +10,12 @@ description = "Real Rust port of the pure helpers in 9router open-sse/executors/
 crate-type = ["cdylib", "rlib"]
 
 [features]
-default = []
 # NAPI/JS-semantics bridge kept ONLY for the JS↔Rust transition
 # (GOAL.md directive 4). The typed API in src/lib.rs does not depend on it.
 # Sunset: delete this feature, src/{js,utf16,wire,port}.rs, src/napi.rs,
 # index.cjs once js/9router/open-sse/executors/devin-cli.js is retired.
-napi-compat = ["dep:napi", "dep:napi-derive", "dep:js-bridge", "dep:serde"]
+napi-compat = ["dep:napi", "dep:napi-derive", "dep:serde"]
+default = ["dep:js-bridge"]
 
 [dependencies]
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "unbounded_depth"] }

@@ -137,7 +137,7 @@ fn js_truthy(v: &Value) -> bool {
 /// `obj.key` — objects only; primitives yield JS `undefined`, `null` throws
 /// the V8 property-read TypeError. Keeps `null` values (the `??` distinction
 /// matters downstream).
-fn prop(obj: &Value, key: &str) -> Result<Option<&Value>, String> {
+fn prop<'a>(obj: &'a Value, key: &str) -> Result<Option<&'a Value>, String> {
     match obj {
         Value::Object(m) => Ok(m.get(key)),
         Value::Null => Err(format!("Cannot read properties of null (reading '{key}')")),
@@ -242,7 +242,9 @@ pub fn convert_system_to_developer_role(
 }
 
 fn convert_system_inner(body: &mut Value) -> Result<(), String> {
-    let Some(arr) = prop(body, "input")?.and_then(|v| v.as_array_mut()) else {
+    let Some(input) = prop(body, "input")? else { return Ok(()); };
+    let mut owned = input.clone();
+    let Some(arr) = owned.as_array_mut() else {
         return Ok(());
     };
     for item in arr.iter_mut() {
@@ -383,7 +385,9 @@ pub fn normalize_codex_tools(
 
             if type_text == "namespace" {
                 if let Some(subs) = prop(tool, "tools")?.and_then(|v| v.as_array()) {
-                    for st in subs {
+                    let mut subs_owned: Vec<Value> = subs.to_vec();
+                    let subs = &mut subs_owned;
+                    for st in subs.iter_mut() {
                         let name = prop(st, "name")?
                             .and_then(|v| v.as_str())
                             .map(|n| js_slice0(js_trim(n), 128))
@@ -399,8 +403,12 @@ pub fn normalize_codex_tools(
                                 params,
                             )
                             .schema;
-                            if let Value::Object(o) = st {
-                                o.insert("parameters".into(), stripped);
+                            if let Value::Object(_) = &*st {
+                                let mut owned = st.clone();
+                                if let Value::Object(o) = &mut owned {
+                                    o.insert("parameters".into(), stripped);
+                                }
+                                *st = owned;
                             }
                         }
                     }
