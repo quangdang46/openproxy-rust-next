@@ -52,7 +52,7 @@ use serde_json::{Map, Value, json};
 
 /// The three role branches of the JS helper
 /// (`open-sse/executors/trae.js:36-38`).
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub enum MessageRole {
     System,
     Assistant,
@@ -190,10 +190,11 @@ impl Message {
     /// The flattened text for this message, role prefix included.
     pub fn flatten(&self) -> String {
         let content = self.content.text();
-        let prefix = match self.role {
+        let prefix = match &self.role {
             MessageRole::System => "[System]\n",
             MessageRole::Assistant => "[Assistant]\n",
             MessageRole::Other => "",
+            MessageRole::Raw(_) => "",
         };
         format!("{prefix}{content}")
     }

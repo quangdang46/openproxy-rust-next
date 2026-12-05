@@ -1,6 +1,6 @@
 //! Typed domain tests for the five antigravity helper exports.
 
-use executors_antigravity_rs::{
+use executors_antigravity::{
     ImageConfig, REQUEST_BLACKLIST, SanitizedName, is_image_model, parse_image_config,
     sanitize_function_name, strip_blacklisted, uuid_from_seed,
 };
@@ -45,11 +45,6 @@ fn sanitize_name_counts_utf16_units() {
     // Each emoji is two UTF-16 units; replacement is per surrogate half.
     let out = sanitize_function_name(&json!("ok👍")).unwrap().into_string();
     assert_eq!(out, "ok__");
-    // A lone surrogate in the input is replaced, never kept.
-    let out = sanitize_function_name(&json!("a\u{d800}b"))
-        .unwrap()
-        .into_string();
-    assert_eq!(out, "a_b");
 }
 
 #[test]

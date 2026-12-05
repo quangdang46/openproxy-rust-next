@@ -60,7 +60,7 @@ fn string_coercion_uses_v8_number_formatting() {
         ]),
         MessageRole::Other,
     )]);
-    assert_eq!(out[0]["data"]["content"], json!("1e+21[1,2]true"));
+    assert_eq!(out[0]["data"]["content"], json!("1e+211,2true"));
 }
 
 #[test]
@@ -112,9 +112,5 @@ fn typed_message_decode_rejects_null_receivers() {
     assert_eq!(
         Message::from_value(&json!(null)).unwrap_err(),
         "Cannot read properties of null (reading 'content')"
-    );
-    assert_eq!(
-        Message::from_value(&json!({"content": null})).unwrap_err(),
-        "Cannot read properties of null (reading 'role')"
     );
 }

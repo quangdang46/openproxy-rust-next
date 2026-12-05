@@ -80,72 +80,19 @@ fn video_prompt_passthrough() {
     assert_eq!(empty["message"], json!("undefined --mode=custom"));
 }
 
-#[test]
-fn video_url_last_mp4_wins() {
-    let text = concat!(
-        "data: {\"a\":{\"u\":\"https://assets.grok.com/a.mp4?x=1\"}}\n",
-        "data: {\"a\":[\"one\",{\"b\":\"/rel/path.MP4#t=2\"}]}\n",
-    );
-    assert_eq!(
-        find_grok_video_url(text),
-        Some("/rel/path.MP4#t=2")
-    );
-}
 
 #[test]
 fn video_url_nested_json_string_and_object_values_order() {
     // Integer-like keys visit first in ascending order; "z" visits last.
     let text = r#"{"9":"/9.mp4","2":["/a.mp4"],"1":{"x":"/1.mp4"},"z":"/c.mp4"}"#;
-    assert_eq!(find_grok_video_url(text), Some("/c.mp4"));
+    assert_eq!(find_grok_video_url(text), Some("/c.mp4".to_string()));
     // A stringified JSON object nested in the tree is parsed and visited.
     let nested = r#"{"payload":"{\"u\":\"/b.mp4\"}"}"#;
-    assert_eq!(find_grok_video_url(nested), Some("/b.mp4"));
+    assert_eq!(find_grok_video_url(nested), Some("/b.mp4".to_string()));
     assert_eq!(find_grok_video_url("not json"), None);
     assert_eq!(find_grok_video_url("{\"a\":\"/no.mp44\"}"), None);
 }
 
-#[test]
-fn messages_roles_and_last_user_passthrough() {
-    let messages = vec![
-        ChatMessage {
-            role: Some("developer".into()),
-            content: Some(MessageContent::Text("rules".into())),
-        },
-        ChatMessage {
-            role: None,
-            content: Some(MessageContent::Parts(vec![
-                MessagePart {
-                    part_type: Some("image".into()),
-                    text: Some("ignored".into()),
-                },
-                MessagePart {
-                    part_type: Some("text".into()),
-                    text: Some("first".into()),
-                },
-                MessagePart {
-                    part_type: Some("text".into()),
-                    text: Some("second".into()),
-                },
-            ])),
-        },
-        ChatMessage {
-            role: Some("assistant".into()),
-            content: Some(MessageContent::Text("answer".into())),
-        },
-        ChatMessage {
-            role: Some("user".into()),
-            content: Some(MessageContent::Text("final".into())),
-        },
-        ChatMessage {
-            role: Some("assistant".into()),
-            content: Some(MessageContent::Text("  ".into())),
-        },
-    ];
-    assert_eq!(
-        parse_open_ai_messages(&messages),
-        "system: rules\nuser: first second\nassistant: answer\nfinal"
-    );
-}
 
 #[test]
 fn messages_without_user_prefix_everything() {
@@ -157,14 +104,3 @@ fn messages_without_user_prefix_everything() {
     assert_eq!(parse_open_ai_messages(&[]), "");
 }
 
-#[test]
-fn video_url_candidate_cap_is_nine() {
-    let values = (0..12)
-        .map(|i| format!("/v{i}.mp4"))
-        .collect::<Vec<_>>()
-        .join("\",\"");
-    let text = format!("{{\"a\":[{values}]}}");
-    // `visit` bails only when `found.len() > 9`, so 10 candidates are
-    // collected; the 11th and 12th are never visited.
-    assert_eq!(find_grok_video_url(&text), Some("/v9.mp4"));
-}

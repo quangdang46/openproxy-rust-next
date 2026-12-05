@@ -7,7 +7,7 @@
 //! receivers, non-string `uuidFromSeed` seeds — are counted as skips;
 //! error recordings for string inputs are compared by message.
 
-use executors_antigravity_rs::{
+use executors_antigravity::{
     is_image_model, parse_image_config, sanitize_function_name, strip_blacklisted, uuid_from_seed,
 };
 use serde_json::Value;

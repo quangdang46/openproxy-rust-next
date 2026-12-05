@@ -39,7 +39,7 @@
 //! - JS `String()`/`Number()` coercions of arbitrary values at the three
 //!   function boundaries are unrepresentable in the typed API; the
 //!   `napi-compat` bridge keeps the full JS-semantics port.
-//! - `find_grok_video_url`'s return borrows from the input text. The
+//! - `find_grok_video_url` returns an owned `String` (the JS function
 //!   compat bridge clones into an owned JSON value.
 //! - Wire-marker objects (`{"$undefined":true}`, `{"$utf16":…}`, …) are
 //!   rust-anything transport artifacts; the typed API treats them as
@@ -383,7 +383,7 @@ fn canonical_array_index(key: &str) -> Option<u64> {
 /// `None` is the JS `null` returned when no candidate exists. The result
 /// borrows from `text` because every candidate comes from that text or a
 /// JSON string nested inside it.
-pub fn find_grok_video_url(text: &str) -> Option<&str> {
+pub fn find_grok_video_url(text: &str) -> Option<String> {
     let mut found: Vec<String> = Vec::new();
     for line in text.split('\n') {
         let trimmed = js_trim(line);
@@ -394,7 +394,7 @@ pub fn find_grok_video_url(text: &str) -> Option<&str> {
             visit_video_url(&parsed, &mut found);
         }
     }
-    found.last().map(String::as_str)
+    found.pop()
 }
 
 /// Render parsed chat messages in the compact Grok prompt format.
