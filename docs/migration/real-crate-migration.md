@@ -728,6 +728,20 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   **45/61 recorded cases replayed, 0 mismatches, 16 skipped**, 9 unit
   tests (both aws4-pinned vectors; the IAM pin in
   `js/9router/tests/unit/aws-sigv4.test.js` is stale — see crate docs).
+- `executors-grok-web` — **real** (all 3 exports of the deterministic
+  oracle; `GrokWebExecutor` class, stream readers, TLS/cookie plumbing and
+  `crypto` helpers stay JS). Typed `GrokVideoInput` /
+  `GrokVideoPayload` (`prompt` stays `Value` — raw passthrough boundary),
+  `find_grok_video_url(&str) -> Option<&str>` (borrows the ndjson text),
+  and `ChatMessage` / `MessageContent` / `MessagePart` inputs to
+  `parse_open_ai_messages(&[ChatMessage]) -> String`. Plain-JSON coercion
+  for the video `size`/`duration` gates, JS-trim, capped depth-first
+  `Object.values` URL walk (incl. stringified JSON payloads), role/content
+  extraction and the last-user un-prefixed join preserved. The typed API
+  does not reproduce arbitrary JS `String()`/`Number()` boundary coercions,
+  wire-marker objects or lone UTF-16 surrogates — those remain in
+  `napi-compat` and are skipped/counted. **36/36 recorded cases replayed,
+  0 mismatches**, 9 unit tests.
 <<<<<<< HEAD
 <<<<<<< HEAD
 - `web-login-config` — **real** (both exports, all 6 catalog entries).
