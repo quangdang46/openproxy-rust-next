@@ -729,6 +729,7 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   tests (both aws4-pinned vectors; the IAM pin in
   `js/9router/tests/unit/aws-sigv4.test.js` is stale — see crate docs).
 <<<<<<< HEAD
+<<<<<<< HEAD
 - `web-login-config` — **real** (both exports, all 6 catalog entries).
   Typed `WebLoginConfig { login_url, cookie_domain, token_sources,
   credential_from, validate_token }` + `TokenSource { kind, name, optional,
@@ -758,6 +759,24 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   divergences. **431/431 recorded cases replayed, 0 mismatches**, 9 unit
   tests (one asserts the pinned HMAC vector).
 >>>>>>> origin/refactor/executors-iflow-real
+=======
+- `executors-zed` — **real** (all 3 pure exports of
+  `open-sse/executors/zed.js`, recorded from
+  `rust/executors-zed-oracle-tmp/oracle.mjs`; no `js_only` in the oracle).
+  Typed outputs `ZedProvider` (`as_str()` = the exact Zed wire spelling),
+  `ZedLine::{Done,Event,Status}` and `ZedStatus::{None,Typed,Object,Spreading}`
+  (each `to_value()` reproduces the JS result and key order); inputs are
+  `Option<&Value>` / `&Value` because the JS original accepts unknown
+  values and coerces with `String(v || "")`/truthiness/`typeof`.
+  `unwrapZedLine`'s three V8 `.replace` TypeErrors become a typed
+  `UnwrapError` (bare recorded messages preserved; `napi-compat` still
+  throws). Executor wiring (translators, streams, `Date.now`, fetch) stays
+  JS — outside the oracle's exports. Plain-JSON JS key order and spread
+  semantics preserved; wire markers / custom `toString`/`valueOf` objects
+  are documented divergences (none in this corpus). **112/112 recorded
+  cases replayed, 0 mismatches**, 9 unit tests; `napi-compat` builds and
+  tests pass.
+>>>>>>> origin/refactor/executors-zed-real
 
 ## 7. Risks / open questions
 

@@ -670,7 +670,6 @@ fn js_string_to_number(s: &str) -> f64 {
     t.parse::<f64>().unwrap_or(f64::NAN)
 }
 
-
 #[cfg(test)]
 mod js_number_tests {
     use super::*;

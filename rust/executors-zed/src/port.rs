@@ -14,10 +14,7 @@ use crate::js;
 // ─── normalizeZedProvider ────────────────────────────────────────────────────
 
 /// Port of `normalizeZedProvider` (`oracle.mjs`).
-pub fn normalize_zed_provider(
-    value: Value,
-    model: Value,
-) -> Result<Value, String> {
+pub fn normalize_zed_provider(value: Value, model: Value) -> Result<Value, String> {
     // `String(value || "").toLowerCase()`
     let raw = lowered_string(&value);
     let provider = if raw == "anthropic" {
@@ -97,7 +94,10 @@ pub fn unwrap_zed_line(line: Value) -> Result<Value, String> {
     if js::js_truthy(&parsed) {
         if let Value::Object(o) = &parsed {
             if o.contains_key("event") {
-                out.insert("event".to_string(), o.get("event").cloned().unwrap_or(Value::Null));
+                out.insert(
+                    "event".to_string(),
+                    o.get("event").cloned().unwrap_or(Value::Null),
+                );
                 return Ok(Value::Object(out));
             }
             if o.contains_key("status") {
@@ -144,7 +144,14 @@ fn marker_kind(v: &Value) -> Option<&str> {
         return None;
     }
     [
-        "$undefined", "$utf16", "$num", "$bigint", "$date", "$map", "$set", "$bytes",
+        "$undefined",
+        "$utf16",
+        "$num",
+        "$bigint",
+        "$date",
+        "$map",
+        "$set",
+        "$bytes",
         "$buffer",
     ]
     .iter()
@@ -157,9 +164,7 @@ fn marker_kind(v: &Value) -> Option<&str> {
 /// string markers are not.
 fn is_js_object_type(v: &Value) -> bool {
     match marker_kind(v) {
-        Some("$map") | Some("$set") | Some("$date") | Some("$bytes") | Some("$buffer") => {
-            true
-        }
+        Some("$map") | Some("$set") | Some("$date") | Some("$bytes") | Some("$buffer") => true,
         Some(_) => false,
         None => matches!(v, Value::Object(_) | Value::Array(_)),
     }
