@@ -1,105 +1,181 @@
-//! Domain unit tests for `escape_uri` / `sign_aws_request`.
+//! Typed domain tests for the AWS SigV4 real API, including the aws4-pinned
+//! vectors used by `js/9router/tests/unit/aws-sigv4.test.js`.
 
-use awssigv4_rs::{escape_uri, sign_aws_request};
-use serde_json::{Value, json};
+use awssigv4_rs::{
+    Body, Credentials, HeaderValue, SignError, SignRequest, SignedHeaders, SigningTime, escape_uri,
+    sign_aws_request,
+};
+
+fn aws4_keys() -> Credentials {
+    Credentials {
+        access_key_id: "AKIDEXAMPLE".to_string(),
+        secret_access_key: "wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY".to_string(),
+        session_token: None,
+    }
+}
+
+fn signing_date() -> SigningTime {
+    SigningTime::Utc(
+        chrono::DateTime::parse_from_rfc3339("2015-08-30T12:36:00Z")
+            .unwrap()
+            .with_timezone(&chrono::Utc),
+    )
+}
+
+fn header(name: &str, value: &str) -> (String, HeaderValue) {
+    (name.to_string(), HeaderValue::Text(value.to_string()))
+}
+
+fn request(url: &str, headers: Vec<(String, HeaderValue)>, body: &str) -> SignRequest {
+    SignRequest {
+        method: "POST".to_string(),
+        url: url.to_string(),
+        headers,
+        body: Body::Bytes(body.as_bytes().to_vec()),
+        region: "us-east-1".to_string(),
+        service: "iam".to_string(),
+        credentials: aws4_keys(),
+        double_encode_path: true,
+        date: signing_date(),
+    }
+}
+
+fn authorization(signed: &SignedHeaders) -> &str {
+    signed.get("Authorization").expect("Authorization present")
+}
 
 #[test]
-fn escape_percent_encodes_non_unreserved() {
+fn matches_aws4_reference_plain_request() {
+    let body = "Action=ListUsers&Version=2010-05-08";
+    let req = request(
+        "https://iam.amazonaws.com/",
+        vec![
+            header(
+                "Content-Type",
+                "application/x-www-form-urlencoded; charset=utf-8",
+            ),
+            header("Content-Length", "46"),
+        ],
+        body,
+    );
+    let signed = sign_aws_request(&req).expect("signs");
     assert_eq!(
-        escape_uri(&json!("a!b'c(d)e*f")).unwrap(),
-        "a%21b%27c%28d%29e%2Af"
+        authorization(&signed),
+        "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20150830/us-east-1/iam/aws4_request, \
+         SignedHeaders=content-length;content-type;host;x-amz-date, \
+         Signature=414789d97de0571728e6ab2fdd08f65d55dac71ef1ed4f2975268eb4092f3b1c"
     );
+    assert_eq!(signed.get("x-amz-date"), Some("20150830T123600Z"));
+}
+
+#[test]
+fn matches_aws4_reference_bedrock_versioned_model() {
+    let model_id = "us.anthropic.claude-sonnet-4-20250514-v1:0";
+    let escaped = escape_uri(model_id);
+    assert_eq!(escaped, "us.anthropic.claude-sonnet-4-20250514-v1%3A0");
+    let body = r#"{"anthropic_version":"bedrock-2023-05-31","messages":[]}"#;
+    let mut req = request(
+        &format!(
+            "https://bedrock-runtime.us-east-1.amazonaws.com/model/{escaped}/invoke-with-response-stream"
+        ),
+        vec![header("Content-Type", "application/json")],
+        body,
+    );
+    req.service = "bedrock".to_string();
+    let signed = sign_aws_request(&req).expect("signs");
     assert_eq!(
-        escape_uri(&json!("us.anthropic.claude-sonnet-4-v1:0")).unwrap(),
-        "us.anthropic.claude-sonnet-4-v1%3A0"
+        authorization(&signed),
+        "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20150830/us-east-1/bedrock/aws4_request, \
+         SignedHeaders=content-type;host;x-amz-date, \
+         Signature=53d28679a943780f541a376e6ae08bb2b10379169a756a881a166d63132c94ab"
     );
-    assert_eq!(escape_uri(&json!("a/b?c=d")).unwrap(), "a%2Fb%3Fc%3Dd");
-    assert_eq!(escape_uri(&json!("~_-.")).unwrap(), "~_-.");
-    // non-string coerces like encodeURIComponent
-    assert_eq!(escape_uri(&json!(5)).unwrap(), "5");
-    assert_eq!(escape_uri(&json!(true)).unwrap(), "true");
 }
 
 #[test]
-fn escape_lone_surrogate_marker_throws_urierror() {
-    // {"$utf16":[0xD800]} — lone surrogate → URIError
-    let v = json!({"$utf16": [0xD800]});
-    let err = escape_uri(&v).unwrap_err();
-    assert!(err.contains("URI malformed"), "{err}");
-}
-
-#[test]
-fn sign_produces_authorization_and_headers() {
-    let out = sign_aws_request(&json!({
-        "method": "post",
-        "url": "https://bedrock-runtime.us-east-1.amazonaws.com/model/x/converse-stream",
-        "headers": {"content-type": "application/json"},
-        "body": "{}",
-        "region": "us-east-1",
-        "service": "bedrock",
-        "credentials": {"accessKeyId": "AKID", "secretAccessKey": "SECRET"},
-        "date": {"$date": "2024-01-02T03:04:05.678Z"}
-    }))
-    .unwrap();
-    let auth = out["Authorization"].as_str().unwrap();
-    assert!(
-        auth.starts_with("AWS4-HMAC-SHA256 Credential=AKID/"),
-        "{auth}"
-    );
-    assert!(
-        auth.contains("/20240102/us-east-1/bedrock/aws4_request"),
-        "{auth}"
-    );
-    assert!(
-        auth.contains("SignedHeaders=content-type;host;x-amz-date"),
-        "{auth}"
-    );
-    assert_eq!(out["x-amz-date"], json!("20240102T030405Z"));
+fn session_token_is_emitted_and_signed() {
+    let mut req = request("https://h/p", vec![], "");
+    req.credentials.session_token = Some("FwoGZXIvYXdzEExample".to_string());
+    let signed = sign_aws_request(&req).expect("signs");
     assert_eq!(
-        out["host"],
-        json!("bedrock-runtime.us-east-1.amazonaws.com")
+        signed.get("x-amz-security-token"),
+        Some("FwoGZXIvYXdzEExample")
     );
-    // no sessionToken → no security-token header
-    assert!(out.get("x-amz-security-token").is_none());
+    assert!(authorization(&signed).contains("SignedHeaders=host;x-amz-date;x-amz-security-token"));
 }
 
 #[test]
-fn sign_session_token_adds_header() {
-    let out = sign_aws_request(&json!({
-        "method": "get",
-        "url": "https://s3.us-east-1.amazonaws.com/bucket/key",
-        "headers": {},
-        "region": "us-east-1",
-        "service": "s3",
-        "credentials": {"accessKeyId": "AK", "secretAccessKey": "SK", "sessionToken": "TOK"},
-        "date": {"$date": "2024-01-02T03:04:05.678Z"}
-    }))
-    .unwrap();
-    assert_eq!(out["x-amz-security-token"], json!("TOK"));
-    let auth = out["Authorization"].as_str().unwrap();
-    assert!(
-        auth.contains("SignedHeaders=host;x-amz-date;x-amz-security-token"),
-        "{auth}"
+fn double_encode_path_is_not_a_noop() {
+    let url = "https://h/model/us.anthropic.claude-v1%3A0/invoke";
+    let single = sign_aws_request(&request(url, vec![], "")).unwrap();
+    let mut req = request(url, vec![], "");
+    req.double_encode_path = false;
+    let doubled = sign_aws_request(&req).unwrap();
+    assert_ne!(authorization(&single), authorization(&doubled));
+}
+
+#[test]
+fn refuses_missing_credentials_and_query_strings() {
+    let mut req = request("https://h/p", vec![], "");
+    req.credentials.secret_access_key.clear();
+    assert_eq!(sign_aws_request(&req), Err(SignError::MissingCredentials));
+
+    req = request("https://h/p?b=2&a=1", vec![], "");
+    assert_eq!(
+        sign_aws_request(&req),
+        Err(SignError::QueryString(
+            "AWS SigV4 signing does not support query strings (got \"?b=2&a=1\"). Move the parameters into the request body, or add proper query canonicalisation first.".to_string()
+        ))
     );
 }
 
 #[test]
-fn sign_error_precedence() {
-    // missing credentials
-    let err = sign_aws_request(&json!({"method": "get", "url": "https://x.com/"})).unwrap_err();
-    assert!(err.contains("accessKeyId and secretAccessKey"), "{err}");
-    // query string rejected
-    let err = sign_aws_request(&json!({
-        "method": "get", "url": "https://x.com/?a=1",
-        "credentials": {"accessKeyId": "A", "secretAccessKey": "S"},
-        "date": {"$date": "2024-01-02T03:04:05.678Z"}
-    }))
-    .unwrap_err();
-    assert!(err.contains("query strings"), "{err}");
-    // null props → destructure TypeError
-    let err = sign_aws_request(&Value::Null).unwrap_err();
-    assert!(
-        err.contains("Cannot destructure property 'method'"),
-        "{err}"
+fn canonicalizes_header_order_names_and_whitespace() {
+    let mut req = request("https://h/p", vec![], "");
+    req.headers = vec![
+        header("X-Custom", " v  w "),
+        header("2", "b"),
+        header("1", "a"),
+    ];
+    let signed = sign_aws_request(&req).unwrap();
+    assert!(authorization(&signed).contains("SignedHeaders=1;2;host;x-amz-date;x-custom"));
+    assert_eq!(signed.get("X-Custom"), Some(" v  w "));
+}
+
+#[test]
+fn host_lowercases_userinfo_dropped_default_port_elided() {
+    let req = request("http://user:pw@EXAMPLE.com:80/p#frag", vec![], "");
+    let signed = sign_aws_request(&req).unwrap();
+    assert_eq!(signed.get("host"), Some("example.com"));
+    let req = request("http://user:pw@EXAMPLE.com:8080/p#frag", vec![], "");
+    assert_eq!(
+        sign_aws_request(&req).unwrap().get("host"),
+        Some("example.com:8080")
     );
+}
+
+#[test]
+fn escapes_only_unreserved_bytes() {
+    assert_eq!(escape_uri("~._-AZaz09"), "~._-AZaz09");
+    assert_eq!(escape_uri("a!b'c(d)e*f"), "a%21b%27c%28d%29e%2Af");
+    assert_eq!(escape_uri("a b/c?d#e"), "a%20b%2Fc%3Fd%23e");
+    assert_eq!(
+        escape_uri("café 中文 😀"),
+        "caf%C3%A9%20%E4%B8%AD%E6%96%87%20%F0%9F%98%80"
+    );
+}
+
+#[test]
+fn result_key_order_matches_js_object_spread() {
+    let mut req = request("https://h/p", vec![], "");
+    req.headers = vec![header("Authorization", "old")];
+    let signed = sign_aws_request(&req).unwrap();
+    let value = signed.to_value();
+    let keys = value
+        .as_object()
+        .unwrap()
+        .keys()
+        .map(String::as_str)
+        .collect::<Vec<_>>();
+    assert_eq!(keys, vec!["Authorization", "host", "x-amz-date"]);
+    assert!(authorization(&signed).starts_with("AWS4-HMAC-SHA256 Credential="));
 }

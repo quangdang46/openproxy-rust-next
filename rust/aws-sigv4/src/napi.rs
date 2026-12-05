@@ -1,11 +1,18 @@
-//! NAPI bindings + binary wire for `open-sse/utils/awsSigv4.js`,
-//! preserved verbatim from the rust-anything scaffold for the
-//! `napi-compat` transition feature. Regenerate-era code — do not
-//! extend; scheduled for deletion with the feature (see `Cargo.toml`).
+//! NAPI bindings for `open-sse/utils/awsSigv4.js`, preserved verbatim
+//! from the rust-anything scaffold for the `napi-compat` transition
+//! feature. Regenerate-era code — do not extend; scheduled for deletion
+//! with the feature (see `Cargo.toml`).
+
+// The generated bindings are exported by #[napi] macros; rustc's dead-code
+// lint cannot see those registrations in the rlib target.
+#![allow(dead_code)]
 
 use napi_derive::napi;
 
 use crate::{port, wire};
+
+#[allow(unused_imports)]
+use serde_json::Value;
 
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
     payload
