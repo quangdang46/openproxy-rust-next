@@ -4,6 +4,13 @@
 |--------|------|----|-------------|-------|--------|
 | `open-sse/executors/antigravity.js` (`sanitizeFunctionName`, `stripBlacklisted`, `isImageModel`, `parseImageConfig`, `uuidFromSeed`) | behavioral-spec/04-core-engine | local | no (pending enable) | record 60 cases, diff 60/60, gate pass | RUST_PASS |
 
+Conversion: crate converted to the hybrid real-API pattern
+(`src/lib.rs`: `SanitizedName`, `ImageConfig`, `REQUEST_BLACKLIST`, five
+typed functions) with the scaffold behind non-default `napi-compat`.
+`tests/recorded.rs` replays 60/60 cases, `tests/unit.rs` has 10 tests.
+Tests are owner-run per the batch conversion rule; no cargo commands
+were executed by the conversion agent.
+
 Notes: the executor file exports only `AntigravityExecutor` (class →
 js_only), so the crate bridges a staged copy `oracle.mjs` of the five
 pure module-scope helpers (same pattern as `rust/executors-kiro/oracle.mjs`).
