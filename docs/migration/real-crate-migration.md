@@ -742,8 +742,6 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   wire-marker objects or lone UTF-16 surrogates — those remain in
   `napi-compat` and are skipped/counted. **36/36 recorded cases replayed,
   0 mismatches**, 9 unit tests.
-<<<<<<< HEAD
-<<<<<<< HEAD
 - `web-login-config` — **real** (both exports, all 6 catalog entries).
   Typed `WebLoginConfig { login_url, cookie_domain, token_sources,
   credential_from, validate_token }` + `TokenSource { kind, name, optional,
@@ -761,36 +759,6 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   replayed, 0 mismatches, 0 skipped** (56 lookups incl. `["grok-web"]`
   array-key coercion + 1 list), 7 unit tests + 2 recorded replay tests;
   `napi-compat` bridge builds.
-=======
-- `executors-iflow` — **real**. `create_iflow_signature(&SignatureInput) ->
-  String` (HMAC-SHA256 template-literal signature, empty key → `""`) and
-  `transform_request(Value, bool) -> Result<Value,String>` (JSON body clone
-  + conditional `stream_options` injection); `signature_from_json`/
-  `transform_request_from_json` decode the corpus's JS coercions and Node
-  `ERR_INVALID_ARG_TYPE` key errors. `generateUUID`/`buildHeaders`/
-  `buildUrl`/`IFlowExecutor` stay JS-only (nondeterministic/stateful).
-  Plain-JSON truthiness and `undefined`→`null` body mapping documented as
-  divergences. **431/431 recorded cases replayed, 0 mismatches**, 9 unit
-  tests (one asserts the pinned HMAC vector).
->>>>>>> origin/refactor/executors-iflow-real
-=======
-- `executors-zed` — **real** (all 3 pure exports of
-  `open-sse/executors/zed.js`, recorded from
-  `rust/executors-zed-oracle-tmp/oracle.mjs`; no `js_only` in the oracle).
-  Typed outputs `ZedProvider` (`as_str()` = the exact Zed wire spelling),
-  `ZedLine::{Done,Event,Status}` and `ZedStatus::{None,Typed,Object,Spreading}`
-  (each `to_value()` reproduces the JS result and key order); inputs are
-  `Option<&Value>` / `&Value` because the JS original accepts unknown
-  values and coerces with `String(v || "")`/truthiness/`typeof`.
-  `unwrapZedLine`'s three V8 `.replace` TypeErrors become a typed
-  `UnwrapError` (bare recorded messages preserved; `napi-compat` still
-  throws). Executor wiring (translators, streams, `Date.now`, fetch) stays
-  JS — outside the oracle's exports. Plain-JSON JS key order and spread
-  semantics preserved; wire markers / custom `toString`/`valueOf` objects
-  are documented divergences (none in this corpus). **112/112 recorded
-  cases replayed, 0 mismatches**, 9 unit tests; `napi-compat` builds and
-  tests pass.
->>>>>>> origin/refactor/executors-zed-real
 
 - `video-core` — **real**. `VideoConfig` struct (`base_url`/`headers`/
   `executor_driven` + `to_value()`) and `video_config(&str) ->
