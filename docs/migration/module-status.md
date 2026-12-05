@@ -290,3 +290,4 @@ Notes:
 =======
 | `open-sse/handlers/videoCore.js` (`getVideoConfig`, `sanitizeSecrets`; `handleVideoProxyCore` js_only) | behavioral-spec/04-core-engine/video-core | local | yes | diff 115/115, gate pass; crate converted to real API (`video_config(&str) -> Option<VideoConfig>` + `to_value()`, `sanitize_text(&str, &SecretStrings)`) with `napi-compat` bridge; 4/115 recorded cases replayed (111 JS-coercion/marker cases skipped/counted), 6 unit tests | RUST_PASS |
 >>>>>>> origin/refactor/video-core-real
+| `open-sse/executors/trae.js` (`flattenQuery`; `TraeExecutor`/env/UA/session/SSE/fetch js_only) | behavioral-spec/04-core-engine/trae-executor | local | yes | crate converted to real typed API (`Message`/`MessageContent`/`MessagePart`/`MessageRole` → `TraeQueryBlock`/`QueryData`, `flatten_query` + `flatten_query_value` body edge) with `napi-compat` bridge; 12/12 recorded cases replayed, 0 mismatches, 8 unit tests | RUST_PASS |
