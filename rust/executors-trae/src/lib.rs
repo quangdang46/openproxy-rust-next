@@ -35,6 +35,8 @@
 //! - JS `String(x)` of arbitrary values (objects with `toString`/`valueOf`,
 //!   BigInt, Symbol) is unrepresentable in plain JSON; string coercion of
 //!   plain JSON values is preserved, including V8 `Number::toString`.
+//!   Falsy text values (`0`, `false`, `""`) stay verbatim: JS `??`
+//!   falls back only on `null`/`undefined`.
 //! - The `TraeExecutor` class, `STREAM_TIMEOUT_MS`, `TRAE_UA`, session
 //!   creation, SSE consumption and fetch stay JS-only (`js_only` in
 //!   `rust/executors-trae-oracle-tmp/oracle.mjs:5`).
@@ -50,9 +52,9 @@
 
 use serde_json::{Map, Value, json};
 
-/// The three role branches of the JS helper
+/// The role branches of the JS helper
 /// (`open-sse/executors/trae.js:36-38`).
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq)]
 pub enum MessageRole {
     System,
     Assistant,
@@ -62,15 +64,6 @@ pub enum MessageRole {
     Raw(Value),
 }
 
-impl MessageRole {
-    pub fn as_str(&self) -> Option<&str> {
-        match self {
-            Self::System => Some("system"),
-            Self::Assistant => Some("assistant"),
-            Self::Other | Self::Raw(_) => None,
-        }
-    }
-}
 
 /// A `content` array entry: a string, a `{text}` part, or an entry that
 /// flattens to `""` (`open-sse/executors/trae.js:28-34`).
@@ -193,7 +186,7 @@ impl Message {
         let prefix = match self.role {
             MessageRole::System => "[System]\n",
             MessageRole::Assistant => "[Assistant]\n",
-            MessageRole::Other => "",
+            _ => "",
         };
         format!("{prefix}{content}")
     }

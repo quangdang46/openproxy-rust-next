@@ -47,4 +47,6 @@ by `rust/executors-trae-oracle-tmp/oracle.mjs` (12 cases in
   No marker cases are present in this corpus.
 - JS `String()` of values with custom `toString`/`valueOf`, BigInt or
   Symbol is unrepresentable in plain JSON; plain-JSON coercion including
-  V8 number formatting is preserved.
+  V8 number formatting is preserved. Falsy `text` values (`0`,
+  `false`, `""`) are kept verbatim: `??` falls back only on
+  `null`/`undefined`.

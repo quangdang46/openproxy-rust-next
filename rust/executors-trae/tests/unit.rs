@@ -118,3 +118,16 @@ fn typed_message_decode_rejects_null_receivers() {
         "Cannot read properties of null (reading 'role')"
     );
 }
+
+#[test]
+fn falsy_text_values_follow_nullish_semantics() {
+    let out = query(&[Message::new(
+        MessageContent::Parts(vec![
+            MessagePart::from_value(&json!({"text": 0})),
+            MessagePart::from_value(&json!({"text": false})),
+            MessagePart::from_value(&json!({"text": ""})),
+        ]),
+        MessageRole::Other,
+    )]);
+    assert_eq!(out[0]["data"]["content"], json!("0false"));
+}
