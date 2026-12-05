@@ -1,7 +1,5 @@
-//! NAPI bindings + binary wire for `open-sse/utils/webCookieAuth.js`,
-//! preserved verbatim from the rust-anything scaffold for the
-//! `napi-compat` transition feature. Regenerate-era code — do not
-//! extend; scheduled for deletion with the feature (see `Cargo.toml`).
+//! JS bindings for `open-sse/utils/webCookieAuth.js`: generated from the signatures in `port.rs` by rust-anything.
+//! Regenerate with `rust-anything refresh` after changing them.
 
 use napi_derive::napi;
 
