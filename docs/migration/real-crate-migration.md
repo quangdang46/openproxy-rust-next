@@ -778,6 +778,21 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   tests pass.
 >>>>>>> origin/refactor/executors-zed-real
 
+- `executors-antigravity` — **real** (all 5 oracle exports; no `js_only` in
+  `rust-anything.json`). `SanitizedName::{WellFormed,IllFormed}` (UTF-16
+  unit replace/prefix/`substring(0,64)`, `to_value()` emits a `$utf16`
+  marker when the result has lone surrogates), `ImageConfig { aspect_ratio }`
+  + `to_value()`, `REQUEST_BLACKLIST`. Inputs are `&Value` where the JS
+  original coerces (`sanitizeFunctionName`/`isImageModel`/`parseImageConfig`
+  — recorded V8 TypeErrors preserved; `stripBlacklisted` takes an owned
+  `Value` for the oracle's clone-and-mutate contract);
+  `uuid_from_seed(Option<&str>)` uses a deterministic sha256. The
+  `AntigravityExecutor` class, `buildIdeRequestId` (`Date.now`), stream/
+  retry plumbing and const tables stay JS (not part of the oracle).
+  JS coercions of non-string `uuidFromSeed` seeds and wire-marker
+  arguments are documented divergences (skipped/counted in replay).
+  **60/60 recorded cases replayed, 0 mismatches**, 10 unit tests;
+  `napi-compat` bridge preserved. Final test execution is owner-run.
 - `video-core` — **real**. `VideoConfig` struct (`base_url`/`headers`/
   `executor_driven` + `to_value()`) and `video_config(&str) ->
   Option<VideoConfig>` covering the seven registry entries; `SecretStrings`
