@@ -851,6 +851,18 @@ Crates converted to the real-API pattern (hybrid: typed API default +
 - `provider-node-detail` — **real (pure subset)**. `sanitize_provider_node_base_url(String, String)` ports `route.js:33-49`; PUT/DELETE persistence stays JS (`js_only`).
 - `omp-settings` — **real (pure subset)**. `has_9_router_in_yml(String)` / `build_omp_provider_yaml(String, String)` port `route.js:47,53`; GET/POST/DELETE handlers stay JS (`js_only`).
 
+- **Remaining scaffold (147 crates, audited 2026-12-06)**: every crate
+  still behind the scaffold has zero recorded corpus rows and a
+  stub-only `port.rs` (<=107 lines): Next.js route handlers and
+  process/network/fs/stream IO units that the scaffold itself marked
+  `js_only`. There is no pure behaviour left to convert by the
+  mechanical pattern; converting them would mean porting IO
+  adapters (architecture decision) rather than pure functions.
+  Largest remaining stubs: `tailscale` (107 lines, process IO),
+  `tunnel-cloudflare` (81 lines, process IO), `stream` (75 lines,
+  stream construction). They stay scaffold/js_only until an owner
+  decision on the IO boundary.
+
 ## 7. Risks / open questions
 
 - **JS call sites**: every migrated crate's `index.cjs` is `require`d by a
