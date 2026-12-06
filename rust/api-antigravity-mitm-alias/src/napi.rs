@@ -39,15 +39,15 @@ async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -
 #[napi(js_name = "GET")]
 pub async fn get(request: String) -> napi::Result<String> {
     run_async(async move {
-        let request = crate::js::from_json(&request)?;
+        let request = js_bridge::js::from_json(&request)?;
         let mut stdout = String::new();
         let (ret, error): (serde_json::Value, Option<String>) =
             match port::get(request, &mut stdout).await {
                 Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-                Err(e) => (crate::js::undefined(), Some(e)),
+                Err(e) => (js_bridge::js::undefined(), Some(e)),
             };
         let after = serde_json::Map::new();
-        crate::js::to_json(
+        js_bridge::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
         )
     })
@@ -58,15 +58,15 @@ pub async fn get(request: String) -> napi::Result<String> {
 #[napi(js_name = "PUT")]
 pub async fn put(request: String) -> napi::Result<String> {
     run_async(async move {
-        let request = crate::js::from_json(&request)?;
+        let request = js_bridge::js::from_json(&request)?;
         let mut stdout = String::new();
         let (ret, error): (serde_json::Value, Option<String>) =
             match port::put(request, &mut stdout).await {
                 Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-                Err(e) => (crate::js::undefined(), Some(e)),
+                Err(e) => (js_bridge::js::undefined(), Some(e)),
             };
         let after = serde_json::Map::new();
-        crate::js::to_json(
+        js_bridge::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
         )
     })

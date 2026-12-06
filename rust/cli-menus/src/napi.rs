@@ -39,9 +39,9 @@ async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -
 #[napi(js_name = "showApiKeysMenu")]
 pub async fn show_api_keys_menu(port: f64, breadcrumb: String) -> napi::Result<String> {
     run_async(async move {
-        let breadcrumb = crate::js::from_json(&breadcrumb)?;
+        let breadcrumb = js_bridge::js::from_json(&breadcrumb)?;
         let out = port::show_api_keys_menu(port, breadcrumb).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -50,9 +50,9 @@ pub async fn show_api_keys_menu(port: f64, breadcrumb: String) -> napi::Result<S
 #[napi(js_name = "showCliToolsMenu")]
 pub async fn show_cli_tools_menu(port: f64, breadcrumb: String) -> napi::Result<String> {
     run_async(async move {
-        let breadcrumb = crate::js::from_json(&breadcrumb)?;
+        let breadcrumb = js_bridge::js::from_json(&breadcrumb)?;
         let out = port::show_cli_tools_menu(port, breadcrumb).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -61,9 +61,9 @@ pub async fn show_cli_tools_menu(port: f64, breadcrumb: String) -> napi::Result<
 #[napi(js_name = "showCombosMenu")]
 pub async fn show_combos_menu(breadcrumb: String) -> napi::Result<String> {
     run_async(async move {
-        let breadcrumb = crate::js::from_json(&breadcrumb)?;
+        let breadcrumb = js_bridge::js::from_json(&breadcrumb)?;
         let out = port::show_combos_menu(breadcrumb).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -72,9 +72,9 @@ pub async fn show_combos_menu(breadcrumb: String) -> napi::Result<String> {
 #[napi(js_name = "showProvidersMenu")]
 pub async fn show_providers_menu(breadcrumb: String) -> napi::Result<String> {
     run_async(async move {
-        let breadcrumb = crate::js::from_json(&breadcrumb)?;
+        let breadcrumb = js_bridge::js::from_json(&breadcrumb)?;
         let out = port::show_providers_menu(breadcrumb).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -83,9 +83,9 @@ pub async fn show_providers_menu(breadcrumb: String) -> napi::Result<String> {
 #[napi(js_name = "showSettingsMenu")]
 pub async fn show_settings_menu(breadcrumb: String) -> napi::Result<String> {
     run_async(async move {
-        let breadcrumb = crate::js::from_json(&breadcrumb)?;
+        let breadcrumb = js_bridge::js::from_json(&breadcrumb)?;
         let out = port::show_settings_menu(breadcrumb).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }

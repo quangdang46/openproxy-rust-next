@@ -31,15 +31,15 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 #[napi(js_name = "createSSEStream")]
 pub fn create_sse_stream(options: String) -> napi::Result<String> {
     run(move || {
-        let options = crate::js::from_json(&options)?;
+        let options = js_bridge::js::from_json(&options)?;
         let mut stdout = String::new();
         let (ret, error): (serde_json::Value, Option<String>) =
             match port::create_sse_stream(options, &mut stdout) {
                 Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-                Err(e) => (crate::js::undefined(), Some(e)),
+                Err(e) => (js_bridge::js::undefined(), Some(e)),
             };
         let mut after = serde_json::Map::new();
-        crate::js::to_json(
+        js_bridge::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
         )
     })
@@ -62,18 +62,18 @@ pub fn create_sse_transform_stream_with_logger(
     credentials: String,
 ) -> napi::Result<String> {
     run(move || {
-        let target_format = crate::js::from_json(&target_format)?;
-        let source_format = crate::js::from_json(&source_format)?;
-        let provider = crate::js::from_json(&provider)?;
-        let req_logger = crate::js::from_json(&req_logger)?;
-        let tool_name_map = crate::js::from_json(&tool_name_map)?;
-        let model = crate::js::from_json(&model)?;
-        let connection_id = crate::js::from_json(&connection_id)?;
-        let body = crate::js::from_json(&body)?;
-        let on_stream_complete = crate::js::from_json(&on_stream_complete)?;
-        let api_key = crate::js::from_json(&api_key)?;
-        let custom_tool_names = crate::js::from_json(&custom_tool_names)?;
-        let credentials = crate::js::from_json(&credentials)?;
+        let target_format = js_bridge::js::from_json(&target_format)?;
+        let source_format = js_bridge::js::from_json(&source_format)?;
+        let provider = js_bridge::js::from_json(&provider)?;
+        let req_logger = js_bridge::js::from_json(&req_logger)?;
+        let tool_name_map = js_bridge::js::from_json(&tool_name_map)?;
+        let model = js_bridge::js::from_json(&model)?;
+        let connection_id = js_bridge::js::from_json(&connection_id)?;
+        let body = js_bridge::js::from_json(&body)?;
+        let on_stream_complete = js_bridge::js::from_json(&on_stream_complete)?;
+        let api_key = js_bridge::js::from_json(&api_key)?;
+        let custom_tool_names = js_bridge::js::from_json(&custom_tool_names)?;
+        let credentials = js_bridge::js::from_json(&credentials)?;
         let out = port::create_sse_transform_stream_with_logger(
             target_format,
             source_format,
@@ -88,7 +88,7 @@ pub fn create_sse_transform_stream_with_logger(
             custom_tool_names,
             credentials,
         )?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -105,14 +105,14 @@ pub fn create_passthrough_stream_with_logger(
     tool_name_map: String,
 ) -> napi::Result<String> {
     run(move || {
-        let provider = crate::js::from_json(&provider)?;
-        let req_logger = crate::js::from_json(&req_logger)?;
-        let model = crate::js::from_json(&model)?;
-        let connection_id = crate::js::from_json(&connection_id)?;
-        let body = crate::js::from_json(&body)?;
-        let on_stream_complete = crate::js::from_json(&on_stream_complete)?;
-        let api_key = crate::js::from_json(&api_key)?;
-        let tool_name_map = crate::js::from_json(&tool_name_map)?;
+        let provider = js_bridge::js::from_json(&provider)?;
+        let req_logger = js_bridge::js::from_json(&req_logger)?;
+        let model = js_bridge::js::from_json(&model)?;
+        let connection_id = js_bridge::js::from_json(&connection_id)?;
+        let body = js_bridge::js::from_json(&body)?;
+        let on_stream_complete = js_bridge::js::from_json(&on_stream_complete)?;
+        let api_key = js_bridge::js::from_json(&api_key)?;
+        let tool_name_map = js_bridge::js::from_json(&tool_name_map)?;
         let out = port::create_passthrough_stream_with_logger(
             provider,
             req_logger,
@@ -123,7 +123,7 @@ pub fn create_passthrough_stream_with_logger(
             api_key,
             tool_name_map,
         )?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -185,7 +185,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -195,19 +195,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -232,28 +232,28 @@ fn wire_io(
     })
 }
 
-static S_CREATE_SSE_TRANSFORM_STREAM_WITH_LOGGER_0: wire::Schema = wire::Schema::Dyn;
-static S_CREATE_SSE_TRANSFORM_STREAM_WITH_LOGGER_1: wire::Schema = wire::Schema::Dyn;
-static S_CREATE_SSE_TRANSFORM_STREAM_WITH_LOGGER_OUT: wire::Schema = wire::Schema::Dyn;
+static S_CREATE_SSE_TRANSFORM_STREAM_WITH_LOGGER_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_CREATE_SSE_TRANSFORM_STREAM_WITH_LOGGER_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_CREATE_SSE_TRANSFORM_STREAM_WITH_LOGGER_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `createSSETransformStreamWithLogger` over the binary wire.
 #[napi(js_name = "createSSETransformStreamWithLoggerWire")]
 pub fn create_sse_transform_stream_with_logger_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
         let target_format: serde_json::Value =
-            wire::read_value(r, &S_CREATE_SSE_TRANSFORM_STREAM_WITH_LOGGER_0)?;
+            js_bridge::wire::read_value(r, &S_CREATE_SSE_TRANSFORM_STREAM_WITH_LOGGER_0)?;
         let source_format: serde_json::Value =
-            wire::read_value(r, &S_CREATE_SSE_TRANSFORM_STREAM_WITH_LOGGER_1)?;
-        let provider: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
-        let req_logger: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
-        let tool_name_map: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
-        let model: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
-        let connection_id: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
-        let body: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
-        let on_stream_complete: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
-        let api_key: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
-        let custom_tool_names: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
-        let credentials: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
+            js_bridge::wire::read_value(r, &S_CREATE_SSE_TRANSFORM_STREAM_WITH_LOGGER_1)?;
+        let provider: Option<serde_json::Value> = js_bridge::wire::read_dyn_opt(r)?;
+        let req_logger: Option<serde_json::Value> = js_bridge::wire::read_dyn_opt(r)?;
+        let tool_name_map: Option<serde_json::Value> = js_bridge::wire::read_dyn_opt(r)?;
+        let model: Option<serde_json::Value> = js_bridge::wire::read_dyn_opt(r)?;
+        let connection_id: Option<serde_json::Value> = js_bridge::wire::read_dyn_opt(r)?;
+        let body: Option<serde_json::Value> = js_bridge::wire::read_dyn_opt(r)?;
+        let on_stream_complete: Option<serde_json::Value> = js_bridge::wire::read_dyn_opt(r)?;
+        let api_key: Option<serde_json::Value> = js_bridge::wire::read_dyn_opt(r)?;
+        let custom_tool_names: Option<serde_json::Value> = js_bridge::wire::read_dyn_opt(r)?;
+        let credentials: Option<serde_json::Value> = js_bridge::wire::read_dyn_opt(r)?;
         let out = &port::create_sse_transform_stream_with_logger(
             target_format,
             source_format,
@@ -268,25 +268,25 @@ pub fn create_sse_transform_stream_with_logger_wire() -> napi::Result<f64> {
             custom_tool_names,
             credentials,
         )?;
-        wire::write_value(w, out, &S_CREATE_SSE_TRANSFORM_STREAM_WITH_LOGGER_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_CREATE_SSE_TRANSFORM_STREAM_WITH_LOGGER_OUT)?;
         Ok(())
     })
 }
 
-static S_CREATE_PASSTHROUGH_STREAM_WITH_LOGGER_OUT: wire::Schema = wire::Schema::Dyn;
+static S_CREATE_PASSTHROUGH_STREAM_WITH_LOGGER_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `createPassthroughStreamWithLogger` over the binary wire.
 #[napi(js_name = "createPassthroughStreamWithLoggerWire")]
 pub fn create_passthrough_stream_with_logger_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let provider: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
-        let req_logger: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
-        let model: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
-        let connection_id: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
-        let body: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
-        let on_stream_complete: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
-        let api_key: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
-        let tool_name_map: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
+        let provider: Option<serde_json::Value> = js_bridge::wire::read_dyn_opt(r)?;
+        let req_logger: Option<serde_json::Value> = js_bridge::wire::read_dyn_opt(r)?;
+        let model: Option<serde_json::Value> = js_bridge::wire::read_dyn_opt(r)?;
+        let connection_id: Option<serde_json::Value> = js_bridge::wire::read_dyn_opt(r)?;
+        let body: Option<serde_json::Value> = js_bridge::wire::read_dyn_opt(r)?;
+        let on_stream_complete: Option<serde_json::Value> = js_bridge::wire::read_dyn_opt(r)?;
+        let api_key: Option<serde_json::Value> = js_bridge::wire::read_dyn_opt(r)?;
+        let tool_name_map: Option<serde_json::Value> = js_bridge::wire::read_dyn_opt(r)?;
         let out = &port::create_passthrough_stream_with_logger(
             provider,
             req_logger,
@@ -297,7 +297,7 @@ pub fn create_passthrough_stream_with_logger_wire() -> napi::Result<f64> {
             api_key,
             tool_name_map,
         )?;
-        wire::write_value(w, out, &S_CREATE_PASSTHROUGH_STREAM_WITH_LOGGER_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_CREATE_PASSTHROUGH_STREAM_WITH_LOGGER_OUT)?;
         Ok(())
     })
 }

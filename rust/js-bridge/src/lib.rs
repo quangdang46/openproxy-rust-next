@@ -14,3 +14,4 @@
 
 pub mod js;
 pub mod utf16;
+pub mod wire;

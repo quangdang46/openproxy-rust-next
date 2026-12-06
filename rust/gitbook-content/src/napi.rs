@@ -27,9 +27,9 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 #[napi(js_name = "loadContent")]
 pub fn load_content(lang: String, slug: Option<String>) -> napi::Result<String> {
     run(move || {
-        let lang = crate::js::from_json(&lang)?;
+        let lang = js_bridge::js::from_json(&lang)?;
         let out = port::load_content(lang, slug)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -37,8 +37,8 @@ pub fn load_content(lang: String, slug: Option<String>) -> napi::Result<String> 
 #[napi(js_name = "getAllSlugs")]
 pub fn get_all_slugs(lang: String) -> napi::Result<String> {
     run(move || {
-        let lang = crate::js::from_json(&lang)?;
+        let lang = js_bridge::js::from_json(&lang)?;
         let out = port::get_all_slugs(lang)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }

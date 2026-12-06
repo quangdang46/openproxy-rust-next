@@ -1269,3 +1269,32 @@ stage the pure cores already ported into their real crates
 Every product crate under `rust/` is now real: typed Rust API
 by default, generated bindings behind `napi-compat`, IO-bound
 handlers explicitly `js_only`.
+
+### Batch 26 (scaffold removal, 2026-12-06)
+
+The 51 crates converted in batches 21-25 no longer carry
+rust-anything scaffold in their source trees:
+
+- `rust/js-bridge` upgraded to the scaffold superset: `js.rs`
+  (marker-object transport incl. `$object` unwrap) and
+  `utf16.rs` (adds `slice_units`) replaced the older thinner
+  copies, and the binary-wire transport (`Reader`/`Writer`/
+  `Schema`/`read_value`/`write_value`/`read_dyn_opt`/`MISMATCH`)
+  was added as `js_bridge::wire` from the byte-identical local
+  copies.
+- In each of the 51 crates: `src/napi.rs` routes through
+  `js_bridge::js::*` / `js_bridge::wire::*`; `pub mod js;` /
+  `pub mod utf16;` / gated `pub mod wire;` removed from
+  `lib.rs`; deleted `src/js.rs`, `src/utf16.rs`, `src/wire.rs`,
+  `index.cjs`, `rust-anything.json`, `cases.jsonl` where
+  present. Each `src/` now holds only `lib.rs`, `napi.rs`,
+  `port.rs`. Executed by four parallel subagents on disjoint
+  crate lists (no cargo/git in agents); `executors-minimax-code`
+  finished directly by the leader after its agent's session
+  ended before the unblock message.
+
+Final pass: 52/52 green (51 crates + `js-bridge`), zero fixes
+needed. Remaining scaffold in the repo is confined to the
+pre-batch-21 converted crates (same treatment applies
+mechanically) and the non-product entries (`_rec-shims`,
+`js-bridge` itself, `openai-types`, three `*-oracle-tmp`).

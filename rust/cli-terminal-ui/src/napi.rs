@@ -40,7 +40,7 @@ async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -
 pub async fn start_terminal_ui(port: f64) -> napi::Result<String> {
     run_async(async move {
         let out = port::start_terminal_ui(port).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }

@@ -39,9 +39,9 @@ async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -
 #[napi(js_name = "isThinkingModel")]
 pub fn is_thinking_model(model: String) -> napi::Result<String> {
     run(move || {
-        let model = crate::js::from_json(&model)?;
+        let model = js_bridge::js::from_json(&model)?;
         let out = port::is_thinking_model(model)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -49,9 +49,9 @@ pub fn is_thinking_model(model: String) -> napi::Result<String> {
 #[napi(js_name = "isSearchModel")]
 pub fn is_search_model(model: String) -> napi::Result<String> {
     run(move || {
-        let model = crate::js::from_json(&model)?;
+        let model = js_bridge::js::from_json(&model)?;
         let out = port::is_search_model(model)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -59,9 +59,9 @@ pub fn is_search_model(model: String) -> napi::Result<String> {
 #[napi(js_name = "cleanDeepSeekToken")]
 pub fn clean_deep_seek_token(text: String) -> napi::Result<String> {
     run(move || {
-        let text = crate::js::from_json(&text)?;
+        let text = js_bridge::js::from_json(&text)?;
         let out = port::clean_deep_seek_token(text)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -69,10 +69,10 @@ pub fn clean_deep_seek_token(text: String) -> napi::Result<String> {
 #[napi(js_name = "formatStreamContent")]
 pub fn format_stream_content(raw: String, model: String) -> napi::Result<String> {
     run(move || {
-        let raw = crate::js::from_json(&raw)?;
-        let model = crate::js::from_json(&model)?;
+        let raw = js_bridge::js::from_json(&raw)?;
+        let model = js_bridge::js::from_json(&model)?;
         let out = port::format_stream_content(raw, model)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -80,10 +80,10 @@ pub fn format_stream_content(raw: String, model: String) -> napi::Result<String>
 #[napi(js_name = "appendSearchCitations")]
 pub fn append_search_citations(search_results: String, model: String) -> napi::Result<String> {
     run(move || {
-        let search_results = crate::js::from_json(&search_results)?;
-        let model = crate::js::from_json(&model)?;
+        let search_results = js_bridge::js::from_json(&search_results)?;
+        let model = js_bridge::js::from_json(&model)?;
         let out = port::append_search_citations(search_results, model)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -91,9 +91,9 @@ pub fn append_search_citations(search_results: String, model: String) -> napi::R
 #[napi(js_name = "requestDeepSeekPowChallenge")]
 pub async fn request_deep_seek_pow_challenge(options: String) -> napi::Result<String> {
     run_async(async move {
-        let options = crate::js::from_json(&options)?;
+        let options = js_bridge::js::from_json(&options)?;
         let out = port::request_deep_seek_pow_challenge(options).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }

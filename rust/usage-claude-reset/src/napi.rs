@@ -39,10 +39,10 @@ async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -
 #[napi(js_name = "POST")]
 pub async fn post(request: String, arg1: String) -> napi::Result<String> {
     run_async(async move {
-        let request = crate::js::from_json(&request)?;
-        let arg1 = crate::js::from_json(&arg1)?;
+        let request = js_bridge::js::from_json(&request)?;
+        let arg1 = js_bridge::js::from_json(&arg1)?;
         let out = port::post(request, arg1).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }

@@ -43,9 +43,9 @@ async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -
 #[napi(js_name = "probeUrlAlive")]
 pub async fn probe_url_alive(url: String) -> napi::Result<String> {
     run_async(async move {
-        let url = crate::js::from_json(&url)?;
+        let url = js_bridge::js::from_json(&url)?;
         let out = port::probe_url_alive(url).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -58,11 +58,11 @@ pub async fn wait_for_health(
     arg2: String,
 ) -> napi::Result<String> {
     run_async(async move {
-        let url = crate::js::from_json(&url)?;
-        let cancel_token = crate::js::from_json(&cancel_token)?;
-        let arg2 = crate::js::from_json(&arg2)?;
+        let url = js_bridge::js::from_json(&url)?;
+        let cancel_token = js_bridge::js::from_json(&cancel_token)?;
+        let arg2 = js_bridge::js::from_json(&arg2)?;
         let out = port::wait_for_health(url, cancel_token, arg2).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -72,7 +72,7 @@ pub async fn wait_for_health(
 pub fn get_tailscale_service() -> napi::Result<String> {
     run(move || {
         let out = port::get_tailscale_service()?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -81,7 +81,7 @@ pub fn get_tailscale_service() -> napi::Result<String> {
 pub fn is_tailscale_reconnecting() -> napi::Result<String> {
     run(move || {
         let out = port::is_tailscale_reconnecting()?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -93,10 +93,10 @@ pub async fn disable_tailscale() -> napi::Result<String> {
         let (ret, error): (serde_json::Value, Option<String>) =
             match port::disable_tailscale(&mut stdout).await {
                 Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-                Err(e) => (crate::js::undefined(), Some(e)),
+                Err(e) => (js_bridge::js::undefined(), Some(e)),
             };
         let after = serde_json::Map::new();
-        crate::js::to_json(
+        js_bridge::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
         )
     })
@@ -108,7 +108,7 @@ pub async fn disable_tailscale() -> napi::Result<String> {
 pub async fn get_tailscale_status() -> napi::Result<String> {
     run_async(async move {
         let out = port::get_tailscale_status().await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -118,7 +118,7 @@ pub async fn get_tailscale_status() -> napi::Result<String> {
 pub fn is_tailscale_installed() -> napi::Result<String> {
     run(move || {
         let out = port::is_tailscale_installed()?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -127,7 +127,7 @@ pub fn is_tailscale_installed() -> napi::Result<String> {
 pub fn is_system_daemon_running() -> napi::Result<String> {
     run(move || {
         let out = port::is_system_daemon_running()?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -135,9 +135,9 @@ pub fn is_system_daemon_running() -> napi::Result<String> {
 #[napi(js_name = "getTailscaleFunnelUrl")]
 pub fn get_tailscale_funnel_url(port: String) -> napi::Result<String> {
     run(move || {
-        let port = crate::js::from_json(&port)?;
+        let port = js_bridge::js::from_json(&port)?;
         let out = port::get_tailscale_funnel_url(port)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -149,11 +149,11 @@ pub async fn install_tailscale(
     on_progress: String,
 ) -> napi::Result<String> {
     run_async(async move {
-        let sudo_password = crate::js::from_json(&sudo_password)?;
-        let hostname = crate::js::from_json(&hostname)?;
-        let on_progress = crate::js::from_json(&on_progress)?;
+        let sudo_password = js_bridge::js::from_json(&sudo_password)?;
+        let hostname = js_bridge::js::from_json(&hostname)?;
+        let on_progress = js_bridge::js::from_json(&on_progress)?;
         let out = port::install_tailscale(sudo_password, hostname, on_progress).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -163,7 +163,7 @@ pub async fn install_tailscale(
 pub fn is_daemon_alive() -> napi::Result<String> {
     run(move || {
         let out = port::is_daemon_alive()?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -171,15 +171,15 @@ pub fn is_daemon_alive() -> napi::Result<String> {
 #[napi(js_name = "startDaemonWithPassword")]
 pub async fn start_daemon_with_password(sudo_password: String) -> napi::Result<String> {
     run_async(async move {
-        let sudo_password = crate::js::from_json(&sudo_password)?;
+        let sudo_password = js_bridge::js::from_json(&sudo_password)?;
         let mut stdout = String::new();
         let (ret, error): (serde_json::Value, Option<String>) =
             match port::start_daemon_with_password(sudo_password, &mut stdout).await {
-                Ok(_) => (crate::js::undefined(), None),
-                Err(e) => (crate::js::undefined(), Some(e)),
+                Ok(_) => (js_bridge::js::undefined(), None),
+                Err(e) => (js_bridge::js::undefined(), Some(e)),
             };
         let after = serde_json::Map::new();
-        crate::js::to_json(
+        js_bridge::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
         )
     })
@@ -190,15 +190,15 @@ pub async fn start_daemon_with_password(sudo_password: String) -> napi::Result<S
 #[napi(js_name = "startFunnel")]
 pub async fn start_funnel(port: String) -> napi::Result<String> {
     run_async(async move {
-        let port = crate::js::from_json(&port)?;
+        let port = js_bridge::js::from_json(&port)?;
         let mut stdout = String::new();
         let (ret, error): (serde_json::Value, Option<String>) =
             match port::start_funnel(port, &mut stdout).await {
                 Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-                Err(e) => (crate::js::undefined(), Some(e)),
+                Err(e) => (js_bridge::js::undefined(), Some(e)),
             };
         let after = serde_json::Map::new();
-        crate::js::to_json(
+        js_bridge::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
         )
     })
@@ -263,7 +263,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -273,19 +273,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -310,76 +310,76 @@ fn wire_io(
     })
 }
 
-static S_GET_TAILSCALE_SERVICE_OUT: wire::Schema = wire::Schema::Dyn;
+static S_GET_TAILSCALE_SERVICE_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `getTailscaleService` over the binary wire.
 #[napi(js_name = "getTailscaleServiceWire")]
 pub fn get_tailscale_service_wire() -> napi::Result<f64> {
     wire_io(|_r, w| {
         let out = &port::get_tailscale_service()?;
-        wire::write_value(w, out, &S_GET_TAILSCALE_SERVICE_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_GET_TAILSCALE_SERVICE_OUT)?;
         Ok(())
     })
 }
 
-static S_IS_TAILSCALE_RECONNECTING_OUT: wire::Schema = wire::Schema::Dyn;
+static S_IS_TAILSCALE_RECONNECTING_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `isTailscaleReconnecting` over the binary wire.
 #[napi(js_name = "isTailscaleReconnectingWire")]
 pub fn is_tailscale_reconnecting_wire() -> napi::Result<f64> {
     wire_io(|_r, w| {
         let out = &port::is_tailscale_reconnecting()?;
-        wire::write_value(w, out, &S_IS_TAILSCALE_RECONNECTING_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_IS_TAILSCALE_RECONNECTING_OUT)?;
         Ok(())
     })
 }
 
-static S_IS_TAILSCALE_INSTALLED_OUT: wire::Schema = wire::Schema::Dyn;
+static S_IS_TAILSCALE_INSTALLED_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `isTailscaleInstalled` over the binary wire.
 #[napi(js_name = "isTailscaleInstalledWire")]
 pub fn is_tailscale_installed_wire() -> napi::Result<f64> {
     wire_io(|_r, w| {
         let out = &port::is_tailscale_installed()?;
-        wire::write_value(w, out, &S_IS_TAILSCALE_INSTALLED_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_IS_TAILSCALE_INSTALLED_OUT)?;
         Ok(())
     })
 }
 
-static S_IS_SYSTEM_DAEMON_RUNNING_OUT: wire::Schema = wire::Schema::Dyn;
+static S_IS_SYSTEM_DAEMON_RUNNING_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `isSystemDaemonRunning` over the binary wire.
 #[napi(js_name = "isSystemDaemonRunningWire")]
 pub fn is_system_daemon_running_wire() -> napi::Result<f64> {
     wire_io(|_r, w| {
         let out = &port::is_system_daemon_running()?;
-        wire::write_value(w, out, &S_IS_SYSTEM_DAEMON_RUNNING_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_IS_SYSTEM_DAEMON_RUNNING_OUT)?;
         Ok(())
     })
 }
 
-static S_GET_TAILSCALE_FUNNEL_URL_0: wire::Schema = wire::Schema::Dyn;
-static S_GET_TAILSCALE_FUNNEL_URL_OUT: wire::Schema = wire::Schema::Dyn;
+static S_GET_TAILSCALE_FUNNEL_URL_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_GET_TAILSCALE_FUNNEL_URL_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `getTailscaleFunnelUrl` over the binary wire.
 #[napi(js_name = "getTailscaleFunnelUrlWire")]
 pub fn get_tailscale_funnel_url_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let port: serde_json::Value = wire::read_value(r, &S_GET_TAILSCALE_FUNNEL_URL_0)?;
+        let port: serde_json::Value = js_bridge::wire::read_value(r, &S_GET_TAILSCALE_FUNNEL_URL_0)?;
         let out = &port::get_tailscale_funnel_url(port)?;
-        wire::write_value(w, out, &S_GET_TAILSCALE_FUNNEL_URL_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_GET_TAILSCALE_FUNNEL_URL_OUT)?;
         Ok(())
     })
 }
 
-static S_IS_DAEMON_ALIVE_OUT: wire::Schema = wire::Schema::Dyn;
+static S_IS_DAEMON_ALIVE_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `isDaemonAlive` over the binary wire.
 #[napi(js_name = "isDaemonAliveWire")]
 pub fn is_daemon_alive_wire() -> napi::Result<f64> {
     wire_io(|_r, w| {
         let out = &port::is_daemon_alive()?;
-        wire::write_value(w, out, &S_IS_DAEMON_ALIVE_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_IS_DAEMON_ALIVE_OUT)?;
         Ok(())
     })
 }
