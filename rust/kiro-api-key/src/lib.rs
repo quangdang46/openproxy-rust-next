@@ -1,57 +1,32 @@
-//! JS bindings for `src/app/api/oauth/kiro/api-key/`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
-
-use napi_derive::napi;
+//! Real-Rust port, migrated off the rust-anything scaffold. Pure
+//! helpers from the JS route are ported for real in `port::`;
+//! IO-bound handlers/DB lookups stay JS (called out per helper).
+//! `src/napi.rs` stays behind the non-default `napi-compat`
+//! feature; `js-bridge` is a plain dependency.
 
 pub mod js;
 pub mod port;
+#[cfg(feature = "napi-compat")]
+mod napi;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+use serde_json::Value;
+
+/// POST validation (`route.js:15`).
+pub fn validate_api_key_input(body: &Value) -> Result<String, Value> {
+    port::validate_api_key_input(body)
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// `region || "us-east-1"` (`route.js:27`).
+pub fn resolve_region(body: &Value) -> String {
+    port::resolve_region(body)
 }
 
-#[allow(dead_code)]
-async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -> napi::Result<T> {
-    use futures::FutureExt as _;
-    match std::panic::AssertUnwindSafe(f).catch_unwind().await {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// DB payload shaping (`route.js:35`).
+pub fn build_connection_payload(credential: &Value, email: Option<&Value>, now_ms: i64) -> Value {
+    port::build_connection_payload(credential, email, now_ms)
 }
 
-/// `POST`.
-#[napi(js_name = "POST")]
-pub async fn post(request: String) -> napi::Result<String> {
-    run_async(async move {
-        let request = crate::js::from_json(&request)?;
-        let mut stdout = String::new();
-        let (ret, error): (serde_json::Value, Option<String>) =
-            match port::post(request, &mut stdout).await {
-                Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-                Err(e) => (crate::js::undefined(), Some(e)),
-            };
-        let after = serde_json::Map::new();
-        crate::js::to_json(
-            &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
-        )
-    })
-    .await
+/// POST success body (`route.js:51`).
+pub fn success_body(connection: &Value) -> Value {
+    port::success_body(connection)
 }

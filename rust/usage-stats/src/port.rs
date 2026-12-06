@@ -1,22 +1,31 @@
-//! The Rust port of `src/app/api/usage/stats/`.
-//!
-//! `GET` stays JS-side (`js_only` in rust-anything.json): it parses
-//! `?period=` (validated against module-private `VALID_PERIODS`), awaits
-//! `getUsageStats(period)` (`@/lib/usageDb` — SQLite/JSON IO) and returns
-//! `NextResponse.json`. The binding below exists only so the generated
-//! `lib.rs` compiles; it returns `Err` and is never the source of truth —
-//! `enable` rewires the JS original for js_only exports.
+//! Pure core of `src/app/api/usage/stats/route.js`: `period` query-param parsing
+//! (`route.js:4,9-13`): default `"7d"`, allow-list validation.
+//! The stats/chart fetch (DB IO) stays JS.
 
 #![forbid(unsafe_code)]
 
-/// Port of `GET` (`src/app/api/usage/stats/route.js:8`).
-///
-/// `js_only`: Next.js route handler — period validation + usageDb read +
-/// `NextResponse.json`; IO-bound.
-pub async fn get(request: serde_json::Value) -> Result<serde_json::Value, String> {
+use serde_json::{json, Value};
+
+/// `VALID_PERIODS` allow-list (`route.js:4`).
+pub const VALID_PERIODS: [&str; 6] = ["today", "24h", "7d", "30d", "60d", "all"];
+
+/// Period parsing (`route.js:9-13`): `searchParams.get("period") || "7d"`,
+/// then allow-list check. `period_param` is the raw query value
+/// (`None`/"" = absent). Returns the period or the error object.
+pub fn parse_period(period_param: Option<&str>) -> Result<String, Value> {
+    let period = match period_param {
+        Some(p) if !p.is_empty() => p,
+        _ => "7d",
+    };
+    if VALID_PERIODS.contains(&period) {
+        Ok(period.to_string())
+    } else {
+        Err(json!({"error": "Invalid period"}))
+    }
+}
+
+/// GET handler — IO; stays JS.
+pub async fn get(request: Value) -> Result<Value, String> {
     let _ = &request;
-    Err(
-        "js_only: GET is a Next.js route handler (usageDb IO + NextResponse), stays JS-side"
-            .to_string(),
-    )
+    Err("js_only: GET route handler (DB IO) stays JS".to_string())
 }

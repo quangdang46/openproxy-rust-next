@@ -1044,3 +1044,35 @@ scaffold/`js_only` until the owner decides the IO boundary for
 the clean-Rust end state; relabelling them "real" without ports
 would be dishonest. Count at this point: 230 of 350 `rust/`
 crates carry the `napi-compat` real-crate marker.
+
+### Batch 20 (pure handler cores, 2026-12-06)
+
+Pure validation/shaping cores ported from route handler bodies
+(IO stays JS via parameters + `js_only` stubs):
+
+- Auth/keys/usage: `api-keys`, `api-keys-id`, `api-combos`,
+  `combos-id`, `api-models-alias`, `api-models-disabled`,
+  `require-login`, `auth-status`, `reset-password`,
+  `auth-logout`, `usage-chart`, `usage-stats`,
+  `usage-providers`, `usage-request-logs`, `usage-logs`,
+  `usage-history` (shaping-only).
+- Providers/OAuth: `provider-nodes`, `provider-overrides`,
+  `provider-id-models`, `models-catchall`, `suggested-models`,
+  `api-oauth-codex-bulk-import`, `api-oauth-cursor-import`,
+  `grok-cli-bulk-import`, `kiro-api-key`, `kiro-oauth-import`,
+  `kiro-import-cli-proxy`, `xiaomi-mimo-api-key`,
+  `xiaomi-mimo-auto-import`.
+- TTS/v1/misc: `tts-voices`, `audio-voices`,
+  `api-tts-deepgram-voices`, `minimax-tts-voices`, `api-models`,
+  `tags-api`, `metadata`, `api-health`, `api-init`,
+  `catalog-sync`, `v1beta-models-path`, `debug-log`.
+- Headroom/pxpipe (leader): `headroom-extras`,
+  `headroom-status`, `headroom-stop`, `pxpipe-status`,
+  `api-pxpipe-logs`.
+
+Final pass: 46 crates green (189 tests). Fixes applied from the
+test log: JS truthiness for `""`/`0` in `api-models` PUT
+validation and `tts-voices` status selection; integral-float
+normalisation for minimax `contextLength`; mechanical compile
+fixes only elsewhere (lifetimes, missing wrapper export,
+i32-overflow test literals, test call signatures).

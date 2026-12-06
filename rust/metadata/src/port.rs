@@ -1,15 +1,36 @@
-//! The Rust port of `src/app/api/auth/saml/metadata/`.
-//!
-//! Replace each `unimplemented!` with the port of the source function. Return `Err` where
-//! the source throws or raises: the caller gets an error there too. After changing a
-//! signature, run `rust-anything refresh` to regenerate the bindings. `rust-anything diff` checks
-//! behavior against what the source recorded.
+//! Pure helpers ported from `src/app/api/auth/saml/metadata/route.js`
+//! (the error XML string and the response header sets); the settings
+//! read and `generateSamlMetadata` (samlify SP metadata generation,
+//! `src/lib/auth/saml.js:169-172`) stay JS.
 
 #![forbid(unsafe_code)]
 
+use serde_json::{json, Map, Value};
 
-/// Port of `GET` (`src/app/api/auth/saml/metadata/route.js:4`).
-pub async fn get(request: serde_json::Value) -> Result<serde_json::Value, String> {
+/// Success headers (`route.js:12-15`).
+pub fn success_headers() -> Map<String, Value> {
+    let mut h = Map::new();
+    h.insert("Content-Type".into(), json!("application/xml"));
+    h.insert("Cache-Control".into(), json!("no-cache"));
+    h
+}
+
+/// Error headers (`route.js:20-22`).
+pub fn error_headers() -> Map<String, Value> {
+    let mut h = Map::new();
+    h.insert("Content-Type".into(), json!("application/xml"));
+    h
+}
+
+/// Error XML body (`route.js:18`): the error message, or
+/// `"Failed to generate metadata"` when empty.
+pub fn error_body(message: &str) -> String {
+    let msg = if message.is_empty() { "Failed to generate metadata" } else { message };
+    format!("<?xml version=\"1.0\"?><Error>{msg}</Error>")
+}
+
+/// GET handler — stays JS (settings DB read + samlify metadata generation).
+pub async fn get(request: Value) -> Result<Value, String> {
     let _ = &request;
-    unimplemented!("port `GET` from src/app/api/auth/saml/metadata/route.js")
+    Err("js_only: GET route handler stays JS".to_string())
 }

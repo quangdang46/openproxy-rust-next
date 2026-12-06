@@ -1,16 +1,26 @@
-//! The Rust port of `src/app/api/auth/reset-password/`.
-//!
-//! `POST` stays JS-side (`js_only` in rust-anything.json): it is a Next.js
-//! route handler that awaits `updateSettings({ password: null })` — a SQLite
-//! write through `@/lib/localDb` — and builds a `NextResponse`. All IO-bound.
-//! The binding below exists only so the generated `lib.rs` compiles; it is
-//! never reached because `index.cjs` re-exports the JS original for
-//! js_only exports at enable time.
+//! Pure core of `src/app/api/auth/reset-password/route.js`: the
+//! route has NO password validation — POST takes no body and
+//! clears the stored hash (`route.js:6-9`). The only pure logic is
+//! the update payload and success response. `updateSettings` (DB
+//! IO; in JS this is also the guard-enforced local-only check)
+//! stays JS.
 
 #![forbid(unsafe_code)]
 
+use serde_json::{json, Value};
 
-/// Port of `POST` (`src/app/api/auth/reset-password/route.js:6`).
-pub async fn post() -> Result<serde_json::Value, String> {
-    unimplemented!("port `POST` from src/app/api/auth/reset-password/route.js")
+/// Update payload (`route.js:8`): `{ password: null }`.
+pub fn reset_password_update() -> Value {
+    json!({"password": null})
+}
+
+/// Success response (`route.js:9`): `{ success: true }`. Never
+/// returns the default literal (`route.js:5`).
+pub fn reset_password_success() -> Value {
+    json!({"success": true})
+}
+
+/// POST handler — IO; stays JS.
+pub async fn post() -> Result<Value, String> {
+    Err("js_only: POST route handler (DB IO) stays JS".to_string())
 }

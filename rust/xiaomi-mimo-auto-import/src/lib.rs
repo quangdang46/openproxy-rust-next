@@ -1,55 +1,32 @@
-//! JS bindings for `src/app/api/oauth/xiaomi-mimo/auto-import/`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
-
-use napi_derive::napi;
+//! Real-Rust port, migrated off the rust-anything scaffold. Pure
+//! helpers from the JS route are ported for real in `port::`;
+//! IO-bound handlers/DB lookups stay JS (called out per helper).
+//! `src/napi.rs` stays behind the non-default `napi-compat`
+//! feature; `js-bridge` is a plain dependency.
 
 pub mod js;
 pub mod port;
+#[cfg(feature = "napi-compat")]
+mod napi;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+use serde_json::Value;
+
+/// `getCandidatePaths()` (`route.js:25`).
+pub fn candidate_paths(home: &str, platform: &str, appdata: Option<&str>) -> Vec<String> {
+    port::candidate_paths(home, platform, appdata)
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// Not-found body (`route.js:67`).
+pub fn not_found_body(candidates: &[String]) -> Value {
+    port::not_found_body(candidates)
 }
 
-#[allow(dead_code)]
-async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -> napi::Result<T> {
-    use futures::FutureExt as _;
-    match std::panic::AssertUnwindSafe(f).catch_unwind().await {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// auth.json response shaping (`route.js:85`).
+pub fn shape_found_response(auth: &Value, source: &str, pass_token: Option<&Value>) -> Value {
+    port::shape_found_response(auth, source, pass_token)
 }
 
-/// `GET`.
-#[napi(js_name = "GET")]
-pub async fn get() -> napi::Result<String> {
-    run_async(async move {
-        let mut stdout = String::new();
-        let (ret, error): (serde_json::Value, Option<String>) = match port::get(&mut stdout).await {
-            Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-            Err(e) => (crate::js::undefined(), Some(e)),
-        };
-        let after = serde_json::Map::new();
-        crate::js::to_json(
-            &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
-        )
-    })
-    .await
+/// Invalid-JSON body (`route.js:79`).
+pub fn invalid_json_body() -> Value {
+    port::invalid_json_body()
 }

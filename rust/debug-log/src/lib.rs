@@ -1,46 +1,26 @@
-//! JS bindings for `open-sse/utils/debugLog.js`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
-
-use napi_derive::napi;
+//! Real-Rust port, migrated off the rust-anything scaffold. Pure
+//! helpers from the JS routes are ported for real in `port::`;
+//! IO-bound handlers/DB lookups stay JS (called out per helper).
+//! `src/napi.rs` stays behind the non-default `napi-compat`
+//! feature; `js-bridge` is a plain dependency.
 
 pub mod js;
 pub mod port;
 pub mod utf16;
+#[cfg(feature = "napi-compat")]
+mod napi;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+/// `ts()` formatting (`debugLog.js:5-7`).
+pub fn ts(hours: u32, minutes: u32, seconds: u32) -> String {
+    port::ts(hours, minutes, seconds)
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// `isDev` env check (`debugLog.js:3`).
+pub fn is_dev(node_env: Option<&str>) -> bool {
+    port::is_dev(node_env)
 }
 
-/// `dbg`.
-#[napi(js_name = "dbg")]
-pub fn dbg(tag: String, msg: String) -> napi::Result<String> {
-    run(move || {
-        let tag = crate::js::from_json(&tag)?;
-        let msg = crate::js::from_json(&msg)?;
-        let mut stdout = String::new();
-        let (ret, error): (serde_json::Value, Option<String>) =
-            match port::dbg(tag, msg, &mut stdout) {
-                Ok(_) => (crate::js::undefined(), None),
-                Err(e) => (crate::js::undefined(), Some(e)),
-            };
-        let mut after = serde_json::Map::new();
-        crate::js::to_json(
-            &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
-        )
-    })
+/// The line `dbg` prints (`debugLog.js:11`).
+pub fn format_line(tag: &str, msg: &str, time: &str, enabled: bool) -> String {
+    port::format_line(tag, msg, time, enabled)
 }

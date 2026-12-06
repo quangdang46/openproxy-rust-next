@@ -1,20 +1,26 @@
-//! The Rust port of `src/app/api/usage/logs/`.
-//!
-//! `GET` stays JS-side (`js_only` in rust-anything.json): it awaits
-//! `getRecentLogs(200)` (`@/lib/usageDb` — SQLite/JSON IO) and returns
-//! `NextResponse.json`. The binding below exists only so the generated
-//! `lib.rs` compiles; it returns `Err` and is never the source of truth —
-//! `enable` rewires the JS original for js_only exports.
+//! Pure core of `src/app/api/usage/logs/route.js`: the fixed recent-logs limit
+//! (`route.js:6` `getRecentLogs(200)`). The logs pass through
+//! verbatim; the DB fetch stays JS.
 
 #![forbid(unsafe_code)]
 
-/// Port of `GET` (`src/app/api/usage/logs/route.js:4`).
-///
-/// `js_only`: Next.js route handler — `getRecentLogs` DB read +
-/// `NextResponse.json`; IO-bound.
-pub async fn get() -> Result<serde_json::Value, String> {
-    Err(
-        "js_only: GET is a Next.js route handler (@/lib/usageDb IO + NextResponse), stays JS-side"
-            .to_string(),
-    )
+use serde_json::{json, Value};
+
+/// Fixed limit passed to `getRecentLogs` (`route.js:6`).
+pub const RECENT_LOGS_LIMIT: u32 = 200;
+
+/// Response shaping (`route.js:7`): the fetched logs array is
+/// returned as-is.
+pub fn shape_logs(logs: Value) -> Value {
+    logs
+}
+
+/// Error body on fetch failure (`route.js:11`).
+pub fn logs_error() -> Value {
+    json!({"error": "Failed to fetch logs"})
+}
+
+/// GET handler — IO; stays JS.
+pub async fn get() -> Result<Value, String> {
+    Err("js_only: GET route handler (DB IO) stays JS".to_string())
 }

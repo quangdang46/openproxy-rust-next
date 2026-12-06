@@ -1,38 +1,49 @@
-//! JS bindings for `src/app/api/oauth/xiaomi-mimo/api-key/`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! Real-Rust port, migrated off the rust-anything scaffold. Pure
+//! helpers from the JS route are ported for real in `port::`;
+//! IO-bound handlers/DB lookups stay JS (called out per helper).
+//! `src/napi.rs` stays behind the non-default `napi-compat`
+//! feature; `js-bridge` is a plain dependency.
 
 pub mod js;
 pub mod port;
+#[cfg(feature = "napi-compat")]
+mod napi;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+use serde_json::Value;
+
+/// POST validation (`route.js:15`).
+pub fn validate_api_key_input(body: &Value) -> Result<Value, Value> {
+    port::validate_api_key_input(body)
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// Dedup predicate (`route.js:65`).
+pub fn find_existing(
+    connections: &[Value],
+    uid: Option<&Value>,
+    key: &str,
+    session_only: bool,
+    mimo_user_id: Option<&Value>,
+    norm_region: Option<&str>,
+) -> Option<Value> {
+    port::find_existing(connections, uid, key, session_only, mimo_user_id, norm_region)
 }
 
-#[allow(dead_code)]
-async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -> napi::Result<T> {
-    use futures::FutureExt as _;
-    match std::panic::AssertUnwindSafe(f).catch_unwind().await {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// Create payload (`route.js:105`).
+pub fn build_create_payload(body: &Value, validated: &Value, model_count: i64, now_ms: i64) -> Value {
+    port::build_create_payload(body, validated, model_count, now_ms)
 }
 
-// All exports are js_only (IO-bound) — no napi bindings.
+/// Update payload (`route.js:75`).
+pub fn build_update_payload(body: &Value, existing: &Value, validated: &Value, model_count: i64) -> Value {
+    port::build_update_payload(body, existing, validated, model_count)
+}
+
+/// Updated success body (`route.js:91`).
+pub fn updated_body(existing: &Value, validated: bool, model_count: i64) -> Value {
+    port::updated_body(existing, validated, model_count)
+}
+
+/// Created success body (`route.js:132`).
+pub fn created_body(connection: &Value, validated: bool, model_count: i64) -> Value {
+    port::created_body(connection, validated, model_count)
+}

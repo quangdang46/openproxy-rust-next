@@ -1,49 +1,38 @@
-//! JS bindings for `src/app/api/media-providers/tts/deepgram/voices/`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
-
-use napi_derive::napi;
+//! Real-Rust port, migrated off the rust-anything scaffold. Pure
+//! helpers from the JS routes are ported for real in `port::`;
+//! IO-bound handlers/DB lookups stay JS (called out per helper).
+//! `src/napi.rs` stays behind the non-default `napi-compat`
+//! feature; `js-bridge` is a plain dependency.
 
 pub mod js;
 pub mod port;
+#[cfg(feature = "napi-compat")]
+mod napi;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+use serde_json::{Map, Value};
+
+/// `data.tts || []` (`route.js:28`).
+pub fn tts_models(data: &Value) -> Vec<Value> {
+    port::tts_models(data)
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// Languages of one model (`route.js:33-35`).
+pub fn model_languages(m: &Value) -> Vec<String> {
+    port::model_languages(m)
 }
 
-#[allow(dead_code)]
-async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -> napi::Result<T> {
-    use futures::FutureExt as _;
-    match std::panic::AssertUnwindSafe(f).catch_unwind().await {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// Gender tag (`route.js:49`).
+pub fn gender_of(m: &Value) -> String {
+    port::gender_of(m)
 }
 
-/// `GET`.
-#[napi(js_name = "GET")]
-pub async fn get(request: String) -> napi::Result<String> {
-    run_async(async move {
-        let request = crate::js::from_json(&request)?;
-        let out = port::get(request).await?;
-        crate::js::to_json(&out)
-    })
-    .await
+/// Groups TTS models by language (`route.js:30-54`); `lang_names` is
+/// the JS `Intl.DisplayNames` result passed in.
+pub fn group_voices(models: &[Value], lang_names: &Map<String, Value>) -> (Vec<Value>, Map<String, Value>) {
+    port::group_voices(models, lang_names)
+}
+
+/// Response body (`route.js:58-61`).
+pub fn shape_response(languages: Vec<Value>, by_lang: Map<String, Value>, lang_filter: Option<&str>) -> Value {
+    port::shape_response(languages, by_lang, lang_filter)
 }

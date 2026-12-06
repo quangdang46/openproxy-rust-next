@@ -1,38 +1,57 @@
-//! JS bindings for `src/app/api/providers/suggested-models/`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! Real-Rust port, migrated off the rust-anything scaffold. Pure
+//! helpers from the JS route are ported for real in `port::`;
+//! IO-bound handlers/DB lookups stay JS (called out per helper).
+//! `src/napi.rs` stays behind the non-default `napi-compat`
+//! feature; `js-bridge` is a plain dependency.
 
 pub mod js;
 pub mod port;
+#[cfg(feature = "napi-compat")]
+mod napi;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+use serde_json::Value;
+
+/// Query guard (`route.js:11`).
+pub fn validate_suggested_query(url: Option<&str>, filter_type: Option<&str>) -> Result<(), Value> {
+    port::validate_suggested_query(url, filter_type)
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// Payload normalization (`route.js:26`).
+pub fn normalize_catalog_payload(json: &Value) -> Vec<Value> {
+    port::normalize_catalog_payload(json)
 }
 
-#[allow(dead_code)]
-async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -> napi::Result<T> {
-    use futures::FutureExt as _;
-    match std::panic::AssertUnwindSafe(f).catch_unwind().await {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// `openrouter-free` filter (`filters.js:10`).
+pub fn filter_openrouter_free(models: &[Value]) -> Vec<Value> {
+    port::filter_openrouter_free(models)
 }
 
-// All exports are js_only (IO-bound) — no napi bindings.
+/// `opencode-free` filter (`filters.js:21`).
+pub fn filter_opencode_free(models: &[Value]) -> Vec<Value> {
+    port::filter_opencode_free(models)
+}
+
+/// `opencode-go` filter (`filters.js:28`).
+pub fn filter_opencode_go(models: &[Value]) -> Vec<Value> {
+    port::filter_opencode_go(models)
+}
+
+/// `mimo-free` filter (`filters.js:34`).
+pub fn filter_mimo_free(models: &[Value]) -> Vec<Value> {
+    port::filter_mimo_free(models)
+}
+
+/// `minimax-code` filter (`filters.js:42`).
+pub fn filter_minimax_code(raw: &[Value]) -> Vec<Value> {
+    port::filter_minimax_code(raw)
+}
+
+/// `airforce-free` filter (`filters.js:53`).
+pub fn filter_airforce_free(models: &[Value]) -> Vec<Value> {
+    port::filter_airforce_free(models)
+}
+
+/// Filter dispatch (`filters.js:9`).
+pub fn apply_filter(filter_type: &str, models: &[Value]) -> Result<Vec<Value>, String> {
+    port::apply_filter(filter_type, models)
+}

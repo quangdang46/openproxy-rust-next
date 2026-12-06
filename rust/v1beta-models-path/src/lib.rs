@@ -1,69 +1,43 @@
-//! JS bindings for `src/app/api/v1beta/models/[...path]/`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
-
-use napi_derive::napi;
+//! Real-Rust port, migrated off the rust-anything scaffold. Pure
+//! helpers from the JS routes are ported for real in `port::`;
+//! IO-bound handlers/DB lookups stay JS (called out per helper).
+//! `src/napi.rs` stays behind the non-default `napi-compat`
+//! feature; `js-bridge` is a plain dependency.
 
 pub mod js;
 pub mod port;
 pub mod utf16;
+#[cfg(feature = "napi-compat")]
+mod napi;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+use serde_json::Value;
+
+/// `GEMINI_NATIVE_MODEL_PATTERN` (`route.js:17`).
+pub fn is_valid_native_model(model_id: &str) -> bool {
+    port::is_valid_native_model(model_id)
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// Resolves `{ provider, model, action }` from the path (`route.js:64-84`).
+pub fn parse_path(path: &[String]) -> (String, String, bool) {
+    port::parse_path(path)
 }
 
-#[allow(dead_code)]
-async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -> napi::Result<T> {
-    use futures::FutureExt as _;
-    match std::panic::AssertUnwindSafe(f).catch_unwind().await {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// `normalizeGeminiNativeModel` (`route.js:138-142`).
+pub fn normalize_native_model(model: &str) -> String {
+    port::normalize_native_model(model)
 }
 
-/// `OPTIONS`.
-#[napi(js_name = "OPTIONS")]
-pub async fn options() -> napi::Result<String> {
-    run_async(async move {
-        let out = port::options().await?;
-        crate::js::to_json(&out)
-    })
-    .await
+/// `FINISH_REASON_MAP` (`route.js:413-418`).
+pub fn finish_reason(finish: Option<&str>) -> &'static str {
+    port::finish_reason(finish)
 }
 
-/// `POST`.
-#[napi(js_name = "POST")]
-pub async fn post(request: String, arg1: String) -> napi::Result<String> {
-    run_async(async move {
-        let request = crate::js::from_json(&request)?;
-        let arg1 = crate::js::from_json(&arg1)?;
-        let mut stdout = String::new();
-        let (ret, error): (serde_json::Value, Option<String>) =
-            match port::post(request, arg1, &mut stdout).await {
-                Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-                Err(e) => (crate::js::undefined(), Some(e)),
-            };
-        let mut after = serde_json::Map::new();
-        crate::js::to_json(
-            &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
-        )
-    })
-    .await
+/// The `{ text, thought? }` parts list (`route.js:557-561`).
+pub fn message_parts(message: &Value, content_key: &str) -> Vec<Value> {
+    port::message_parts(message, content_key)
+}
+
+/// `convertOpenAIResponseToGemini` shaping (`route.js:565-586`).
+pub fn gemini_response(body: &Value, model: &str) -> Value {
+    port::gemini_response(body, model)
 }

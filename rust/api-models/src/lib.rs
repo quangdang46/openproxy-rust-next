@@ -1,74 +1,47 @@
-//! JS bindings for `src/app/api/models/`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
-
-use napi_derive::napi;
+//! Real-Rust port, migrated off the rust-anything scaffold. Pure
+//! helpers from the JS routes are ported for real in `port::`;
+//! IO-bound handlers/DB lookups stay JS (called out per helper).
+//! `src/napi.rs` stays behind the non-default `napi-compat`
+//! feature; `js-bridge` is a plain dependency.
 
 pub mod js;
 pub mod port;
+#[cfg(feature = "napi-compat")]
+mod napi;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+use serde_json::{Map, Value};
+
+/// `fullModel` for built-in rows (`route.js:21`).
+pub fn full_model(provider: &str, model: &str) -> String {
+    port::full_model(provider, model)
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// `routedModel` (`route.js:23`).
+pub fn routed_model(provider_alias: &str, model: &str) -> String {
+    port::routed_model(provider_alias, model)
 }
 
-#[allow(dead_code)]
-async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -> napi::Result<T> {
-    use futures::FutureExt as _;
-    match std::panic::AssertUnwindSafe(f).catch_unwind().await {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// The custom-models filter (`route.js:51-55`).
+pub fn filter_custom(custom: &[Value], seen_full: &[String], seen_routed: &[String]) -> Vec<Value> {
+    port::filter_custom(custom, seen_full, seen_routed)
 }
 
-/// `GET`.
-#[napi(js_name = "GET")]
-pub async fn get() -> napi::Result<String> {
-    run_async(async move {
-        let mut stdout = String::new();
-        let (ret, error): (serde_json::Value, Option<String>) = match port::get(&mut stdout).await {
-            Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-            Err(e) => (crate::js::undefined(), Some(e)),
-        };
-        let after = serde_json::Map::new();
-        crate::js::to_json(
-            &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
-        )
-    })
-    .await
+/// Shapes one surviving custom row (`route.js:56-76`).
+pub fn shape_custom(m: &Value, alias_to_id: &Map<String, Value>, caps: &Value, aliases: &Map<String, Value>) -> (String, Value) {
+    port::shape_custom(m, alias_to_id, caps, aliases)
 }
 
-/// `PUT`.
-#[napi(js_name = "PUT")]
-pub async fn put(request: String) -> napi::Result<String> {
-    run_async(async move {
-        let request = crate::js::from_json(&request)?;
-        let mut stdout = String::new();
-        let (ret, error): (serde_json::Value, Option<String>) =
-            match port::put(request, &mut stdout).await {
-                Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-                Err(e) => (crate::js::undefined(), Some(e)),
-            };
-        let after = serde_json::Map::new();
-        crate::js::to_json(
-            &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
-        )
-    })
-    .await
+/// `seenFull`/`seenRouted` builders (`route.js:49-50`).
+pub fn seen_sets(models: &[Value]) -> (Vec<String>, Vec<String>) {
+    port::seen_sets(models)
+}
+
+/// PUT body validation core (`route.js:91-93`).
+pub fn put_validation_error(body: &Value) -> Option<Value> {
+    port::put_validation_error(body)
+}
+
+/// PUT duplicate-alias check (`route.js:98-104`).
+pub fn alias_conflict(model_aliases: &Map<String, Value>, model: &str, alias: &str) -> bool {
+    port::alias_conflict(model_aliases, model, alias)
 }

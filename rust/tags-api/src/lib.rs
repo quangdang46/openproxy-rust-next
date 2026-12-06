@@ -1,58 +1,27 @@
-//! JS bindings for `src/app/api/tags/`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
-
-use napi_derive::napi;
+//! Real-Rust port, migrated off the rust-anything scaffold. Pure
+//! helpers from the JS routes are ported for real in `port::`;
+//! IO-bound handlers/DB lookups stay JS (called out per helper).
+//! `src/napi.rs` stays behind the non-default `napi-compat`
+//! feature; `js-bridge` is a plain dependency.
 
 pub mod js;
 pub mod port;
+#[cfg(feature = "napi-compat")]
+mod napi;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+use serde_json::{Map, Value};
+
+/// `CORS_HEADERS` (`route.js:3-7`).
+pub fn cors_headers() -> Map<String, Value> {
+    port::cors_headers()
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// GET body (`route.js:14`).
+pub fn get_body(ollama_models: &Value) -> String {
+    port::get_body(ollama_models)
 }
 
-#[allow(dead_code)]
-async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -> napi::Result<T> {
-    use futures::FutureExt as _;
-    match std::panic::AssertUnwindSafe(f).catch_unwind().await {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
-}
-
-/// `OPTIONS`.
-#[napi(js_name = "OPTIONS")]
-pub async fn options() -> napi::Result<String> {
-    run_async(async move {
-        let out = port::options().await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `GET`.
-#[napi(js_name = "GET")]
-pub async fn get() -> napi::Result<String> {
-    run_async(async move {
-        let out = port::get().await?;
-        crate::js::to_json(&out)
-    })
-    .await
+/// GET headers (`route.js:15`).
+pub fn get_headers() -> Map<String, Value> {
+    port::get_headers()
 }
