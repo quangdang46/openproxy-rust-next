@@ -1201,3 +1201,37 @@ non-product scaffold entries (`_rec-shims`, `js-bridge`,
 `*-oracle-tmp` crates); converting more needs deeper
 IO-boundary extraction or an owner decision — not stub
 relabelling.
+
+### Batch 24 (pure cores continued, 2026-12-06)
+
+Six more crates converted on the same pattern (pure cores
+ported from JS handler/helper bodies; IO stays JS):
+
+- `cli-api` (`cli/src/cli/api/client.js`): `DEFAULT_CONFIG`,
+  `configure` spread merge, token-input assembly
+  (`raw + salt + secret`; SHA-256 itself stays JS), https pick,
+  body-carrying method gate, request-options shaping, and the
+  `makeRequest` response verdicts (400+/error-field failures,
+  parse/network/timeout bodies); all 36 endpoint wrappers stay
+  JS stubs (HTTP IO).
+- Tunnel route wrappers: `tunnel-disable`,
+  `tunnel-tailscale-disable`, `tunnel-tailscale-enable` (catch
+  bodies; tunnel/manager calls stay JS), `tunnel-enable`
+  (catch body + `DNS_WARMUP_DELAY_MS`), and
+  `tunnel-tailscale-install` (sudo-password gate over explicit
+  platform/brew verdicts, progress/done/error SSE data shaping
+  incl. the wrong-password message collapse).
+
+Final pass: 6 crates green (13 tests), first run, no fixes
+needed. Count at this point: 331 of 350 `rust/` crates carry the
+`napi-compat` real-crate marker. The remaining 19 are: three
+interactive CLI crates (`cli-menus`, `cli-terminal-ui` —
+stdio-driven menus; the pure title/format helpers already live
+in `cli-utils`), four provider-pipeline crates
+(`stream`, `stream-handler`, `tailscale` were converted in
+batch 23 as constants/shaping; the live factories remain JS),
+and non-product scaffold entries (`_rec-shims`, `js-bridge`,
+`openai-types`, `openai-to-kiro` recording leftovers, three
+`*-oracle-tmp` crates). No evidenced pure subsets remain in the
+interactive/process crates — further conversion needs an owner
+decision on the IO boundary, not stub relabelling.
