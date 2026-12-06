@@ -1,29 +1,48 @@
-//! The Rust port of `open-sse/providers/registry/`.
-//!
-//! This unit is **pure data**: all 149 modules are `export default {…}`
-//! literals (148 per-provider `RegistryEntry` objects plus `index.js`, which
-//! default-exports the ordered array of entries imported by
-//! `open-sse/providers/index.js`). `rust-anything bridge` refuses the unit
-//! ("exports no functions"), so there is nothing to record or diff — the
-//! entries stay JS-side (`js_only` in `rust-anything.json`) until the
-//! consumer (`open-sse/providers/index.js` `PROVIDERS`/`PROVIDER_MODELS`
-//! build, itself `js_only` in the `provider-registry` crate) is ported.
-//!
-//! Caveats for whoever ports the consumer — the "data" is not fully static:
-//! - 15 files import constants/functions from outside the unit
-//!   (`../shared.js`, `../../config/grokCli.js`, `../../services/nous.js`,
-//!   `../../config/runtimeConfig.js`, `../models/helpers.js`). A naive JSON
-//!   dump of the literals would diverge from the evaluated JS objects.
-//! - `searxng.js` reads `SEARXNG_URL` from env via `envUrl()` — the value is
-//!   machine-dependent.
-//! - `codex.js` computes `models` through `withCodexReviewModels()` (already
-//!   a Rust delegate in the `provider-models` crate).
-//! - `deepseek/glm/kimi/minimax-cn/minimax/xiaomi-mimo/xiaomi-tokenplan`
-//!   spread `CLAUDE_API_HEADERS`
-//!   from `shared.js` into `transport.headers`.
-//! - `claude.js`, `antigravity.js`, `grok-cli.js` interpolate version/URL
-//!   constants into strings via template literals.
-//! - 148 data files exist but `index.js` imports only 147 of them (several
-//!   entries are intentionally not wired into the REGISTRY array).
+//! Pure helper ported from `open-sse/providers/index.js`
+//! (`buildTransport`); the registry tables stay JS-side.
 
 #![forbid(unsafe_code)]
+
+use serde_json::{Map, Value};
+
+/// `PROVIDER_DEFAULTS.format` (`schema.js:54`).
+pub const DEFAULT_FORMAT: &str = "openai";
+
+/// `OAUTH_INJECT_FIELDS` (`index.js:9`).
+pub const OAUTH_INJECT_FIELDS: &[&str] = &["clientId", "clientSecret", "tokenUrl"];
+
+fn truthy(v: &Value) -> bool {
+    match v {
+        Value::Null => false,
+        Value::Bool(b) => *b,
+        Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0 && !f.is_nan()),
+        Value::String(s) => !s.is_empty(),
+        _ => true,
+    }
+}
+
+/// `buildTransport(transport, oauth)` (`index.js:12`): shallow
+/// copy, fill `format` when falsy, inject oauth fields only where
+/// the transport field is `undefined` (absent).
+pub fn build_transport(transport: &Value, oauth: Option<&Value>) -> Value {
+    let mut t: Map<String, Value> = match transport.as_object() {
+        Some(o) => o.clone(),
+        None => Map::new(),
+    };
+    let format_missing = t
+        .get("format")
+        .is_none_or(|v| !truthy(v));
+    if format_missing {
+        t.insert("format".to_string(), Value::String(DEFAULT_FORMAT.into()));
+    }
+    if let Some(oauth_obj) = oauth.and_then(Value::as_object) {
+        for f in OAUTH_INJECT_FIELDS {
+            if !t.contains_key(*f) {
+                if let Some(v) = oauth_obj.get(*f) {
+                    t.insert((*f).to_string(), v.clone());
+                }
+            }
+        }
+    }
+    Value::Object(t)
+}

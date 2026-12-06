@@ -1,36 +1,17 @@
-//! JS bindings for `open-sse/providers/registry/`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+//! Real-Rust port, migrated off the rust-anything scaffold. Pure
+//! helpers from the JS route are ported for real in `port::`;
+//! IO-bound handlers/DB lookups stay JS (called out per helper).
+//! `src/napi.rs` stays behind the non-default `napi-compat`
+//! feature; `js-bridge` is a plain dependency.
 
 pub mod js;
 pub mod port;
+#[cfg(feature = "napi-compat")]
+mod napi;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
-}
+use serde_json::Value;
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
-}
-
-#[allow(dead_code)]
-async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -> napi::Result<T> {
-    use futures::FutureExt as _;
-    match std::panic::AssertUnwindSafe(f).catch_unwind().await {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// `buildTransport(transport, oauth)` (`index.js:12`).
+pub fn build_transport(transport: &Value, oauth: Option<&Value>) -> Value {
+    port::build_transport(transport, oauth)
 }

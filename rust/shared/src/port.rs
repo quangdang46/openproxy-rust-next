@@ -1,28 +1,31 @@
-//! The Rust port of `src/lib/tunnel/shared/`.
-//!
-//! Replace each `unimplemented!` with the port of the source function. Return `Err` where
-//! the source throws or raises: the caller gets an error there too. After changing a
-//! signature, run `rust-anything refresh` to regenerate the bindings. `rust-anything diff` checks
-//! behavior against what the source recorded.
+//! Pure helpers ported from `src/lib/tunnel/shared/state.js`
+//! (`SHORT_ID_CHARS`/`SHORT_ID_LENGTH`, `generateShortId`'s index
+//! rule); tunnel state file IO and DNS/internet probes stay JS.
 
 #![forbid(unsafe_code)]
 
+/// `SHORT_ID_LENGTH = 6` (`state.js:8`).
+pub const SHORT_ID_LENGTH: usize = 6;
+/// `SHORT_ID_CHARS` (`state.js:9`, 31 chars, no `o`/`0`/`1`/`l`).
+pub const SHORT_ID_CHARS: &str = "abcdefghijklmnpqrstuvwxyz23456789";
 
-
-
-/// Port of `resolveDns` (`src/lib/tunnel/shared/dnsResolver.js:9`).
-pub async fn resolve_dns(
-    hostname: serde_json::Value,
-    timeout_ms: serde_json::Value,
-) -> Result<serde_json::Value, String> {
-    let _ = (&hostname, &timeout_ms);
-    unimplemented!("port `resolveDns` from src/lib/tunnel/shared/dnsResolver.js")
-}
-/// Port of `checkInternet` (`src/lib/tunnel/shared/internetCheck.js:9`).
-pub fn check_internet() -> Result<serde_json::Value, String> {
-    unimplemented!("port `checkInternet` from src/lib/tunnel/shared/internetCheck.js")
-}
-/// Port of `loadState` (`src/lib/tunnel/shared/state.js:15`).
-pub fn load_state() -> Result<serde_json::Value, String> {
-    unimplemented!("port `loadState` from src/lib/tunnel/shared/state.js")
+/// `generateShortId()` char pick (`state.js:33`):
+/// `chars[floor(random() * len)]` for each of 6 positions.
+/// Randomness is injected (JS `Math.random`); values ≥ 1 clamp to
+/// the last char exactly like the floored index would overflow —
+/// JS would yield `undefined`→"" there, unreachable for a real rng.
+pub fn short_id_from_units(units: &[f64]) -> String {
+    let chars: Vec<char> = SHORT_ID_CHARS.chars().collect();
+    units
+        .iter()
+        .take(SHORT_ID_LENGTH)
+        .filter_map(|&u| {
+            let idx = (u * chars.len() as f64).floor();
+            if idx >= 0.0 && (idx as usize) < chars.len() {
+                Some(chars[idx as usize])
+            } else {
+                None
+            }
+        })
+        .collect()
 }

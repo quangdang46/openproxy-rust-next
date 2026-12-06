@@ -996,3 +996,23 @@ exists for these crates.
 
 Unit expectations derive from the JS helpers; no recorded corpus
 exists for these crates.
+
+### Batch 18 (pure helpers, 2026-12-06)
+
+- `provider-registry-data` — `build_transport` (`index.js:12`).
+- `bypass-handler` — bypass decision core, `get_text`,
+  `openai_response`, `openai_streaming_chunks`,
+  `merge_chunks_to_response`, naming title
+  (`bypassHandler.js:11,105,219,277`); translator/`Response`
+  plumbing stays JS.
+- `api-oauth-zed-import` — POST input normalisation
+  (`route.js:18`).
+- `oidc-callback` — `clear_oidc_cookies` names (`route.js:14`).
+- `shared` — `generateShortId` index rule (`state.js:33`),
+  randomness injected.
+- `tunnel-cloudflare` — platform binary tables,
+  `get_download_url`, quick-tunnel protocol set
+  (`cloudflared.js:15,43`).
+
+Unit expectations derive from the JS helpers; no recorded corpus
+exists for these crates.
