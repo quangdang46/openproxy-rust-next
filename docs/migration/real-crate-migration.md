@@ -843,6 +843,10 @@ Crates converted to the real-API pattern (hybrid: typed API default +
 - `chat-core` — **real** (6/7 exports covered; `saveUsageStats` stdout sink has no corpus rows, stays via `port::`). Typed wrappers delegate to graduated `port::`; 516-case corpus replay.
 - `lib-auth` — **real** (8 corpus exports covered; `checkLock`/`recordFail` cookie-store state helpers and SAML instance/metadata builders have no corpus rows, stay via `port::`). Typed wrappers delegate to graduated `port::`; 503-case corpus replay.
 
+- `cowork-mcp-registry` — **real (pure subset)**. `is_direct_connect(&Value)` ports `route.js:16`; the `GET` fetch/cache handler stays JS (`js_only`). Unit tests derived from the JS original (no corpus exists).
+- `version-route` — **real (pure subset)**. `compare_versions(&str, &str)` ports `route.js:33`; the npm-fetch `GET` handler stays JS (`js_only`). Unit tests derived from the JS original.
+- `muse-web-prompt` — **real**. `message_turns(&Value)` / `flatten_messages(&Value)` delegate to the graduated 728-line `port::`; smoke unit tests (no corpus exists).
+
 ## 7. Risks / open questions
 
 - **JS call sites**: every migrated crate's `index.cjs` is `require`d by a
