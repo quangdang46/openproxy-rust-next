@@ -1,35 +1,37 @@
-//! The Rust port of `open-sse/utils/requestLogger.js`.
-//!
-//! Every export stays JS-side (`js_only` in `rust-anything.json`):
-//! - `createRequestLogger` lazily imports `fs`/`path`, resolves `LOGS_DIR`
-//!   under the data dir, and returns a logger closure — IO + closure state.
-//! - `logError` appends JSON lines to `~/.9router/logs/<provider>-<date>.log`
-//!   via `fs.appendFileSync` — filesystem IO.
-//! - `logRequest`/`logResponse` are exported no-ops (`export function
-//!   logRequest() {}`) — the bridge keeps return-nothing functions in JS
-//!   because a Rust port that does nothing would pass vacuously.
-//!
-//! The stubs below exist only so the generated `lib.rs` compiles;
-//! `index.cjs` re-exports the JS originals for every name.
+//! Pure helpers ported from `open-sse/utils/requestLogger.js`
+//! (`formatTimestamp`, the `safeModel` slug rule in
+//! `createLogSession`, `maskSensitiveHeaders` — currently a
+//! pass-through); session/file IO stays JS.
 
 #![forbid(unsafe_code)]
 
-/// Port of `createRequestLogger` (`open-sse/utils/requestLogger.js:117`) — js_only.
-pub async fn create_request_logger(
-    source_format: String,
-    target_format: String,
-    model: String,
-) -> Result<serde_json::Value, String> {
-    let _ = (&source_format, &target_format, &model);
-    Err("js_only: createRequestLogger — lazy fs/path import + LOGS_DIR resolution + returned logger closure — IO-bound, stays JS".into())
+use serde_json::Value;
+
+/// `formatTimestamp(date)` (`requestLogger.js:24`): local-time
+/// `YYYYMMDD_HHMMSS_mmm`. The date parts arrive pre-broken-down
+/// (JS `Date` getters) so the helper stays deterministic.
+pub fn format_timestamp(year: i32, month: u32, day: u32, hour: u32, minute: u32, second: u32, ms: u32) -> String {
+    format!(
+        "{year}{month:02}{day:02}_{hour:02}{minute:02}{second:02}_{ms:03}"
+    )
 }
 
-/// Port of `logError` (`open-sse/utils/requestLogger.js:234`) — js_only.
-pub fn log_error(
-    provider: serde_json::Value,
-    arg1: serde_json::Value,
-    _stdout: &mut String,
-) -> Result<(), String> {
-    let _ = (&provider, &arg1);
-    Err("js_only: logError — fs.appendFileSync to ~/.9router/logs — IO-bound, stays JS".into())
+/// `(model || "unknown").replace(/[/:]/g, "-")` (`requestLogger.js:47`).
+pub fn safe_model(model: Option<&str>) -> String {
+    model
+        .filter(|m| !m.is_empty())
+        .unwrap_or("unknown")
+        .chars()
+        .map(|c| if c == '/' || c == ':' { '-' } else { c })
+        .collect()
+}
+
+/// `maskSensitiveHeaders(headers)` (`requestLogger.js:73`):
+/// masking is disabled upstream — falsy gives `{}`, otherwise a
+/// shallow copy of the headers object.
+pub fn mask_sensitive_headers(headers: Option<&Value>) -> Value {
+    match headers {
+        None | Some(Value::Null) => Value::Object(Default::default()),
+        Some(v) => v.clone(),
+    }
 }

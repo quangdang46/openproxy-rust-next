@@ -975,3 +975,24 @@ exists for these crates.
 
 Unit expectations derive from the JS helpers; no recorded corpus
 exists for these crates.
+
+### Batch 17 (pure route helpers, 2026-12-06)
+
+- `v1-models` — `parse_openai_style_models`, `model_kind`,
+  `infer_kind_from_unknown_model_id`, `provider_matches_kinds`,
+  `combo_matches_kinds` (`route.js:172,195,203,270,280`).
+- `cursor-auto-import` — `normalize`/`normalize_trimmed`
+  (`route.js:65,121`).
+- `mitm-cert` — `LINUX_CERT_PATHS` + selection rule,
+  PEM→DER→SHA1 fingerprint formatting (`install.js:11,21,33`).
+- `usage-request-details` — `redacted_details` (`route.js:56`).
+- `request-logger` — `format_timestamp`, `safe_model`,
+  `mask_sensitive_headers` (pass-through) (`requestLogger.js:24,47,73`).
+- `elevenlabs-voices` — `add_to_lang` grouping/dedupe +
+  primary/verified loop (`route.js:28,48`).
+- `ollama-transform` — SSE→NDJSON state machine core of
+  `transformToOllama` (`ollamaTransform.js`); stream plumbing
+  stays JS.
+
+Unit expectations derive from the JS helpers; no recorded corpus
+exists for these crates.

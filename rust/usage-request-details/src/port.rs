@@ -1,19 +1,35 @@
-//! The Rust port of `src/app/api/usage/request-details/`.
-//!
-//! `GET` stays JS-side (`js_only` in rust-anything.json): it parses query
-//! params, awaits `getRequestDetails(filter)` (`@/lib/usageDb` — SQLite/JSON
-//! IO), redacts conversation payload keys, and returns `NextResponse.json`.
-//! The binding below exists only so the generated `lib.rs` compiles; it
-//! returns `Err` and is never the source of truth — `enable` rewires the JS
-//! original for js_only exports.
+//! Pure helper ported from
+//! `src/app/api/usage/request-details/route.js`
+//! (`redactedDetails`); the GET handler (DB IO) stays JS.
 
 #![forbid(unsafe_code)]
 
-/// Port of `GET` (`src/app/api/usage/request-details/route.js:8`).
-///
-/// `js_only`: Next.js route handler — query-param filtering + usageDb read +
-/// payload redaction + `NextResponse.json`; IO-bound.
-pub async fn get(request: serde_json::Value) -> Result<serde_json::Value, String> {
-    let _ = &request;
-    Err("js_only: GET is a Next.js route handler (usageDb IO + redaction + NextResponse), stays JS-side".to_string())
+use serde_json::{json, Value};
+
+/// Keys replaced with `{"redacted": true}` when present
+/// (`route.js:58`).
+pub const REDACTED_KEYS: &[&str] = &["request", "providerRequest", "providerResponse", "response"];
+
+/// `redactedDetails(details)`: shallow-copies each detail,
+/// replacing the four payload keys (when the key exists, even if
+/// null) with `{"redacted": true}`.
+pub fn redacted_details(details: &[Value]) -> Value {
+    let mut out = Vec::with_capacity(details.len());
+    for d in details {
+        let mut copy = d.clone();
+        if let Some(obj) = copy.as_object_mut() {
+            for key in REDACTED_KEYS {
+                if obj.contains_key(*key) {
+                    obj.insert((*key).to_string(), json!({"redacted": true}));
+                }
+            }
+        }
+        out.push(copy);
+    }
+    Value::Array(out)
+}
+
+/// GET handler — IO; stays JS.
+pub async fn get() -> Result<Value, String> {
+    Err("js_only: GET route handler (DB IO) stays JS".to_string())
 }

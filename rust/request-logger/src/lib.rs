@@ -1,72 +1,28 @@
-//! JS bindings for `open-sse/utils/requestLogger.js`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
-
-use napi_derive::napi;
+//! Real-Rust port, migrated off the rust-anything scaffold. Pure
+//! helpers from the JS route are ported for real in `port::`;
+//! IO-bound handlers/DB lookups stay JS (called out per helper).
+//! `src/napi.rs` stays behind the non-default `napi-compat`
+//! feature; `js-bridge` is a plain dependency.
 
 pub mod js;
 pub mod port;
 pub mod utf16;
+#[cfg(feature = "napi-compat")]
+mod napi;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+use serde_json::Value;
+
+/// `formatTimestamp` (`requestLogger.js:24`) over broken-down date parts.
+pub fn format_timestamp(year: i32, month: u32, day: u32, hour: u32, minute: u32, second: u32, ms: u32) -> String {
+    port::format_timestamp(year, month, day, hour, minute, second, ms)
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// `(model || "unknown")` with `/` and `:` replaced (`requestLogger.js:47`).
+pub fn safe_model(model: Option<&str>) -> String {
+    port::safe_model(model)
 }
 
-#[allow(dead_code)]
-async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -> napi::Result<T> {
-    use futures::FutureExt as _;
-    match std::panic::AssertUnwindSafe(f).catch_unwind().await {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
-}
-
-/// `createRequestLogger`.
-#[napi(js_name = "createRequestLogger")]
-pub async fn create_request_logger(
-    source_format: String,
-    target_format: String,
-    model: String,
-) -> napi::Result<String> {
-    run_async(async move {
-        let out = port::create_request_logger(source_format, target_format, model).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `logError`.
-#[napi(js_name = "logError")]
-pub fn log_error(provider: String, arg1: String) -> napi::Result<String> {
-    run(move || {
-        let provider = crate::js::from_json(&provider)?;
-        let arg1 = crate::js::from_json(&arg1)?;
-        let mut stdout = String::new();
-        let (ret, error): (serde_json::Value, Option<String>) =
-            match port::log_error(provider, arg1, &mut stdout) {
-                Ok(_) => (crate::js::undefined(), None),
-                Err(e) => (crate::js::undefined(), Some(e)),
-            };
-        let after = serde_json::Map::new();
-        crate::js::to_json(
-            &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
-        )
-    })
+/// `maskSensitiveHeaders` (`requestLogger.js:73`, pass-through).
+pub fn mask_sensitive_headers(headers: Option<&Value>) -> Value {
+    port::mask_sensitive_headers(headers)
 }

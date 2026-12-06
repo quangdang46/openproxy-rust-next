@@ -1,87 +1,38 @@
-//! JS bindings for `src/app/api/v1/models/`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
-
-use napi_derive::napi;
+//! Real-Rust port, migrated off the rust-anything scaffold. Pure
+//! helpers from the JS route are ported for real in `port::`;
+//! IO-bound handlers/DB lookups stay JS (called out per helper).
+//! `src/napi.rs` stays behind the non-default `napi-compat`
+//! feature; `js-bridge` is a plain dependency.
 
 pub mod js;
 pub mod port;
 pub mod utf16;
+#[cfg(feature = "napi-compat")]
+mod napi;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+use serde_json::Value;
+
+/// `parseOpenAIStyleModels(data)` (`route.js:172`).
+pub fn parse_openai_style_models(data: &Value) -> Value {
+    port::parse_openai_style_models(data)
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// `modelKind(model)` (`route.js:195`).
+pub fn model_kind(model: &Value) -> &'static str {
+    port::model_kind(model)
 }
 
-#[allow(dead_code)]
-async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -> napi::Result<T> {
-    use futures::FutureExt as _;
-    match std::panic::AssertUnwindSafe(f).catch_unwind().await {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// `inferKindFromUnknownModelId(modelId)` (`route.js:203`).
+pub fn infer_kind_from_unknown_model_id(model_id: &str) -> &'static str {
+    port::infer_kind_from_unknown_model_id(model_id)
 }
 
-/// `buildModelsList`.
-#[napi(js_name = "buildModelsList")]
-pub async fn build_models_list(kind_filter: Vec<String>, options: String) -> napi::Result<String> {
-    run_async(async move {
-        let options = crate::js::from_json(&options)?;
-        let mut stdout = String::new();
-        let (ret, error): (serde_json::Value, Option<String>) =
-            match port::build_models_list(kind_filter, options, &mut stdout).await {
-                Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-                Err(e) => (crate::js::undefined(), Some(e)),
-            };
-        let after = serde_json::Map::new();
-        crate::js::to_json(
-            &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
-        )
-    })
-    .await
+/// `providerMatchesKinds(provider, kindFilter)` (`route.js:270`).
+pub fn provider_matches_kinds(provider: Option<&Value>, kind_filter: &[&str]) -> bool {
+    port::provider_matches_kinds(provider, kind_filter)
 }
 
-/// `OPTIONS`.
-#[napi(js_name = "OPTIONS")]
-pub async fn options() -> napi::Result<String> {
-    run_async(async move {
-        let out = port::options().await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `GET`.
-#[napi(js_name = "GET")]
-pub async fn get(request: String) -> napi::Result<String> {
-    run_async(async move {
-        let request = crate::js::from_json(&request)?;
-        let mut stdout = String::new();
-        let (ret, error): (serde_json::Value, Option<String>) =
-            match port::get(request, &mut stdout).await {
-                Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-                Err(e) => (crate::js::undefined(), Some(e)),
-            };
-        let after = serde_json::Map::new();
-        crate::js::to_json(
-            &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
-        )
-    })
-    .await
+/// `comboMatchesKinds(combo, kindFilter)` (`route.js:280`).
+pub fn combo_matches_kinds(combo: &Value, kind_filter: &[&str]) -> bool {
+    port::combo_matches_kinds(combo, kind_filter)
 }

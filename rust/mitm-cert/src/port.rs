@@ -1,47 +1,99 @@
-//! The Rust port of `src/mitm/cert/`.
-//!
-//! All exports stay JS-side (`js_only` in rust-anything.json): the unit is
-//! a CommonJS MITM certificate manager where every export touches the
-//! filesystem (`fs.existsSync`/`readFileSync`/`writeFileSync` under
-//! `MITM_DIR`), `node-forge` key/cert objects that cannot cross the JSON
-//! wire, `crypto`/`Math.random`/`Date.now` entropy, and `child_process`
-//! (`security`, `certutil`, `execWithPassword`). There is no portable
-//! pure surface. The bindings below exist only so the generated `lib.rs`
-//! compiles; they are never reached because `index.cjs` re-exports the JS
-//! originals for js_only exports at enable time.
+//! Pure helpers ported from `src/mitm/cert/install.js`
+//! (`LINUX_CERT_PATHS` table, the `getLinuxCertConfig` selection
+//! rule, `getCertFingerprint`'s PEM→DER→SHA1 formatting);
+//! cert generation/install IO stays JS.
 
 #![forbid(unsafe_code)]
 
+use serde_json::{json, Value};
+use sha1::{Digest, Sha1};
 
+/// `LINUX_CERT_PATHS` (`install.js:11`).
+pub const LINUX_CERT_PATHS: &[(&str, &str)] = &[
+    ("/usr/local/share/ca-certificates", "update-ca-certificates"),
+    ("/etc/ca-certificates/trust-source/anchors", "update-ca-trust"),
+    ("/etc/pki/ca-trust/source/anchors", "update-ca-trust"),
+    ("/etc/pki/trust/anchors", "update-ca-certificates"),
+];
 
+/// `ROOT_CA_CN` (`install.js:30`).
+pub const ROOT_CA_CN: &str = "9Router MITM Root CA";
 
-
-
-/// Port of `generateCert` (`src/mitm/cert/generate.js:10`).
-pub fn generate_cert() -> Result<serde_json::Value, String> {
-    unimplemented!("port `generateCert` from src/mitm/cert/generate.js")
+/// `getLinuxCertConfig` selection (`install.js:21`): first config
+/// whose `dir` exists, else the Debian default (`[0]`). Existence
+/// is probed by the caller (fs IO stays JS).
+pub fn linux_cert_config(existing_dirs: &[&str]) -> Value {
+    for (dir, cmd) in LINUX_CERT_PATHS {
+        if existing_dirs.contains(dir) {
+            return json!({"dir": dir, "cmd": cmd});
+        }
+    }
+    json!({"dir": LINUX_CERT_PATHS[0].0, "cmd": LINUX_CERT_PATHS[0].1})
 }
-/// Port of `checkCertInstalled` (`src/mitm/cert/install.js:42`).
-pub async fn check_cert_installed(
-    cert_path: serde_json::Value,
-) -> Result<serde_json::Value, String> {
-    let _ = &cert_path;
-    unimplemented!("port `checkCertInstalled` from src/mitm/cert/install.js")
+
+/// `getCertFingerprint` formatting (`install.js:33`): strip PEM
+/// armour and whitespace, base64-decode, SHA1, uppercase hex
+/// grouped in byte pairs joined by `:`.
+pub fn cert_fingerprint_from_pem(pem: &str) -> String {
+    let mut body = String::new();
+    let mut rest = pem;
+    loop {
+        match rest.find("-----") {
+            Some(start) => {
+                match rest[start + 5..].find("-----") {
+                    Some(off) => {
+                        let end = off + 5;
+                        body.push_str(&rest[..start]);
+                        rest = &rest[start + end + 5..];
+                    }
+                    None => {
+                        body.push_str(&rest[..start]);
+                        break;
+                    }
+                }
+            }
+            None => {
+                body.push_str(rest);
+                break;
+            }
+        }
+    }
+    let b64: String = body.chars().filter(|c| !c.is_whitespace()).collect();
+    let der = base64_decode(&b64);
+    let digest = Sha1::digest(&der);
+    digest
+        .iter()
+        .map(|b| format!("{b:02X}"))
+        .collect::<Vec<_>>()
+        .join(":")
 }
-/// Port of `loadRootCA` (`src/mitm/cert/rootCA.js:98`).
-pub fn load_root_ca() -> Result<serde_json::Value, String> {
-    unimplemented!("port `loadRootCA` from src/mitm/cert/rootCA.js")
-}
-/// Port of `generateLeafCert` (`src/mitm/cert/rootCA.js:115`).
-pub fn generate_leaf_cert(
-    domain: serde_json::Value,
-    root_ca: serde_json::Value,
-) -> Result<serde_json::Value, String> {
-    let _ = (&domain, &root_ca);
-    unimplemented!("port `generateLeafCert` from src/mitm/cert/rootCA.js")
-}
-/// Port of `isCertExpired` (`src/mitm/cert/rootCA.js:12`).
-pub fn is_cert_expired(cert_path: serde_json::Value) -> Result<serde_json::Value, String> {
-    let _ = &cert_path;
-    unimplemented!("port `isCertExpired` from src/mitm/cert/rootCA.js")
+
+/// Minimal standard-base64 decoder (Buffer.from(x, "base64")
+/// semantics: invalid chars skipped, padding optional).
+fn base64_decode(s: &str) -> Vec<u8> {
+    fn val(c: u8) -> Option<u32> {
+        match c {
+            b'A'..=b'Z' => Some((c - b'A') as u32),
+            b'a'..=b'z' => Some((c - b'a' + 26) as u32),
+            b'0'..=b'9' => Some((c - b'0' + 52) as u32),
+            b'+' => Some(62),
+            b'/' => Some(63),
+            _ => None,
+        }
+    }
+    let vals: Vec<u32> = s.bytes().filter_map(val).collect();
+    let mut out = Vec::with_capacity(vals.len() * 3 / 4);
+    for chunk in vals.chunks(4) {
+        let mut acc: u32 = 0;
+        for (i, v) in chunk.iter().enumerate() {
+            acc |= v << (18 - 6 * i);
+        }
+        match chunk.len() {
+            4 => out.extend_from_slice(&acc.to_be_bytes()[1..]),
+            3 => out.extend_from_slice(&acc.to_be_bytes()[1..3]),
+            2 => out.push((acc >> 16) as u8),
+            _ => {}
+        }
+    }
+    out
 }

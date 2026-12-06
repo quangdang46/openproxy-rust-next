@@ -1,21 +1,35 @@
-//! The Rust port of `src/app/api/oauth/cursor/auto-import/`.
-//!
-//! `GET` stays JS-side (`js_only` in rust-anything.json): it is a Next.js
-//! route handler that probes the filesystem (`fs.access`, `os.homedir`),
-//! spawns `sqlite3`/`which` via `child_process`, reads Cursor's
-//! `state.vscdb` through better-sqlite3, and builds a `NextResponse` — all
-//! IO-bound. The private helpers (`getCandidatePaths`, `normalize`,
-//! `extractTokensVia*`) are not module exports, so they have no bridge
-//! surface either. The binding below exists only so the generated `lib.rs`
-//! compiles; it is never reached because `index.cjs` re-exports the JS
-//! original for js_only exports at enable time.
+//! Pure helper ported from
+//! `src/app/api/oauth/cursor/auto-import/route.js` (`normalize`,
+//! three identical copies at `:65,90,121`); token extraction
+//! (sqlite/exec IO) stays JS.
 
 #![forbid(unsafe_code)]
 
-/// Port of `GET` (`src/app/api/oauth/cursor/auto-import/route.js:177`).
-///
-/// The original prints: write what it prints to `stdout`, which the caller then prints. `record` keeps the arguments after each call and the output; `diff` compares both.
-pub async fn get(stdout: &mut String) -> Result<serde_json::Value, String> {
-    let _ = &stdout;
-    unimplemented!("port `GET` from src/app/api/oauth/cursor/auto-import/route.js")
+use serde_json::Value;
+
+/// `normalize(value)`: non-strings pass through; a string that
+/// JSON-parses to a string unwraps one level; anything else
+/// (parse failure, non-string JSON) stays as-is.
+pub fn normalize(value: &Value) -> Value {
+    let Some(s) = value.as_str() else {
+        return value.clone();
+    };
+    match serde_json::from_str::<Value>(s) {
+        Ok(Value::String(inner)) => Value::String(inner),
+        _ => value.clone(),
+    }
+}
+
+/// CLI variant (`route.js:121`): trims first, then the same unwrap.
+pub fn normalize_trimmed(raw: &str) -> String {
+    let trimmed = raw.trim();
+    match serde_json::from_str::<Value>(trimmed) {
+        Ok(Value::String(inner)) => inner,
+        _ => trimmed.to_string(),
+    }
+}
+
+/// GET handler — IO; stays JS.
+pub async fn get() -> Result<Value, String> {
+    Err("js_only: GET route handler (IO) stays JS".to_string())
 }
