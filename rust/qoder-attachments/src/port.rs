@@ -261,7 +261,7 @@ fn concat_arg_error(v: &Value) -> String {
                             "-0" => -0.0,
                             _ => s.parse::<f64>().unwrap_or(f64::NAN),
                         };
-                        return format!("Received type number ({})", crate::js::number_to_string(f));
+                        format!("Received type number ({})", crate::js::number_to_string(f))
                     }
                     "$map" => "Received an instance of Map".into(),
                     "$set" => "Received an instance of Set".into(),
@@ -278,6 +278,10 @@ fn concat_arg_error(v: &Value) -> String {
                             })
                             .unwrap_or_default();
                         format!("Received type string ('{text}')")
+                    }
+                    "$bigint" => {
+                        let s = o.get("$bigint").and_then(|x| x.as_str()).unwrap_or("");
+                        format!("Received type bigint ({s}n)")
                     }
                     _ => "Received an instance of Object".into(),
                 }

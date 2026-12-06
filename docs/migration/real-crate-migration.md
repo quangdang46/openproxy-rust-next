@@ -823,6 +823,12 @@ Crates converted to the real-API pattern (hybrid: typed API default +
 - `kimchi-strip` — **real** (1 export). `strip_reasoning_content(&Value)` delegates to graduated `port::`; 20-case corpus replay (`$undefined` marker preserved).
 - `minimax-code-lease` — **BLOCKED/stub**: `src/port.rs` (110 lines) is 14× `unimplemented!()` — never actually ported. Real-crate conversion needs a true port from `open-sse/services/minimaxCodeLease.js` first; do not mark real until then.
 
+- `lib-db-repos` — **real** (1 export). `merge_with_defaults(&Value)` delegates to graduated `port::`; 42-case corpus replay.
+- `qoder-attachments` — **real** (2 exports). `build_multipart_file(&Value, &Value)` / `clear_qoder_upload_cache()` delegate to graduated `port::`; 135-case corpus replay.
+- `sse-antigravity-quota` — **real** (2 exports). `get_antigravity_model_family(&Value)` / `get_antigravity_model_quota(&Value, &Value)` delegate to graduated `port::`; 198-case corpus replay.
+- `systemone-core` — **real** (1 export). `build_systemone_url(&Value, &Value)` delegates to graduated `port::`; 89-case corpus replay.
+- `oauth-credential-manager` — **real** (6 exports). Typed wrappers delegate to graduated `port::`; 734-case corpus replay.
+
 ## 7. Risks / open questions
 
 - **JS call sites**: every migrated crate's `index.cjs` is `require`d by a

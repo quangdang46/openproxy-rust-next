@@ -258,6 +258,18 @@ fn js_number(v: &Value) -> f64 {
     crate::js::as_number(v).unwrap_or(f64::NAN)
 }
 
+/// `remainingPercentage` as a JS number, including the corpus's
+/// `{"$num": "-5"}` framing for ordinary finite numbers (which
+/// `crate::js::as_number` does not accept — it only knows the
+/// NaN/Infinity/-0 markers). `None` when not a JS number at all.
+fn rp_number(v: &Value) -> Option<f64> {
+    crate::js::as_number(v).or_else(|| {
+        marker(v, "$num")
+            .and_then(|s| s.as_str())
+            .and_then(|s| s.parse::<f64>().ok())
+    })
+}
+
 /// `{...c, resetMs}`: own enumerable string-keyed props of `c` plus `resetMs`.
 fn spread_with_reset_ms(c: &Value, reset_ms: f64) -> Value {
     let mut out = Map::new();
@@ -421,8 +433,10 @@ pub fn get_antigravity_model_quota(
             continue;
         };
         // JS `!(rp <= 0)`: NaN and positives skip; zero/negatives proceed.
-        let rp_num = js_number(&rp);
-        if js_typeof(&rp) != "number" || rp_num.is_nan() || rp_num > 0.0 {
+        let Some(rp_num) = rp_number(&rp) else {
+            continue;
+        };
+        if rp_num.is_nan() || rp_num > 0.0 {
             continue;
         }
         match prop(c, &utf16::units("resetAt")) {
@@ -473,7 +487,7 @@ pub fn get_antigravity_model_quota(
             js_truthy(c)
                 && js_typeof(c) == "object"
                 && prop(c, &utf16::units("remainingPercentage"))
-                    .is_some_and(|v| js_typeof(&v) == "number")
+                    .is_some_and(|v| rp_number(&v).is_some())
         })
         .collect();
     if valid.is_empty() {
@@ -481,10 +495,10 @@ pub fn get_antigravity_model_quota(
     }
     crate::js::sort(&mut valid, |a, b| {
         let na = prop(a, &utf16::units("remainingPercentage"))
-            .map(|v| js_number(&v))
+            .and_then(|v| rp_number(&v))
             .unwrap_or(f64::NAN);
         let nb = prop(b, &utf16::units("remainingPercentage"))
-            .map(|v| js_number(&v))
+            .and_then(|v| rp_number(&v))
             .unwrap_or(f64::NAN);
         na - nb
     });
