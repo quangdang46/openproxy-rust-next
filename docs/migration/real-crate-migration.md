@@ -821,7 +821,7 @@ Crates converted to the real-API pattern (hybrid: typed API default +
 - `browser-profile-cache` — **real** (1 export). `format_bytes(&Value) -> Result<Value, String>` delegates to graduated `port::` (js-bridge plain dep; wire/napi behind `napi-compat`); 43-case corpus replay.
 - `chat-core-file` — **real** (2 exports). `strip_continuity_fields(&Value)` / `is_token_expiring_soon(&Value, &Value)` delegate to graduated `port::`; 108-case corpus replay.
 - `kimchi-strip` — **real** (1 export). `strip_reasoning_content(&Value)` delegates to graduated `port::`; 20-case corpus replay (`$undefined` marker preserved).
-- `minimax-code-lease` — **BLOCKED/stub**: `src/port.rs` (110 lines) is 14× `unimplemented!()` — never actually ported. Real-crate conversion needs a true port from `open-sse/services/minimaxCodeLease.js` first; do not mark real until then.
+- `minimax-code-lease` — **real (pure subset, ported 2026-12-06)**. `is_lease_connection`/`resolve_mcode_data_dir`/`resolve_lease_endpoint`/`encode_frame` + `FrameDecoder` ported for real from `minimaxCodeLease.js` and corpus-verified (139 fn rows + 200 class rows); fs/socket/token-manager helpers stay JS (`js_only` `Err` stubs in `port::`).
 
 - `lib-db-repos` — **real** (1 export). `merge_with_defaults(&Value)` delegates to graduated `port::`; 42-case corpus replay.
 - `qoder-attachments` — **real** (2 exports). `build_multipart_file(&Value, &Value)` / `clear_qoder_upload_cache()` delegate to graduated `port::`; 135-case corpus replay.
