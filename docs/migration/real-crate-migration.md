@@ -863,6 +863,9 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   stream construction). They stay scaffold/js_only until an owner
   decision on the IO boundary.
 
+- `api-cli-tools-codewhale-settings` / `api-forge-settings` — **real (pure subset)**. `has_9_router_config(&str)` + `normalize_base_url_v1(&str)` ported from each `route.js:33,97`; GET/POST/DELETE IO handlers stay JS (`js_only` Err stubs).
+- `api-cli-tools-grok-build-settings` — **real (pure subset)**. `has_9_router_config(&Value)` (`route.js:74`) + `explicit_context_window(&Value)` (`route.js:49` explicit branch); IO handlers stay JS.
+
 ## 7. Risks / open questions
 
 - **JS call sites**: every migrated crate's `index.cjs` is `require`d by a

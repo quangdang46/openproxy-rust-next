@@ -1,28 +1,39 @@
-//! The Rust port of `src/app/api/cli-tools/codewhale-settings/`.
-//!
-//! Replace each `unimplemented!` with the port of the source function. Return `Err` where
-//! the source throws or raises: the caller gets an error there too. After changing a
-//! signature, run `rust-anything refresh` to regenerate the bindings. `rust-anything diff` checks
-//! behavior against what the source recorded.
+//! Pure helpers ported from
+//! `src/app/api/cli-tools/codewhale-settings/route.js`; route
+//! handlers (fs/exec/NextResponse) stay JS.
 
 #![forbid(unsafe_code)]
 
-// Every export is js_only (see rust-anything.json): the stubs below exist
-// only so the crate binds; the JS wrapper keeps the original handlers.
-
-
-
-
-/// Port of `GET` (`src/app/api/cli-tools/codewhale-settings/route.js:46`).
-pub async fn get() -> Result<serde_json::Value, String> {
-    unimplemented!("port `GET` from src/app/api/cli-tools/codewhale-settings/route.js")
+/// `has9RouterConfig(content)` (`route.js:33`) — falsy content ->
+/// false; else contains the managed-by marker or the local port.
+pub fn has_9_router_config(content: &str) -> bool {
+    if content.is_empty() {
+        return false;
+    }
+    content.contains("managed by 9Router") || content.contains("localhost:20128")
 }
-/// Port of `POST` (`src/app/api/cli-tools/codewhale-settings/route.js:74`).
+
+/// Base-URL `/v1` normalisation from the POST handler (`route.js:97`).
+pub fn normalize_base_url_v1(base_url: &str) -> String {
+    if base_url.ends_with("/v1") {
+        base_url.to_string()
+    } else {
+        format!("{base_url}/v1")
+    }
+}
+
+/// GET handler — fs/exec/NextResponse IO; stays JS.
+pub async fn get() -> Result<serde_json::Value, String> {
+    Err("js_only: GET route handler (fs/exec IO) stays JS".to_string())
+}
+
+/// POST handler — fs/exec/NextResponse IO; stays JS.
 pub async fn post(request: serde_json::Value) -> Result<serde_json::Value, String> {
     let _ = &request;
-    unimplemented!("port `POST` from src/app/api/cli-tools/codewhale-settings/route.js")
+    Err("js_only: POST route handler (fs/exec IO) stays JS".to_string())
 }
-/// Port of `DELETE` (`src/app/api/cli-tools/codewhale-settings/route.js:120`).
+
+/// DELETE handler — fs IO; stays JS.
 pub async fn delete() -> Result<serde_json::Value, String> {
-    unimplemented!("port `DELETE` from src/app/api/cli-tools/codewhale-settings/route.js")
+    Err("js_only: DELETE route handler (fs IO) stays JS".to_string())
 }
