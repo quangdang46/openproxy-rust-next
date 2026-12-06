@@ -19,7 +19,7 @@ use std::collections::HashMap;
 
 use serde_json::{Map, Value, json};
 
-use crate::js;
+use js_bridge::js;
 
 // ————————————————————————————————————————————————————————————————————
 // JS value helpers (wire markers: $undefined, $num, $utf16, $date, $buffer…)

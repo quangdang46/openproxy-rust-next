@@ -68,7 +68,7 @@ fn js_truthy(v: &Value) -> bool {
         "object" => v != &Value::Null,
         "boolean" => v == &Value::Bool(true),
         "number" => match marker(v) {
-            Some(("$num", _)) => crate::js::as_number(v)
+            Some(("$num", _)) => js_bridge::js::as_number(v)
                 .map(|f| f != 0.0 && !f.is_nan())
                 .unwrap_or(false),
             _ => v.as_f64().map(|f| f != 0.0 && !f.is_nan()).unwrap_or(false),
@@ -92,7 +92,7 @@ fn string_units_of(v: &Value) -> Vec<u16> {
                     .collect()
             })
             .unwrap_or_default(),
-        _ => crate::js::string_units(v).unwrap_or_default(),
+        _ => js_bridge::js::string_units(v).unwrap_or_default(),
     }
 }
 
@@ -101,7 +101,7 @@ fn u16s(s: &str) -> Vec<u16> {
 }
 
 fn val_of(u: &[u16]) -> Value {
-    crate::js::utf16_string(u)
+    js_bridge::js::utf16_string(u)
 }
 
 fn val_of_str(s: &str) -> Value {
@@ -144,7 +144,7 @@ fn js_to_string(v: &Value) -> Result<Vec<u16>, String> {
                 return Ok(u16s("null"));
             }
             match marker(v) {
-                Some(("$num", _)) => Ok(crate::js::string_units(v).unwrap_or_default()),
+                Some(("$num", _)) => Ok(js_bridge::js::string_units(v).unwrap_or_default()),
                 Some(("$utf16", _)) | Some(("$bigint", _)) => Ok(string_units_of(v)),
                 Some(("$date", _)) => js_date_to_string(v),
                 Some(("$map", _)) => Ok(u16s("[object Map]")),
@@ -196,10 +196,10 @@ fn js_to_string(v: &Value) -> Result<Vec<u16>, String> {
         })),
         "number" => {
             let f = match marker(v) {
-                Some(("$num", _)) => crate::js::as_number(v).unwrap_or(f64::NAN),
+                Some(("$num", _)) => js_bridge::js::as_number(v).unwrap_or(f64::NAN),
                 _ => v.as_f64().unwrap_or(f64::NAN),
             };
-            Ok(u16s(&crate::js::number_to_string(f)))
+            Ok(u16s(&js_bridge::js::number_to_string(f)))
         }
         "string" => Ok(string_units_of(v)),
         "bigint" => {
@@ -330,12 +330,12 @@ fn js_to_number(v: &Value) -> f64 {
         "object" => {
             if v.is_null() {
                 0.0
-            } else if let Some(n) = crate::js::as_number(v) {
+            } else if let Some(n) = js_bridge::js::as_number(v) {
                 n
             } else if mark(v, "$date").is_some() {
                 // ToNumber(date) → valueOf → epoch ms (Invalid Date → NaN).
                 date_ms(v).unwrap_or(f64::NAN)
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 js_str_to_number(&String::from_utf16_lossy(&units))
             } else {
                 js_str_to_number(
@@ -345,7 +345,7 @@ fn js_to_number(v: &Value) -> f64 {
                 )
             }
         }
-        "number" => crate::js::as_number(v).unwrap_or(f64::NAN),
+        "number" => js_bridge::js::as_number(v).unwrap_or(f64::NAN),
         "boolean" => {
             if matches!(v, Value::Bool(true)) {
                 1.0
@@ -354,7 +354,7 @@ fn js_to_number(v: &Value) -> f64 {
             }
         }
         "string" => js_str_to_number(&String::from_utf16_lossy(
-            &crate::js::string_units(v).unwrap_or_default(),
+            &js_bridge::js::string_units(v).unwrap_or_default(),
         )),
         // ToNumber(bigint) throws in JS; callers that can see a bigint
         // intercept it before reaching here (relational/`+` handle it).
@@ -455,10 +455,10 @@ fn js_add(a: &Value, b: &Value) -> Result<Value, String> {
     // stringifies via toString; $num unwraps to its number.
     let prim = |v: &Value| -> Value {
         if js_typeof(v) == "object" && !v.is_null() {
-            if let Some(n) = crate::js::as_number(v) {
-                crate::js::number(n)
+            if let Some(n) = js_bridge::js::as_number(v) {
+                js_bridge::js::number(n)
             } else {
-                crate::js::utf16_string(&js_to_string(v).unwrap_or_default())
+                js_bridge::js::utf16_string(&js_to_string(v).unwrap_or_default())
             }
         } else {
             v.clone()
@@ -469,7 +469,7 @@ fn js_add(a: &Value, b: &Value) -> Result<Value, String> {
     if js_typeof(&pa) == "string" || js_typeof(&pb) == "string" {
         let mut units = js_to_string(&pa).unwrap_or_default();
         units.extend(js_to_string(&pb).unwrap_or_default());
-        return Ok(crate::js::utf16_string(&units));
+        return Ok(js_bridge::js::utf16_string(&units));
     }
     let a_big = js_typeof(&pa) == "bigint";
     let b_big = js_typeof(&pb) == "bigint";
@@ -489,7 +489,7 @@ fn js_add(a: &Value, b: &Value) -> Result<Value, String> {
             "TypeError: Cannot mix BigInt and other types, use explicit conversions".into(),
         );
     }
-    Ok(crate::js::number(js_to_number(&pa) + js_to_number(&pb)))
+    Ok(js_bridge::js::number(js_to_number(&pa) + js_to_number(&pb)))
 }
 
 // ── domain helpers ───────────────────────────────────────────────────────────
@@ -506,8 +506,8 @@ fn js_prop_key(v: &Value) -> Result<String, String> {
     match js_typeof(v) {
         "string" => Ok(units_str(&string_units_of(v))),
         "number" => {
-            let f = crate::js::as_number(v).unwrap_or(f64::NAN);
-            Ok(crate::js::number_to_string(f))
+            let f = js_bridge::js::as_number(v).unwrap_or(f64::NAN);
+            Ok(js_bridge::js::number_to_string(f))
         }
         "undefined" => Ok("undefined".into()),
         "object" => {
@@ -517,8 +517,8 @@ fn js_prop_key(v: &Value) -> Result<String, String> {
             match marker(v) {
                 Some(("$bigint", n)) => Ok(n.as_str().unwrap_or("0").to_string()),
                 Some(("$num", _)) => {
-                    let f = crate::js::as_number(v).unwrap_or(f64::NAN);
-                    Ok(crate::js::number_to_string(f))
+                    let f = js_bridge::js::as_number(v).unwrap_or(f64::NAN);
+                    Ok(js_bridge::js::number_to_string(f))
                 }
                 _ => Ok(units_str(&js_to_string(v)?)),
             }
@@ -578,7 +578,7 @@ fn map_get(map: &Value, key: &Value) -> Result<Option<Value>, String> {
             let eq = match (kt, et) {
                 ("string", "string") => string_units_of(k) == string_units_of(key),
                 ("number", "number") => {
-                    let (a, b) = (crate::js::as_number(k), crate::js::as_number(key));
+                    let (a, b) = (js_bridge::js::as_number(k), js_bridge::js::as_number(key));
                     match (a, b) {
                         (Some(x), Some(y)) => x == y || (x.is_nan() && y.is_nan()),
                         _ => false,
@@ -903,7 +903,7 @@ fn restore_overflow(v: &mut Value, repl: &[(String, bool)]) {
         Value::String(s) => {
             for (ph, neg) in repl {
                 if s == ph {
-                    *v = crate::js::number(if *neg {
+                    *v = js_bridge::js::number(if *neg {
                         f64::NEG_INFINITY
                     } else {
                         f64::INFINITY
@@ -954,7 +954,7 @@ fn reason_map_get(finish: &Value) -> Result<Value, String> {
         "__lookupSetter__",
     ];
     if PROTO_FNS.contains(&key.as_str()) {
-        return Ok(crate::js::undefined());
+        return Ok(js_bridge::js::undefined());
     }
     if key == "__proto__" {
         return Ok(json!({}));
@@ -1311,7 +1311,7 @@ fn js_json_stringify(v: &Value) -> Result<Option<Vec<u16>>, String> {
             if !f.is_finite() {
                 return Ok(Some(u16s("null")));
             }
-            Ok(Some(u16s(&crate::js::number_to_string(f))))
+            Ok(Some(u16s(&js_bridge::js::number_to_string(f))))
         }
         "string" => Ok(Some(json_quote_str(&string_units_of(v)))),
         "bigint" => Err("TypeError: Do not know how to serialize a BigInt".into()),
@@ -1379,7 +1379,7 @@ fn opt_chain_read<'a>(v: &'a Value, key: &str) -> Result<Option<&'a Value>, Stri
 fn entropy_now(entropy: &Value) -> Result<Value, String> {
     Ok(js_prop_read(entropy, "now")?
         .cloned()
-        .unwrap_or_else(crate::js::undefined))
+        .unwrap_or_else(js_bridge::js::undefined))
 }
 
 /// Template-literal `${now}` → JS ToString of the raw value.
@@ -1389,7 +1389,7 @@ fn now_string(now: &Value) -> Result<String, String> {
 
 fn chatcmpl_id(state: &Value) -> Result<Value, String> {
     let mid = js_prop_read(state, "messageId")?.cloned();
-    let mid = mid.unwrap_or_else(crate::js::undefined);
+    let mid = mid.unwrap_or_else(js_bridge::js::undefined);
     Ok(val_of_str(&format!(
         "chatcmpl-{}",
         units_str(&js_to_string(&mid)?)
@@ -1397,7 +1397,7 @@ fn chatcmpl_id(state: &Value) -> Result<Value, String> {
 }
 
 fn created_seconds(now: &Value) -> Value {
-    crate::js::number((js_to_number(now) / 1000.0).floor())
+    js_bridge::js::number((js_to_number(now) / 1000.0).floor())
 }
 
 fn msg_id(now: &Value) -> Result<Value, String> {
@@ -1407,7 +1407,7 @@ fn msg_id(now: &Value) -> Result<Value, String> {
 /// `n(v)` from concerns/usage.js: `typeof v === "number" ? v : 0`.
 fn usage_n(v: Option<&Value>) -> f64 {
     match v {
-        Some(x) if js_typeof(x) == "number" => crate::js::as_number(x).unwrap_or(0.0),
+        Some(x) if js_typeof(x) == "number" => js_bridge::js::as_number(x).unwrap_or(0.0),
         _ => 0.0,
     }
 }
@@ -1415,7 +1415,7 @@ fn usage_n(v: Option<&Value>) -> f64 {
 /// concerns `prop()`: own-prop read on plain objects only.
 fn usage_prop<'a>(raw: &'a Value, key: &str) -> Option<&'a Value> {
     match raw {
-        Value::Object(m) => m.get(key).filter(|x| !crate::js::is_undefined(x)),
+        Value::Object(m) => m.get(key).filter(|x| !js_bridge::js::is_undefined(x)),
         _ => None,
     }
 }
@@ -1433,7 +1433,7 @@ fn build_chunk(id: &Value, created: &Value, model: &Value, delta: Value, finish:
     js_set(&mut o, "created", created.clone());
     js_set(&mut o, "model", model.clone());
     let mut choice = Map::new();
-    js_set(&mut choice, "index", crate::js::number(0.0));
+    js_set(&mut choice, "index", js_bridge::js::number(0.0));
     js_set(&mut choice, "delta", delta);
     js_set(&mut choice, "finish_reason", finish);
     js_set(&mut o, "choices", Value::Array(vec![Value::Object(choice)]));
@@ -1446,14 +1446,14 @@ fn build_chunk(id: &Value, created: &Value, model: &Value, delta: Value, finish:
 fn oc_read(v: &Value, key: &str) -> Result<Value, String> {
     Ok(js_prop_read(v, key)?
         .cloned()
-        .unwrap_or_else(crate::js::undefined))
+        .unwrap_or_else(js_bridge::js::undefined))
 }
 
 /// `v?.key` — nullish short-circuits to undefined WITHOUT the prop-read
 /// TypeError; primitives box to undefined.
 fn oc_opt_read(v: &Value, key: &str) -> Result<Value, String> {
-    if v.is_null() || crate::js::is_undefined(v) {
-        return Ok(crate::js::undefined());
+    if v.is_null() || js_bridge::js::is_undefined(v) {
+        return Ok(js_bridge::js::undefined());
     }
     oc_read(v, key)
 }
@@ -1498,7 +1498,7 @@ fn oc_set_items(s: &Value) -> Result<&Vec<Value>, String> {
 
 // SameValueZero — Map/Set key equality.
 fn oc_svz(a: &Value, b: &Value) -> bool {
-    if crate::js::is_undefined(a) && crate::js::is_undefined(b) {
+    if js_bridge::js::is_undefined(a) && js_bridge::js::is_undefined(b) {
         return true;
     }
     let (ta, tb) = (js_typeof(a), js_typeof(b));
@@ -1535,7 +1535,7 @@ fn oc_svz(a: &Value, b: &Value) -> bool {
 // reports "state.toolCalls.METHOD is not a function".
 fn oc_tc_recv(state: &Value, method: &str) -> Result<Value, String> {
     let tc = oc_read(state, "toolCalls")?;
-    if crate::js::is_undefined(&tc) {
+    if js_bridge::js::is_undefined(&tc) {
         return Err(format!(
             "TypeError: Cannot read properties of undefined (reading '{method}')"
         ));
@@ -1601,7 +1601,7 @@ fn oc_tc_get(state: &Value, key: &Value) -> Result<Value, String> {
     if oc_is_set(&tc) {
         return Err("TypeError: state.toolCalls.get is not a function".into());
     }
-    Ok(oc_map_lookup(&tc, key)?.unwrap_or_else(crate::js::undefined))
+    Ok(oc_map_lookup(&tc, key)?.unwrap_or_else(js_bridge::js::undefined))
 }
 
 // `state.toolCalls.has(idx)` -> bool.
@@ -1621,7 +1621,7 @@ fn oc_tc_has(state: &Value, key: &Value) -> Result<bool, String> {
 // `state.toolArgBuffers.get(idx)` — no `?.`; caller guarantees truthy.
 fn oc_tab_get(state: &Value, idx: &Value) -> Result<Value, String> {
     let tb = oc_read(state, "toolArgBuffers")?;
-    if crate::js::is_undefined(&tb) {
+    if js_bridge::js::is_undefined(&tb) {
         return Err("TypeError: Cannot read properties of undefined (reading 'get')".into());
     }
     if tb.is_null() {
@@ -1630,25 +1630,25 @@ fn oc_tab_get(state: &Value, idx: &Value) -> Result<Value, String> {
     if !oc_is_map(&tb) {
         return Err("TypeError: state.toolArgBuffers.get is not a function".into());
     }
-    Ok(oc_map_lookup(&tb, idx)?.unwrap_or_else(crate::js::undefined))
+    Ok(oc_map_lookup(&tb, idx)?.unwrap_or_else(js_bridge::js::undefined))
 }
 
 // `state.toolArgBuffers?.get(idx)` — nullish short-circuits to undefined.
 fn oc_tab_opt_get(state: &Value, idx: &Value) -> Result<Value, String> {
     let tb = oc_read(state, "toolArgBuffers")?;
-    if tb.is_null() || crate::js::is_undefined(&tb) {
-        return Ok(crate::js::undefined());
+    if tb.is_null() || js_bridge::js::is_undefined(&tb) {
+        return Ok(js_bridge::js::undefined());
     }
     if !oc_is_map(&tb) {
         return Err("TypeError: state.toolArgBuffers?.get is not a function".into());
     }
-    Ok(oc_map_lookup(&tb, idx)?.unwrap_or_else(crate::js::undefined))
+    Ok(oc_map_lookup(&tb, idx)?.unwrap_or_else(js_bridge::js::undefined))
 }
 
 // `state.toolArgBuffers.set(idx, v)` — clone-modify-write-back.
 fn oc_tab_set(state: &mut Value, idx: Value, val: Value) -> Result<(), String> {
     let mut tb = oc_read(state, "toolArgBuffers")?;
-    if crate::js::is_undefined(&tb) {
+    if js_bridge::js::is_undefined(&tb) {
         return Err("TypeError: Cannot read properties of undefined (reading 'set')".into());
     }
     if tb.is_null() {
@@ -1750,8 +1750,8 @@ fn oc_destructure(item: &Value, forof_label: &str) -> Result<(Value, Value), Str
             return Err(format!("TypeError: {} is not iterable", forof_label));
         }
     };
-    let a = it.first().cloned().unwrap_or_else(crate::js::undefined);
-    let b = it.get(1).cloned().unwrap_or_else(crate::js::undefined);
+    let a = it.first().cloned().unwrap_or_else(js_bridge::js::undefined);
+    let b = it.get(1).cloned().unwrap_or_else(js_bridge::js::undefined);
     Ok((a, b))
 }
 
@@ -1803,7 +1803,7 @@ fn oc_extract_reasoning(delta: &Value) -> Result<Value, String> {
                 out.push_str(&units_str(&js_to_string(&c)?));
             }
         }
-        return Ok(crate::js::utf16_string(&u16s_of(&out)));
+        return Ok(js_bridge::js::utf16_string(&u16s_of(&out)));
     }
     Ok(val_of_str(""))
 }
@@ -1907,43 +1907,43 @@ fn oc_in(obj: &Value, key: &str) -> Result<bool, String> {
 /// propagates to sanitizeToolArgs' catch.
 fn oc_sanitize_read_args(args: &mut Value) -> Result<(), String> {
     // limit: string matching /^\d+$/ -> Number
-    let limit = index_read(args, "limit")?.unwrap_or_else(crate::js::undefined);
+    let limit = index_read(args, "limit")?.unwrap_or_else(js_bridge::js::undefined);
     if js_typeof(&limit) == "string" {
         let u = string_units_of(&limit);
         if oc_digits_only(&u) {
             let n = units_str(&u).parse::<f64>().unwrap_or(f64::INFINITY);
-            index_write(args, "limit", crate::js::number(n))?;
+            index_write(args, "limit", js_bridge::js::number(n))?;
         }
     }
     // offset: string matching /^-?\d+$/ -> Number
-    let offset = index_read(args, "offset")?.unwrap_or_else(crate::js::undefined);
+    let offset = index_read(args, "offset")?.unwrap_or_else(js_bridge::js::undefined);
     if js_typeof(&offset) == "string" {
         let u = string_units_of(&offset);
         if oc_signed_digits_only(&u) {
             let n = units_str(&u).parse::<f64>().unwrap_or(f64::INFINITY);
-            index_write(args, "offset", crate::js::number(n))?;
+            index_write(args, "offset", js_bridge::js::number(n))?;
         }
     }
     // clamp limit — fresh reads like JS
-    let limit = index_read(args, "limit")?.unwrap_or_else(crate::js::undefined);
+    let limit = index_read(args, "limit")?.unwrap_or_else(js_bridge::js::undefined);
     if js_typeof(&limit) == "number" {
         if js_number_value(&limit) > 2000.0 {
-            index_write(args, "limit", crate::js::number(2000.0))?;
+            index_write(args, "limit", js_bridge::js::number(2000.0))?;
         }
-        let limit = index_read(args, "limit")?.unwrap_or_else(crate::js::undefined);
+        let limit = index_read(args, "limit")?.unwrap_or_else(js_bridge::js::undefined);
         if js_typeof(&limit) == "number" && js_number_value(&limit) < 1.0 {
             oc_delete(args, "limit")?;
         }
     }
     // clamp offset
-    let offset = index_read(args, "offset")?.unwrap_or_else(crate::js::undefined);
+    let offset = index_read(args, "offset")?.unwrap_or_else(js_bridge::js::undefined);
     if js_typeof(&offset) == "number" && js_number_value(&offset) < 0.0 {
-        index_write(args, "offset", crate::js::number(0.0))?;
+        index_write(args, "offset", js_bridge::js::number(0.0))?;
     }
     // `"pages" in args` — throws on primitives (caught upstream -> argsJson)
     if oc_in(args, "pages")? {
-        let fp = index_read(args, "file_path")?.unwrap_or_else(crate::js::undefined);
-        let pg = index_read(args, "pages")?.unwrap_or_else(crate::js::undefined);
+        let fp = index_read(args, "file_path")?.unwrap_or_else(js_bridge::js::undefined);
+        let pg = index_read(args, "pages")?.unwrap_or_else(js_bridge::js::undefined);
         if !oc_valid_pdf_pages(&fp, &pg) {
             oc_delete(args, "pages")?;
         }
@@ -1989,8 +1989,8 @@ fn oc_sanitize_tool_args(tool_name: &Value, args_json: &Value) -> Result<Value, 
 fn oc_postfix_inc(state: &mut Value, key: &str) -> Result<Value, String> {
     let old = oc_read(state, key)?;
     let n = js_to_number(&old);
-    index_write(state, key, crate::js::number(n + 1.0))?;
-    Ok(crate::js::number(n))
+    index_write(state, key, js_bridge::js::number(n + 1.0))?;
+    Ok(js_bridge::js::number(n))
 }
 
 fn oc_stop_block(
@@ -2026,7 +2026,7 @@ fn oc_inner(chunk: &Value, state: &mut Value, now: &Value) -> Result<Value, Stri
     }
     // `!chunk || !chunk.choices?.[0]` — choices read on primitives -> undefined
     let choices = oc_read(chunk, "choices")?;
-    if choices.is_null() || crate::js::is_undefined(&choices) {
+    if choices.is_null() || js_bridge::js::is_undefined(&choices) {
         return Ok(Value::Null);
     }
     let c0 = index_read(&choices, "0")?;
@@ -2055,13 +2055,13 @@ fn oc_inner(chunk: &Value, state: &mut Value, now: &Value) -> Result<Value, Stri
         };
         // prompt_tokens_details?.cached_tokens / ?.cache_creation_tokens
         let ptd = oc_opt_read(&usage, "prompt_tokens_details")?;
-        let cached = if ptd.is_null() || crate::js::is_undefined(&ptd) {
-            crate::js::undefined()
+        let cached = if ptd.is_null() || js_bridge::js::is_undefined(&ptd) {
+            js_bridge::js::undefined()
         } else {
             oc_read(&ptd, "cached_tokens")?
         };
-        let cache_creation = if ptd.is_null() || crate::js::is_undefined(&ptd) {
-            crate::js::undefined()
+        let cache_creation = if ptd.is_null() || js_bridge::js::is_undefined(&ptd) {
+            js_bridge::js::undefined()
         } else {
             oc_read(&ptd, "cache_creation_tokens")?
         };
@@ -2078,20 +2078,20 @@ fn oc_inner(chunk: &Value, state: &mut Value, now: &Value) -> Result<Value, Stri
         let input_tokens = prompt_tokens - cache_read_tokens - cache_create_tokens;
 
         let mut u = Map::new();
-        js_set(&mut u, "input_tokens", crate::js::number(input_tokens));
-        js_set(&mut u, "output_tokens", crate::js::number(output_tokens));
+        js_set(&mut u, "input_tokens", js_bridge::js::number(input_tokens));
+        js_set(&mut u, "output_tokens", js_bridge::js::number(output_tokens));
         if cache_read_tokens > 0.0 {
             js_set(
                 &mut u,
                 "cache_read_input_tokens",
-                crate::js::number(cache_read_tokens),
+                js_bridge::js::number(cache_read_tokens),
             );
         }
         if cache_create_tokens > 0.0 {
             js_set(
                 &mut u,
                 "cache_creation_input_tokens",
-                crate::js::number(cache_create_tokens),
+                js_bridge::js::number(cache_create_tokens),
             );
         }
         index_write(state, "usage", Value::Object(u))?;
@@ -2103,8 +2103,8 @@ fn oc_inner(chunk: &Value, state: &mut Value, now: &Value) -> Result<Value, Stri
         index_write(state, "messageStartSent", Value::Bool(true))?;
         // state.messageId = chunk.id?.replace("chatcmpl-", "") || `msg_${now}`
         let idv = oc_opt_read(chunk, "id")?;
-        let replaced = if idv.is_null() || crate::js::is_undefined(&idv) {
-            crate::js::undefined()
+        let replaced = if idv.is_null() || js_bridge::js::is_undefined(&idv) {
+            js_bridge::js::undefined()
         } else if js_typeof(&idv) == "string" {
             oc_str_replace_first(&idv, "chatcmpl-", "")
         } else {
@@ -2124,13 +2124,13 @@ fn oc_inner(chunk: &Value, state: &mut Value, now: &Value) -> Result<Value, Stri
         if needs_fallback {
             // chunk.extend_fields?.requestId || ?.traceId || msg_${now}
             let ef = oc_opt_read(chunk, "extend_fields")?;
-            let req = if ef.is_null() || crate::js::is_undefined(&ef) {
-                crate::js::undefined()
+            let req = if ef.is_null() || js_bridge::js::is_undefined(&ef) {
+                js_bridge::js::undefined()
             } else {
                 oc_read(&ef, "requestId")?
             };
-            let tr = if ef.is_null() || crate::js::is_undefined(&ef) {
-                crate::js::undefined()
+            let tr = if ef.is_null() || js_bridge::js::is_undefined(&ef) {
+                js_bridge::js::undefined()
             } else {
                 oc_read(&ef, "traceId")?
             };
@@ -2142,7 +2142,7 @@ fn oc_inner(chunk: &Value, state: &mut Value, now: &Value) -> Result<Value, Stri
         }
         let model = oc_read(chunk, "model")?;
         index_write(state, "model", oc_or(model, val_of_str("unknown")))?;
-        index_write(state, "nextBlockIndex", crate::js::number(0.0))?;
+        index_write(state, "nextBlockIndex", js_bridge::js::number(0.0))?;
 
         // emit message_start
         let mid_e = oc_read(state, "messageId")?;
@@ -2156,8 +2156,8 @@ fn oc_inner(chunk: &Value, state: &mut Value, now: &Value) -> Result<Value, Stri
         js_set(&mut msg, "stop_reason", Value::Null);
         js_set(&mut msg, "stop_sequence", Value::Null);
         let mut u0 = Map::new();
-        js_set(&mut u0, "input_tokens", crate::js::number(0.0));
-        js_set(&mut u0, "output_tokens", crate::js::number(0.0));
+        js_set(&mut u0, "input_tokens", js_bridge::js::number(0.0));
+        js_set(&mut u0, "output_tokens", js_bridge::js::number(0.0));
         js_set(&mut msg, "usage", Value::Object(u0));
         let mut ev = Map::new();
         js_set(&mut ev, "type", val_of_str("message_start"));
@@ -2244,8 +2244,8 @@ fn oc_inner(chunk: &Value, state: &mut Value, now: &Value) -> Result<Value, Stri
         for tc in oc_iterate(&tcs, "delta.tool_calls")? {
             // const idx = tc.index ?? 0 — tc null throws 'index' read first
             let tcidx_raw = oc_read(&tc, "index")?;
-            let idx = if tcidx_raw.is_null() || crate::js::is_undefined(&tcidx_raw) {
-                crate::js::number(0.0)
+            let idx = if tcidx_raw.is_null() || js_bridge::js::is_undefined(&tcidx_raw) {
+                js_bridge::js::number(0.0)
             } else {
                 tcidx_raw
             };
@@ -2269,8 +2269,8 @@ fn oc_inner(chunk: &Value, state: &mut Value, now: &Value) -> Result<Value, Stri
                 let tool_block_index = oc_postfix_inc(state, "nextBlockIndex")?;
                 // name stored RAW: tc.function?.name || ""
                 let f = oc_opt_read(&tc, "function")?;
-                let fname = if f.is_null() || crate::js::is_undefined(&f) {
-                    crate::js::undefined()
+                let fname = if f.is_null() || js_bridge::js::is_undefined(&f) {
+                    js_bridge::js::undefined()
                 } else {
                     oc_read(&f, "name")?
                 };
@@ -2305,8 +2305,8 @@ fn oc_inner(chunk: &Value, state: &mut Value, now: &Value) -> Result<Value, Stri
             }
             // if (tc.function?.arguments) — buffer append
             let f2 = oc_opt_read(&tc, "function")?;
-            let fargs = if f2.is_null() || crate::js::is_undefined(&f2) {
-                crate::js::undefined()
+            let fargs = if f2.is_null() || js_bridge::js::is_undefined(&f2) {
+                js_bridge::js::undefined()
             } else {
                 oc_read(&f2, "arguments")?
             };

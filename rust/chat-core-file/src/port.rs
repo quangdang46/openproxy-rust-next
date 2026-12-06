@@ -25,7 +25,7 @@ use self::time::{js_date_parse_str, js_date_parse_units, time_clip};
 // ---- shared JS-semantics helpers (same conventions as sibling crates) ---------
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -41,9 +41,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
@@ -67,11 +67,11 @@ fn js_truthy(v: &Value) -> bool {
         "object" => !v.is_null(),
         "function" => true,
         "boolean" => matches!(v, Value::Bool(true)),
-        "number" => crate::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
+        "number" => js_bridge::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .is_some_and(|s| s != "0"),
-        "string" => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        "string" => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
         _ => false,
     }
 }
@@ -108,7 +108,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
         "object" => {
             if v.is_null() {
                 Some("null".encode_utf16().collect())
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 Some(units)
             } else if marker(v, "$date").is_some() {
                 // Date#toString is locale/TZ dependent; only ever feeds
@@ -132,7 +132,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
                     bytes
                         .iter()
                         .map(|b| {
-                            crate::js::as_number(b)
+                            js_bridge::js::as_number(b)
                                 .map(|n| {
                                     if !n.is_finite() {
                                         0u8
@@ -169,7 +169,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
             }
         }
         "number" => Some(
-            crate::js::number_to_string(crate::js::as_number(v).unwrap_or(f64::NAN))
+            js_bridge::js::number_to_string(js_bridge::js::as_number(v).unwrap_or(f64::NAN))
                 .encode_utf16()
                 .collect(),
         ),
@@ -182,7 +182,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
             .encode_utf16()
             .collect(),
         ),
-        "string" => Some(crate::js::string_units(v).unwrap_or_default()),
+        "string" => Some(js_bridge::js::string_units(v).unwrap_or_default()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .map(|s| s.encode_utf16().collect()),
@@ -199,9 +199,9 @@ fn js_to_number(v: &Value) -> f64 {
         "object" => {
             if v.is_null() {
                 0.0
-            } else if let Some(n) = crate::js::as_number(v) {
+            } else if let Some(n) = js_bridge::js::as_number(v) {
                 n
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 js_str_to_number(&String::from_utf16_lossy(&units))
             } else if let Some(d) = marker(v, "$date").and_then(|d| d.as_str()) {
                 // Date's [Symbol.toPrimitive]("number") → valueOf → epoch ms;
@@ -211,7 +211,7 @@ fn js_to_number(v: &Value) -> f64 {
                 js_str_to_number(&js_to_string(v))
             }
         }
-        "number" => crate::js::as_number(v).unwrap_or(f64::NAN),
+        "number" => js_bridge::js::as_number(v).unwrap_or(f64::NAN),
         "boolean" => {
             if matches!(v, Value::Bool(true)) {
                 1.0
@@ -220,7 +220,7 @@ fn js_to_number(v: &Value) -> f64 {
             }
         }
         "string" => js_str_to_number(&String::from_utf16_lossy(
-            &crate::js::string_units(v).unwrap_or_default(),
+            &js_bridge::js::string_units(v).unwrap_or_default(),
         )),
         "bigint" => f64::NAN, // caller special-cases
         _ => f64::NAN,
@@ -232,9 +232,9 @@ fn js_to_number(v: &Value) -> f64 {
 fn js_date_get_time(v: &Value) -> Result<f64, String> {
     match js_typeof(v) {
         "bigint" => Err("TypeError: Cannot convert a BigInt value to a number".into()),
-        "number" => Ok(time_clip(crate::js::as_number(v).unwrap_or(f64::NAN))),
+        "number" => Ok(time_clip(js_bridge::js::as_number(v).unwrap_or(f64::NAN))),
         "string" => Ok(js_date_parse_units(
-            &crate::js::string_units(v).unwrap_or_default(),
+            &js_bridge::js::string_units(v).unwrap_or_default(),
         )),
         "boolean" => Ok(if matches!(v, Value::Bool(true)) {
             1.0
@@ -250,10 +250,10 @@ fn js_date_get_time(v: &Value) -> Result<f64, String> {
             if v.is_null() {
                 return Ok(0.0);
             }
-            if let Some(n) = crate::js::as_number(v) {
+            if let Some(n) = js_bridge::js::as_number(v) {
                 return Ok(time_clip(n));
             }
-            if let Some(units) = crate::js::string_units(v) {
+            if let Some(units) = js_bridge::js::string_units(v) {
                 return Ok(js_date_parse_units(&units));
             }
             if let Some(d) = marker(v, "$date").and_then(|d| d.as_str()) {

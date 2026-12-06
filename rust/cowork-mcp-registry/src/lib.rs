@@ -5,7 +5,6 @@
 //! `src/wire.rs` when present) stay behind the non-default
 //! `napi-compat` feature for the JS transition; `js-bridge` is a
 //! plain dependency.
-pub mod js;
 pub mod port;
 #[cfg(feature = "napi-compat")]
 mod napi;

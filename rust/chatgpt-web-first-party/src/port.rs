@@ -74,12 +74,12 @@ fn prop<'a>(v: &'a Value, key: &str) -> Result<Option<&'a Value>, String> {
 }
 
 fn prop_or_undefined(v: &Value, key: &str) -> Result<Value, String> {
-    Ok(prop(v, key)?.cloned().unwrap_or_else(crate::js::undefined))
+    Ok(prop(v, key)?.cloned().unwrap_or_else(js_bridge::js::undefined))
 }
 
 /// JS string content of a value that is a string (`typeof` checked by caller).
 fn js_string(v: &Value) -> String {
-    match crate::js::string_units(v) {
+    match js_bridge::js::string_units(v) {
         Some(units) => String::from_utf16_lossy(&units),
         None => String::new(),
     }
@@ -89,8 +89,8 @@ fn js_string(v: &Value) -> String {
 fn js_to_string(v: &Value) -> String {
     match js_typeof(v) {
         "string" => js_string(v),
-        "number" => crate::js::as_number(v)
-            .map(crate::js::number_to_string)
+        "number" => js_bridge::js::as_number(v)
+            .map(js_bridge::js::number_to_string)
             .unwrap_or_default(),
         "boolean" => match v {
             Value::Bool(b) => b.to_string(),
@@ -134,8 +134,8 @@ fn js_to_string(v: &Value) -> String {
                 items
                     .iter()
                     .map(|x| {
-                        crate::js::as_number(x)
-                            .map(crate::js::number_to_string)
+                        js_bridge::js::as_number(x)
+                            .map(js_bridge::js::number_to_string)
                             .unwrap_or_default()
                     })
                     .collect::<Vec<_>>()
@@ -210,7 +210,7 @@ fn js_parse_number_text(text: &str) -> f64 {
 fn js_to_number(v: &Value) -> f64 {
     match js_typeof(v) {
         "undefined" => f64::NAN,
-        "number" => crate::js::as_number(v).unwrap_or(f64::NAN),
+        "number" => js_bridge::js::as_number(v).unwrap_or(f64::NAN),
         "string" => js_parse_number_text(&js_string(v)),
         "boolean" => f64::from(matches!(v, Value::Bool(true))),
         "bigint" => f64::NAN, // ToNumber(BigInt) throws in JS; unreachable in cases
@@ -237,7 +237,7 @@ fn js_gt(a: Option<&Value>, b: f64) -> bool {
 fn js_strict_eq_4(v: Option<&Value>) -> bool {
     match v {
         Some(Value::Number(n)) => n.as_f64() == Some(4.0),
-        Some(o) if marker(o, "$num").is_some() => crate::js::as_number(o) == Some(4.0),
+        Some(o) if marker(o, "$num").is_some() => js_bridge::js::as_number(o) == Some(4.0),
         _ => false,
     }
 }
@@ -691,13 +691,13 @@ fn svz_key(v: &Value, unique: &mut u64) -> String {
     match js_typeof(v) {
         "string" => format!("s:{}", js_string(v)),
         "number" => {
-            let n = crate::js::as_number(v).unwrap_or(f64::NAN);
+            let n = js_bridge::js::as_number(v).unwrap_or(f64::NAN);
             if n.is_nan() {
                 "n:NaN".into()
             } else if n == 0.0 {
                 "n:0".into()
             } else {
-                format!("n:{}", crate::js::number_to_string(n))
+                format!("n:{}", js_bridge::js::number_to_string(n))
             }
         }
         "boolean" => format!("b:{}", matches!(v, Value::Bool(true))),
@@ -869,7 +869,7 @@ pub fn describe_bridge_load_failure(signals: Value) -> Result<Value, String> {
             return Err("TypeError: Cannot read properties of null (reading 'length')".into());
         }
         "string" => Some(Value::from(
-            crate::js::string_units(&signals)
+            js_bridge::js::string_units(&signals)
                 .map(|u| u.len())
                 .unwrap_or(0),
         )),
@@ -880,7 +880,7 @@ pub fn describe_bridge_load_failure(signals: Value) -> Result<Value, String> {
     };
     let is_empty = matches!(
         &length_val,
-        Some(v) if js_typeof(v) == "number" && crate::js::as_number(v) == Some(0.0)
+        Some(v) if js_typeof(v) == "number" && js_bridge::js::as_number(v) == Some(0.0)
     );
     if is_empty {
         return Ok(Value::String(format!(
@@ -908,7 +908,7 @@ pub fn describe_bridge_load_failure(signals: Value) -> Result<Value, String> {
     let ranked = items
         .get(ranked_idx)
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let kind = prop_or_undefined(&ranked, "kind")?;
     let detail = prop_or_undefined(&ranked, "detail")?;
     Ok(Value::String(format!(

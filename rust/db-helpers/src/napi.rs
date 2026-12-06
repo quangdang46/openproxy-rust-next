@@ -5,7 +5,8 @@
 
 use napi_derive::napi;
 
-use crate::{port, wire};
+use crate::port;
+use js_bridge::wire;
 
 #[allow(unused_imports)]
 use serde_json::Value;
@@ -33,10 +34,10 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 #[napi(js_name = "parseJson")]
 pub fn parse_json(str: String, fallback: String) -> napi::Result<String> {
     run(move || {
-        let str = crate::js::from_json(&str)?;
-        let fallback = crate::js::from_json(&fallback)?;
+        let str = js_bridge::js::from_json(&str)?;
+        let fallback = js_bridge::js::from_json(&fallback)?;
         let out = port::parse_json(str, fallback)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -44,9 +45,9 @@ pub fn parse_json(str: String, fallback: String) -> napi::Result<String> {
 #[napi(js_name = "stringifyJson")]
 pub fn stringify_json(value: String) -> napi::Result<String> {
     run(move || {
-        let value = crate::js::from_json(&value)?;
+        let value = js_bridge::js::from_json(&value)?;
         let out = port::stringify_json(value)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -54,9 +55,9 @@ pub fn stringify_json(value: String) -> napi::Result<String> {
 #[napi(js_name = "stripNullBytes")]
 pub fn strip_null_bytes(value: String) -> napi::Result<String> {
     run(move || {
-        let value = crate::js::from_json(&value)?;
+        let value = js_bridge::js::from_json(&value)?;
         let out = port::strip_null_bytes(value)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -104,7 +105,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -114,19 +115,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -151,45 +152,45 @@ fn wire_io(
     })
 }
 
-static S_PARSE_JSON_0: wire::Schema = wire::Schema::Dyn;
-static S_PARSE_JSON_OUT: wire::Schema = wire::Schema::Dyn;
+static S_PARSE_JSON_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_PARSE_JSON_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `parseJson` over the binary wire.
 #[napi(js_name = "parseJsonWire")]
 pub fn parse_json_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let str: serde_json::Value = wire::read_value(r, &S_PARSE_JSON_0)?;
-        let fallback: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
+        let str: serde_json::Value = js_bridge::wire::read_value(r, &S_PARSE_JSON_0)?;
+        let fallback: Option<serde_json::Value> = js_bridge::wire::read_dyn_opt(r)?;
         let out = &port::parse_json(str, fallback)?;
-        wire::write_value(w, out, &S_PARSE_JSON_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_PARSE_JSON_OUT)?;
         Ok(())
     })
 }
 
-static S_STRINGIFY_JSON_0: wire::Schema = wire::Schema::Dyn;
-static S_STRINGIFY_JSON_OUT: wire::Schema = wire::Schema::Dyn;
+static S_STRINGIFY_JSON_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_STRINGIFY_JSON_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `stringifyJson` over the binary wire.
 #[napi(js_name = "stringifyJsonWire")]
 pub fn stringify_json_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let value: serde_json::Value = wire::read_value(r, &S_STRINGIFY_JSON_0)?;
+        let value: serde_json::Value = js_bridge::wire::read_value(r, &S_STRINGIFY_JSON_0)?;
         let out = &port::stringify_json(value)?;
-        wire::write_value(w, out, &S_STRINGIFY_JSON_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_STRINGIFY_JSON_OUT)?;
         Ok(())
     })
 }
 
-static S_STRIP_NULL_BYTES_0: wire::Schema = wire::Schema::Dyn;
-static S_STRIP_NULL_BYTES_OUT: wire::Schema = wire::Schema::Dyn;
+static S_STRIP_NULL_BYTES_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_STRIP_NULL_BYTES_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `stripNullBytes` over the binary wire.
 #[napi(js_name = "stripNullBytesWire")]
 pub fn strip_null_bytes_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let value: serde_json::Value = wire::read_value(r, &S_STRIP_NULL_BYTES_0)?;
+        let value: serde_json::Value = js_bridge::wire::read_value(r, &S_STRIP_NULL_BYTES_0)?;
         let out = &port::strip_null_bytes(value)?;
-        wire::write_value(w, out, &S_STRIP_NULL_BYTES_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_STRIP_NULL_BYTES_OUT)?;
         Ok(())
     })
 }

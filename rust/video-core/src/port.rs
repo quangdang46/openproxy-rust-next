@@ -13,7 +13,7 @@
 use serde_json::Value;
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -29,9 +29,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
@@ -52,11 +52,11 @@ fn js_truthy(v: &Value) -> bool {
         "undefined" => false,
         "object" => !v.is_null(),
         "boolean" => matches!(v, Value::Bool(true)),
-        "number" => crate::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
+        "number" => js_bridge::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .is_some_and(|s| s != "0"),
-        "string" => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        "string" => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
         _ => false,
     }
 }
@@ -74,7 +74,7 @@ fn safe_prop<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
 }
 
 fn from_units(u: Vec<u16>) -> Value {
-    crate::js::utf16_string(&u)
+    js_bridge::js::utf16_string(&u)
 }
 
 /// `String(v)`/`${v}` for the JSON-representable subset (UTF-16 units).
@@ -84,7 +84,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
         "object" => {
             if v.is_null() {
                 Some("null".encode_utf16().collect())
-            } else if let Some(u) = crate::js::string_units(v) {
+            } else if let Some(u) = js_bridge::js::string_units(v) {
                 Some(u)
             } else if marker(v, "$date").is_some() {
                 // Date#toString is locale/TZ dependent; producers only feed
@@ -108,7 +108,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
                     bytes
                         .iter()
                         .map(|b| {
-                            crate::js::as_number(b)
+                            js_bridge::js::as_number(b)
                                 .map(|n| {
                                     if !n.is_finite() {
                                         0u8
@@ -147,7 +147,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
             }
         }
         "number" => Some(
-            crate::js::number_to_string(crate::js::as_number(v).unwrap_or(f64::NAN))
+            js_bridge::js::number_to_string(js_bridge::js::as_number(v).unwrap_or(f64::NAN))
                 .encode_utf16()
                 .collect(),
         ),
@@ -160,7 +160,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
             .encode_utf16()
             .collect(),
         ),
-        "string" => Some(crate::js::string_units(v).unwrap_or_default()),
+        "string" => Some(js_bridge::js::string_units(v).unwrap_or_default()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .map(|s| s.encode_utf16().collect()),
@@ -334,7 +334,7 @@ pub fn sanitize_secrets(
     for key in ["accessToken", "refreshToken", "apiKey"] {
         if let Some(secret) = safe_prop(&creds, key)
             && js_typeof(secret) == "string"
-            && let Some(su) = crate::js::string_units(secret)
+            && let Some(su) = js_bridge::js::string_units(secret)
             && su.len() >= 8
         {
             out = replace_all_units(&out, &su, &repl);

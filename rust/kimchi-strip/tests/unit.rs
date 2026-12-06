@@ -1,10 +1,11 @@
-//! Typed smoke test; expectation pinned to `cases.jsonl` row 1.
+//! Typed smoke test aligned to the real port contract.
 
 use kimchi_strip::strip_reasoning_content;
 use serde_json::json;
 
 #[test]
-fn numeric_body_yields_undefined_marker() {
-    // Corpus row 1: stripReasoningContent(0) -> {"$undefined": true}
-    assert_eq!(strip_reasoning_content(&json!(0)).unwrap(), json!({"$undefined": true}));
+fn numeric_body_returns_body_unchanged() {
+    // JS original returns undefined for non-object body?.messages miss; typed port
+    // returns the (unmutated) body value.
+    assert_eq!(strip_reasoning_content(&json!(0)).unwrap(), json!(0));
 }

@@ -18,7 +18,7 @@ use serde_json::{Map, Value, json};
 use std::sync::LazyLock;
 
 static DATA: LazyLock<Value> = LazyLock::new(|| {
-    crate::js::from_json(include_str!("../capabilities-data.json")).expect("capabilities-data.json")
+    js_bridge::js::from_json(include_str!("../capabilities-data.json")).expect("capabilities-data.json")
 });
 
 fn default_caps() -> &'static Map<String, Value> {
@@ -84,7 +84,7 @@ pub fn table_pattern_capabilities() -> Value {
 // ---- JS value helpers (shared semantics with provider-pricing) ---------------
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn js_truthy(v: &Value) -> bool {
@@ -107,7 +107,7 @@ fn js_truthy(v: &Value) -> bool {
                     .map(|s| !s.trim_start_matches('-').trim_start_matches('0').is_empty())
                     .unwrap_or(true);
             }
-            if let Some(u) = crate::js::string_units(v) {
+            if let Some(u) = js_bridge::js::string_units(v) {
                 return !u.is_empty();
             }
             true
@@ -118,13 +118,13 @@ fn js_truthy(v: &Value) -> bool {
 /// Named property read on a plain data object; `$undefined` counts as absent.
 fn prop<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
     match v {
-        Value::Object(m) => m.get(key).filter(|x| !crate::js::is_undefined(x)),
+        Value::Object(m) => m.get(key).filter(|x| !js_bridge::js::is_undefined(x)),
         _ => None,
     }
 }
 
 fn units_of(v: &Value) -> Option<Vec<u16>> {
-    crate::js::string_units(v)
+    js_bridge::js::string_units(v)
 }
 
 fn units_to_string(u: &[u16]) -> String {
@@ -153,7 +153,7 @@ fn js_to_string(v: &Value) -> Result<String, String> {
     match v {
         Value::Null => Ok("null".into()),
         Value::Bool(b) => Ok(b.to_string()),
-        Value::Number(n) => Ok(crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))),
+        Value::Number(n) => Ok(js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))),
         Value::String(s) => Ok(s.clone()),
         Value::Array(a) => {
             let mut parts = Vec::with_capacity(a.len());
@@ -464,7 +464,7 @@ impl Slot {
             }
             Slot::ObjProto => json!({}),
             Slot::FuncProto => json!({ "$function": "" }),
-            Slot::Undef => crate::js::undefined(),
+            Slot::Undef => js_bridge::js::undefined(),
         }
     }
 }
@@ -525,7 +525,7 @@ const STRICT_ACCESSOR_ERR: &str = "TypeError: 'caller', 'callee', and 'arguments
 
 fn func_proto_lookup(key: &str) -> Result<Slot, String> {
     match key {
-        "length" => return Ok(Slot::Val(crate::js::number(0.0))),
+        "length" => return Ok(Slot::Val(js_bridge::js::number(0.0))),
         "name" => return Ok(Slot::Val(Value::String(String::new()))),
         "arguments" | "caller" => return Err(STRICT_ACCESSOR_ERR.to_string()),
         "call" => return Ok(func_member("call", 1.0)),
@@ -546,7 +546,7 @@ fn fn_lookup(
     key: &str,
 ) -> Result<Slot, String> {
     match key {
-        "length" => return Ok(Slot::Val(crate::js::number(arity))),
+        "length" => return Ok(Slot::Val(js_bridge::js::number(arity))),
         "name" => return Ok(Slot::Val(Value::String(func_name.to_string()))),
         "arguments" | "caller" => return Err(STRICT_ACCESSOR_ERR.to_string()),
         "prototype" => {
@@ -569,7 +569,7 @@ fn slot_lookup(recv: &Slot, key: &str) -> Result<Slot, String> {
     match recv {
         Slot::Val(v) => match v {
             Value::Object(m) => {
-                if let Some(x) = m.get(key).filter(|x| !crate::js::is_undefined(x)) {
+                if let Some(x) = m.get(key).filter(|x| !js_bridge::js::is_undefined(x)) {
                     return Ok(Slot::Val(x.clone()));
                 }
                 Ok(obj_proto_member(key).unwrap_or(Slot::Undef))
@@ -623,7 +623,7 @@ fn model_base(model: &Value) -> Result<Value, String> {
     let is_stringish = matches!(model, Value::String(_)) || units_of(model).is_some();
     let includes_hit = if is_stringish {
         let u = units_of(model).unwrap();
-        crate::utf16::index_of(&u, &crate::utf16::units("/"), 0).is_some()
+        js_bridge::utf16::index_of(&u, &js_bridge::utf16::units("/"), 0).is_some()
     } else {
         match model {
             Value::Array(a) => a.iter().any(|x| {
@@ -850,7 +850,7 @@ pub fn refine_capabilities(
     let vision = result
         .get("vision")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     if !js_truthy(&vision)
         && looks_like_vision(&model)?
         && let Value::Object(m) = &mut result

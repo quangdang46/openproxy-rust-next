@@ -164,7 +164,7 @@ fn regex_segments(u: &[u16]) -> Vec<&[u16]> {
     out
 }
 
-/// `head.split("\n")` — only LF splits; `\r`/` `/` ` stay in the line.
+/// `head.split("\n")` — only LF splits; `\r` stays in the line.
 fn split_lf(u: &[u16]) -> Vec<&[u16]> {
     u.split(|&c| c == 0x0a).collect()
 }
@@ -582,10 +582,6 @@ pub fn auto_detect_filter_name(text: &str) -> Option<RtkFilter> {
 // ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
 
 #[cfg(feature = "napi-compat")]
-pub mod js;
-#[cfg(feature = "napi-compat")]
 mod napi;
 #[cfg(feature = "napi-compat")]
 pub mod port;
-#[cfg(feature = "napi-compat")]
-pub mod utf16;

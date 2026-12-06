@@ -60,14 +60,9 @@
 // buffer access, so the crate cannot carry `#![forbid(unsafe_code)]`
 // until that feature is deleted.
 
-pub mod js;
 #[cfg(feature = "napi-compat")]
 mod napi;
 pub mod port;
-pub mod utf16;
-#[cfg(feature = "napi-compat")]
-pub mod wire;
-
 use serde_json::Value;
 
 /// `port::` returns `Value::String` or `Value::Null` for the log
@@ -128,7 +123,7 @@ pub fn is_headroom_phantom_savings(
 ) -> Result<bool, String> {
     let msr = min_shrink_ratio
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     match port::is_headroom_phantom_savings(stats.clone(), diagnostics.clone(), msr)? {
         Value::Bool(b) => Ok(b),
         other => Err(format!(

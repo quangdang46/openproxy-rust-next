@@ -6,10 +6,7 @@
 
 use napi_derive::napi;
 
-pub mod js;
 pub mod port;
-pub mod utf16;
-
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
     payload
         .downcast_ref::<&str>()
@@ -50,13 +47,13 @@ pub async fn build_tool_mode_response(
     meta: String,
 ) -> napi::Result<String> {
     run_async(async move {
-        let buffered_json = crate::js::from_json(&buffered_json)?;
-        let requested_tools = crate::js::from_json(&requested_tools)?;
-        let stream = crate::js::from_json(&stream)?;
-        let meta = crate::js::from_json(&meta)?;
+        let buffered_json = js_bridge::js::from_json(&buffered_json)?;
+        let requested_tools = js_bridge::js::from_json(&requested_tools)?;
+        let stream = js_bridge::js::from_json(&stream)?;
+        let meta = js_bridge::js::from_json(&meta)?;
         let out =
             port::build_tool_mode_response(buffered_json, requested_tools, stream, meta).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }

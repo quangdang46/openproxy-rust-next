@@ -13,7 +13,7 @@ type DsmlBlocks = (Vec<DsmlCall>, Vec<(usize, usize)>);
 // ============================ JS value helpers ==============================
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -29,9 +29,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
@@ -52,11 +52,11 @@ fn js_truthy(v: &Value) -> bool {
         "undefined" => false,
         "object" => !v.is_null(),
         "boolean" => matches!(v, Value::Bool(true)),
-        "number" => crate::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
+        "number" => js_bridge::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .is_some_and(|s| s != "0"),
-        "string" => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        "string" => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
         _ => false,
     }
 }
@@ -90,7 +90,7 @@ fn str_of(units: &[u16]) -> String {
 }
 
 fn val_of(units: &[u16]) -> Value {
-    crate::js::utf16_string(units)
+    js_bridge::js::utf16_string(units)
 }
 
 fn js_trim_units(u: &[u16]) -> Vec<u16> {
@@ -382,7 +382,7 @@ impl JsonParser {
         if n.is_finite() {
             serde_json::Number::from_f64(n).map(Value::Number).ok_or(())
         } else {
-            Ok(crate::js::number(n))
+            Ok(js_bridge::js::number(n))
         }
     }
 }
@@ -416,13 +416,13 @@ fn js_json_write(v: &Value, out: &mut String) -> Result<(), String> {
                 out.push_str("null");
                 return Ok(());
             }
-            if let Some(u) = crate::js::string_units(v) {
+            if let Some(u) = js_bridge::js::string_units(v) {
                 js_json_escape_into(out, &u);
                 return Ok(());
             }
-            if let Some(n) = crate::js::as_number(v) {
+            if let Some(n) = js_bridge::js::as_number(v) {
                 if n.is_finite() {
-                    out.push_str(&crate::js::number_to_string(n));
+                    out.push_str(&js_bridge::js::number_to_string(n));
                 } else {
                     out.push_str("null");
                 }
@@ -452,7 +452,7 @@ fn js_json_write(v: &Value, out: &mut String) -> Result<(), String> {
                         out.push(',');
                     }
                     out.push_str(&format!("\"{i}\":"));
-                    out.push_str(&crate::js::number_to_string(b.as_f64().unwrap_or(f64::NAN)));
+                    out.push_str(&js_bridge::js::number_to_string(b.as_f64().unwrap_or(f64::NAN)));
                 }
                 out.push('}');
                 return Ok(());
@@ -463,7 +463,7 @@ fn js_json_write(v: &Value, out: &mut String) -> Result<(), String> {
                     if i > 0 {
                         out.push(',');
                     }
-                    out.push_str(&crate::js::number_to_string(b.as_f64().unwrap_or(f64::NAN)));
+                    out.push_str(&js_bridge::js::number_to_string(b.as_f64().unwrap_or(f64::NAN)));
                 }
                 out.push_str("]}");
                 return Ok(());
@@ -518,9 +518,9 @@ fn js_json_write(v: &Value, out: &mut String) -> Result<(), String> {
             }
         }
         "number" => {
-            let n = crate::js::as_number(v).unwrap_or(f64::NAN);
+            let n = js_bridge::js::as_number(v).unwrap_or(f64::NAN);
             if n.is_finite() {
-                out.push_str(&crate::js::number_to_string(n));
+                out.push_str(&js_bridge::js::number_to_string(n));
             } else {
                 out.push_str("null");
             }
@@ -535,7 +535,7 @@ fn js_json_write(v: &Value, out: &mut String) -> Result<(), String> {
             Ok(())
         }
         "string" => {
-            js_json_escape_into(out, &crate::js::string_units(v).unwrap_or_default());
+            js_json_escape_into(out, &js_bridge::js::string_units(v).unwrap_or_default());
             Ok(())
         }
         "bigint" => Err("TypeError: Do not know how to serialize a BigInt".into()),
@@ -592,10 +592,10 @@ fn js_json_escape_into(out: &mut String, units: &[u16]) {
 fn js_strict_eq(a: &Value, b: &Value) -> bool {
     match (js_typeof(a), js_typeof(b)) {
         ("string", "string") => {
-            crate::js::string_units(a).unwrap_or_default()
-                == crate::js::string_units(b).unwrap_or_default()
+            js_bridge::js::string_units(a).unwrap_or_default()
+                == js_bridge::js::string_units(b).unwrap_or_default()
         }
-        ("number", "number") => crate::js::as_number(a) == crate::js::as_number(b),
+        ("number", "number") => js_bridge::js::as_number(a) == js_bridge::js::as_number(b),
         ("boolean", "boolean") => matches!((a, b), (Value::Bool(x), Value::Bool(y)) if x == y),
         ("undefined", "undefined") => true,
         ("object", "object") => a.is_null() && b.is_null(),
@@ -613,8 +613,8 @@ fn js_strict_eq(a: &Value, b: &Value) -> bool {
 fn js_for_of(v: &Value, ctx: &str) -> Result<Vec<Value>, String> {
     match v {
         Value::Array(a) => Ok(a.clone()),
-        Value::String(_) | Value::Object(_) if crate::js::string_units(v).is_some() => {
-            let u = crate::js::string_units(v).unwrap_or_default();
+        Value::String(_) | Value::Object(_) if js_bridge::js::string_units(v).is_some() => {
+            let u = js_bridge::js::string_units(v).unwrap_or_default();
             let mut out = Vec::new();
             let mut i = 0;
             while i < u.len() {
@@ -652,7 +652,7 @@ fn js_for_of(v: &Value, ctx: &str) -> Result<Vec<Value>, String> {
                 .map(|items| {
                     items
                         .iter()
-                        .map(|b| crate::js::number(b.as_u64().unwrap_or(0) as f64))
+                        .map(|b| js_bridge::js::number(b.as_u64().unwrap_or(0) as f64))
                         .collect()
                 })
                 .ok_or_else(|| format!("TypeError: {ctx} is not iterable"))
@@ -670,9 +670,9 @@ fn u16s(s: &str) -> Vec<u16> {
 /// JS ToString (template-literal / String() semantics) as UTF-16 units.
 fn js_to_string_units(v: &Value) -> Result<Vec<u16>, String> {
     Ok(match js_typeof(v) {
-        "string" => crate::js::string_units(v).unwrap_or_default(),
-        "number" => crate::js::as_number(v)
-            .map(|n| u16s(&crate::js::number_to_string(n)))
+        "string" => js_bridge::js::string_units(v).unwrap_or_default(),
+        "number" => js_bridge::js::as_number(v)
+            .map(|n| u16s(&js_bridge::js::number_to_string(n)))
             .unwrap_or_default(),
         "boolean" => u16s(if matches!(v, Value::Bool(true)) {
             "true"
@@ -688,7 +688,7 @@ fn js_to_string_units(v: &Value) -> Result<Vec<u16>, String> {
         "object" => {
             if v.is_null() {
                 u16s("null")
-            } else if let Some(u) = crate::js::string_units(v) {
+            } else if let Some(u) = js_bridge::js::string_units(v) {
                 // $utf16 lone-surrogate string marker
                 u
             } else if marker(v, "$date").is_some() {
@@ -748,10 +748,10 @@ fn as_record_js(v: &Value) -> Option<&Map<String, Value>> {
 
 fn as_string(v: &Value) -> Option<Vec<u16>> {
     if js_typeof(v) == "string" && {
-        let u = crate::js::string_units(v).unwrap_or_default();
+        let u = js_bridge::js::string_units(v).unwrap_or_default();
         !u.is_empty()
     } {
-        crate::js::string_units(v)
+        js_bridge::js::string_units(v)
     } else {
         None
     }
@@ -784,7 +784,7 @@ fn js_set_prop(map: &mut Map<String, Value>, key: &str, v: Value) {
 fn js_values(map: &Map<String, Value>) -> Vec<Value> {
     js_object_keys(map)
         .into_iter()
-        .map(|k| map.get(&k).cloned().unwrap_or_else(crate::js::undefined))
+        .map(|k| map.get(&k).cloned().unwrap_or_else(js_bridge::js::undefined))
         .collect()
 }
 
@@ -1251,7 +1251,7 @@ fn extract_call(
     let resolve = |cand: &Value| -> Result<Option<Vec<u16>>, String> {
         let r = wt::resolve_requested_tool_name(cand.clone(), requested.clone())?;
         // result is a string (original name) — take units
-        Ok(crate::js::string_units(&r))
+        Ok(js_bridge::js::string_units(&r))
     };
     let child_resolved = match &name_child {
         Some(nc) => resolve(&val_of(nc))?,
@@ -1574,13 +1574,13 @@ fn build_dsml_call(
     }
     // fail-safe: at least one non-empty arg value
     let any_nonempty = js_values(&args).iter().any(|v| {
-        js_typeof(v) == "string" && !crate::js::string_units(v).unwrap_or_default().is_empty()
+        js_typeof(v) == "string" && !js_bridge::js::string_units(v).unwrap_or_default().is_empty()
     });
     if !any_nonempty {
         return Ok(None);
     }
     let name = match wt::resolve_requested_tool_name(val_of(&raw_name), requested.clone())? {
-        v if js_typeof(&v) == "string" => crate::js::string_units(&v).unwrap_or_default(),
+        v if js_typeof(&v) == "string" => js_bridge::js::string_units(&v).unwrap_or_default(),
         _ => raw_name.clone(),
     };
     let end = close.map(|c| c.end).unwrap_or(consumed_end);
@@ -2582,7 +2582,7 @@ fn call_obj(id_seed: &[u16], n: usize, name: &[u16], args_json: &str) -> Value {
     let mut o = Map::new();
     let mut idu = id_seed.to_vec();
     idu.push(b'_' as u16);
-    idu.extend(crate::js::number_to_string(n as f64).encode_utf16());
+    idu.extend(js_bridge::js::number_to_string(n as f64).encode_utf16());
     js_set_prop(&mut o, "id", val_of(&idu));
     js_set_prop(&mut o, "type", Value::String("function".into()));
     js_set_prop(&mut o, "function", Value::Object(f));
@@ -2606,7 +2606,7 @@ fn collect_native_tool_call_tokens(
         if !js_truthy(&resolved_v) {
             continue;
         }
-        let resolved = crate::js::string_units(&resolved_v).unwrap_or_default();
+        let resolved = js_bridge::js::string_units(&resolved_v).unwrap_or_default();
         let args_u = trim_units(&u[abs..ae]);
         let _args_str = units_str(&args_u);
         let parsed = js_parse_or_null(&args_u);
@@ -2663,7 +2663,7 @@ fn collect_dsml_invoke_calls(
             Some(n) => {
                 let r = wt::resolve_requested_tool_name(val_of(n), requested.clone())?;
                 if js_truthy(&r) {
-                    crate::js::string_units(&r)
+                    js_bridge::js::string_units(&r)
                 } else {
                     None
                 }
@@ -2709,7 +2709,7 @@ fn normalize_deep_seek_native_arguments(
             let fname = f.and_then(|fv| safe_prop(fv, "name"));
             if let Some(n) = fname
                 && js_typeof(n) == "string"
-                && crate::js::string_units(n).unwrap_or_default() == name
+                && js_bridge::js::string_units(n).unwrap_or_default() == name
             {
                 if let Some(fv) = f
                     && let Some(p) = safe_prop(fv, "parameters")
@@ -2732,7 +2732,7 @@ fn normalize_deep_seek_native_arguments(
                 .and_then(|p| safe_prop(p, "type"))
                 .map(|t| {
                     js_typeof(t) == "string"
-                        && crate::js::string_units(t).unwrap_or_default() == u16s("string")
+                        && js_bridge::js::string_units(t).unwrap_or_default() == u16s("string")
                 })
                 .unwrap_or(false);
             if is_str_type && js_typeof(v) != "string" {
@@ -2814,7 +2814,7 @@ fn build_schema_param_map(tools: &Value) -> Vec<(Vec<u16>, std::collections::BTr
             if js_typeof(n) != "string" {
                 continue;
             } // fn.name non-string edge: JS Map key would be number — unreachable via wire JSON names; documented
-            let name_u = crate::js::string_units(n).unwrap_or_default();
+            let name_u = js_bridge::js::string_units(n).unwrap_or_default();
             let mut keys = std::collections::BTreeSet::new();
             if let Some(p) = safe_prop(f, "parameters")
                 && let Some(pr) = safe_prop(p, "properties")
@@ -2940,15 +2940,15 @@ fn parse_native_deep_seek_calls(
                 .iter()
                 .map(|&(s, e)| {
                     let mut m = Map::new();
-                    js_set_prop(&mut m, "start", crate::js::number(s as f64));
-                    js_set_prop(&mut m, "end", crate::js::number(e as f64));
+                    js_set_prop(&mut m, "start", js_bridge::js::number(s as f64));
+                    js_set_prop(&mut m, "end", js_bridge::js::number(e as f64));
                     Value::Object(m)
                 })
                 .collect(),
         ),
     )?;
     // strip_ranges returns Value (string) — convert back to units
-    let content_u = crate::js::string_units(&content).unwrap_or_default();
+    let content_u = js_bridge::js::string_units(&content).unwrap_or_default();
     Ok(NativeResult {
         content: content_u,
         tool_calls: Some(calls),
@@ -3114,9 +3114,9 @@ pub fn serialize_deep_seek_tool_prompt(tools: Value, entropy: Value) -> Result<V
             let desc = match safe_prop(f, "description") {
                 Some(d)
                     if js_typeof(d) == "string"
-                        && !crate::js::string_units(d).unwrap_or_default().is_empty() =>
+                        && !js_bridge::js::string_units(d).unwrap_or_default().is_empty() =>
                 {
-                    crate::js::string_units(d).unwrap_or_default()
+                    js_bridge::js::string_units(d).unwrap_or_default()
                 }
                 _ => Vec::new(),
             };
@@ -3124,7 +3124,7 @@ pub fn serialize_deep_seek_tool_prompt(tools: Value, entropy: Value) -> Result<V
             let params = (|| -> Result<Vec<u16>, String> {
                 let schema_v = safe_prop(f, "parameters")
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 let schema = as_record_js(&schema_v);
                 let properties = schema
                     .and_then(|s| s.get("properties"))
@@ -3135,7 +3135,7 @@ pub fn serialize_deep_seek_tool_prompt(tools: Value, entropy: Value) -> Result<V
                 {
                     for v in r {
                         if js_typeof(v) == "string" {
-                            required.push(crate::js::string_units(v).unwrap_or_default());
+                            required.push(js_bridge::js::string_units(v).unwrap_or_default());
                         }
                     }
                 }
@@ -3222,7 +3222,7 @@ pub fn serialize_deep_seek_tool_prompt(tools: Value, entropy: Value) -> Result<V
         out.extend(l.iter().copied());
     }
     // JS join("\n") — each array element separated by \n; my pushes replicate
-    Ok(crate::js::utf16_string(&out))
+    Ok(js_bridge::js::utf16_string(&out))
 }
 
 /// extractText(content)
@@ -3234,7 +3234,7 @@ fn extract_text(content: &Value) -> Result<Vec<u16>, String> {
             let is_text = safe_prop(item, "type")
                 .map(|t| {
                     js_typeof(t) == "string"
-                        && crate::js::string_units(t).unwrap_or_default() == u16s("text")
+                        && js_bridge::js::string_units(t).unwrap_or_default() == u16s("text")
                 })
                 .unwrap_or(false);
             if !is_text {
@@ -3243,7 +3243,7 @@ fn extract_text(content: &Value) -> Result<Vec<u16>, String> {
             // item?.text ?? "" — then join does ToString on each element
             let t = safe_prop(item, "text")
                 .cloned()
-                .unwrap_or_else(crate::js::undefined);
+                .unwrap_or_else(js_bridge::js::undefined);
             if loose_null(&t) {
                 parts.push(Vec::new());
             } else {
@@ -3337,7 +3337,7 @@ pub fn build_tool_conversation_prompt(
         let role = safe_prop(m, "role");
         let role_s = role.and_then(|r| {
             if js_typeof(r) == "string" {
-                crate::js::string_units(r)
+                js_bridge::js::string_units(r)
             } else {
                 None
             }
@@ -3380,22 +3380,22 @@ pub fn build_tool_conversation_prompt(
                     let fname = safe_prop(c, "function")
                         .and_then(|f| safe_prop(f, "name"))
                         .cloned()
-                        .unwrap_or_else(crate::js::undefined);
+                        .unwrap_or_else(js_bridge::js::undefined);
                     let name: Vec<u16> = if js_typeof(&fname) == "string" {
-                        crate::js::string_units(&fname).unwrap_or_default()
+                        js_bridge::js::string_units(&fname).unwrap_or_default()
                     } else {
                         Vec::new()
                     };
                     let raw_args = safe_prop(c, "function")
                         .and_then(|f| safe_prop(f, "arguments"))
                         .cloned()
-                        .unwrap_or_else(crate::js::undefined);
+                        .unwrap_or_else(js_bridge::js::undefined);
                     let args_u: Vec<u16> = if js_typeof(&raw_args) == "string"
-                        && !crate::js::string_units(&raw_args)
+                        && !js_bridge::js::string_units(&raw_args)
                             .unwrap_or_default()
                             .is_empty()
                     {
-                        crate::js::string_units(&raw_args).unwrap_or_default()
+                        js_bridge::js::string_units(&raw_args).unwrap_or_default()
                     } else {
                         let v = if loose_null(&raw_args) {
                             Value::Object(Map::new())
@@ -3413,7 +3413,7 @@ pub fn build_tool_conversation_prompt(
                             js_strict_eq(k, cid)
                                 || (js_typeof(k) == "number"
                                     && js_typeof(cid) == "number"
-                                    && crate::js::as_number(k) == crate::js::as_number(cid))
+                                    && js_bridge::js::as_number(k) == js_bridge::js::as_number(cid))
                         }) {
                             e.1 = name.clone();
                         } else {
@@ -3450,7 +3450,7 @@ pub fn build_tool_conversation_prompt(
                 )?);
                 let tcid = safe_prop(m, "tool_call_id")
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 let mut name_v: Option<Vec<u16>> = None;
                 if js_truthy(&tcid)
                     && let Some((_, n)) =
@@ -3462,7 +3462,7 @@ pub fn build_tool_conversation_prompt(
                     && let Some(mn) = safe_prop(m, "name")
                     && js_truthy(mn)
                 {
-                    name_v = crate::js::string_units(mn).filter(|u| !u.is_empty());
+                    name_v = js_bridge::js::string_units(mn).filter(|u| !u.is_empty());
                 }
                 let name_u = name_v.unwrap_or_else(|| u16s("tool"));
                 let mut l = u16s("Tool result (");
@@ -3491,7 +3491,7 @@ pub fn build_tool_conversation_prompt(
     }
     let mut joined = join_units(&parts, &u16s("\n\n"));
     joined = strip_image_md(&joined);
-    Ok(crate::js::utf16_string(&joined))
+    Ok(js_bridge::js::utf16_string(&joined))
 }
 
 fn join_units(parts: &[Vec<u16>], sep: &[u16]) -> Vec<u16> {
@@ -3515,14 +3515,14 @@ pub fn parse_deep_seek_tool_calls(
     entropy: Value,
     fork_dsml: Value,
 ) -> Result<Value, String> {
-    let nonce_u = crate::js::string_units(
+    let nonce_u = js_bridge::js::string_units(
         &entropy
             .get("nonce")
             .cloned()
-            .unwrap_or_else(crate::js::undefined),
+            .unwrap_or_else(js_bridge::js::undefined),
     )
     .unwrap_or_default();
-    let nonce_v = crate::js::utf16_string(&nonce_u);
+    let nonce_v = js_bridge::js::utf16_string(&nonce_u);
     let id_seed_u = if is_undef(&id_seed) {
         units("call")
     } else {
@@ -3539,7 +3539,7 @@ pub fn parse_deep_seek_tool_calls(
         };
         return Ok(staged_none(content_v));
     }
-    let mut u = crate::js::string_units(&text).unwrap_or_default();
+    let mut u = js_bridge::js::string_units(&text).unwrap_or_default();
     if u.is_empty() {
         return Ok(staged_none(val_of(&u)));
     }
@@ -3721,7 +3721,7 @@ pub fn parse_deep_seek_tool_calls(
             args_str.clone()
         } else {
             Value::String(units_str(
-                &crate::js::string_units(&args_str).unwrap_or_default(),
+                &js_bridge::js::string_units(&args_str).unwrap_or_default(),
             ))
         };
         found.push(Found {
@@ -3757,7 +3757,7 @@ pub fn parse_deep_seek_tool_calls(
             &id_seed_u,
             tool_calls.len(),
             &f.name,
-            &units_str(&crate::js::string_units(&f.args).unwrap_or_default()),
+            &units_str(&js_bridge::js::string_units(&f.args).unwrap_or_default()),
         ));
         accepted.push((f.start, f.end));
     }
@@ -3778,14 +3778,14 @@ pub fn parse_deep_seek_tool_calls(
                 .iter()
                 .map(|&(s, e)| {
                     let mut m = Map::new();
-                    js_set_prop(&mut m, "start", crate::js::number(s as f64));
-                    js_set_prop(&mut m, "end", crate::js::number(e as f64));
+                    js_set_prop(&mut m, "start", js_bridge::js::number(s as f64));
+                    js_set_prop(&mut m, "end", js_bridge::js::number(e as f64));
                     Value::Object(m)
                 })
                 .collect(),
         ),
     )?;
-    let mut content_u = crate::js::string_units(&content_v).unwrap_or_default();
+    let mut content_u = js_bridge::js::string_units(&content_v).unwrap_or_default();
     content_u = content_cleanup(&content_u);
     // finalizeBoundCalls(text, {content, toolCalls}): {stage:"bound", rawText:text, ...}
     let mut m = Map::new();

@@ -107,12 +107,6 @@ pub fn strip_model_context_marker(model_str: &str) -> StrippedModel {
 // ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
 
 #[cfg(feature = "napi-compat")]
-pub mod js;
-#[cfg(feature = "napi-compat")]
 mod napi;
 #[cfg(feature = "napi-compat")]
 pub mod port;
-#[cfg(feature = "napi-compat")]
-pub mod utf16;
-#[cfg(feature = "napi-compat")]
-pub(crate) mod wire;

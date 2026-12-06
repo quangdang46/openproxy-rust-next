@@ -10,7 +10,7 @@ fn minimal_request_shape() {
     // ("m", {"messages":[{"role":"user","content":"hi"}]}, true,
     //  {"rawHeaders":{"x-session-id":"sess-168"},"connectionId":"conn-168",
     //   "providerSpecificData":{"authMethod":"api_key"}},
-    //  {"now":1767225600000,"uuid":"123e4567-e89b-42d3-a456-426614174000"})
+    //  {"now":1767225600000_i64,"uuid":"123e4567-e89b-42d3-a456-426614174000"})
     let out = openai_to_kiro_request(
         &json!("m"),
         &json!({"messages": [{"role": "user", "content": "hi"}]}),
@@ -20,7 +20,7 @@ fn minimal_request_shape() {
             "connectionId": "conn-168",
             "providerSpecificData": {"authMethod": "api_key"},
         }),
-        &json!({"now": 1767225600000, "uuid": "123e4567-e89b-42d3-a456-426614174000"}),
+        &json!({"now": 1767225600000_i64, "uuid": "123e4567-e89b-42d3-a456-426614174000"}),
     )
     .unwrap();
     assert_eq!(out["__kiroUpstreamModel"], json!("m"));

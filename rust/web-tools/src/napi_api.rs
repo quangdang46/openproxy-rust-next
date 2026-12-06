@@ -30,9 +30,9 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 #[napi(js_name = "getRequestedToolNames")]
 pub fn get_requested_tool_names(tools: String) -> napi::Result<String> {
     run(move || {
-        let tools = crate::js::from_json(&tools)?;
+        let tools = js_bridge::js::from_json(&tools)?;
         let out = crate::port::get_requested_tool_names(tools)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -43,10 +43,10 @@ pub fn resolve_requested_tool_name(
     requested_tools: String,
 ) -> napi::Result<String> {
     run(move || {
-        let emitted = crate::js::from_json(&emitted)?;
-        let requested_tools = crate::js::from_json(&requested_tools)?;
+        let emitted = js_bridge::js::from_json(&emitted)?;
+        let requested_tools = js_bridge::js::from_json(&requested_tools)?;
         let out = crate::port::resolve_requested_tool_name(emitted, requested_tools)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -54,9 +54,9 @@ pub fn resolve_requested_tool_name(
 #[napi(js_name = "parseLooseJsonObject")]
 pub fn parse_loose_json_object(raw: String) -> napi::Result<String> {
     run(move || {
-        let raw = crate::js::from_json(&raw)?;
+        let raw = js_bridge::js::from_json(&raw)?;
         let out = crate::port::parse_loose_json_object(raw)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -64,10 +64,10 @@ pub fn parse_loose_json_object(raw: String) -> napi::Result<String> {
 #[napi(js_name = "stripRanges")]
 pub fn strip_ranges(text: String, ranges: String) -> napi::Result<String> {
     run(move || {
-        let text = crate::js::from_json(&text)?;
-        let ranges = crate::js::from_json(&ranges)?;
+        let text = js_bridge::js::from_json(&text)?;
+        let ranges = js_bridge::js::from_json(&ranges)?;
         let out = crate::port::strip_ranges(text, ranges)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -75,9 +75,9 @@ pub fn strip_ranges(text: String, ranges: String) -> napi::Result<String> {
 #[napi(js_name = "toArgumentsString")]
 pub fn to_arguments_string(value: String) -> napi::Result<String> {
     run(move || {
-        let value = crate::js::from_json(&value)?;
+        let value = js_bridge::js::from_json(&value)?;
         let out = crate::port::to_arguments_string(value)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -85,10 +85,10 @@ pub fn to_arguments_string(value: String) -> napi::Result<String> {
 #[napi(js_name = "serializeToolsToPrompt")]
 pub fn serialize_tools_to_prompt(tools: String, entropy: String) -> napi::Result<String> {
     run(move || {
-        let tools = crate::js::from_json(&tools)?;
-        let entropy = crate::js::from_json(&entropy)?;
+        let tools = js_bridge::js::from_json(&tools)?;
+        let entropy = js_bridge::js::from_json(&entropy)?;
         let out = crate::port::serialize_tools_to_prompt(tools, entropy)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -101,12 +101,12 @@ pub fn parse_tool_calls_from_text(
     entropy: String,
 ) -> napi::Result<String> {
     run(move || {
-        let text = crate::js::from_json(&text)?;
-        let id_seed = crate::js::from_json(&id_seed)?;
-        let requested_tools = crate::js::from_json(&requested_tools)?;
-        let entropy = crate::js::from_json(&entropy)?;
+        let text = js_bridge::js::from_json(&text)?;
+        let id_seed = js_bridge::js::from_json(&id_seed)?;
+        let requested_tools = js_bridge::js::from_json(&requested_tools)?;
+        let entropy = js_bridge::js::from_json(&entropy)?;
         let out = crate::port::parse_tool_calls_from_text(text, id_seed, requested_tools, entropy)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -118,11 +118,11 @@ pub fn prepare_tool_messages(
     entropy: String,
 ) -> napi::Result<String> {
     run(move || {
-        let body_obj = crate::js::from_json(&body_obj)?;
-        let messages = crate::js::from_json(&messages)?;
-        let entropy = crate::js::from_json(&entropy)?;
+        let body_obj = js_bridge::js::from_json(&body_obj)?;
+        let messages = js_bridge::js::from_json(&messages)?;
+        let entropy = js_bridge::js::from_json(&entropy)?;
         let out = crate::port::prepare_tool_messages(body_obj, messages, entropy)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -135,12 +135,12 @@ pub fn build_tool_aware_result(
     entropy: String,
 ) -> napi::Result<String> {
     run(move || {
-        let raw_content = crate::js::from_json(&raw_content)?;
-        let requested_tools = crate::js::from_json(&requested_tools)?;
-        let id_seed = crate::js::from_json(&id_seed)?;
-        let entropy = crate::js::from_json(&entropy)?;
+        let raw_content = js_bridge::js::from_json(&raw_content)?;
+        let requested_tools = js_bridge::js::from_json(&requested_tools)?;
+        let id_seed = js_bridge::js::from_json(&id_seed)?;
+        let entropy = js_bridge::js::from_json(&entropy)?;
         let out = crate::port::build_tool_aware_result(raw_content, requested_tools, id_seed, entropy)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -188,7 +188,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut crate::wire::Reader, &mut crate::wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -198,19 +198,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = crate::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut crate::wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: crate::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(crate::wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = crate::wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -235,76 +235,76 @@ fn wire_io(
     })
 }
 
-static S_GET_REQUESTED_TOOL_NAMES_0: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_GET_REQUESTED_TOOL_NAMES_OUT: crate::wire::Schema = crate::wire::Schema::Dyn;
+static S_GET_REQUESTED_TOOL_NAMES_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_GET_REQUESTED_TOOL_NAMES_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `getRequestedToolNames` over the binary wire.
 #[napi(js_name = "getRequestedToolNamesWire")]
 pub fn get_requested_tool_names_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let tools: Value = crate::wire::read_value(r, &S_GET_REQUESTED_TOOL_NAMES_0)?;
+        let tools: Value = js_bridge::wire::read_value(r, &S_GET_REQUESTED_TOOL_NAMES_0)?;
         let out = &crate::port::get_requested_tool_names(tools)?;
-        crate::wire::write_value(w, out, &S_GET_REQUESTED_TOOL_NAMES_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_GET_REQUESTED_TOOL_NAMES_OUT)?;
         Ok(())
     })
 }
 
-static S_RESOLVE_REQUESTED_TOOL_NAME_0: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_RESOLVE_REQUESTED_TOOL_NAME_1: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_RESOLVE_REQUESTED_TOOL_NAME_OUT: crate::wire::Schema = crate::wire::Schema::Dyn;
+static S_RESOLVE_REQUESTED_TOOL_NAME_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_RESOLVE_REQUESTED_TOOL_NAME_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_RESOLVE_REQUESTED_TOOL_NAME_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `resolveRequestedToolName` over the binary wire.
 #[napi(js_name = "resolveRequestedToolNameWire")]
 pub fn resolve_requested_tool_name_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let emitted: Value = crate::wire::read_value(r, &S_RESOLVE_REQUESTED_TOOL_NAME_0)?;
-        let requested_tools: Value = crate::wire::read_value(r, &S_RESOLVE_REQUESTED_TOOL_NAME_1)?;
+        let emitted: Value = js_bridge::wire::read_value(r, &S_RESOLVE_REQUESTED_TOOL_NAME_0)?;
+        let requested_tools: Value = js_bridge::wire::read_value(r, &S_RESOLVE_REQUESTED_TOOL_NAME_1)?;
         let out = &crate::port::resolve_requested_tool_name(emitted, requested_tools)?;
-        crate::wire::write_value(w, out, &S_RESOLVE_REQUESTED_TOOL_NAME_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_RESOLVE_REQUESTED_TOOL_NAME_OUT)?;
         Ok(())
     })
 }
 
-static S_PARSE_LOOSE_JSON_OBJECT_0: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_PARSE_LOOSE_JSON_OBJECT_OUT: crate::wire::Schema = crate::wire::Schema::Dyn;
+static S_PARSE_LOOSE_JSON_OBJECT_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_PARSE_LOOSE_JSON_OBJECT_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `parseLooseJsonObject` over the binary wire.
 #[napi(js_name = "parseLooseJsonObjectWire")]
 pub fn parse_loose_json_object_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let raw: Value = crate::wire::read_value(r, &S_PARSE_LOOSE_JSON_OBJECT_0)?;
+        let raw: Value = js_bridge::wire::read_value(r, &S_PARSE_LOOSE_JSON_OBJECT_0)?;
         let out = &crate::port::parse_loose_json_object(raw)?;
-        crate::wire::write_value(w, out, &S_PARSE_LOOSE_JSON_OBJECT_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_PARSE_LOOSE_JSON_OBJECT_OUT)?;
         Ok(())
     })
 }
 
-static S_STRIP_RANGES_0: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_STRIP_RANGES_1: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_STRIP_RANGES_OUT: crate::wire::Schema = crate::wire::Schema::Dyn;
+static S_STRIP_RANGES_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_STRIP_RANGES_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_STRIP_RANGES_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `stripRanges` over the binary wire.
 #[napi(js_name = "stripRangesWire")]
 pub fn strip_ranges_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let text: Value = crate::wire::read_value(r, &S_STRIP_RANGES_0)?;
-        let ranges: Value = crate::wire::read_value(r, &S_STRIP_RANGES_1)?;
+        let text: Value = js_bridge::wire::read_value(r, &S_STRIP_RANGES_0)?;
+        let ranges: Value = js_bridge::wire::read_value(r, &S_STRIP_RANGES_1)?;
         let out = &crate::port::strip_ranges(text, ranges)?;
-        crate::wire::write_value(w, out, &S_STRIP_RANGES_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_STRIP_RANGES_OUT)?;
         Ok(())
     })
 }
 
-static S_TO_ARGUMENTS_STRING_0: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_TO_ARGUMENTS_STRING_OUT: crate::wire::Schema = crate::wire::Schema::Dyn;
+static S_TO_ARGUMENTS_STRING_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_TO_ARGUMENTS_STRING_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `toArgumentsString` over the binary wire.
 #[napi(js_name = "toArgumentsStringWire")]
 pub fn to_arguments_string_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let value: Value = crate::wire::read_value(r, &S_TO_ARGUMENTS_STRING_0)?;
+        let value: Value = js_bridge::wire::read_value(r, &S_TO_ARGUMENTS_STRING_0)?;
         let out = &crate::port::to_arguments_string(value)?;
-        crate::wire::write_value(w, out, &S_TO_ARGUMENTS_STRING_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_TO_ARGUMENTS_STRING_OUT)?;
         Ok(())
     })
 }

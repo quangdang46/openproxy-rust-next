@@ -37,12 +37,7 @@
 
 use serde_json::Value;
 
-pub mod js;
 pub mod port;
-pub mod utf16;
-
-#[cfg(feature = "napi-compat")]
-pub mod wire;
 #[cfg(feature = "napi-compat")]
 mod napi;
 

@@ -18,6 +18,7 @@ default = []
 napi-compat = ["dep:napi", "dep:napi-derive", "dep:serde", "dep:futures"]
 
 [dependencies]
+js-bridge = { path = "../js-bridge" }
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "unbounded_depth"] }
 # decryptCallback: X25519 ECDH + SHA256 + AES-256-GCM (node:crypto parity)
 x25519-dalek = { version = "2", features = ["static_secrets"] }

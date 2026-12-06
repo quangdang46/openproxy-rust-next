@@ -308,10 +308,6 @@ pub fn validate_xai_o_auth_endpoint(raw_url: &str, field: &str) -> Result<String
 // ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
 
 #[cfg(feature = "napi-compat")]
-pub mod js;
-#[cfg(feature = "napi-compat")]
 mod napi;
 #[cfg(feature = "napi-compat")]
 pub mod port;
-#[cfg(feature = "napi-compat")]
-pub mod wire;

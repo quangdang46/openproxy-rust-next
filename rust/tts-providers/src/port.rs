@@ -18,7 +18,7 @@ use serde_json::{Map, Value, json};
 // ---- JS value helpers --------------------------------------------------------
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 /// JS truthiness (`ToBoolean`).
@@ -30,13 +30,13 @@ fn js_truthy(v: &Value) -> bool {
         Value::Null => false,
         Value::Bool(b) => *b,
         Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0 && !f.is_nan()),
-        Value::String(_) => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        Value::String(_) => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
         Value::Array(_) => true,
         Value::Object(o) => {
             if let Some(x) = o.get("$num") {
                 return !matches!(x.as_str(), Some("NaN") | Some("-0"));
             }
-            if let Some(u) = crate::js::string_units(v) {
+            if let Some(u) = js_bridge::js::string_units(v) {
                 return !u.is_empty();
             }
             true
@@ -56,12 +56,12 @@ fn js_to_string(v: &Value) -> String {
         Value::Bool(b) => b.to_string(),
         Value::Number(n) => {
             if let Some(f) = n.as_f64() {
-                crate::js::number_to_string(f)
+                js_bridge::js::number_to_string(f)
             } else {
                 "NaN".into()
             }
         }
-        Value::String(_) => crate::js::string_units(v)
+        Value::String(_) => js_bridge::js::string_units(v)
             .map(|u| String::from_utf16_lossy(&u))
             .unwrap_or_default(),
         Value::Array(items) => items
@@ -90,7 +90,7 @@ fn js_to_string(v: &Value) -> String {
                 if o.contains_key("$bigint") {
                     return o["$bigint"].as_str().unwrap_or("").to_string();
                 }
-                if let Some(u) = crate::js::string_units(v) {
+                if let Some(u) = js_bridge::js::string_units(v) {
                     return String::from_utf16_lossy(&u);
                 }
             }
@@ -101,7 +101,7 @@ fn js_to_string(v: &Value) -> String {
 
 /// The UTF-16 code units when `v` is a JS string (plain or `$utf16` marker).
 fn string_units(v: &Value) -> Option<Vec<u16>> {
-    crate::js::string_units(v)
+    js_bridge::js::string_units(v)
 }
 
 /// `a === b` (strict equality) for JSON-carried values. Objects and arrays
@@ -118,8 +118,8 @@ fn strict_eq(a: &Value, b: &Value) -> bool {
                 (Some(x), Some(y)) => x == y,
                 _ => {
                     // Numbers: plain JSON numbers and `$num` markers.
-                    let an = crate::js::as_number(a);
-                    let bn = crate::js::as_number(b);
+                    let an = js_bridge::js::as_number(a);
+                    let bn = js_bridge::js::as_number(b);
                     match (an, bn) {
                         (Some(x), Some(y)) => x == y, // NaN !== NaN, -0 === 0: f64 == gives both
                         _ => is_undef(a) && is_undef(b),
@@ -164,14 +164,14 @@ fn length_prop(v: &Value) -> Value {
                     ]
                     .contains(&k.as_str())
                 }) {
-                    return crate::js::undefined();
+                    return js_bridge::js::undefined();
                 }
             }
             o.get("length")
                 .cloned()
-                .unwrap_or_else(crate::js::undefined)
+                .unwrap_or_else(js_bridge::js::undefined)
         }
-        _ => crate::js::undefined(),
+        _ => js_bridge::js::undefined(),
     }
 }
 
@@ -205,10 +205,10 @@ fn to_number(v: &Value) -> f64 {
         }
         Value::Object(o) => {
             if o.len() == 1 {
-                if let Some(u) = crate::js::string_units(v) {
+                if let Some(u) = js_bridge::js::string_units(v) {
                     return js_string_to_number(&String::from_utf16_lossy(&u));
                 }
-                if let Some(x) = crate::js::as_number(v) {
+                if let Some(x) = js_bridge::js::as_number(v) {
                     return x;
                 }
             }
@@ -299,7 +299,7 @@ fn js_add(a: &Value, b: &Value) -> Result<Value, String> {
     }
     let x = to_number(&pa);
     let y = to_number(&pb);
-    Ok(crate::js::number(x + y))
+    Ok(js_bridge::js::number(x + y))
 }
 
 /// ToPrimitive(hint default) for JSON values: arrays join to a string,
@@ -349,7 +349,7 @@ fn slice_start_arg(v: &Value, len: usize) -> usize {
             js_string_to_number(&joined)
         }
         Value::Object(_) => {
-            if let Some(u) = crate::js::string_units(v) {
+            if let Some(u) = js_bridge::js::string_units(v) {
                 js_string_to_number(&String::from_utf16_lossy(&u))
             } else {
                 f64::NAN
@@ -372,7 +372,7 @@ fn slice_start_arg(v: &Value, len: usize) -> usize {
 /// keeps lone surrogates via the `$utf16` marker when needed.
 fn string_slice_from(units: &[u16], start: usize) -> Value {
     let s = start.min(units.len());
-    crate::js::utf16_string(&units[s..])
+    js_bridge::js::utf16_string(&units[s..])
 }
 
 /// `model.slice(0, idx)` / `model.slice(idx + 1)` on a JS array: plain
@@ -435,7 +435,7 @@ fn to_property_key(v: &Value) -> String {
         return "undefined".into();
     }
     match v {
-        Value::String(_) => crate::js::string_units(v)
+        Value::String(_) => js_bridge::js::string_units(v)
             .map(|u| String::from_utf16_lossy(&u))
             .unwrap_or_default(),
         _ => js_to_string(v),
@@ -504,7 +504,7 @@ fn known_sorted(known_models: &Value) -> Result<Vec<Value>, String> {
             (v, len)
         })
         .collect();
-    crate::js::sort(&mut keyed, |a, b| {
+    js_bridge::js::sort(&mut keyed, |a, b| {
         let d = b.1 - a.1;
         if d.is_nan() { 0.0 } else { d }
     });
@@ -578,7 +578,7 @@ pub fn parse_model_voice(
     // units for the character; an array searches elements for strict-equal
     // `"/"`; anything else has no `lastIndexOf` and throws.
     let idx: Option<usize> = if let Some(u) = &model_units {
-        crate::utf16::last_index_of(u, &[0x2F])
+        js_bridge::utf16::last_index_of(u, &[0x2F])
     } else {
         match &model {
             Value::Array(items) => items.iter().rposition(|item| strict_eq(item, &json!("/"))),

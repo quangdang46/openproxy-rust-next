@@ -10,7 +10,7 @@ use serde_json::{Map, Value, json};
 use std::collections::HashMap;
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -30,10 +30,10 @@ fn js_truthy(v: &Value) -> bool {
         Value::String(s) => !s.is_empty(),
         Value::Array(_) => true,
         Value::Object(_) => {
-            if let Some(n) = crate::js::as_number(v) {
+            if let Some(n) = js_bridge::js::as_number(v) {
                 return n != 0.0 && !n.is_nan();
             }
-            if let Some(u) = crate::js::string_units(v) {
+            if let Some(u) = js_bridge::js::string_units(v) {
                 return !u.is_empty();
             }
             true
@@ -79,7 +79,7 @@ fn js_to_number(v: &Value) -> f64 {
                 .map(|x| match x {
                     Value::Null => String::new(),
                     Value::Bool(b) => b.to_string(),
-                    Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+                    Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
                     Value::String(s) => s.clone(),
                     _ => js_to_string_flat(x),
                 })
@@ -88,10 +88,10 @@ fn js_to_number(v: &Value) -> f64 {
             js_str_to_number(&joined)
         }
         Value::Object(_) => {
-            if let Some(n) = crate::js::as_number(v) {
+            if let Some(n) = js_bridge::js::as_number(v) {
                 return n;
             }
-            if let Some(u) = crate::js::string_units(v) {
+            if let Some(u) = js_bridge::js::string_units(v) {
                 return js_str_to_number(&String::from_utf16_lossy(&u));
             }
             f64::NAN
@@ -102,7 +102,7 @@ fn js_to_number(v: &Value) -> f64 {
 fn js_to_string_flat(v: &Value) -> String {
     match v {
         Value::String(s) => s.clone(),
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Value::Bool(b) => b.to_string(),
         Value::Null => "null".into(),
         Value::Array(_) => "[object Array]".into(), // unreachable via join
@@ -427,7 +427,7 @@ fn as_dinput(v: &Value) -> Result<DInput, String> {
             .map(|a| {
                 a.iter()
                     .map(|x| {
-                        crate::js::as_number(x)
+                        js_bridge::js::as_number(x)
                             .map(|n| js_to_uint8(&json!(n)))
                             .unwrap_or(0)
                     })
@@ -436,7 +436,7 @@ fn as_dinput(v: &Value) -> Result<DInput, String> {
             .unwrap_or_default();
         return Ok(DInput::Bytes(bytes));
     }
-    if let Some(units) = crate::js::string_units(v) {
+    if let Some(units) = js_bridge::js::string_units(v) {
         return Ok(DInput::Units(units));
     }
     match v {
@@ -558,11 +558,11 @@ pub fn merge_cursor_model_flags(models: Value, payload: Value) -> Result<Value, 
                 .map(|(_, f)| f.clone()),
             Value::Object(_) => {
                 // $utf16 string id — compare UTF-16 units.
-                let units = crate::js::string_units(v)?;
+                let units = js_bridge::js::string_units(v)?;
                 flags_by_id
                     .iter()
                     .find(|(k, _)| {
-                        crate::js::string_units(&Value::String(k.clone()))
+                        js_bridge::js::string_units(&Value::String(k.clone()))
                             .is_some_and(|ku| ku == units)
                     })
                     .map(|(_, f)| f.clone())
@@ -672,7 +672,7 @@ pub fn resolve_auto_model_selection(models: Value) -> Result<Value, String> {
     let mut out = Map::new();
     out.insert(
         "modelId".into(),
-        model_id.cloned().unwrap_or_else(crate::js::undefined),
+        model_id.cloned().unwrap_or_else(js_bridge::js::undefined),
     );
     out.insert("matchedBy".into(), json!("auto-default"));
     Ok(Value::Object(out))

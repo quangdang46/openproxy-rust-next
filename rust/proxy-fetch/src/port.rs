@@ -63,10 +63,10 @@ fn js_falsy(v: &Value) -> bool {
             } else if let Some(b) = o.get("$bigint").and_then(|x| x.as_str()) {
                 b == "0"
             } else {
-                crate::js::is_undefined(v)
+                js_bridge::js::is_undefined(v)
             }
         }
-        _ => crate::js::is_undefined(v),
+        _ => js_bridge::js::is_undefined(v),
     }
 }
 
@@ -74,7 +74,7 @@ fn js_falsy(v: &Value) -> bool {
 fn js_get<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
     match v {
         Value::Null | Value::String(_) | Value::Number(_) | Value::Bool(_) => None,
-        _ if crate::js::is_undefined(v) => None,
+        _ if js_bridge::js::is_undefined(v) => None,
         Value::Array(_) | Value::Object(_) => v.get(key),
     }
 }
@@ -91,8 +91,8 @@ fn js_or<'a>(a: Option<&'a Value>, b: Option<&'a Value>) -> Option<&'a Value> {
 /// (`Set.has(5)` is false even when a "5" is in the set).
 fn as_js_string(v: Option<&Value>) -> Option<String> {
     let v = v?;
-    if let Some(units) = crate::js::string_units(v) {
-        return Some(crate::utf16::slice(&units, 0, units.len()));
+    if let Some(units) = js_bridge::js::string_units(v) {
+        return Some(js_bridge::utf16::slice(&units, 0, units.len()));
     }
     v.as_str().map(str::to_string)
 }
@@ -103,7 +103,7 @@ fn js_message_string(v: Option<&Value>) -> String {
         None => String::new(),
         Some(v) if js_falsy(v) => String::new(),
         Some(Value::String(s)) => s.clone(),
-        Some(Value::Number(n)) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Some(Value::Number(n)) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Some(Value::Bool(b)) => b.to_string(),
         Some(Value::Null) => "null".to_string(),
         Some(_) => "[object Object]".to_string(),

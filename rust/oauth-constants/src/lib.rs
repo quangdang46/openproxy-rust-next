@@ -47,10 +47,7 @@
 //! JS→Rust transition. They are slated for deletion — see the feature
 //! comment in `Cargo.toml`.
 
-pub mod js;
 pub mod port;
-#[cfg(feature = "napi-compat")]
-pub mod wire;
 #[cfg(feature = "napi-compat")]
 mod napi;
 

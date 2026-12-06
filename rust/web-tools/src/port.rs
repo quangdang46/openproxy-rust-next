@@ -31,7 +31,7 @@ use serde_json::{Map, Value};
 // ============================ JS value helpers ==============================
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -47,9 +47,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
@@ -70,11 +70,11 @@ fn js_truthy(v: &Value) -> bool {
         "undefined" => false,
         "object" => !v.is_null(),
         "boolean" => matches!(v, Value::Bool(true)),
-        "number" => crate::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
+        "number" => js_bridge::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .is_some_and(|s| s != "0"),
-        "string" => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        "string" => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
         _ => false,
     }
 }
@@ -133,7 +133,7 @@ fn str_of(units: &[u16]) -> String {
 }
 
 fn val_of(units: &[u16]) -> Value {
-    crate::js::utf16_string(units)
+    js_bridge::js::utf16_string(units)
 }
 
 /// `String(v)` → UTF-16 units.
@@ -144,7 +144,7 @@ fn js_str_units(v: &Value) -> Result<Vec<u16>, String> {
             if v.is_null() {
                 return Ok(units("null"));
             }
-            if let Some(u) = crate::js::string_units(v) {
+            if let Some(u) = js_bridge::js::string_units(v) {
                 return Ok(u);
             }
             if marker(v, "$date").is_some() {
@@ -177,15 +177,15 @@ fn js_str_units(v: &Value) -> Result<Vec<u16>, String> {
                 _ => Ok(units("[object Object]")),
             }
         }
-        "number" => Ok(units(&crate::js::number_to_string(
-            crate::js::as_number(v).unwrap_or(f64::NAN),
+        "number" => Ok(units(&js_bridge::js::number_to_string(
+            js_bridge::js::as_number(v).unwrap_or(f64::NAN),
         ))),
         "boolean" => Ok(units(if matches!(v, Value::Bool(true)) {
             "true"
         } else {
             "false"
         })),
-        "string" => Ok(crate::js::string_units(v).unwrap_or_default()),
+        "string" => Ok(js_bridge::js::string_units(v).unwrap_or_default()),
         "bigint" => Ok(marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .map(units)
@@ -354,8 +354,8 @@ fn iso_to_ms(iso: &str) -> Option<f64> {
 /// `ToNumber(v)` for the coercions this module performs.
 fn js_to_number(v: &Value) -> f64 {
     match js_typeof(v) {
-        "number" => crate::js::as_number(v).unwrap_or(f64::NAN),
-        "string" => js_str_to_number(&crate::js::string_units(v).unwrap_or_default()),
+        "number" => js_bridge::js::as_number(v).unwrap_or(f64::NAN),
+        "string" => js_str_to_number(&js_bridge::js::string_units(v).unwrap_or_default()),
         "boolean" => {
             if matches!(v, Value::Bool(true)) {
                 1.0
@@ -631,7 +631,7 @@ impl JsonParser {
         if n.is_finite() {
             serde_json::Number::from_f64(n).map(Value::Number).ok_or(())
         } else {
-            Ok(crate::js::number(n))
+            Ok(js_bridge::js::number(n))
         }
     }
 }
@@ -665,13 +665,13 @@ fn js_json_write(v: &Value, out: &mut String) -> Result<(), String> {
                 out.push_str("null");
                 return Ok(());
             }
-            if let Some(u) = crate::js::string_units(v) {
+            if let Some(u) = js_bridge::js::string_units(v) {
                 js_json_escape_into(out, &u);
                 return Ok(());
             }
-            if let Some(n) = crate::js::as_number(v) {
+            if let Some(n) = js_bridge::js::as_number(v) {
                 if n.is_finite() {
-                    out.push_str(&crate::js::number_to_string(n));
+                    out.push_str(&js_bridge::js::number_to_string(n));
                 } else {
                     out.push_str("null");
                 }
@@ -701,7 +701,7 @@ fn js_json_write(v: &Value, out: &mut String) -> Result<(), String> {
                         out.push(',');
                     }
                     out.push_str(&format!("\"{i}\":"));
-                    out.push_str(&crate::js::number_to_string(b.as_f64().unwrap_or(f64::NAN)));
+                    out.push_str(&js_bridge::js::number_to_string(b.as_f64().unwrap_or(f64::NAN)));
                 }
                 out.push('}');
                 return Ok(());
@@ -712,7 +712,7 @@ fn js_json_write(v: &Value, out: &mut String) -> Result<(), String> {
                     if i > 0 {
                         out.push(',');
                     }
-                    out.push_str(&crate::js::number_to_string(b.as_f64().unwrap_or(f64::NAN)));
+                    out.push_str(&js_bridge::js::number_to_string(b.as_f64().unwrap_or(f64::NAN)));
                 }
                 out.push_str("]}");
                 return Ok(());
@@ -767,9 +767,9 @@ fn js_json_write(v: &Value, out: &mut String) -> Result<(), String> {
             }
         }
         "number" => {
-            let n = crate::js::as_number(v).unwrap_or(f64::NAN);
+            let n = js_bridge::js::as_number(v).unwrap_or(f64::NAN);
             if n.is_finite() {
-                out.push_str(&crate::js::number_to_string(n));
+                out.push_str(&js_bridge::js::number_to_string(n));
             } else {
                 out.push_str("null");
             }
@@ -784,7 +784,7 @@ fn js_json_write(v: &Value, out: &mut String) -> Result<(), String> {
             Ok(())
         }
         "string" => {
-            js_json_escape_into(out, &crate::js::string_units(v).unwrap_or_default());
+            js_json_escape_into(out, &js_bridge::js::string_units(v).unwrap_or_default());
             Ok(())
         }
         "bigint" => Err("TypeError: Do not know how to serialize a BigInt".into()),
@@ -849,7 +849,7 @@ fn strip_code_fence(v: &Value) -> Result<Vec<u16>, String> {
         }
         return Err("TypeError: value.trim is not a function".into());
     }
-    let mut t = js_trim_units(&crate::js::string_units(v).unwrap_or_default());
+    let mut t = js_trim_units(&js_bridge::js::string_units(v).unwrap_or_default());
     // /^```(?:json|javascript|js|python)?\s*/i — the optional group is greedy
     // but a non-matching lang simply leaves `\s*` to consume whitespace.
     if units_starts_with(&t, &units("```")) {
@@ -1109,10 +1109,10 @@ fn levenshtein_distance(a: &[u16], b: &[u16]) -> usize {
 fn js_strict_eq(a: &Value, b: &Value) -> bool {
     match (js_typeof(a), js_typeof(b)) {
         ("string", "string") => {
-            crate::js::string_units(a).unwrap_or_default()
-                == crate::js::string_units(b).unwrap_or_default()
+            js_bridge::js::string_units(a).unwrap_or_default()
+                == js_bridge::js::string_units(b).unwrap_or_default()
         }
-        ("number", "number") => crate::js::as_number(a) == crate::js::as_number(b),
+        ("number", "number") => js_bridge::js::as_number(a) == js_bridge::js::as_number(b),
         ("boolean", "boolean") => matches!((a, b), (Value::Bool(x), Value::Bool(y)) if x == y),
         ("undefined", "undefined") => true,
         ("object", "object") => a.is_null() && b.is_null(),
@@ -1130,7 +1130,7 @@ fn score_tool_name(emitted: &Value, requested: &Value) -> Result<f64, String> {
     // throw the V8 access TypeError before anything else happens.
     let orig = js_prop_read(requested, "original")?
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     if js_strict_eq(emitted, &orig) {
         return Ok(1.0);
     }
@@ -1147,17 +1147,17 @@ fn score_tool_name(emitted: &Value, requested: &Value) -> Result<f64, String> {
             _ => "TypeError: name.toLowerCase is not a function".into(),
         });
     }
-    let normalized = normalize_tool_name(&crate::js::string_units(emitted).unwrap_or_default());
+    let normalized = normalize_tool_name(&js_bridge::js::string_units(emitted).unwrap_or_default());
     if normalized.is_empty() {
         return Ok(0.0);
     }
     let req_norm_v = safe_prop(requested, "normalized")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     if !js_truthy(&req_norm_v) || js_typeof(&req_norm_v) != "string" {
         return Ok(0.0);
     }
-    let req_norm = crate::js::string_units(&req_norm_v).unwrap_or_default();
+    let req_norm = js_bridge::js::string_units(&req_norm_v).unwrap_or_default();
     if req_norm.is_empty() {
         return Ok(0.0);
     }
@@ -1617,7 +1617,7 @@ pub fn get_requested_tool_names(tools: Value) -> Result<Value, String> {
         };
         let name = match fn_rec.get("name") {
             Some(n) if js_typeof(n) == "string" => {
-                js_trim_units(&crate::js::string_units(n).unwrap_or_default())
+                js_trim_units(&js_bridge::js::string_units(n).unwrap_or_default())
             }
             _ => Vec::new(),
         };
@@ -1636,24 +1636,24 @@ pub fn get_requested_tool_names(tools: Value) -> Result<Value, String> {
 /// `x.length` for `requestedTools.length === 0`.
 fn js_length(v: &Value) -> Value {
     match v {
-        Value::Array(a) => crate::js::number(a.len() as f64),
+        Value::Array(a) => js_bridge::js::number(a.len() as f64),
         _ => {
-            if let Some(u) = crate::js::string_units(v) {
-                return crate::js::number(u.len() as f64);
+            if let Some(u) = js_bridge::js::string_units(v) {
+                return js_bridge::js::number(u.len() as f64);
             }
             if let Value::Object(o) = v {
                 // Typed arrays/Buffer report element count as `.length`.
                 for key in ["$bytes", "$buffer"] {
                     if let Some(n) = marker(v, key).and_then(|m| m.as_array()).map(|a| a.len()) {
-                        return crate::js::number(n as f64);
+                        return js_bridge::js::number(n as f64);
                     }
                 }
                 return o
                     .get("length")
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
             }
-            crate::js::undefined()
+            js_bridge::js::undefined()
         }
     }
 }
@@ -1663,8 +1663,8 @@ fn js_length(v: &Value) -> Value {
 fn js_for_of(v: &Value, ctx: &str) -> Result<Vec<Value>, String> {
     match v {
         Value::Array(a) => Ok(a.clone()),
-        Value::String(_) | Value::Object(_) if crate::js::string_units(v).is_some() => {
-            let u = crate::js::string_units(v).unwrap_or_default();
+        Value::String(_) | Value::Object(_) if js_bridge::js::string_units(v).is_some() => {
+            let u = js_bridge::js::string_units(v).unwrap_or_default();
             let mut out = Vec::new();
             let mut i = 0;
             while i < u.len() {
@@ -1702,7 +1702,7 @@ fn js_for_of(v: &Value, ctx: &str) -> Result<Vec<Value>, String> {
                 .map(|items| {
                     items
                         .iter()
-                        .map(|b| crate::js::number(b.as_u64().unwrap_or(0) as f64))
+                        .map(|b| js_bridge::js::number(b.as_u64().unwrap_or(0) as f64))
                         .collect()
                 })
                 .ok_or_else(|| format!("TypeError: {ctx} is not iterable"))
@@ -1739,7 +1739,7 @@ pub fn resolve_requested_tool_name(
             second_best = best.as_ref().map(|b| b.0).unwrap_or(0.0);
             let name = safe_prop(requested, "original")
                 .cloned()
-                .unwrap_or_else(crate::js::undefined);
+                .unwrap_or_else(js_bridge::js::undefined);
             best = Some((score, name));
         } else if score > second_best {
             second_best = score;
@@ -1907,10 +1907,10 @@ fn sorted_range_items(items: &[Value]) -> Result<Vec<Value>, String> {
     let cmp = |a: &Value, b: &Value| -> Result<f64, String> {
         let bv = js_prop_read(b, "start")?
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         let av = js_prop_read(a, "start")?
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         let bb = js_typeof(&bv) == "bigint";
         let ab = js_typeof(&av) == "bigint";
         if bb && ab {
@@ -1960,7 +1960,7 @@ fn sorted_range_items(items: &[Value]) -> Result<Vec<Value>, String> {
     for it in &defined {
         let sv = js_prop_read(it, "start")?
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         if js_typeof(&sv) == "bigint" {
             bigint_count += 1;
             keys.push(f64::NAN);
@@ -1978,7 +1978,7 @@ fn sorted_range_items(items: &[Value]) -> Result<Vec<Value>, String> {
         });
     }
     let mut order: Vec<usize> = (0..n).collect();
-    crate::js::sort(&mut order, |&a, &b| {
+    js_bridge::js::sort(&mut order, |&a, &b| {
         let d = keys[b] - keys[a];
         if d.is_nan() { 0.0 } else { d }
     });
@@ -1990,29 +1990,29 @@ fn sorted_range_items(items: &[Value]) -> Result<Vec<Value>, String> {
 /// `stripRanges` loop + tail on a string `content`. `items` must already be
 /// in sorted order (see `sorted_range_items`).
 fn strip_ranges_units(text: &[u16], items: &[Value]) -> Result<Vec<u16>, String> {
-    let zero = crate::js::number(0.0);
+    let zero = js_bridge::js::number(0.0);
     let mut content = text.to_vec();
     for range in items {
         let start_v = js_prop_read(range, "start")?
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         let end_v = js_prop_read(range, "end")?
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         // content.lastIndexOf("\n", range.start - 1)
         let line_start = last_index_of_lf(&content, js_minus_one(&start_v)?);
         // content.indexOf("\n", range.end)
         let next_line_break = index_of_lf(&content, js_to_integer_or_inf(&end_v)?);
         let line_end = next_line_break.unwrap_or(content.len());
-        let line_start_v = crate::js::number(line_start as f64);
-        let line_end_v = crate::js::number(line_end as f64);
+        let line_start_v = js_bridge::js::number(line_start as f64);
+        let line_end_v = js_bridge::js::number(line_end as f64);
         let before_on_line =
             js_trim_units(&js_slice_units(&content, &line_start_v, Some(&start_v))?);
         let after_on_line = js_trim_units(&js_slice_units(&content, &end_v, Some(&line_end_v))?);
         let remove_whole_line = before_on_line.is_empty() && after_on_line.is_empty();
         let (start2, end2) = if remove_whole_line {
             let en = match next_line_break {
-                Some(nlb) => crate::js::number((nlb + 1) as f64),
+                Some(nlb) => js_bridge::js::number((nlb + 1) as f64),
                 None => line_end_v.clone(),
             };
             (line_start_v, en)
@@ -2062,7 +2062,7 @@ pub fn strip_ranges(text: Value, ranges: Value) -> Result<Value, String> {
         items
     };
     if js_typeof(&text) == "string" {
-        let units = crate::js::string_units(&text).unwrap_or_default();
+        let units = js_bridge::js::string_units(&text).unwrap_or_default();
         return Ok(val_of(&strip_ranges_units(&units, &items)?));
     }
     // Non-string content: the loop's first `content.lastIndexOf` member access
@@ -2078,7 +2078,7 @@ pub fn strip_ranges(text: Value, ranges: Value) -> Result<Value, String> {
         let first = &items[0];
         let start_v = js_prop_read(first, "start")?
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         js_minus_one(&start_v)?;
         // Arrays and Buffer/Uint8Array content have lastIndexOf/indexOf/slice —
         // they get as far as `beforeOnLine.trim()`, which does not exist.
@@ -2088,7 +2088,7 @@ pub fn strip_ranges(text: Value, ranges: Value) -> Result<Value, String> {
         {
             let end_v = js_prop_read(first, "end")?
                 .cloned()
-                .unwrap_or_else(crate::js::undefined);
+                .unwrap_or_else(js_bridge::js::undefined);
             js_to_integer_or_inf(&end_v)?;
             return Err("TypeError: beforeOnLine.trim is not a function".into());
         }
@@ -2109,7 +2109,7 @@ fn strip_ranges_core(text: &[u16], ranges: &[(f64, f64)]) -> Vec<u16> {
     let items: Vec<Value> = ranges
         .iter()
         .map(|(s, e)| {
-            serde_json::json!({"start": crate::js::number(*s), "end": crate::js::number(*e)})
+            serde_json::json!({"start": js_bridge::js::number(*s), "end": js_bridge::js::number(*e)})
         })
         .collect();
     let items = sorted_range_items(&items).unwrap_or_default();
@@ -2143,7 +2143,7 @@ fn entropy_nonce(entropy: &Option<Value>) -> Vec<u16> {
         .as_ref()
         .and_then(|e| safe_prop(e, "nonce"))
         .filter(|v| js_typeof(v) == "string")
-        .and_then(crate::js::string_units)
+        .and_then(js_bridge::js::string_units)
         .unwrap_or_default()
 }
 
@@ -2151,7 +2151,7 @@ fn entropy_now(entropy: &Option<Value>) -> f64 {
     entropy
         .as_ref()
         .and_then(|e| safe_prop(e, "now"))
-        .map(|v| crate::js::as_number(v).unwrap_or(f64::NAN))
+        .map(|v| js_bridge::js::as_number(v).unwrap_or(f64::NAN))
         .filter(|n| n.is_finite())
         .unwrap_or_else(|| {
             std::time::SystemTime::now()
@@ -2185,7 +2185,7 @@ pub fn serialize_tools_to_prompt(tools: Value, entropy: Option<Value>) -> Result
         let name_units = js_str_units(name_v)?;
         let desc = safe_prop(fn_v, "description")
             .filter(|d| js_typeof(d) == "string" && js_truthy(d))
-            .and_then(crate::js::string_units)
+            .and_then(js_bridge::js::string_units)
             .unwrap_or_default();
         let params = match safe_prop(fn_v, "parameters") {
             Some(p) if js_truthy(p) => js_json_stringify(p).unwrap_or_default(),
@@ -2261,7 +2261,7 @@ pub fn parse_tool_calls_from_text(
         id_seed
     };
     let normalized_text = if js_typeof(&text) == "string" {
-        let u = crate::js::string_units(&text).unwrap_or_default();
+        let u = js_bridge::js::string_units(&text).unwrap_or_default();
         val_of(&normalize_dsml_tool_calls(&u))
     } else {
         text.clone()
@@ -2271,7 +2271,7 @@ pub fn parse_tool_calls_from_text(
 
     let normalized_is_string = js_typeof(&normalized_text) == "string";
     let nu = if normalized_is_string {
-        crate::js::string_units(&normalized_text).unwrap_or_default()
+        js_bridge::js::string_units(&normalized_text).unwrap_or_default()
     } else {
         Vec::new()
     };
@@ -2317,16 +2317,16 @@ pub fn parse_tool_calls_from_text(
             let cmd_v = safe_prop(&parsed, "command");
             if let Some(nv) = name_v {
                 if js_typeof(nv) == "string" {
-                    Some(crate::js::string_units(nv).unwrap_or_default())
+                    Some(js_bridge::js::string_units(nv).unwrap_or_default())
                 } else {
                     cmd_v
                         .filter(|c| js_typeof(c) == "string")
-                        .map(|c| crate::js::string_units(c).unwrap_or_default())
+                        .map(|c| js_bridge::js::string_units(c).unwrap_or_default())
                 }
             } else {
                 cmd_v
                     .filter(|c| js_typeof(c) == "string")
-                    .map(|c| crate::js::string_units(c).unwrap_or_default())
+                    .map(|c| js_bridge::js::string_units(c).unwrap_or_default())
             }
         };
         let Some(emitted_name) = emitted_name else {
@@ -2356,7 +2356,7 @@ pub fn parse_tool_calls_from_text(
         }
         let args_v = safe_prop(&parsed, "arguments")
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         let args = to_arguments_string(args_v)?;
         // `${idSeed}_${toolCalls.length}` — keep units so lone surrogates in
         // idSeed survive.
@@ -2444,7 +2444,7 @@ pub fn prepare_tool_messages(
     }
     let requested_tools = safe_prop(&body_obj, "tools")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let has_tools = matches!(requested_tools, Value::Array(_))
         && requested_tools.as_array().is_some_and(|a| !a.is_empty());
     if !has_tools {
@@ -2455,7 +2455,7 @@ pub fn prepare_tool_messages(
         }));
     }
     let tool_prompt = serialize_tools_to_prompt(requested_tools.clone(), entropy)?;
-    let tool_prompt_units = crate::js::string_units(&tool_prompt).unwrap_or_default();
+    let tool_prompt_units = js_bridge::js::string_units(&tool_prompt).unwrap_or_default();
     if tool_prompt_units.is_empty() {
         return Ok(serde_json::json!({
             "hasTools": true,
@@ -2471,16 +2471,16 @@ pub fn prepare_tool_messages(
         let role = safe_prop(msg, "role");
         let is_user = role.is_some_and(|r| {
             js_typeof(r) == "string"
-                && crate::js::string_units(r).unwrap_or_default() == units("user")
+                && js_bridge::js::string_units(r).unwrap_or_default() == units("user")
         });
         if !is_user {
             continue;
         }
         let content_v = safe_prop(msg, "content")
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         if js_typeof(&content_v) == "string" {
-            let mut cu = crate::js::string_units(&content_v).unwrap_or_default();
+            let mut cu = js_bridge::js::string_units(&content_v).unwrap_or_default();
             cu.extend(&reminder);
             let mut obj = msg.as_object().cloned().unwrap_or_default();
             obj.insert("content".into(), val_of(&cu));
@@ -2526,7 +2526,7 @@ pub fn build_tool_aware_result(
     let id_seed_units = js_str_units(&id_seed_v)?;
     let mut seed = id_seed_units;
     seed.push(0x2d); // -
-    seed.extend(units(&crate::js::number_to_string(now)));
+    seed.extend(units(&js_bridge::js::number_to_string(now)));
     let seed_val = val_of(&seed);
     // parseToolCallsFromText resolves the nonce via getToolNonce(requestedTools);
     // the same entropy nonce applies.

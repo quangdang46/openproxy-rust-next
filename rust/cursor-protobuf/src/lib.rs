@@ -706,10 +706,6 @@ pub fn encode_message_id(message_id: &str, role: u32, summary_id: Option<&str>) 
 // ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
 
 #[cfg(feature = "napi-compat")]
-pub mod js;
-#[cfg(feature = "napi-compat")]
 mod napi;
 #[cfg(feature = "napi-compat")]
 pub mod port;
-#[cfg(feature = "napi-compat")]
-pub mod utf16;

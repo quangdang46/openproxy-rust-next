@@ -8,7 +8,7 @@
 use serde_json::{Map, Value, json};
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -25,9 +25,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
@@ -49,11 +49,11 @@ fn js_truthy(v: &Value) -> bool {
         "undefined" => false,
         "object" => !v.is_null(),
         "boolean" => matches!(v, Value::Bool(true)),
-        "number" => crate::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
+        "number" => js_bridge::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .is_some_and(|s| s != "0"),
-        "string" => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        "string" => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
         _ => false,
     }
 }
@@ -124,7 +124,7 @@ fn js_to_string(v: &Value) -> String {
         "object" => {
             if v.is_null() {
                 "null".into()
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 String::from_utf16_lossy(&units)
             } else if marker(v, "$date").is_some() {
                 "Invalid Date".into()
@@ -147,7 +147,7 @@ fn js_to_string(v: &Value) -> String {
                 bytes
                     .iter()
                     .map(|b| {
-                        crate::js::as_number(b)
+                        js_bridge::js::as_number(b)
                             .map(|n| js_to_uint8(n).to_string())
                             .unwrap_or_default()
                     })
@@ -171,9 +171,9 @@ fn js_to_string(v: &Value) -> String {
                 }
             }
         }
-        "number" => crate::js::number_to_string(crate::js::as_number(v).unwrap_or(f64::NAN)),
+        "number" => js_bridge::js::number_to_string(js_bridge::js::as_number(v).unwrap_or(f64::NAN)),
         "boolean" => matches!(v, Value::Bool(true)).to_string(),
-        "string" => String::from_utf16_lossy(&crate::js::string_units(v).unwrap_or_default()),
+        "string" => String::from_utf16_lossy(&js_bridge::js::string_units(v).unwrap_or_default()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .unwrap_or_default()
@@ -196,9 +196,9 @@ fn js_to_number(v: &Value) -> f64 {
         "object" => {
             if v.is_null() {
                 0.0
-            } else if let Some(n) = crate::js::as_number(v) {
+            } else if let Some(n) = js_bridge::js::as_number(v) {
                 n
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 js_str_to_number(&String::from_utf16_lossy(&units))
             } else {
                 // ToNumber(object) → ToPrimitive → toString. Arrays join with
@@ -206,7 +206,7 @@ fn js_to_number(v: &Value) -> f64 {
                 js_str_to_number(&js_to_string(v))
             }
         }
-        "number" => crate::js::as_number(v).unwrap_or(f64::NAN),
+        "number" => js_bridge::js::as_number(v).unwrap_or(f64::NAN),
         "boolean" => {
             if matches!(v, Value::Bool(true)) {
                 1.0
@@ -215,7 +215,7 @@ fn js_to_number(v: &Value) -> f64 {
             }
         }
         "string" => js_str_to_number(&String::from_utf16_lossy(
-            &crate::js::string_units(v).unwrap_or_default(),
+            &js_bridge::js::string_units(v).unwrap_or_default(),
         )),
         "bigint" => f64::NAN, // Number(bigint) actually works in JS! see below
         _ => f64::NAN,
@@ -308,7 +308,7 @@ const KIMCHI_API: &str = "https://llm.kimchi.dev";
 pub fn build_kimchi_models_url(endpoint: Value) -> Result<Value, String> {
     // `typeof endpoint === "string" ? endpoint.trim() : ""`
     let mut units: Vec<u16> = match js_typeof(&endpoint) {
-        "string" => crate::js::string_units(&endpoint).unwrap_or_default(),
+        "string" => js_bridge::js::string_units(&endpoint).unwrap_or_default(),
         _ => Vec::new(),
     };
     // .trim() then `(raw || KIMCHI_API)` — empty → default.
@@ -322,7 +322,7 @@ pub fn build_kimchi_models_url(endpoint: Value) -> Result<Value, String> {
     }
     let mut out = units;
     out.extend("/v1/models/metadata?include_in_cli=true".encode_utf16());
-    Ok(crate::js::utf16_string(&out))
+    Ok(js_bridge::js::utf16_string(&out))
 }
 
 /// `normalizeKimchiModel(item)`.
@@ -334,7 +334,7 @@ pub fn normalize_kimchi_model(item: Value) -> Result<Value, String> {
     // `item.slug || item.id || item.model || item.name`
     let id_val = first_truthy(&item, &["slug", "id", "model", "name"])?;
     let id_units = match id_val {
-        Some(v) if crate::js::string_units(v).is_some() => crate::js::string_units(v).unwrap(),
+        Some(v) if js_bridge::js::string_units(v).is_some() => js_bridge::js::string_units(v).unwrap(),
         _ => return Ok(Value::Null), // falsy chain or non-string id
     };
     let id_trimmed = trim_units(&id_units);
@@ -347,12 +347,12 @@ pub fn normalize_kimchi_model(item: Value) -> Result<Value, String> {
         Some(Value::Array(items)) => items
             .iter()
             .filter(|v| {
-                crate::js::string_units(v)
+                js_bridge::js::string_units(v)
                     .is_some_and(|u| units_is(&u, "text") || units_is(&u, "image"))
             })
             .map(|v| {
-                let u = crate::js::string_units(v).unwrap();
-                crate::js::utf16_string(&u)
+                let u = js_bridge::js::string_units(v).unwrap();
+                js_bridge::js::utf16_string(&u)
             })
             .collect(),
         _ => Vec::new(),
@@ -379,14 +379,14 @@ pub fn normalize_kimchi_model(item: Value) -> Result<Value, String> {
     ]);
 
     let upstream_provider_units = match get_prop(&item, "provider")? {
-        Some(p) if crate::js::string_units(p).is_some() => crate::js::string_units(p).unwrap(),
+        Some(p) if js_bridge::js::string_units(p).is_some() => js_bridge::js::string_units(p).unwrap(),
         _ => Vec::new(),
     };
     let upstream_provider = String::from_utf16_lossy(&upstream_provider_units);
     let reasoning = matches!(get_prop(&item, "reasoning")?, Some(Value::Bool(true)));
     let has_image = input_modalities
         .iter()
-        .any(|m| crate::js::string_units(m).is_some_and(|u| units_is(&u, "image")));
+        .any(|m| js_bridge::js::string_units(m).is_some_and(|u| units_is(&u, "image")));
     let kind = if has_image { "imageToText" } else { "llm" };
 
     // name: `String(item.display_name || item.displayName || item.name || id).trim()`
@@ -401,17 +401,17 @@ pub fn normalize_kimchi_model(item: Value) -> Result<Value, String> {
     //   inputModalities, kind, type, capabilities, [contextLength],
     //   [maxOutputTokens]}` then optional `compat`.
     let mut out = spread_item(&item)?;
-    js_set(&mut out, "id", crate::js::utf16_string(id_trimmed));
-    js_set(&mut out, "name", crate::js::utf16_string(name_trimmed));
+    js_set(&mut out, "id", js_bridge::js::utf16_string(id_trimmed));
+    js_set(&mut out, "name", js_bridge::js::utf16_string(name_trimmed));
     js_set(
         &mut out,
         "provider",
-        crate::js::utf16_string(&upstream_provider_units),
+        js_bridge::js::utf16_string(&upstream_provider_units),
     );
     js_set(
         &mut out,
         "upstreamProvider",
-        crate::js::utf16_string(&upstream_provider_units),
+        js_bridge::js::utf16_string(&upstream_provider_units),
     );
     js_set(&mut out, "reasoning", Value::Bool(reasoning));
     js_set(
@@ -426,23 +426,23 @@ pub fn normalize_kimchi_model(item: Value) -> Result<Value, String> {
     caps.insert("vision".into(), Value::Bool(has_image));
     caps.insert("reasoning".into(), Value::Bool(reasoning));
     if let Some(cl) = context_length {
-        caps.insert("contextWindow".into(), crate::js::number(cl));
+        caps.insert("contextWindow".into(), js_bridge::js::number(cl));
     }
     if let Some(mo) = max_output_tokens {
-        caps.insert("maxOutput".into(), crate::js::number(mo));
+        caps.insert("maxOutput".into(), js_bridge::js::number(mo));
     }
     if !upstream_provider_units.is_empty() {
         caps.insert(
             "upstreamProvider".into(),
-            crate::js::utf16_string(&upstream_provider_units),
+            js_bridge::js::utf16_string(&upstream_provider_units),
         );
     }
     js_set(&mut out, "capabilities", Value::Object(caps));
     if let Some(cl) = context_length {
-        js_set(&mut out, "contextLength", crate::js::number(cl));
+        js_set(&mut out, "contextLength", js_bridge::js::number(cl));
     }
     if let Some(mo) = max_output_tokens {
-        js_set(&mut out, "maxOutputTokens", crate::js::number(mo));
+        js_set(&mut out, "maxOutputTokens", js_bridge::js::number(mo));
     }
     if upstream_provider == "anthropic" {
         let mut compat = Map::new();
@@ -464,8 +464,8 @@ fn coerce_number_chain(candidates: &[Option<&Value>]) -> Option<f64> {
 /// `String(v)` as UTF-16 units (keeps lone surrogates exact).
 fn js_string_value(v: &Value) -> Vec<u16> {
     match js_typeof(v) {
-        "string" => crate::js::string_units(v).unwrap_or_default(),
-        "number" => crate::js::number_to_string(crate::js::as_number(v).unwrap_or(f64::NAN))
+        "string" => js_bridge::js::string_units(v).unwrap_or_default(),
+        "number" => js_bridge::js::number_to_string(js_bridge::js::as_number(v).unwrap_or(f64::NAN))
             .encode_utf16()
             .collect(),
         "boolean" => {

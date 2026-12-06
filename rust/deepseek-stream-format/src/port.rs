@@ -9,7 +9,7 @@
 use serde_json::Value;
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -25,9 +25,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
@@ -44,14 +44,14 @@ fn js_truthy(v: &Value) -> bool {
     match js_typeof(v) {
         "undefined" => false,
         "boolean" => matches!(v, Value::Bool(true)),
-        "number" => crate::js::as_number(v)
+        "number" => js_bridge::js::as_number(v)
             .map(|n| n != 0.0 && !n.is_nan())
             .unwrap_or(false),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .map(|s| s != "0")
             .unwrap_or(false),
-        "string" => !crate::js::string_units(v).unwrap_or_default().is_empty(),
+        "string" => !js_bridge::js::string_units(v).unwrap_or_default().is_empty(),
         "object" => !v.is_null(),
         _ => true,
     }
@@ -63,7 +63,7 @@ fn member_get<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
         for pair in entries {
             if let Some(arr) = pair.as_array()
                 && arr.len() == 2
-                && let Some(u) = crate::js::string_units(&arr[0])
+                && let Some(u) = js_bridge::js::string_units(&arr[0])
                 && u == ku
             {
                 return Some(&arr[1]);
@@ -76,21 +76,21 @@ fn member_get<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
 
 fn js_to_number(v: &Value) -> Result<f64, String> {
     match js_typeof(v) {
-        "number" => Ok(crate::js::as_number(v).unwrap_or(f64::NAN)),
+        "number" => Ok(js_bridge::js::as_number(v).unwrap_or(f64::NAN)),
         "boolean" => Ok(if matches!(v, Value::Bool(true)) {
             1.0
         } else {
             0.0
         }),
         "string" => Ok(js_str_to_number(
-            &crate::js::string_units(v).unwrap_or_default(),
+            &js_bridge::js::string_units(v).unwrap_or_default(),
         )),
         "undefined" => Ok(f64::NAN),
         "bigint" => Err("TypeError: Cannot convert a BigInt value to a number".into()),
         "object" => {
             if v.is_null() {
                 Ok(0.0)
-            } else if let Some(u) = crate::js::string_units(v) {
+            } else if let Some(u) = js_bridge::js::string_units(v) {
                 Ok(js_str_to_number(&u))
             } else if marker(v, "$bigint").is_some() {
                 Err("TypeError: Cannot convert a BigInt value to a number".into())
@@ -138,7 +138,7 @@ fn is_js_ws(u: u16) -> bool {
 fn to_lower_units(v: &Value, recv: &str) -> Result<Vec<u16>, String> {
     match js_typeof(v) {
         "string" => {
-            let s = String::from_utf16_lossy(&crate::js::string_units(v).unwrap_or_default());
+            let s = String::from_utf16_lossy(&js_bridge::js::string_units(v).unwrap_or_default());
             Ok(s.to_lowercase().encode_utf16().collect())
         }
         "object" if v.is_null() => Err("TypeError: Cannot read properties of null (reading 'toLowerCase')".to_string()),
@@ -156,7 +156,7 @@ fn units_contains(units: &[u16], needle: &str) -> bool {
 }
 
 fn out_string(units: Vec<u16>) -> Value {
-    crate::js::utf16_string(&units)
+    js_bridge::js::utf16_string(&units)
 }
 
 /// `isThinkingModel(model)`.
@@ -227,7 +227,7 @@ fn strip_prefix(units: &[u16]) -> Vec<u16> {
 
 /// `cleanDeepSeekToken(text)`.
 pub fn clean_deep_seek_token(text: &Value) -> Result<Value, String> {
-    let units = crate::js::string_units(text).ok_or_else(|| {
+    let units = js_bridge::js::string_units(text).ok_or_else(|| {
         if text.is_null() {
             "TypeError: Cannot read properties of null (reading 'replace')".to_string()
         } else if is_undef(text) {
@@ -275,7 +275,7 @@ fn map_citations(units: &[u16], silent: bool) -> Vec<u16> {
 /// `formatStreamContent(raw, model)`.
 pub fn format_stream_content(raw: &Value, model: &Value) -> Result<Value, String> {
     // cleanDeepSeekToken(raw) runs first — its TypeError precedes model's.
-    let raw_units = crate::js::string_units(raw).ok_or_else(|| {
+    let raw_units = js_bridge::js::string_units(raw).ok_or_else(|| {
         if raw.is_null() {
             "TypeError: Cannot read properties of null (reading 'replace')".to_string()
         } else if is_undef(raw) {
@@ -300,10 +300,10 @@ pub fn format_stream_content(raw: &Value, model: &Value) -> Result<Value, String
 fn template_string(v: &Value) -> Result<String, String> {
     match js_typeof(v) {
         "string" => Ok(String::from_utf16_lossy(
-            &crate::js::string_units(v).unwrap_or_default(),
+            &js_bridge::js::string_units(v).unwrap_or_default(),
         )),
-        "number" => Ok(crate::js::as_number(v)
-            .map(crate::js::number_to_string)
+        "number" => Ok(js_bridge::js::as_number(v)
+            .map(js_bridge::js::number_to_string)
             .unwrap_or_default()),
         "boolean" => Ok(if matches!(v, Value::Bool(true)) {
             "true".into()
@@ -383,7 +383,7 @@ fn coll_len(v: &Value) -> Result<f64, String> {
         return Err("TypeError: Cannot read properties of undefined (reading 'length')".into());
     }
     match js_typeof(v) {
-        "string" => Ok(crate::js::string_units(v).unwrap_or_default().len() as f64),
+        "string" => Ok(js_bridge::js::string_units(v).unwrap_or_default().len() as f64),
         "object" => {
             if let Value::Array(a) = v {
                 return Ok(a.len() as f64);
@@ -521,5 +521,5 @@ pub fn append_search_citations(search_results: &Value, model: &Value) -> Result<
 }
 
 fn is_undef_value() -> Value {
-    crate::js::undefined()
+    js_bridge::js::undefined()
 }

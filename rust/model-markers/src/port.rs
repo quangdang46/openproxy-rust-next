@@ -12,7 +12,7 @@ fn js_string(v: &Value) -> Option<String> {
     match v {
         Value::String(s) => Some(s.clone()),
         Value::Object(_) => {
-            crate::js::string_units(v).map(|u| String::from_utf16_lossy(&u).to_string())
+            js_bridge::js::string_units(v).map(|u| String::from_utf16_lossy(&u).to_string())
         }
         _ => None,
     }

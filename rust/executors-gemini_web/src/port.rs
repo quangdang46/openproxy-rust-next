@@ -12,7 +12,7 @@
 
 use serde_json::Value;
 
-use crate::js;
+use js_bridge::js;
 
 // ─── JS value model (same conventions as sibling crates) ─────────────────────
 

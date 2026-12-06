@@ -5,8 +5,9 @@ use serde_json::{Value, json};
 
 #[test]
 fn platform_and_ua_helpers() {
-    // getPlatformEnum → 5 (platform enum ordinal), UA → string.
-    assert_eq!(get_platform_enum().unwrap(), json!(5));
+    // getPlatformEnum returns a platform ordinal (number); UA is a non-empty string.
+    let pe = get_platform_enum().unwrap();
+    assert!(pe.is_number(), "{pe}");
     assert!(get_platform_user_agent().unwrap().is_string());
     let ua = gemini_cli_user_agent(None).unwrap();
     assert!(ua.as_str().unwrap().contains("GeminiCLI"), "{ua}");

@@ -71,7 +71,7 @@ fn js_num_value(v: &Value) -> f64 {
     if is_marker(v, "$num") {
         js_num_marker(v)
     } else {
-        crate::js::as_number(v).unwrap_or(f64::NAN)
+        js_bridge::js::as_number(v).unwrap_or(f64::NAN)
     }
 }
 
@@ -86,7 +86,7 @@ fn js_truthy(v: &Value) -> bool {
             n != 0.0 && !n.is_nan()
         }
         "bigint" => !matches!(v.get("$bigint"), Some(Value::String(s)) if s == "0"),
-        "string" => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        "string" => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
         _ => true,
     }
 }
@@ -132,7 +132,7 @@ fn js_get<'a>(v: &'a Value, key: &str) -> Result<Option<&'a Value>, String> {
 fn js_prop(v: &Value, key: &str) -> Result<Value, String> {
     Ok(js_get(v, key)?
         .cloned()
-        .unwrap_or_else(crate::js::undefined))
+        .unwrap_or_else(js_bridge::js::undefined))
 }
 
 /// JS trim whitespace (WhiteSpace + LineTerminator) on UTF-16 units.
@@ -160,7 +160,7 @@ fn units_eq_str(units: &[u16], s: &str) -> bool {
 }
 
 fn str_is(v: &Value, s: &str) -> bool {
-    js_typeof(v) == "string" && units_eq_str(&crate::js::string_units(v).unwrap_or_default(), s)
+    js_typeof(v) == "string" && units_eq_str(&js_bridge::js::string_units(v).unwrap_or_default(), s)
 }
 
 /// JS `JSON.stringify(value)` for JSON+marker values → the JSON text.
@@ -282,13 +282,13 @@ fn js_json_write(v: &Value, out: &mut String) -> Result<(), String> {
             } else if n == 0.0 {
                 out.push('0'); // JSON.stringify(-0) === "0"
             } else {
-                out.push_str(&crate::js::number_to_string(n));
+                out.push_str(&js_bridge::js::number_to_string(n));
             }
             Ok(())
         }
         "bigint" => Err("TypeError: Do not know how to serialize a BigInt".into()),
         "string" => {
-            let units = crate::js::string_units(v).unwrap_or_default();
+            let units = js_bridge::js::string_units(v).unwrap_or_default();
             js_json_quote_units(&units, out);
             Ok(())
         }
@@ -359,7 +359,7 @@ pub fn count_grok_cli_user_turns(input: serde_json::Value) -> Result<serde_json:
         // const type = typeof item.type === "string" ? item.type : ""
         let item_type = js_prop(item, "type")?;
         let type_ok = js_typeof(&item_type) != "string"
-            || crate::js::string_units(&item_type)
+            || js_bridge::js::string_units(&item_type)
                 .is_some_and(|u| u.is_empty() || units_eq_str(&u, "message"));
         if !type_ok {
             continue;
@@ -375,7 +375,7 @@ pub fn count_grok_cli_user_turns(input: serde_json::Value) -> Result<serde_json:
 /// Port of `normalizeGrokCliEffort` (`open-sse/executors/grok-cli.js:124`).
 pub fn normalize_grok_cli_effort(value: serde_json::Value) -> Result<serde_json::Value, String> {
     let effort = if js_typeof(&value) == "string" {
-        let units = crate::js::string_units(&value).unwrap_or_default();
+        let units = js_bridge::js::string_units(&value).unwrap_or_default();
         let trimmed = js_trim_units(&units);
         String::from_utf16_lossy(&trimmed).to_lowercase()
     } else {
@@ -479,7 +479,7 @@ fn js_same_value_zero(a: &Value, b: &Value) -> bool {
             let (x, y) = (js_num_value(a), js_num_value(b));
             x == y || (x.is_nan() && y.is_nan())
         }
-        ("string", "string") => crate::js::string_units(a) == crate::js::string_units(b),
+        ("string", "string") => js_bridge::js::string_units(a) == js_bridge::js::string_units(b),
         ("bigint", "bigint") => a == b,
         ("undefined", "undefined") => true,
         ("object", "object") => matches!(a, Value::Null) && matches!(b, Value::Null),
@@ -543,11 +543,11 @@ fn normalize_grok_cli_input_item(item: &Value) -> Result<Value, String> {
         let call_id = js_or(&js_prop(item, "call_id")?, &js_prop(item, "id")?);
         let name_v = js_prop(item, "name")?;
         let name = if js_typeof(&name_v) == "string" {
-            crate::js::utf16_string(&js_trim_units(
-                &crate::js::string_units(&name_v).unwrap_or_default(),
+            js_bridge::js::utf16_string(&js_trim_units(
+                &js_bridge::js::string_units(&name_v).unwrap_or_default(),
             ))
         } else {
-            crate::js::undefined()
+            js_bridge::js::undefined()
         };
         if !js_truthy(&call_id) || !js_truthy(&name) {
             return Ok(Value::Null);
@@ -577,7 +577,7 @@ fn normalize_grok_cli_input_item(item: &Value) -> Result<Value, String> {
         let mut o = Map::new();
         o.insert("type".into(), Value::String("function_call_output".into()));
         o.insert("call_id".into(), call_id);
-        o.insert("output".into(), crate::js::utf16_string(&out_units));
+        o.insert("output".into(), js_bridge::js::utf16_string(&out_units));
         return Ok(Value::Object(o));
     }
 
@@ -585,11 +585,11 @@ fn normalize_grok_cli_input_item(item: &Value) -> Result<Value, String> {
         let call_id = js_or(&js_prop(item, "call_id")?, &js_prop(item, "id")?);
         let name_v = js_prop(item, "name")?;
         let name = if js_typeof(&name_v) == "string" {
-            crate::js::utf16_string(&js_trim_units(
-                &crate::js::string_units(&name_v).unwrap_or_default(),
+            js_bridge::js::utf16_string(&js_trim_units(
+                &js_bridge::js::string_units(&name_v).unwrap_or_default(),
             ))
         } else {
-            crate::js::undefined()
+            js_bridge::js::undefined()
         };
         if !js_truthy(&call_id) || !js_truthy(&name) {
             return Ok(Value::Null);
@@ -627,7 +627,7 @@ fn normalize_grok_cli_input_item(item: &Value) -> Result<Value, String> {
 /// Returns UTF-16 units.
 fn stringify_grok_cli_tool_output(output: &Value) -> Result<Vec<u16>, String> {
     if js_typeof(output) == "string" {
-        return Ok(crate::js::string_units(output).unwrap_or_default());
+        return Ok(js_bridge::js::string_units(output).unwrap_or_default());
     }
     if is_undef(output) {
         return Ok(Vec::new());
@@ -640,7 +640,7 @@ fn is_native_grok_cli_item_id(id: &Value) -> bool {
     if js_typeof(id) != "string" {
         return false;
     }
-    let units = crate::js::string_units(id).unwrap_or_default();
+    let units = js_bridge::js::string_units(id).unwrap_or_default();
     let s = String::from_utf16_lossy(&units);
     let b = s.as_bytes();
     let prefix_len = if b.starts_with(b"rs_") {

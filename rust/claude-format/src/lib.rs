@@ -3,14 +3,9 @@
 
 use napi_derive::napi;
 
-pub mod js;
 pub mod port;
-pub mod wire;
-
 #[allow(unused_imports)]
 use serde_json::Value;
-pub mod utf16;
-
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
     payload
         .downcast_ref::<&str>()
@@ -34,9 +29,9 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 #[napi(js_name = "lastCacheableToolIndex")]
 pub fn last_cacheable_tool_index(tools: String) -> napi::Result<String> {
     run(move || {
-        let tools = crate::js::from_json(&tools)?;
+        let tools = js_bridge::js::from_json(&tools)?;
         let out = port::last_cacheable_tool_index(tools)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -44,9 +39,9 @@ pub fn last_cacheable_tool_index(tools: String) -> napi::Result<String> {
 #[napi(js_name = "hasValidContent")]
 pub fn has_valid_content(msg: String) -> napi::Result<String> {
     run(move || {
-        let msg = crate::js::from_json(&msg)?;
+        let msg = js_bridge::js::from_json(&msg)?;
         let out = port::has_valid_content(msg)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -54,9 +49,9 @@ pub fn has_valid_content(msg: String) -> napi::Result<String> {
 #[napi(js_name = "fixToolUseOrdering")]
 pub fn fix_tool_use_ordering(messages: String) -> napi::Result<String> {
     run(move || {
-        let messages = crate::js::from_json(&messages)?;
+        let messages = js_bridge::js::from_json(&messages)?;
         let out = port::fix_tool_use_ordering(messages)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -64,18 +59,18 @@ pub fn fix_tool_use_ordering(messages: String) -> napi::Result<String> {
 #[napi(js_name = "normalizeClaudePassthrough")]
 pub fn normalize_claude_passthrough(body: String, model: Option<String>) -> napi::Result<String> {
     run(move || {
-        let mut body = crate::js::from_json(&body)?;
+        let mut body = js_bridge::js::from_json(&body)?;
         let (ret, error): (serde_json::Value, Option<String>) =
             match port::normalize_claude_passthrough(&mut body, model) {
                 Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-                Err(e) => (crate::js::undefined(), Some(e)),
+                Err(e) => (js_bridge::js::undefined(), Some(e)),
             };
         let mut after = serde_json::Map::new();
         after.insert(
             "0".to_string(),
             serde_json::to_value(&body).map_err(|e| e.to_string())?,
         );
-        crate::js::to_json(
+        js_bridge::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": String::new() }),
         )
     })
@@ -88,10 +83,10 @@ pub fn ensure_trailing_user_turn(
     original_last_role: String,
 ) -> napi::Result<String> {
     run(move || {
-        let messages = crate::js::from_json(&messages)?;
-        let original_last_role = crate::js::from_json(&original_last_role)?;
+        let messages = js_bridge::js::from_json(&messages)?;
+        let original_last_role = js_bridge::js::from_json(&original_last_role)?;
         let out = port::ensure_trailing_user_turn(messages, original_last_role)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -99,9 +94,9 @@ pub fn ensure_trailing_user_turn(
 #[napi(js_name = "anchorClaudeCache")]
 pub fn anchor_claude_cache(body: String) -> napi::Result<String> {
     run(move || {
-        let body = crate::js::from_json(&body)?;
+        let body = js_bridge::js::from_json(&body)?;
         let out = port::anchor_claude_cache(body)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -109,9 +104,9 @@ pub fn anchor_claude_cache(body: String) -> napi::Result<String> {
 #[napi(js_name = "hoistToolResultImages")]
 pub fn hoist_tool_result_images(body: String) -> napi::Result<String> {
     run(move || {
-        let body = crate::js::from_json(&body)?;
+        let body = js_bridge::js::from_json(&body)?;
         let out = port::hoist_tool_result_images(body)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -126,12 +121,12 @@ pub fn prepare_claude_request(
     session_id: String,
 ) -> napi::Result<String> {
     run(move || {
-        let mut body = crate::js::from_json(&body)?;
-        let provider = crate::js::from_json(&provider)?;
-        let api_key = crate::js::from_json(&api_key)?;
-        let connection_id = crate::js::from_json(&connection_id)?;
-        let raw_headers = crate::js::from_json(&raw_headers)?;
-        let session_id = crate::js::from_json(&session_id)?;
+        let mut body = js_bridge::js::from_json(&body)?;
+        let provider = js_bridge::js::from_json(&provider)?;
+        let api_key = js_bridge::js::from_json(&api_key)?;
+        let connection_id = js_bridge::js::from_json(&connection_id)?;
+        let raw_headers = js_bridge::js::from_json(&raw_headers)?;
+        let session_id = js_bridge::js::from_json(&session_id)?;
         let (ret, error): (serde_json::Value, Option<String>) = match port::prepare_claude_request(
             &mut body,
             provider,
@@ -141,14 +136,14 @@ pub fn prepare_claude_request(
             session_id,
         ) {
             Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-            Err(e) => (crate::js::undefined(), Some(e)),
+            Err(e) => (js_bridge::js::undefined(), Some(e)),
         };
         let mut after = serde_json::Map::new();
         after.insert(
             "0".to_string(),
             serde_json::to_value(&body).map_err(|e| e.to_string())?,
         );
-        crate::js::to_json(
+        js_bridge::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": String::new() }),
         )
     })
@@ -218,7 +213,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -228,19 +223,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -265,89 +260,89 @@ fn wire_io(
     })
 }
 
-static S_LAST_CACHEABLE_TOOL_INDEX_0: wire::Schema = wire::Schema::Dyn;
-static S_LAST_CACHEABLE_TOOL_INDEX_OUT: wire::Schema = wire::Schema::Dyn;
+static S_LAST_CACHEABLE_TOOL_INDEX_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_LAST_CACHEABLE_TOOL_INDEX_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `lastCacheableToolIndex` over the binary wire.
 #[napi(js_name = "lastCacheableToolIndexWire")]
 pub fn last_cacheable_tool_index_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let tools: serde_json::Value = wire::read_value(r, &S_LAST_CACHEABLE_TOOL_INDEX_0)?;
+        let tools: serde_json::Value = js_bridge::wire::read_value(r, &S_LAST_CACHEABLE_TOOL_INDEX_0)?;
         let out = &port::last_cacheable_tool_index(tools)?;
-        wire::write_value(w, out, &S_LAST_CACHEABLE_TOOL_INDEX_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_LAST_CACHEABLE_TOOL_INDEX_OUT)?;
         Ok(())
     })
 }
 
-static S_HAS_VALID_CONTENT_0: wire::Schema = wire::Schema::Dyn;
-static S_HAS_VALID_CONTENT_OUT: wire::Schema = wire::Schema::Dyn;
+static S_HAS_VALID_CONTENT_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_HAS_VALID_CONTENT_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `hasValidContent` over the binary wire.
 #[napi(js_name = "hasValidContentWire")]
 pub fn has_valid_content_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let msg: serde_json::Value = wire::read_value(r, &S_HAS_VALID_CONTENT_0)?;
+        let msg: serde_json::Value = js_bridge::wire::read_value(r, &S_HAS_VALID_CONTENT_0)?;
         let out = &port::has_valid_content(msg)?;
-        wire::write_value(w, out, &S_HAS_VALID_CONTENT_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_HAS_VALID_CONTENT_OUT)?;
         Ok(())
     })
 }
 
-static S_FIX_TOOL_USE_ORDERING_0: wire::Schema = wire::Schema::Dyn;
-static S_FIX_TOOL_USE_ORDERING_OUT: wire::Schema = wire::Schema::Dyn;
+static S_FIX_TOOL_USE_ORDERING_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_FIX_TOOL_USE_ORDERING_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `fixToolUseOrdering` over the binary wire.
 #[napi(js_name = "fixToolUseOrderingWire")]
 pub fn fix_tool_use_ordering_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let messages: serde_json::Value = wire::read_value(r, &S_FIX_TOOL_USE_ORDERING_0)?;
+        let messages: serde_json::Value = js_bridge::wire::read_value(r, &S_FIX_TOOL_USE_ORDERING_0)?;
         let out = &port::fix_tool_use_ordering(messages)?;
-        wire::write_value(w, out, &S_FIX_TOOL_USE_ORDERING_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_FIX_TOOL_USE_ORDERING_OUT)?;
         Ok(())
     })
 }
 
-static S_ENSURE_TRAILING_USER_TURN_0: wire::Schema = wire::Schema::Dyn;
-static S_ENSURE_TRAILING_USER_TURN_1: wire::Schema = wire::Schema::Dyn;
-static S_ENSURE_TRAILING_USER_TURN_OUT: wire::Schema = wire::Schema::Dyn;
+static S_ENSURE_TRAILING_USER_TURN_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_ENSURE_TRAILING_USER_TURN_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_ENSURE_TRAILING_USER_TURN_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `ensureTrailingUserTurn` over the binary wire.
 #[napi(js_name = "ensureTrailingUserTurnWire")]
 pub fn ensure_trailing_user_turn_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let messages: serde_json::Value = wire::read_value(r, &S_ENSURE_TRAILING_USER_TURN_0)?;
+        let messages: serde_json::Value = js_bridge::wire::read_value(r, &S_ENSURE_TRAILING_USER_TURN_0)?;
         let original_last_role: serde_json::Value =
-            wire::read_value(r, &S_ENSURE_TRAILING_USER_TURN_1)?;
+            js_bridge::wire::read_value(r, &S_ENSURE_TRAILING_USER_TURN_1)?;
         let out = &port::ensure_trailing_user_turn(messages, original_last_role)?;
-        wire::write_value(w, out, &S_ENSURE_TRAILING_USER_TURN_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_ENSURE_TRAILING_USER_TURN_OUT)?;
         Ok(())
     })
 }
 
-static S_ANCHOR_CLAUDE_CACHE_0: wire::Schema = wire::Schema::Dyn;
-static S_ANCHOR_CLAUDE_CACHE_OUT: wire::Schema = wire::Schema::Dyn;
+static S_ANCHOR_CLAUDE_CACHE_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_ANCHOR_CLAUDE_CACHE_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `anchorClaudeCache` over the binary wire.
 #[napi(js_name = "anchorClaudeCacheWire")]
 pub fn anchor_claude_cache_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let body: serde_json::Value = wire::read_value(r, &S_ANCHOR_CLAUDE_CACHE_0)?;
+        let body: serde_json::Value = js_bridge::wire::read_value(r, &S_ANCHOR_CLAUDE_CACHE_0)?;
         let out = &port::anchor_claude_cache(body)?;
-        wire::write_value(w, out, &S_ANCHOR_CLAUDE_CACHE_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_ANCHOR_CLAUDE_CACHE_OUT)?;
         Ok(())
     })
 }
 
-static S_HOIST_TOOL_RESULT_IMAGES_0: wire::Schema = wire::Schema::Dyn;
-static S_HOIST_TOOL_RESULT_IMAGES_OUT: wire::Schema = wire::Schema::Dyn;
+static S_HOIST_TOOL_RESULT_IMAGES_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_HOIST_TOOL_RESULT_IMAGES_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `hoistToolResultImages` over the binary wire.
 #[napi(js_name = "hoistToolResultImagesWire")]
 pub fn hoist_tool_result_images_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let body: serde_json::Value = wire::read_value(r, &S_HOIST_TOOL_RESULT_IMAGES_0)?;
+        let body: serde_json::Value = js_bridge::wire::read_value(r, &S_HOIST_TOOL_RESULT_IMAGES_0)?;
         let out = &port::hoist_tool_result_images(body)?;
-        wire::write_value(w, out, &S_HOIST_TOOL_RESULT_IMAGES_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_HOIST_TOOL_RESULT_IMAGES_OUT)?;
         Ok(())
     })
 }

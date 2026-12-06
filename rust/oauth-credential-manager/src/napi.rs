@@ -3,17 +3,12 @@
 
 use napi_derive::napi;
 
-pub mod js;
 pub mod port;
-pub mod wire;
-
 mod num;
 mod time;
 
 #[allow(unused_imports)]
 use serde_json::Value;
-pub mod utf16;
-
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
     payload
         .downcast_ref::<&str>()
@@ -49,9 +44,9 @@ async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -
 #[napi(js_name = "getCredentialExpiryMs")]
 pub fn get_credential_expiry_ms(credentials: String) -> napi::Result<String> {
     run(move || {
-        let credentials = crate::js::from_json(&credentials)?;
+        let credentials = js_bridge::js::from_json(&credentials)?;
         let out = port::get_credential_expiry_ms(credentials)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -59,9 +54,9 @@ pub fn get_credential_expiry_ms(credentials: String) -> napi::Result<String> {
 #[napi(js_name = "getCredentialLastRefreshMs")]
 pub fn get_credential_last_refresh_ms(credentials: String) -> napi::Result<String> {
     run(move || {
-        let credentials = crate::js::from_json(&credentials)?;
+        let credentials = js_bridge::js::from_json(&credentials)?;
         let out = port::get_credential_last_refresh_ms(credentials)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -73,11 +68,11 @@ pub fn is_codex_refresh_stale(
     max_age_ms: String,
 ) -> napi::Result<String> {
     run(move || {
-        let credentials = crate::js::from_json(&credentials)?;
-        let now_ms = crate::js::from_json(&now_ms)?;
-        let max_age_ms = crate::js::from_json(&max_age_ms)?;
+        let credentials = js_bridge::js::from_json(&credentials)?;
+        let now_ms = js_bridge::js::from_json(&now_ms)?;
+        let max_age_ms = js_bridge::js::from_json(&max_age_ms)?;
         let out = port::is_codex_refresh_stale(credentials, now_ms, max_age_ms)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -89,11 +84,11 @@ pub fn should_refresh_credentials(
     now_ms: String,
 ) -> napi::Result<String> {
     run(move || {
-        let provider = crate::js::from_json(&provider)?;
-        let credentials = crate::js::from_json(&credentials)?;
-        let now_ms = crate::js::from_json(&now_ms)?;
+        let provider = js_bridge::js::from_json(&provider)?;
+        let credentials = js_bridge::js::from_json(&credentials)?;
+        let now_ms = js_bridge::js::from_json(&now_ms)?;
         let out = port::should_refresh_credentials(provider, credentials, now_ms)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -101,10 +96,10 @@ pub fn should_refresh_credentials(
 #[napi(js_name = "mergeProviderSpecificData")]
 pub fn merge_provider_specific_data(existing: String, next: String) -> napi::Result<String> {
     run(move || {
-        let existing = crate::js::from_json(&existing)?;
-        let next = crate::js::from_json(&next)?;
+        let existing = js_bridge::js::from_json(&existing)?;
+        let next = js_bridge::js::from_json(&next)?;
         let out = port::merge_provider_specific_data(existing, next)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -117,17 +112,17 @@ pub fn merge_refreshed_credentials(
     now_ms: String,
 ) -> napi::Result<String> {
     run(move || {
-        let provider = crate::js::from_json(&provider)?;
-        let current_credentials = crate::js::from_json(&current_credentials)?;
-        let refreshed_credentials = crate::js::from_json(&refreshed_credentials)?;
-        let now_ms = crate::js::from_json(&now_ms)?;
+        let provider = js_bridge::js::from_json(&provider)?;
+        let current_credentials = js_bridge::js::from_json(&current_credentials)?;
+        let refreshed_credentials = js_bridge::js::from_json(&refreshed_credentials)?;
+        let now_ms = js_bridge::js::from_json(&now_ms)?;
         let out = port::merge_refreshed_credentials(
             provider,
             current_credentials,
             refreshed_credentials,
             now_ms,
         )?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -178,7 +173,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -188,19 +183,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -225,106 +220,106 @@ fn wire_io(
     })
 }
 
-static S_GET_CREDENTIAL_EXPIRY_MS_0: wire::Schema = wire::Schema::Dyn;
-static S_GET_CREDENTIAL_EXPIRY_MS_OUT: wire::Schema = wire::Schema::Dyn;
+static S_GET_CREDENTIAL_EXPIRY_MS_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_GET_CREDENTIAL_EXPIRY_MS_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `getCredentialExpiryMs` over the binary wire.
 #[napi(js_name = "getCredentialExpiryMsWire")]
 pub fn get_credential_expiry_ms_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let credentials: serde_json::Value = wire::read_value(r, &S_GET_CREDENTIAL_EXPIRY_MS_0)?;
+        let credentials: serde_json::Value = js_bridge::wire::read_value(r, &S_GET_CREDENTIAL_EXPIRY_MS_0)?;
         let out = &port::get_credential_expiry_ms(credentials)?;
-        wire::write_value(w, out, &S_GET_CREDENTIAL_EXPIRY_MS_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_GET_CREDENTIAL_EXPIRY_MS_OUT)?;
         Ok(())
     })
 }
 
-static S_GET_CREDENTIAL_LAST_REFRESH_MS_0: wire::Schema = wire::Schema::Dyn;
-static S_GET_CREDENTIAL_LAST_REFRESH_MS_OUT: wire::Schema = wire::Schema::Dyn;
+static S_GET_CREDENTIAL_LAST_REFRESH_MS_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_GET_CREDENTIAL_LAST_REFRESH_MS_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `getCredentialLastRefreshMs` over the binary wire.
 #[napi(js_name = "getCredentialLastRefreshMsWire")]
 pub fn get_credential_last_refresh_ms_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
         let credentials: serde_json::Value =
-            wire::read_value(r, &S_GET_CREDENTIAL_LAST_REFRESH_MS_0)?;
+            js_bridge::wire::read_value(r, &S_GET_CREDENTIAL_LAST_REFRESH_MS_0)?;
         let out = &port::get_credential_last_refresh_ms(credentials)?;
-        wire::write_value(w, out, &S_GET_CREDENTIAL_LAST_REFRESH_MS_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_GET_CREDENTIAL_LAST_REFRESH_MS_OUT)?;
         Ok(())
     })
 }
 
-static S_IS_CODEX_REFRESH_STALE_0: wire::Schema = wire::Schema::Dyn;
-static S_IS_CODEX_REFRESH_STALE_OUT: wire::Schema = wire::Schema::Dyn;
+static S_IS_CODEX_REFRESH_STALE_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_IS_CODEX_REFRESH_STALE_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `isCodexRefreshStale` over the binary wire.
 #[napi(js_name = "isCodexRefreshStaleWire")]
 pub fn is_codex_refresh_stale_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let credentials: serde_json::Value = wire::read_value(r, &S_IS_CODEX_REFRESH_STALE_0)?;
-        let now_ms: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
-        let max_age_ms: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
+        let credentials: serde_json::Value = js_bridge::wire::read_value(r, &S_IS_CODEX_REFRESH_STALE_0)?;
+        let now_ms: Option<serde_json::Value> = js_bridge::wire::read_dyn_opt(r)?;
+        let max_age_ms: Option<serde_json::Value> = js_bridge::wire::read_dyn_opt(r)?;
         let out = &port::is_codex_refresh_stale(credentials, now_ms, max_age_ms)?;
-        wire::write_value(w, out, &S_IS_CODEX_REFRESH_STALE_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_IS_CODEX_REFRESH_STALE_OUT)?;
         Ok(())
     })
 }
 
-static S_SHOULD_REFRESH_CREDENTIALS_0: wire::Schema = wire::Schema::Dyn;
-static S_SHOULD_REFRESH_CREDENTIALS_1: wire::Schema = wire::Schema::Dyn;
-static S_SHOULD_REFRESH_CREDENTIALS_OUT: wire::Schema = wire::Schema::Dyn;
+static S_SHOULD_REFRESH_CREDENTIALS_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_SHOULD_REFRESH_CREDENTIALS_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_SHOULD_REFRESH_CREDENTIALS_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `shouldRefreshCredentials` over the binary wire.
 #[napi(js_name = "shouldRefreshCredentialsWire")]
 pub fn should_refresh_credentials_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let provider: serde_json::Value = wire::read_value(r, &S_SHOULD_REFRESH_CREDENTIALS_0)?;
-        let credentials: serde_json::Value = wire::read_value(r, &S_SHOULD_REFRESH_CREDENTIALS_1)?;
-        let now_ms: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
+        let provider: serde_json::Value = js_bridge::wire::read_value(r, &S_SHOULD_REFRESH_CREDENTIALS_0)?;
+        let credentials: serde_json::Value = js_bridge::wire::read_value(r, &S_SHOULD_REFRESH_CREDENTIALS_1)?;
+        let now_ms: Option<serde_json::Value> = js_bridge::wire::read_dyn_opt(r)?;
         let out = &port::should_refresh_credentials(provider, credentials, now_ms)?;
-        wire::write_value(w, out, &S_SHOULD_REFRESH_CREDENTIALS_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_SHOULD_REFRESH_CREDENTIALS_OUT)?;
         Ok(())
     })
 }
 
-static S_MERGE_PROVIDER_SPECIFIC_DATA_0: wire::Schema = wire::Schema::Dyn;
-static S_MERGE_PROVIDER_SPECIFIC_DATA_1: wire::Schema = wire::Schema::Dyn;
-static S_MERGE_PROVIDER_SPECIFIC_DATA_OUT: wire::Schema = wire::Schema::Dyn;
+static S_MERGE_PROVIDER_SPECIFIC_DATA_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_MERGE_PROVIDER_SPECIFIC_DATA_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_MERGE_PROVIDER_SPECIFIC_DATA_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `mergeProviderSpecificData` over the binary wire.
 #[napi(js_name = "mergeProviderSpecificDataWire")]
 pub fn merge_provider_specific_data_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let existing: serde_json::Value = wire::read_value(r, &S_MERGE_PROVIDER_SPECIFIC_DATA_0)?;
-        let next: serde_json::Value = wire::read_value(r, &S_MERGE_PROVIDER_SPECIFIC_DATA_1)?;
+        let existing: serde_json::Value = js_bridge::wire::read_value(r, &S_MERGE_PROVIDER_SPECIFIC_DATA_0)?;
+        let next: serde_json::Value = js_bridge::wire::read_value(r, &S_MERGE_PROVIDER_SPECIFIC_DATA_1)?;
         let out = &port::merge_provider_specific_data(existing, next)?;
-        wire::write_value(w, out, &S_MERGE_PROVIDER_SPECIFIC_DATA_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_MERGE_PROVIDER_SPECIFIC_DATA_OUT)?;
         Ok(())
     })
 }
 
-static S_MERGE_REFRESHED_CREDENTIALS_0: wire::Schema = wire::Schema::Dyn;
-static S_MERGE_REFRESHED_CREDENTIALS_1: wire::Schema = wire::Schema::Dyn;
-static S_MERGE_REFRESHED_CREDENTIALS_2: wire::Schema = wire::Schema::Dyn;
-static S_MERGE_REFRESHED_CREDENTIALS_OUT: wire::Schema = wire::Schema::Dyn;
+static S_MERGE_REFRESHED_CREDENTIALS_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_MERGE_REFRESHED_CREDENTIALS_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_MERGE_REFRESHED_CREDENTIALS_2: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_MERGE_REFRESHED_CREDENTIALS_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `mergeRefreshedCredentials` over the binary wire.
 #[napi(js_name = "mergeRefreshedCredentialsWire")]
 pub fn merge_refreshed_credentials_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let provider: serde_json::Value = wire::read_value(r, &S_MERGE_REFRESHED_CREDENTIALS_0)?;
+        let provider: serde_json::Value = js_bridge::wire::read_value(r, &S_MERGE_REFRESHED_CREDENTIALS_0)?;
         let current_credentials: serde_json::Value =
-            wire::read_value(r, &S_MERGE_REFRESHED_CREDENTIALS_1)?;
+            js_bridge::wire::read_value(r, &S_MERGE_REFRESHED_CREDENTIALS_1)?;
         let refreshed_credentials: serde_json::Value =
-            wire::read_value(r, &S_MERGE_REFRESHED_CREDENTIALS_2)?;
-        let now_ms: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
+            js_bridge::wire::read_value(r, &S_MERGE_REFRESHED_CREDENTIALS_2)?;
+        let now_ms: Option<serde_json::Value> = js_bridge::wire::read_dyn_opt(r)?;
         let out = &port::merge_refreshed_credentials(
             provider,
             current_credentials,
             refreshed_credentials,
             now_ms,
         )?;
-        wire::write_value(w, out, &S_MERGE_REFRESHED_CREDENTIALS_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_MERGE_REFRESHED_CREDENTIALS_OUT)?;
         Ok(())
     })
 }

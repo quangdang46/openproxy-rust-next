@@ -16,7 +16,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 // ---------------------------------------------------------------------------
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -45,7 +45,7 @@ fn js_truthy(v: &Value) -> bool {
         Value::Array(_) => true,
         Value::Object(o) => {
             if o.contains_key("$num")
-                && let Some(n) = crate::js::as_number(v)
+                && let Some(n) = js_bridge::js::as_number(v)
             {
                 return n != 0.0 && !n.is_nan();
             }
@@ -74,7 +74,7 @@ fn js_to_string(v: &Value) -> String {
             } else if let Some(u) = n.as_u64() {
                 u.to_string()
             } else {
-                crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))
+                js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))
             }
         }
         Value::Bool(b) => b.to_string(),
@@ -94,11 +94,11 @@ fn js_to_string(v: &Value) -> String {
             if is_undef(v) {
                 return "undefined".into();
             }
-            if let Some(units) = crate::js::string_units(v) {
+            if let Some(units) = js_bridge::js::string_units(v) {
                 return String::from_utf16_lossy(&units);
             }
-            if let Some(n) = crate::js::as_number(v) {
-                return crate::js::number_to_string(n);
+            if let Some(n) = js_bridge::js::as_number(v) {
+                return js_bridge::js::number_to_string(n);
             }
             if let Some(b) = as_bytes(v) {
                 return b
@@ -131,7 +131,7 @@ fn js_to_string(v: &Value) -> String {
 fn as_js_string(v: &Value) -> Option<String> {
     match v {
         Value::String(s) => Some(s.clone()),
-        Value::Object(_) => crate::js::string_units(v).map(|u| String::from_utf16_lossy(&u)),
+        Value::Object(_) => js_bridge::js::string_units(v).map(|u| String::from_utf16_lossy(&u)),
         _ => None,
     }
 }
@@ -143,7 +143,7 @@ fn js_length(v: &Value) -> Option<f64> {
         Value::Array(a) => Some(a.len() as f64),
         Value::Object(o) => {
             if o.len() == 1
-                && let Some(units) = crate::js::string_units(v)
+                && let Some(units) = js_bridge::js::string_units(v)
             {
                 return Some(units.len() as f64);
             }
@@ -185,7 +185,7 @@ fn write_json(v: &Value, out: &mut String) -> Result<(), String> {
         Value::Number(n) => {
             let f = n.as_f64().unwrap_or(f64::NAN);
             if f.is_finite() {
-                out.push_str(&crate::js::number_to_string(f));
+                out.push_str(&js_bridge::js::number_to_string(f));
             } else {
                 out.push_str("null");
             }
@@ -254,15 +254,15 @@ fn write_json(v: &Value, out: &mut String) -> Result<(), String> {
                     out.push_str("]}");
                     return Ok(());
                 }
-                if let Some(n) = crate::js::as_number(v) {
+                if let Some(n) = js_bridge::js::as_number(v) {
                     if n.is_finite() {
-                        out.push_str(&crate::js::number_to_string(n));
+                        out.push_str(&js_bridge::js::number_to_string(n));
                     } else {
                         out.push_str("null");
                     }
                     return Ok(());
                 }
-                if let Some(s) = crate::js::string_units(v) {
+                if let Some(s) = js_bridge::js::string_units(v) {
                     out.push_str(
                         &serde_json::to_string(&String::from_utf16_lossy(&s)).unwrap_or_default(),
                     );
@@ -348,7 +348,7 @@ fn to_key_string(v: &Value) -> String {
             } else if let Some(u) = n.as_u64() {
                 u.to_string()
             } else {
-                crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))
+                js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))
             }
         }
         Value::Bool(b) => b.to_string(),
@@ -365,9 +365,9 @@ fn to_key_string(v: &Value) -> String {
             .collect::<Vec<_>>()
             .join(","),
         Value::Object(_) => {
-            if let Some(n) = crate::js::as_number(v) {
-                crate::js::number_to_string(n)
-            } else if let Some(units) = crate::js::string_units(v) {
+            if let Some(n) = js_bridge::js::as_number(v) {
+                js_bridge::js::number_to_string(n)
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 String::from_utf16_lossy(&units).to_string()
             } else {
                 "[object Object]".to_string()
@@ -476,18 +476,18 @@ fn to_number(v: &Value) -> f64 {
                 .map(|x| match x {
                     Value::Null => String::new(),
                     Value::String(s) => s.clone(),
-                    Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+                    Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
                     Value::Bool(b) => b.to_string(),
-                    Value::Array(_) | Value::Object(_) => crate::js::to_json(x).unwrap_or_default(),
+                    Value::Array(_) | Value::Object(_) => js_bridge::js::to_json(x).unwrap_or_default(),
                 })
                 .collect::<Vec<_>>()
                 .join(",");
             js_str_to_number(&joined)
         }
         Value::Object(_) => {
-            if let Some(n) = crate::js::as_number(v) {
+            if let Some(n) = js_bridge::js::as_number(v) {
                 n
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 js_str_to_number(&String::from_utf16_lossy(&units))
             } else {
                 f64::NAN
@@ -539,7 +539,7 @@ fn json_parse(s: &str) -> Option<Value> {
 /// Port of `parseSSELine` (`streamHelpers.js:9`). `format` default `null`;
 /// `undefined`/`null` are equivalent here (only `=== "ollama"` matters).
 pub fn parse_sse_line(line: Value, format: Option<Value>) -> Result<Value, String> {
-    let format = format.unwrap_or_else(crate::js::undefined);
+    let format = format.unwrap_or_else(js_bridge::js::undefined);
     let fmt_ollama = as_js_string(&format).as_deref() == Some("ollama");
 
     // `if (!line) return null`
@@ -627,7 +627,7 @@ pub fn has_valuable_content(chunk: Value, format: Value) -> Result<Value, String
                 match v {
                     Some(x) if js_truthy(x) => Value::Bool(true),
                     Some(x) => x.clone(),
-                    None => crate::js::undefined(),
+                    None => js_bridge::js::undefined(),
                 }
             };
             let operands = [
@@ -639,15 +639,15 @@ pub fn has_valuable_content(chunk: Value, format: Value) -> Result<Value, String
                         Value::Bool(js_length(tc).map(|l| l > 0.0).unwrap_or(false))
                     }
                     Some(tc) => tc.clone(),
-                    None => crate::js::undefined(),
+                    None => js_bridge::js::undefined(),
                 },
                 first
                     .and_then(|c| prop(c, "finish_reason"))
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined),
+                    .unwrap_or_else(js_bridge::js::undefined),
                 prop(d, "role")
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined),
+                    .unwrap_or_else(js_bridge::js::undefined),
             ];
             // `||` chain: first truthy operand's value, else the last one.
             let mut result = operands[4].clone();
@@ -810,9 +810,9 @@ fn ensure_core(chunk: &Value, seen_ids: &Value) -> Result<EnsureResult, String> 
         Value::Array(a) => !a.is_empty(),
         Value::String(s) => !s.is_empty(),
         Value::Object(o) if o.len() == 1 => {
-            if crate::js::string_units(choices).is_some() {
+            if js_bridge::js::string_units(choices).is_some() {
                 // $utf16 string → utf16 length.
-                crate::js::string_units(choices)
+                js_bridge::js::string_units(choices)
                     .map(|u| !u.is_empty())
                     .unwrap_or(false)
             } else if marker(choices, "$map").is_some()
@@ -892,7 +892,7 @@ fn ensure_core(chunk: &Value, seen_ids: &Value) -> Result<EnsureResult, String> 
             }
             let tc_index = prop(tc, "index")
                 .cloned()
-                .unwrap_or_else(crate::js::undefined);
+                .unwrap_or_else(js_bridge::js::undefined);
             let index_defined = !is_undef(&tc_index);
             let tc_id = prop(tc, "id");
             let has_id = matches!(tc_id, Some(Value::String(s)) if !s.is_empty())

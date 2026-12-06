@@ -15,7 +15,7 @@ use std::sync::LazyLock;
 // ---------------------------------------------------------------------------
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn js_truthy(v: &Value) -> bool {
@@ -25,10 +25,10 @@ fn js_truthy(v: &Value) -> bool {
         Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0 && !f.is_nan()),
         Value::String(s) => !s.is_empty(),
         Value::Array(_) | Value::Object(_) => {
-            if let Some(f) = crate::js::as_number(v) {
+            if let Some(f) = js_bridge::js::as_number(v) {
                 return f != 0.0 && !f.is_nan();
             }
-            if let Some(u) = crate::js::string_units(v) {
+            if let Some(u) = js_bridge::js::string_units(v) {
                 return !u.is_empty();
             }
             !is_undef(v)
@@ -56,7 +56,7 @@ fn prop_nn<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
 fn js_str(v: &Value) -> Option<String> {
     match v {
         Value::String(s) => Some(s.clone()),
-        _ => crate::js::string_units(v).and_then(|u| String::from_utf16(&u).ok()),
+        _ => js_bridge::js::string_units(v).and_then(|u| String::from_utf16(&u).ok()),
     }
 }
 
@@ -68,7 +68,7 @@ fn js_to_string(v: &Value) -> String {
     match v {
         Value::Null => "null".to_string(),
         Value::Bool(b) => b.to_string(),
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Value::String(s) => s.clone(),
         Value::Array(a) => a
             .iter()
@@ -83,10 +83,10 @@ fn js_to_string(v: &Value) -> String {
             .join(","),
         Value::Object(o) => {
             if o.len() == 1 {
-                if let Some(x) = crate::js::as_number(v) {
-                    return crate::js::number_to_string(x);
+                if let Some(x) = js_bridge::js::as_number(v) {
+                    return js_bridge::js::number_to_string(x);
                 }
-                if let Some(u) = crate::js::string_units(v) {
+                if let Some(u) = js_bridge::js::string_units(v) {
                     return String::from_utf16_lossy(&u);
                 }
                 if o.contains_key("$map") {
@@ -133,10 +133,10 @@ fn js_to_number(v: &Value) -> f64 {
         }
         Value::Object(o) => {
             if o.len() == 1 {
-                if let Some(x) = crate::js::as_number(v) {
+                if let Some(x) = js_bridge::js::as_number(v) {
                     return x;
                 }
-                if let Some(u) = crate::js::string_units(v) {
+                if let Some(u) = js_bridge::js::string_units(v) {
                     return js_number_from_string(&String::from_utf16_lossy(&u));
                 }
                 if let Some(b) = o.get("$bigint").and_then(Value::as_str) {
@@ -228,7 +228,7 @@ fn js_spread(v: &Value) -> Map<String, Value> {
         Value::String(s) => {
             // String exotic object: one enumerable index property per UTF-16 unit.
             for (i, u) in s.encode_utf16().enumerate() {
-                out.insert(i.to_string(), crate::js::utf16_string(&[u]));
+                out.insert(i.to_string(), js_bridge::js::utf16_string(&[u]));
             }
         }
         _ => {}
@@ -240,7 +240,7 @@ fn js_spread(v: &Value) -> Map<String, Value> {
 fn js_prop_key(v: &Value) -> String {
     match v {
         Value::String(s) => s.clone(),
-        Value::Number(_) => crate::js::number_to_string(v.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(_) => js_bridge::js::number_to_string(v.as_f64().unwrap_or(f64::NAN)),
         Value::Bool(b) => b.to_string(),
         Value::Null => "null".to_string(),
         Value::Array(a) => a
@@ -256,11 +256,11 @@ fn js_prop_key(v: &Value) -> String {
             .join(","),
         Value::Object(o) => {
             if o.len() == 1 {
-                if let Some(u) = crate::js::string_units(v) {
+                if let Some(u) = js_bridge::js::string_units(v) {
                     return String::from_utf16_lossy(&u);
                 }
-                if crate::js::as_number(v).is_some() {
-                    return crate::js::number_to_string(crate::js::as_number(v).unwrap());
+                if js_bridge::js::as_number(v).is_some() {
+                    return js_bridge::js::number_to_string(js_bridge::js::as_number(v).unwrap());
                 }
             }
             "[object Object]".to_string()
@@ -538,7 +538,7 @@ pub fn apply_kiro_thinking_override(
         next.shift_remove("reasoning");
         let budget = prop(&r#override, "budget")
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         next.insert(
             "thinking".to_string(),
             json!({ "type": "enabled", "budget_tokens": budget }),
@@ -562,9 +562,9 @@ pub fn apply_kiro_thinking_override(
     let effort = if js_str(&mode.clone().unwrap_or(Value::Null)).as_deref() == Some("level") {
         prop(&r#override, "level")
             .cloned()
-            .unwrap_or_else(crate::js::undefined)
+            .unwrap_or_else(js_bridge::js::undefined)
     } else {
-        mode.clone().unwrap_or_else(crate::js::undefined)
+        mode.clone().unwrap_or_else(js_bridge::js::undefined)
     };
     oc.insert("effort".to_string(), effort);
     next.insert("output_config".to_string(), Value::Object(oc));
@@ -647,7 +647,7 @@ pub fn resolve_kiro_thinking_budget(
         if mode == "level" {
             let level = prop(&cfg, "level").cloned().unwrap_or(Value::Null);
             let budget = concerns_rs::port::effort_to_budget(level)?;
-            if crate::js::is_undefined(&budget) {
+            if js_bridge::js::is_undefined(&budget) {
                 return Ok(Some(KIRO_THINKING_BUDGET_DEFAULT));
             }
             return Ok(Some(js_to_number(&budget)));
@@ -790,7 +790,7 @@ pub fn build_kiro_additional_model_request_fields(
         }
     };
     let Some(effort) = effort else {
-        return Ok(crate::js::undefined());
+        return Ok(js_bridge::js::undefined());
     };
     if is_reasoning {
         return Ok(json!({ "reasoning": { "effort": effort } }));
@@ -860,7 +860,7 @@ pub fn build_kiro_additional_model_request_fields_for_model(
 ) -> Result<serde_json::Value, String> {
     let path = resolve_kiro_effort_path(model.clone())?;
     if path.is_null() {
-        return Ok(crate::js::undefined());
+        return Ok(js_bridge::js::undefined());
     }
     let path_str = js_str(&path).unwrap_or_else(|| "output_config".to_string());
     build_kiro_additional_model_request_fields(body, Some(path_str), model)
@@ -921,7 +921,7 @@ pub fn build_thinking_system_prefix(budget: Option<f64>) -> Result<serde_json::V
     let safe = raw.clamp(1.0, 32000.0);
     Ok(json!(format!(
         "<thinking_mode>enabled</thinking_mode>\n<max_thinking_length>{}</max_thinking_length>",
-        crate::js::number_to_string(safe)
+        js_bridge::js::number_to_string(safe)
     )))
 }
 
@@ -1022,9 +1022,9 @@ pub fn resolve_retry_entry(entry: serde_json::Value) -> Result<serde_json::Value
         return Ok(json!({ "attempts": 0, "delayMs": RETRY_DELAY_MS }));
     }
     // `typeof entry === "number"` — $num markers count as numbers.
-    if crate::js::as_number(&entry).is_some() {
+    if js_bridge::js::as_number(&entry).is_some() {
         return Ok(json!({
-            "attempts": crate::js::number(js_to_number(&entry)),
+            "attempts": js_bridge::js::number(js_to_number(&entry)),
             "delayMs": RETRY_DELAY_MS,
         }));
     }

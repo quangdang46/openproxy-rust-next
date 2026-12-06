@@ -13,7 +13,7 @@ use serde_json::{Map, Value};
 // ---- shared JS-semantics helpers (same conventions as sibling crates) ---------
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -29,9 +29,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
@@ -52,11 +52,11 @@ fn js_truthy(v: &Value) -> bool {
         "undefined" => false,
         "object" => !v.is_null(),
         "boolean" => matches!(v, Value::Bool(true)),
-        "number" => crate::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
+        "number" => js_bridge::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .is_some_and(|s| s != "0"),
-        "string" => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        "string" => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
         _ => false,
     }
 }
@@ -80,7 +80,7 @@ fn units_is(u: &[u16], s: &str) -> bool {
 
 /// `v === "literal"` — strict equality, string type required.
 fn is_str(v: &Value, s: &str) -> bool {
-    js_typeof(v) == "string" && crate::js::string_units(v).is_some_and(|u| units_is(&u, s))
+    js_typeof(v) == "string" && js_bridge::js::string_units(v).is_some_and(|u| units_is(&u, s))
 }
 
 const JS_WS_UNITS: &[u16] = &[
@@ -129,7 +129,7 @@ fn js_to_string(v: &Value) -> String {
         "object" => {
             if v.is_null() {
                 "null".into()
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 String::from_utf16_lossy(&units)
             } else if marker(v, "$date").is_some() {
                 "Invalid Date".into()
@@ -151,7 +151,7 @@ fn js_to_string(v: &Value) -> String {
                 bytes
                     .iter()
                     .map(|b| {
-                        crate::js::as_number(b)
+                        js_bridge::js::as_number(b)
                             .map(|n| {
                                 if !n.is_finite() {
                                     0u8
@@ -182,9 +182,9 @@ fn js_to_string(v: &Value) -> String {
                 }
             }
         }
-        "number" => crate::js::number_to_string(crate::js::as_number(v).unwrap_or(f64::NAN)),
+        "number" => js_bridge::js::number_to_string(js_bridge::js::as_number(v).unwrap_or(f64::NAN)),
         "boolean" => matches!(v, Value::Bool(true)).to_string(),
-        "string" => String::from_utf16_lossy(&crate::js::string_units(v).unwrap_or_default()),
+        "string" => String::from_utf16_lossy(&js_bridge::js::string_units(v).unwrap_or_default()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .unwrap_or_default()
@@ -212,7 +212,7 @@ fn trailing_user_items(arr: Option<&Value>) -> Vec<usize> {
         let role = items[i].as_object().and_then(|o| o.get("role"));
         // `arr[i]?.role` — primitives/nullish → undefined → not assistant.
         let is_assistant = role
-            .and_then(crate::js::string_units)
+            .and_then(js_bridge::js::string_units)
             .is_some_and(|u| units_is(&u, "assistant") || units_is(&u, "model"));
         if is_assistant {
             found = true;
@@ -229,7 +229,7 @@ fn add_by_mime(required: &mut Vec<String>, mime: &Value) {
     if js_typeof(mime) != "string" {
         return;
     }
-    let units = crate::js::string_units(mime).unwrap_or_default();
+    let units = js_bridge::js::string_units(mime).unwrap_or_default();
     if units_starts_with(&units, "image/") {
         push_cap(required, "vision");
     } else if units_is(&units, "application/pdf") {
@@ -345,7 +345,7 @@ fn scan_content(required: &mut Vec<String>, content: Option<&Value>) {
 
 /// `att.url.match(/^data:([^;,]+)/)?.[1]` — url guaranteed string here.
 fn att_url_mime(url: &Value) -> Option<Value> {
-    let units = crate::js::string_units(url)?;
+    let units = js_bridge::js::string_units(url)?;
     data_uri_capture(&units).map(Value::String)
 }
 
@@ -410,7 +410,7 @@ fn scan_message(required: &mut Vec<String>, m: &Value) {
     let content = safe_prop(m, "content").cloned();
     scan_content(required, content.as_ref());
     if content.as_ref().is_some_and(|c| js_typeof(c) == "string") {
-        let units = crate::js::string_units(content.as_ref().unwrap()).unwrap_or_default();
+        let units = js_bridge::js::string_units(content.as_ref().unwrap()).unwrap_or_default();
         for (needle, cap) in [
             ("data:image/", "vision"),
             ("data:audio/", "audioInput"),
@@ -507,7 +507,7 @@ fn has_tool_calls(msg: Option<&Value>) -> bool {
 fn content_has_data(content: Option<&Value>) -> bool {
     match content {
         Some(v) if js_typeof(v) == "string" => {
-            let units = crate::js::string_units(v).unwrap_or_default();
+            let units = js_bridge::js::string_units(v).unwrap_or_default();
             trim_unit_len(&units) > 0
         }
         Some(Value::Array(items)) => !items.is_empty(),
@@ -523,7 +523,7 @@ fn text_block_has_data(c: &Value) -> Result<bool, String> {
         None => Ok(false),
         Some(t) if is_nullish(t) => Ok(false),
         Some(t) if js_typeof(t) == "string" => {
-            let units = crate::js::string_units(t).unwrap_or_default();
+            let units = js_bridge::js::string_units(t).unwrap_or_default();
             Ok(trim_unit_len(&units) > 0)
         }
         Some(_) => Err("TypeError: c.text?.trim is not a function".into()),
@@ -559,7 +559,7 @@ pub fn is_zero_content_response(data: Value) -> Result<Value, String> {
         let reasoning = safe_prop(&msg, "reasoning_content");
         let has_reasoning = reasoning.is_some_and(|r| {
             js_typeof(r) == "string"
-                && crate::js::string_units(r).is_some_and(|u| trim_unit_len(&u) > 0)
+                && js_bridge::js::string_units(r).is_some_and(|u| trim_unit_len(&u) > 0)
         });
         let finish = safe_prop(&choice, "finish_reason");
         let is_normal = finish.is_some_and(|f| {
@@ -618,7 +618,7 @@ pub fn is_zero_content_response(data: Value) -> Result<Value, String> {
 fn model_str_includes_slash(model_str: &Value) -> Result<bool, String> {
     match js_typeof(model_str) {
         "string" => {
-            let units = crate::js::string_units(model_str).unwrap_or_default();
+            let units = js_bridge::js::string_units(model_str).unwrap_or_default();
             Ok(units_contains(&units, &[0x2f]))
         }
         "object" => {
@@ -685,7 +685,7 @@ pub fn get_combo_models_from_data(model_str: Value, combos_data: Value) -> Resul
             // `.length` — strings/arrays/typed arrays have it; plain objects
             // read an own/proto `length` prop (undefined → `> 0` false).
             let len = if js_typeof(m) == "string" {
-                crate::js::string_units(m).map(|u| u.len()).unwrap_or(0) as f64
+                js_bridge::js::string_units(m).map(|u| u.len()).unwrap_or(0) as f64
             } else {
                 match m {
                     Value::Array(a) => a.len() as f64,
@@ -697,7 +697,7 @@ pub fn get_combo_models_from_data(model_str: Value, combos_data: Value) -> Resul
                             .unwrap_or(0) as f64
                     }
                     _ => match safe_prop(m, "length") {
-                        Some(l) => crate::js::as_number(l).unwrap_or(f64::NAN),
+                        Some(l) => js_bridge::js::as_number(l).unwrap_or(f64::NAN),
                         None => f64::NAN,
                     },
                 }
@@ -715,8 +715,8 @@ pub fn get_combo_models_from_data(model_str: Value, combos_data: Value) -> Resul
 /// JS `===` for the values `c.name === modelStr` can produce.
 fn strict_eq(a: &Value, b: &Value) -> bool {
     match (js_typeof(a), js_typeof(b)) {
-        ("string", "string") => crate::js::string_units(a) == crate::js::string_units(b),
-        ("number", "number") => crate::js::as_number(a) == crate::js::as_number(b),
+        ("string", "string") => js_bridge::js::string_units(a) == js_bridge::js::string_units(b),
+        ("number", "number") => js_bridge::js::as_number(a) == js_bridge::js::as_number(b),
         ("boolean", "boolean") => {
             matches!(a, Value::Bool(x) if matches!(b, Value::Bool(y) if *x == *y))
         }

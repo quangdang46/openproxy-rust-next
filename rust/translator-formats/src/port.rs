@@ -30,7 +30,7 @@ fn marker(v: &Value) -> Option<&str> {
 /// UTF-16 code-unit substring search (`String.prototype.includes`).
 fn str_includes(v: &Value, needle: &str) -> bool {
     let n: Vec<u16> = needle.encode_utf16().collect();
-    let Some(h) = crate::js::string_units(v) else {
+    let Some(h) = js_bridge::js::string_units(v) else {
         return false; // INFALLIBLE: callers only pass string values here
     };
     n.is_empty() || (n.len() <= h.len() && h.windows(n.len()).any(|w| w == n))
@@ -52,7 +52,7 @@ fn includes(pathname: &Value, needle: &str) -> Result<bool, String> {
             let n: Vec<u16> = needle.encode_utf16().collect();
             Ok(items
                 .iter()
-                .any(|e| crate::js::string_units(e).is_some_and(|u| u == n)))
+                .any(|e| js_bridge::js::string_units(e).is_some_and(|u| u == n)))
         }
         Value::Object(_) => match marker(pathname) {
             Some("$utf16") => Ok(str_includes(pathname, needle)),

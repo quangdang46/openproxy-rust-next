@@ -92,15 +92,15 @@ fn opt_prop<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
 }
 
 fn undefined() -> Value {
-    crate::js::undefined()
+    js_bridge::js::undefined()
 }
 
 fn units_of(v: &Value) -> Vec<u16> {
-    crate::js::string_units(v).unwrap_or_default()
+    js_bridge::js::string_units(v).unwrap_or_default()
 }
 
 fn str_value(units: &[u16]) -> Value {
-    crate::js::utf16_string(units)
+    js_bridge::js::utf16_string(units)
 }
 
 fn units_eq(units: &[u16], s: &str) -> bool {
@@ -171,8 +171,8 @@ fn js_to_string(v: &Value) -> Result<String, String> {
     match js_typeof(v) {
         "undefined" => Ok("undefined".into()),
         "string" => Ok(String::from_utf16_lossy(&units_of(v))),
-        "number" => Ok(crate::js::number_to_string(
-            crate::js::as_number(v).unwrap_or(f64::NAN),
+        "number" => Ok(js_bridge::js::number_to_string(
+            js_bridge::js::as_number(v).unwrap_or(f64::NAN),
         )),
         "boolean" => Ok(if matches!(v, Value::Bool(true)) {
             "true".into()
@@ -216,7 +216,7 @@ fn js_to_string(v: &Value) -> Result<String, String> {
                 // Array.prototype.toString -> join(","); null/undefined -> "".
                 let mut parts = Vec::new();
                 for x in items {
-                    if x.is_null() || crate::js::is_undefined(x) {
+                    if x.is_null() || js_bridge::js::is_undefined(x) {
                         parts.push(String::new());
                     } else {
                         parts.push(js_to_string(x)?);
@@ -260,13 +260,13 @@ fn js_json_stringify(v: &Value) -> Result<Option<String>, String> {
             Ok(Some(s))
         }
         "number" => {
-            let n = crate::js::as_number(v).unwrap_or(f64::NAN);
+            let n = js_bridge::js::as_number(v).unwrap_or(f64::NAN);
             if n.is_nan() || n.is_infinite() {
                 Ok(Some("null".into()))
             } else if n == 0.0 {
                 Ok(Some("0".into()))
             } else {
-                Ok(Some(crate::js::number_to_string(n)))
+                Ok(Some(js_bridge::js::number_to_string(n)))
             }
         }
         "boolean" => Ok(Some(if matches!(v, Value::Bool(true)) {
@@ -530,7 +530,7 @@ fn validate_cookie(value: &Value) -> Result<(), String> {
         && prop_string(value, "domain")?.is_some()
         && prop_string(value, "path")?.is_some_and(|p| units_of(p).first() == Some(&(b'/' as u16)))
         && prop(value, "expires")?
-            .is_some_and(|e| crate::js::as_number(e).is_some_and(|n| n.is_finite()))
+            .is_some_and(|e| js_bridge::js::as_number(e).is_some_and(|n| n.is_finite()))
         && matches!(prop(value, "httpOnly")?, Some(Value::Bool(_)))
         && matches!(prop(value, "secure")?, Some(Value::Bool(_)))
         && {
@@ -709,7 +709,7 @@ fn cookie_object(name: Vec<u16>, value: Vec<u16>, secure_prefix: bool) -> Value 
         ),
     );
     o.insert("path".into(), str_value(&[b'/' as u16]));
-    o.insert("expires".into(), crate::js::number(-1.0));
+    o.insert("expires".into(), js_bridge::js::number(-1.0));
     o.insert(
         "httpOnly".into(),
         Value::Bool(
@@ -841,9 +841,9 @@ fn js_key_eq(a: &Value, b: &Value) -> bool {
     match (js_typeof(a), js_typeof(b)) {
         ("string", "string") => units_of(a) == units_of(b),
         ("number", "number") => {
-            crate::js::as_number(a) == crate::js::as_number(b)
-                && !(crate::js::as_number(a).unwrap_or(0.0).is_nan()
-                    && crate::js::as_number(b).unwrap_or(0.0).is_nan()
+            js_bridge::js::as_number(a) == js_bridge::js::as_number(b)
+                && !(js_bridge::js::as_number(a).unwrap_or(0.0).is_nan()
+                    && js_bridge::js::as_number(b).unwrap_or(0.0).is_nan()
                     && false)
         }
         ("boolean", "boolean") => matches!((a, b), (Value::Bool(x), Value::Bool(y)) if x == y),
@@ -938,7 +938,7 @@ fn flatten_messages(messages: &Value) -> Result<Vec<Vec<u16>>, String> {
                     }
                     _ => {
                         let arg = match &raw_args {
-                            Some(v) if !(v.is_null() || crate::js::is_undefined(v)) => v.clone(),
+                            Some(v) if !(v.is_null() || js_bridge::js::is_undefined(v)) => v.clone(),
                             _ => Value::Object(Map::new()),
                         };
                         js_json_stringify(&arg)?.unwrap_or_else(|| "null".into())
@@ -1046,7 +1046,7 @@ fn js_truthy(v: &Value) -> bool {
     match js_typeof(v) {
         "undefined" => false,
         "string" => !units_of(v).is_empty(),
-        "number" => crate::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
+        "number" => js_bridge::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
         "boolean" => matches!(v, Value::Bool(true)),
         "bigint" => {
             let s = marker(v, "$bigint").and_then(Value::as_str).unwrap_or("");
@@ -1144,7 +1144,7 @@ fn resolve_selection(model: &Value, body: &Value) -> Result<Value, String> {
             "modelLabel".into(),
             str_value(&label.encode_utf16().collect::<Vec<_>>()),
         );
-        o.insert("effortIndex".into(), crate::js::number(idx as f64));
+        o.insert("effortIndex".into(), js_bridge::js::number(idx as f64));
         Value::Object(o)
     };
     let free = |think: bool| {
@@ -1285,7 +1285,7 @@ pub fn prepare_chat_gpt_web_browser_request(model: Value, body: Value) -> Result
 /// Port of `resolveChatGptWebPluginHints`
 /// (`open-sse/executors/chatgpt-web/adapter.js:338`).
 pub fn resolve_chat_gpt_web_plugin_hints(value: Value) -> Result<Value, String> {
-    if value.is_null() || crate::js::is_undefined(&value) {
+    if value.is_null() || js_bridge::js::is_undefined(&value) {
         return Ok(Value::Array(vec![]));
     }
     let list: Vec<Value> = if let Value::Array(items) = &value {
@@ -1347,7 +1347,7 @@ pub fn read_storage_state(credentials: Value) -> Result<Value, String> {
         .and_then(|p| opt_prop(p, "storageState"))
         .cloned();
     let raw = match storage_state_v {
-        Some(v) if !(v.is_null() || crate::js::is_undefined(&v)) => v,
+        Some(v) if !(v.is_null() || js_bridge::js::is_undefined(&v)) => v,
         _ => prop(&credentials, "apiKey")?
             .cloned()
             .unwrap_or_else(undefined),

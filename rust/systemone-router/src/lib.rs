@@ -60,9 +60,7 @@
 
 use serde_json::Value;
 
-pub mod js;
 pub mod port;
-pub mod utf16;
 #[cfg(feature = "napi-compat")]
 mod napi;
 
@@ -75,7 +73,7 @@ pub fn extract_prompt_state(
     body: &Value,
     max_chars: Option<&Value>,
 ) -> Result<Value, String> {
-    let max_chars = max_chars.cloned().unwrap_or_else(js::undefined);
+    let max_chars = max_chars.cloned().unwrap_or_else(js_bridge::js::undefined);
     port::extract_prompt_state(body.clone(), max_chars)
 }
 

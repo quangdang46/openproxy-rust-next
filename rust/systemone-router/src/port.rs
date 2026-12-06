@@ -11,7 +11,7 @@
 use serde_json::{Map, Value};
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -28,9 +28,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
@@ -52,11 +52,11 @@ fn js_truthy(v: &Value) -> bool {
         "undefined" => false,
         "object" => !v.is_null(),
         "boolean" => matches!(v, Value::Bool(true)),
-        "number" => crate::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
+        "number" => js_bridge::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .is_some_and(|s| s != "0"),
-        "string" => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        "string" => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
         _ => false,
     }
 }
@@ -126,7 +126,7 @@ fn units_is(u: &[u16], s: &str) -> bool {
 }
 
 fn string_value(v: &Value) -> Option<Vec<u16>> {
-    crate::js::string_units(v)
+    js_bridge::js::string_units(v)
 }
 
 /// ---- String()/Number() coercions (from kimchi-models) ----------------------
@@ -137,7 +137,7 @@ fn js_to_string(v: &Value) -> String {
         "object" => {
             if v.is_null() {
                 "null".into()
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 String::from_utf16_lossy(&units)
             } else if marker(v, "$date").is_some() {
                 // Date.prototype.toString is locale/TZ dependent; recordings
@@ -161,7 +161,7 @@ fn js_to_string(v: &Value) -> String {
                 bytes
                     .iter()
                     .map(|b| {
-                        crate::js::as_number(b)
+                        js_bridge::js::as_number(b)
                             .map(|n| js_to_uint8(n).to_string())
                             .unwrap_or_default()
                     })
@@ -185,9 +185,9 @@ fn js_to_string(v: &Value) -> String {
                 }
             }
         }
-        "number" => crate::js::number_to_string(crate::js::as_number(v).unwrap_or(f64::NAN)),
+        "number" => js_bridge::js::number_to_string(js_bridge::js::as_number(v).unwrap_or(f64::NAN)),
         "boolean" => matches!(v, Value::Bool(true)).to_string(),
-        "string" => String::from_utf16_lossy(&crate::js::string_units(v).unwrap_or_default()),
+        "string" => String::from_utf16_lossy(&js_bridge::js::string_units(v).unwrap_or_default()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .unwrap_or_default()
@@ -210,9 +210,9 @@ fn js_to_number(v: &Value) -> f64 {
         "object" => {
             if v.is_null() {
                 0.0
-            } else if let Some(n) = crate::js::as_number(v) {
+            } else if let Some(n) = js_bridge::js::as_number(v) {
                 n
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 js_str_to_number(&String::from_utf16_lossy(&units))
             } else if marker(v, "$date").is_some() {
                 // Number(date) → valueOf → epoch ms.
@@ -224,7 +224,7 @@ fn js_to_number(v: &Value) -> f64 {
                 js_str_to_number(&js_to_string(v))
             }
         }
-        "number" => crate::js::as_number(v).unwrap_or(f64::NAN),
+        "number" => js_bridge::js::as_number(v).unwrap_or(f64::NAN),
         "boolean" => {
             if matches!(v, Value::Bool(true)) {
                 1.0
@@ -233,7 +233,7 @@ fn js_to_number(v: &Value) -> f64 {
             }
         }
         "string" => js_str_to_number(&String::from_utf16_lossy(
-            &crate::js::string_units(v).unwrap_or_default(),
+            &js_bridge::js::string_units(v).unwrap_or_default(),
         )),
         "bigint" => f64::NAN,
         _ => f64::NAN,
@@ -369,11 +369,11 @@ fn is_js_decimal_literal(s: &str) -> bool {
 /// `SameValueZero` (Set/Map keys, `Array.prototype.includes`).
 fn same_value_zero(a: &Value, b: &Value) -> bool {
     match (js_typeof(a), js_typeof(b)) {
-        ("string", "string") => crate::js::string_units(a) == crate::js::string_units(b),
+        ("string", "string") => js_bridge::js::string_units(a) == js_bridge::js::string_units(b),
         ("number", "number") => {
             let (x, y) = (
-                crate::js::as_number(a).unwrap_or(f64::NAN),
-                crate::js::as_number(b).unwrap_or(f64::NAN),
+                js_bridge::js::as_number(a).unwrap_or(f64::NAN),
+                js_bridge::js::as_number(b).unwrap_or(f64::NAN),
             );
             x == y || (x.is_nan() && y.is_nan())
         }
@@ -400,8 +400,8 @@ fn strict_eq(a: &Value, b: &Value) -> bool {
     match (js_typeof(a), js_typeof(b)) {
         ("number", "number") => {
             let (x, y) = (
-                crate::js::as_number(a).unwrap_or(f64::NAN),
-                crate::js::as_number(b).unwrap_or(f64::NAN),
+                js_bridge::js::as_number(a).unwrap_or(f64::NAN),
+                js_bridge::js::as_number(b).unwrap_or(f64::NAN),
             );
             x == y // NaN == NaN is false → !== holds, matching JS
         }
@@ -584,7 +584,7 @@ fn extract_text_from_content(content: Option<&Value>) -> Value {
                     }
                     out.extend_from_slice(u);
                 }
-                crate::js::utf16_string(&out)
+                js_bridge::js::utf16_string(&out)
             } else {
                 Value::String(String::new())
             }
@@ -598,7 +598,7 @@ fn trim_slice(text: &Value, max_chars: &Value) -> Result<Value, String> {
     let units = string_value(text).unwrap_or_default();
     let trimmed = trim_units(&units);
     let sliced = slice_zero_end(trimmed, max_chars)?;
-    Ok(crate::js::utf16_string(&sliced))
+    Ok(js_bridge::js::utf16_string(&sliced))
 }
 
 /// `extractPromptState(body, maxChars = MAX_STATE_CHARS)`.
@@ -606,7 +606,7 @@ pub fn extract_prompt_state(body: Value, max_chars: Value) -> Result<Value, Stri
     const DEFAULT_MAX: f64 = 2000.0;
     // Default param fires only on `undefined`.
     let max_chars = if is_undef(&max_chars) {
-        crate::js::number(DEFAULT_MAX)
+        js_bridge::js::number(DEFAULT_MAX)
     } else {
         max_chars
     };
@@ -670,7 +670,7 @@ pub fn extract_prompt_state(body: Value, max_chars: Value) -> Result<Value, Stri
             let units = string_value(p).unwrap_or_default();
             if !trim_units(&units).is_empty() {
                 // `body.prompt.trim().slice(0, maxChars)` — trim first.
-                let trimmed = crate::js::utf16_string(trim_units(&units));
+                let trimmed = js_bridge::js::utf16_string(trim_units(&units));
                 return trim_slice(&trimmed, &max_chars);
             }
         }
@@ -764,9 +764,9 @@ pub fn parse_system_one_route_answer(json: Value) -> Result<Value, String> {
     // confidence
     let confidence = match opt_prop(route, "confidence") {
         Some(c) if js_typeof(c) == "number" => {
-            let n = crate::js::as_number(c).unwrap_or(f64::NAN);
+            let n = js_bridge::js::as_number(c).unwrap_or(f64::NAN);
             if n.is_finite() {
-                Some(crate::js::number(n))
+                Some(js_bridge::js::number(n))
             } else {
                 None
             }
@@ -811,7 +811,7 @@ pub fn parse_system_one_route_answer(json: Value) -> Result<Value, String> {
             }
             let num = js_number_coerce(&v);
             if num.is_finite() {
-                kept.push((k, crate::js::number(num)));
+                kept.push((k, js_bridge::js::number(num)));
             }
         }
         // JS own-key order: canonical indices ascending, then insertion.
@@ -826,7 +826,7 @@ pub fn parse_system_one_route_answer(json: Value) -> Result<Value, String> {
     }
 
     let mut result = Map::new();
-    result.insert("choice".into(), crate::js::utf16_string(&choice_units));
+    result.insert("choice".into(), js_bridge::js::utf16_string(&choice_units));
     // `confidence`/`probabilities` default to null, not undefined.
     result.insert("confidence".into(), confidence.unwrap_or(Value::Null));
     result.insert(
@@ -885,15 +885,15 @@ pub fn order_models_by_choice(models: Value, choice_result: Value) -> Result<Val
     {
         let prob_get = |m: &Value| -> f64 {
             let key = property_key(m);
-            let v = member_get(p, &key).unwrap_or_else(|| crate::js::number(0.0));
+            let v = member_get(p, &key).unwrap_or_else(|| js_bridge::js::number(0.0));
             let v = if is_nullish(&v) {
-                crate::js::number(0.0)
+                js_bridge::js::number(0.0)
             } else {
                 v
             };
             js_to_number(&v)
         };
-        crate::js::sort(&mut others, |a, b| {
+        js_bridge::js::sort(&mut others, |a, b| {
             let pa = prob_get(a);
             let pb = prob_get(b);
             let diff = pb - pa;

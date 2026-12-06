@@ -44,7 +44,7 @@ static DEFAULT_ERROR_MESSAGES: LazyLock<Vec<(&'static str, &'static str)>> = Laz
 });
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn js_truthy(v: &Value) -> bool {
@@ -59,7 +59,7 @@ fn js_truthy(v: &Value) -> bool {
         Value::Array(_) => true,
         Value::Object(o) => {
             if o.contains_key("$num")
-                && let Some(n) = crate::js::as_number(v)
+                && let Some(n) = js_bridge::js::as_number(v)
             {
                 return n != 0.0 && !n.is_nan();
             }
@@ -78,7 +78,7 @@ fn to_key_string(v: &Value) -> String {
             } else if let Some(u) = n.as_u64() {
                 u.to_string()
             } else {
-                crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))
+                js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))
             }
         }
         Value::Bool(b) => b.to_string(),
@@ -95,9 +95,9 @@ fn to_key_string(v: &Value) -> String {
             .collect::<Vec<_>>()
             .join(","),
         Value::Object(_) => {
-            if let Some(n) = crate::js::as_number(v) {
-                crate::js::number_to_string(n)
-            } else if let Some(units) = crate::js::string_units(v) {
+            if let Some(n) = js_bridge::js::as_number(v) {
+                js_bridge::js::number_to_string(n)
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 String::from_utf16_lossy(&units).to_string()
             } else {
                 "[object Object]".to_string()
@@ -219,11 +219,11 @@ fn to_number(v: &Value) -> f64 {
                 .map(|x| match x {
                     Value::Null => String::new(),
                     Value::String(s) => s.clone(),
-                    Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+                    Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
                     Value::Bool(b) => b.to_string(),
                     Value::Array(_) | Value::Object(_) => {
                         // nested toString is complex; JSON-ish approximation
-                        crate::js::to_json(x).unwrap_or_default()
+                        js_bridge::js::to_json(x).unwrap_or_default()
                     }
                 })
                 .collect::<Vec<_>>()
@@ -231,9 +231,9 @@ fn to_number(v: &Value) -> f64 {
             js_str_to_number(&joined)
         }
         Value::Object(_) => {
-            if let Some(n) = crate::js::as_number(v) {
+            if let Some(n) = js_bridge::js::as_number(v) {
                 n
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 js_str_to_number(&String::from_utf16_lossy(&units))
             } else {
                 f64::NAN

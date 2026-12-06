@@ -30,12 +30,7 @@
 //! call — the only divergence is an env change between module load and
 //! first call.
 
-pub mod js;
 pub mod port;
-pub mod utf16;
-
-#[cfg(feature = "napi-compat")]
-pub mod wire;
 #[cfg(feature = "napi-compat")]
 mod napi;
 
@@ -92,7 +87,7 @@ pub fn get_claude_cli_version() -> String {
     port::get_claude_cli_version()
         .ok()
         .map(|v| {
-            crate::js::string_units(&v)
+            js_bridge::js::string_units(&v)
                 .map(|u| String::from_utf16_lossy(&u))
                 .unwrap_or_default()
         })

@@ -5,7 +5,8 @@
 
 use napi_derive::napi;
 
-use crate::{port, wire};
+use crate::port;
+use js_bridge::wire;
 
 #[allow(unused_imports)]
 use serde_json::Value;
@@ -33,9 +34,9 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 #[napi(js_name = "extractCodexAccountInfo")]
 pub fn extract_codex_account_info(id_token: String) -> napi::Result<String> {
     run(move || {
-        let id_token = crate::js::from_json(&id_token)?;
+        let id_token = js_bridge::js::from_json(&id_token)?;
         let out = port::extract_codex_account_info(id_token)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -43,10 +44,10 @@ pub fn extract_codex_account_info(id_token: String) -> napi::Result<String> {
 #[napi(js_name = "validateXaiOAuthEndpoint")]
 pub fn validate_xai_o_auth_endpoint(raw_url: String, field: String) -> napi::Result<String> {
     run(move || {
-        let raw_url = crate::js::from_json(&raw_url)?;
-        let field = crate::js::from_json(&field)?;
+        let raw_url = js_bridge::js::from_json(&raw_url)?;
+        let field = js_bridge::js::from_json(&field)?;
         let out = port::validate_xai_o_auth_endpoint(raw_url, field)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -54,9 +55,9 @@ pub fn validate_xai_o_auth_endpoint(raw_url: String, field: String) -> napi::Res
 #[napi(js_name = "decodeXaiIdTokenEmail")]
 pub fn decode_xai_id_token_email(id_token: String) -> napi::Result<String> {
     run(move || {
-        let id_token = crate::js::from_json(&id_token)?;
+        let id_token = js_bridge::js::from_json(&id_token)?;
         let out = port::decode_xai_id_token_email(id_token)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -64,9 +65,9 @@ pub fn decode_xai_id_token_email(id_token: String) -> napi::Result<String> {
 #[napi(js_name = "decodeJwtPayload")]
 pub fn decode_jwt_payload(jwt: String) -> napi::Result<String> {
     run(move || {
-        let jwt = crate::js::from_json(&jwt)?;
+        let jwt = js_bridge::js::from_json(&jwt)?;
         let out = port::decode_jwt_payload(jwt)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -74,9 +75,9 @@ pub fn decode_jwt_payload(jwt: String) -> napi::Result<String> {
 #[napi(js_name = "extractEmailFromAccessToken")]
 pub fn extract_email_from_access_token(access_token: String) -> napi::Result<String> {
     run(move || {
-        let access_token = crate::js::from_json(&access_token)?;
+        let access_token = js_bridge::js::from_json(&access_token)?;
         let out = port::extract_email_from_access_token(access_token)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -124,7 +125,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -134,19 +135,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -171,75 +172,75 @@ fn wire_io(
     })
 }
 
-static S_EXTRACT_CODEX_ACCOUNT_INFO_0: wire::Schema = wire::Schema::Dyn;
-static S_EXTRACT_CODEX_ACCOUNT_INFO_OUT: wire::Schema = wire::Schema::Dyn;
+static S_EXTRACT_CODEX_ACCOUNT_INFO_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_EXTRACT_CODEX_ACCOUNT_INFO_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `extractCodexAccountInfo` over the binary wire.
 #[napi(js_name = "extractCodexAccountInfoWire")]
 pub fn extract_codex_account_info_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let id_token: serde_json::Value = wire::read_value(r, &S_EXTRACT_CODEX_ACCOUNT_INFO_0)?;
+        let id_token: serde_json::Value = js_bridge::wire::read_value(r, &S_EXTRACT_CODEX_ACCOUNT_INFO_0)?;
         let out = &port::extract_codex_account_info(id_token)?;
-        wire::write_value(w, out, &S_EXTRACT_CODEX_ACCOUNT_INFO_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_EXTRACT_CODEX_ACCOUNT_INFO_OUT)?;
         Ok(())
     })
 }
 
-static S_VALIDATE_XAI_O_AUTH_ENDPOINT_0: wire::Schema = wire::Schema::Dyn;
-static S_VALIDATE_XAI_O_AUTH_ENDPOINT_1: wire::Schema = wire::Schema::Dyn;
-static S_VALIDATE_XAI_O_AUTH_ENDPOINT_OUT: wire::Schema = wire::Schema::Dyn;
+static S_VALIDATE_XAI_O_AUTH_ENDPOINT_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_VALIDATE_XAI_O_AUTH_ENDPOINT_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_VALIDATE_XAI_O_AUTH_ENDPOINT_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `validateXaiOAuthEndpoint` over the binary wire.
 #[napi(js_name = "validateXaiOAuthEndpointWire")]
 pub fn validate_xai_o_auth_endpoint_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let raw_url: serde_json::Value = wire::read_value(r, &S_VALIDATE_XAI_O_AUTH_ENDPOINT_0)?;
-        let field: serde_json::Value = wire::read_value(r, &S_VALIDATE_XAI_O_AUTH_ENDPOINT_1)?;
+        let raw_url: serde_json::Value = js_bridge::wire::read_value(r, &S_VALIDATE_XAI_O_AUTH_ENDPOINT_0)?;
+        let field: serde_json::Value = js_bridge::wire::read_value(r, &S_VALIDATE_XAI_O_AUTH_ENDPOINT_1)?;
         let out = &port::validate_xai_o_auth_endpoint(raw_url, field)?;
-        wire::write_value(w, out, &S_VALIDATE_XAI_O_AUTH_ENDPOINT_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_VALIDATE_XAI_O_AUTH_ENDPOINT_OUT)?;
         Ok(())
     })
 }
 
-static S_DECODE_XAI_ID_TOKEN_EMAIL_0: wire::Schema = wire::Schema::Dyn;
-static S_DECODE_XAI_ID_TOKEN_EMAIL_OUT: wire::Schema = wire::Schema::Dyn;
+static S_DECODE_XAI_ID_TOKEN_EMAIL_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_DECODE_XAI_ID_TOKEN_EMAIL_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `decodeXaiIdTokenEmail` over the binary wire.
 #[napi(js_name = "decodeXaiIdTokenEmailWire")]
 pub fn decode_xai_id_token_email_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let id_token: serde_json::Value = wire::read_value(r, &S_DECODE_XAI_ID_TOKEN_EMAIL_0)?;
+        let id_token: serde_json::Value = js_bridge::wire::read_value(r, &S_DECODE_XAI_ID_TOKEN_EMAIL_0)?;
         let out = &port::decode_xai_id_token_email(id_token)?;
-        wire::write_value(w, out, &S_DECODE_XAI_ID_TOKEN_EMAIL_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_DECODE_XAI_ID_TOKEN_EMAIL_OUT)?;
         Ok(())
     })
 }
 
-static S_DECODE_JWT_PAYLOAD_0: wire::Schema = wire::Schema::Dyn;
-static S_DECODE_JWT_PAYLOAD_OUT: wire::Schema = wire::Schema::Dyn;
+static S_DECODE_JWT_PAYLOAD_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_DECODE_JWT_PAYLOAD_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `decodeJwtPayload` over the binary wire.
 #[napi(js_name = "decodeJwtPayloadWire")]
 pub fn decode_jwt_payload_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let jwt: serde_json::Value = wire::read_value(r, &S_DECODE_JWT_PAYLOAD_0)?;
+        let jwt: serde_json::Value = js_bridge::wire::read_value(r, &S_DECODE_JWT_PAYLOAD_0)?;
         let out = &port::decode_jwt_payload(jwt)?;
-        wire::write_value(w, out, &S_DECODE_JWT_PAYLOAD_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_DECODE_JWT_PAYLOAD_OUT)?;
         Ok(())
     })
 }
 
-static S_EXTRACT_EMAIL_FROM_ACCESS_TOKEN_0: wire::Schema = wire::Schema::Dyn;
-static S_EXTRACT_EMAIL_FROM_ACCESS_TOKEN_OUT: wire::Schema = wire::Schema::Dyn;
+static S_EXTRACT_EMAIL_FROM_ACCESS_TOKEN_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_EXTRACT_EMAIL_FROM_ACCESS_TOKEN_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `extractEmailFromAccessToken` over the binary wire.
 #[napi(js_name = "extractEmailFromAccessTokenWire")]
 pub fn extract_email_from_access_token_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
         let access_token: serde_json::Value =
-            wire::read_value(r, &S_EXTRACT_EMAIL_FROM_ACCESS_TOKEN_0)?;
+            js_bridge::wire::read_value(r, &S_EXTRACT_EMAIL_FROM_ACCESS_TOKEN_0)?;
         let out = &port::extract_email_from_access_token(access_token)?;
-        wire::write_value(w, out, &S_EXTRACT_EMAIL_FROM_ACCESS_TOKEN_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_EXTRACT_EMAIL_FROM_ACCESS_TOKEN_OUT)?;
         Ok(())
     })
 }

@@ -1757,10 +1757,4 @@ pub fn collect_model_values(groups: serde_json::Value) -> Result<serde_json::Val
 #[cfg(feature = "napi-compat")]
 mod napi;
 #[cfg(feature = "napi-compat")]
-pub mod js;
-#[cfg(feature = "napi-compat")]
 pub mod port;
-#[cfg(feature = "napi-compat")]
-pub mod utf16;
-#[cfg(feature = "napi-compat")]
-pub(crate) mod wire;

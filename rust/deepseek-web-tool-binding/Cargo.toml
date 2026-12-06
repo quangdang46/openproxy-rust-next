@@ -21,6 +21,7 @@ default = []
 napi-compat = ["dep:napi", "dep:napi-derive"]
 
 [dependencies]
+js-bridge = { path = "../js-bridge" }
 serde = "1"
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "unbounded_depth"] }
 webtools-rs = { path = "../web-tools", default-features = false }

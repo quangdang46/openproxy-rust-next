@@ -3,14 +3,9 @@
 
 use napi_derive::napi;
 
-pub mod js;
 pub mod port;
-pub mod wire;
-
 #[allow(unused_imports)]
 use serde_json::Value;
-pub mod utf16;
-
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
     payload
         .downcast_ref::<&str>()
@@ -46,9 +41,9 @@ async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -
 #[napi(js_name = "isLocalRequest")]
 pub fn is_local_request(request: String) -> napi::Result<String> {
     run(move || {
-        let request = crate::js::from_json(&request)?;
+        let request = js_bridge::js::from_json(&request)?;
         let out = port::is_local_request(request)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -56,9 +51,9 @@ pub fn is_local_request(request: String) -> napi::Result<String> {
 #[napi(js_name = "proxy")]
 pub async fn proxy(request: String) -> napi::Result<String> {
     run_async(async move {
-        let request = crate::js::from_json(&request)?;
+        let request = js_bridge::js::from_json(&request)?;
         let out = port::proxy(request).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -67,9 +62,9 @@ pub async fn proxy(request: String) -> napi::Result<String> {
 #[napi(js_name = "isAuthenticated")]
 pub async fn is_authenticated(request: String) -> napi::Result<String> {
     run_async(async move {
-        let request = crate::js::from_json(&request)?;
+        let request = js_bridge::js::from_json(&request)?;
         let out = port::is_authenticated(request).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -132,7 +127,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -142,19 +137,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -179,16 +174,16 @@ fn wire_io(
     })
 }
 
-static S_IS_LOCAL_REQUEST_0: wire::Schema = wire::Schema::Dyn;
-static S_IS_LOCAL_REQUEST_OUT: wire::Schema = wire::Schema::Dyn;
+static S_IS_LOCAL_REQUEST_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_IS_LOCAL_REQUEST_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `isLocalRequest` over the binary wire.
 #[napi(js_name = "isLocalRequestWire")]
 pub fn is_local_request_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let request: serde_json::Value = wire::read_value(r, &S_IS_LOCAL_REQUEST_0)?;
+        let request: serde_json::Value = js_bridge::wire::read_value(r, &S_IS_LOCAL_REQUEST_0)?;
         let out = &port::is_local_request(request)?;
-        wire::write_value(w, out, &S_IS_LOCAL_REQUEST_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_IS_LOCAL_REQUEST_OUT)?;
         Ok(())
     })
 }

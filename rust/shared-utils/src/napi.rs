@@ -28,7 +28,7 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 pub fn parse_api_key(api_key: String) -> napi::Result<String> {
     run(move || {
         let out = crate::port::parse_api_key(api_key)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -58,10 +58,10 @@ pub fn plan_bulk_add(
     opts: String,
 ) -> napi::Result<String> {
     run(move || {
-        let existing_names = crate::js::from_json(&existing_names)?;
-        let opts = crate::js::from_json(&opts)?;
+        let existing_names = js_bridge::js::from_json(&existing_names)?;
+        let opts = js_bridge::js::from_json(&opts)?;
         let out = crate::port::plan_bulk_add(lines, existing_names, opts)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -69,9 +69,9 @@ pub fn plan_bulk_add(
 #[napi(js_name = "cn")]
 pub fn cn(classes: String) -> napi::Result<String> {
     run(move || {
-        let classes = crate::js::from_json(&classes)?;
+        let classes = js_bridge::js::from_json(&classes)?;
         let out = crate::port::cn(classes)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -79,10 +79,10 @@ pub fn cn(classes: String) -> napi::Result<String> {
 #[napi(js_name = "getStatusVariant")]
 pub fn get_status_variant(is_active: String, effective_status: String) -> napi::Result<String> {
     run(move || {
-        let is_active = crate::js::from_json(&is_active)?;
-        let effective_status = crate::js::from_json(&effective_status)?;
+        let is_active = js_bridge::js::from_json(&is_active)?;
+        let effective_status = js_bridge::js::from_json(&effective_status)?;
         let out = crate::port::get_status_variant(is_active, effective_status)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -90,9 +90,9 @@ pub fn get_status_variant(is_active: String, effective_status: String) -> napi::
 #[napi(js_name = "getDeactivatedProviderIds")]
 pub fn get_deactivated_provider_ids(connections: String) -> napi::Result<String> {
     run(move || {
-        let connections = crate::js::from_json(&connections)?;
+        let connections = js_bridge::js::from_json(&connections)?;
         let out = crate::port::get_deactivated_provider_ids(connections)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -109,9 +109,9 @@ pub fn get_error_code(last_error: String) -> napi::Result<Option<String>> {
 #[napi(js_name = "normalizeAllowList")]
 pub fn normalize_allow_list(list: String) -> napi::Result<String> {
     run(move || {
-        let list = crate::js::from_json(&list)?;
+        let list = js_bridge::js::from_json(&list)?;
         let out = crate::port::normalize_allow_list(list)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -119,10 +119,10 @@ pub fn normalize_allow_list(list: String) -> napi::Result<String> {
 #[napi(js_name = "keyAccessFromColumns")]
 pub fn key_access_from_columns(restricted_col: String, allow_col: String) -> napi::Result<String> {
     run(move || {
-        let restricted_col = crate::js::from_json(&restricted_col)?;
-        let allow_col = crate::js::from_json(&allow_col)?;
+        let restricted_col = js_bridge::js::from_json(&restricted_col)?;
+        let allow_col = js_bridge::js::from_json(&allow_col)?;
         let out = crate::port::key_access_from_columns(restricted_col, allow_col)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -130,9 +130,9 @@ pub fn key_access_from_columns(restricted_col: String, allow_col: String) -> nap
 #[napi(js_name = "keyAccessToColumns")]
 pub fn key_access_to_columns(access: String) -> napi::Result<String> {
     run(move || {
-        let access = crate::js::from_json(&access)?;
+        let access = js_bridge::js::from_json(&access)?;
         let out = crate::port::key_access_to_columns(access)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -140,9 +140,9 @@ pub fn key_access_to_columns(access: String) -> napi::Result<String> {
 #[napi(js_name = "validateKeyAccessInput")]
 pub fn validate_key_access_input(input: String) -> napi::Result<String> {
     run(move || {
-        let input = crate::js::from_json(&input)?;
+        let input = js_bridge::js::from_json(&input)?;
         let out = crate::port::validate_key_access_input(input)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -154,11 +154,11 @@ pub fn apply_qoder_model_names(
     provider_alias: String,
 ) -> napi::Result<String> {
     run(move || {
-        let models = crate::js::from_json(&models)?;
-        let custom_models = crate::js::from_json(&custom_models)?;
-        let provider_alias = crate::js::from_json(&provider_alias)?;
+        let models = js_bridge::js::from_json(&models)?;
+        let custom_models = js_bridge::js::from_json(&custom_models)?;
+        let provider_alias = js_bridge::js::from_json(&provider_alias)?;
         let out = crate::port::apply_qoder_model_names(models, custom_models, provider_alias)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -166,9 +166,9 @@ pub fn apply_qoder_model_names(
 #[napi(js_name = "getProviderCustomModelRows")]
 pub fn get_provider_custom_model_rows(arg0: String) -> napi::Result<String> {
     run(move || {
-        let arg0 = crate::js::from_json(&arg0)?;
+        let arg0 = js_bridge::js::from_json(&arg0)?;
         let out = crate::port::get_provider_custom_model_rows(arg0)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -176,10 +176,10 @@ pub fn get_provider_custom_model_rows(arg0: String) -> napi::Result<String> {
 #[napi(js_name = "filterProxyPools")]
 pub fn filter_proxy_pools(pools: String, status: String) -> napi::Result<String> {
     run(move || {
-        let pools = crate::js::from_json(&pools)?;
-        let status = crate::js::from_json(&status)?;
+        let pools = js_bridge::js::from_json(&pools)?;
+        let status = js_bridge::js::from_json(&status)?;
         let out = crate::port::filter_proxy_pools(pools, status)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -190,10 +190,10 @@ pub fn get_visible_proxy_pool_selection(
     selected_ids: String,
 ) -> napi::Result<String> {
     run(move || {
-        let pools = crate::js::from_json(&pools)?;
-        let selected_ids = crate::js::from_json(&selected_ids)?;
+        let pools = js_bridge::js::from_json(&pools)?;
+        let selected_ids = js_bridge::js::from_json(&selected_ids)?;
         let out = crate::port::get_visible_proxy_pool_selection(pools, selected_ids)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -205,11 +205,11 @@ pub fn update_proxy_pool_selection(
     arg2: String,
 ) -> napi::Result<String> {
     run(move || {
-        let pools = crate::js::from_json(&pools)?;
-        let selected_ids = crate::js::from_json(&selected_ids)?;
-        let arg2 = crate::js::from_json(&arg2)?;
+        let pools = js_bridge::js::from_json(&pools)?;
+        let selected_ids = js_bridge::js::from_json(&selected_ids)?;
+        let arg2 = js_bridge::js::from_json(&arg2)?;
         let out = crate::port::update_proxy_pool_selection(pools, selected_ids, arg2)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -217,9 +217,9 @@ pub fn update_proxy_pool_selection(
 #[napi(js_name = "collectModelValues")]
 pub fn collect_model_values(groups: String) -> napi::Result<String> {
     run(move || {
-        let groups = crate::js::from_json(&groups)?;
+        let groups = js_bridge::js::from_json(&groups)?;
         let out = crate::port::collect_model_values(groups)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 

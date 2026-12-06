@@ -24,11 +24,11 @@ const NESTED_KEYS: [&str; 7] = [
 ];
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn undef() -> Value {
-    crate::js::undefined()
+    js_bridge::js::undefined()
 }
 
 fn js_truthy(v: &Value) -> bool {
@@ -63,7 +63,7 @@ fn to_number(v: Option<&Value>) -> Option<f64> {
     }
     match v {
         Value::Number(_) => {
-            let n = crate::js::as_number(v)?;
+            let n = js_bridge::js::as_number(v)?;
             if n.is_finite() { Some(n) } else { None }
         }
         Value::String(s) => {
@@ -204,16 +204,16 @@ pub fn parse_qoder_queue_info(input: Value) -> Result<Value, String> {
             queue_type = to_js_string(get(obj, "queueType")).map(Value::String);
         }
         if queue_count.is_none() {
-            queue_count = to_number(get(obj, "queueCount")).map(crate::js::number);
+            queue_count = to_number(get(obj, "queueCount")).map(js_bridge::js::number);
         }
         if service_available.is_none() {
             service_available = to_bool(get(obj, "serviceAvailable")).map(Value::Bool);
         }
         if retry_after.is_none() {
-            retry_after = to_number(get(obj, "retryAfterSeconds")).map(crate::js::number);
+            retry_after = to_number(get(obj, "retryAfterSeconds")).map(js_bridge::js::number);
         }
         if wait_time.is_none() {
-            wait_time = to_number(get(obj, "waitTime")).map(crate::js::number);
+            wait_time = to_number(get(obj, "waitTime")).map(js_bridge::js::number);
         }
     }
 
@@ -272,7 +272,7 @@ pub fn compute_qoder_queue_delay_ms(info: Value, arg1: Value) -> Result<Value, S
         ms = ms.max(STATUS_HINT_FLOOR_MS);
     }
     let out = ms.clamp(MIN_RETRY_MS, MAX_RETRY_MS);
-    Ok(crate::js::number(out))
+    Ok(js_bridge::js::number(out))
 }
 
 /// Port of `parseQoderQueueStatus` (`open-sse/shared/qoder/queue.js:210`).
@@ -311,17 +311,17 @@ pub fn parse_qoder_queue_status(input: Value) -> Result<Value, String> {
     info_field(
         &mut out,
         "queueCount",
-        to_number(get(&root, "queueCount")).map(crate::js::number),
+        to_number(get(&root, "queueCount")).map(js_bridge::js::number),
     );
     info_field(
         &mut out,
         "retryAfterSeconds",
-        to_number(get(&root, "retryAfterSeconds")).map(crate::js::number),
+        to_number(get(&root, "retryAfterSeconds")).map(js_bridge::js::number),
     );
     info_field(
         &mut out,
         "waitTime",
-        to_number(get(&root, "waitTime")).map(crate::js::number),
+        to_number(get(&root, "waitTime")).map(js_bridge::js::number),
     );
     Ok(Value::Object(out))
 }

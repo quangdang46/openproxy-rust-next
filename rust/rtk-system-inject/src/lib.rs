@@ -59,18 +59,14 @@
 
 use serde_json::Value;
 
-pub mod js;
 pub mod port;
-pub mod utf16;
-#[cfg(feature = "napi-compat")]
-pub mod wire;
 #[cfg(feature = "napi-compat")]
 mod napi;
 
 // ---- JS-semantics helpers (mirror port.rs; kept private) ---------------
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn js_truthy(v: &Value) -> bool {
@@ -80,10 +76,10 @@ fn js_truthy(v: &Value) -> bool {
         Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0 && !f.is_nan()),
         Value::String(s) => !s.is_empty(),
         Value::Array(_) | Value::Object(_) => {
-            if let Some(f) = crate::js::as_number(v) {
+            if let Some(f) = js_bridge::js::as_number(v) {
                 return f != 0.0 && !f.is_nan();
             }
-            if let Some(u) = crate::js::string_units(v) {
+            if let Some(u) = js_bridge::js::string_units(v) {
                 return !u.is_empty();
             }
             !is_undef(v)

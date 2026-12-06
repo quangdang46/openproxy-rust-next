@@ -9,7 +9,7 @@ use napi_derive::napi;
 use serde_json::Value;
 
 use crate::port;
-use crate::wire;
+use js_bridge::wire;
 
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
     payload
@@ -34,9 +34,9 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 #[napi(js_name = "parseOpenAIMessages")]
 pub fn parse_open_ai_messages(messages: String) -> napi::Result<String> {
     run(move || {
-        let messages = crate::js::from_json(&messages)?;
+        let messages = js_bridge::js::from_json(&messages)?;
         let out = port::parse_open_ai_messages(messages)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -44,11 +44,11 @@ pub fn parse_open_ai_messages(messages: String) -> napi::Result<String> {
 #[napi(js_name = "buildQuery")]
 pub fn build_query(parsed: String, follow_up_uuid: String, tools: String) -> napi::Result<String> {
     run(move || {
-        let parsed = crate::js::from_json(&parsed)?;
-        let follow_up_uuid = crate::js::from_json(&follow_up_uuid)?;
-        let tools = crate::js::from_json(&tools)?;
+        let parsed = js_bridge::js::from_json(&parsed)?;
+        let follow_up_uuid = js_bridge::js::from_json(&follow_up_uuid)?;
+        let tools = js_bridge::js::from_json(&tools)?;
         let out = port::build_query(parsed, follow_up_uuid, tools)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -61,12 +61,12 @@ pub fn build_pplx_request_body(
     follow_up_uuid: String,
 ) -> napi::Result<String> {
     run(move || {
-        let query = crate::js::from_json(&query)?;
-        let mode = crate::js::from_json(&mode)?;
-        let model_pref = crate::js::from_json(&model_pref)?;
-        let follow_up_uuid = crate::js::from_json(&follow_up_uuid)?;
+        let query = js_bridge::js::from_json(&query)?;
+        let mode = js_bridge::js::from_json(&mode)?;
+        let model_pref = js_bridge::js::from_json(&model_pref)?;
+        let follow_up_uuid = js_bridge::js::from_json(&follow_up_uuid)?;
         let out = port::build_pplx_request_body(query, mode, model_pref, follow_up_uuid)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -74,9 +74,9 @@ pub fn build_pplx_request_body(
 #[napi(js_name = "formatToolsHint")]
 pub fn format_tools_hint(tools: String) -> napi::Result<String> {
     run(move || {
-        let tools = crate::js::from_json(&tools)?;
+        let tools = js_bridge::js::from_json(&tools)?;
         let out = port::format_tools_hint(tools)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -84,9 +84,9 @@ pub fn format_tools_hint(tools: String) -> napi::Result<String> {
 #[napi(js_name = "sessionKey")]
 pub fn session_key(history: String) -> napi::Result<String> {
     run(move || {
-        let history = crate::js::from_json(&history)?;
+        let history = js_bridge::js::from_json(&history)?;
         let out = port::session_key(history)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -148,7 +148,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -158,19 +158,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -195,62 +195,62 @@ fn wire_io(
     })
 }
 
-static S_PARSE_OPEN_AI_MESSAGES_0: wire::Schema = wire::Schema::Dyn;
-static S_PARSE_OPEN_AI_MESSAGES_OUT: wire::Schema = wire::Schema::Dyn;
+static S_PARSE_OPEN_AI_MESSAGES_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_PARSE_OPEN_AI_MESSAGES_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `parseOpenAIMessages` over the binary wire.
 #[napi(js_name = "parseOpenAIMessagesWire")]
 pub fn parse_open_ai_messages_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let messages: serde_json::Value = wire::read_value(r, &S_PARSE_OPEN_AI_MESSAGES_0)?;
+        let messages: serde_json::Value = js_bridge::wire::read_value(r, &S_PARSE_OPEN_AI_MESSAGES_0)?;
         let out = &port::parse_open_ai_messages(messages)?;
-        wire::write_value(w, out, &S_PARSE_OPEN_AI_MESSAGES_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_PARSE_OPEN_AI_MESSAGES_OUT)?;
         Ok(())
     })
 }
 
-static S_BUILD_QUERY_0: wire::Schema = wire::Schema::Dyn;
-static S_BUILD_QUERY_1: wire::Schema = wire::Schema::Dyn;
-static S_BUILD_QUERY_2: wire::Schema = wire::Schema::Dyn;
-static S_BUILD_QUERY_OUT: wire::Schema = wire::Schema::Dyn;
+static S_BUILD_QUERY_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_BUILD_QUERY_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_BUILD_QUERY_2: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_BUILD_QUERY_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `buildQuery` over the binary wire.
 #[napi(js_name = "buildQueryWire")]
 pub fn build_query_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let parsed: serde_json::Value = wire::read_value(r, &S_BUILD_QUERY_0)?;
-        let follow_up_uuid: serde_json::Value = wire::read_value(r, &S_BUILD_QUERY_1)?;
-        let tools: serde_json::Value = wire::read_value(r, &S_BUILD_QUERY_2)?;
+        let parsed: serde_json::Value = js_bridge::wire::read_value(r, &S_BUILD_QUERY_0)?;
+        let follow_up_uuid: serde_json::Value = js_bridge::wire::read_value(r, &S_BUILD_QUERY_1)?;
+        let tools: serde_json::Value = js_bridge::wire::read_value(r, &S_BUILD_QUERY_2)?;
         let out = &port::build_query(parsed, follow_up_uuid, tools)?;
-        wire::write_value(w, out, &S_BUILD_QUERY_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_BUILD_QUERY_OUT)?;
         Ok(())
     })
 }
 
-static S_FORMAT_TOOLS_HINT_0: wire::Schema = wire::Schema::Dyn;
-static S_FORMAT_TOOLS_HINT_OUT: wire::Schema = wire::Schema::Dyn;
+static S_FORMAT_TOOLS_HINT_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_FORMAT_TOOLS_HINT_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `formatToolsHint` over the binary wire.
 #[napi(js_name = "formatToolsHintWire")]
 pub fn format_tools_hint_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let tools: serde_json::Value = wire::read_value(r, &S_FORMAT_TOOLS_HINT_0)?;
+        let tools: serde_json::Value = js_bridge::wire::read_value(r, &S_FORMAT_TOOLS_HINT_0)?;
         let out = &port::format_tools_hint(tools)?;
-        wire::write_value(w, out, &S_FORMAT_TOOLS_HINT_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_FORMAT_TOOLS_HINT_OUT)?;
         Ok(())
     })
 }
 
-static S_SESSION_KEY_0: wire::Schema = wire::Schema::Dyn;
-static S_SESSION_KEY_OUT: wire::Schema = wire::Schema::Dyn;
+static S_SESSION_KEY_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_SESSION_KEY_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `sessionKey` over the binary wire.
 #[napi(js_name = "sessionKeyWire")]
 pub fn session_key_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let history: serde_json::Value = wire::read_value(r, &S_SESSION_KEY_0)?;
+        let history: serde_json::Value = js_bridge::wire::read_value(r, &S_SESSION_KEY_0)?;
         let out = &port::session_key(history)?;
-        wire::write_value(w, out, &S_SESSION_KEY_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_SESSION_KEY_OUT)?;
         Ok(())
     })
 }

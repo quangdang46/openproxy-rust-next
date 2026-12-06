@@ -83,7 +83,7 @@ fn locale_names() -> &'static [(&'static str, &'static str)] {
 /// string and a lone-surrogate `{"$utf16": [...]}` marker are both JS
 /// strings; anything else is not.
 fn js_string_units(value: &Value) -> Option<Vec<u16>> {
-    crate::js::string_units(value)
+    js_bridge::js::string_units(value)
 }
 
 /// `a === b` for a JS string `value` and a Rust `&str` literal, compared as

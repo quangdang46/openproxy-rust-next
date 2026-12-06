@@ -60,20 +60,17 @@ pub(crate) use time::{epoch_to_iso, time_clip};
 // ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
 
 #[cfg(feature = "napi-compat")]
-pub mod js;
-#[cfg(feature = "napi-compat")]
 mod napi;
 #[cfg(feature = "napi-compat")]
 pub mod port;
-#[cfg(feature = "napi-compat")]
-pub mod utf16;
-
 // ---- constants -----------------------------------------------------------------
 
 /// Flat-field prefix for model locks on a connection record.
 pub const MODEL_LOCK_PREFIX: &str = "modelLock_";
 /// Special key used when no model is known (account-level lock).
 pub const MODEL_LOCK_ALL: &str = "modelLock___all";
+/// Max age (ms) before a stale model lock is force-released.
+pub const MODEL_LOCK_TIMEOUT: i64 = 300000;
 
 const BACKOFF_BASE_MS: f64 = 2_000.0;
 const BACKOFF_MAX_MS: f64 = 300_000.0;

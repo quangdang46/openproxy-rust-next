@@ -29,12 +29,7 @@
 //! …) are default-exported objects doing network I/O — not function
 //! exports.
 
-pub mod js;
 pub mod port;
-pub mod utf16;
-
-#[cfg(feature = "napi-compat")]
-pub mod wire;
 #[cfg(feature = "napi-compat")]
 mod napi;
 

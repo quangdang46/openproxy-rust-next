@@ -57,7 +57,7 @@ const LS_NOISE_DIRS: &[&str] = &[
 // ---- JS semantics helpers ----
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 /// `input.split("\n")` — JS throws a TypeError for non-string receivers.
@@ -79,7 +79,7 @@ fn split_lines(v: &Value, recv: &str, direct_iter: bool) -> Result<Vec<String>, 
             return Err("TypeError: Cannot read properties of null (reading 'split')".to_string());
         }
         Value::Object(_) => {
-            if let Some(units) = crate::js::string_units(v) {
+            if let Some(units) = js_bridge::js::string_units(v) {
                 String::from_utf16_lossy(&units).to_string()
             } else {
                 return Err(format!("TypeError: {recv}.split is not a function{suffix}"));
@@ -92,11 +92,11 @@ fn split_lines(v: &Value, recv: &str, direct_iter: bool) -> Result<Vec<String>, 
 
 /// JS `String(v)` coercion (subset: primitives + plain objects/arrays).
 fn js_to_string(v: &Value) -> String {
-    if crate::js::is_undefined(v) {
+    if js_bridge::js::is_undefined(v) {
         return "undefined".to_string();
     }
-    if let Some(n) = crate::js::as_number(v) {
-        return crate::js::number_to_string(n);
+    if let Some(n) = js_bridge::js::as_number(v) {
+        return js_bridge::js::number_to_string(n);
     }
     match v {
         Value::String(s) => s.clone(),
@@ -106,7 +106,7 @@ fn js_to_string(v: &Value) -> String {
             } else if let Some(u) = n.as_u64() {
                 u.to_string()
             } else {
-                crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))
+                js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))
             }
         }
         Value::Bool(b) => b.to_string(),
@@ -115,13 +115,13 @@ fn js_to_string(v: &Value) -> String {
             .iter()
             .map(|x| match x {
                 Value::Null => String::new(),
-                other if crate::js::is_undefined(other) => String::new(),
+                other if js_bridge::js::is_undefined(other) => String::new(),
                 other => js_to_string(other),
             })
             .collect::<Vec<_>>()
             .join(","),
         Value::Object(_) => {
-            if let Some(units) = crate::js::string_units(v) {
+            if let Some(units) = js_bridge::js::string_units(v) {
                 String::from_utf16_lossy(&units).to_string()
             } else {
                 "[object Object]".to_string()
@@ -179,7 +179,7 @@ fn js_to_number(v: &Value) -> f64 {
                 f64::NAN
             }
         }
-        Value::Object(_) => crate::js::as_number(v).unwrap_or(f64::NAN),
+        Value::Object(_) => js_bridge::js::as_number(v).unwrap_or(f64::NAN),
     }
 }
 
@@ -396,7 +396,7 @@ pub fn build_output(input: Value) -> Result<Value, String> {
         match &input {
             Value::String(s) => out(s.clone()),
             Value::Object(_) => {
-                if let Some(units) = crate::js::string_units(&input) {
+                if let Some(units) = js_bridge::js::string_units(&input) {
                     out(String::from_utf16_lossy(&units).to_string())
                 } else {
                     out(String::new())
@@ -466,7 +466,7 @@ pub fn find(input: Value) -> Result<Value, String> {
         return match &input {
             Value::String(s) => out(s.clone()),
             Value::Object(_) => {
-                if let Some(units) = crate::js::string_units(&input) {
+                if let Some(units) = js_bridge::js::string_units(&input) {
                     out(String::from_utf16_lossy(&units).to_string())
                 } else {
                     out(String::new())
@@ -933,7 +933,7 @@ pub fn grep(input: Value) -> Result<Value, String> {
         return match &input {
             Value::String(s) => out(s.clone()),
             Value::Object(_) => {
-                if let Some(units) = crate::js::string_units(&input) {
+                if let Some(units) = js_bridge::js::string_units(&input) {
                     out(String::from_utf16_lossy(&units).to_string())
                 } else {
                     out(String::new())
@@ -988,7 +988,7 @@ pub fn ls(input: Value) -> Result<Value, String> {
         if !n.is_finite() || n.fract() != 0.0 {
             return None;
         }
-        let canon = crate::js::number_to_string(n);
+        let canon = js_bridge::js::number_to_string(n);
         if canon != token {
             return None;
         }
@@ -1062,7 +1062,7 @@ pub fn ls(input: Value) -> Result<Value, String> {
         return match &input {
             Value::String(s) => out(s.clone()),
             Value::Object(_) => {
-                if let Some(units) = crate::js::string_units(&input) {
+                if let Some(units) = js_bridge::js::string_units(&input) {
                     out(String::from_utf16_lossy(&units).to_string())
                 } else {
                     out(String::new())
@@ -1108,7 +1108,7 @@ pub fn read_numbered(input: Value) -> Result<Value, String> {
         return match &input {
             Value::String(s) => out(s.clone()),
             Value::Object(_) => {
-                if let Some(units) = crate::js::string_units(&input) {
+                if let Some(units) = js_bridge::js::string_units(&input) {
                     out(String::from_utf16_lossy(&units).to_string())
                 } else {
                     out(String::new())
@@ -1148,7 +1148,7 @@ pub fn search_list(input: Value) -> Result<Value, String> {
         return match &input {
             Value::String(s) => out(s.clone()),
             Value::Object(_) => {
-                if let Some(units) = crate::js::string_units(&input) {
+                if let Some(units) = js_bridge::js::string_units(&input) {
                     out(String::from_utf16_lossy(&units).to_string())
                 } else {
                     out(String::new())
@@ -1212,7 +1212,7 @@ pub fn smart_truncate(input: Value) -> Result<Value, String> {
         return match &input {
             Value::String(s) => out(s.clone()),
             Value::Object(_) => {
-                if let Some(units) = crate::js::string_units(&input) {
+                if let Some(units) = js_bridge::js::string_units(&input) {
                     out(String::from_utf16_lossy(&units).to_string())
                 } else {
                     out(String::new())

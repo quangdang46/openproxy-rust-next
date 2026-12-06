@@ -18,9 +18,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else {
                 "object"
@@ -51,7 +51,7 @@ fn to_number(v: &Value) -> f64 {
                 .map(|x| match x {
                     Value::Null => "null".to_string(),
                     Value::String(s) => s.clone(),
-                    Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+                    Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
                     Value::Bool(b) => b.to_string(),
                     _ => String::new(),
                 })
@@ -113,7 +113,7 @@ pub fn sentinel_hash(input: serde_json::Value) -> Result<serde_json::Value, Stri
     if input.is_null() {
         return Err("TypeError: Cannot read properties of null (reading 'length')".to_string());
     }
-    if crate::js::is_undefined(&input) {
+    if js_bridge::js::is_undefined(&input) {
         return Err(
             "TypeError: Cannot read properties of undefined (reading 'length')".to_string(),
         );
@@ -121,7 +121,7 @@ pub fn sentinel_hash(input: serde_json::Value) -> Result<serde_json::Value, Stri
 
     // Resolve the UTF-16 units when `input` is a string (plain or $utf16).
     let units: Option<Vec<u16>> = if js_typeof(&input) == "string" {
-        crate::js::string_units(&input)
+        js_bridge::js::string_units(&input)
     } else {
         None
     };

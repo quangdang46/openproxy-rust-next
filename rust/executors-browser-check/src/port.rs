@@ -10,7 +10,7 @@
 use serde_json::Value;
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 /// JS truthiness for wire values (markers included).
@@ -48,7 +48,7 @@ fn js_truthy(v: &Value) -> bool {
 /// `message.toLowerCase()` — the source calls the method unconditionally on a
 /// truthy `message`; a truthy non-string has no such method.
 fn lowercased(message: &Value) -> Result<String, String> {
-    if let Some(units) = crate::js::string_units(message) {
+    if let Some(units) = js_bridge::js::string_units(message) {
         return Ok(String::from_utf16_lossy(&units).to_lowercase());
     }
     if let Value::String(s) = message {

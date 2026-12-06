@@ -22,7 +22,7 @@
 
 use serde_json::{Map, Value, json};
 
-use crate::js;
+use js_bridge::js;
 
 // ---------------------------------------------------------------------------
 // JS value semantics over the wire representation.

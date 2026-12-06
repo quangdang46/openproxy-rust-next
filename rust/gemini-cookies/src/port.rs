@@ -10,7 +10,7 @@ use serde_json::Value;
 const DEFAULT_COOKIE_NAME: &str = "__Secure-1PSID";
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 /// JS `String.prototype.trim` — WhiteSpace + LineTerminator. Unlike Rust's
@@ -37,7 +37,7 @@ fn js_trim(s: &str) -> &str {
 fn raw_trim(raw: &Value) -> Result<String, String> {
     let units = match raw {
         Value::String(s) => s.encode_utf16().collect::<Vec<u16>>(),
-        Value::Object(_) => match crate::js::string_units(raw) {
+        Value::Object(_) => match js_bridge::js::string_units(raw) {
             Some(u) => u,
             None => {
                 return Err("TypeError: raw.trim is not a function".to_string());
@@ -81,7 +81,7 @@ fn object_entries(v: &Value) -> Vec<(String, Value)> {
         Value::String(s) => s
             .encode_utf16()
             .enumerate()
-            .map(|(i, u)| (i.to_string(), crate::js::utf16_string(&[u])))
+            .map(|(i, u)| (i.to_string(), js_bridge::js::utf16_string(&[u])))
             .collect(),
         Value::Array(items) => items
             .iter()
@@ -89,11 +89,11 @@ fn object_entries(v: &Value) -> Vec<(String, Value)> {
             .map(|(i, x)| (i.to_string(), x.clone()))
             .collect(),
         Value::Object(o) if !is_undef(v) => {
-            if let Some(units) = crate::js::string_units(v) {
+            if let Some(units) = js_bridge::js::string_units(v) {
                 return units
                     .iter()
                     .enumerate()
-                    .map(|(i, &u)| (i.to_string(), crate::js::utf16_string(&[u])))
+                    .map(|(i, &u)| (i.to_string(), js_bridge::js::utf16_string(&[u])))
                     .collect();
             }
             if o.len() == 1
@@ -163,7 +163,7 @@ fn cookie_pairs_from_json(raw: &str) -> Option<String> {
         // typeof value === "string" && value.trim().length > 0
         let s = match &value {
             Value::String(s) => s.clone(),
-            Value::Object(_) => match crate::js::string_units(&value) {
+            Value::Object(_) => match js_bridge::js::string_units(&value) {
                 Some(u) => String::from_utf16_lossy(&u),
                 None => continue,
             },

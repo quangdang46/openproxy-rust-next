@@ -5,7 +5,8 @@
 
 use napi_derive::napi;
 
-use crate::{port, wire};
+use crate::port;
+use js_bridge::wire;
 
 #[allow(unused_imports)]
 use serde_json::Value;
@@ -33,9 +34,9 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 #[napi(js_name = "normalizeResponsesInput")]
 pub fn normalize_responses_input(input: String) -> napi::Result<String> {
     run(move || {
-        let input = crate::js::from_json(&input)?;
+        let input = js_bridge::js::from_json(&input)?;
         let out = port::normalize_responses_input(input)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -43,10 +44,10 @@ pub fn normalize_responses_input(input: String) -> napi::Result<String> {
 #[napi(js_name = "clampResponsesCallId")]
 pub fn clamp_responses_call_id(id: String, entropy: String) -> napi::Result<String> {
     run(move || {
-        let id = crate::js::from_json(&id)?;
-        let entropy = crate::js::from_json(&entropy)?;
+        let id = js_bridge::js::from_json(&id)?;
+        let entropy = js_bridge::js::from_json(&entropy)?;
         let out = port::clamp_responses_call_id(id, entropy)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -54,9 +55,9 @@ pub fn clamp_responses_call_id(id: String, entropy: String) -> napi::Result<Stri
 #[napi(js_name = "coerceResponsesArguments")]
 pub fn coerce_responses_arguments(value: String) -> napi::Result<String> {
     run(move || {
-        let value = crate::js::from_json(&value)?;
+        let value = js_bridge::js::from_json(&value)?;
         let out = port::coerce_responses_arguments(value)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -64,9 +65,9 @@ pub fn coerce_responses_arguments(value: String) -> napi::Result<String> {
 #[napi(js_name = "coerceResponsesOutput")]
 pub fn coerce_responses_output(value: String) -> napi::Result<String> {
     run(move || {
-        let value = crate::js::from_json(&value)?;
+        let value = js_bridge::js::from_json(&value)?;
         let out = port::coerce_responses_output(value)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -74,9 +75,9 @@ pub fn coerce_responses_output(value: String) -> napi::Result<String> {
 #[napi(js_name = "convertResponsesApiFormat")]
 pub fn convert_responses_api_format(body: String) -> napi::Result<String> {
     run(move || {
-        let body = crate::js::from_json(&body)?;
+        let body = js_bridge::js::from_json(&body)?;
         let out = port::convert_responses_api_format(body)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -124,7 +125,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -134,19 +135,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -171,72 +172,72 @@ fn wire_io(
     })
 }
 
-static S_NORMALIZE_RESPONSES_INPUT_0: wire::Schema = wire::Schema::Dyn;
+static S_NORMALIZE_RESPONSES_INPUT_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `normalizeResponsesInput` over the binary wire.
 #[napi(js_name = "normalizeResponsesInputWire")]
 pub fn normalize_responses_input_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let input: Value = wire::read_value(r, &S_NORMALIZE_RESPONSES_INPUT_0)?;
+        let input: Value = js_bridge::wire::read_value(r, &S_NORMALIZE_RESPONSES_INPUT_0)?;
         let out = &port::normalize_responses_input(input)?;
-        wire::write_dyn(w, &serde_json::to_value(out).map_err(|e| e.to_string())?);
+        js_bridge::wire::write_dyn(w, &serde_json::to_value(out).map_err(|e| e.to_string())?);
         Ok(())
     })
 }
 
-static S_CLAMP_RESPONSES_CALL_ID_0: wire::Schema = wire::Schema::Dyn;
-static S_CLAMP_RESPONSES_CALL_ID_OUT: wire::Schema = wire::Schema::Dyn;
+static S_CLAMP_RESPONSES_CALL_ID_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_CLAMP_RESPONSES_CALL_ID_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `clampResponsesCallId` over the binary wire.
 #[napi(js_name = "clampResponsesCallIdWire")]
 pub fn clamp_responses_call_id_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let id: Value = wire::read_value(r, &S_CLAMP_RESPONSES_CALL_ID_0)?;
-        let entropy: Option<Value> = wire::read_dyn_opt(r)?;
+        let id: Value = js_bridge::wire::read_value(r, &S_CLAMP_RESPONSES_CALL_ID_0)?;
+        let entropy: Option<Value> = js_bridge::wire::read_dyn_opt(r)?;
         let out = &port::clamp_responses_call_id(id, entropy)?;
-        wire::write_value(w, out, &S_CLAMP_RESPONSES_CALL_ID_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_CLAMP_RESPONSES_CALL_ID_OUT)?;
         Ok(())
     })
 }
 
-static S_COERCE_RESPONSES_ARGUMENTS_0: wire::Schema = wire::Schema::Dyn;
-static S_COERCE_RESPONSES_ARGUMENTS_OUT: wire::Schema = wire::Schema::Dyn;
+static S_COERCE_RESPONSES_ARGUMENTS_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_COERCE_RESPONSES_ARGUMENTS_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `coerceResponsesArguments` over the binary wire.
 #[napi(js_name = "coerceResponsesArgumentsWire")]
 pub fn coerce_responses_arguments_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let value: Value = wire::read_value(r, &S_COERCE_RESPONSES_ARGUMENTS_0)?;
+        let value: Value = js_bridge::wire::read_value(r, &S_COERCE_RESPONSES_ARGUMENTS_0)?;
         let out = &port::coerce_responses_arguments(value)?;
-        wire::write_value(w, out, &S_COERCE_RESPONSES_ARGUMENTS_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_COERCE_RESPONSES_ARGUMENTS_OUT)?;
         Ok(())
     })
 }
 
-static S_COERCE_RESPONSES_OUTPUT_0: wire::Schema = wire::Schema::Dyn;
-static S_COERCE_RESPONSES_OUTPUT_OUT: wire::Schema = wire::Schema::Dyn;
+static S_COERCE_RESPONSES_OUTPUT_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_COERCE_RESPONSES_OUTPUT_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `coerceResponsesOutput` over the binary wire.
 #[napi(js_name = "coerceResponsesOutputWire")]
 pub fn coerce_responses_output_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let value: Value = wire::read_value(r, &S_COERCE_RESPONSES_OUTPUT_0)?;
+        let value: Value = js_bridge::wire::read_value(r, &S_COERCE_RESPONSES_OUTPUT_0)?;
         let out = &port::coerce_responses_output(value)?;
-        wire::write_value(w, out, &S_COERCE_RESPONSES_OUTPUT_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_COERCE_RESPONSES_OUTPUT_OUT)?;
         Ok(())
     })
 }
 
-static S_CONVERT_RESPONSES_API_FORMAT_0: wire::Schema = wire::Schema::Dyn;
-static S_CONVERT_RESPONSES_API_FORMAT_OUT: wire::Schema = wire::Schema::Dyn;
+static S_CONVERT_RESPONSES_API_FORMAT_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_CONVERT_RESPONSES_API_FORMAT_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `convertResponsesApiFormat` over the binary wire.
 #[napi(js_name = "convertResponsesApiFormatWire")]
 pub fn convert_responses_api_format_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let body: Value = wire::read_value(r, &S_CONVERT_RESPONSES_API_FORMAT_0)?;
+        let body: Value = js_bridge::wire::read_value(r, &S_CONVERT_RESPONSES_API_FORMAT_0)?;
         let out = &port::convert_responses_api_format(body)?;
-        wire::write_value(w, out, &S_CONVERT_RESPONSES_API_FORMAT_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_CONVERT_RESPONSES_API_FORMAT_OUT)?;
         Ok(())
     })
 }

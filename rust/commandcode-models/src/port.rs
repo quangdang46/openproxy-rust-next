@@ -6,7 +6,7 @@
 use serde_json::{Map, Value};
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -23,9 +23,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
@@ -47,11 +47,11 @@ fn js_truthy(v: &Value) -> bool {
         "undefined" => false,
         "object" => !v.is_null(),
         "boolean" => matches!(v, Value::Bool(true)),
-        "number" => crate::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
+        "number" => js_bridge::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .is_some_and(|s| s.parse::<i128>().map(|n| n != 0).unwrap_or(true)),
-        "string" => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        "string" => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
         _ => false,
     }
 }
@@ -125,14 +125,14 @@ pub fn parse_command_code_models(data: Value) -> Result<Value, String> {
         // `model.maxOutputTokens ?? undefined`
         let max_output = match safe_prop(model, "maxOutputTokens") {
             Some(v) if !is_nullish(v) => v.clone(),
-            _ => crate::js::undefined(),
+            _ => js_bridge::js::undefined(),
         };
 
         // `modalities.includes("image")` — SameValueZero; only JS strings
         // equal "image" (UTF-16 units compare).
         let is_vl = modalities
             .iter()
-            .any(|m| crate::js::string_units(m).is_some_and(|u| units_is(&u, "image")));
+            .any(|m| js_bridge::js::string_units(m).is_some_and(|u| units_is(&u, "image")));
 
         let mut obj = Map::new();
         obj.insert("id".into(), id.unwrap().clone());
@@ -143,7 +143,7 @@ pub fn parse_command_code_models(data: Value) -> Result<Value, String> {
             "contextLength".into(),
             safe_prop(model, "context_length")
                 .cloned()
-                .unwrap_or_else(crate::js::undefined),
+                .unwrap_or_else(js_bridge::js::undefined),
         );
         obj.insert("maxOutputTokens".into(), max_output);
         obj.insert("isVL".into(), Value::Bool(is_vl));

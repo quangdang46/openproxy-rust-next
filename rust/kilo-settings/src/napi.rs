@@ -3,7 +3,6 @@
 
 use napi_derive::napi;
 
-pub mod js;
 pub mod port;
 
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
@@ -44,11 +43,11 @@ pub async fn get(_stdout: String) -> napi::Result<String> {
         let mut _stdout = _stdout;
         let (ret, error): (serde_json::Value, Option<String>) = match port::get(&mut _stdout).await {
             Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-            Err(e) => (crate::js::undefined(), Some(e)),
+            Err(e) => (js_bridge::js::undefined(), Some(e)),
         };
         let mut after = serde_json::Map::new();
         after.insert("0".to_string(), serde_json::to_value(&_stdout).map_err(|e| e.to_string())?);
-        crate::js::to_json(&serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": String::new() }))
+        js_bridge::js::to_json(&serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": String::new() }))
     })
     .await
 }
@@ -57,15 +56,15 @@ pub async fn get(_stdout: String) -> napi::Result<String> {
 #[napi(js_name = "POST")]
 pub async fn post(_request: String, _stdout: String) -> napi::Result<String> {
     run_async(async move {
-        let _request = crate::js::from_json(&_request)?;
+        let _request = js_bridge::js::from_json(&_request)?;
         let mut _stdout = _stdout;
         let (ret, error): (serde_json::Value, Option<String>) = match port::post(_request, &mut _stdout).await {
             Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-            Err(e) => (crate::js::undefined(), Some(e)),
+            Err(e) => (js_bridge::js::undefined(), Some(e)),
         };
         let mut after = serde_json::Map::new();
         after.insert("1".to_string(), serde_json::to_value(&_stdout).map_err(|e| e.to_string())?);
-        crate::js::to_json(&serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": String::new() }))
+        js_bridge::js::to_json(&serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": String::new() }))
     })
     .await
 }
@@ -77,11 +76,11 @@ pub async fn delete(_stdout: String) -> napi::Result<String> {
         let mut _stdout = _stdout;
         let (ret, error): (serde_json::Value, Option<String>) = match port::delete(&mut _stdout).await {
             Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-            Err(e) => (crate::js::undefined(), Some(e)),
+            Err(e) => (js_bridge::js::undefined(), Some(e)),
         };
         let mut after = serde_json::Map::new();
         after.insert("0".to_string(), serde_json::to_value(&_stdout).map_err(|e| e.to_string())?);
-        crate::js::to_json(&serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": String::new() }))
+        js_bridge::js::to_json(&serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": String::new() }))
     })
     .await
 }

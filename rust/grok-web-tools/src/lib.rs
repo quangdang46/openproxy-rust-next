@@ -39,14 +39,9 @@
 //!   Rust's `char::is_whitespace` would wrongly strip).
 
 #[cfg(feature = "napi-compat")]
-pub mod js;
-#[cfg(feature = "napi-compat")]
 pub mod napi;
 #[cfg(feature = "napi-compat")]
 pub mod port;
-#[cfg(feature = "napi-compat")]
-pub mod utf16;
-
 use std::sync::LazyLock;
 
 /// `/<tool(?:_call)?$|<tool_call[^>]*$/` — matches a trailing partial

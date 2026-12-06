@@ -34,7 +34,7 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 }
 
 fn parse_arg(s: &str) -> Result<Value, String> {
-    crate::js::from_json(s)
+    js_bridge::js::from_json(s)
 }
 
 macro_rules! json_fn1 {
@@ -43,7 +43,7 @@ macro_rules! json_fn1 {
         pub fn $rust(a0: String) -> napi::Result<String> {
             run(move || {
                 let out = port::$rust(&parse_arg(&a0)?)?;
-                crate::js::to_json(&out)
+                js_bridge::js::to_json(&out)
             })
         }
     };

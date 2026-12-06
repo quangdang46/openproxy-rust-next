@@ -28,7 +28,7 @@ fn count_value_chars(value: Option<&Value>) -> f64 {
         Value::String(s) => utf16_len(s),
         Value::Number(n) => {
             // String(number): JS prints the f64 shortest round-trip form.
-            utf16_len(&crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)))
+            utf16_len(&js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)))
         }
         Value::Bool(b) => utf16_len(if *b { "true" } else { "false" }),
         Value::Array(items) => items.iter().map(|item| count_value_chars(Some(item))).sum(),
@@ -93,7 +93,7 @@ fn count_message_chars(message: Option<&Value>) -> f64 {
 /// read as `undefined` properties, contributing 0. The wire encodes `undefined`
 /// as the `$undefined` marker, distinct from `null`.
 pub fn estimate_anthropic_input_tokens(body: Value) -> Result<Value, String> {
-    let body = if crate::js::is_undefined(&body) {
+    let body = if js_bridge::js::is_undefined(&body) {
         Value::Object(serde_json::Map::new())
     } else {
         body

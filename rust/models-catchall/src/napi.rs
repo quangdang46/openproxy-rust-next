@@ -1,7 +1,6 @@
 //! JS bindings for `src/app/api/v1/models/[...model]/`: generated from the signatures in `port.rs` by rust-anything.
 //! Regenerate with `rust-anything refresh` after changing them.
 
-pub mod js;
 pub mod port;
 
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {

@@ -10,7 +10,8 @@
 
 use napi_derive::napi;
 
-use crate::{port, wire};
+use crate::port;
+use js_bridge::wire;
 
 #[allow(unused_imports)]
 use serde_json::Value;
@@ -38,9 +39,9 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 #[napi(js_name = "crc32")]
 pub fn crc32(bytes: String) -> napi::Result<String> {
     run(move || {
-        let bytes = crate::js::from_json(&bytes)?;
+        let bytes = js_bridge::js::from_json(&bytes)?;
         let out = port::crc32(bytes)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -48,10 +49,10 @@ pub fn crc32(bytes: String) -> napi::Result<String> {
 #[napi(js_name = "encodeEventFrame")]
 pub fn encode_event_frame(headers: String, payload: String) -> napi::Result<String> {
     run(move || {
-        let headers = crate::js::from_json(&headers)?;
-        let payload = crate::js::from_json(&payload)?;
+        let headers = js_bridge::js::from_json(&headers)?;
+        let payload = js_bridge::js::from_json(&payload)?;
         let out = port::encode_event_frame(headers, payload)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -60,10 +61,10 @@ pub fn encode_event_frame(headers: String, payload: String) -> napi::Result<Stri
 #[napi(js_name = "parseEventFrame")]
 pub fn parse_event_frame(data: String, limits: String) -> napi::Result<String> {
     run(move || {
-        let data = crate::js::from_json(&data)?;
-        let limits = crate::js::from_json(&limits)?;
+        let data = js_bridge::js::from_json(&data)?;
+        let limits = js_bridge::js::from_json(&limits)?;
         let out = port::parse_event_frame(data, limits)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -111,7 +112,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -121,19 +122,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -158,32 +159,32 @@ fn wire_io(
     })
 }
 
-static S_CRC32_0: wire::Schema = wire::Schema::Dyn;
-static S_CRC32_OUT: wire::Schema = wire::Schema::Dyn;
+static S_CRC32_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_CRC32_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `crc32` over the binary wire.
 #[napi(js_name = "crc32Wire")]
 pub fn crc32_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let bytes: Value = wire::read_value(r, &S_CRC32_0)?;
+        let bytes: Value = js_bridge::wire::read_value(r, &S_CRC32_0)?;
         let out = &port::crc32(bytes)?;
-        wire::write_value(w, out, &S_CRC32_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_CRC32_OUT)?;
         Ok(())
     })
 }
 
-static S_ENCODE_EVENT_FRAME_0: wire::Schema = wire::Schema::Dyn;
-static S_ENCODE_EVENT_FRAME_1: wire::Schema = wire::Schema::Dyn;
-static S_ENCODE_EVENT_FRAME_OUT: wire::Schema = wire::Schema::Dyn;
+static S_ENCODE_EVENT_FRAME_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_ENCODE_EVENT_FRAME_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_ENCODE_EVENT_FRAME_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `encodeEventFrame` over the binary wire.
 #[napi(js_name = "encodeEventFrameWire")]
 pub fn encode_event_frame_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let headers: Value = wire::read_value(r, &S_ENCODE_EVENT_FRAME_0)?;
-        let payload: Value = wire::read_value(r, &S_ENCODE_EVENT_FRAME_1)?;
+        let headers: Value = js_bridge::wire::read_value(r, &S_ENCODE_EVENT_FRAME_0)?;
+        let payload: Value = js_bridge::wire::read_value(r, &S_ENCODE_EVENT_FRAME_1)?;
         let out = &port::encode_event_frame(headers, payload)?;
-        wire::write_value(w, out, &S_ENCODE_EVENT_FRAME_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_ENCODE_EVENT_FRAME_OUT)?;
         Ok(())
     })
 }

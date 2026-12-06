@@ -11,8 +11,7 @@ use serde_json::{Map, Value, json};
 use sha2::{Digest, Sha256};
 use std::sync::LazyLock;
 
-use crate::js;
-
+use js_bridge::js;
 static IMAGE_PATTERN: LazyLock<regex::Regex> =
     LazyLock::new(|| regex::Regex::new(r"(?i)image").expect("valid regex"));
 

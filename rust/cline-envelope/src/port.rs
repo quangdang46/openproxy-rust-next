@@ -11,7 +11,7 @@ use serde_json::Value;
 // ---- shared JS-semantics helpers (same conventions as sibling crates) ---------
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -27,9 +27,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
@@ -50,11 +50,11 @@ fn js_truthy(v: &Value) -> bool {
         "undefined" => false,
         "object" => !v.is_null(),
         "boolean" => matches!(v, Value::Bool(true)),
-        "number" => crate::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
+        "number" => js_bridge::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .is_some_and(|s| s != "0"),
-        "string" => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        "string" => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
         _ => false,
     }
 }
@@ -81,11 +81,11 @@ fn cline_envelope_opt_in(provider: &str) -> bool {
 /// stringify, arrays comma-join, other objects become `"[object X]"`.
 fn js_prop_key(v: &Value) -> String {
     match js_typeof(v) {
-        "string" => crate::js::string_units(v)
+        "string" => js_bridge::js::string_units(v)
             .map(|u| String::from_utf16_lossy(&u))
             .unwrap_or_default(),
-        "number" => crate::js::as_number(v)
-            .map(crate::js::number_to_string)
+        "number" => js_bridge::js::as_number(v)
+            .map(js_bridge::js::number_to_string)
             .unwrap_or_default(),
         "boolean" => match v {
             Value::Bool(b) => b.to_string(),
@@ -124,7 +124,7 @@ fn js_prop_key(v: &Value) -> String {
                     .map(|a| {
                         a.iter()
                             .map(|b| {
-                                crate::js::as_number(b)
+                                js_bridge::js::as_number(b)
                                     .map(|n| {
                                         if !n.is_finite() {
                                             0u8

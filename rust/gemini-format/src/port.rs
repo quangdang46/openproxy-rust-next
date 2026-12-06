@@ -33,7 +33,7 @@ use serde_json::{Map, Value, json};
 // ---------------------------------------------------------------------------
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 /// JS truthiness, interpreting recorder markers as the values they stand for.
@@ -91,7 +91,7 @@ fn marker_key(o: &Map<String, Value>) -> Option<&'static str> {
 
 /// `typeof v === "string"` after marker revival.
 fn js_is_string(v: &Value) -> bool {
-    matches!(v, Value::String(_)) || crate::js::string_units(v).is_some()
+    matches!(v, Value::String(_)) || js_bridge::js::string_units(v).is_some()
 }
 
 /// The JS string of a string-like `Value` (plain or `$utf16`), lossy on lone
@@ -99,7 +99,7 @@ fn js_is_string(v: &Value) -> bool {
 fn js_string(v: &Value) -> Option<String> {
     match v {
         Value::String(s) => Some(s.clone()),
-        _ => crate::js::string_units(v).map(|u| String::from_utf16_lossy(&u)),
+        _ => js_bridge::js::string_units(v).map(|u| String::from_utf16_lossy(&u)),
     }
 }
 
@@ -166,7 +166,7 @@ fn opt_starts_with(
 /// Parse a `data:` URL the way the JS slices it: UTF-16 code-unit indices.
 /// Returns `(mimeType, data)` as JS string Values; `None` when there is no comma.
 fn parse_data_url(url: &Value) -> Option<(Value, Value)> {
-    let units = crate::js::string_units(url)?;
+    let units = js_bridge::js::string_units(url)?;
     let comma = units.iter().position(|&u| u == b',' as u16)?;
     let head: Vec<u16> = units[..comma].to_vec();
     // `url.substring(5, commaIndex)` — skip "data:" (5 units).
@@ -179,8 +179,8 @@ fn parse_data_url(url: &Value) -> Option<(Value, Value)> {
         .to_vec();
     let data_units: Vec<u16> = units[comma + 1..].to_vec();
     Some((
-        crate::js::utf16_string(&mime_units),
-        crate::js::utf16_string(&data_units),
+        js_bridge::js::utf16_string(&mime_units),
+        js_bridge::js::utf16_string(&data_units),
     ))
 }
 
@@ -217,7 +217,7 @@ fn js_to_string(v: &Value) -> String {
     match v {
         Value::Null => "null".to_string(),
         Value::Bool(b) => b.to_string(),
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Value::String(s) => s.clone(),
         Value::Array(items) => items
             .iter()
@@ -396,7 +396,7 @@ fn spread_props(source: &Value) -> Map<String, Value> {
         }
         Value::String(s) => {
             for (i, u) in s.encode_utf16().enumerate() {
-                out.insert(i.to_string(), crate::js::utf16_string(&[u]));
+                out.insert(i.to_string(), js_bridge::js::utf16_string(&[u]));
             }
         }
         _ => {}
@@ -1191,7 +1191,7 @@ pub fn convert_open_ai_content_to_parts(
                 Some("text") => {
                     let text = get(item, "text")
                         .cloned()
-                        .unwrap_or_else(crate::js::undefined);
+                        .unwrap_or_else(js_bridge::js::undefined);
                     parts.push(json!({ "text": text }));
                 }
                 Some("image_url") => {
@@ -1332,7 +1332,7 @@ pub fn try_parse_json(str: serde_json::Value) -> Result<serde_json::Value, Strin
             if is_json_number_literal(t)
                 && let Ok(n) = t.parse::<f64>()
             {
-                return Ok(crate::js::number(n));
+                return Ok(js_bridge::js::number(n));
             }
             Ok(Value::Null)
         }

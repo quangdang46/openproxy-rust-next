@@ -20,7 +20,7 @@ use serde_json::{Map, Value, json};
 // ---- JS value helpers --------------------------------------------------------
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 /// JS truthiness (`ToBoolean`).
@@ -32,7 +32,7 @@ fn js_truthy(v: &Value) -> bool {
         Value::Null => false,
         Value::Bool(b) => *b,
         Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0 && !f.is_nan()),
-        Value::String(_) => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        Value::String(_) => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
         Value::Array(_) => true,
         Value::Object(o) => {
             if let Some(x) = o.get("$num") {
@@ -42,7 +42,7 @@ fn js_truthy(v: &Value) -> bool {
                     _ => true,
                 };
             }
-            if let Some(u) = crate::js::string_units(v) {
+            if let Some(u) = js_bridge::js::string_units(v) {
                 return !u.is_empty();
             }
             true
@@ -62,12 +62,12 @@ fn js_to_string(v: &Value) -> String {
         Value::Bool(b) => b.to_string(),
         Value::Number(n) => {
             if let Some(f) = n.as_f64() {
-                crate::js::number_to_string(f)
+                js_bridge::js::number_to_string(f)
             } else {
                 "NaN".into()
             }
         }
-        Value::String(_) => crate::js::string_units(v)
+        Value::String(_) => js_bridge::js::string_units(v)
             .map(|u| String::from_utf16_lossy(&u))
             .unwrap_or_default(),
         Value::Array(items) => items
@@ -96,7 +96,7 @@ fn js_to_string(v: &Value) -> String {
                 if o.contains_key("$bigint") {
                     return o["$bigint"].as_str().unwrap_or("").to_string();
                 }
-                if let Some(u) = crate::js::string_units(v) {
+                if let Some(u) = js_bridge::js::string_units(v) {
                     return String::from_utf16_lossy(&u);
                 }
             }
@@ -122,10 +122,10 @@ fn to_property_key(v: &Value) -> String {
         return "undefined".into();
     }
     match v {
-        Value::String(_) => crate::js::string_units(v)
+        Value::String(_) => js_bridge::js::string_units(v)
             .map(|u| String::from_utf16_lossy(&u))
             .unwrap_or_default(),
-        Value::Object(o) if o.len() == 1 && o.contains_key("$utf16") => crate::js::string_units(v)
+        Value::Object(o) if o.len() == 1 && o.contains_key("$utf16") => js_bridge::js::string_units(v)
             .map(|u| String::from_utf16_lossy(&u))
             .unwrap_or_default(),
         _ => js_to_string(v),
@@ -212,12 +212,12 @@ pub fn bearer_auth(creds: serde_json::Value) -> Result<serde_json::Value, String
         Value::Object(_) => (
             own_prop(&creds, "apiKey")
                 .cloned()
-                .unwrap_or_else(crate::js::undefined),
+                .unwrap_or_else(js_bridge::js::undefined),
             own_prop(&creds, "accessToken")
                 .cloned()
-                .unwrap_or_else(crate::js::undefined),
+                .unwrap_or_else(js_bridge::js::undefined),
         ),
-        _ => (crate::js::undefined(), crate::js::undefined()),
+        _ => (js_bridge::js::undefined(), js_bridge::js::undefined()),
     };
     // `a || b`: falsy apiKey falls through to accessToken (returned verbatim,
     // even when falsy — `{apiKey:0, accessToken:null}` → "Bearer null").
@@ -259,7 +259,7 @@ pub fn get_embedding_adapter(provider: serde_json::Value) -> Result<serde_json::
         }
         return Ok(Value::Null);
     }
-    let units = crate::js::string_units(&provider).unwrap_or_default();
+    let units = js_bridge::js::string_units(&provider).unwrap_or_default();
     if starts_with_ascii(&units, "openai-compatible-")
         || starts_with_ascii(&units, "custom-embedding-")
     {

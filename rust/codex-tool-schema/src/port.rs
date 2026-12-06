@@ -20,14 +20,14 @@ static UNICODE_PROPERTY_ESCAPE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(^|[^\\])(\\\\)*\\[pP]\{").expect("valid regex"));
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn as_str(v: &Value) -> Option<String> {
     match v {
         Value::String(s) => Some(s.clone()),
         Value::Object(_) => {
-            crate::js::string_units(v).map(|u| String::from_utf16_lossy(&u).to_string())
+            js_bridge::js::string_units(v).map(|u| String::from_utf16_lossy(&u).to_string())
         }
         _ => None,
     }
@@ -51,7 +51,7 @@ fn stats_read_error(stats: &Value) -> Option<String> {
         }
         Value::Number(n) => Some(format!(
             "TypeError: Cannot create property 'removed' on number '{}'",
-            crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))
+            js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))
         )),
         Value::String(s) => Some(format!(
             "TypeError: Cannot create property 'removed' on string '{}'",
@@ -63,15 +63,15 @@ fn stats_read_error(stats: &Value) -> Option<String> {
         )),
         Value::Object(_) => {
             // `$num`/`$utf16` markers revive to number/string primitives.
-            if let Some(n) = crate::js::as_number(stats)
+            if let Some(n) = js_bridge::js::as_number(stats)
                 && stats.get("$num").is_some()
             {
                 return Some(format!(
                     "TypeError: Cannot create property 'removed' on number '{}'",
-                    crate::js::number_to_string(n)
+                    js_bridge::js::number_to_string(n)
                 ));
             }
-            if crate::js::string_units(stats).is_some() {
+            if js_bridge::js::string_units(stats).is_some() {
                 let s = as_str(stats).unwrap_or_default();
                 return Some(format!(
                     "TypeError: Cannot create property 'removed' on string '{}'",
@@ -124,7 +124,7 @@ fn strip_node(node: &Value, removed: &mut u64) -> (Value, bool) {
                     // Exclude wire string markers — JS sees a string primitive,
                     // not an object, so it takes the generic path.
                     if let Value::Object(props) = value {
-                        if crate::js::string_units(value).is_some() {
+                        if js_bridge::js::string_units(value).is_some() {
                             let (cleaned, c) = strip_node(value, removed);
                             if c {
                                 changed = true;

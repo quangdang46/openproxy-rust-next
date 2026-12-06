@@ -3,7 +3,6 @@
 
 use napi_derive::napi;
 
-pub mod js;
 pub mod port;
 
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
@@ -30,6 +29,6 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 pub fn tool_hosts() -> napi::Result<String> {
     run(move || {
         let out = port::tool_hosts();
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }

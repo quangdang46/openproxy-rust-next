@@ -32,9 +32,9 @@ macro_rules! json_fn {
         #[napi(js_name = $js)]
         pub fn $rust(arg0: String) -> napi::Result<String> {
             run(move || {
-                let v = crate::js::from_json(&arg0)?;
+                let v = js_bridge::js::from_json(&arg0)?;
                 let out = port::$rust(v)?;
-                crate::js::to_json(&out)
+                js_bridge::js::to_json(&out)
             })
         }
     };

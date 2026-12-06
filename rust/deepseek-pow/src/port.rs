@@ -169,8 +169,8 @@ fn js_to_string_units(v: &Value) -> Result<Vec<u16>, String> {
         .map(|c| c as u16)
         .collect()),
         Value::Null => Ok("null".encode_utf16().collect()),
-        Value::Number(_) => crate::js::as_number(v)
-            .map(|n| crate::js::number_to_string(n).encode_utf16().collect())
+        Value::Number(_) => js_bridge::js::as_number(v)
+            .map(|n| js_bridge::js::number_to_string(n).encode_utf16().collect())
             .ok_or_else(|| "TypeError: Cannot convert object to primitive value".to_string()),
         Value::Array(items) => {
             let mut out = Vec::new();
@@ -190,14 +190,14 @@ fn js_to_string_units(v: &Value) -> Result<Vec<u16>, String> {
                 return Ok("undefined".encode_utf16().collect());
             }
             if is_marker(v, "$utf16")
-                && let Some(u) = crate::js::string_units(v)
+                && let Some(u) = js_bridge::js::string_units(v)
             {
                 return Ok(u);
             }
             if is_marker(v, "$num")
-                && let Some(n) = crate::js::as_number(v)
+                && let Some(n) = js_bridge::js::as_number(v)
             {
-                return Ok(crate::js::number_to_string(n).encode_utf16().collect());
+                return Ok(js_bridge::js::number_to_string(n).encode_utf16().collect());
             }
             Ok("[object Object]".encode_utf16().collect())
         }
@@ -370,8 +370,8 @@ fn parse_decimal(units: &[u16]) -> Option<f64> {
 /// JS `Number(v)` (ToNumber) for JSON-representable values.
 fn js_to_number(v: &Value) -> f64 {
     match v {
-        Value::Number(_) => crate::js::as_number(v).unwrap_or(f64::NAN),
-        Value::String(_) => crate::js::string_units(v)
+        Value::Number(_) => js_bridge::js::as_number(v).unwrap_or(f64::NAN),
+        Value::String(_) => js_bridge::js::string_units(v)
             .map(|u| js_str_to_number(&u))
             .unwrap_or(f64::NAN),
         Value::Bool(b) => {
@@ -392,10 +392,10 @@ fn js_to_number(v: &Value) -> f64 {
                 return f64::NAN;
             }
             if is_marker(v, "$num") {
-                return crate::js::as_number(v).unwrap_or(f64::NAN);
+                return js_bridge::js::as_number(v).unwrap_or(f64::NAN);
             }
             if is_marker(v, "$utf16") {
-                return crate::js::string_units(v)
+                return js_bridge::js::string_units(v)
                     .map(|u| js_str_to_number(&u))
                     .unwrap_or(f64::NAN);
             }
@@ -406,7 +406,7 @@ fn js_to_number(v: &Value) -> f64 {
 
 /// JS `Number.isSafeInteger(v)` — no coercion.
 fn js_is_safe_integer(v: &Value) -> bool {
-    match crate::js::as_number(v) {
+    match js_bridge::js::as_number(v) {
         Some(n) => n.is_finite() && n.fract() == 0.0 && n.abs() <= 9_007_199_254_740_991.0,
         None => false,
     }
@@ -473,7 +473,7 @@ fn to_u8(n: f64) -> u8 {
 fn challenge_slice(challenge: &Value, start: usize, end: usize) -> Result<Vec<u16>, String> {
     match challenge {
         Value::String(_) => {
-            let units = crate::js::string_units(challenge).unwrap_or_default();
+            let units = js_bridge::js::string_units(challenge).unwrap_or_default();
             let s = start.min(units.len());
             let e = end.min(units.len()).max(s);
             Ok(units[s..e].to_vec())
@@ -527,7 +527,7 @@ fn pow_core(prefix_units: &[u16], target: &[u8; 32], difficulty: f64) -> i64 {
         let str_repr = if (0..9_007_199_254_740_992i64).contains(&nonce) {
             nonce.to_string()
         } else {
-            crate::js::number_to_string(nonce as f64)
+            js_bridge::js::number_to_string(nonce as f64)
         };
         for ch in str_repr.bytes() {
             byte_xor(&mut st, p, ch);
@@ -569,7 +569,7 @@ pub fn find_deep_seek_pow_nonce(
     let prefix_units = js_to_string_units(&prefix)?;
     let difficulty_n = js_to_number(&difficulty);
     let nonce = pow_core(&prefix_units, &target, difficulty_n);
-    Ok(crate::js::number(nonce as f64))
+    Ok(js_bridge::js::number(nonce as f64))
 }
 
 // ---------------------------------------------------------------------------
@@ -610,7 +610,7 @@ pub fn solve_deep_seek_pow(
     // string here (an Array can pass the regex via join(",") but has no
     // toLowerCase → V8 TypeError).
     let challenge_lower_units: Vec<u16> = match &challenge {
-        Value::String(_) | Value::Object(_) if crate::js::string_units(&challenge).is_some() => {
+        Value::String(_) | Value::Object(_) if js_bridge::js::string_units(&challenge).is_some() => {
             challenge_str_units
                 .iter()
                 .map(|&u| {
@@ -628,7 +628,7 @@ pub fn solve_deep_seek_pow(
     };
     // 3. salt: typeof string, 1..=1024 UTF-16 units
     let salt_units = match &salt {
-        Value::String(_) => crate::js::string_units(&salt).unwrap_or_default(),
+        Value::String(_) => js_bridge::js::string_units(&salt).unwrap_or_default(),
         _ => {
             return Err(format!(
                 "DeepSeek PoW salt must contain 1-{MAX_SALT_LENGTH} characters"
@@ -641,7 +641,7 @@ pub fn solve_deep_seek_pow(
         ));
     }
     // 4. difficulty: Number.isSafeInteger, 1..=250000
-    let diff_n = match crate::js::as_number(&difficulty) {
+    let diff_n = match js_bridge::js::as_number(&difficulty) {
         Some(n) if js_is_safe_integer(&difficulty) => n,
         _ => {
             return Err(format!(
@@ -656,18 +656,18 @@ pub fn solve_deep_seek_pow(
     }
     // 5. expireAt: Number.isSafeInteger, >= 0
     if !js_is_safe_integer(&expire_at)
-        || crate::js::as_number(&expire_at)
+        || js_bridge::js::as_number(&expire_at)
             .map(|n| n < 0.0)
             .unwrap_or(true)
     {
         return Err("DeepSeek PoW expiry must be a non-negative safe integer".into());
     }
-    let expire_n = crate::js::as_number(&expire_at).unwrap_or(0.0);
+    let expire_n = js_bridge::js::as_number(&expire_at).unwrap_or(0.0);
 
     // validated = { challenge: lower, prefix: `${salt}_${expireAt}_`, difficulty }
     let mut prefix_units = salt_units.clone();
     prefix_units.push('_' as u16);
-    prefix_units.extend(crate::js::number_to_string(expire_n).encode_utf16());
+    prefix_units.extend(js_bridge::js::number_to_string(expire_n).encode_utf16());
     prefix_units.push('_' as u16);
 
     // target bytes from the (lowercased) challenge hex
@@ -676,5 +676,5 @@ pub fn solve_deep_seek_pow(
         *slot = to_u8(parse_int_hex(&challenge_lower_units[i * 2..i * 2 + 2]));
     }
     let nonce = pow_core(&prefix_units, &target, diff_n);
-    Ok(crate::js::number(nonce as f64))
+    Ok(js_bridge::js::number(nonce as f64))
 }

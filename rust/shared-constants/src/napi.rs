@@ -3,8 +3,8 @@
 
 use napi_derive::napi;
 
-use crate::{port, wire};
-
+use crate::port;
+use js_bridge::wire;
 
 #[allow(unused_imports)]
 use serde_json::Value;
@@ -32,9 +32,9 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 #[napi(js_name = "getProviderModelsForMapping")]
 pub fn get_provider_models_for_mapping(providers: String) -> napi::Result<String> {
     run(move || {
-        let providers = crate::js::from_json(&providers)?;
+        let providers = js_bridge::js::from_json(&providers)?;
         let out = port::get_provider_models_for_mapping(providers)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -42,9 +42,9 @@ pub fn get_provider_models_for_mapping(providers: String) -> napi::Result<String
 #[napi(js_name = "buildManagedMcpServers")]
 pub fn build_managed_mcp_servers(plugins: String) -> napi::Result<String> {
     run(move || {
-        let plugins = crate::js::from_json(&plugins)?;
+        let plugins = js_bridge::js::from_json(&plugins)?;
         let out = port::build_managed_mcp_servers(plugins)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -52,9 +52,9 @@ pub fn build_managed_mcp_servers(plugins: String) -> napi::Result<String> {
 #[napi(js_name = "keyAccessDeniedMessage")]
 pub fn key_access_denied_message(requested: String) -> napi::Result<String> {
     run(move || {
-        let requested = crate::js::from_json(&requested)?;
+        let requested = js_bridge::js::from_json(&requested)?;
         let out = port::key_access_denied_message(requested)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -62,10 +62,10 @@ pub fn key_access_denied_message(requested: String) -> napi::Result<String> {
 #[napi(js_name = "getModelKind")]
 pub fn get_model_kind(m: String, fallback: String) -> napi::Result<String> {
     run(move || {
-        let m = crate::js::from_json(&m)?;
-        let fallback = crate::js::from_json(&fallback)?;
+        let m = js_bridge::js::from_json(&m)?;
+        let fallback = js_bridge::js::from_json(&fallback)?;
         let out = port::get_model_kind(m, fallback)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -73,9 +73,9 @@ pub fn get_model_kind(m: String, fallback: String) -> napi::Result<String> {
 #[napi(js_name = "isSttTransport")]
 pub fn is_stt_transport(transport: String) -> napi::Result<String> {
     run(move || {
-        let transport = crate::js::from_json(&transport)?;
+        let transport = js_bridge::js::from_json(&transport)?;
         let out = port::is_stt_transport(transport)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -83,9 +83,9 @@ pub fn is_stt_transport(transport: String) -> napi::Result<String> {
 #[napi(js_name = "isOpenAICompatibleProvider")]
 pub fn is_open_ai_compatible_provider(provider_id: String) -> napi::Result<String> {
     run(move || {
-        let provider_id = crate::js::from_json(&provider_id)?;
+        let provider_id = js_bridge::js::from_json(&provider_id)?;
         let out = port::is_open_ai_compatible_provider(provider_id)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -93,9 +93,9 @@ pub fn is_open_ai_compatible_provider(provider_id: String) -> napi::Result<Strin
 #[napi(js_name = "isAnthropicCompatibleProvider")]
 pub fn is_anthropic_compatible_provider(provider_id: String) -> napi::Result<String> {
     run(move || {
-        let provider_id = crate::js::from_json(&provider_id)?;
+        let provider_id = js_bridge::js::from_json(&provider_id)?;
         let out = port::is_anthropic_compatible_provider(provider_id)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -103,9 +103,9 @@ pub fn is_anthropic_compatible_provider(provider_id: String) -> napi::Result<Str
 #[napi(js_name = "isCustomEmbeddingProvider")]
 pub fn is_custom_embedding_provider(provider_id: String) -> napi::Result<String> {
     run(move || {
-        let provider_id = crate::js::from_json(&provider_id)?;
+        let provider_id = js_bridge::js::from_json(&provider_id)?;
         let out = port::is_custom_embedding_provider(provider_id)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -113,9 +113,9 @@ pub fn is_custom_embedding_provider(provider_id: String) -> napi::Result<String>
 #[napi(js_name = "getSkillRawUrl")]
 pub fn get_skill_raw_url(id: String) -> napi::Result<String> {
     run(move || {
-        let id = crate::js::from_json(&id)?;
+        let id = js_bridge::js::from_json(&id)?;
         let out = port::get_skill_raw_url(id)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -123,9 +123,9 @@ pub fn get_skill_raw_url(id: String) -> napi::Result<String> {
 #[napi(js_name = "getSkillBlobUrl")]
 pub fn get_skill_blob_url(id: String) -> napi::Result<String> {
     run(move || {
-        let id = crate::js::from_json(&id)?;
+        let id = js_bridge::js::from_json(&id)?;
         let out = port::get_skill_blob_url(id)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -187,7 +187,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -197,19 +197,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -234,147 +234,147 @@ fn wire_io(
     })
 }
 
-static S_GET_PROVIDER_MODELS_FOR_MAPPING_0: wire::Schema = wire::Schema::Dyn;
-static S_GET_PROVIDER_MODELS_FOR_MAPPING_OUT: wire::Schema = wire::Schema::Dyn;
+static S_GET_PROVIDER_MODELS_FOR_MAPPING_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_GET_PROVIDER_MODELS_FOR_MAPPING_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `getProviderModelsForMapping` over the binary wire.
 #[napi(js_name = "getProviderModelsForMappingWire")]
 pub fn get_provider_models_for_mapping_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
         let providers: serde_json::Value =
-            wire::read_value(r, &S_GET_PROVIDER_MODELS_FOR_MAPPING_0)?;
+            js_bridge::wire::read_value(r, &S_GET_PROVIDER_MODELS_FOR_MAPPING_0)?;
         let out = &port::get_provider_models_for_mapping(providers)?;
-        wire::write_value(w, out, &S_GET_PROVIDER_MODELS_FOR_MAPPING_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_GET_PROVIDER_MODELS_FOR_MAPPING_OUT)?;
         Ok(())
     })
 }
 
-static S_BUILD_MANAGED_MCP_SERVERS_0: wire::Schema = wire::Schema::Dyn;
-static S_BUILD_MANAGED_MCP_SERVERS_OUT: wire::Schema = wire::Schema::Dyn;
+static S_BUILD_MANAGED_MCP_SERVERS_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_BUILD_MANAGED_MCP_SERVERS_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `buildManagedMcpServers` over the binary wire.
 #[napi(js_name = "buildManagedMcpServersWire")]
 pub fn build_managed_mcp_servers_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let plugins: serde_json::Value = wire::read_value(r, &S_BUILD_MANAGED_MCP_SERVERS_0)?;
+        let plugins: serde_json::Value = js_bridge::wire::read_value(r, &S_BUILD_MANAGED_MCP_SERVERS_0)?;
         let out = &port::build_managed_mcp_servers(plugins)?;
-        wire::write_value(w, out, &S_BUILD_MANAGED_MCP_SERVERS_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_BUILD_MANAGED_MCP_SERVERS_OUT)?;
         Ok(())
     })
 }
 
-static S_KEY_ACCESS_DENIED_MESSAGE_0: wire::Schema = wire::Schema::Dyn;
-static S_KEY_ACCESS_DENIED_MESSAGE_OUT: wire::Schema = wire::Schema::Dyn;
+static S_KEY_ACCESS_DENIED_MESSAGE_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_KEY_ACCESS_DENIED_MESSAGE_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `keyAccessDeniedMessage` over the binary wire.
 #[napi(js_name = "keyAccessDeniedMessageWire")]
 pub fn key_access_denied_message_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let requested: serde_json::Value = wire::read_value(r, &S_KEY_ACCESS_DENIED_MESSAGE_0)?;
+        let requested: serde_json::Value = js_bridge::wire::read_value(r, &S_KEY_ACCESS_DENIED_MESSAGE_0)?;
         let out = &port::key_access_denied_message(requested)?;
-        wire::write_value(w, out, &S_KEY_ACCESS_DENIED_MESSAGE_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_KEY_ACCESS_DENIED_MESSAGE_OUT)?;
         Ok(())
     })
 }
 
-static S_GET_MODEL_KIND_0: wire::Schema = wire::Schema::Dyn;
-static S_GET_MODEL_KIND_OUT: wire::Schema = wire::Schema::Dyn;
+static S_GET_MODEL_KIND_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_GET_MODEL_KIND_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `getModelKind` over the binary wire.
 #[napi(js_name = "getModelKindWire")]
 pub fn get_model_kind_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let m: serde_json::Value = wire::read_value(r, &S_GET_MODEL_KIND_0)?;
-        let fallback: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
+        let m: serde_json::Value = js_bridge::wire::read_value(r, &S_GET_MODEL_KIND_0)?;
+        let fallback: Option<serde_json::Value> = js_bridge::wire::read_dyn_opt(r)?;
         let out = &port::get_model_kind(m, fallback)?;
-        wire::write_value(w, out, &S_GET_MODEL_KIND_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_GET_MODEL_KIND_OUT)?;
         Ok(())
     })
 }
 
-static S_IS_STT_TRANSPORT_0: wire::Schema = wire::Schema::Dyn;
-static S_IS_STT_TRANSPORT_OUT: wire::Schema = wire::Schema::Dyn;
+static S_IS_STT_TRANSPORT_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_IS_STT_TRANSPORT_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `isSttTransport` over the binary wire.
 #[napi(js_name = "isSttTransportWire")]
 pub fn is_stt_transport_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let transport: serde_json::Value = wire::read_value(r, &S_IS_STT_TRANSPORT_0)?;
+        let transport: serde_json::Value = js_bridge::wire::read_value(r, &S_IS_STT_TRANSPORT_0)?;
         let out = &port::is_stt_transport(transport)?;
-        wire::write_value(w, out, &S_IS_STT_TRANSPORT_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_IS_STT_TRANSPORT_OUT)?;
         Ok(())
     })
 }
 
-static S_IS_OPEN_AI_COMPATIBLE_PROVIDER_0: wire::Schema = wire::Schema::Dyn;
-static S_IS_OPEN_AI_COMPATIBLE_PROVIDER_OUT: wire::Schema = wire::Schema::Dyn;
+static S_IS_OPEN_AI_COMPATIBLE_PROVIDER_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_IS_OPEN_AI_COMPATIBLE_PROVIDER_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `isOpenAICompatibleProvider` over the binary wire.
 #[napi(js_name = "isOpenAICompatibleProviderWire")]
 pub fn is_open_ai_compatible_provider_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
         let provider_id: serde_json::Value =
-            wire::read_value(r, &S_IS_OPEN_AI_COMPATIBLE_PROVIDER_0)?;
+            js_bridge::wire::read_value(r, &S_IS_OPEN_AI_COMPATIBLE_PROVIDER_0)?;
         let out = &port::is_open_ai_compatible_provider(provider_id)?;
-        wire::write_value(w, out, &S_IS_OPEN_AI_COMPATIBLE_PROVIDER_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_IS_OPEN_AI_COMPATIBLE_PROVIDER_OUT)?;
         Ok(())
     })
 }
 
-static S_IS_ANTHROPIC_COMPATIBLE_PROVIDER_0: wire::Schema = wire::Schema::Dyn;
-static S_IS_ANTHROPIC_COMPATIBLE_PROVIDER_OUT: wire::Schema = wire::Schema::Dyn;
+static S_IS_ANTHROPIC_COMPATIBLE_PROVIDER_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_IS_ANTHROPIC_COMPATIBLE_PROVIDER_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `isAnthropicCompatibleProvider` over the binary wire.
 #[napi(js_name = "isAnthropicCompatibleProviderWire")]
 pub fn is_anthropic_compatible_provider_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
         let provider_id: serde_json::Value =
-            wire::read_value(r, &S_IS_ANTHROPIC_COMPATIBLE_PROVIDER_0)?;
+            js_bridge::wire::read_value(r, &S_IS_ANTHROPIC_COMPATIBLE_PROVIDER_0)?;
         let out = &port::is_anthropic_compatible_provider(provider_id)?;
-        wire::write_value(w, out, &S_IS_ANTHROPIC_COMPATIBLE_PROVIDER_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_IS_ANTHROPIC_COMPATIBLE_PROVIDER_OUT)?;
         Ok(())
     })
 }
 
-static S_IS_CUSTOM_EMBEDDING_PROVIDER_0: wire::Schema = wire::Schema::Dyn;
-static S_IS_CUSTOM_EMBEDDING_PROVIDER_OUT: wire::Schema = wire::Schema::Dyn;
+static S_IS_CUSTOM_EMBEDDING_PROVIDER_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_IS_CUSTOM_EMBEDDING_PROVIDER_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `isCustomEmbeddingProvider` over the binary wire.
 #[napi(js_name = "isCustomEmbeddingProviderWire")]
 pub fn is_custom_embedding_provider_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
         let provider_id: serde_json::Value =
-            wire::read_value(r, &S_IS_CUSTOM_EMBEDDING_PROVIDER_0)?;
+            js_bridge::wire::read_value(r, &S_IS_CUSTOM_EMBEDDING_PROVIDER_0)?;
         let out = &port::is_custom_embedding_provider(provider_id)?;
-        wire::write_value(w, out, &S_IS_CUSTOM_EMBEDDING_PROVIDER_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_IS_CUSTOM_EMBEDDING_PROVIDER_OUT)?;
         Ok(())
     })
 }
 
-static S_GET_SKILL_RAW_URL_0: wire::Schema = wire::Schema::Dyn;
-static S_GET_SKILL_RAW_URL_OUT: wire::Schema = wire::Schema::Dyn;
+static S_GET_SKILL_RAW_URL_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_GET_SKILL_RAW_URL_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `getSkillRawUrl` over the binary wire.
 #[napi(js_name = "getSkillRawUrlWire")]
 pub fn get_skill_raw_url_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let id: serde_json::Value = wire::read_value(r, &S_GET_SKILL_RAW_URL_0)?;
+        let id: serde_json::Value = js_bridge::wire::read_value(r, &S_GET_SKILL_RAW_URL_0)?;
         let out = &port::get_skill_raw_url(id)?;
-        wire::write_value(w, out, &S_GET_SKILL_RAW_URL_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_GET_SKILL_RAW_URL_OUT)?;
         Ok(())
     })
 }
 
-static S_GET_SKILL_BLOB_URL_0: wire::Schema = wire::Schema::Dyn;
-static S_GET_SKILL_BLOB_URL_OUT: wire::Schema = wire::Schema::Dyn;
+static S_GET_SKILL_BLOB_URL_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_GET_SKILL_BLOB_URL_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `getSkillBlobUrl` over the binary wire.
 #[napi(js_name = "getSkillBlobUrlWire")]
 pub fn get_skill_blob_url_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let id: serde_json::Value = wire::read_value(r, &S_GET_SKILL_BLOB_URL_0)?;
+        let id: serde_json::Value = js_bridge::wire::read_value(r, &S_GET_SKILL_BLOB_URL_0)?;
         let out = &port::get_skill_blob_url(id)?;
-        wire::write_value(w, out, &S_GET_SKILL_BLOB_URL_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_GET_SKILL_BLOB_URL_OUT)?;
         Ok(())
     })
 }

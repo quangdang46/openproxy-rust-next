@@ -14,7 +14,7 @@ use serde_json::{Map, Value, json};
 use std::sync::LazyLock;
 
 static DATA: LazyLock<Value> = LazyLock::new(|| {
-    crate::js::from_json(include_str!("../thinking-levels-data.json"))
+    js_bridge::js::from_json(include_str!("../thinking-levels-data.json"))
         .expect("thinking-levels-data.json")
 });
 
@@ -56,7 +56,7 @@ static OPENAI_MAX_EFFORT: LazyLock<Regex> =
 // ---- JS value helpers (shared semantics with provider-capabilities) ----------
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn js_truthy(v: &Value) -> bool {
@@ -79,7 +79,7 @@ fn js_truthy(v: &Value) -> bool {
                     .map(|s| !s.trim_start_matches('-').trim_start_matches('0').is_empty())
                     .unwrap_or(true);
             }
-            if let Some(u) = crate::js::string_units(v) {
+            if let Some(u) = js_bridge::js::string_units(v) {
                 return !u.is_empty();
             }
             true
@@ -90,13 +90,13 @@ fn js_truthy(v: &Value) -> bool {
 /// Named property read on a plain data object; `$undefined` counts as absent.
 fn prop<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
     match v {
-        Value::Object(m) => m.get(key).filter(|x| !crate::js::is_undefined(x)),
+        Value::Object(m) => m.get(key).filter(|x| !js_bridge::js::is_undefined(x)),
         _ => None,
     }
 }
 
 fn units_of(v: &Value) -> Option<Vec<u16>> {
-    crate::js::string_units(v)
+    js_bridge::js::string_units(v)
 }
 
 fn units_to_string(u: &[u16]) -> String {
@@ -125,7 +125,7 @@ fn js_to_string(v: &Value) -> Result<String, String> {
     match v {
         Value::Null => Ok("null".into()),
         Value::Bool(b) => Ok(b.to_string()),
-        Value::Number(n) => Ok(crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))),
+        Value::Number(n) => Ok(js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))),
         Value::String(s) => Ok(s.clone()),
         Value::Array(a) => {
             let mut parts = Vec::with_capacity(a.len());
@@ -432,7 +432,7 @@ impl Slot {
                 }
             }
             Slot::ObjProto => json!({}),
-            Slot::Undef => crate::js::undefined(),
+            Slot::Undef => js_bridge::js::undefined(),
         }
     }
 }
@@ -580,7 +580,7 @@ fn filter_none(levels: Value) -> Result<Value, String> {
 pub fn get_thinking_levels(provider: Value, model: Value, caps: Value) -> Result<Value, String> {
     let reasoning = prop(&caps, "reasoning")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     if !js_truthy(&reasoning) {
         return Ok(Value::Null);
     }
@@ -637,7 +637,7 @@ pub fn get_thinking_levels(provider: Value, model: Value, caps: Value) -> Result
     if levels.is_none() {
         let tf = prop(&caps, "thinkingFormat")
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         let key = to_property_key(&tf)?;
         let hit = table_lookup(format_levels(), &key);
         if hit.truthy() {
@@ -648,7 +648,7 @@ pub fn get_thinking_levels(provider: Value, model: Value, caps: Value) -> Result
 
     let tcd = prop(&caps, "thinkingCanDisable")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     if is_strict_false(&tcd) {
         return filter_none(levels);
     }

@@ -10,7 +10,7 @@ use serde_json::{Map, Value, json};
 use std::sync::LazyLock;
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn js_truthy(v: &Value) -> bool {
@@ -20,10 +20,10 @@ fn js_truthy(v: &Value) -> bool {
         Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0 && !f.is_nan()),
         Value::String(s) => !s.is_empty(),
         Value::Array(_) | Value::Object(_) => {
-            if let Some(f) = crate::js::as_number(v) {
+            if let Some(f) = js_bridge::js::as_number(v) {
                 return f != 0.0 && !f.is_nan();
             }
-            if let Some(u) = crate::js::string_units(v) {
+            if let Some(u) = js_bridge::js::string_units(v) {
                 return !u.is_empty();
             }
             !is_undef(v)
@@ -34,7 +34,7 @@ fn js_truthy(v: &Value) -> bool {
 fn js_str(v: &Value) -> Option<String> {
     match v {
         Value::String(s) => Some(s.clone()),
-        _ => crate::js::string_units(v).map(|u| String::from_utf16_lossy(&u)),
+        _ => js_bridge::js::string_units(v).map(|u| String::from_utf16_lossy(&u)),
     }
 }
 
@@ -46,7 +46,7 @@ fn js_to_string(v: &Value) -> String {
     match v {
         Value::Null => "null".to_string(),
         Value::Bool(b) => b.to_string(),
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Value::String(s) => s.clone(),
         Value::Array(a) => a
             .iter()
@@ -61,10 +61,10 @@ fn js_to_string(v: &Value) -> String {
             .join(","),
         Value::Object(o) => {
             if o.len() == 1 {
-                if let Some(x) = crate::js::as_number(v) {
-                    return crate::js::number_to_string(x);
+                if let Some(x) = js_bridge::js::as_number(v) {
+                    return js_bridge::js::number_to_string(x);
                 }
-                if let Some(u) = crate::js::string_units(v) {
+                if let Some(u) = js_bridge::js::string_units(v) {
                     return String::from_utf16_lossy(&u);
                 }
             }
@@ -77,7 +77,7 @@ fn strict_eq_val(a: &Value, b: &Value) -> bool {
     if is_undef(a) || is_undef(b) {
         return is_undef(a) && is_undef(b);
     }
-    match (crate::js::as_number(a), crate::js::as_number(b)) {
+    match (js_bridge::js::as_number(a), js_bridge::js::as_number(b)) {
         (Some(x), Some(y)) => return x == y,
         (Some(_), None) | (None, Some(_)) => return false,
         (None, None) => {}
@@ -93,7 +93,7 @@ fn strict_eq_val(a: &Value, b: &Value) -> bool {
 // ---- embedded alias map -------------------------------------------------------
 
 static ALIAS_MAP: LazyLock<Value> = LazyLock::new(|| {
-    crate::js::from_json(include_str!("../alias-map.json")).expect("alias-map.json")
+    js_bridge::js::from_json(include_str!("../alias-map.json")).expect("alias-map.json")
 });
 
 /// `Object.prototype` own member names. `ALIAS_TO_PROVIDER_ID[k]` for these
@@ -135,12 +135,12 @@ fn type_error_not_fn(name: &str) -> String {
 /// and arrays (element `=== "/"`). `recv` names the receiver for the
 /// `X.includes is not a function` TypeError. Returns (providerOrAlias, model).
 fn split_first_slash(v: &Value, recv: &str) -> Result<Option<(Value, Value)>, String> {
-    if let Some(u) = crate::js::string_units(v) {
-        let needle = crate::utf16::units("/");
-        return Ok(crate::utf16::index_of(&u, &needle, 0).map(|i| {
+    if let Some(u) = js_bridge::js::string_units(v) {
+        let needle = js_bridge::utf16::units("/");
+        return Ok(js_bridge::utf16::index_of(&u, &needle, 0).map(|i| {
             (
-                crate::js::utf16_string(&u[..i]),
-                crate::js::utf16_string(&u[i + 1..]),
+                js_bridge::js::utf16_string(&u[..i]),
+                js_bridge::js::utf16_string(&u[i + 1..]),
             )
         }));
     }
@@ -159,9 +159,9 @@ fn split_first_slash(v: &Value, recv: &str) -> Result<Option<(Value, Value)>, St
 
 /// `x.includes("/")` truthiness without slicing.
 fn includes_slash(v: &Value, recv: &str) -> Result<bool, String> {
-    if let Some(u) = crate::js::string_units(v) {
-        let needle = crate::utf16::units("/");
-        return Ok(crate::utf16::index_of(&u, &needle, 0).is_some());
+    if let Some(u) = js_bridge::js::string_units(v) {
+        let needle = js_bridge::utf16::units("/");
+        return Ok(js_bridge::utf16::index_of(&u, &needle, 0).is_some());
     }
     if let Value::Array(a) = v {
         let slash = json!("/");
@@ -219,7 +219,7 @@ pub fn resolve_model_alias_from_map(alias: Value, aliases: Value) -> Result<Valu
         return Ok(Value::Null);
     }
     // `typeof resolved === "string" && resolved.includes("/")`
-    if crate::js::string_units(&resolved).is_some() {
+    if js_bridge::js::string_units(&resolved).is_some() {
         if includes_slash(&resolved, "resolved")?
             && let Some((poa, model)) = split_first_slash(&resolved, "resolved")?
         {
@@ -255,7 +255,7 @@ pub fn resolve_model_alias_from_map(alias: Value, aliases: Value) -> Result<Valu
 fn member_get(v: &Value, key: &Value) -> Option<Value> {
     let k = js_to_string(key);
     // String semantics cover plain strings and $utf16 markers.
-    if crate::js::string_units(v).is_some() || matches!(v, Value::String(_)) {
+    if js_bridge::js::string_units(v).is_some() || matches!(v, Value::String(_)) {
         return member_get_indexed(v, &k);
     }
     match v {
@@ -275,19 +275,19 @@ fn member_get_indexed(v: &Value, k: &str) -> Option<Value> {
     if k == "length" {
         return Some(match v {
             Value::String(_) => {
-                json!(crate::js::string_units(v).map(|u| u.len()).unwrap_or(0))
+                json!(js_bridge::js::string_units(v).map(|u| u.len()).unwrap_or(0))
             }
             Value::Array(a) => json!(a.len()),
             // $utf16 marker object
-            _ => json!(crate::js::string_units(v).map(|u| u.len()).unwrap_or(0)),
+            _ => json!(js_bridge::js::string_units(v).map(|u| u.len()).unwrap_or(0)),
         });
     }
     // Canonical array index only: "0"/"42" yes; "01", "1.5", "-1",
     // " 1", "" → undefined (JS named-property lookup misses).
     let idx = canonical_index(k)?;
-    if crate::js::string_units(v).is_some() {
-        let u = crate::js::string_units(v)?;
-        return u.get(idx).map(|c| crate::js::utf16_string(&[*c]));
+    if js_bridge::js::string_units(v).is_some() {
+        let u = js_bridge::js::string_units(v)?;
+        return u.get(idx).map(|c| js_bridge::js::utf16_string(&[*c]));
     }
     if let Value::Array(a) = v {
         return a.get(idx).cloned().filter(|x| !is_undef(x));
@@ -314,7 +314,7 @@ pub fn infer_provider_from_model_name(model_name: Value) -> Result<Value, String
     if !js_truthy(&model_name) {
         return Ok(json!("openai"));
     }
-    let Some(u) = crate::js::string_units(&model_name) else {
+    let Some(u) = js_bridge::js::string_units(&model_name) else {
         return Err(type_error_not_fn("modelName.toLowerCase"));
     };
     // JS `toLowerCase` — Unicode default; operate on the lossy-decoded string.

@@ -1267,10 +1267,4 @@ pub fn build_tts_provider_models() -> Result<serde_json::Value, String> {
 #[cfg(feature = "napi-compat")]
 mod napi;
 #[cfg(feature = "napi-compat")]
-pub mod js;
-#[cfg(feature = "napi-compat")]
 pub mod port;
-#[cfg(feature = "napi-compat")]
-pub mod utf16;
-#[cfg(feature = "napi-compat")]
-pub(crate) mod wire;

@@ -3,8 +3,8 @@
 
 use napi_derive::napi;
 
-use crate::{port, wire};
-
+use crate::port;
+use js_bridge::wire;
 
 #[allow(unused_imports)]
 use serde_json::Value;
@@ -49,10 +49,10 @@ pub fn parse_model_voice(
     known_models: String,
 ) -> napi::Result<String> {
     run(move || {
-        let model = crate::js::from_json(&model)?;
-        let known_models = crate::js::from_json(&known_models)?;
+        let model = js_bridge::js::from_json(&model)?;
+        let known_models = js_bridge::js::from_json(&known_models)?;
         let out = port::parse_model_voice(model, default_model, default_voice, known_models)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -60,9 +60,9 @@ pub fn parse_model_voice(
 #[napi(js_name = "getTtsAdapter")]
 pub fn get_tts_adapter(provider: String) -> napi::Result<String> {
     run(move || {
-        let provider = crate::js::from_json(&provider)?;
+        let provider = js_bridge::js::from_json(&provider)?;
         let out = port::get_tts_adapter(provider)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -71,7 +71,7 @@ pub fn get_tts_adapter(provider: String) -> napi::Result<String> {
 pub async fn fetch_gemini_voices() -> napi::Result<String> {
     run_async(async move {
         let out = port::fetch_gemini_voices().await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -134,7 +134,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -144,19 +144,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -181,34 +181,34 @@ fn wire_io(
     })
 }
 
-static S_PARSE_MODEL_VOICE_0: wire::Schema = wire::Schema::Dyn;
-static S_PARSE_MODEL_VOICE_3: wire::Schema = wire::Schema::Dyn;
-static S_PARSE_MODEL_VOICE_OUT: wire::Schema = wire::Schema::Dyn;
+static S_PARSE_MODEL_VOICE_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_PARSE_MODEL_VOICE_3: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_PARSE_MODEL_VOICE_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `parseModelVoice` over the binary wire.
 #[napi(js_name = "parseModelVoiceWire")]
 pub fn parse_model_voice_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let model: serde_json::Value = wire::read_value(r, &S_PARSE_MODEL_VOICE_0)?;
+        let model: serde_json::Value = js_bridge::wire::read_value(r, &S_PARSE_MODEL_VOICE_0)?;
         let default_model: Option<String> = r.opt_js(|r| r.string16())?;
         let default_voice: Option<String> = r.opt_js(|r| r.string16())?;
-        let known_models: serde_json::Value = wire::read_value(r, &S_PARSE_MODEL_VOICE_3)?;
+        let known_models: serde_json::Value = js_bridge::wire::read_value(r, &S_PARSE_MODEL_VOICE_3)?;
         let out = &port::parse_model_voice(model, default_model, default_voice, known_models)?;
-        wire::write_value(w, out, &S_PARSE_MODEL_VOICE_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_PARSE_MODEL_VOICE_OUT)?;
         Ok(())
     })
 }
 
-static S_GET_TTS_ADAPTER_0: wire::Schema = wire::Schema::Dyn;
-static S_GET_TTS_ADAPTER_OUT: wire::Schema = wire::Schema::Dyn;
+static S_GET_TTS_ADAPTER_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_GET_TTS_ADAPTER_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `getTtsAdapter` over the binary wire.
 #[napi(js_name = "getTtsAdapterWire")]
 pub fn get_tts_adapter_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let provider: serde_json::Value = wire::read_value(r, &S_GET_TTS_ADAPTER_0)?;
+        let provider: serde_json::Value = js_bridge::wire::read_value(r, &S_GET_TTS_ADAPTER_0)?;
         let out = &port::get_tts_adapter(provider)?;
-        wire::write_value(w, out, &S_GET_TTS_ADAPTER_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_GET_TTS_ADAPTER_OUT)?;
         Ok(())
     })
 }

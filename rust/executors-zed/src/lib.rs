@@ -398,14 +398,8 @@ pub fn normalize_status(status: &Value) -> ZedStatus {
 // ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
 
 #[cfg(feature = "napi-compat")]
-pub mod js;
-#[cfg(feature = "napi-compat")]
 #[allow(dead_code)] // NAPI exports are reached from JS, not Rust callers.
 mod napi;
 #[cfg(feature = "napi-compat")]
 #[allow(clippy::collapsible_if)] // Generated scaffold; do not edit port semantics.
 pub mod port;
-#[cfg(feature = "napi-compat")]
-pub mod utf16;
-#[cfg(feature = "napi-compat")]
-pub(crate) mod wire;

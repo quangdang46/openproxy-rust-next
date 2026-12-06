@@ -28,7 +28,7 @@ use serde_json::{Map, Value};
 // ── JS semantics helpers ─────────────────────────────────────────────
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 /// `typeof v` for the wire domain. `$utf16` is a string, `$num` a number,
@@ -62,7 +62,7 @@ fn js_typeof(v: &Value) -> &'static str {
 
 /// UTF-16 code units of a JS string value (plain or `$utf16` marker).
 fn str_units(v: &Value) -> Option<Vec<u16>> {
-    crate::js::string_units(v)
+    js_bridge::js::string_units(v)
 }
 
 /// JS truthiness (`!v`, `v || …`, `v ? … : …`).
@@ -76,7 +76,7 @@ fn js_truthy(v: &Value) -> bool {
         }
         "boolean" => v.as_bool().unwrap_or(false),
         "number" => {
-            let n = crate::js::as_number(v).unwrap_or(f64::NAN);
+            let n = js_bridge::js::as_number(v).unwrap_or(f64::NAN);
             n != 0.0 && !n.is_nan()
         }
         "string" => str_units(v).map(|u| !u.is_empty()).unwrap_or(false),
@@ -160,8 +160,8 @@ fn js_to_string_units(v: &Value) -> Vec<u16> {
             }
         }
         "number" => {
-            let n = crate::js::as_number(v).unwrap_or(f64::NAN);
-            crate::js::number_to_string(n).encode_utf16().collect()
+            let n = js_bridge::js::as_number(v).unwrap_or(f64::NAN);
+            js_bridge::js::number_to_string(n).encode_utf16().collect()
         }
         "bigint" => {
             if let Some(s) = v
@@ -186,7 +186,7 @@ fn js_num_str_to_units(s: &str) -> Vec<u16> {
         "-0" => -0.0,
         _ => s.parse::<f64>().unwrap_or(f64::NAN),
     };
-    crate::js::number_to_string(n).encode_utf16().collect()
+    js_bridge::js::number_to_string(n).encode_utf16().collect()
 }
 
 /// `Number(string)` — ECMAScript string→number (trim, Infinity, radix
@@ -237,7 +237,7 @@ fn js_number_from_string(s: &str) -> f64 {
 /// Abstract `ToNumber` for the relational comparisons in `isBinaryData`.
 fn js_to_number(v: &Value) -> f64 {
     match js_typeof(v) {
-        "number" => crate::js::as_number(v).unwrap_or(f64::NAN),
+        "number" => js_bridge::js::as_number(v).unwrap_or(f64::NAN),
         "string" => {
             let units = str_units(v).unwrap_or_default();
             let s = String::from_utf16_lossy(&units);
@@ -329,7 +329,7 @@ fn units_include(haystack: &[u16], needle: &[u16]) -> bool {
 }
 
 fn units_to_value(units: Vec<u16>) -> Value {
-    crate::js::utf16_string(&units)
+    js_bridge::js::utf16_string(&units)
 }
 
 // ── antigravityIdeVersion.js ─────────────────────────────────────────
@@ -449,7 +449,7 @@ fn buffer_to_string(v: &Value) -> Result<String, String> {
 /// JSON.parse with JS semantics: every number becomes an IEEE-754 double,
 /// so integers beyond 2^53 lose precision exactly like V8.
 fn js_json_parse(text: &str) -> Result<Value, String> {
-    let v = crate::js::from_json::<Value>(text)?;
+    let v = js_bridge::js::from_json::<Value>(text)?;
     Ok(normalize_json_numbers(v))
 }
 
@@ -497,7 +497,7 @@ fn write_json(out: &mut String, v: &Value) -> Result<(), String> {
         Value::Bool(b) => out.push_str(if *b { "true" } else { "false" }),
         Value::Number(n) => {
             let f = n.as_f64().unwrap_or(f64::NAN);
-            out.push_str(&crate::js::number_to_string(f));
+            out.push_str(&js_bridge::js::number_to_string(f));
         }
         Value::String(s) => write_json_string(out, s),
         Value::Array(items) => {
@@ -691,7 +691,7 @@ pub fn apply_antigravity_ide_version_override(
     // const nextUserAgent = rewriteAntigravityUserAgent(nextHeaders["user-agent"], VER)
     let ua_prop = opt_prop(&next_headers, "user-agent")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let next_ua = rewrite_antigravity_user_agent(
         ua_prop.clone(),
         serde_json::json!(ANTIGRAVITY_IDE_VERSION),
@@ -717,7 +717,7 @@ pub fn apply_antigravity_ide_version_override(
             } else {
                 opt_prop(&parsed, "metadata")
             };
-            let metadata = metadata.cloned().unwrap_or_else(crate::js::undefined);
+            let metadata = metadata.cloned().unwrap_or_else(js_bridge::js::undefined);
             if !should_rewrite_metadata(&metadata) {
                 serde_json::json!({
                     "bodyBuffer": body_buffer,
@@ -906,7 +906,7 @@ pub fn is_chat_request(
             // (req.url || "") — req null/undefined throws on `.url`.
             let url_val = req_prop(&req, "url")?
                 .cloned()
-                .unwrap_or_else(crate::js::undefined);
+                .unwrap_or_else(js_bridge::js::undefined);
             let url_or_empty = if js_truthy(&url_val) {
                 url_val
             } else {
@@ -927,7 +927,7 @@ pub fn is_chat_request(
         let target = headers
             .and_then(|h| opt_prop(h, "x-amz-target"))
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         let coerced = if js_truthy(&target) {
             target
         } else {
@@ -1050,7 +1050,7 @@ fn is_binary_data(body: &Value) -> Result<bool, String> {
                         String::from_utf16(&[u]).unwrap_or_default()
                     });
                 let v = if ch.is_empty() {
-                    crate::js::utf16_string(&[u])
+                    js_bridge::js::utf16_string(&[u])
                 } else {
                     Value::String(ch)
                 };
@@ -1148,18 +1148,18 @@ pub fn extract_model(
         // on null/undefined throws (caught → urlModel).
         let conv_state = req_prop(&parsed, "conversationState")?
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         if js_truthy(&conv_state) {
             // parsed.conversationState.currentMessage?.userInputMessage?.modelId || null
             let current = opt_prop(&conv_state, "currentMessage")
                 .cloned()
-                .unwrap_or_else(crate::js::undefined);
+                .unwrap_or_else(js_bridge::js::undefined);
             let user_input = opt_prop(&current, "userInputMessage")
                 .cloned()
-                .unwrap_or_else(crate::js::undefined);
+                .unwrap_or_else(js_bridge::js::undefined);
             let model_id = opt_prop(&user_input, "modelId")
                 .cloned()
-                .unwrap_or_else(crate::js::undefined);
+                .unwrap_or_else(js_bridge::js::undefined);
             return Ok(if js_truthy(&model_id) {
                 model_id
             } else {
@@ -1170,7 +1170,7 @@ pub fn extract_model(
         // const model = urlModel || parsed.model || null;
         let parsed_model = opt_prop(&parsed, "model")
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         let model = if js_truthy(&url_model) {
             url_model.clone()
         } else if js_truthy(&parsed_model) {
@@ -1203,28 +1203,28 @@ pub fn extract_model(
             let raw_level = {
                 let req = opt_prop(&parsed, "request")
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 let gen1 = opt_prop(&req, "generationConfig")
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 let think1 = opt_prop(&gen1, "thinkingConfig")
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 let lvl1 = opt_prop(&think1, "thinkingLevel")
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 if js_truthy(&lvl1) {
                     lvl1
                 } else {
                     let gen2 = opt_prop(&parsed, "generationConfig")
                         .cloned()
-                        .unwrap_or_else(crate::js::undefined);
+                        .unwrap_or_else(js_bridge::js::undefined);
                     let think2 = opt_prop(&gen2, "thinkingConfig")
                         .cloned()
-                        .unwrap_or_else(crate::js::undefined);
+                        .unwrap_or_else(js_bridge::js::undefined);
                     opt_prop(&think2, "thinkingLevel")
                         .cloned()
-                        .unwrap_or_else(crate::js::undefined)
+                        .unwrap_or_else(js_bridge::js::undefined)
                 }
             };
             // ["high","medium","low"].includes(String(rawLevel).toLowerCase())

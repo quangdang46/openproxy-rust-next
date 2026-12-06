@@ -32,12 +32,7 @@
 
 use serde_json::Value;
 
-pub mod js;
 pub mod port;
-pub mod utf16;
-
-#[cfg(feature = "napi-compat")]
-pub mod wire;
 #[cfg(feature = "napi-compat")]
 mod napi;
 
@@ -64,7 +59,7 @@ pub fn cookie_header(cookies: &[(String, String)]) -> String {
 /// the original exactly.
 pub fn cookie_header_from_value(storage_state: &Value) -> Result<String, String> {
     port::cookie_header(storage_state.clone()).map(|v| {
-        crate::js::string_units(&v)
+        js_bridge::js::string_units(&v)
             .map(|u| String::from_utf16_lossy(&u))
             .unwrap_or_default()
     })

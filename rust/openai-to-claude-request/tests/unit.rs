@@ -7,7 +7,7 @@ use openai_to_claude_request::{
 use serde_json::json;
 
 fn undef() -> serde_json::Value {
-    openai_to_claude_request::js::undefined()
+    js_bridge::js::undefined()
 }
 
 #[test]

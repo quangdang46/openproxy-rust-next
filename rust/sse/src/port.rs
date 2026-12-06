@@ -7,7 +7,7 @@
 use serde_json::{Map, Value};
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -33,7 +33,7 @@ fn write_json(v: &Value, out: &mut String) -> Result<(), String> {
         Value::Number(n) => {
             let f = n.as_f64().unwrap_or(f64::NAN);
             if f.is_finite() {
-                out.push_str(&crate::js::number_to_string(f));
+                out.push_str(&js_bridge::js::number_to_string(f));
             } else {
                 out.push_str("null");
             }
@@ -102,15 +102,15 @@ fn write_json(v: &Value, out: &mut String) -> Result<(), String> {
                     out.push_str("]}");
                     return Ok(());
                 }
-                if let Some(n) = crate::js::as_number(v) {
+                if let Some(n) = js_bridge::js::as_number(v) {
                     if n.is_finite() {
-                        out.push_str(&crate::js::number_to_string(n));
+                        out.push_str(&js_bridge::js::number_to_string(n));
                     } else {
                         out.push_str("null");
                     }
                     return Ok(());
                 }
-                if let Some(s) = crate::js::string_units(v) {
+                if let Some(s) = js_bridge::js::string_units(v) {
                     out.push_str(
                         &serde_json::to_string(&String::from_utf16_lossy(&s)).unwrap_or_default(),
                     );
@@ -178,7 +178,7 @@ pub fn chat_chunk_sse(arg0: Value) -> Result<Value, String> {
         Value::Object(o) => o.clone(),
         _ => Map::new(),
     };
-    let prop = |k: &str| props.get(k).cloned().unwrap_or_else(crate::js::undefined);
+    let prop = |k: &str| props.get(k).cloned().unwrap_or_else(js_bridge::js::undefined);
     // `finishReason = null` default applies only to `undefined`.
     let finish_reason = {
         let v = prop("finishReason");

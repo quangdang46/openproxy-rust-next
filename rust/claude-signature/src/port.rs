@@ -15,7 +15,7 @@ fn js_string(v: &Value) -> Option<String> {
     match v {
         Value::String(s) => Some(s.clone()),
         Value::Object(_) => {
-            crate::js::string_units(v).map(|u| String::from_utf16_lossy(&u).to_string())
+            js_bridge::js::string_units(v).map(|u| String::from_utf16_lossy(&u).to_string())
         }
         _ => None,
     }
@@ -32,7 +32,7 @@ fn strip_cache_prefix(v: &Value) -> Result<String, String> {
         Value::String(s) => s.is_empty(),
         Value::Array(_) => false, // arrays are always truthy in JS
         Value::Object(o) => {
-            crate::js::is_undefined(v)
+            js_bridge::js::is_undefined(v)
                 || (o.len() == 1
                     && o.contains_key("$num")
                     && o.get("$num")

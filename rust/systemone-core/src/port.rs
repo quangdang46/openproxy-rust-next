@@ -8,7 +8,7 @@
 use serde_json::Value;
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -24,9 +24,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
@@ -47,11 +47,11 @@ fn js_truthy(v: &Value) -> bool {
         "undefined" => false,
         "object" => !v.is_null(),
         "boolean" => matches!(v, Value::Bool(true)),
-        "number" => crate::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
+        "number" => js_bridge::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .is_some_and(|s| s != "0"),
-        "string" => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        "string" => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
         _ => false,
     }
 }
@@ -69,11 +69,11 @@ fn safe_prop<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
 }
 
 fn units(v: &Value) -> Vec<u16> {
-    crate::js::string_units(v).unwrap_or_default()
+    js_bridge::js::string_units(v).unwrap_or_default()
 }
 
 fn from_units(u: Vec<u16>) -> Value {
-    crate::js::utf16_string(&u)
+    js_bridge::js::utf16_string(&u)
 }
 
 const JS_WS: &[u16] = &[
@@ -149,7 +149,7 @@ pub fn build_systemone_url(
         _ => {
             return Ok(match safe_prop(&cfg, "baseUrl") {
                 Some(v) => v.clone(),
-                None => crate::js::undefined(),
+                None => js_bridge::js::undefined(),
             });
         }
     };

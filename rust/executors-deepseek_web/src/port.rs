@@ -10,7 +10,7 @@
 use serde_json::Value;
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn js_truthy(v: &Value) -> bool {
@@ -46,12 +46,12 @@ fn js_truthy(v: &Value) -> bool {
 
 /// JS `typeof v === "string"` — plain strings and `$utf16` markers both count.
 fn js_is_string(v: &Value) -> bool {
-    matches!(v, Value::String(_)) || crate::js::string_units(v).is_some()
+    matches!(v, Value::String(_)) || js_bridge::js::string_units(v).is_some()
 }
 
 /// String content of a JS string value (plain or `$utf16` marker), lossy.
 fn string_text(v: &Value) -> Option<String> {
-    if let Some(units) = crate::js::string_units(v) {
+    if let Some(units) = js_bridge::js::string_units(v) {
         return Some(String::from_utf16_lossy(&units));
     }
     if let Value::String(s) = v {
@@ -71,7 +71,7 @@ fn js_to_string(v: &Value) -> String {
             } else if let Some(u) = n.as_u64() {
                 u.to_string()
             } else {
-                crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))
+                js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))
             }
         }
         Value::String(_) => string_text(v).unwrap_or_default(),
@@ -100,9 +100,9 @@ fn js_to_string(v: &Value) -> String {
                             _ => s.parse::<f64>().unwrap_or(f64::NAN),
                         })
                         .unwrap_or(f64::NAN);
-                    return crate::js::number_to_string(n);
+                    return js_bridge::js::number_to_string(n);
                 }
-                if let Some(units) = crate::js::string_units(v) {
+                if let Some(units) = js_bridge::js::string_units(v) {
                     return String::from_utf16_lossy(&units);
                 }
                 for (k, tag) in [
@@ -147,7 +147,7 @@ pub fn extract_user_token(credentials: serde_json::Value) -> Result<serde_json::
     }
     let raw_text = string_text(raw).unwrap_or_default();
     // raw.length === 0 → null (UTF-16 length)
-    let units_len = crate::js::string_units(raw).map(|u| u.len()).unwrap_or(0);
+    let units_len = js_bridge::js::string_units(raw).map(|u| u.len()).unwrap_or(0);
     if units_len == 0 {
         return Ok(Value::Null);
     }

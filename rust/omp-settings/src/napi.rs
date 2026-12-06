@@ -3,7 +3,6 @@
 
 use napi_derive::napi;
 
-pub mod js;
 pub mod port;
 
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {

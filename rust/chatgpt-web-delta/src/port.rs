@@ -21,7 +21,7 @@ use serde_json::{Map, Value};
 // ---- shared JS-semantics helpers ----------------------------------------------
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -37,9 +37,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
@@ -62,7 +62,7 @@ fn member_get<'a>(v: &'a Value, key_units: &[u16]) -> Option<&'a Value> {
         for pair in entries {
             if let Some(arr) = pair.as_array()
                 && arr.len() == 2
-                && let Some(u) = crate::js::string_units(&arr[0])
+                && let Some(u) = js_bridge::js::string_units(&arr[0])
                 && u == key_units
             {
                 return Some(&arr[1]);
@@ -79,11 +79,11 @@ fn member_get<'a>(v: &'a Value, key_units: &[u16]) -> Option<&'a Value> {
 /// `String(v)` for error interpolation (JSON-domain subset).
 fn js_str_lossy(v: &Value) -> String {
     match js_typeof(v) {
-        "string" => crate::js::string_units(v)
+        "string" => js_bridge::js::string_units(v)
             .map(|u| String::from_utf16_lossy(&u))
             .unwrap_or_default(),
-        "number" => crate::js::as_number(v)
-            .map(crate::js::number_to_string)
+        "number" => js_bridge::js::as_number(v)
+            .map(js_bridge::js::number_to_string)
             .unwrap_or_default(),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
@@ -363,7 +363,7 @@ impl<'a> JsonParser<'a> {
             .map(|&u| char::from_u32(u as u32).unwrap_or('\u{FFFD}'))
             .collect();
         let n: f64 = text.parse().map_err(|_| ())?;
-        Ok(crate::js::number(n))
+        Ok(js_bridge::js::number(n))
     }
 }
 
@@ -445,9 +445,9 @@ fn append_value(current: &Value, incoming: &Value) -> Result<Value, String> {
         return Ok(incoming.clone());
     }
     if js_typeof(current) == "string" && js_typeof(incoming) == "string" {
-        let mut u = crate::js::string_units(current).unwrap_or_default();
-        u.extend(crate::js::string_units(incoming).unwrap_or_default());
-        return Ok(crate::js::utf16_string(&u));
+        let mut u = js_bridge::js::string_units(current).unwrap_or_default();
+        u.extend(js_bridge::js::string_units(incoming).unwrap_or_default());
+        return Ok(js_bridge::js::utf16_string(&u));
     }
     if let Value::Array(cur) = current {
         let mut result = cur.clone();
@@ -573,7 +573,7 @@ fn require_operation(value: &Value) -> Result<Vec<u16>, String> {
             js_str_lossy(value)
         ));
     }
-    let units = crate::js::string_units(value).unwrap_or_default();
+    let units = js_bridge::js::string_units(value).unwrap_or_default();
     const OPS: [&str; 4] = ["add", "append", "patch", "replace"];
     if !OPS
         .iter()
@@ -628,7 +628,7 @@ fn apply_at(
             let p = member_get(entry, &ascii_units("p"));
             let p_units = match p {
                 Some(v) if js_typeof(v) == "string" => {
-                    crate::js::string_units(v).unwrap_or_default()
+                    js_bridge::js::string_units(v).unwrap_or_default()
                 }
                 _ => {
                     return Err(
@@ -640,7 +640,7 @@ fn apply_at(
             let op = require_operation(o.unwrap_or(&Value::Null))?;
             let v = member_get(entry, &ascii_units("v"))
                 .cloned()
-                .unwrap_or_else(crate::js::undefined);
+                .unwrap_or_else(js_bridge::js::undefined);
             apply_at(document, &p_units, &op, &v)?;
         }
         return Ok(());
@@ -746,7 +746,7 @@ fn apply_to_object(
     if op_is(operation, "append") {
         // hasOwn guaranteed for non-add; append on existing key.
         let k = existing.unwrap_or_default();
-        let cur = target.get(&k).cloned().unwrap_or_else(crate::js::undefined);
+        let cur = target.get(&k).cloned().unwrap_or_else(js_bridge::js::undefined);
         let nv = append_value(&cur, value)?;
         target.insert(k, nv);
     } else {
@@ -776,20 +776,20 @@ fn apply_delta(
     let op_val = match o_member {
         Some(v) => {
             let units = require_operation(v)?;
-            crate::js::utf16_string(&units)
+            js_bridge::js::utf16_string(&units)
         }
         None => last_operation.clone(),
     };
     if js_typeof(&path_val) != "string" || op_val.is_null() {
         return Err("ChatGPT Web delta requires a current or inherited path and operation".into());
     }
-    let path_units = crate::js::string_units(&path_val).unwrap_or_default();
-    let op_units = crate::js::string_units(&op_val).unwrap_or_default();
+    let path_units = js_bridge::js::string_units(&path_val).unwrap_or_default();
+    let op_units = js_bridge::js::string_units(&op_val).unwrap_or_default();
     *last_path = path_val;
     *last_operation = op_val;
     let v = member_get(value, &ascii_units("v"))
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     apply_at(document, &path_units, &op_units, &v)
 }
 
@@ -806,7 +806,7 @@ struct SseEvent {
 #[allow(unused_assignments)] // trailing dispatch!() resets state it never re-reads
 pub fn parse_chatgpt_web_encoded_item(encoded_item: &Value) -> Result<Value, String> {
     let raw = match js_typeof(encoded_item) {
-        "string" => crate::js::string_units(encoded_item).unwrap_or_default(),
+        "string" => js_bridge::js::string_units(encoded_item).unwrap_or_default(),
         "object" if encoded_item.is_null() => {
             return Err("TypeError: Cannot read properties of null (reading 'replace')".into());
         }
@@ -915,8 +915,8 @@ pub fn parse_chatgpt_web_encoded_item(encoded_item: &Value) -> Result<Value, Str
         .into_iter()
         .map(|e| {
             let mut o = Map::new();
-            o.insert("event".into(), crate::js::utf16_string(&e.event));
-            o.insert("data".into(), crate::js::utf16_string(&e.data));
+            o.insert("event".into(), js_bridge::js::utf16_string(&e.event));
+            o.insert("data".into(), js_bridge::js::utf16_string(&e.data));
             if let Some(j) = e.json {
                 o.insert("json".into(), j);
             }
@@ -980,13 +980,13 @@ pub fn decoder_ingest(state: &Value, encoded_item: &Value) -> Result<Value, Stri
 
     for event in &events {
         let ev_name = member_get(event, &ascii_units("event"))
-            .and_then(crate::js::string_units)
+            .and_then(js_bridge::js::string_units)
             .unwrap_or_default();
         if ev_name == ascii_units("delta_encoding") {
             // event.json !== "v1" — absent json → undefined ≠ "v1".
             let json = member_get(event, &ascii_units("json"));
             let is_v1 = matches!(json, Some(v) if js_typeof(v) == "string"
-                && crate::js::string_units(v).unwrap_or_default() == ascii_units("v1"));
+                && js_bridge::js::string_units(v).unwrap_or_default() == ascii_units("v1"));
             if !is_v1 {
                 let shown = json.map(js_str_lossy).unwrap_or_else(|| "undefined".into());
                 error = Some(format!("Unsupported ChatGPT Web delta encoding: {}", shown));
@@ -1001,7 +1001,7 @@ pub fn decoder_ingest(state: &Value, encoded_item: &Value) -> Result<Value, Stri
         if ev_name == ascii_units("delta") {
             let json = member_get(event, &ascii_units("json"))
                 .cloned()
-                .unwrap_or_else(crate::js::undefined);
+                .unwrap_or_else(js_bridge::js::undefined);
             match apply_delta(&mut document, &mut last_path, &mut last_operation, &json) {
                 Ok(()) => changed = true,
                 Err(e) => {

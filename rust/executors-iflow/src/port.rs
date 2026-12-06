@@ -11,8 +11,7 @@
 use serde_json::{Map, Value, json};
 use sha2::{Digest, Sha256};
 
-use crate::js;
-
+use js_bridge::js;
 /// JS truthiness of a JSON value (undefined marker counts as falsy).
 fn truthy(v: &Value) -> bool {
     match v {

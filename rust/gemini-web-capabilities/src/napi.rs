@@ -6,7 +6,8 @@
 use napi_derive::napi;
 use serde_json::Value;
 
-use crate::{js, port};
+use crate::port;
+use js_bridge::js;
 
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
     payload

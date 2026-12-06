@@ -63,7 +63,7 @@ fn js_truthy(v: &Value) -> bool {
         "object" => v != &Value::Null,
         "boolean" => v == &Value::Bool(true),
         "number" => match marker(v) {
-            Some(("$num", n)) => match crate::js::string_units(n)
+            Some(("$num", n)) => match js_bridge::js::string_units(n)
                 .map(|u| u.iter().map(|&c| c as u8 as char).collect::<String>())
             {
                 Some(s) if s == "NaN" => false,
@@ -92,12 +92,12 @@ fn string_units_of(v: &Value) -> Vec<u16> {
                     .collect()
             })
             .unwrap_or_default(),
-        _ => crate::js::string_units(v).unwrap_or_default(),
+        _ => js_bridge::js::string_units(v).unwrap_or_default(),
     }
 }
 
 fn units_str(u: &[u16]) -> String {
-    crate::utf16::slice(u, 0, u.len())
+    js_bridge::utf16::slice(u, 0, u.len())
 }
 
 fn u16s(s: &str) -> Vec<u16> {
@@ -105,7 +105,7 @@ fn u16s(s: &str) -> Vec<u16> {
 }
 
 fn val_of(u: &[u16]) -> Value {
-    crate::js::utf16_string(u)
+    js_bridge::js::utf16_string(u)
 }
 
 /// JS `String(value)` / template ToString — returns UTF-16 units.
@@ -150,7 +150,7 @@ fn js_to_string_units(v: &Value) -> Result<Vec<u16>, String> {
         })),
         "number" => {
             let f = js_number_value(v);
-            Ok(u16s(&crate::js::number_to_string(f)))
+            Ok(u16s(&js_bridge::js::number_to_string(f)))
         }
         "string" => Ok(string_units_of(v)),
         "bigint" => {
@@ -540,7 +540,7 @@ pub fn clamp_responses_call_id(id: Value, entropy: Option<Value>) -> Result<Valu
     if !is_str || units.is_empty() {
         let now = entropy_now(&entropy);
         let seq = RESPONSES_CALL_ID_SEQ.fetch_add(1, Ordering::SeqCst) + 1;
-        let s = format!("call_{}_{}", crate::js::number_to_string(now), seq);
+        let s = format!("call_{}_{}", js_bridge::js::number_to_string(now), seq);
         return Ok(val_of(&u16s(&s)));
     }
     if units.len() > 64 {
@@ -700,7 +700,7 @@ fn js_json_stringify(v: &Value) -> Result<Option<Vec<u16>>, String> {
             if !f.is_finite() {
                 return Ok(Some(u16s("null")));
             }
-            Ok(Some(u16s(&crate::js::number_to_string(f))))
+            Ok(Some(u16s(&js_bridge::js::number_to_string(f))))
         }
         "string" => Ok(Some(json_quote_str(&string_units_of(v)))),
         "bigint" => Err("TypeError: Do not know how to serialize a BigInt".into()),
@@ -719,7 +719,7 @@ pub fn coerce_responses_arguments(value: Value) -> Result<Value, String> {
     if js_typeof(&value) != "string" {
         return match js_json_stringify(&value) {
             Ok(Some(u)) => Ok(val_of(&u)),
-            Ok(None) => Ok(crate::js::undefined()),
+            Ok(None) => Ok(js_bridge::js::undefined()),
             Err(_) => Ok(Value::String("{}".into())),
         };
     }
@@ -770,7 +770,7 @@ pub fn coerce_responses_output(value: Value) -> Result<Value, String> {
     }
     match js_json_stringify(&value) {
         Ok(Some(u)) => Ok(val_of(&u)),
-        Ok(None) => Ok(crate::js::undefined()),
+        Ok(None) => Ok(js_bridge::js::undefined()),
         Err(_) => Ok(val_of(&js_to_string_units(&value)?)),
     }
 }
@@ -811,7 +811,7 @@ pub fn convert_responses_api_format(body: Value) -> Result<Value, String> {
         Value::String(s) => {
             // {...string} → index keys of UTF-16 units
             let mut mm = Map::new();
-            for (i, u) in crate::js::string_units(&Value::String(s.clone()))
+            for (i, u) in js_bridge::js::string_units(&Value::String(s.clone()))
                 .unwrap_or_default()
                 .iter()
                 .enumerate()
@@ -873,7 +873,7 @@ pub fn convert_responses_api_format(body: Value) -> Result<Value, String> {
                         let ct = js_prop_read(c, "type")?;
                         let ct_s = ct.and_then(|x| {
                             if js_typeof(x) == "string" {
-                                crate::js::string_units(x)
+                                js_bridge::js::string_units(x)
                             } else {
                                 None
                             }
@@ -887,7 +887,7 @@ pub fn convert_responses_api_format(body: Value) -> Result<Value, String> {
                                     "text",
                                     js_prop_read(c, "text")?
                                         .cloned()
-                                        .unwrap_or_else(crate::js::undefined),
+                                        .unwrap_or_else(js_bridge::js::undefined),
                                 );
                                 out.push(Value::Object(m));
                             }
@@ -922,7 +922,7 @@ pub fn convert_responses_api_format(body: Value) -> Result<Value, String> {
                     }
                     Value::Array(out)
                 }
-                other => other.unwrap_or_else(crate::js::undefined),
+                other => other.unwrap_or_else(js_bridge::js::undefined),
             };
             let mut msg = Map::new();
             js_set(
@@ -930,7 +930,7 @@ pub fn convert_responses_api_format(body: Value) -> Result<Value, String> {
                 "role",
                 js_prop_read(item, "role")?
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined),
+                    .unwrap_or_else(js_bridge::js::undefined),
             );
             js_set(&mut msg, "content", content_out);
             push_msg(&mut result_map, Value::Object(msg));
@@ -962,7 +962,7 @@ pub fn convert_responses_api_format(body: Value) -> Result<Value, String> {
                 "arguments",
                 js_prop_read(item, "arguments")?
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined),
+                    .unwrap_or_else(js_bridge::js::undefined),
             );
             let mut tc = Map::new();
             js_set(
@@ -970,7 +970,7 @@ pub fn convert_responses_api_format(body: Value) -> Result<Value, String> {
                 "id",
                 js_prop_read(item, "call_id")?
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined),
+                    .unwrap_or_else(js_bridge::js::undefined),
             );
             js_set(&mut tc, "type", Value::String("function".into()));
             js_set(&mut tc, "function", Value::Object(f));
@@ -988,10 +988,10 @@ pub fn convert_responses_api_format(body: Value) -> Result<Value, String> {
                 Some(o) if js_typeof(&o) == "string" => o,
                 Some(o) => match js_json_stringify(&o) {
                     Ok(Some(u)) => val_of(&u),
-                    Ok(None) => crate::js::undefined(),
+                    Ok(None) => js_bridge::js::undefined(),
                     Err(e) => return Err(e),
                 },
-                None => crate::js::undefined(), // JSON.stringify(undefined) → undefined
+                None => js_bridge::js::undefined(), // JSON.stringify(undefined) → undefined
             };
             let mut tr = Map::new();
             js_set(&mut tr, "role", Value::String("tool".into()));
@@ -1000,7 +1000,7 @@ pub fn convert_responses_api_format(body: Value) -> Result<Value, String> {
                 "tool_call_id",
                 js_prop_read(item, "call_id")?
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined),
+                    .unwrap_or_else(js_bridge::js::undefined),
             );
             js_set(&mut tr, "content", content);
             pending_tool_results.push(Value::Object(tr));

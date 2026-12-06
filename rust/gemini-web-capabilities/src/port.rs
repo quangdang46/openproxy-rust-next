@@ -18,9 +18,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
@@ -39,7 +39,7 @@ fn member_get<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
         for pair in entries {
             if let Some(arr) = pair.as_array()
                 && arr.len() == 2
-                && let Some(u) = crate::js::string_units(&arr[0])
+                && let Some(u) = js_bridge::js::string_units(&arr[0])
                 && u == ku
             {
                 return Some(&arr[1]);
@@ -63,7 +63,7 @@ fn normalize_string(v: &Value) -> Option<String> {
     if js_typeof(v) != "string" {
         return None;
     }
-    let units = crate::js::string_units(v).unwrap_or_default();
+    let units = js_bridge::js::string_units(v).unwrap_or_default();
     let mut a = 0usize;
     let mut b = units.len();
     while a < b && is_js_ws(units[a]) {

@@ -9,7 +9,7 @@ use napi_derive::napi;
 use serde_json::Value;
 
 use crate::port;
-use crate::wire;
+use js_bridge::wire;
 
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
     payload
@@ -46,9 +46,9 @@ async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -
 #[napi(js_name = "buildGeminiPrompt")]
 pub fn build_gemini_prompt(messages: String) -> napi::Result<String> {
     run(move || {
-        let messages = crate::js::from_json(&messages)?;
+        let messages = js_bridge::js::from_json(&messages)?;
         let out = port::build_gemini_prompt(messages)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -56,9 +56,9 @@ pub fn build_gemini_prompt(messages: String) -> napi::Result<String> {
 #[napi(js_name = "buildGeminiToolPrompt")]
 pub fn build_gemini_tool_prompt(effective_messages: String) -> napi::Result<String> {
     run(move || {
-        let effective_messages = crate::js::from_json(&effective_messages)?;
+        let effective_messages = js_bridge::js::from_json(&effective_messages)?;
         let out = port::build_gemini_tool_prompt(effective_messages)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -73,12 +73,12 @@ pub async fn build_gemini_tool_response(
     created: String,
 ) -> napi::Result<String> {
     run_async(async move {
-        let response_text = crate::js::from_json(&response_text)?;
-        let requested_tools = crate::js::from_json(&requested_tools)?;
-        let stream = crate::js::from_json(&stream)?;
-        let model = crate::js::from_json(&model)?;
-        let cid = crate::js::from_json(&cid)?;
-        let created = crate::js::from_json(&created)?;
+        let response_text = js_bridge::js::from_json(&response_text)?;
+        let requested_tools = js_bridge::js::from_json(&requested_tools)?;
+        let stream = js_bridge::js::from_json(&stream)?;
+        let model = js_bridge::js::from_json(&model)?;
+        let cid = js_bridge::js::from_json(&cid)?;
+        let created = js_bridge::js::from_json(&created)?;
         let out = port::build_gemini_tool_response(
             response_text,
             requested_tools,
@@ -88,7 +88,7 @@ pub async fn build_gemini_tool_response(
             created,
         )
         .await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -151,7 +151,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -161,19 +161,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -198,31 +198,31 @@ fn wire_io(
     })
 }
 
-static S_BUILD_GEMINI_PROMPT_0: wire::Schema = wire::Schema::Dyn;
-static S_BUILD_GEMINI_PROMPT_OUT: wire::Schema = wire::Schema::Dyn;
+static S_BUILD_GEMINI_PROMPT_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_BUILD_GEMINI_PROMPT_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `buildGeminiPrompt` over the binary wire.
 #[napi(js_name = "buildGeminiPromptWire")]
 pub fn build_gemini_prompt_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let messages: serde_json::Value = wire::read_value(r, &S_BUILD_GEMINI_PROMPT_0)?;
+        let messages: serde_json::Value = js_bridge::wire::read_value(r, &S_BUILD_GEMINI_PROMPT_0)?;
         let out = &port::build_gemini_prompt(messages)?;
-        wire::write_value(w, out, &S_BUILD_GEMINI_PROMPT_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_BUILD_GEMINI_PROMPT_OUT)?;
         Ok(())
     })
 }
 
-static S_BUILD_GEMINI_TOOL_PROMPT_0: wire::Schema = wire::Schema::Dyn;
-static S_BUILD_GEMINI_TOOL_PROMPT_OUT: wire::Schema = wire::Schema::Dyn;
+static S_BUILD_GEMINI_TOOL_PROMPT_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_BUILD_GEMINI_TOOL_PROMPT_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `buildGeminiToolPrompt` over the binary wire.
 #[napi(js_name = "buildGeminiToolPromptWire")]
 pub fn build_gemini_tool_prompt_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
         let effective_messages: serde_json::Value =
-            wire::read_value(r, &S_BUILD_GEMINI_TOOL_PROMPT_0)?;
+            js_bridge::wire::read_value(r, &S_BUILD_GEMINI_TOOL_PROMPT_0)?;
         let out = &port::build_gemini_tool_prompt(effective_messages)?;
-        wire::write_value(w, out, &S_BUILD_GEMINI_TOOL_PROMPT_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_BUILD_GEMINI_TOOL_PROMPT_OUT)?;
         Ok(())
     })
 }

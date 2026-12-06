@@ -14,11 +14,11 @@ use serde_json::{Map, Value};
 const BASE64_BLOCK_SIZE: usize = 4;
 
 fn undef() -> Value {
-    crate::js::undefined()
+    js_bridge::js::undefined()
 }
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn js_truthy(v: &Value) -> bool {
@@ -43,7 +43,7 @@ fn js_to_string(v: &Value) -> String {
     match v {
         Value::Null => "null".to_string(),
         Value::Bool(b) => b.to_string(),
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Value::String(s) => s.clone(),
         Value::Array(a) => a
             .iter()

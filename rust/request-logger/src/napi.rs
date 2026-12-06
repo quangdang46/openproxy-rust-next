@@ -3,10 +3,7 @@
 
 use napi_derive::napi;
 
-pub mod js;
 pub mod port;
-pub mod utf16;
-
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
     payload
         .downcast_ref::<&str>()
@@ -47,7 +44,7 @@ pub async fn create_request_logger(
 ) -> napi::Result<String> {
     run_async(async move {
         let out = port::create_request_logger(source_format, target_format, model).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -56,16 +53,16 @@ pub async fn create_request_logger(
 #[napi(js_name = "logError")]
 pub fn log_error(provider: String, arg1: String) -> napi::Result<String> {
     run(move || {
-        let provider = crate::js::from_json(&provider)?;
-        let arg1 = crate::js::from_json(&arg1)?;
+        let provider = js_bridge::js::from_json(&provider)?;
+        let arg1 = js_bridge::js::from_json(&arg1)?;
         let mut stdout = String::new();
         let (ret, error): (serde_json::Value, Option<String>) =
             match port::log_error(provider, arg1, &mut stdout) {
-                Ok(_) => (crate::js::undefined(), None),
-                Err(e) => (crate::js::undefined(), Some(e)),
+                Ok(_) => (js_bridge::js::undefined(), None),
+                Err(e) => (js_bridge::js::undefined(), Some(e)),
             };
         let after = serde_json::Map::new();
-        crate::js::to_json(
+        js_bridge::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
         )
     })

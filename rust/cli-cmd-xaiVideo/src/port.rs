@@ -37,7 +37,7 @@ fn js_typeof(v: &Value) -> &'static str {
 }
 
 fn units_of(v: &Value) -> Vec<u16> {
-    crate::js::string_units(v).unwrap_or_default()
+    js_bridge::js::string_units(v).unwrap_or_default()
 }
 
 fn ascii_lower(u: u16) -> u16 {
@@ -89,7 +89,7 @@ fn js_to_string_units(v: &Value) -> Vec<u16> {
     match js_typeof(v) {
         "undefined" => Vec::new(),
         "string" => units_of(v),
-        "number" => crate::js::number_to_string(crate::js::as_number(v).unwrap_or(f64::NAN))
+        "number" => js_bridge::js::number_to_string(js_bridge::js::as_number(v).unwrap_or(f64::NAN))
             .encode_utf16()
             .collect(),
         "boolean" => {
@@ -121,7 +121,7 @@ fn js_to_string_units(v: &Value) -> Vec<u16> {
                     if i > 0 {
                         out.push(b',' as u16);
                     }
-                    if x.is_null() || crate::js::is_undefined(x) {
+                    if x.is_null() || js_bridge::js::is_undefined(x) {
                         continue;
                     }
                     out.extend(js_to_string_units(x));
@@ -202,10 +202,10 @@ fn redact_bearer(units: &[u16]) -> Vec<u16> {
 /// Port of `sanitizeText` (`cli/src/cli/commands/xaiVideo.js:46`).
 pub fn sanitize_text(text: Value) -> Result<Value, String> {
     // `String(text ?? "")` — null/undefined -> "".
-    let source = if text.is_null() || crate::js::is_undefined(&text) {
+    let source = if text.is_null() || js_bridge::js::is_undefined(&text) {
         Vec::new()
     } else {
         js_to_string_units(&text)
     };
-    Ok(crate::js::utf16_string(&redact_bearer(&source)))
+    Ok(js_bridge::js::utf16_string(&redact_bearer(&source)))
 }

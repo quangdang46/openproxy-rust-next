@@ -31,7 +31,7 @@ fn crc32_bytes(data: &[u8]) -> u32 {
 }
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 /// Marker unwrap: `{"$bytes": [u8…]}` → bytes (Uint8Array across the
@@ -110,7 +110,7 @@ fn to_number(v: &Value) -> f64 {
                 .map(|x| match x {
                     Value::Null => String::new(),
                     Value::Bool(b) => b.to_string(),
-                    Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+                    Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
                     Value::String(s) => s.clone(),
                     _ => String::new(),
                 })
@@ -119,9 +119,9 @@ fn to_number(v: &Value) -> f64 {
             js_str_to_number(&joined)
         }
         Value::Object(o) => {
-            if let Some(n) = crate::js::as_number(v) {
+            if let Some(n) = js_bridge::js::as_number(v) {
                 n
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 js_str_to_number(&String::from_utf16_lossy(&units))
             } else if o.contains_key("$bytes") {
                 // Uint8Array → "1,2,3" join
@@ -151,7 +151,7 @@ fn iter_bytes(v: &Value) -> Result<Vec<Value>, String> {
             if let Some(b) = as_bytes(v) {
                 return Ok(b.into_iter().map(Value::from).collect());
             }
-            if let Some(units) = crate::js::string_units(v) {
+            if let Some(units) = js_bridge::js::string_units(v) {
                 let s = String::from_utf16_lossy(&units);
                 return Ok(s.chars().map(|c| Value::String(c.to_string())).collect());
             }
@@ -177,7 +177,7 @@ fn iter_bytes(v: &Value) -> Result<Vec<Value>, String> {
                     .cloned()
                     .unwrap_or_default());
             }
-            if crate::js::as_number(v).is_some() {
+            if js_bridge::js::as_number(v).is_some() {
                 return Err("TypeError: bytes is not iterable".to_string());
             }
             Err("TypeError: bytes is not iterable".to_string())
@@ -218,7 +218,7 @@ fn js_to_string(v: &Value) -> String {
     match v {
         Value::Null => "null".to_string(),
         Value::Bool(b) => b.to_string(),
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Value::String(s) => s.clone(),
         Value::Array(items) => items
             .iter()
@@ -232,9 +232,9 @@ fn js_to_string(v: &Value) -> String {
             .collect::<Vec<_>>()
             .join(","),
         Value::Object(_) => {
-            if let Some(n) = crate::js::as_number(v) {
-                crate::js::number_to_string(n)
-            } else if let Some(units) = crate::js::string_units(v) {
+            if let Some(n) = js_bridge::js::as_number(v) {
+                js_bridge::js::number_to_string(n)
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 String::from_utf16_lossy(&units).to_string()
             } else if let Some(b) = as_bytes(v) {
                 b.iter()
@@ -295,7 +295,7 @@ fn write_json(v: &Value, out: &mut String) {
         Value::Number(n) => {
             let f = n.as_f64().unwrap_or(f64::NAN);
             if f.is_finite() {
-                out.push_str(&crate::js::number_to_string(f));
+                out.push_str(&js_bridge::js::number_to_string(f));
             } else {
                 out.push_str("null");
             }
@@ -328,15 +328,15 @@ fn write_json(v: &Value, out: &mut String) {
                 return;
             }
             if o.len() == 1 {
-                if let Some(n) = crate::js::as_number(v) {
+                if let Some(n) = js_bridge::js::as_number(v) {
                     if n.is_finite() {
-                        out.push_str(&crate::js::number_to_string(n));
+                        out.push_str(&js_bridge::js::number_to_string(n));
                     } else {
                         out.push_str("null");
                     }
                     return;
                 }
-                if let Some(s) = crate::js::string_units(v) {
+                if let Some(s) = js_bridge::js::string_units(v) {
                     out.push_str(
                         &serde_json::to_string(&String::from_utf16_lossy(&s)).unwrap_or_default(),
                     );
@@ -956,7 +956,7 @@ impl<'a> V8Json<'a> {
             JsonTok::Str => {
                 self.i += 1; // Consume(STRING)
                 let units = self.string_units()?;
-                Ok(crate::js::utf16_string(&units))
+                Ok(js_bridge::js::utf16_string(&units))
             }
             JsonTok::TrueLit => self.literal("true"),
             JsonTok::FalseLit => self.literal("false"),

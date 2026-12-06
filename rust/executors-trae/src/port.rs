@@ -9,8 +9,7 @@
 
 use serde_json::{Map, Value, json};
 
-use crate::js;
-
+use js_bridge::js;
 /// `obj[key]` — `null`/`undefined` throw the V8 TypeError, primitives yield
 /// `undefined`.
 fn prop_or_type_error<'a>(obj: &'a Value, key: &str) -> Result<Option<&'a Value>, String> {

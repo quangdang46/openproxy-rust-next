@@ -3,7 +3,8 @@
 
 use napi_derive::napi;
 
-use crate::{port, wire};
+use crate::port;
+use js_bridge::wire;
 
 #[allow(unused_imports)]
 use serde_json::Value;
@@ -30,10 +31,10 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 #[napi(js_name = "parseSSELine")]
 pub fn parse_sse_line(line: String, format: String) -> napi::Result<String> {
     run(move || {
-        let line = crate::js::from_json(&line)?;
-        let format = crate::js::from_json(&format)?;
+        let line = js_bridge::js::from_json(&line)?;
+        let format = js_bridge::js::from_json(&format)?;
         let out = port::parse_sse_line(line, Some(format))?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -41,10 +42,10 @@ pub fn parse_sse_line(line: String, format: String) -> napi::Result<String> {
 #[napi(js_name = "hasValuableContent")]
 pub fn has_valuable_content(chunk: String, format: String) -> napi::Result<String> {
     run(move || {
-        let chunk = crate::js::from_json(&chunk)?;
-        let format = crate::js::from_json(&format)?;
+        let chunk = js_bridge::js::from_json(&chunk)?;
+        let format = js_bridge::js::from_json(&format)?;
         let out = port::has_valuable_content(chunk, format)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -52,10 +53,10 @@ pub fn has_valuable_content(chunk: String, format: String) -> napi::Result<Strin
 #[napi(js_name = "ensureStreamToolCallIds")]
 pub fn ensure_stream_tool_call_ids(chunk: String, seen_ids: String) -> napi::Result<String> {
     run(move || {
-        let chunk = crate::js::from_json(&chunk)?;
-        let seen_ids = crate::js::from_json(&seen_ids)?;
+        let chunk = js_bridge::js::from_json(&chunk)?;
+        let seen_ids = js_bridge::js::from_json(&seen_ids)?;
         let out = port::ensure_stream_tool_call_ids(chunk, seen_ids)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -63,9 +64,9 @@ pub fn ensure_stream_tool_call_ids(chunk: String, seen_ids: String) -> napi::Res
 #[napi(js_name = "fixInvalidId")]
 pub fn fix_invalid_id(parsed: String) -> napi::Result<String> {
     run(move || {
-        let parsed = crate::js::from_json(&parsed)?;
+        let parsed = js_bridge::js::from_json(&parsed)?;
         let out = port::fix_invalid_id(parsed)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -75,10 +76,10 @@ pub fn fix_invalid_id(parsed: String) -> napi::Result<String> {
 #[napi(js_name = "ensureStreamToolCallIdsEdits")]
 pub fn ensure_stream_tool_call_ids_edits(chunk: String, seen_ids: String) -> napi::Result<String> {
     run(move || {
-        let chunk = crate::js::from_json(&chunk)?;
-        let seen_ids = crate::js::from_json(&seen_ids)?;
+        let chunk = js_bridge::js::from_json(&chunk)?;
+        let seen_ids = js_bridge::js::from_json(&seen_ids)?;
         let out = port::ensure_stream_tool_call_ids_edits(chunk, seen_ids)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -87,9 +88,9 @@ pub fn ensure_stream_tool_call_ids_edits(chunk: String, seen_ids: String) -> nap
 #[napi(js_name = "fixInvalidIdEdits")]
 pub fn fix_invalid_id_edits(parsed: String) -> napi::Result<String> {
     run(move || {
-        let parsed = crate::js::from_json(&parsed)?;
+        let parsed = js_bridge::js::from_json(&parsed)?;
         let out = port::fix_invalid_id_edits(parsed)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -97,10 +98,10 @@ pub fn fix_invalid_id_edits(parsed: String) -> napi::Result<String> {
 #[napi(js_name = "formatSSE")]
 pub fn format_sse(data: String, source_format: String) -> napi::Result<String> {
     run(move || {
-        let data = crate::js::from_json(&data)?;
-        let source_format = crate::js::from_json(&source_format)?;
+        let data = js_bridge::js::from_json(&data)?;
+        let source_format = js_bridge::js::from_json(&source_format)?;
         let out = port::format_sse(data, source_format)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -112,11 +113,11 @@ pub fn build_stream_error_bytes(
     client_format: String,
 ) -> napi::Result<String> {
     run(move || {
-        let status_code = crate::js::from_json(&status_code)?;
-        let message = crate::js::from_json(&message)?;
-        let client_format = crate::js::from_json(&client_format)?;
+        let status_code = js_bridge::js::from_json(&status_code)?;
+        let message = js_bridge::js::from_json(&message)?;
+        let client_format = js_bridge::js::from_json(&client_format)?;
         let out = port::build_stream_error_bytes(status_code, message, client_format)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -164,7 +165,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -174,19 +175,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -211,97 +212,97 @@ fn wire_io(
     })
 }
 
-static S_PARSE_SSE_LINE_0: wire::Schema = wire::Schema::Dyn;
-static S_PARSE_SSE_LINE_OUT: wire::Schema = wire::Schema::Dyn;
+static S_PARSE_SSE_LINE_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_PARSE_SSE_LINE_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `parseSSELine` over the binary wire.
 #[napi(js_name = "parseSSELineWire")]
 pub fn parse_sse_line_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let line: serde_json::Value = wire::read_value(r, &S_PARSE_SSE_LINE_0)?;
-        let format: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
+        let line: serde_json::Value = js_bridge::wire::read_value(r, &S_PARSE_SSE_LINE_0)?;
+        let format: Option<serde_json::Value> = js_bridge::wire::read_dyn_opt(r)?;
         let out = &port::parse_sse_line(line, format)?;
-        wire::write_value(w, out, &S_PARSE_SSE_LINE_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_PARSE_SSE_LINE_OUT)?;
         Ok(())
     })
 }
 
-static S_HAS_VALUABLE_CONTENT_0: wire::Schema = wire::Schema::Dyn;
-static S_HAS_VALUABLE_CONTENT_1: wire::Schema = wire::Schema::Dyn;
-static S_HAS_VALUABLE_CONTENT_OUT: wire::Schema = wire::Schema::Dyn;
+static S_HAS_VALUABLE_CONTENT_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_HAS_VALUABLE_CONTENT_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_HAS_VALUABLE_CONTENT_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `hasValuableContent` over the binary wire.
 #[napi(js_name = "hasValuableContentWire")]
 pub fn has_valuable_content_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let chunk: serde_json::Value = wire::read_value(r, &S_HAS_VALUABLE_CONTENT_0)?;
-        let format: serde_json::Value = wire::read_value(r, &S_HAS_VALUABLE_CONTENT_1)?;
+        let chunk: serde_json::Value = js_bridge::wire::read_value(r, &S_HAS_VALUABLE_CONTENT_0)?;
+        let format: serde_json::Value = js_bridge::wire::read_value(r, &S_HAS_VALUABLE_CONTENT_1)?;
         let out = &port::has_valuable_content(chunk, format)?;
-        wire::write_value(w, out, &S_HAS_VALUABLE_CONTENT_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_HAS_VALUABLE_CONTENT_OUT)?;
         Ok(())
     })
 }
 
-static S_ENSURE_STREAM_TOOL_CALL_IDS_0: wire::Schema = wire::Schema::Dyn;
-static S_ENSURE_STREAM_TOOL_CALL_IDS_1: wire::Schema = wire::Schema::Dyn;
-static S_ENSURE_STREAM_TOOL_CALL_IDS_OUT: wire::Schema = wire::Schema::Dyn;
+static S_ENSURE_STREAM_TOOL_CALL_IDS_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_ENSURE_STREAM_TOOL_CALL_IDS_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_ENSURE_STREAM_TOOL_CALL_IDS_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `ensureStreamToolCallIds` over the binary wire.
 #[napi(js_name = "ensureStreamToolCallIdsWire")]
 pub fn ensure_stream_tool_call_ids_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let chunk: serde_json::Value = wire::read_value(r, &S_ENSURE_STREAM_TOOL_CALL_IDS_0)?;
-        let seen_ids: serde_json::Value = wire::read_value(r, &S_ENSURE_STREAM_TOOL_CALL_IDS_1)?;
+        let chunk: serde_json::Value = js_bridge::wire::read_value(r, &S_ENSURE_STREAM_TOOL_CALL_IDS_0)?;
+        let seen_ids: serde_json::Value = js_bridge::wire::read_value(r, &S_ENSURE_STREAM_TOOL_CALL_IDS_1)?;
         let out = &port::ensure_stream_tool_call_ids(chunk, seen_ids)?;
-        wire::write_value(w, out, &S_ENSURE_STREAM_TOOL_CALL_IDS_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_ENSURE_STREAM_TOOL_CALL_IDS_OUT)?;
         Ok(())
     })
 }
 
-static S_FIX_INVALID_ID_0: wire::Schema = wire::Schema::Dyn;
-static S_FIX_INVALID_ID_OUT: wire::Schema = wire::Schema::Dyn;
+static S_FIX_INVALID_ID_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_FIX_INVALID_ID_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `fixInvalidId` over the binary wire.
 #[napi(js_name = "fixInvalidIdWire")]
 pub fn fix_invalid_id_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let parsed: serde_json::Value = wire::read_value(r, &S_FIX_INVALID_ID_0)?;
+        let parsed: serde_json::Value = js_bridge::wire::read_value(r, &S_FIX_INVALID_ID_0)?;
         let out = &port::fix_invalid_id(parsed)?;
-        wire::write_value(w, out, &S_FIX_INVALID_ID_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_FIX_INVALID_ID_OUT)?;
         Ok(())
     })
 }
 
-static S_FORMAT_SSE_0: wire::Schema = wire::Schema::Dyn;
-static S_FORMAT_SSE_1: wire::Schema = wire::Schema::Dyn;
-static S_FORMAT_SSE_OUT: wire::Schema = wire::Schema::Dyn;
+static S_FORMAT_SSE_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_FORMAT_SSE_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_FORMAT_SSE_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `formatSSE` over the binary wire.
 #[napi(js_name = "formatSSEWire")]
 pub fn format_sse_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let data: serde_json::Value = wire::read_value(r, &S_FORMAT_SSE_0)?;
-        let source_format: serde_json::Value = wire::read_value(r, &S_FORMAT_SSE_1)?;
+        let data: serde_json::Value = js_bridge::wire::read_value(r, &S_FORMAT_SSE_0)?;
+        let source_format: serde_json::Value = js_bridge::wire::read_value(r, &S_FORMAT_SSE_1)?;
         let out = &port::format_sse(data, source_format)?;
-        wire::write_value(w, out, &S_FORMAT_SSE_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_FORMAT_SSE_OUT)?;
         Ok(())
     })
 }
 
-static S_BUILD_STREAM_ERROR_BYTES_0: wire::Schema = wire::Schema::Dyn;
-static S_BUILD_STREAM_ERROR_BYTES_1: wire::Schema = wire::Schema::Dyn;
-static S_BUILD_STREAM_ERROR_BYTES_2: wire::Schema = wire::Schema::Dyn;
-static S_BUILD_STREAM_ERROR_BYTES_OUT: wire::Schema = wire::Schema::Dyn;
+static S_BUILD_STREAM_ERROR_BYTES_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_BUILD_STREAM_ERROR_BYTES_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_BUILD_STREAM_ERROR_BYTES_2: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_BUILD_STREAM_ERROR_BYTES_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `buildStreamErrorBytes` over the binary wire.
 #[napi(js_name = "buildStreamErrorBytesWire")]
 pub fn build_stream_error_bytes_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let status_code: serde_json::Value = wire::read_value(r, &S_BUILD_STREAM_ERROR_BYTES_0)?;
-        let message: serde_json::Value = wire::read_value(r, &S_BUILD_STREAM_ERROR_BYTES_1)?;
-        let client_format: serde_json::Value = wire::read_value(r, &S_BUILD_STREAM_ERROR_BYTES_2)?;
+        let status_code: serde_json::Value = js_bridge::wire::read_value(r, &S_BUILD_STREAM_ERROR_BYTES_0)?;
+        let message: serde_json::Value = js_bridge::wire::read_value(r, &S_BUILD_STREAM_ERROR_BYTES_1)?;
+        let client_format: serde_json::Value = js_bridge::wire::read_value(r, &S_BUILD_STREAM_ERROR_BYTES_2)?;
         let out = &port::build_stream_error_bytes(status_code, message, client_format)?;
-        wire::write_value(w, out, &S_BUILD_STREAM_ERROR_BYTES_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_BUILD_STREAM_ERROR_BYTES_OUT)?;
         Ok(())
     })
 }

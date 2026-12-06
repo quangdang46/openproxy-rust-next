@@ -8,7 +8,7 @@ use serde_json::{Map, Value, json};
 use std::sync::LazyLock;
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn js_truthy(v: &Value) -> bool {
@@ -18,10 +18,10 @@ fn js_truthy(v: &Value) -> bool {
         Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0 && !f.is_nan()),
         Value::String(s) => !s.is_empty(),
         Value::Array(_) | Value::Object(_) => {
-            if let Some(f) = crate::js::as_number(v) {
+            if let Some(f) = js_bridge::js::as_number(v) {
                 return f != 0.0 && !f.is_nan();
             }
-            if let Some(u) = crate::js::string_units(v) {
+            if let Some(u) = js_bridge::js::string_units(v) {
                 return !u.is_empty();
             }
             !is_undef(v)
@@ -41,7 +41,7 @@ fn prop<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
 fn js_str(v: &Value) -> Option<String> {
     match v {
         Value::String(s) => Some(s.clone()),
-        _ => crate::js::string_units(v).map(|u| String::from_utf16_lossy(&u)),
+        _ => js_bridge::js::string_units(v).map(|u| String::from_utf16_lossy(&u)),
     }
 }
 
@@ -56,7 +56,7 @@ fn strict_eq_val(a: &Value, b: &Value) -> bool {
     if is_undef(a) || is_undef(b) {
         return is_undef(a) && is_undef(b);
     }
-    match (crate::js::as_number(a), crate::js::as_number(b)) {
+    match (js_bridge::js::as_number(a), js_bridge::js::as_number(b)) {
         (Some(x), Some(y)) => return x == y,
         (Some(_), None) | (None, Some(_)) => return false,
         (None, None) => {}
@@ -81,7 +81,7 @@ fn js_to_string(v: &Value) -> String {
     match v {
         Value::Null => "null".to_string(),
         Value::Bool(b) => b.to_string(),
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Value::String(s) => s.clone(),
         Value::Array(a) => a
             .iter()
@@ -96,10 +96,10 @@ fn js_to_string(v: &Value) -> String {
             .join(","),
         Value::Object(o) => {
             if o.len() == 1 {
-                if let Some(x) = crate::js::as_number(v) {
-                    return crate::js::number_to_string(x);
+                if let Some(x) = js_bridge::js::as_number(v) {
+                    return js_bridge::js::number_to_string(x);
                 }
-                if let Some(u) = crate::js::string_units(v) {
+                if let Some(u) = js_bridge::js::string_units(v) {
                     return String::from_utf16_lossy(&u);
                 }
             }
@@ -119,7 +119,7 @@ fn type_error_not_fn(recv: &str) -> String {
 // ---- embedded PROVIDERS -----------------------------------------------------
 
 static PROVIDERS: LazyLock<Value> = LazyLock::new(|| {
-    crate::js::from_json(include_str!("../providers.json")).expect("providers.json")
+    js_bridge::js::from_json(include_str!("../providers.json")).expect("providers.json")
 });
 
 /// `PROVIDERS[key]` — JS semantics: inherited props (`__proto__`, `constructor`,
@@ -312,9 +312,9 @@ fn model_includes_slash(body: &Value) -> Result<bool, String> {
     if model.is_null() {
         return Ok(false); // `null?.includes` short-circuits → undefined
     }
-    if let Some(u) = crate::js::string_units(model) {
+    if let Some(u) = js_bridge::js::string_units(model) {
         let needle = lit("/");
-        return Ok(crate::utf16::index_of(&u, &needle, 0).is_some());
+        return Ok(js_bridge::utf16::index_of(&u, &needle, 0).is_some());
     }
     if let Value::Array(a) = model {
         // Array.prototype.includes — SameValueZero vs "/"
@@ -374,7 +374,7 @@ pub fn is_last_message_from_user(body: Value) -> Result<Value, String> {
 /// others→undefined. Returns the raw length *value* for truthiness check.
 fn js_length(v: &Value) -> Option<Value> {
     match v {
-        Value::String(_) => crate::js::string_units(v).map(|u| json!(u.len())),
+        Value::String(_) => js_bridge::js::string_units(v).map(|u| json!(u.len())),
         Value::Array(a) => Some(json!(a.len())),
         Value::Object(_) => prop(v, "length").cloned(),
         _ => None,

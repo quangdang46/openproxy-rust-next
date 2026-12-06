@@ -72,26 +72,26 @@ pub const OBJECT_PROTO_KEYS: &[&str] = &[
 fn to_property_key(v: &Value) -> String {
     match v {
         Value::String(s) => s.clone(),
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Value::Bool(b) => b.to_string(),
         Value::Null => "null".to_string(),
         Value::Array(a) => a
             .iter()
             .map(|x| match x {
                 Value::Null => String::new(),
-                v if crate::js::is_undefined(v) => String::new(),
+                v if js_bridge::js::is_undefined(v) => String::new(),
                 v => to_property_key_primitive(v),
             })
             .collect::<Vec<_>>()
             .join(","),
         Value::Object(o) => {
-            if crate::js::is_undefined(v) {
+            if js_bridge::js::is_undefined(v) {
                 return "undefined".to_string();
             }
-            if let Some(n) = crate::js::as_number(v) {
-                return crate::js::number_to_string(n);
+            if let Some(n) = js_bridge::js::as_number(v) {
+                return js_bridge::js::number_to_string(n);
             }
-            if let Some(u) = crate::js::string_units(v) {
+            if let Some(u) = js_bridge::js::string_units(v) {
                 return String::from_utf16_lossy(&u);
             }
             if o.len() == 1 {
@@ -142,11 +142,11 @@ pub fn size_to_aspect_ratio(size: serde_json::Value) -> Result<serde_json::Value
         Value::String(s) => s.is_empty(),
         Value::Array(_) => false,
         Value::Object(_) => {
-            if crate::js::is_undefined(&size) {
+            if js_bridge::js::is_undefined(&size) {
                 true
-            } else if let Some(n) = crate::js::as_number(&size) {
+            } else if let Some(n) = js_bridge::js::as_number(&size) {
                 n == 0.0 || n.is_nan()
-            } else if let Some(u) = crate::js::string_units(&size) {
+            } else if let Some(u) = js_bridge::js::string_units(&size) {
                 u.is_empty()
             } else {
                 false
@@ -154,7 +154,7 @@ pub fn size_to_aspect_ratio(size: serde_json::Value) -> Result<serde_json::Value
         }
     };
     // `typeof size !== "string"`: only plain strings and `$utf16` markers.
-    let units = crate::js::string_units(&size);
+    let units = js_bridge::js::string_units(&size);
     let s = match units {
         Some(u) if !falsy => Some(String::from_utf16_lossy(&u)),
         _ => None,

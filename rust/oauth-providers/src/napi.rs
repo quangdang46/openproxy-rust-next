@@ -3,8 +3,8 @@
 
 use napi_derive::napi;
 
-use crate::{port, wire};
-
+use crate::port;
+use js_bridge::wire;
 
 #[allow(unused_imports)]
 use serde_json::Value;
@@ -44,10 +44,10 @@ async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -
 #[napi(js_name = "extractJsonPath")]
 pub fn extract_json_path(root: String, paths: String) -> napi::Result<String> {
     run(move || {
-        let root = crate::js::from_json(&root)?;
-        let paths = crate::js::from_json(&paths)?;
+        let root = js_bridge::js::from_json(&root)?;
+        let paths = js_bridge::js::from_json(&paths)?;
         let out = port::extract_json_path(root, paths)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -55,9 +55,9 @@ pub fn extract_json_path(root: String, paths: String) -> napi::Result<String> {
 #[napi(js_name = "getProvider")]
 pub fn get_provider(name: String) -> napi::Result<String> {
     run(move || {
-        let name = crate::js::from_json(&name)?;
+        let name = js_bridge::js::from_json(&name)?;
         let out = port::get_provider(name)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -66,7 +66,7 @@ pub fn get_provider(name: String) -> napi::Result<String> {
 pub fn get_provider_names() -> napi::Result<String> {
     run(move || {
         let out = port::get_provider_names()?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -78,11 +78,11 @@ pub async fn generate_auth_data(
     meta: String,
 ) -> napi::Result<String> {
     run_async(async move {
-        let provider_name = crate::js::from_json(&provider_name)?;
-        let redirect_uri = crate::js::from_json(&redirect_uri)?;
-        let meta = crate::js::from_json(&meta)?;
+        let provider_name = js_bridge::js::from_json(&provider_name)?;
+        let redirect_uri = js_bridge::js::from_json(&redirect_uri)?;
+        let meta = js_bridge::js::from_json(&meta)?;
         let out = port::generate_auth_data(provider_name, redirect_uri, meta).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -98,12 +98,12 @@ pub async fn exchange_tokens(
     meta: String,
 ) -> napi::Result<String> {
     run_async(async move {
-        let provider_name = crate::js::from_json(&provider_name)?;
-        let code = crate::js::from_json(&code)?;
-        let redirect_uri = crate::js::from_json(&redirect_uri)?;
-        let code_verifier = crate::js::from_json(&code_verifier)?;
-        let state = crate::js::from_json(&state)?;
-        let meta = crate::js::from_json(&meta)?;
+        let provider_name = js_bridge::js::from_json(&provider_name)?;
+        let code = js_bridge::js::from_json(&code)?;
+        let redirect_uri = js_bridge::js::from_json(&redirect_uri)?;
+        let code_verifier = js_bridge::js::from_json(&code_verifier)?;
+        let state = js_bridge::js::from_json(&state)?;
+        let meta = js_bridge::js::from_json(&meta)?;
         let out = port::exchange_tokens(
             provider_name,
             code,
@@ -113,7 +113,7 @@ pub async fn exchange_tokens(
             meta,
         )
         .await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -126,11 +126,11 @@ pub async fn request_device_code(
     options: String,
 ) -> napi::Result<String> {
     run_async(async move {
-        let provider_name = crate::js::from_json(&provider_name)?;
-        let code_challenge = crate::js::from_json(&code_challenge)?;
-        let options = crate::js::from_json(&options)?;
+        let provider_name = js_bridge::js::from_json(&provider_name)?;
+        let code_challenge = js_bridge::js::from_json(&code_challenge)?;
+        let options = js_bridge::js::from_json(&options)?;
         let out = port::request_device_code(provider_name, code_challenge, options).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -143,10 +143,10 @@ pub async fn backfill_codex_emails() -> napi::Result<String> {
         let (ret, error): (serde_json::Value, Option<String>) =
             match port::backfill_codex_emails(&mut stdout).await {
                 Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-                Err(e) => (crate::js::undefined(), Some(e)),
+                Err(e) => (js_bridge::js::undefined(), Some(e)),
             };
         let after = serde_json::Map::new();
-        crate::js::to_json(
+        js_bridge::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
         )
     })
@@ -157,9 +157,9 @@ pub async fn backfill_codex_emails() -> napi::Result<String> {
 #[napi(js_name = "createMinimaxCodeProvider")]
 pub fn create_minimax_code_provider(site: String) -> napi::Result<String> {
     run(move || {
-        let site = crate::js::from_json(&site)?;
+        let site = js_bridge::js::from_json(&site)?;
         let out = port::create_minimax_code_provider(site)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -167,9 +167,9 @@ pub fn create_minimax_code_provider(site: String) -> napi::Result<String> {
 #[napi(js_name = "createQoderProvider")]
 pub fn create_qoder_provider(config: String) -> napi::Result<String> {
     run(move || {
-        let config = crate::js::from_json(&config)?;
+        let config = js_bridge::js::from_json(&config)?;
         let out = port::create_qoder_provider(config)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -178,7 +178,7 @@ pub fn create_qoder_provider(config: String) -> napi::Result<String> {
 pub fn generate_key_pair() -> napi::Result<String> {
     run(move || {
         let out = port::generate_key_pair()?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -186,9 +186,9 @@ pub fn generate_key_pair() -> napi::Result<String> {
 #[napi(js_name = "decryptCallback")]
 pub fn decrypt_callback(private_key_der: String, encrypted_b64: String) -> napi::Result<String> {
     run(move || {
-        let private_key_der = crate::js::from_json(&private_key_der)?;
+        let private_key_der = js_bridge::js::from_json(&private_key_der)?;
         let out = port::decrypt_callback(private_key_der, encrypted_b64)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -263,7 +263,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -273,19 +273,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -310,79 +310,79 @@ fn wire_io(
     })
 }
 
-static S_EXTRACT_JSON_PATH_0: wire::Schema = wire::Schema::Dyn;
-static S_EXTRACT_JSON_PATH_1: wire::Schema = wire::Schema::Dyn;
-static S_EXTRACT_JSON_PATH_OUT: wire::Schema = wire::Schema::Dyn;
+static S_EXTRACT_JSON_PATH_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_EXTRACT_JSON_PATH_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_EXTRACT_JSON_PATH_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `extractJsonPath` over the binary wire.
 #[napi(js_name = "extractJsonPathWire")]
 pub fn extract_json_path_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let root: serde_json::Value = wire::read_value(r, &S_EXTRACT_JSON_PATH_0)?;
-        let paths: serde_json::Value = wire::read_value(r, &S_EXTRACT_JSON_PATH_1)?;
+        let root: serde_json::Value = js_bridge::wire::read_value(r, &S_EXTRACT_JSON_PATH_0)?;
+        let paths: serde_json::Value = js_bridge::wire::read_value(r, &S_EXTRACT_JSON_PATH_1)?;
         let out = &port::extract_json_path(root, paths)?;
-        wire::write_value(w, out, &S_EXTRACT_JSON_PATH_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_EXTRACT_JSON_PATH_OUT)?;
         Ok(())
     })
 }
 
-static S_GET_PROVIDER_0: wire::Schema = wire::Schema::Dyn;
-static S_GET_PROVIDER_OUT: wire::Schema = wire::Schema::Dyn;
+static S_GET_PROVIDER_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_GET_PROVIDER_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `getProvider` over the binary wire.
 #[napi(js_name = "getProviderWire")]
 pub fn get_provider_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let name: serde_json::Value = wire::read_value(r, &S_GET_PROVIDER_0)?;
+        let name: serde_json::Value = js_bridge::wire::read_value(r, &S_GET_PROVIDER_0)?;
         let out = &port::get_provider(name)?;
-        wire::write_value(w, out, &S_GET_PROVIDER_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_GET_PROVIDER_OUT)?;
         Ok(())
     })
 }
 
-static S_GET_PROVIDER_NAMES_OUT: wire::Schema = wire::Schema::Dyn;
+static S_GET_PROVIDER_NAMES_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `getProviderNames` over the binary wire.
 #[napi(js_name = "getProviderNamesWire")]
 pub fn get_provider_names_wire() -> napi::Result<f64> {
     wire_io(|_r, w| {
         let out = &port::get_provider_names()?;
-        wire::write_value(w, out, &S_GET_PROVIDER_NAMES_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_GET_PROVIDER_NAMES_OUT)?;
         Ok(())
     })
 }
 
-static S_CREATE_MINIMAX_CODE_PROVIDER_0: wire::Schema = wire::Schema::Dyn;
-static S_CREATE_MINIMAX_CODE_PROVIDER_OUT: wire::Schema = wire::Schema::Dyn;
+static S_CREATE_MINIMAX_CODE_PROVIDER_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_CREATE_MINIMAX_CODE_PROVIDER_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `createMinimaxCodeProvider` over the binary wire.
 #[napi(js_name = "createMinimaxCodeProviderWire")]
 pub fn create_minimax_code_provider_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let site: serde_json::Value = wire::read_value(r, &S_CREATE_MINIMAX_CODE_PROVIDER_0)?;
+        let site: serde_json::Value = js_bridge::wire::read_value(r, &S_CREATE_MINIMAX_CODE_PROVIDER_0)?;
         let out = &port::create_minimax_code_provider(site)?;
-        wire::write_value(w, out, &S_CREATE_MINIMAX_CODE_PROVIDER_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_CREATE_MINIMAX_CODE_PROVIDER_OUT)?;
         Ok(())
     })
 }
 
-static S_CREATE_QODER_PROVIDER_0: wire::Schema = wire::Schema::Dyn;
-static S_CREATE_QODER_PROVIDER_OUT: wire::Schema = wire::Schema::Dyn;
+static S_CREATE_QODER_PROVIDER_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_CREATE_QODER_PROVIDER_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `createQoderProvider` over the binary wire.
 #[napi(js_name = "createQoderProviderWire")]
 pub fn create_qoder_provider_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let config: serde_json::Value = wire::read_value(r, &S_CREATE_QODER_PROVIDER_0)?;
+        let config: serde_json::Value = js_bridge::wire::read_value(r, &S_CREATE_QODER_PROVIDER_0)?;
         let out = &port::create_qoder_provider(config)?;
-        wire::write_value(w, out, &S_CREATE_QODER_PROVIDER_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_CREATE_QODER_PROVIDER_OUT)?;
         Ok(())
     })
 }
 
-static S_GENERATE_KEY_PAIR_OUT: wire::Schema = wire::Schema::Obj(&[
-    ("publicKey", wire::Schema::Str16),
-    ("privateKeyDer", wire::Schema::Dyn),
+static S_GENERATE_KEY_PAIR_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Obj(&[
+    ("publicKey", js_bridge::wire::Schema::Str16),
+    ("privateKeyDer", js_bridge::wire::Schema::Dyn),
 ]);
 
 /// `generateKeyPair` over the binary wire.
@@ -390,26 +390,26 @@ static S_GENERATE_KEY_PAIR_OUT: wire::Schema = wire::Schema::Obj(&[
 pub fn generate_key_pair_wire() -> napi::Result<f64> {
     wire_io(|_r, w| {
         let out = &port::generate_key_pair()?;
-        wire::write_value(w, out, &S_GENERATE_KEY_PAIR_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_GENERATE_KEY_PAIR_OUT)?;
         Ok(())
     })
 }
 
-static S_DECRYPT_CALLBACK_0: wire::Schema = wire::Schema::Dyn;
-static S_DECRYPT_CALLBACK_OUT: wire::Schema = wire::Schema::Obj(&[
-    ("uid", wire::Schema::Str16),
-    ("sk", wire::Schema::Str16),
-    ("url", wire::Schema::OptJs(&wire::Schema::Str16)),
+static S_DECRYPT_CALLBACK_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_DECRYPT_CALLBACK_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Obj(&[
+    ("uid", js_bridge::wire::Schema::Str16),
+    ("sk", js_bridge::wire::Schema::Str16),
+    ("url", js_bridge::wire::Schema::OptJs(&js_bridge::wire::Schema::Str16)),
 ]);
 
 /// `decryptCallback` over the binary wire.
 #[napi(js_name = "decryptCallbackWire")]
 pub fn decrypt_callback_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let private_key_der: serde_json::Value = wire::read_value(r, &S_DECRYPT_CALLBACK_0)?;
+        let private_key_der: serde_json::Value = js_bridge::wire::read_value(r, &S_DECRYPT_CALLBACK_0)?;
         let encrypted_b64: String = r.string16()?;
         let out = &port::decrypt_callback(private_key_der, encrypted_b64)?;
-        wire::write_value(w, out, &S_DECRYPT_CALLBACK_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_DECRYPT_CALLBACK_OUT)?;
         Ok(())
     })
 }

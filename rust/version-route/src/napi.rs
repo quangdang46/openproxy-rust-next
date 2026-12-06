@@ -3,7 +3,6 @@
 
 use napi_derive::napi;
 
-pub mod js;
 pub mod port;
 
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
@@ -30,6 +29,6 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 pub fn compare_versions(a: String, b: String) -> napi::Result<String> {
     run(move || {
         let out = port::compare_versions(a, b);
-        crate::js::to_plain_json(&out)
+        js_bridge::js::to_plain_json(&out)
     })
 }

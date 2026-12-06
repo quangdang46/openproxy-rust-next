@@ -32,9 +32,9 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 #[napi(js_name = "buildOutput")]
 pub fn build_output(input: String) -> napi::Result<String> {
     run(move || {
-        let input = crate::js::from_json(&input)?;
+        let input = js_bridge::js::from_json(&input)?;
         let out = port::build_output(input)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -42,9 +42,9 @@ pub fn build_output(input: String) -> napi::Result<String> {
 #[napi(js_name = "dedupLog")]
 pub fn dedup_log(input: String) -> napi::Result<String> {
     run(move || {
-        let input = crate::js::from_json(&input)?;
+        let input = js_bridge::js::from_json(&input)?;
         let out = port::dedup_log(input)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -52,9 +52,9 @@ pub fn dedup_log(input: String) -> napi::Result<String> {
 #[napi(js_name = "find")]
 pub fn find(input: String) -> napi::Result<String> {
     run(move || {
-        let input = crate::js::from_json(&input)?;
+        let input = js_bridge::js::from_json(&input)?;
         let out = port::find(input)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -62,10 +62,10 @@ pub fn find(input: String) -> napi::Result<String> {
 #[napi(js_name = "gitDiff")]
 pub fn git_diff(diff: String, max_lines: String) -> napi::Result<String> {
     run(move || {
-        let diff = crate::js::from_json(&diff)?;
-        let max_lines = crate::js::from_json(&max_lines)?;
+        let diff = js_bridge::js::from_json(&diff)?;
+        let max_lines = js_bridge::js::from_json(&max_lines)?;
         let out = port::git_diff(diff, max_lines)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -73,10 +73,10 @@ pub fn git_diff(diff: String, max_lines: String) -> napi::Result<String> {
 #[napi(js_name = "gitLog")]
 pub fn git_log(text: String, max_lines: String) -> napi::Result<String> {
     run(move || {
-        let text = crate::js::from_json(&text)?;
-        let max_lines = crate::js::from_json(&max_lines)?;
+        let text = js_bridge::js::from_json(&text)?;
+        let max_lines = js_bridge::js::from_json(&max_lines)?;
         let out = port::git_log(text, max_lines)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -84,9 +84,9 @@ pub fn git_log(text: String, max_lines: String) -> napi::Result<String> {
 #[napi(js_name = "gitStatus")]
 pub fn git_status(input: String) -> napi::Result<String> {
     run(move || {
-        let input = crate::js::from_json(&input)?;
+        let input = js_bridge::js::from_json(&input)?;
         let out = port::git_status(input)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -94,9 +94,9 @@ pub fn git_status(input: String) -> napi::Result<String> {
 #[napi(js_name = "grep")]
 pub fn grep(input: String) -> napi::Result<String> {
     run(move || {
-        let input = crate::js::from_json(&input)?;
+        let input = js_bridge::js::from_json(&input)?;
         let out = port::grep(input)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -104,9 +104,9 @@ pub fn grep(input: String) -> napi::Result<String> {
 #[napi(js_name = "ls")]
 pub fn ls(input: String) -> napi::Result<String> {
     run(move || {
-        let input = crate::js::from_json(&input)?;
+        let input = js_bridge::js::from_json(&input)?;
         let out = port::ls(input)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -114,9 +114,9 @@ pub fn ls(input: String) -> napi::Result<String> {
 #[napi(js_name = "readNumbered")]
 pub fn read_numbered(input: String) -> napi::Result<String> {
     run(move || {
-        let input = crate::js::from_json(&input)?;
+        let input = js_bridge::js::from_json(&input)?;
         let out = port::read_numbered(input)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -124,9 +124,9 @@ pub fn read_numbered(input: String) -> napi::Result<String> {
 #[napi(js_name = "searchList")]
 pub fn search_list(input: String) -> napi::Result<String> {
     run(move || {
-        let input = crate::js::from_json(&input)?;
+        let input = js_bridge::js::from_json(&input)?;
         let out = port::search_list(input)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -134,9 +134,9 @@ pub fn search_list(input: String) -> napi::Result<String> {
 #[napi(js_name = "smartTruncate")]
 pub fn smart_truncate(input: String) -> napi::Result<String> {
     run(move || {
-        let input = crate::js::from_json(&input)?;
+        let input = js_bridge::js::from_json(&input)?;
         let out = port::smart_truncate(input)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -144,9 +144,9 @@ pub fn smart_truncate(input: String) -> napi::Result<String> {
 #[napi(js_name = "tree")]
 pub fn tree(input: String) -> napi::Result<String> {
     run(move || {
-        let input = crate::js::from_json(&input)?;
+        let input = js_bridge::js::from_json(&input)?;
         let out = port::tree(input)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -194,7 +194,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -204,19 +204,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -241,174 +241,174 @@ fn wire_io(
     })
 }
 
-static S_BUILD_OUTPUT_0: wire::Schema = wire::Schema::Dyn;
-static S_BUILD_OUTPUT_OUT: wire::Schema = wire::Schema::Dyn;
+static S_BUILD_OUTPUT_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_BUILD_OUTPUT_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `buildOutput` over the binary wire.
 #[napi(js_name = "buildOutputWire")]
 pub fn build_output_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let input: Value = wire::read_value(r, &S_BUILD_OUTPUT_0)?;
+        let input: Value = js_bridge::wire::read_value(r, &S_BUILD_OUTPUT_0)?;
         let out = &port::build_output(input)?;
-        wire::write_value(w, out, &S_BUILD_OUTPUT_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_BUILD_OUTPUT_OUT)?;
         Ok(())
     })
 }
 
-static S_DEDUP_LOG_0: wire::Schema = wire::Schema::Dyn;
-static S_DEDUP_LOG_OUT: wire::Schema = wire::Schema::Dyn;
+static S_DEDUP_LOG_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_DEDUP_LOG_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `dedupLog` over the binary wire.
 #[napi(js_name = "dedupLogWire")]
 pub fn dedup_log_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let input: Value = wire::read_value(r, &S_DEDUP_LOG_0)?;
+        let input: Value = js_bridge::wire::read_value(r, &S_DEDUP_LOG_0)?;
         let out = &port::dedup_log(input)?;
-        wire::write_value(w, out, &S_DEDUP_LOG_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_DEDUP_LOG_OUT)?;
         Ok(())
     })
 }
 
-static S_FIND_0: wire::Schema = wire::Schema::Dyn;
-static S_FIND_OUT: wire::Schema = wire::Schema::Dyn;
+static S_FIND_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_FIND_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `find` over the binary wire.
 #[napi(js_name = "findWire")]
 pub fn find_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let input: Value = wire::read_value(r, &S_FIND_0)?;
+        let input: Value = js_bridge::wire::read_value(r, &S_FIND_0)?;
         let out = &port::find(input)?;
-        wire::write_value(w, out, &S_FIND_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_FIND_OUT)?;
         Ok(())
     })
 }
 
-static S_GIT_DIFF_0: wire::Schema = wire::Schema::Dyn;
-static S_GIT_DIFF_1: wire::Schema = wire::Schema::Dyn;
-static S_GIT_DIFF_OUT: wire::Schema = wire::Schema::Dyn;
+static S_GIT_DIFF_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_GIT_DIFF_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_GIT_DIFF_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `gitDiff` over the binary wire.
 #[napi(js_name = "gitDiffWire")]
 pub fn git_diff_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let diff: Value = wire::read_value(r, &S_GIT_DIFF_0)?;
-        let max_lines: Value = wire::read_value(r, &S_GIT_DIFF_1)?;
+        let diff: Value = js_bridge::wire::read_value(r, &S_GIT_DIFF_0)?;
+        let max_lines: Value = js_bridge::wire::read_value(r, &S_GIT_DIFF_1)?;
         let out = &port::git_diff(diff, max_lines)?;
-        wire::write_value(w, out, &S_GIT_DIFF_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_GIT_DIFF_OUT)?;
         Ok(())
     })
 }
 
-static S_GIT_LOG_0: wire::Schema = wire::Schema::Dyn;
-static S_GIT_LOG_1: wire::Schema = wire::Schema::Dyn;
-static S_GIT_LOG_OUT: wire::Schema = wire::Schema::Dyn;
+static S_GIT_LOG_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_GIT_LOG_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_GIT_LOG_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `gitLog` over the binary wire.
 #[napi(js_name = "gitLogWire")]
 pub fn git_log_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let text: Value = wire::read_value(r, &S_GIT_LOG_0)?;
-        let max_lines: Value = wire::read_value(r, &S_GIT_LOG_1)?;
+        let text: Value = js_bridge::wire::read_value(r, &S_GIT_LOG_0)?;
+        let max_lines: Value = js_bridge::wire::read_value(r, &S_GIT_LOG_1)?;
         let out = &port::git_log(text, max_lines)?;
-        wire::write_value(w, out, &S_GIT_LOG_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_GIT_LOG_OUT)?;
         Ok(())
     })
 }
 
-static S_GIT_STATUS_0: wire::Schema = wire::Schema::Dyn;
-static S_GIT_STATUS_OUT: wire::Schema = wire::Schema::Dyn;
+static S_GIT_STATUS_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_GIT_STATUS_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `gitStatus` over the binary wire.
 #[napi(js_name = "gitStatusWire")]
 pub fn git_status_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let input: Value = wire::read_value(r, &S_GIT_STATUS_0)?;
+        let input: Value = js_bridge::wire::read_value(r, &S_GIT_STATUS_0)?;
         let out = &port::git_status(input)?;
-        wire::write_value(w, out, &S_GIT_STATUS_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_GIT_STATUS_OUT)?;
         Ok(())
     })
 }
 
-static S_GREP_0: wire::Schema = wire::Schema::Dyn;
-static S_GREP_OUT: wire::Schema = wire::Schema::Dyn;
+static S_GREP_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_GREP_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `grep` over the binary wire.
 #[napi(js_name = "grepWire")]
 pub fn grep_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let input: Value = wire::read_value(r, &S_GREP_0)?;
+        let input: Value = js_bridge::wire::read_value(r, &S_GREP_0)?;
         let out = &port::grep(input)?;
-        wire::write_value(w, out, &S_GREP_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_GREP_OUT)?;
         Ok(())
     })
 }
 
-static S_LS_0: wire::Schema = wire::Schema::Dyn;
-static S_LS_OUT: wire::Schema = wire::Schema::Dyn;
+static S_LS_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_LS_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `ls` over the binary wire.
 #[napi(js_name = "lsWire")]
 pub fn ls_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let input: Value = wire::read_value(r, &S_LS_0)?;
+        let input: Value = js_bridge::wire::read_value(r, &S_LS_0)?;
         let out = &port::ls(input)?;
-        wire::write_value(w, out, &S_LS_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_LS_OUT)?;
         Ok(())
     })
 }
 
-static S_READ_NUMBERED_0: wire::Schema = wire::Schema::Dyn;
-static S_READ_NUMBERED_OUT: wire::Schema = wire::Schema::Dyn;
+static S_READ_NUMBERED_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_READ_NUMBERED_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `readNumbered` over the binary wire.
 #[napi(js_name = "readNumberedWire")]
 pub fn read_numbered_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let input: Value = wire::read_value(r, &S_READ_NUMBERED_0)?;
+        let input: Value = js_bridge::wire::read_value(r, &S_READ_NUMBERED_0)?;
         let out = &port::read_numbered(input)?;
-        wire::write_value(w, out, &S_READ_NUMBERED_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_READ_NUMBERED_OUT)?;
         Ok(())
     })
 }
 
-static S_SEARCH_LIST_0: wire::Schema = wire::Schema::Dyn;
-static S_SEARCH_LIST_OUT: wire::Schema = wire::Schema::Dyn;
+static S_SEARCH_LIST_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_SEARCH_LIST_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `searchList` over the binary wire.
 #[napi(js_name = "searchListWire")]
 pub fn search_list_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let input: Value = wire::read_value(r, &S_SEARCH_LIST_0)?;
+        let input: Value = js_bridge::wire::read_value(r, &S_SEARCH_LIST_0)?;
         let out = &port::search_list(input)?;
-        wire::write_value(w, out, &S_SEARCH_LIST_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_SEARCH_LIST_OUT)?;
         Ok(())
     })
 }
 
-static S_SMART_TRUNCATE_0: wire::Schema = wire::Schema::Dyn;
-static S_SMART_TRUNCATE_OUT: wire::Schema = wire::Schema::Dyn;
+static S_SMART_TRUNCATE_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_SMART_TRUNCATE_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `smartTruncate` over the binary wire.
 #[napi(js_name = "smartTruncateWire")]
 pub fn smart_truncate_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let input: Value = wire::read_value(r, &S_SMART_TRUNCATE_0)?;
+        let input: Value = js_bridge::wire::read_value(r, &S_SMART_TRUNCATE_0)?;
         let out = &port::smart_truncate(input)?;
-        wire::write_value(w, out, &S_SMART_TRUNCATE_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_SMART_TRUNCATE_OUT)?;
         Ok(())
     })
 }
 
-static S_TREE_0: wire::Schema = wire::Schema::Dyn;
-static S_TREE_OUT: wire::Schema = wire::Schema::Dyn;
+static S_TREE_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_TREE_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `tree` over the binary wire.
 #[napi(js_name = "treeWire")]
 pub fn tree_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let input: Value = wire::read_value(r, &S_TREE_0)?;
+        let input: Value = js_bridge::wire::read_value(r, &S_TREE_0)?;
         let out = &port::tree(input)?;
-        wire::write_value(w, out, &S_TREE_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_TREE_OUT)?;
         Ok(())
     })
 }

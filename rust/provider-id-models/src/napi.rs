@@ -1,10 +1,7 @@
 //! JS bindings for `src/app/api/providers/[id]/models/`: generated from the signatures in `port.rs` by rust-anything.
 //! Regenerate with `rust-anything refresh` after changing them.
 
-pub mod js;
 pub mod port;
-pub mod utf16;
-
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
     payload
         .downcast_ref::<&str>()

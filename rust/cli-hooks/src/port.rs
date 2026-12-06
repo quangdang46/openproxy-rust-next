@@ -6,7 +6,8 @@
 
 #![forbid(unsafe_code)]
 
-use crate::{js, utf16};
+use js_bridge::js;
+use js_bridge::utf16;
 
 /// JS `String.prototype.trim` whitespace: Unicode White_Space plus U+FEFF
 /// (which Rust's `char::is_whitespace` does not include).

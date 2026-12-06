@@ -67,7 +67,7 @@ fn js_num_value(v: &Value) -> f64 {
     if is_marker(v, "$num") {
         js_num_marker(v)
     } else {
-        crate::js::as_number(v).unwrap_or(f64::NAN)
+        js_bridge::js::as_number(v).unwrap_or(f64::NAN)
     }
 }
 
@@ -82,7 +82,7 @@ fn js_truthy(v: &Value) -> bool {
             n != 0.0 && !n.is_nan()
         }
         "bigint" => !matches!(v.get("$bigint"), Some(Value::String(s)) if s == "0"),
-        "string" => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        "string" => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
         _ => true,
     }
 }
@@ -115,7 +115,7 @@ fn js_get<'a>(v: &'a Value, key: &str) -> Result<Option<&'a Value>, String> {
 fn js_prop(v: &Value, key: &str) -> Result<Value, String> {
     Ok(js_get(v, key)?
         .cloned()
-        .unwrap_or_else(crate::js::undefined))
+        .unwrap_or_else(js_bridge::js::undefined))
 }
 
 /// `a ?? b` (owned).
@@ -200,7 +200,7 @@ fn js_to_string_units(v: &Value) -> Result<Vec<u16>, String> {
             if matches!(v, Value::Null) {
                 return Ok("null".encode_utf16().collect());
             }
-            if let Some(units) = crate::js::string_units(v) {
+            if let Some(units) = js_bridge::js::string_units(v) {
                 return Ok(units);
             }
             if let Some(d) = v.get("$date") {
@@ -237,7 +237,7 @@ fn js_to_string_units(v: &Value) -> Result<Vec<u16>, String> {
         } else {
             "false".encode_utf16().collect()
         }),
-        "number" => Ok(crate::js::number_to_string(js_num_value(v))
+        "number" => Ok(js_bridge::js::number_to_string(js_num_value(v))
             .encode_utf16()
             .collect()),
         "bigint" => Ok(v
@@ -246,7 +246,7 @@ fn js_to_string_units(v: &Value) -> Result<Vec<u16>, String> {
             .unwrap_or("0")
             .encode_utf16()
             .collect()),
-        "string" => Ok(crate::js::string_units(v).unwrap_or_default()),
+        "string" => Ok(js_bridge::js::string_units(v).unwrap_or_default()),
         _ => Ok("undefined".encode_utf16().collect()),
     }
 }
@@ -280,7 +280,7 @@ fn js_to_number(v: &Value) -> Result<f64, String> {
         "number" => Ok(js_num_value(v)),
         "bigint" => Err("TypeError: Cannot convert a BigInt value to a number".into()),
         "string" => Ok(js_str_to_number_units(
-            &crate::js::string_units(v).unwrap_or_default(),
+            &js_bridge::js::string_units(v).unwrap_or_default(),
         )),
         _ => Ok(f64::NAN),
     }
@@ -293,7 +293,7 @@ fn is_integer_number(v: &Value) -> Result<bool, String> {
 }
 
 fn to_number_value(v: &Value) -> Result<Value, String> {
-    js_to_number(v).map(crate::js::number)
+    js_to_number(v).map(js_bridge::js::number)
 }
 
 /// JS `JSON.stringify(value)` for JSON+marker values → JSON text.
@@ -413,13 +413,13 @@ fn js_json_write(v: &Value, out: &mut String) -> Result<(), String> {
             } else if n == 0.0 {
                 out.push('0');
             } else {
-                out.push_str(&crate::js::number_to_string(n));
+                out.push_str(&js_bridge::js::number_to_string(n));
             }
             Ok(())
         }
         "bigint" => Err("TypeError: Do not know how to serialize a BigInt".into()),
         "string" => {
-            let units = crate::js::string_units(v).unwrap_or_default();
+            let units = js_bridge::js::string_units(v).unwrap_or_default();
             js_json_quote_units(&units, out);
             Ok(())
         }
@@ -560,7 +560,7 @@ pub fn parse_command_code_error(event: serde_json::Value) -> Result<serde_json::
     }
 
     // if (!statusCode || statusCode < 400 || statusCode > 599)
-    let sc_num = status_code.as_ref().and_then(crate::js::as_number);
+    let sc_num = status_code.as_ref().and_then(js_bridge::js::as_number);
     let needs_fallback = match sc_num {
         None => true, // statusCode === null
         Some(n) => !(400.0..=599.0).contains(&n),
@@ -571,38 +571,38 @@ pub fn parse_command_code_error(event: serde_json::Value) -> Result<serde_json::
         if js_typeof(&message) != "string" {
             return Err("TypeError: message.toLowerCase is not a function".into());
         }
-        let units = crate::js::string_units(&message).unwrap_or_default();
+        let units = js_bridge::js::string_units(&message).unwrap_or_default();
         let lower = String::from_utf16_lossy(&units).to_lowercase();
         let lower = lower.as_str();
         if lower.contains("rate limit") || lower.contains("too many requests") {
-            status_code = Some(crate::js::number(429.0));
+            status_code = Some(js_bridge::js::number(429.0));
             err_type = Value::String("rate_limit_error".into());
         } else if lower.contains("unauthorized")
             || lower.contains("invalid api key")
             || lower.contains("authentication")
         {
-            status_code = Some(crate::js::number(401.0));
+            status_code = Some(js_bridge::js::number(401.0));
             err_type = Value::String("authentication_error".into());
         } else if lower.contains("payment required") || lower.contains("billing") {
-            status_code = Some(crate::js::number(402.0));
+            status_code = Some(js_bridge::js::number(402.0));
             err_type = Value::String("billing_error".into());
         } else if lower.contains("quota")
             || lower.contains("forbidden")
             || lower.contains("permission")
         {
-            status_code = Some(crate::js::number(403.0));
+            status_code = Some(js_bridge::js::number(403.0));
             err_type = Value::String("permission_error".into());
         } else if lower.contains("not found") {
-            status_code = Some(crate::js::number(404.0));
+            status_code = Some(js_bridge::js::number(404.0));
             err_type = Value::String("invalid_request_error".into());
         } else if lower.contains("unavailable")
             || lower.contains("overloaded")
             || lower.contains("server error")
         {
-            status_code = Some(crate::js::number(503.0));
+            status_code = Some(js_bridge::js::number(503.0));
             err_type = Value::String("server_error".into());
         } else {
-            status_code = Some(crate::js::number(503.0));
+            status_code = Some(js_bridge::js::number(503.0));
             // type keeps whatever errVal.type set (or "server_error")
         }
     }

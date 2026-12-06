@@ -3,10 +3,7 @@
 
 use napi_derive::napi;
 
-pub mod js;
 pub mod port;
-pub mod utf16;
-
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
     payload
         .downcast_ref::<&str>()
@@ -30,9 +27,9 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 #[napi(js_name = "messageTurns")]
 pub fn message_turns(messages: String) -> napi::Result<String> {
     run(move || {
-        let messages = crate::js::from_json(&messages)?;
+        let messages = js_bridge::js::from_json(&messages)?;
         let out = port::message_turns(&messages)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -40,8 +37,8 @@ pub fn message_turns(messages: String) -> napi::Result<String> {
 #[napi(js_name = "flattenMessages")]
 pub fn flatten_messages(messages: String) -> napi::Result<String> {
     run(move || {
-        let messages = crate::js::from_json(&messages)?;
+        let messages = js_bridge::js::from_json(&messages)?;
         let out = port::flatten_messages(&messages)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }

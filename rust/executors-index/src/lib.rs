@@ -25,12 +25,7 @@
 //! `getExecutor` returns live executor class instances and mutates
 //! `defaultCache` — stays JS-side (`js_only` in `rust-anything.json`).
 
-pub mod js;
 pub mod port;
-pub mod utf16;
-
-#[cfg(feature = "napi-compat")]
-pub mod wire;
 #[cfg(feature = "napi-compat")]
 mod napi;
 

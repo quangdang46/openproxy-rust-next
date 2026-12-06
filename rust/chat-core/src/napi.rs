@@ -3,14 +3,9 @@
 
 use napi_derive::napi;
 
-pub mod js;
 pub mod port;
-pub mod wire;
-
 #[allow(unused_imports)]
 use serde_json::Value;
-pub mod utf16;
-
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
     payload
         .downcast_ref::<&str>()
@@ -34,10 +29,10 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 #[napi(js_name = "extractRequestConfig")]
 pub fn extract_request_config(body: String, stream: String) -> napi::Result<String> {
     run(move || {
-        let body = crate::js::from_json(&body)?;
-        let stream = crate::js::from_json(&stream)?;
+        let body = js_bridge::js::from_json(&body)?;
+        let stream = js_bridge::js::from_json(&stream)?;
         let out = port::extract_request_config(body, stream)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -45,9 +40,9 @@ pub fn extract_request_config(body: String, stream: String) -> napi::Result<Stri
 #[napi(js_name = "extractUsageFromResponse")]
 pub fn extract_usage_from_response(response_body: String) -> napi::Result<String> {
     run(move || {
-        let response_body = crate::js::from_json(&response_body)?;
+        let response_body = js_bridge::js::from_json(&response_body)?;
         let out = port::extract_usage_from_response(response_body)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -55,10 +50,10 @@ pub fn extract_usage_from_response(response_body: String) -> napi::Result<String
 #[napi(js_name = "buildRequestDetail")]
 pub fn build_request_detail(base: String, overrides: String) -> napi::Result<String> {
     run(move || {
-        let base = crate::js::from_json(&base)?;
-        let overrides = crate::js::from_json(&overrides)?;
+        let base = js_bridge::js::from_json(&base)?;
+        let overrides = js_bridge::js::from_json(&overrides)?;
         let out = port::build_request_detail(base, overrides)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -66,9 +61,9 @@ pub fn build_request_detail(base: String, overrides: String) -> napi::Result<Str
 #[napi(js_name = "formatDoneLine")]
 pub fn format_done_line(arg0: String) -> napi::Result<String> {
     run(move || {
-        let arg0 = crate::js::from_json(&arg0)?;
+        let arg0 = js_bridge::js::from_json(&arg0)?;
         let out = port::format_done_line(arg0)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -76,8 +71,8 @@ pub fn format_done_line(arg0: String) -> napi::Result<String> {
 #[napi(js_name = "saveUsageStats")]
 pub fn save_usage_stats(_arg0: String, _stdout: String) -> napi::Result<()> {
     run(move || {
-        let _arg0 = crate::js::from_json(&_arg0)?;
-        let _stdout = crate::js::from_json(&_stdout)?;
+        let _arg0 = js_bridge::js::from_json(&_arg0)?;
+        let _stdout = js_bridge::js::from_json(&_stdout)?;
         port::save_usage_stats(_arg0, _stdout)?;
         Ok(())
     })
@@ -90,10 +85,10 @@ pub fn parse_sse_to_open_ai_response(
     fallback_model: String,
 ) -> napi::Result<String> {
     run(move || {
-        let raw_sse = crate::js::from_json(&raw_sse)?;
-        let fallback_model = crate::js::from_json(&fallback_model)?;
+        let raw_sse = js_bridge::js::from_json(&raw_sse)?;
+        let fallback_model = js_bridge::js::from_json(&fallback_model)?;
         let out = port::parse_sse_to_open_ai_response(raw_sse, fallback_model)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -106,17 +101,17 @@ pub fn translate_non_streaming_response(
     custom_tool_names: String,
 ) -> napi::Result<String> {
     run(move || {
-        let response_body = crate::js::from_json(&response_body)?;
-        let target_format = crate::js::from_json(&target_format)?;
-        let source_format = crate::js::from_json(&source_format)?;
-        let custom_tool_names = crate::js::from_json(&custom_tool_names)?;
+        let response_body = js_bridge::js::from_json(&response_body)?;
+        let target_format = js_bridge::js::from_json(&target_format)?;
+        let source_format = js_bridge::js::from_json(&source_format)?;
+        let custom_tool_names = js_bridge::js::from_json(&custom_tool_names)?;
         let out = port::translate_non_streaming_response(
             response_body,
             target_format,
             source_format,
             custom_tool_names,
         )?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -164,7 +159,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -174,19 +169,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -211,101 +206,101 @@ fn wire_io(
     })
 }
 
-static S_EXTRACT_REQUEST_CONFIG_0: wire::Schema = wire::Schema::Dyn;
-static S_EXTRACT_REQUEST_CONFIG_1: wire::Schema = wire::Schema::Dyn;
-static S_EXTRACT_REQUEST_CONFIG_OUT: wire::Schema = wire::Schema::Dyn;
+static S_EXTRACT_REQUEST_CONFIG_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_EXTRACT_REQUEST_CONFIG_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_EXTRACT_REQUEST_CONFIG_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `extractRequestConfig` over the binary wire.
 #[napi(js_name = "extractRequestConfigWire")]
 pub fn extract_request_config_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let body: Value = wire::read_value(r, &S_EXTRACT_REQUEST_CONFIG_0)?;
-        let stream: Value = wire::read_value(r, &S_EXTRACT_REQUEST_CONFIG_1)?;
+        let body: Value = js_bridge::wire::read_value(r, &S_EXTRACT_REQUEST_CONFIG_0)?;
+        let stream: Value = js_bridge::wire::read_value(r, &S_EXTRACT_REQUEST_CONFIG_1)?;
         let out = &port::extract_request_config(body, stream)?;
-        wire::write_value(w, out, &S_EXTRACT_REQUEST_CONFIG_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_EXTRACT_REQUEST_CONFIG_OUT)?;
         Ok(())
     })
 }
 
-static S_EXTRACT_USAGE_FROM_RESPONSE_0: wire::Schema = wire::Schema::Dyn;
-static S_EXTRACT_USAGE_FROM_RESPONSE_OUT: wire::Schema = wire::Schema::Dyn;
+static S_EXTRACT_USAGE_FROM_RESPONSE_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_EXTRACT_USAGE_FROM_RESPONSE_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `extractUsageFromResponse` over the binary wire.
 #[napi(js_name = "extractUsageFromResponseWire")]
 pub fn extract_usage_from_response_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let response_body: Value = wire::read_value(r, &S_EXTRACT_USAGE_FROM_RESPONSE_0)?;
+        let response_body: Value = js_bridge::wire::read_value(r, &S_EXTRACT_USAGE_FROM_RESPONSE_0)?;
         let out = &port::extract_usage_from_response(response_body)?;
-        wire::write_value(w, out, &S_EXTRACT_USAGE_FROM_RESPONSE_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_EXTRACT_USAGE_FROM_RESPONSE_OUT)?;
         Ok(())
     })
 }
 
-static S_BUILD_REQUEST_DETAIL_0: wire::Schema = wire::Schema::Dyn;
-static S_BUILD_REQUEST_DETAIL_OUT: wire::Schema = wire::Schema::Dyn;
+static S_BUILD_REQUEST_DETAIL_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_BUILD_REQUEST_DETAIL_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `buildRequestDetail` over the binary wire.
 #[napi(js_name = "buildRequestDetailWire")]
 pub fn build_request_detail_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let base: Value = wire::read_value(r, &S_BUILD_REQUEST_DETAIL_0)?;
-        let overrides: Option<Value> = wire::read_dyn_opt(r)?;
+        let base: Value = js_bridge::wire::read_value(r, &S_BUILD_REQUEST_DETAIL_0)?;
+        let overrides: Option<Value> = js_bridge::wire::read_dyn_opt(r)?;
         let out = &port::build_request_detail(base, overrides)?;
-        wire::write_value(w, out, &S_BUILD_REQUEST_DETAIL_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_BUILD_REQUEST_DETAIL_OUT)?;
         Ok(())
     })
 }
 
-static S_FORMAT_DONE_LINE_0: wire::Schema = wire::Schema::Dyn;
-static S_FORMAT_DONE_LINE_OUT: wire::Schema = wire::Schema::Dyn;
+static S_FORMAT_DONE_LINE_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_FORMAT_DONE_LINE_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `formatDoneLine` over the binary wire.
 #[napi(js_name = "formatDoneLineWire")]
 pub fn format_done_line_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let arg0: Value = wire::read_value(r, &S_FORMAT_DONE_LINE_0)?;
+        let arg0: Value = js_bridge::wire::read_value(r, &S_FORMAT_DONE_LINE_0)?;
         let out = &port::format_done_line(arg0)?;
-        wire::write_value(w, out, &S_FORMAT_DONE_LINE_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_FORMAT_DONE_LINE_OUT)?;
         Ok(())
     })
 }
 
-static S_PARSE_SSE_TO_OPEN_AI_RESPONSE_0: wire::Schema = wire::Schema::Dyn;
-static S_PARSE_SSE_TO_OPEN_AI_RESPONSE_1: wire::Schema = wire::Schema::Dyn;
-static S_PARSE_SSE_TO_OPEN_AI_RESPONSE_OUT: wire::Schema = wire::Schema::Dyn;
+static S_PARSE_SSE_TO_OPEN_AI_RESPONSE_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_PARSE_SSE_TO_OPEN_AI_RESPONSE_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_PARSE_SSE_TO_OPEN_AI_RESPONSE_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `parseSSEToOpenAIResponse` over the binary wire.
 #[napi(js_name = "parseSSEToOpenAIResponseWire")]
 pub fn parse_sse_to_open_ai_response_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let raw_sse: Value = wire::read_value(r, &S_PARSE_SSE_TO_OPEN_AI_RESPONSE_0)?;
-        let fallback_model: Value = wire::read_value(r, &S_PARSE_SSE_TO_OPEN_AI_RESPONSE_1)?;
+        let raw_sse: Value = js_bridge::wire::read_value(r, &S_PARSE_SSE_TO_OPEN_AI_RESPONSE_0)?;
+        let fallback_model: Value = js_bridge::wire::read_value(r, &S_PARSE_SSE_TO_OPEN_AI_RESPONSE_1)?;
         let out = &port::parse_sse_to_open_ai_response(raw_sse, fallback_model)?;
-        wire::write_value(w, out, &S_PARSE_SSE_TO_OPEN_AI_RESPONSE_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_PARSE_SSE_TO_OPEN_AI_RESPONSE_OUT)?;
         Ok(())
     })
 }
 
-static S_TRANSLATE_NON_STREAMING_RESPONSE_0: wire::Schema = wire::Schema::Dyn;
-static S_TRANSLATE_NON_STREAMING_RESPONSE_1: wire::Schema = wire::Schema::Dyn;
-static S_TRANSLATE_NON_STREAMING_RESPONSE_2: wire::Schema = wire::Schema::Dyn;
-static S_TRANSLATE_NON_STREAMING_RESPONSE_OUT: wire::Schema = wire::Schema::Dyn;
+static S_TRANSLATE_NON_STREAMING_RESPONSE_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_TRANSLATE_NON_STREAMING_RESPONSE_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_TRANSLATE_NON_STREAMING_RESPONSE_2: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_TRANSLATE_NON_STREAMING_RESPONSE_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `translateNonStreamingResponse` over the binary wire.
 #[napi(js_name = "translateNonStreamingResponseWire")]
 pub fn translate_non_streaming_response_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let response_body: Value = wire::read_value(r, &S_TRANSLATE_NON_STREAMING_RESPONSE_0)?;
-        let target_format: Value = wire::read_value(r, &S_TRANSLATE_NON_STREAMING_RESPONSE_1)?;
-        let source_format: Value = wire::read_value(r, &S_TRANSLATE_NON_STREAMING_RESPONSE_2)?;
-        let custom_tool_names: Option<Value> = wire::read_dyn_opt(r)?;
+        let response_body: Value = js_bridge::wire::read_value(r, &S_TRANSLATE_NON_STREAMING_RESPONSE_0)?;
+        let target_format: Value = js_bridge::wire::read_value(r, &S_TRANSLATE_NON_STREAMING_RESPONSE_1)?;
+        let source_format: Value = js_bridge::wire::read_value(r, &S_TRANSLATE_NON_STREAMING_RESPONSE_2)?;
+        let custom_tool_names: Option<Value> = js_bridge::wire::read_dyn_opt(r)?;
         let out = &port::translate_non_streaming_response(
             response_body,
             target_format,
             source_format,
             custom_tool_names,
         )?;
-        wire::write_value(w, out, &S_TRANSLATE_NON_STREAMING_RESPONSE_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_TRANSLATE_NON_STREAMING_RESPONSE_OUT)?;
         Ok(())
     })
 }

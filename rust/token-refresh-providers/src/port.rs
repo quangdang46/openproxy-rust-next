@@ -19,7 +19,7 @@ use serde_json::{Map, Value};
 // ---- JS-semantics helpers (same conventions as rust/token-refresh) -----------
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 /// JS `typeof` for the marker-carrying wire values.
@@ -31,9 +31,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if v
                 .as_object()
@@ -58,13 +58,13 @@ fn js_truthy(v: &Value) -> bool {
         "undefined" => false,
         "object" => !v.is_null(),
         "boolean" => matches!(v, Value::Bool(true)),
-        "number" => crate::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
+        "number" => js_bridge::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
         "bigint" => v
             .as_object()
             .and_then(|o| o.get("$bigint"))
             .and_then(|b| b.as_str())
             .is_some_and(|s| s != "0"),
-        "string" => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        "string" => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
         _ => false,
     }
 }
@@ -84,11 +84,11 @@ fn safe_prop<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
 /// booleans → `"true"`/`"false"`, arrays → `Array#toString` (`,`-join,
 /// nullish elements → `""`), other objects → `"[object Object]"`.
 fn js_to_string(v: &Value) -> String {
-    if let Some(units) = crate::js::string_units(v) {
+    if let Some(units) = js_bridge::js::string_units(v) {
         return String::from_utf16_lossy(&units);
     }
-    if let Some(n) = crate::js::as_number(v) {
-        return crate::js::number_to_string(n);
+    if let Some(n) = js_bridge::js::as_number(v) {
+        return js_bridge::js::number_to_string(n);
     }
     match v {
         Value::Null => "null".into(),
@@ -99,7 +99,7 @@ fn js_to_string(v: &Value) -> String {
                 "false".into()
             }
         }
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Value::String(s) => s.clone(),
         Value::Array(a) => a
             .iter()
@@ -159,7 +159,7 @@ pub fn classify_o_auth_refresh_error(
         _ => Value::Null,
     };
 
-    let undef = crate::js::undefined();
+    let undef = js_bridge::js::undefined();
     let error = safe_prop(&parsed, "error");
     // `parsed?.error?.code` — `.code` only exists on object receivers.
     let error_code = error.and_then(|e| safe_prop(e, "code"));
@@ -179,7 +179,7 @@ pub fn classify_o_auth_refresh_error(
     // `parsed?.error_description || parsed?.message || errorText || ""`.
     let error_text_v = error_text
         .map(Value::String)
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let description = or_chain(
         &[
             safe_prop(&parsed, "error_description").unwrap_or(&undef),
@@ -204,8 +204,8 @@ pub fn classify_o_auth_refresh_error(
     out.insert(
         "status".into(),
         status
-            .map(crate::js::number)
-            .unwrap_or_else(|| crate::js::number(0.0)),
+            .map(js_bridge::js::number)
+            .unwrap_or_else(|| js_bridge::js::number(0.0)),
     );
     out.insert("code".into(), code);
     out.insert("description".into(), description);

@@ -3,10 +3,7 @@
 
 use napi_derive::napi;
 
-pub mod js;
 pub mod port;
-pub mod utf16;
-
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
     payload
         .downcast_ref::<&str>()
@@ -42,10 +39,10 @@ async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -
 #[napi(js_name = "resolveDns")]
 pub async fn resolve_dns(hostname: String, timeout_ms: String) -> napi::Result<String> {
     run_async(async move {
-        let hostname = crate::js::from_json(&hostname)?;
-        let timeout_ms = crate::js::from_json(&timeout_ms)?;
+        let hostname = js_bridge::js::from_json(&hostname)?;
+        let timeout_ms = js_bridge::js::from_json(&timeout_ms)?;
         let out = port::resolve_dns(hostname, timeout_ms).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -55,7 +52,7 @@ pub async fn resolve_dns(hostname: String, timeout_ms: String) -> napi::Result<S
 pub fn check_internet() -> napi::Result<String> {
     run(move || {
         let out = port::check_internet()?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -64,6 +61,6 @@ pub fn check_internet() -> napi::Result<String> {
 pub fn load_state() -> napi::Result<String> {
     run(move || {
         let out = port::load_state()?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }

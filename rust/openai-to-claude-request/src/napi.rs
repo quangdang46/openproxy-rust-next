@@ -38,12 +38,12 @@ pub fn openai_to_claude_request(
     env: String,
 ) -> napi::Result<String> {
     run(move || {
-        let model = crate::js::from_json(&model)?;
-        let body = crate::js::from_json(&body)?;
-        let stream = crate::js::from_json(&stream)?;
-        let env = crate::js::from_json(&env)?;
+        let model = js_bridge::js::from_json(&model)?;
+        let body = js_bridge::js::from_json(&body)?;
+        let stream = js_bridge::js::from_json(&stream)?;
+        let env = js_bridge::js::from_json(&env)?;
         let out = port::openai_to_claude_request(model, body, stream, env)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -56,11 +56,11 @@ pub fn openai_to_claude_request_for_antigravity(
     env: String,
 ) -> napi::Result<String> {
     run(move || {
-        let model = crate::js::from_json(&model)?;
-        let body = crate::js::from_json(&body)?;
-        let stream = crate::js::from_json(&stream)?;
-        let env = crate::js::from_json(&env)?;
+        let model = js_bridge::js::from_json(&model)?;
+        let body = js_bridge::js::from_json(&body)?;
+        let stream = js_bridge::js::from_json(&stream)?;
+        let env = js_bridge::js::from_json(&env)?;
         let out = port::openai_to_claude_request_for_antigravity(model, body, stream, env)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }

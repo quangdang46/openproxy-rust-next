@@ -5,7 +5,8 @@
 
 use napi_derive::napi;
 
-use crate::{port, wire};
+use crate::port;
+use js_bridge::wire;
 
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
     payload
@@ -30,9 +31,9 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 #[napi(js_name = "countGrokCliUserTurns")]
 pub fn count_grok_cli_user_turns(input: String) -> napi::Result<String> {
     run(move || {
-        let input = crate::js::from_json(&input)?;
+        let input = js_bridge::js::from_json(&input)?;
         let out = port::count_grok_cli_user_turns(input)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -44,11 +45,11 @@ pub fn resolve_grok_cli_turn_idx(
     request_key: String,
 ) -> napi::Result<String> {
     run(move || {
-        let session_id = crate::js::from_json(&session_id)?;
-        let input = crate::js::from_json(&input)?;
-        let request_key = crate::js::from_json(&request_key)?;
+        let session_id = js_bridge::js::from_json(&session_id)?;
+        let input = js_bridge::js::from_json(&input)?;
+        let request_key = js_bridge::js::from_json(&request_key)?;
         let out = port::resolve_grok_cli_turn_idx(session_id, input, request_key)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -57,7 +58,7 @@ pub fn resolve_grok_cli_turn_idx(
 pub fn _get_grok_cli_turn_store_size() -> napi::Result<String> {
     run(move || {
         let out = port::_get_grok_cli_turn_store_size()?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -65,9 +66,9 @@ pub fn _get_grok_cli_turn_store_size() -> napi::Result<String> {
 #[napi(js_name = "normalizeGrokCliEffort")]
 pub fn normalize_grok_cli_effort(value: String) -> napi::Result<String> {
     run(move || {
-        let value = crate::js::from_json(&value)?;
+        let value = js_bridge::js::from_json(&value)?;
         let out = port::normalize_grok_cli_effort(value)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -75,10 +76,10 @@ pub fn normalize_grok_cli_effort(value: String) -> napi::Result<String> {
 #[napi(js_name = "resolveGrokCliSessionId")]
 pub fn resolve_grok_cli_session_id(credentials: String, body: String) -> napi::Result<String> {
     run(move || {
-        let credentials = crate::js::from_json(&credentials)?;
-        let body = crate::js::from_json(&body)?;
+        let credentials = js_bridge::js::from_json(&credentials)?;
+        let body = js_bridge::js::from_json(&body)?;
         let out = port::resolve_grok_cli_session_id(credentials, body)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -86,18 +87,18 @@ pub fn resolve_grok_cli_session_id(credentials: String, body: String) -> napi::R
 #[napi(js_name = "normalizeGrokCliInput")]
 pub fn normalize_grok_cli_input(body: String) -> napi::Result<String> {
     run(move || {
-        let mut body = crate::js::from_json(&body)?;
+        let mut body = js_bridge::js::from_json(&body)?;
         let (ret, error): (serde_json::Value, Option<String>) =
             match port::normalize_grok_cli_input(&mut body) {
                 Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-                Err(e) => (crate::js::undefined(), Some(e)),
+                Err(e) => (js_bridge::js::undefined(), Some(e)),
             };
         let mut after = serde_json::Map::new();
         after.insert(
             "0".to_string(),
             serde_json::to_value(&body).map_err(|e| e.to_string())?,
         );
-        crate::js::to_json(
+        js_bridge::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": String::new() }),
         )
     })
@@ -161,7 +162,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -171,19 +172,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -208,30 +209,30 @@ fn wire_io(
     })
 }
 
-static S_COUNT_GROK_CLI_USER_TURNS_0: wire::Schema = wire::Schema::Dyn;
-static S_COUNT_GROK_CLI_USER_TURNS_OUT: wire::Schema = wire::Schema::Dyn;
+static S_COUNT_GROK_CLI_USER_TURNS_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_COUNT_GROK_CLI_USER_TURNS_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `countGrokCliUserTurns` over the binary wire.
 #[napi(js_name = "countGrokCliUserTurnsWire")]
 pub fn count_grok_cli_user_turns_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let input: serde_json::Value = wire::read_value(r, &S_COUNT_GROK_CLI_USER_TURNS_0)?;
+        let input: serde_json::Value = js_bridge::wire::read_value(r, &S_COUNT_GROK_CLI_USER_TURNS_0)?;
         let out = &port::count_grok_cli_user_turns(input)?;
-        wire::write_value(w, out, &S_COUNT_GROK_CLI_USER_TURNS_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_COUNT_GROK_CLI_USER_TURNS_OUT)?;
         Ok(())
     })
 }
 
-static S_NORMALIZE_GROK_CLI_EFFORT_0: wire::Schema = wire::Schema::Dyn;
-static S_NORMALIZE_GROK_CLI_EFFORT_OUT: wire::Schema = wire::Schema::Dyn;
+static S_NORMALIZE_GROK_CLI_EFFORT_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_NORMALIZE_GROK_CLI_EFFORT_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `normalizeGrokCliEffort` over the binary wire.
 #[napi(js_name = "normalizeGrokCliEffortWire")]
 pub fn normalize_grok_cli_effort_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let value: serde_json::Value = wire::read_value(r, &S_NORMALIZE_GROK_CLI_EFFORT_0)?;
+        let value: serde_json::Value = js_bridge::wire::read_value(r, &S_NORMALIZE_GROK_CLI_EFFORT_0)?;
         let out = &port::normalize_grok_cli_effort(value)?;
-        wire::write_value(w, out, &S_NORMALIZE_GROK_CLI_EFFORT_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_NORMALIZE_GROK_CLI_EFFORT_OUT)?;
         Ok(())
     })
 }

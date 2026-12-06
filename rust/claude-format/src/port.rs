@@ -22,7 +22,7 @@ use serde_json::{Map, Value, json};
 // ── JS value helpers ─────────────────────────────────────────────────────────
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker(v: &Value) -> Option<(&str, &Value)> {
@@ -59,10 +59,10 @@ fn js_truthy(v: &Value) -> bool {
         "undefined" => false,
         "object" => v != &Value::Null,
         "boolean" => v == &Value::Bool(true),
-        "number" => crate::js::as_number(v)
+        "number" => js_bridge::js::as_number(v)
             .map(|f| f != 0.0 && !f.is_nan())
             .unwrap_or(false),
-        "string" => crate::js::string_units(v)
+        "string" => js_bridge::js::string_units(v)
             .map(|u| !u.is_empty())
             .unwrap_or(false),
         "bigint" => match marker(v) {
@@ -96,7 +96,7 @@ fn js_strict_eq(a: &Value, b: &Value) -> bool {
                 return true;
             }
             // $num markers: numeric compare
-            if let (Some(fx), Some(fy)) = (crate::js::as_number(a), crate::js::as_number(b)) {
+            if let (Some(fx), Some(fy)) = (js_bridge::js::as_number(a), js_bridge::js::as_number(b)) {
                 return fx == fy;
             }
             // $bigint markers compare by digits
@@ -150,7 +150,7 @@ fn req_block_prop<'a>(v: &'a Value, key: &str) -> Result<Option<&'a Value>, Stri
 fn js_str(v: &Value) -> Option<String> {
     match v {
         Value::String(s) => Some(s.clone()),
-        _ => crate::js::string_units(v).map(|u| String::from_utf16_lossy(&u)),
+        _ => js_bridge::js::string_units(v).map(|u| String::from_utf16_lossy(&u)),
     }
 }
 
@@ -171,7 +171,7 @@ fn js_to_string(v: &Value) -> String {
     match v {
         Value::Null => "null".to_string(),
         Value::Bool(b) => b.to_string(),
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Value::String(s) => s.clone(),
         Value::Array(a) => a
             .iter()
@@ -189,10 +189,10 @@ fn js_to_string(v: &Value) -> String {
                 if let Some(("$bigint", n)) = marker(v) {
                     return n.as_str().unwrap_or_default().to_string();
                 }
-                if let Some(x) = crate::js::as_number(v) {
-                    return crate::js::number_to_string(x);
+                if let Some(x) = js_bridge::js::as_number(v) {
+                    return js_bridge::js::number_to_string(x);
                 }
-                if let Some(u) = crate::js::string_units(v) {
+                if let Some(u) = js_bridge::js::string_units(v) {
                     return String::from_utf16_lossy(&u);
                 }
                 match o.keys().next().map(String::as_str) {
@@ -734,7 +734,7 @@ pub fn fix_tool_use_ordering(messages: serde_json::Value) -> Result<serde_json::
     }
     let len = match &messages {
         Value::Array(a) => a.len(),
-        Value::String(s) => crate::utf16::units(s).len(),
+        Value::String(s) => js_bridge::utf16::units(s).len(),
         _ => usize::MAX, // length undefined → `<= 1` false → continue
     };
     if len <= 1 {
@@ -794,10 +794,10 @@ pub fn fix_tool_use_ordering(messages: serde_json::Value) -> Result<serde_json::
             Some(last) => {
                 let lr = prop(last, "role")
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 let mr = prop(&msg, "role")
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 js_strict_eq(&lr, &mr)
             }
             None => false,
@@ -811,7 +811,7 @@ pub fn fix_tool_use_ordering(messages: serde_json::Value) -> Result<serde_json::
                     Some(c) => vec![json!({ "type": BLOCK_TEXT, "text": c.clone() })],
                     None => vec![json!({
                         "type": BLOCK_TEXT,
-                        "text": crate::js::undefined()
+                        "text": js_bridge::js::undefined()
                     })],
                 }
             };
@@ -837,12 +837,12 @@ pub fn fix_tool_use_ordering(messages: serde_json::Value) -> Result<serde_json::
                 Some(c) => vec![json!({ "type": BLOCK_TEXT, "text": c.clone() })],
                 None => vec![json!({
                     "type": BLOCK_TEXT,
-                    "text": crate::js::undefined()
+                    "text": js_bridge::js::undefined()
                 })],
             };
             let role = prop(&msg, "role")
                 .cloned()
-                .unwrap_or_else(crate::js::undefined);
+                .unwrap_or_else(js_bridge::js::undefined);
             let mut m = Map::new();
             m.insert("role".to_string(), role);
             m.insert("content".to_string(), Value::Array(content));
@@ -940,7 +940,7 @@ pub fn normalize_claude_passthrough(
                             // `b?.text || ""` — falsy → "", truthy → String(v)
                             let t = prop(b, "text")
                                 .cloned()
-                                .unwrap_or_else(crate::js::undefined);
+                                .unwrap_or_else(js_bridge::js::undefined);
                             if js_truthy(&t) {
                                 js_to_string(&t)
                             } else {
@@ -1011,7 +1011,7 @@ pub fn normalize_claude_passthrough(
                 if is_thinking_block(&block) {
                     let sig = prop(&block, "signature")
                         .cloned()
-                        .unwrap_or_else(crate::js::undefined);
+                        .unwrap_or_else(js_bridge::js::undefined);
                     if is_valid_claude_signature(&sig)? {
                         has_kept_thinking = true;
                         kept.push(block);
@@ -1103,7 +1103,7 @@ pub fn normalize_claude_passthrough(
                 _ => out.push(msg),
             }
         }
-        let tail_role = original_last_role.unwrap_or_else(crate::js::undefined);
+        let tail_role = original_last_role.unwrap_or_else(js_bridge::js::undefined);
         let final_msgs = ensure_trailing_user_turn(Value::Array(out), tail_role)?;
         if let Some(m) = obj_get_mut(&mut b, "messages") {
             *m = final_msgs;

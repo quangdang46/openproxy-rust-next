@@ -31,9 +31,9 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 #[napi(js_name = "parseWeeklyQuotaSummary")]
 pub fn parse_weekly_quota_summary(data: String) -> napi::Result<String> {
     run(move || {
-        let data = crate::js::from_json(&data)?;
+        let data = js_bridge::js::from_json(&data)?;
         let out = crate::port::parse_weekly_quota_summary(data)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -41,9 +41,9 @@ pub fn parse_weekly_quota_summary(data: String) -> napi::Result<String> {
 #[napi(js_name = "parseClaudeResetGrants")]
 pub fn parse_claude_reset_grants(block: String) -> napi::Result<String> {
     run(move || {
-        let block = crate::js::from_json(&block)?;
+        let block = js_bridge::js::from_json(&block)?;
         let out = crate::port::parse_claude_reset_grants(block)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -51,9 +51,9 @@ pub fn parse_claude_reset_grants(block: String) -> napi::Result<String> {
 #[napi(js_name = "parseGlmQuotaResponse")]
 pub fn parse_glm_quota_response(json_in: String) -> napi::Result<String> {
     run(move || {
-        let json_in = crate::js::from_json(&json_in)?;
+        let json_in = js_bridge::js::from_json(&json_in)?;
         let out = crate::port::parse_glm_quota_response(json_in)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -61,10 +61,10 @@ pub fn parse_glm_quota_response(json_in: String) -> napi::Result<String> {
 #[napi(js_name = "parseGrokCliBilling")]
 pub fn parse_grok_cli_billing(billing: String, user: String) -> napi::Result<String> {
     run(move || {
-        let billing = crate::js::from_json(&billing)?;
-        let user = crate::js::from_json(&user)?;
+        let billing = js_bridge::js::from_json(&billing)?;
+        let user = js_bridge::js::from_json(&user)?;
         let out = crate::port::parse_grok_cli_billing(billing, user)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -72,9 +72,9 @@ pub fn parse_grok_cli_billing(billing: String, user: String) -> napi::Result<Str
 #[napi(js_name = "probeFrameHeader")]
 pub fn probe_frame_header(buffer: String, offset: Option<f64>) -> napi::Result<String> {
     run(move || {
-        let buffer = crate::js::from_json(&buffer)?;
+        let buffer = js_bridge::js::from_json(&buffer)?;
         let out = crate::port::probe_frame_header(buffer, offset)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -82,9 +82,9 @@ pub fn probe_frame_header(buffer: String, offset: Option<f64>) -> napi::Result<S
 #[napi(js_name = "decodeGrokCreditsFrame")]
 pub fn decode_grok_credits_frame(buffer: String) -> napi::Result<String> {
     run(move || {
-        let buffer = crate::js::from_json(&buffer)?;
+        let buffer = js_bridge::js::from_json(&buffer)?;
         let out = crate::port::decode_grok_credits_frame(buffer)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -92,10 +92,10 @@ pub fn decode_grok_credits_frame(buffer: String) -> napi::Result<String> {
 #[napi(js_name = "formatKimiUsageError")]
 pub fn format_kimi_usage_error(status: String, response_text: String) -> napi::Result<String> {
     run(move || {
-        let status = crate::js::from_json(&status)?;
-        let response_text = crate::js::from_json(&response_text)?;
+        let status = js_bridge::js::from_json(&status)?;
+        let response_text = js_bridge::js::from_json(&response_text)?;
         let out = crate::port::format_kimi_usage_error(status, response_text)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -103,9 +103,9 @@ pub fn format_kimi_usage_error(status: String, response_text: String) -> napi::R
 #[napi(js_name = "U")]
 pub fn u(id: String) -> napi::Result<String> {
     run(move || {
-        let id = crate::js::from_json(&id)?;
+        let id = js_bridge::js::from_json(&id)?;
         let out = crate::port::u(id)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -113,9 +113,9 @@ pub fn u(id: String) -> napi::Result<String> {
 #[napi(js_name = "toFiniteNumber")]
 pub fn to_finite_number(value: String, fallback: Option<f64>) -> napi::Result<String> {
     run(move || {
-        let value = crate::js::from_json(&value)?;
+        let value = js_bridge::js::from_json(&value)?;
         let out = crate::port::to_finite_number(value, fallback)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -123,9 +123,9 @@ pub fn to_finite_number(value: String, fallback: Option<f64>) -> napi::Result<St
 #[napi(js_name = "normalizeCloudCodeProjectId")]
 pub fn normalize_cloud_code_project_id(project: String) -> napi::Result<String> {
     run(move || {
-        let project = crate::js::from_json(&project)?;
+        let project = js_bridge::js::from_json(&project)?;
         let out = crate::port::normalize_cloud_code_project_id(project)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -133,9 +133,9 @@ pub fn normalize_cloud_code_project_id(project: String) -> napi::Result<String> 
 #[napi(js_name = "formatZedPlanLabel")]
 pub fn format_zed_plan_label(raw_plan: String) -> napi::Result<String> {
     run(move || {
-        let raw_plan = crate::js::from_json(&raw_plan)?;
+        let raw_plan = js_bridge::js::from_json(&raw_plan)?;
         let out = crate::port::format_zed_plan_label(raw_plan)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -143,9 +143,9 @@ pub fn format_zed_plan_label(raw_plan: String) -> napi::Result<String> {
 #[napi(js_name = "parseZedUsageLimit")]
 pub fn parse_zed_usage_limit(limit: String) -> napi::Result<String> {
     run(move || {
-        let limit = crate::js::from_json(&limit)?;
+        let limit = js_bridge::js::from_json(&limit)?;
         let out = crate::port::parse_zed_usage_limit(limit)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -153,9 +153,9 @@ pub fn parse_zed_usage_limit(limit: String) -> napi::Result<String> {
 #[napi(js_name = "isZedTokenBillingModelRequestsLimit")]
 pub fn is_zed_token_billing_model_requests_limit(limit_raw: String) -> napi::Result<String> {
     run(move || {
-        let limit_raw = crate::js::from_json(&limit_raw)?;
+        let limit_raw = js_bridge::js::from_json(&limit_raw)?;
         let out = crate::port::is_zed_token_billing_model_requests_limit(limit_raw)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -163,9 +163,9 @@ pub fn is_zed_token_billing_model_requests_limit(limit_raw: String) -> napi::Res
 #[napi(js_name = "parseZedAuthenticatedUserUsage")]
 pub fn parse_zed_authenticated_user_usage(user_info: String) -> napi::Result<String> {
     run(move || {
-        let user_info = crate::js::from_json(&user_info)?;
+        let user_info = js_bridge::js::from_json(&user_info)?;
         let out = crate::port::parse_zed_authenticated_user_usage(user_info)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -213,7 +213,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut crate::wire::Reader, &mut crate::wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -223,19 +223,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = crate::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut crate::wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: crate::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(crate::wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = crate::wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -260,80 +260,80 @@ fn wire_io(
     })
 }
 
-static S_PARSE_WEEKLY_QUOTA_SUMMARY_OUT: crate::wire::Schema = crate::wire::Schema::Dyn;
+static S_PARSE_WEEKLY_QUOTA_SUMMARY_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `parseWeeklyQuotaSummary` over the binary wire.
 #[napi(js_name = "parseWeeklyQuotaSummaryWire")]
 pub fn parse_weekly_quota_summary_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let data: Option<serde_json::Value> = crate::wire::read_dyn_opt(r)?;
+        let data: Option<serde_json::Value> = js_bridge::wire::read_dyn_opt(r)?;
         let out = &crate::port::parse_weekly_quota_summary(data)?;
-        crate::wire::write_value(w, out, &S_PARSE_WEEKLY_QUOTA_SUMMARY_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_PARSE_WEEKLY_QUOTA_SUMMARY_OUT)?;
         Ok(())
     })
 }
 
-static S_PARSE_CLAUDE_RESET_GRANTS_0: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_PARSE_CLAUDE_RESET_GRANTS_OUT: crate::wire::Schema = crate::wire::Schema::Dyn;
+static S_PARSE_CLAUDE_RESET_GRANTS_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_PARSE_CLAUDE_RESET_GRANTS_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `parseClaudeResetGrants` over the binary wire.
 #[napi(js_name = "parseClaudeResetGrantsWire")]
 pub fn parse_claude_reset_grants_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let block: serde_json::Value = crate::wire::read_value(r, &S_PARSE_CLAUDE_RESET_GRANTS_0)?;
+        let block: serde_json::Value = js_bridge::wire::read_value(r, &S_PARSE_CLAUDE_RESET_GRANTS_0)?;
         let out = &crate::port::parse_claude_reset_grants(block)?;
-        crate::wire::write_value(w, out, &S_PARSE_CLAUDE_RESET_GRANTS_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_PARSE_CLAUDE_RESET_GRANTS_OUT)?;
         Ok(())
     })
 }
 
-static S_PARSE_GLM_QUOTA_RESPONSE_0: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_PARSE_GLM_QUOTA_RESPONSE_OUT: crate::wire::Schema = crate::wire::Schema::Dyn;
+static S_PARSE_GLM_QUOTA_RESPONSE_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_PARSE_GLM_QUOTA_RESPONSE_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `parseGlmQuotaResponse` over the binary wire.
 #[napi(js_name = "parseGlmQuotaResponseWire")]
 pub fn parse_glm_quota_response_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let json_in: serde_json::Value = crate::wire::read_value(r, &S_PARSE_GLM_QUOTA_RESPONSE_0)?;
+        let json_in: serde_json::Value = js_bridge::wire::read_value(r, &S_PARSE_GLM_QUOTA_RESPONSE_0)?;
         let out = &crate::port::parse_glm_quota_response(json_in)?;
-        crate::wire::write_value(w, out, &S_PARSE_GLM_QUOTA_RESPONSE_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_PARSE_GLM_QUOTA_RESPONSE_OUT)?;
         Ok(())
     })
 }
 
-static S_PARSE_GROK_CLI_BILLING_0: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_PARSE_GROK_CLI_BILLING_OUT: crate::wire::Schema = crate::wire::Schema::Dyn;
+static S_PARSE_GROK_CLI_BILLING_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_PARSE_GROK_CLI_BILLING_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `parseGrokCliBilling` over the binary wire.
 #[napi(js_name = "parseGrokCliBillingWire")]
 pub fn parse_grok_cli_billing_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let billing: serde_json::Value = crate::wire::read_value(r, &S_PARSE_GROK_CLI_BILLING_0)?;
-        let user: Option<serde_json::Value> = crate::wire::read_dyn_opt(r)?;
+        let billing: serde_json::Value = js_bridge::wire::read_value(r, &S_PARSE_GROK_CLI_BILLING_0)?;
+        let user: Option<serde_json::Value> = js_bridge::wire::read_dyn_opt(r)?;
         let out = &crate::port::parse_grok_cli_billing(billing, user)?;
-        crate::wire::write_value(w, out, &S_PARSE_GROK_CLI_BILLING_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_PARSE_GROK_CLI_BILLING_OUT)?;
         Ok(())
     })
 }
 
-static S_PROBE_FRAME_HEADER_0: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_PROBE_FRAME_HEADER_OUT: crate::wire::Schema = crate::wire::Schema::OptJs(&crate::wire::Schema::Obj(&[
-    ("flag", crate::wire::Schema::Num),
-    ("payloadStart", crate::wire::Schema::Num),
-    ("payloadLength", crate::wire::Schema::Num),
+static S_PROBE_FRAME_HEADER_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_PROBE_FRAME_HEADER_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::OptJs(&js_bridge::wire::Schema::Obj(&[
+    ("flag", js_bridge::wire::Schema::Num),
+    ("payloadStart", js_bridge::wire::Schema::Num),
+    ("payloadLength", js_bridge::wire::Schema::Num),
 ]));
 
 /// `probeFrameHeader` over the binary wire.
 #[napi(js_name = "probeFrameHeaderWire")]
 pub fn probe_frame_header_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let buffer: serde_json::Value = crate::wire::read_value(r, &S_PROBE_FRAME_HEADER_0)?;
+        let buffer: serde_json::Value = js_bridge::wire::read_value(r, &S_PROBE_FRAME_HEADER_0)?;
         let offset: Option<f64> = r.opt_js(|r| r.f64())?;
         let out = &crate::port::probe_frame_header(buffer, offset)?;
         match out {
             Some(x0) => {
                 w.tag(1);
-                crate::wire::write_value(w, x0, S_PROBE_FRAME_HEADER_OUT.inner())?;
+                js_bridge::wire::write_value(w, x0, S_PROBE_FRAME_HEADER_OUT.inner())?;
             }
             None => w.tag(2),
         }
@@ -341,22 +341,22 @@ pub fn probe_frame_header_wire() -> napi::Result<f64> {
     })
 }
 
-static S_DECODE_GROK_CREDITS_FRAME_0: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_DECODE_GROK_CREDITS_FRAME_OUT: crate::wire::Schema = crate::wire::Schema::OptJs(&crate::wire::Schema::Obj(&[
-    ("percentUsed", crate::wire::Schema::Num),
-    ("resetAt", crate::wire::Schema::OptJs(&crate::wire::Schema::Str16)),
+static S_DECODE_GROK_CREDITS_FRAME_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_DECODE_GROK_CREDITS_FRAME_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::OptJs(&js_bridge::wire::Schema::Obj(&[
+    ("percentUsed", js_bridge::wire::Schema::Num),
+    ("resetAt", js_bridge::wire::Schema::OptJs(&js_bridge::wire::Schema::Str16)),
 ]));
 
 /// `decodeGrokCreditsFrame` over the binary wire.
 #[napi(js_name = "decodeGrokCreditsFrameWire")]
 pub fn decode_grok_credits_frame_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let buffer: serde_json::Value = crate::wire::read_value(r, &S_DECODE_GROK_CREDITS_FRAME_0)?;
+        let buffer: serde_json::Value = js_bridge::wire::read_value(r, &S_DECODE_GROK_CREDITS_FRAME_0)?;
         let out = &crate::port::decode_grok_credits_frame(buffer)?;
         match out {
             Some(x0) => {
                 w.tag(1);
-                crate::wire::write_value(w, x0, S_DECODE_GROK_CREDITS_FRAME_OUT.inner())?;
+                js_bridge::wire::write_value(w, x0, S_DECODE_GROK_CREDITS_FRAME_OUT.inner())?;
             }
             None => w.tag(2),
         }
@@ -364,119 +364,119 @@ pub fn decode_grok_credits_frame_wire() -> napi::Result<f64> {
     })
 }
 
-static S_FORMAT_KIMI_USAGE_ERROR_0: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_FORMAT_KIMI_USAGE_ERROR_1: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_FORMAT_KIMI_USAGE_ERROR_OUT: crate::wire::Schema = crate::wire::Schema::Dyn;
+static S_FORMAT_KIMI_USAGE_ERROR_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_FORMAT_KIMI_USAGE_ERROR_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_FORMAT_KIMI_USAGE_ERROR_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `formatKimiUsageError` over the binary wire.
 #[napi(js_name = "formatKimiUsageErrorWire")]
 pub fn format_kimi_usage_error_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let status: serde_json::Value = crate::wire::read_value(r, &S_FORMAT_KIMI_USAGE_ERROR_0)?;
-        let response_text: serde_json::Value = crate::wire::read_value(r, &S_FORMAT_KIMI_USAGE_ERROR_1)?;
+        let status: serde_json::Value = js_bridge::wire::read_value(r, &S_FORMAT_KIMI_USAGE_ERROR_0)?;
+        let response_text: serde_json::Value = js_bridge::wire::read_value(r, &S_FORMAT_KIMI_USAGE_ERROR_1)?;
         let out = &crate::port::format_kimi_usage_error(status, response_text)?;
-        crate::wire::write_value(w, out, &S_FORMAT_KIMI_USAGE_ERROR_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_FORMAT_KIMI_USAGE_ERROR_OUT)?;
         Ok(())
     })
 }
 
-static S_U_0: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_U_OUT: crate::wire::Schema = crate::wire::Schema::Dyn;
+static S_U_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_U_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `U` over the binary wire.
 #[napi(js_name = "UWire")]
 pub fn u_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let id: serde_json::Value = crate::wire::read_value(r, &S_U_0)?;
+        let id: serde_json::Value = js_bridge::wire::read_value(r, &S_U_0)?;
         let out = &crate::port::u(id)?;
-        crate::wire::write_value(w, out, &S_U_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_U_OUT)?;
         Ok(())
     })
 }
 
-static S_TO_FINITE_NUMBER_0: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_TO_FINITE_NUMBER_OUT: crate::wire::Schema = crate::wire::Schema::Dyn;
+static S_TO_FINITE_NUMBER_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_TO_FINITE_NUMBER_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `toFiniteNumber` over the binary wire.
 #[napi(js_name = "toFiniteNumberWire")]
 pub fn to_finite_number_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let value: serde_json::Value = crate::wire::read_value(r, &S_TO_FINITE_NUMBER_0)?;
+        let value: serde_json::Value = js_bridge::wire::read_value(r, &S_TO_FINITE_NUMBER_0)?;
         let fallback: Option<f64> = r.opt_js(|r| r.f64())?;
         let out = &crate::port::to_finite_number(value, fallback)?;
-        crate::wire::write_value(w, out, &S_TO_FINITE_NUMBER_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_TO_FINITE_NUMBER_OUT)?;
         Ok(())
     })
 }
 
-static S_NORMALIZE_CLOUD_CODE_PROJECT_ID_0: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_NORMALIZE_CLOUD_CODE_PROJECT_ID_OUT: crate::wire::Schema = crate::wire::Schema::Dyn;
+static S_NORMALIZE_CLOUD_CODE_PROJECT_ID_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_NORMALIZE_CLOUD_CODE_PROJECT_ID_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `normalizeCloudCodeProjectId` over the binary wire.
 #[napi(js_name = "normalizeCloudCodeProjectIdWire")]
 pub fn normalize_cloud_code_project_id_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let project: serde_json::Value = crate::wire::read_value(r, &S_NORMALIZE_CLOUD_CODE_PROJECT_ID_0)?;
+        let project: serde_json::Value = js_bridge::wire::read_value(r, &S_NORMALIZE_CLOUD_CODE_PROJECT_ID_0)?;
         let out = &crate::port::normalize_cloud_code_project_id(project)?;
-        crate::wire::write_value(w, out, &S_NORMALIZE_CLOUD_CODE_PROJECT_ID_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_NORMALIZE_CLOUD_CODE_PROJECT_ID_OUT)?;
         Ok(())
     })
 }
 
-static S_FORMAT_ZED_PLAN_LABEL_0: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_FORMAT_ZED_PLAN_LABEL_OUT: crate::wire::Schema = crate::wire::Schema::Dyn;
+static S_FORMAT_ZED_PLAN_LABEL_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_FORMAT_ZED_PLAN_LABEL_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `formatZedPlanLabel` over the binary wire.
 #[napi(js_name = "formatZedPlanLabelWire")]
 pub fn format_zed_plan_label_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let raw_plan: serde_json::Value = crate::wire::read_value(r, &S_FORMAT_ZED_PLAN_LABEL_0)?;
+        let raw_plan: serde_json::Value = js_bridge::wire::read_value(r, &S_FORMAT_ZED_PLAN_LABEL_0)?;
         let out = &crate::port::format_zed_plan_label(raw_plan)?;
-        crate::wire::write_value(w, out, &S_FORMAT_ZED_PLAN_LABEL_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_FORMAT_ZED_PLAN_LABEL_OUT)?;
         Ok(())
     })
 }
 
-static S_PARSE_ZED_USAGE_LIMIT_0: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_PARSE_ZED_USAGE_LIMIT_OUT: crate::wire::Schema = crate::wire::Schema::Dyn;
+static S_PARSE_ZED_USAGE_LIMIT_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_PARSE_ZED_USAGE_LIMIT_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `parseZedUsageLimit` over the binary wire.
 #[napi(js_name = "parseZedUsageLimitWire")]
 pub fn parse_zed_usage_limit_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let limit: serde_json::Value = crate::wire::read_value(r, &S_PARSE_ZED_USAGE_LIMIT_0)?;
+        let limit: serde_json::Value = js_bridge::wire::read_value(r, &S_PARSE_ZED_USAGE_LIMIT_0)?;
         let out = &crate::port::parse_zed_usage_limit(limit)?;
-        crate::wire::write_value(w, out, &S_PARSE_ZED_USAGE_LIMIT_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_PARSE_ZED_USAGE_LIMIT_OUT)?;
         Ok(())
     })
 }
 
-static S_IS_ZED_TOKEN_BILLING_MODEL_REQUESTS_LIMIT_0: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_IS_ZED_TOKEN_BILLING_MODEL_REQUESTS_LIMIT_OUT: crate::wire::Schema = crate::wire::Schema::Dyn;
+static S_IS_ZED_TOKEN_BILLING_MODEL_REQUESTS_LIMIT_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_IS_ZED_TOKEN_BILLING_MODEL_REQUESTS_LIMIT_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `isZedTokenBillingModelRequestsLimit` over the binary wire.
 #[napi(js_name = "isZedTokenBillingModelRequestsLimitWire")]
 pub fn is_zed_token_billing_model_requests_limit_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
         let limit_raw: serde_json::Value =
-            crate::wire::read_value(r, &S_IS_ZED_TOKEN_BILLING_MODEL_REQUESTS_LIMIT_0)?;
+            js_bridge::wire::read_value(r, &S_IS_ZED_TOKEN_BILLING_MODEL_REQUESTS_LIMIT_0)?;
         let out = &crate::port::is_zed_token_billing_model_requests_limit(limit_raw)?;
-        crate::wire::write_value(w, out, &S_IS_ZED_TOKEN_BILLING_MODEL_REQUESTS_LIMIT_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_IS_ZED_TOKEN_BILLING_MODEL_REQUESTS_LIMIT_OUT)?;
         Ok(())
     })
 }
 
-static S_PARSE_ZED_AUTHENTICATED_USER_USAGE_0: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_PARSE_ZED_AUTHENTICATED_USER_USAGE_OUT: crate::wire::Schema = crate::wire::Schema::Dyn;
+static S_PARSE_ZED_AUTHENTICATED_USER_USAGE_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_PARSE_ZED_AUTHENTICATED_USER_USAGE_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `parseZedAuthenticatedUserUsage` over the binary wire.
 #[napi(js_name = "parseZedAuthenticatedUserUsageWire")]
 pub fn parse_zed_authenticated_user_usage_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
         let user_info: serde_json::Value =
-            crate::wire::read_value(r, &S_PARSE_ZED_AUTHENTICATED_USER_USAGE_0)?;
+            js_bridge::wire::read_value(r, &S_PARSE_ZED_AUTHENTICATED_USER_USAGE_0)?;
         let out = &crate::port::parse_zed_authenticated_user_usage(user_info)?;
-        crate::wire::write_value(w, out, &S_PARSE_ZED_AUTHENTICATED_USER_USAGE_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_PARSE_ZED_AUTHENTICATED_USER_USAGE_OUT)?;
         Ok(())
     })
 }

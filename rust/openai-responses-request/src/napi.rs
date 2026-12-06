@@ -39,14 +39,14 @@ pub fn openai_responses_to_open_ai_request(
     entropy: String,
 ) -> napi::Result<String> {
     run(move || {
-        let model = crate::js::from_json(&model)?;
-        let body = crate::js::from_json(&body)?;
-        let stream = crate::js::from_json(&stream)?;
-        let credentials = crate::js::from_json(&credentials)?;
-        let entropy = crate::js::from_json(&entropy)?;
+        let model = js_bridge::js::from_json(&model)?;
+        let body = js_bridge::js::from_json(&body)?;
+        let stream = js_bridge::js::from_json(&stream)?;
+        let credentials = js_bridge::js::from_json(&credentials)?;
+        let entropy = js_bridge::js::from_json(&entropy)?;
         let out =
             port::openai_responses_to_open_ai_request(model, body, stream, credentials, entropy)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -60,13 +60,13 @@ pub fn openai_to_open_ai_responses_request(
     entropy: String,
 ) -> napi::Result<String> {
     run(move || {
-        let model = crate::js::from_json(&model)?;
-        let body = crate::js::from_json(&body)?;
-        let stream = crate::js::from_json(&stream)?;
-        let credentials = crate::js::from_json(&credentials)?;
-        let entropy = crate::js::from_json(&entropy)?;
+        let model = js_bridge::js::from_json(&model)?;
+        let body = js_bridge::js::from_json(&body)?;
+        let stream = js_bridge::js::from_json(&stream)?;
+        let credentials = js_bridge::js::from_json(&credentials)?;
+        let entropy = js_bridge::js::from_json(&entropy)?;
         let out =
             port::openai_to_open_ai_responses_request(model, body, stream, credentials, entropy)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }

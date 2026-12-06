@@ -24,6 +24,7 @@ default = []
 napi-compat = ["dep:napi", "dep:napi-derive"]
 
 [dependencies]
+js-bridge = { path = "../js-bridge" }
 napi = { version = "3", features = ["async"], optional = true }
 napi-derive = { version = "3", optional = true }
 futures = { version = "0.3", optional = true }

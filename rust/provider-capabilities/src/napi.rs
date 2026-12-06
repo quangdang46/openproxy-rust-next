@@ -5,7 +5,7 @@
 
 use napi_derive::napi;
 
-use crate::{port};
+use crate::port;
 
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
     payload
@@ -31,9 +31,9 @@ where
     F: FnOnce(serde_json::Value) -> Result<serde_json::Value, String>,
 {
     run(move || {
-        let arg = crate::js::from_json(&arg)?;
+        let arg = js_bridge::js::from_json(&arg)?;
         let out = f(arg)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -42,10 +42,10 @@ where
     F: FnOnce(serde_json::Value, serde_json::Value) -> Result<serde_json::Value, String>,
 {
     run(move || {
-        let a = crate::js::from_json(&a)?;
-        let b = crate::js::from_json(&b)?;
+        let a = js_bridge::js::from_json(&a)?;
+        let b = js_bridge::js::from_json(&b)?;
         let out = f(a, b)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -58,7 +58,7 @@ fn table(name: &'static str) -> napi::Result<String> {
             "PATTERN_CAPABILITIES" => port::table_pattern_capabilities(),
             _ => return Err(format!("unknown table {name}")),
         };
-        crate::js::to_json(&v)
+        js_bridge::js::to_json(&v)
     })
 }
 
@@ -96,13 +96,13 @@ pub fn refine_capabilities(
     limits: String,
 ) -> napi::Result<String> {
     run(move || {
-        let base = crate::js::from_json(&base)?;
-        let provider = crate::js::from_json(&provider)?;
-        let model = crate::js::from_json(&model)?;
-        let modalities = crate::js::from_json(&modalities)?;
-        let limits = crate::js::from_json(&limits)?;
+        let base = js_bridge::js::from_json(&base)?;
+        let provider = js_bridge::js::from_json(&provider)?;
+        let model = js_bridge::js::from_json(&model)?;
+        let modalities = js_bridge::js::from_json(&modalities)?;
+        let limits = js_bridge::js::from_json(&limits)?;
         let out = port::refine_capabilities(base, provider, model, modalities, limits)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 

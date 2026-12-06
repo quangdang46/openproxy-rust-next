@@ -67,7 +67,7 @@ static DEDUP_RULES: &[Rule] = &[
 // ---- JS-semantics helpers ----
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -95,10 +95,10 @@ fn truthy(v: &Value) -> bool {
             if is_undef(v) {
                 return false;
             }
-            if let Some(f) = crate::js::as_number(v) {
+            if let Some(f) = js_bridge::js::as_number(v) {
                 return f != 0.0 && !f.is_nan();
             }
-            if let Some(units) = crate::js::string_units(v) {
+            if let Some(units) = js_bridge::js::string_units(v) {
                 return !units.is_empty();
             }
             true
@@ -114,7 +114,7 @@ fn js_to_string(v: &Value) -> String {
     match v {
         Value::Null => "null".to_string(),
         Value::Bool(b) => b.to_string(),
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Value::String(s) => s.clone(),
         Value::Array(items) => items
             .iter()
@@ -128,9 +128,9 @@ fn js_to_string(v: &Value) -> String {
             .collect::<Vec<_>>()
             .join(","),
         Value::Object(_) => {
-            if let Some(f) = crate::js::as_number(v) {
-                crate::js::number_to_string(f)
-            } else if let Some(units) = crate::js::string_units(v) {
+            if let Some(f) = js_bridge::js::as_number(v) {
+                js_bridge::js::number_to_string(f)
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 String::from_utf16_lossy(&units)
             } else if let Some(b) = marker(v, "$bytes").and_then(|b| b.as_array()) {
                 b.iter()
@@ -156,7 +156,7 @@ fn strict_eq_str(name: &Value, s: &str) -> bool {
     match name {
         Value::String(x) => x == s,
         Value::Object(_) => {
-            crate::js::string_units(name).is_some_and(|u| String::from_utf16_lossy(&u) == s)
+            js_bridge::js::string_units(name).is_some_and(|u| String::from_utf16_lossy(&u) == s)
         }
         _ => false,
     }
@@ -179,16 +179,16 @@ fn same_value_zero(a: &Value, b: &Value) -> bool {
         return is_undef(a) && is_undef(b);
     }
     // normalize numeric/string markers to primitives first
-    let na = crate::js::as_number(a);
-    let nb = crate::js::as_number(b);
+    let na = js_bridge::js::as_number(a);
+    let nb = js_bridge::js::as_number(b);
     if na.is_some() || nb.is_some() {
         return match (na, nb) {
             (Some(x), Some(y)) => x == y || (x.is_nan() && y.is_nan()),
             _ => false,
         };
     }
-    let ua = crate::js::string_units(a);
-    let ub = crate::js::string_units(b);
+    let ua = js_bridge::js::string_units(a);
+    let ub = js_bridge::js::string_units(b);
     if ua.is_some() || ub.is_some() {
         return match (ua, ub) {
             (Some(x), Some(y)) => x == y,
@@ -239,7 +239,7 @@ static RE_TRAILING_PAREN: LazyLock<Regex> =
 fn is_deepseek_model(model: &Value) -> bool {
     let s = match model {
         Value::String(s) => s.clone(),
-        Value::Object(_) => match crate::js::string_units(model) {
+        Value::Object(_) => match js_bridge::js::string_units(model) {
             Some(u) => String::from_utf16_lossy(&u),
             None => return false,
         },
@@ -379,7 +379,7 @@ fn dedupe(tools: &Value, opts_in: &Value) -> Result<(Value, Value, Vec<Value>), 
 
     let model = prop(opts, "model")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     if is_deepseek_model(&model) {
         let mut seen: Vec<Value> = Vec::new();
         for (i, t) in tool_items.iter().enumerate() {
@@ -480,7 +480,7 @@ mod tests {
 
     #[test]
     fn non_array_passthrough() {
-        let out = dedupe_tools(Value::Null, crate::js::undefined()).unwrap();
+        let out = dedupe_tools(Value::Null, js_bridge::js::undefined()).unwrap();
         assert!(out["tools"].is_null());
         assert_eq!(out["stripped"], serde_json::json!([]));
     }

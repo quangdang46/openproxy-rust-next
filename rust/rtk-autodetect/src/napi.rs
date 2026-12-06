@@ -32,8 +32,8 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 #[napi(js_name = "autoDetectFilterName")]
 pub fn auto_detect_filter_name(text: String) -> napi::Result<String> {
     run(move || {
-        let text = crate::js::from_json(&text)?;
+        let text = js_bridge::js::from_json(&text)?;
         let out = port::auto_detect_filter_name(text)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }

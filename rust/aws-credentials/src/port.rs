@@ -12,7 +12,7 @@ use serde_json::{Map, Value};
 // ============================ JS value helpers ==============================
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -28,9 +28,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
@@ -51,11 +51,11 @@ fn js_truthy(v: &Value) -> bool {
         "undefined" => false,
         "object" => !v.is_null(),
         "boolean" => matches!(v, Value::Bool(true)),
-        "number" => crate::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
+        "number" => js_bridge::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .is_some_and(|s| s != "0"),
-        "string" => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        "string" => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
         _ => false,
     }
 }
@@ -118,7 +118,7 @@ fn js_trim(u: &[u16]) -> Vec<u16> {
 }
 
 fn units(v: &[u16]) -> Value {
-    crate::js::utf16_string(v)
+    js_bridge::js::utf16_string(v)
 }
 
 // --------------------------- JSON.stringify (error path) --------------------
@@ -143,12 +143,12 @@ fn js_json_write(v: &Value, out: &mut String, depth: usize) -> Result<(), String
     if marker(v, "$bigint").is_some() {
         return Err("TypeError: Do not know how to serialize a BigInt".into());
     }
-    if let Some(n) = crate::js::as_number(v) {
+    if let Some(n) = js_bridge::js::as_number(v) {
         // $num marker or plain number.
         if n.is_nan() || n.is_infinite() {
             out.push_str("null");
         } else {
-            out.push_str(&crate::js::number_to_string(n));
+            out.push_str(&js_bridge::js::number_to_string(n));
         }
         return Ok(());
     }
@@ -192,7 +192,7 @@ fn js_json_write(v: &Value, out: &mut String, depth: usize) -> Result<(), String
     }
     // Strings (plain or $utf16-marked) — JSON.stringify escapes lone
     // surrogates as \uXXXX.
-    if let Some(u) = crate::js::string_units(v) {
+    if let Some(u) = js_bridge::js::string_units(v) {
         js_json_quote_units(&u, out);
         return Ok(());
     }
@@ -204,7 +204,7 @@ fn js_json_write(v: &Value, out: &mut String, depth: usize) -> Result<(), String
             if f.is_nan() || f.is_infinite() {
                 out.push_str("null");
             } else {
-                out.push_str(&crate::js::number_to_string(f));
+                out.push_str(&js_bridge::js::number_to_string(f));
             }
         }
         Value::String(s) => js_json_quote_str(s, out),
@@ -379,7 +379,7 @@ pub fn resolve_region(credentials: Value, env: Value) -> Result<Value, String> {
 
     // `typeof rawRegion === "string" ? rawRegion.trim() : rawRegion`
     let trimmed = if js_typeof(&raw_region) == "string" {
-        let u = crate::js::string_units(&raw_region).unwrap_or_default();
+        let u = js_bridge::js::string_units(&raw_region).unwrap_or_default();
         units(&js_trim(&u))
     } else {
         raw_region.clone()
@@ -389,7 +389,7 @@ pub fn resolve_region(credentials: Value, env: Value) -> Result<Value, String> {
     let is_lower_alnum = |c: u16| (0x61..=0x7a).contains(&c) || (0x30..=0x39).contains(&c);
     let is_region_char = |c: u16| is_lower_alnum(c) || c == b'-' as u16;
     let valid = js_typeof(&trimmed) == "string" && {
-        let u = crate::js::string_units(&trimmed).unwrap_or_default();
+        let u = js_bridge::js::string_units(&trimmed).unwrap_or_default();
         (1..=31).contains(&u.len())
             && is_lower_alnum(u[0])
             && u[1..].iter().all(|&c| is_region_char(c))

@@ -33,14 +33,8 @@
 
 // `js` + `port` are the real implementation: pure Rust
 // (the only external helper crate is `js-bridge`, no napi dependency).
-pub mod js;
 pub mod port;
-#[cfg(feature = "napi-compat")]
-pub mod utf16;
-
-/// Crate-root re-exports of the typed API (`port::*`).
 pub use port::*;
-
 #[cfg(feature = "napi-compat")]
 mod napi;
 

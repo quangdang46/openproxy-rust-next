@@ -78,7 +78,7 @@ pub const OBJECT_PROTOTYPE_PROPS: &[&str] = &[
 ];
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 /// JS `ToPropertyKey` → `ToString` for the bracket lookup `executors[provider]`.
@@ -91,7 +91,7 @@ fn to_property_key(v: &Value) -> String {
             } else if let Some(u) = n.as_u64() {
                 u.to_string()
             } else {
-                crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))
+                js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))
             }
         }
         Value::Bool(b) => b.to_string(),
@@ -120,8 +120,8 @@ fn to_property_key(v: &Value) -> String {
                         _ => s.parse::<f64>().unwrap_or(f64::NAN),
                     })
                     .unwrap_or(f64::NAN);
-                crate::js::number_to_string(n)
-            } else if let Some(units) = crate::js::string_units(v) {
+                js_bridge::js::number_to_string(n)
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 String::from_utf16_lossy(&units)
             } else {
                 // Plain objects/arrays without a custom toString → "[object Object]".

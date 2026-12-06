@@ -24,12 +24,7 @@
 
 use serde_json::Value;
 
-pub mod js;
 pub mod port;
-pub mod utf16;
-
-#[cfg(feature = "napi-compat")]
-pub mod wire;
 #[cfg(feature = "napi-compat")]
 mod napi;
 
@@ -46,7 +41,7 @@ mod napi;
 pub fn sanitize_text(text: &str) -> String {
     port::sanitize_text(Value::String(text.to_string()))
         .ok()
-        .and_then(|v| crate::js::string_units(&v))
+        .and_then(|v| js_bridge::js::string_units(&v))
         .map(|u| String::from_utf16_lossy(&u))
         .unwrap_or_default()
 }

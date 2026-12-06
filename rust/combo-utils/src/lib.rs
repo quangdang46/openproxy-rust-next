@@ -38,7 +38,6 @@
 
 use serde_json::Value;
 
-mod js;
 mod port;
 
 #[cfg(feature = "napi-compat")]

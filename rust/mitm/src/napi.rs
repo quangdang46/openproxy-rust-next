@@ -27,10 +27,10 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 #[napi(js_name = "rewriteAntigravityUserAgent")]
 pub fn rewrite_antigravity_user_agent(user_agent: String, version: String) -> napi::Result<String> {
     run(move || {
-        let user_agent = crate::js::from_json(&user_agent)?;
-        let version = crate::js::from_json(&version)?;
+        let user_agent = js_bridge::js::from_json(&user_agent)?;
+        let version = js_bridge::js::from_json(&version)?;
         let out = crate::port::rewrite_antigravity_user_agent(user_agent, version)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -42,11 +42,11 @@ pub fn apply_antigravity_ide_version_override(
     request_url: String,
 ) -> napi::Result<String> {
     run(move || {
-        let body_buffer = crate::js::from_json(&body_buffer)?;
-        let headers = crate::js::from_json(&headers)?;
-        let request_url = crate::js::from_json(&request_url)?;
+        let body_buffer = js_bridge::js::from_json(&body_buffer)?;
+        let headers = js_bridge::js::from_json(&headers)?;
+        let request_url = js_bridge::js::from_json(&request_url)?;
         let out = crate::port::apply_antigravity_ide_version_override(body_buffer, headers, request_url)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -54,9 +54,9 @@ pub fn apply_antigravity_ide_version_override(
 #[napi(js_name = "getToolForHost")]
 pub fn get_tool_for_host(host: String) -> napi::Result<String> {
     run(move || {
-        let host = crate::js::from_json(&host)?;
+        let host = js_bridge::js::from_json(&host)?;
         let out = crate::port::get_tool_for_host(host)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -64,10 +64,10 @@ pub fn get_tool_for_host(host: String) -> napi::Result<String> {
 #[napi(js_name = "isChatRequest")]
 pub fn is_chat_request(tool: String, req: String) -> napi::Result<String> {
     run(move || {
-        let tool = crate::js::from_json(&tool)?;
-        let req = crate::js::from_json(&req)?;
+        let tool = js_bridge::js::from_json(&tool)?;
+        let req = js_bridge::js::from_json(&req)?;
         let out = crate::port::is_chat_request(tool, req)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -75,10 +75,10 @@ pub fn is_chat_request(tool: String, req: String) -> napi::Result<String> {
 #[napi(js_name = "extractModel")]
 pub fn extract_model(url: String, body: String) -> napi::Result<String> {
     run(move || {
-        let url = crate::js::from_json(&url)?;
-        let body = crate::js::from_json(&body)?;
+        let url = js_bridge::js::from_json(&url)?;
+        let body = js_bridge::js::from_json(&body)?;
         let out = crate::port::extract_model(url, body)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -86,9 +86,9 @@ pub fn extract_model(url: String, body: String) -> napi::Result<String> {
 #[napi(js_name = "quotePs")]
 pub fn quote_ps(value: String) -> napi::Result<String> {
     run(move || {
-        let value = crate::js::from_json(&value)?;
+        let value = js_bridge::js::from_json(&value)?;
         let out = crate::port::quote_ps(value)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 

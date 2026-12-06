@@ -28,7 +28,7 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 pub fn gemini_cli_user_agent(model: Option<String>) -> napi::Result<String> {
     run(move || {
         let out = crate::port::gemini_cli_user_agent(model)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -37,7 +37,7 @@ pub fn gemini_cli_user_agent(model: Option<String>) -> napi::Result<String> {
 pub fn get_platform_enum() -> napi::Result<String> {
     run(move || {
         let out = crate::port::get_platform_enum()?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -46,7 +46,7 @@ pub fn get_platform_enum() -> napi::Result<String> {
 pub fn get_platform_user_agent() -> napi::Result<String> {
     run(move || {
         let out = crate::port::get_platform_user_agent()?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -54,9 +54,9 @@ pub fn get_platform_user_agent() -> napi::Result<String> {
 #[napi(js_name = "supportsGrokCliReasoningEffort")]
 pub fn supports_grok_cli_reasoning_effort(model: String) -> napi::Result<String> {
     run(move || {
-        let model = crate::js::from_json(&model)?;
+        let model = js_bridge::js::from_json(&model)?;
         let out = crate::port::supports_grok_cli_reasoning_effort(model)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -64,9 +64,9 @@ pub fn supports_grok_cli_reasoning_effort(model: String) -> napi::Result<String>
 #[napi(js_name = "resolveDefaultProfileArn")]
 pub fn resolve_default_profile_arn(auth_method: String) -> napi::Result<String> {
     run(move || {
-        let auth_method = crate::js::from_json(&auth_method)?;
+        let auth_method = js_bridge::js::from_json(&auth_method)?;
         let out = crate::port::resolve_default_profile_arn(auth_method)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -83,9 +83,9 @@ pub fn normalize_kiro_upstream_model_id(model: String) -> napi::Result<String> {
 #[napi(js_name = "resolveKiroModelIntent")]
 pub fn resolve_kiro_model_intent(model: String) -> napi::Result<String> {
     run(move || {
-        let model = crate::js::from_json(&model)?;
+        let model = js_bridge::js::from_json(&model)?;
         let out = crate::port::resolve_kiro_model_intent(model)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -93,10 +93,10 @@ pub fn resolve_kiro_model_intent(model: String) -> napi::Result<String> {
 #[napi(js_name = "applyKiroThinkingOverride")]
 pub fn apply_kiro_thinking_override(body: String, r#override: String) -> napi::Result<String> {
     run(move || {
-        let body = crate::js::from_json(&body)?;
-        let r#override = crate::js::from_json(&r#override)?;
+        let body = js_bridge::js::from_json(&body)?;
+        let r#override = js_bridge::js::from_json(&r#override)?;
         let out = crate::port::apply_kiro_thinking_override(body, r#override)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -108,8 +108,8 @@ pub fn resolve_kiro_thinking_budget(
     model: Option<String>,
 ) -> napi::Result<Option<f64>> {
     run(move || {
-        let body = crate::js::from_json(&body)?;
-        let headers = crate::js::from_json(&headers)?;
+        let body = js_bridge::js::from_json(&body)?;
+        let headers = js_bridge::js::from_json(&headers)?;
         let out = crate::port::resolve_kiro_thinking_budget(body, headers, model)?;
         Ok(out)
     })
@@ -119,10 +119,10 @@ pub fn resolve_kiro_thinking_budget(
 #[napi(js_name = "extractKiroEffortLevel")]
 pub fn extract_kiro_effort_level(body: String, model: String) -> napi::Result<String> {
     run(move || {
-        let body = crate::js::from_json(&body)?;
-        let model = crate::js::from_json(&model)?;
+        let body = js_bridge::js::from_json(&body)?;
+        let model = js_bridge::js::from_json(&model)?;
         let out = crate::port::extract_kiro_effort_level(body, model)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -134,10 +134,10 @@ pub fn build_kiro_additional_model_request_fields(
     model: String,
 ) -> napi::Result<String> {
     run(move || {
-        let body = crate::js::from_json(&body)?;
-        let model = crate::js::from_json(&model)?;
+        let body = js_bridge::js::from_json(&body)?;
+        let model = js_bridge::js::from_json(&model)?;
         let out = crate::port::build_kiro_additional_model_request_fields(body, effort_path, model)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -145,9 +145,9 @@ pub fn build_kiro_additional_model_request_fields(
 #[napi(js_name = "resolveKiroEffortPath")]
 pub fn resolve_kiro_effort_path(model: String) -> napi::Result<String> {
     run(move || {
-        let model = crate::js::from_json(&model)?;
+        let model = js_bridge::js::from_json(&model)?;
         let out = crate::port::resolve_kiro_effort_path(model)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -155,9 +155,9 @@ pub fn resolve_kiro_effort_path(model: String) -> napi::Result<String> {
 #[napi(js_name = "supportsKiroAdditionalModelRequestFields")]
 pub fn supports_kiro_additional_model_request_fields(model: String) -> napi::Result<String> {
     run(move || {
-        let model = crate::js::from_json(&model)?;
+        let model = js_bridge::js::from_json(&model)?;
         let out = crate::port::supports_kiro_additional_model_request_fields(model)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -165,10 +165,10 @@ pub fn supports_kiro_additional_model_request_fields(model: String) -> napi::Res
 #[napi(js_name = "usesKiroNativeGptEffort")]
 pub fn uses_kiro_native_gpt_effort(body: String, model: String) -> napi::Result<String> {
     run(move || {
-        let body = crate::js::from_json(&body)?;
-        let model = crate::js::from_json(&model)?;
+        let body = js_bridge::js::from_json(&body)?;
+        let model = js_bridge::js::from_json(&model)?;
         let out = crate::port::uses_kiro_native_gpt_effort(body, model)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -179,10 +179,10 @@ pub fn build_kiro_additional_model_request_fields_for_model(
     model: String,
 ) -> napi::Result<String> {
     run(move || {
-        let body = crate::js::from_json(&body)?;
-        let model = crate::js::from_json(&model)?;
+        let body = js_bridge::js::from_json(&body)?;
+        let model = js_bridge::js::from_json(&model)?;
         let out = crate::port::build_kiro_additional_model_request_fields_for_model(body, model)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -194,8 +194,8 @@ pub fn is_thinking_enabled(
     model: Option<String>,
 ) -> napi::Result<bool> {
     run(move || {
-        let body = crate::js::from_json(&body)?;
-        let headers = crate::js::from_json(&headers)?;
+        let body = js_bridge::js::from_json(&body)?;
+        let headers = js_bridge::js::from_json(&headers)?;
         let out = crate::port::is_thinking_enabled(body, headers, model)?;
         Ok(out)
     })
@@ -242,7 +242,7 @@ pub fn strip_thinking_suffix(model: String) -> napi::Result<String> {
 pub fn resolve_kiro_model(model: String) -> napi::Result<String> {
     run(move || {
         let out = crate::port::resolve_kiro_model(model)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -251,7 +251,7 @@ pub fn resolve_kiro_model(model: String) -> napi::Result<String> {
 pub fn build_thinking_system_prefix(budget: Option<f64>) -> napi::Result<String> {
     run(move || {
         let out = crate::port::build_thinking_system_prefix(budget)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -259,9 +259,9 @@ pub fn build_thinking_system_prefix(budget: Option<f64>) -> napi::Result<String>
 #[napi(js_name = "getModelInfo")]
 pub fn get_model_info(_model_id: String) -> napi::Result<String> {
     run(move || {
-        let _model_id = crate::js::from_json(&_model_id)?;
+        let _model_id = js_bridge::js::from_json(&_model_id)?;
         let out = crate::port::get_model_info(_model_id)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -269,9 +269,9 @@ pub fn get_model_info(_model_id: String) -> napi::Result<String> {
 #[napi(js_name = "resolveOllamaLocalHost")]
 pub fn resolve_ollama_local_host(credentials: String) -> napi::Result<String> {
     run(move || {
-        let credentials = crate::js::from_json(&credentials)?;
+        let credentials = js_bridge::js::from_json(&credentials)?;
         let out = crate::port::resolve_ollama_local_host(credentials)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -279,9 +279,9 @@ pub fn resolve_ollama_local_host(credentials: String) -> napi::Result<String> {
 #[napi(js_name = "resolveXiaomiTokenplanBaseUrl")]
 pub fn resolve_xiaomi_tokenplan_base_url(credentials: String) -> napi::Result<String> {
     run(move || {
-        let credentials = crate::js::from_json(&credentials)?;
+        let credentials = js_bridge::js::from_json(&credentials)?;
         let out = crate::port::resolve_xiaomi_tokenplan_base_url(credentials)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -289,9 +289,9 @@ pub fn resolve_xiaomi_tokenplan_base_url(credentials: String) -> napi::Result<St
 #[napi(js_name = "resolveRetryEntry")]
 pub fn resolve_retry_entry(entry: String) -> napi::Result<String> {
     run(move || {
-        let entry = crate::js::from_json(&entry)?;
+        let entry = js_bridge::js::from_json(&entry)?;
         let out = crate::port::resolve_retry_entry(entry)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -299,10 +299,10 @@ pub fn resolve_retry_entry(entry: String) -> napi::Result<String> {
 #[napi(js_name = "getTtsVoicesForModel")]
 pub fn get_tts_voices_for_model(provider: String, model_id: String) -> napi::Result<String> {
     run(move || {
-        let provider = crate::js::from_json(&provider)?;
-        let model_id = crate::js::from_json(&model_id)?;
+        let provider = js_bridge::js::from_json(&provider)?;
+        let model_id = js_bridge::js::from_json(&model_id)?;
         let out = crate::port::get_tts_voices_for_model(provider, model_id)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -311,7 +311,7 @@ pub fn get_tts_voices_for_model(provider: String, model_id: String) -> napi::Res
 pub fn build_tts_provider_models() -> napi::Result<String> {
     run(move || {
         let out = crate::port::build_tts_provider_models()?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 

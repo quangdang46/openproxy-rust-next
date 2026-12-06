@@ -6,7 +6,7 @@
 use serde_json::{Map, Value};
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -22,9 +22,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
@@ -43,7 +43,7 @@ fn member_get<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
         for pair in entries {
             if let Some(arr) = pair.as_array()
                 && arr.len() == 2
-                && let Some(u) = crate::js::string_units(&arr[0])
+                && let Some(u) = js_bridge::js::string_units(&arr[0])
                 && u == ku
             {
                 return Some(&arr[1]);
@@ -70,7 +70,7 @@ fn as_obj(v: &Value) -> Option<&Value> {
 /// `num(v)`: `typeof v === "number" && Number.isFinite(v)`.
 fn as_finite_num(v: &Value) -> Option<f64> {
     if js_typeof(v) == "number" {
-        let n = crate::js::as_number(v)?;
+        let n = js_bridge::js::as_number(v)?;
         n.is_finite().then_some(n)
     } else {
         None
@@ -105,7 +105,7 @@ fn member_str(o: &Value, k: &str) -> Option<String> {
     if js_typeof(v) != "string" {
         return None;
     }
-    let u = crate::js::string_units(v).unwrap_or_default();
+    let u = js_bridge::js::string_units(v).unwrap_or_default();
     let t = units_trim(&u);
     if t.is_empty() {
         None
@@ -118,9 +118,9 @@ fn member_str(o: &Value, k: &str) -> Option<String> {
 /// Object]" or array join; Buffer → UTF-8; Uint8Array → byte join).
 fn to_string_units(v: &Value) -> Vec<u16> {
     match js_typeof(v) {
-        "string" => crate::js::string_units(v).unwrap_or_default(),
-        "number" => crate::js::as_number(v)
-            .map(|n| crate::js::number_to_string(n).encode_utf16().collect())
+        "string" => js_bridge::js::string_units(v).unwrap_or_default(),
+        "number" => js_bridge::js::as_number(v)
+            .map(|n| js_bridge::js::number_to_string(n).encode_utf16().collect())
             .unwrap_or_default(),
         "boolean" => (if matches!(v, Value::Bool(true)) {
             "true"
@@ -197,7 +197,7 @@ fn to_string_units(v: &Value) -> Vec<u16> {
 
 fn js_to_number_lossy(v: &Value) -> f64 {
     match js_typeof(v) {
-        "number" => crate::js::as_number(v).unwrap_or(f64::NAN),
+        "number" => js_bridge::js::as_number(v).unwrap_or(f64::NAN),
         "boolean" => {
             if matches!(v, Value::Bool(true)) {
                 1.0
@@ -206,7 +206,7 @@ fn js_to_number_lossy(v: &Value) -> f64 {
             }
         }
         "string" => {
-            let u = crate::js::string_units(v).unwrap_or_default();
+            let u = js_bridge::js::string_units(v).unwrap_or_default();
             let t = units_trim(&u);
             let s = units_to_string(t);
             if s.is_empty() {
@@ -276,7 +276,7 @@ pub fn parse_membership(e: &Value) -> Result<Value, String> {
         if js_typeof(v) != "string" {
             return None;
         }
-        let u = crate::js::string_units(v).unwrap_or_default();
+        let u = js_bridge::js::string_units(v).unwrap_or_default();
         let t = units_trim(&u);
         if t.is_empty() {
             None
@@ -298,7 +298,7 @@ pub fn parse_membership(e: &Value) -> Result<Value, String> {
         let v = pick("opcredit_balance")?;
         match js_typeof(v) {
             "string" => {
-                let u = crate::js::string_units(v).unwrap_or_default();
+                let u = js_bridge::js::string_units(v).unwrap_or_default();
                 let t = units_trim(&u);
                 if t.is_empty() {
                     None
@@ -306,9 +306,9 @@ pub fn parse_membership(e: &Value) -> Result<Value, String> {
                     Some(units_to_string(t))
                 }
             }
-            "number" => crate::js::as_number(v)
+            "number" => js_bridge::js::as_number(v)
                 .filter(|n| n.is_finite())
-                .map(crate::js::number_to_string),
+                .map(js_bridge::js::number_to_string),
             _ => None,
         }
     });
@@ -326,7 +326,7 @@ pub fn parse_membership(e: &Value) -> Result<Value, String> {
     if let Some(n) = ends
         && n > 0.0
     {
-        o.insert("expiresAt".into(), crate::js::number(n));
+        o.insert("expiresAt".into(), js_bridge::js::number(n));
     }
     if let Some(b) = bal {
         o.insert("balance".into(), Value::String(b));
@@ -352,11 +352,11 @@ pub fn parse_plan_windows(body: &Value) -> Result<Value, String> {
     if let Some(brv) = br
         && let Some(sc) = member_get(brv, "status_code")
             && js_typeof(sc) == "number"
-            && let Some(n) = crate::js::as_number(sc)
+            && let Some(n) = js_bridge::js::as_number(sc)
             && n != 0.0
         {
             let msg = member_str(brv, "status_msg")
-                .unwrap_or_else(|| format!("MiniMax said {}", crate::js::number_to_string(n)));
+                .unwrap_or_else(|| format!("MiniMax said {}", js_bridge::js::number_to_string(n)));
             return Err(msg);
         }
     let mr = member_get_safe(body, "model_remains");
@@ -441,17 +441,17 @@ pub fn parse_plan_windows(body: &Value) -> Result<Value, String> {
             let label: Vec<u16> = if week {
                 "7 days".encode_utf16().collect()
             } else if span > 86_400_000.0 && span % 86_400_000.0 == 0.0 {
-                format!("{} days", crate::js::number_to_string(span / 86_400_000.0))
+                format!("{} days", js_bridge::js::number_to_string(span / 86_400_000.0))
                     .encode_utf16()
                     .collect()
             } else if span >= 3_600_000.0 && span % 3_600_000.0 == 0.0 {
-                format!("{} hours", crate::js::number_to_string(span / 3_600_000.0))
+                format!("{} hours", js_bridge::js::number_to_string(span / 3_600_000.0))
                     .encode_utf16()
                     .collect()
             } else if span > 0.0 {
                 format!(
                     "{} minutes",
-                    crate::js::number_to_string((span / 60_000.0).floor())
+                    js_bridge::js::number_to_string((span / 60_000.0).floor())
                 )
                 .encode_utf16()
                 .collect()
@@ -478,11 +478,11 @@ pub fn parse_plan_windows(body: &Value) -> Result<Value, String> {
                 wn
             };
             let mut row = Map::new();
-            row.insert("name".into(), crate::js::utf16_string(&window_name));
-            row.insert("used".into(), crate::js::number(100.0 - left));
-            row.insert("total".into(), crate::js::number(100.0));
-            row.insert("remaining".into(), crate::js::number(left));
-            row.insert("remainingPercentage".into(), crate::js::number(left));
+            row.insert("name".into(), js_bridge::js::utf16_string(&window_name));
+            row.insert("used".into(), js_bridge::js::number(100.0 - left));
+            row.insert("total".into(), js_bridge::js::number(100.0));
+            row.insert("remaining".into(), js_bridge::js::number(left));
+            row.insert("remainingPercentage".into(), js_bridge::js::number(left));
             row.insert(
                 "resetAt".into(),
                 if end > 0.0 {

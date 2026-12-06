@@ -21,7 +21,7 @@ const PRIVATE_KEY_PREFIX: &str = "zed-rsa-pkcs1:";
 // ---- shared JS-semantics helpers (same conventions as sibling crates) ---------
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -37,9 +37,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
@@ -60,11 +60,11 @@ fn js_truthy(v: &Value) -> bool {
         "undefined" => false,
         "object" => !v.is_null(),
         "boolean" => matches!(v, Value::Bool(true)),
-        "number" => crate::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
+        "number" => js_bridge::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .is_some_and(|s| s != "0"),
-        "string" => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        "string" => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
         _ => false,
     }
 }
@@ -99,7 +99,7 @@ fn js_str_units(v: &Value) -> Result<Vec<u16>, String> {
             if v.is_null() {
                 return Ok("null".encode_utf16().collect());
             }
-            if let Some(units) = crate::js::string_units(v) {
+            if let Some(units) = js_bridge::js::string_units(v) {
                 return Ok(units);
             }
             if marker(v, "$date").is_some() {
@@ -160,7 +160,7 @@ fn js_str_units(v: &Value) -> Result<Vec<u16>, String> {
             }
         }
         "number" => Ok(
-            crate::js::number_to_string(crate::js::as_number(v).unwrap_or(f64::NAN))
+            js_bridge::js::number_to_string(js_bridge::js::as_number(v).unwrap_or(f64::NAN))
                 .encode_utf16()
                 .collect(),
         ),
@@ -171,7 +171,7 @@ fn js_str_units(v: &Value) -> Result<Vec<u16>, String> {
         }
         .encode_utf16()
         .collect()),
-        "string" => Ok(crate::js::string_units(v).unwrap_or_default()),
+        "string" => Ok(js_bridge::js::string_units(v).unwrap_or_default()),
         "bigint" => Ok(marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .unwrap_or_default()
@@ -182,7 +182,7 @@ fn js_str_units(v: &Value) -> Result<Vec<u16>, String> {
 }
 
 fn js_string(v: &Value) -> Result<Value, String> {
-    Ok(crate::js::utf16_string(&js_str_units(v)?))
+    Ok(js_bridge::js::utf16_string(&js_str_units(v)?))
 }
 
 /// `ToNumber(v)` for the `Buffer.from` byte/length coercions. BigInt throws;
@@ -195,7 +195,7 @@ fn js_to_number(v: &Value) -> Result<f64, String> {
             if v.is_null() {
                 return Ok(0.0);
             }
-            if let Some(n) = crate::js::as_number(v) {
+            if let Some(n) = js_bridge::js::as_number(v) {
                 return Ok(n);
             }
             if marker(v, "$date").is_some() {
@@ -204,7 +204,7 @@ fn js_to_number(v: &Value) -> Result<f64, String> {
             if marker(v, "$bigint").is_some() {
                 return Err("TypeError: Cannot convert a BigInt value to a number".into());
             }
-            if let Some(units) = crate::js::string_units(v) {
+            if let Some(units) = js_bridge::js::string_units(v) {
                 return Ok(js_str_to_number(&String::from_utf16_lossy(&units)));
             }
             if let Some(buf) = marker(v, "$buffer") {
@@ -225,14 +225,14 @@ fn js_to_number(v: &Value) -> Result<f64, String> {
             let s = js_str_units(v)?;
             Ok(js_str_to_number(&String::from_utf16_lossy(&s)))
         }
-        "number" => Ok(crate::js::as_number(v).unwrap_or(f64::NAN)),
+        "number" => Ok(js_bridge::js::as_number(v).unwrap_or(f64::NAN)),
         "boolean" => Ok(if matches!(v, Value::Bool(true)) {
             1.0
         } else {
             0.0
         }),
         "string" => Ok(js_str_to_number(&String::from_utf16_lossy(
-            &crate::js::string_units(v).unwrap_or_default(),
+            &js_bridge::js::string_units(v).unwrap_or_default(),
         ))),
         "bigint" => Err("TypeError: Cannot convert a BigInt value to a number".into()),
         _ => Ok(f64::NAN),
@@ -373,7 +373,7 @@ fn marker_bytes(v: &Value) -> Vec<u8> {
         .map(|a| {
             a.iter()
                 .map(|b| {
-                    crate::js::as_number(b)
+                    js_bridge::js::as_number(b)
                         .map(|n| {
                             if !n.is_finite() {
                                 0u8
@@ -396,13 +396,13 @@ fn num_desc(n: f64) -> String {
     if n == 0.0 && n.is_sign_negative() {
         "-0".into()
     } else {
-        crate::js::number_to_string(n)
+        js_bridge::js::number_to_string(n)
     }
 }
 
 /// `String(v) === s` for plain or `$utf16` strings.
 fn js_str_eq(v: &Value, s: &str) -> bool {
-    crate::js::string_units(v).is_some_and(|u| u == s.encode_utf16().collect::<Vec<u16>>())
+    js_bridge::js::string_units(v).is_some_and(|u| u == s.encode_utf16().collect::<Vec<u16>>())
 }
 
 /// The "Received X" half of `ERR_INVALID_ARG_TYPE` (lib/buffer.js →
@@ -459,7 +459,7 @@ fn received_desc(v: &Value) -> Result<String, String> {
         }
         "number" => Ok(format!(
             "type number ({})",
-            num_desc(crate::js::as_number(v).unwrap_or(f64::NAN))
+            num_desc(js_bridge::js::as_number(v).unwrap_or(f64::NAN))
         )),
         "boolean" => Ok(format!(
             "type boolean ({})",
@@ -487,7 +487,7 @@ fn received_desc(v: &Value) -> Result<String, String> {
 fn buffer_from(v: &Value) -> Result<Vec<u8>, String> {
     match js_typeof(v) {
         "string" => {
-            let units = crate::js::string_units(v).unwrap_or_default();
+            let units = js_bridge::js::string_units(v).unwrap_or_default();
             Ok(String::from_utf16_lossy(&units).as_bytes().to_vec())
         }
         "object" => {
@@ -563,7 +563,7 @@ fn buffer_from(v: &Value) -> Result<Vec<u8>, String> {
 /// (anything else → 0 bytes); elements coerce like array items.
 fn array_like_bytes(o: &Map<String, Value>, len_v: &Value) -> Result<Vec<u8>, String> {
     let len = if js_typeof(len_v) == "number" {
-        let n = crate::js::as_number(len_v).unwrap_or(f64::NAN);
+        let n = js_bridge::js::as_number(len_v).unwrap_or(f64::NAN);
         if n.is_nan() {
             0.0
         } else {
@@ -664,7 +664,7 @@ pub fn decode_zed_private_key_verifier(verifier: Value) -> Result<Value, String>
     let payload_str = String::from_utf16_lossy(payload);
     let bytes = b64url_decode_lenient(payload_str.as_bytes());
     let text = String::from_utf8_lossy(&bytes);
-    Ok(crate::js::utf16_string(
+    Ok(js_bridge::js::utf16_string(
         &text.encode_utf16().collect::<Vec<u16>>(),
     ))
 }
@@ -827,7 +827,7 @@ impl<'a> JsonParser<'a> {
     /// contain lone surrogates.
     fn string_value(&mut self) -> Result<Value, ()> {
         let units = self.string_units()?;
-        Ok(crate::js::utf16_string(&units))
+        Ok(js_bridge::js::utf16_string(&units))
     }
 
     /// `"..."` → UTF-16 units, with `\uXXXX` surrogate handling matching
@@ -945,7 +945,7 @@ impl<'a> JsonParser<'a> {
         if n.is_finite() {
             serde_json::Number::from_f64(n).map(Value::Number).ok_or(())
         } else {
-            Ok(crate::js::number(n))
+            Ok(js_bridge::js::number(n))
         }
     }
 }
@@ -1064,7 +1064,7 @@ pub fn build_zed_user_auth_header(credentials: Value) -> Result<Value, String> {
     let mut units = js_str_units(user_id)?;
     units.push(b' ' as u16);
     units.extend(js_str_units(access_token)?);
-    Ok(crate::js::utf16_string(&units))
+    Ok(js_bridge::js::utf16_string(&units))
 }
 
 /// `normalizeOrganizationId` / `normalizeZedModelId` — identical shape:
@@ -1074,8 +1074,8 @@ fn normalize_id_like(v: &Value) -> Result<Value, String> {
         return Ok(Value::String(String::new()));
     }
     match js_typeof(v) {
-        "string" => Ok(crate::js::utf16_string(
-            &crate::js::string_units(v).unwrap_or_default(),
+        "string" => Ok(js_bridge::js::utf16_string(
+            &js_bridge::js::string_units(v).unwrap_or_default(),
         )),
         "object" => {
             // `value[0]` when it's a string (arrays index; typed arrays and
@@ -1088,15 +1088,15 @@ fn normalize_id_like(v: &Value) -> Result<Value, String> {
             if let Some(f) = first
                 && js_typeof(f) == "string"
             {
-                return Ok(crate::js::utf16_string(
-                    &crate::js::string_units(f).unwrap_or_default(),
+                return Ok(js_bridge::js::utf16_string(
+                    &js_bridge::js::string_units(f).unwrap_or_default(),
                 ));
             }
             if let Some(id) = safe_prop(v, "id")
                 && js_typeof(id) == "string"
             {
-                return Ok(crate::js::utf16_string(
-                    &crate::js::string_units(id).unwrap_or_default(),
+                return Ok(js_bridge::js::utf16_string(
+                    &js_bridge::js::string_units(id).unwrap_or_default(),
                 ));
             }
             js_string(v)
@@ -1172,7 +1172,7 @@ pub fn map_zed_model(model: Value) -> Result<Value, String> {
     let id_raw = safe_prop(&model, "id").unwrap_or(&Value::Null);
     let id = normalize_id_like(id_raw)?;
     // `id` is always a string here; keep UTF-16 units (lone surrogates).
-    if crate::js::string_units(&id).is_none_or(|u| u.is_empty()) {
+    if js_bridge::js::string_units(&id).is_none_or(|u| u.is_empty()) {
         return Ok(Value::Null);
     }
     let id_value = id;
@@ -1200,7 +1200,7 @@ pub fn map_zed_model(model: Value) -> Result<Value, String> {
     }
 
     let bool_of = |k: &str| Value::Bool(prop(k).is_some_and(js_truthy));
-    let undef = crate::js::undefined();
+    let undef = js_bridge::js::undefined();
 
     let mut out = Map::new();
     out.insert("id".into(), id_value);

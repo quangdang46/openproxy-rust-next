@@ -48,14 +48,9 @@
 //! JS→Rust transition. They are slated for deletion — see the feature
 //! comment in `Cargo.toml`.
 
-pub mod js;
 #[cfg(feature = "napi-compat")]
 mod napi;
 pub mod port;
-pub mod utf16;
-#[cfg(feature = "napi-compat")]
-pub mod wire;
-
 use serde_json::Value;
 
 /// `{includes, excludes}` — the `parseDomainFilter` result.

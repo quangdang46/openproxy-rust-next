@@ -21,12 +21,11 @@ mod time;
 
 use serde_json::{Map, Value};
 
-use crate::utf16;
-
+use js_bridge::utf16;
 // ---- shared JS-semantics helpers (same conventions as sibling crates) ---------
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -42,9 +41,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
@@ -65,11 +64,11 @@ fn js_truthy(v: &Value) -> bool {
         "undefined" => false,
         "object" => !v.is_null(),
         "boolean" => matches!(v, Value::Bool(true)),
-        "number" => crate::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
+        "number" => js_bridge::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .is_some_and(|s| s != "0"),
-        "string" => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        "string" => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
         _ => false,
     }
 }
@@ -89,7 +88,7 @@ fn prop(v: &Value, key: &[u16]) -> Option<Value> {
             .map(|(_, v)| v.clone()),
         Value::Array(items) => {
             if key == utf16::units("length").as_slice() {
-                return Some(crate::js::number(items.len() as f64));
+                return Some(js_bridge::js::number(items.len() as f64));
             }
             // Canonical array index: ASCII digits, no leading zeros (except
             // "0" itself), value < 2^32-1.
@@ -147,10 +146,10 @@ fn js_object_to_string(v: &Value) -> String {
                 if !is_nullish(x) {
                     out.push_str(&match js_typeof(x) {
                         "string" => String::from_utf16_lossy(
-                            &crate::js::string_units(x).unwrap_or_default(),
+                            &js_bridge::js::string_units(x).unwrap_or_default(),
                         ),
                         "number" => {
-                            crate::js::number_to_string(crate::js::as_number(x).unwrap_or(f64::NAN))
+                            js_bridge::js::number_to_string(js_bridge::js::as_number(x).unwrap_or(f64::NAN))
                         }
                         "boolean" => {
                             if matches!(x, Value::Bool(true)) {
@@ -196,7 +195,7 @@ fn js_object_to_string_nested(v: &Value) -> String {
         return bytes
             .iter()
             .map(|b| {
-                crate::js::as_number(b)
+                js_bridge::js::as_number(b)
                     .map(|n| {
                         if !n.is_finite() {
                             0u8
@@ -217,9 +216,9 @@ fn js_object_to_string_nested(v: &Value) -> String {
 fn js_date_get_time(v: &Value) -> Result<f64, String> {
     match js_typeof(v) {
         "bigint" => Err("TypeError: Cannot convert a BigInt value to a number".into()),
-        "number" => Ok(time::time_clip(crate::js::as_number(v).unwrap_or(f64::NAN))),
+        "number" => Ok(time::time_clip(js_bridge::js::as_number(v).unwrap_or(f64::NAN))),
         "string" => Ok(time::js_date_parse_units(
-            &crate::js::string_units(v).unwrap_or_default(),
+            &js_bridge::js::string_units(v).unwrap_or_default(),
         )),
         "boolean" => Ok(if matches!(v, Value::Bool(true)) {
             1.0
@@ -231,10 +230,10 @@ fn js_date_get_time(v: &Value) -> Result<f64, String> {
             if v.is_null() {
                 return Ok(0.0);
             }
-            if let Some(n) = crate::js::as_number(v) {
+            if let Some(n) = js_bridge::js::as_number(v) {
                 return Ok(time::time_clip(n));
             }
-            if let Some(units) = crate::js::string_units(v) {
+            if let Some(units) = js_bridge::js::string_units(v) {
                 return Ok(time::js_date_parse_units(&units));
             }
             if let Some(d) = marker(v, "$date").and_then(|d| d.as_str()) {
@@ -255,15 +254,15 @@ fn js_date_get_time(v: &Value) -> Result<f64, String> {
 }
 
 fn js_number(v: &Value) -> f64 {
-    crate::js::as_number(v).unwrap_or(f64::NAN)
+    js_bridge::js::as_number(v).unwrap_or(f64::NAN)
 }
 
 /// `remainingPercentage` as a JS number, including the corpus's
 /// `{"$num": "-5"}` framing for ordinary finite numbers (which
-/// `crate::js::as_number` does not accept — it only knows the
+/// `js_bridge::js::as_number` does not accept — it only knows the
 /// NaN/Infinity/-0 markers). `None` when not a JS number at all.
 fn rp_number(v: &Value) -> Option<f64> {
-    crate::js::as_number(v).or_else(|| {
+    js_bridge::js::as_number(v).or_else(|| {
         marker(v, "$num")
             .and_then(|s| s.as_str())
             .and_then(|s| s.parse::<f64>().ok())
@@ -287,7 +286,7 @@ fn spread_with_reset_ms(c: &Value, reset_ms: f64) -> Value {
         }
         _ => {}
     }
-    out.insert("resetMs".into(), crate::js::number(reset_ms));
+    out.insert("resetMs".into(), js_bridge::js::number(reset_ms));
     Value::Object(out)
 }
 
@@ -297,7 +296,7 @@ pub fn get_antigravity_model_family(model: serde_json::Value) -> Result<serde_js
     if !js_truthy(&model) || js_typeof(&model) != "string" {
         return Ok(Value::Null);
     }
-    let units = crate::js::string_units(&model).unwrap_or_default();
+    let units = js_bridge::js::string_units(&model).unwrap_or_default();
     // (model.includes("/") ? model.slice(model.indexOf("/") + 1) : model).toLowerCase()
     let clean_units = match utf16::index_of(&units, &utf16::units("/"), 0) {
         Some(i) => utf16::slice(&units, i + 1, units.len()),
@@ -329,7 +328,7 @@ pub fn get_antigravity_model_quota(
 
     // cleanModel units: strip "provider/" prefix, trailing "(...)" group, trim.
     let clean_units: Vec<u16> = if js_typeof(&model) == "string" {
-        let units = crate::js::string_units(&model).unwrap_or_default();
+        let units = js_bridge::js::string_units(&model).unwrap_or_default();
         let after_prefix = match utf16::index_of(&units, &utf16::units("/"), 0) {
             Some(i) => utf16::slice(&units, i + 1, units.len()),
             None => utf16::slice(&units, 0, units.len()),
@@ -359,7 +358,7 @@ pub fn get_antigravity_model_quota(
 
     // getAntigravityModelFamily(cleanModel) — pass the real string so lone
     // surrogates survive into the family checks.
-    let family_v = get_antigravity_model_family(crate::js::utf16_string(&clean_units))?;
+    let family_v = get_antigravity_model_family(js_bridge::js::utf16_string(&clean_units))?;
     let family = family_v.as_str().map(|s| s.to_string());
 
     // candidates: direct entry, tier aliases, family summary buckets.
@@ -452,7 +451,7 @@ pub fn get_antigravity_model_quota(
 
     if !exhausted.is_empty() {
         // exhausted.sort((a, b) => b.resetMs - a.resetMs) — stable.
-        crate::js::sort(&mut exhausted, |a, b| b.1 - a.1);
+        js_bridge::js::sort(&mut exhausted, |a, b| b.1 - a.1);
         let (primary, _) = &exhausted[0];
         let hundred = Value::from(1000);
         // primary.used ?? 1000 / primary.total ?? 1000 — nullish only.
@@ -465,11 +464,11 @@ pub fn get_antigravity_model_quota(
             _ => hundred,
         };
         // resetAt: primary.resetAt — may be absent → JS undefined marker.
-        let reset_at = prop(primary, &utf16::units("resetAt")).unwrap_or_else(crate::js::undefined);
+        let reset_at = prop(primary, &utf16::units("resetAt")).unwrap_or_else(js_bridge::js::undefined);
         // displayName || cleanModel — falsy → cleanModel (real string).
         let display_name = match prop(primary, &utf16::units("displayName")) {
             Some(v) if js_truthy(&v) => v,
-            _ => crate::js::utf16_string(&clean_units),
+            _ => js_bridge::js::utf16_string(&clean_units),
         };
         let mut out = Map::new();
         out.insert("used".into(), used);
@@ -493,7 +492,7 @@ pub fn get_antigravity_model_quota(
     if valid.is_empty() {
         return Ok(Value::Null);
     }
-    crate::js::sort(&mut valid, |a, b| {
+    js_bridge::js::sort(&mut valid, |a, b| {
         let na = prop(a, &utf16::units("remainingPercentage"))
             .and_then(|v| rp_number(&v))
             .unwrap_or(f64::NAN);

@@ -22,11 +22,11 @@ use serde_json::Value;
 // ---------- JS value helpers ----------
 
 fn undef() -> Value {
-    crate::js::undefined()
+    js_bridge::js::undefined()
 }
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn js_truthy(v: &Value) -> bool {
@@ -38,7 +38,7 @@ fn js_truthy(v: &Value) -> bool {
         _ => {
             if is_undef(v) {
                 false
-            } else if let Some(n) = crate::js::as_number(v) {
+            } else if let Some(n) = js_bridge::js::as_number(v) {
                 n != 0.0 && !n.is_nan()
             } else {
                 true
@@ -56,7 +56,7 @@ fn js_to_string(v: &Value) -> String {
     match v {
         Value::Null => "null".to_string(),
         Value::Bool(b) => b.to_string(),
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Value::String(s) => s.clone(),
         Value::Array(a) => a
             .iter()
@@ -70,10 +70,10 @@ fn js_to_string(v: &Value) -> String {
             .collect::<Vec<_>>()
             .join(","),
         Value::Object(_) => {
-            if let Some(n) = crate::js::as_number(v) {
-                return crate::js::number_to_string(n);
+            if let Some(n) = js_bridge::js::as_number(v) {
+                return js_bridge::js::number_to_string(n);
             }
-            if let Some(units) = crate::js::string_units(v) {
+            if let Some(units) = js_bridge::js::string_units(v) {
                 return String::from_utf16_lossy(&units);
             }
             "[object Object]".to_string()
@@ -86,7 +86,7 @@ fn js_to_string(v: &Value) -> String {
 fn js_string_arg(v: &Value) -> Option<String> {
     match v {
         Value::String(s) => Some(s.clone()),
-        Value::Object(_) => crate::js::string_units(v).map(|u| String::from_utf16_lossy(&u)),
+        Value::Object(_) => js_bridge::js::string_units(v).map(|u| String::from_utf16_lossy(&u)),
         _ => None,
     }
 }
@@ -104,13 +104,13 @@ fn js_substring(units: &[u16], start: f64, end: f64) -> String {
     if a > b {
         std::mem::swap(&mut a, &mut b);
     }
-    String::from_utf16_lossy(crate::utf16::slice_units(units, a as usize, b as usize))
+    String::from_utf16_lossy(js_bridge::utf16::slice_units(units, a as usize, b as usize))
 }
 
 /// JS `String.prototype.padEnd(targetLength)`: pads with U+0020 to the given
 /// UTF-16 length; `targetLength` is `ToLength`'d (trunc, clamp ≥ 0).
 fn js_pad_end(s: &str, target: f64) -> String {
-    let len = crate::utf16::units(s).len() as f64;
+    let len = js_bridge::utf16::units(s).len() as f64;
     let want = if target.is_nan() || target <= 0.0 {
         0.0
     } else {
@@ -136,7 +136,7 @@ fn js_repeat(unit: &str, count: f64) -> Result<String, String> {
     if count < 0.0 || count.is_infinite() {
         return Err(format!(
             "RangeError: Invalid count value: {}",
-            crate::js::number_to_string(count)
+            js_bridge::js::number_to_string(count)
         ));
     }
     let n = count.trunc() as u64;
@@ -177,7 +177,7 @@ fn color_for(t: &str) -> &'static str {
 }
 
 fn utf16_len(s: &str) -> usize {
-    crate::utf16::units(s).len()
+    js_bridge::utf16::units(s).len()
 }
 
 fn console_line(stdout: &mut String, s: &str) {
@@ -313,8 +313,8 @@ fn js_index(row: &Value, i: usize) -> Result<Option<Value>, String> {
             "TypeError: Cannot read properties of undefined (reading '{i}')"
         ));
     }
-    if let Some(units) = crate::js::string_units(row) {
-        return Ok(units.get(i).map(|&u| crate::js::utf16_string(&[u])));
+    if let Some(units) = js_bridge::js::string_units(row) {
+        return Ok(units.get(i).map(|&u| js_bridge::js::utf16_string(&[u])));
     }
     match row {
         Value::Null => Err(format!(
@@ -456,7 +456,7 @@ pub async fn get_endpoint_colored(_port: f64) -> Result<String, String> {
 
 /// Port of `truncate` (`src/cli/utils/format.js:7`).
 pub fn truncate(text: String, max_length: f64) -> Result<String, String> {
-    let units = crate::utf16::units(&text);
+    let units = js_bridge::utf16::units(&text);
     // `!text || text.length <= maxLength` → return text unchanged.
     if units.is_empty() || (units.len() as f64) <= max_length {
         return Ok(text);
@@ -472,7 +472,7 @@ pub fn truncate(text: String, max_length: f64) -> Result<String, String> {
 /// code units: `substring` can split a surrogate pair, so the JS string may be
 /// ill-formed — a Rust `String` cannot hold it (the wire path emits tag 4).
 pub fn mask_key(key: String) -> Result<Vec<u16>, String> {
-    let units = crate::utf16::units(&key);
+    let units = js_bridge::utf16::units(&key);
     if units.is_empty() || units.len() < 8 {
         return Ok("***".encode_utf16().collect());
     }
@@ -527,10 +527,10 @@ fn js_date_ms(v: &Value) -> Option<f64> {
             parse_js_date_str(&js_to_string(v))
         }
         Value::Object(_) => {
-            if let Some(n) = crate::js::as_number(v) {
+            if let Some(n) = js_bridge::js::as_number(v) {
                 return js_time_clip(n);
             }
-            if let Some(units) = crate::js::string_units(v) {
+            if let Some(units) = js_bridge::js::string_units(v) {
                 return parse_js_date_str(&String::from_utf16_lossy(&units));
             }
             if is_undef(v) {
@@ -1090,7 +1090,7 @@ fn js_to_fixed(x: f64, f: usize) -> String {
         };
     }
     if x.abs() >= 1e21 {
-        return crate::js::number_to_string(x);
+        return js_bridge::js::number_to_string(x);
     }
     // toFixed keeps the sign only when `x < 0` — `(-0).toFixed(2)` is `"0.00"`
     // while `(-0.001).toFixed(2)` is `"-0.00"`.
@@ -1220,7 +1220,7 @@ pub fn get_pid_file_path(data_dir: serde_json::Value) -> Result<serde_json::Valu
         let received = match &data_dir {
             Value::Number(n) => format!(
                 "type number ({})",
-                crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))
+                js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))
             ),
             Value::Bool(b) => format!("type boolean ({b})"),
             Value::Array(_) => "an instance of Array".to_string(),

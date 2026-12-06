@@ -8,7 +8,7 @@
 use serde_json::{Map, Value};
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -51,7 +51,7 @@ fn truthy(v: &Value) -> bool {
 fn js_to_string(v: &Value) -> String {
     match v {
         Value::String(s) => s.clone(),
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Value::Bool(b) => b.to_string(),
         Value::Null => "null".to_string(),
         Value::Array(items) => items
@@ -66,9 +66,9 @@ fn js_to_string(v: &Value) -> String {
             .collect::<Vec<_>>()
             .join(","),
         Value::Object(_) => {
-            if let Some(f) = crate::js::as_number(v) {
-                crate::js::number_to_string(f)
-            } else if let Some(units) = crate::js::string_units(v) {
+            if let Some(f) = js_bridge::js::as_number(v) {
+                js_bridge::js::number_to_string(f)
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 String::from_utf16_lossy(&units)
             } else if let Some(b) = marker(v, "$bytes").and_then(|b| b.as_array()) {
                 b.iter()
@@ -110,7 +110,7 @@ fn or_trimmed(v: &Value) -> Result<String, String> {
     }
     let s = match v {
         Value::String(s) => s.clone(),
-        Value::Object(_) => match crate::js::string_units(v) {
+        Value::Object(_) => match js_bridge::js::string_units(v) {
             Some(u) => String::from_utf16_lossy(&u),
             None => {
                 return Err("TypeError: (rawValue || \"\").trim is not a function".into());
@@ -323,7 +323,7 @@ pub fn to_playwright_cookies(raw_value: Value, default_domain: Value) -> Result<
 fn cookie_name_string(cookie_name: &Value) -> Result<String, String> {
     match cookie_name {
         Value::String(s) => Ok(s.clone()),
-        Value::Object(_) => match crate::js::string_units(cookie_name) {
+        Value::Object(_) => match js_bridge::js::string_units(cookie_name) {
             Some(u) => Ok(String::from_utf16_lossy(&u)),
             None => Err("TypeError: cookieName.replace is not a function".into()),
         },
@@ -450,7 +450,7 @@ pub fn normalize_session_cookie_headers(
         Value::Array(items) => items.clone(),
         Value::String(s) => s.chars().map(|c| Value::String(c.to_string())).collect(),
         Value::Object(_) => {
-            if let Some(units) = crate::js::string_units(&raw_values) {
+            if let Some(units) = js_bridge::js::string_units(&raw_values) {
                 // code points: pair high+low surrogates, lone stays lone
                 let mut out = Vec::new();
                 let mut i = 0;
@@ -460,10 +460,10 @@ pub fn normalize_session_cookie_headers(
                         && i + 1 < units.len()
                         && (0xDC00..0xE000).contains(&units[i + 1])
                     {
-                        out.push(crate::js::utf16_string(&units[i..i + 2]));
+                        out.push(js_bridge::js::utf16_string(&units[i..i + 2]));
                         i += 2;
                     } else {
-                        out.push(crate::js::utf16_string(&units[i..i + 1]));
+                        out.push(js_bridge::js::utf16_string(&units[i..i + 1]));
                         i += 1;
                     }
                 }
@@ -493,7 +493,7 @@ pub fn normalize_session_cookie_headers(
     for el in elements {
         // `typeof rawValue !== "string"` — $utf16 markers are strings.
         let is_string = matches!(el, Value::String(_))
-            || matches!(&el, Value::Object(_) if crate::js::string_units(&el).is_some());
+            || matches!(&el, Value::Object(_) if js_bridge::js::string_units(&el).is_some());
         if !is_string {
             continue;
         }

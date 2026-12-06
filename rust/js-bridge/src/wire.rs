@@ -397,6 +397,22 @@ fn js_string(units: Vec<u16>) -> Value {
 
 /// Any JS value, tagged: 0 undefined, 1 null, 2 false, 3 true, 4 number, 5 string, 6 array,
 /// 7 object.
+/// Like `read_dyn_opt`, but keeps `null` distinct from `undefined` — needed
+/// where the source's default parameter (`opts = {}`) must still throw on an
+/// explicit `null`. (Hand-added; `rust-anything refresh` may regenerate
+/// wire.rs — reapply.)
+pub fn read_dyn_opt_null_aware(r: &mut Reader) -> Result<Option<Value>, String> {
+    if matches!(r.bytes.get(r.at), Some(0)) {
+        r.at += 1;
+        return Ok(None);
+    }
+    if matches!(r.bytes.get(r.at), Some(1)) {
+        r.at += 1;
+        return Ok(Some(Value::Null));
+    }
+    read_dyn(r).map(Some)
+}
+
 /// An optional JS value: `undefined` and `null` are `None`, as JSON gives for an `Option`.
 pub fn read_dyn_opt(r: &mut Reader) -> Result<Option<Value>, String> {
     if matches!(r.bytes.get(r.at), Some(0 | 1)) {

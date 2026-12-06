@@ -24,8 +24,8 @@
 
 #![forbid(unsafe_code)]
 
-use crate::js;
-use crate::utf16;
+use js_bridge::js;
+use js_bridge::utf16;
 use regex::{Captures, Regex};
 use serde_json::{Map, Value};
 use std::sync::OnceLock;

@@ -18,7 +18,7 @@
 use serde_json::{Map, Value, json};
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 /// `ToString` for the value shapes the recorder can produce. Objects/arrays
@@ -29,8 +29,8 @@ fn to_property_key(v: &Value) -> String {
     match v {
         Value::Null => "null".to_string(),
         Value::Bool(b) => b.to_string(),
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
-        Value::String(s) => crate::js::string_units(v)
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::String(s) => js_bridge::js::string_units(v)
             .map(|u| {
                 u.iter()
                     .map(|&c| char::from_u32(c as u32).unwrap_or('\u{FFFD}'))
@@ -42,7 +42,7 @@ fn to_property_key(v: &Value) -> String {
             .map(|item| match item {
                 Value::Null => String::new(),
                 Value::Bool(b) => b.to_string(),
-                Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+                Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
                 Value::String(_) => to_property_key(item),
                 Value::Array(_) => to_property_key(item),
                 Value::Object(o) if o.len() == 1 && o.contains_key("$undefined") => {

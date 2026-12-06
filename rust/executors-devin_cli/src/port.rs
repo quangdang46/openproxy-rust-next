@@ -13,7 +13,7 @@
 
 #![forbid(unsafe_code)]
 
-use crate::js::{
+use js_bridge::js::{
     content_string_or_json, is_undef, js_is_string, js_iterate, js_stringify, js_to_string,
     js_to_string_opt, js_trim, js_truthy, nullish, prop, results_set, same_key, strict_eq_str,
     string_text,
@@ -59,19 +59,19 @@ pub fn to_mcp_tool_name(name: serde_json::Value) -> Result<serde_json::Value, St
         return Err("Cannot read properties of undefined (reading 'startsWith')".into());
     }
     let Some(units) = (if js_is_string(&name) {
-        crate::js::string_units(&name)
+        js_bridge::js::string_units(&name)
     } else {
         None
     }) else {
         return Err("name.startsWith is not a function".into());
     };
-    let prefix_units = crate::utf16::units(PREFIX);
+    let prefix_units = js_bridge::utf16::units(PREFIX);
     if units.starts_with(&prefix_units) {
         return Ok(name);
     }
     let mut joined = prefix_units;
     joined.extend_from_slice(&units);
-    Ok(crate::js::utf16_string(&joined))
+    Ok(js_bridge::js::utf16_string(&joined))
 }
 
 /// Port of `fromMcpToolName` (`devin-cli.js:122`).
@@ -84,15 +84,15 @@ pub fn from_mcp_tool_name(name: serde_json::Value) -> Result<serde_json::Value, 
         return Err("Cannot read properties of undefined (reading 'startsWith')".into());
     }
     let Some(units) = (if js_is_string(&name) {
-        crate::js::string_units(&name)
+        js_bridge::js::string_units(&name)
     } else {
         None
     }) else {
         return Err("name.startsWith is not a function".into());
     };
-    let prefix_units = crate::utf16::units(PREFIX);
+    let prefix_units = js_bridge::utf16::units(PREFIX);
     if units.starts_with(&prefix_units) {
-        return Ok(crate::js::utf16_string(&units[prefix_units.len()..]));
+        return Ok(js_bridge::js::utf16_string(&units[prefix_units.len()..]));
     }
     Ok(name)
 }

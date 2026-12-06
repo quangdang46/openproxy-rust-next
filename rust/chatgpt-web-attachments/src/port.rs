@@ -23,9 +23,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else {
                 "object"
@@ -35,7 +35,7 @@ fn js_typeof(v: &Value) -> &'static str {
 }
 
 fn is_undefined(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 /// `typeof value === "object" && value !== null && !Array.isArray(value)`
@@ -46,7 +46,7 @@ fn is_record(v: &Value) -> bool {
 
 fn value_units(v: &Value) -> Option<Vec<u16>> {
     if js_typeof(v) == "string" {
-        crate::js::string_units(v)
+        js_bridge::js::string_units(v)
     } else {
         None
     }
@@ -431,7 +431,7 @@ fn js_falsy(v: &Value) -> bool {
         "object" => v.is_null(),
         "boolean" => !v.as_bool().unwrap_or(false),
         "number" => {
-            let n = crate::js::as_number(v).unwrap_or(f64::NAN);
+            let n = js_bridge::js::as_number(v).unwrap_or(f64::NAN);
             n == 0.0 || n.is_nan()
         }
         "string" => value_units(v).map(|u| u.is_empty()).unwrap_or(false),

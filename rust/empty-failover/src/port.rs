@@ -10,7 +10,7 @@
 use serde_json::{Map, Value, json};
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -30,10 +30,10 @@ fn js_truthy(v: &Value) -> bool {
         Value::String(s) => !s.is_empty(),
         Value::Array(_) => true,
         Value::Object(_) => {
-            if let Some(n) = crate::js::as_number(v) {
+            if let Some(n) = js_bridge::js::as_number(v) {
                 return n != 0.0 && !n.is_nan();
             }
-            if let Some(u) = crate::js::string_units(v) {
+            if let Some(u) = js_bridge::js::string_units(v) {
                 return !u.is_empty();
             }
             true
@@ -55,7 +55,7 @@ fn js_trim(s: &str) -> &str {
 fn js_to_string(v: &Value) -> String {
     match v {
         Value::String(s) => s.clone(),
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Value::Bool(b) => b.to_string(),
         Value::Null => "null".into(),
         Value::Array(items) => items
@@ -73,11 +73,11 @@ fn js_to_string(v: &Value) -> String {
             if is_undef(v) {
                 return "undefined".into();
             }
-            if let Some(units) = crate::js::string_units(v) {
+            if let Some(units) = js_bridge::js::string_units(v) {
                 return String::from_utf16_lossy(&units);
             }
-            if let Some(n) = crate::js::as_number(v) {
-                return crate::js::number_to_string(n);
+            if let Some(n) = js_bridge::js::as_number(v) {
+                return js_bridge::js::number_to_string(n);
             }
             if marker(v, "$date").is_some() {
                 return "Invalid Date".into();
@@ -103,7 +103,7 @@ fn js_to_string(v: &Value) -> String {
 fn as_js_string(v: &Value) -> Option<String> {
     match v {
         Value::String(s) => Some(s.clone()),
-        Value::Object(_) => crate::js::string_units(v).map(|u| String::from_utf16_lossy(&u)),
+        Value::Object(_) => js_bridge::js::string_units(v).map(|u| String::from_utf16_lossy(&u)),
         _ => None,
     }
 }
@@ -123,7 +123,7 @@ fn type_error_not_fn(name: &str) -> String {
 /// `typeof s === "string" && s.length > 0` (UTF-16 units).
 fn non_empty_string(v: Option<&Value>) -> bool {
     match v {
-        Some(x) => match crate::js::string_units(x) {
+        Some(x) => match js_bridge::js::string_units(x) {
             Some(u) => !u.is_empty(),
             None => false,
         },
@@ -385,8 +385,8 @@ pub fn inspect_sse_line(line: Value) -> Result<Value, String> {
     let choices = prop(&parsed, "choices");
     let iter: Vec<Value> = match choices {
         Some(v) if js_truthy(v) => {
-            if let Some(u) = crate::js::string_units(v) {
-                u.iter().map(|c| crate::js::utf16_string(&[*c])).collect()
+            if let Some(u) = js_bridge::js::string_units(v) {
+                u.iter().map(|c| js_bridge::js::utf16_string(&[*c])).collect()
             } else if let Value::Array(a) = v {
                 a.clone()
             } else if let Some(m) = marker(v, "$map") {
@@ -408,8 +408,8 @@ pub fn inspect_sse_line(line: Value) -> Result<Value, String> {
                 // V8 fallback description for a member-expression receiver:
                 // "<desc> is not iterable (cannot read property
                 // Symbol(Symbol.iterator))".
-                let desc = if let Some(n) = crate::js::as_number(v) {
-                    format!("number {}", crate::js::number_to_string(n))
+                let desc = if let Some(n) = js_bridge::js::as_number(v) {
+                    format!("number {}", js_bridge::js::number_to_string(n))
                 } else if let Some(b) = marker(v, "$bigint") {
                     format!("bigint {}", b.as_str().unwrap_or_default())
                 } else {
@@ -486,7 +486,7 @@ pub fn scan_sse_buffer_edits(text: Value, state: Value) -> Result<Value, String>
             Value::Bool(b) => format!("Cannot create property 'pending' on boolean '{b}'"),
             Value::Number(n) => format!(
                 "Cannot create property 'pending' on number '{}'",
-                crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))
+                js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))
             ),
             _ => {
                 let s = js_to_string(&st);

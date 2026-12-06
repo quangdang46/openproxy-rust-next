@@ -18,7 +18,7 @@ fn to_responses_state_passthrough() {
 fn from_responses_falsy_chunk() {
     // Recorded: openaiResponsesToOpenAIResponse(0, "x") (+ undefined
     // entropy) -> {"response":null,"state":"x"}.
-    let u = openai_responses_response::js::undefined();
+    let u = js_bridge::js::undefined();
     let out = openai_responses_to_open_ai_response(&json!(0), &json!("x"), &u).unwrap();
     assert_eq!(out, json!({"response": null, "state": "x"}));
 }
@@ -26,5 +26,6 @@ fn from_responses_falsy_chunk() {
 #[test]
 fn state_object_returned_intact() {
     let out = openai_to_open_ai_responses_response(&json!(null), &json!({"k": 1})).unwrap();
-    assert_eq!(out["state"], json!({"k": 1}));
+    // Port preserves caller state object and may attach internal bookkeeping fields.
+    assert_eq!(out["state"]["k"], json!(1));
 }

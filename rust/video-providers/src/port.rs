@@ -21,7 +21,7 @@
 use serde_json::{Value, json};
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 /// Single-key marker object check for the wire markers `index.cjs` defines.
@@ -36,7 +36,7 @@ fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
 /// Returns Err with the JS TypeError message where the original throws.
 fn to_string(v: &Value, in_join: bool) -> Result<String, String> {
     match v {
-        Value::String(_) => Ok(crate::js::string_units(v)
+        Value::String(_) => Ok(js_bridge::js::string_units(v)
             .map(|u| String::from_utf16_lossy(&u).to_string())
             .unwrap_or_default()),
         Value::Bool(b) => Ok(if *b { "true" } else { "false" }.to_string()),
@@ -45,8 +45,8 @@ fn to_string(v: &Value, in_join: bool) -> Result<String, String> {
         } else {
             "null".into()
         }),
-        Value::Number(_) => crate::js::as_number(v)
-            .map(crate::js::number_to_string)
+        Value::Number(_) => js_bridge::js::as_number(v)
+            .map(js_bridge::js::number_to_string)
             .ok_or_else(|| "TypeError: Cannot convert object to primitive value".to_string()),
         Value::Array(items) => {
             // Array.prototype.toString -> join(","): null/undefined elements
@@ -76,7 +76,7 @@ fn to_string(v: &Value, in_join: bool) -> Result<String, String> {
                     _ => Ok("[object Object]".to_string()),
                 };
             }
-            if let Some(units) = crate::js::string_units(v) {
+            if let Some(units) = js_bridge::js::string_units(v) {
                 // `$utf16` marker: a JS string, possibly with lone surrogates.
                 return Ok(String::from_utf16_lossy(&units).to_string());
             }
@@ -95,7 +95,7 @@ fn to_string(v: &Value, in_join: bool) -> Result<String, String> {
                     "-0" => -0.0,
                     _ => return Err("TypeError: Cannot convert object to primitive value".into()),
                 };
-                return Ok(crate::js::number_to_string(f));
+                return Ok(js_bridge::js::number_to_string(f));
             }
             if let Some(digits) = marker(v, "$bigint").and_then(|b| b.as_str()) {
                 return Ok(digits.to_string());

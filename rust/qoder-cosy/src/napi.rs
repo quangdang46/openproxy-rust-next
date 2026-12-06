@@ -3,10 +3,7 @@
 
 use napi_derive::napi;
 
-pub mod js;
 pub mod port;
-pub mod utf16;
-
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
     payload
         .downcast_ref::<&str>()
@@ -30,9 +27,9 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 #[napi(js_name = "generateMachineId")]
 pub fn generate_machine_id(entropy: String) -> napi::Result<String> {
     run(move || {
-        let entropy = crate::js::from_json(&entropy)?;
+        let entropy = js_bridge::js::from_json(&entropy)?;
         let out = port::generate_machine_id(entropy)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -40,10 +37,10 @@ pub fn generate_machine_id(entropy: String) -> napi::Result<String> {
 #[napi(js_name = "deriveMachineId")]
 pub fn derive_machine_id(seed: String, entropy: String) -> napi::Result<String> {
     run(move || {
-        let seed = crate::js::from_json(&seed)?;
-        let entropy = crate::js::from_json(&entropy)?;
+        let seed = js_bridge::js::from_json(&seed)?;
+        let entropy = js_bridge::js::from_json(&entropy)?;
         let out = port::derive_machine_id(seed, entropy)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -56,11 +53,11 @@ pub fn build_cosy_headers(
     entropy: String,
 ) -> napi::Result<String> {
     run(move || {
-        let body = crate::js::from_json(&body)?;
-        let request_url = crate::js::from_json(&request_url)?;
-        let creds = crate::js::from_json(&creds)?;
-        let entropy = crate::js::from_json(&entropy)?;
+        let body = js_bridge::js::from_json(&body)?;
+        let request_url = js_bridge::js::from_json(&request_url)?;
+        let creds = js_bridge::js::from_json(&creds)?;
+        let entropy = js_bridge::js::from_json(&entropy)?;
         let out = port::build_cosy_headers(body, request_url, creds, entropy)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }

@@ -8,7 +8,7 @@ use std::sync::LazyLock;
 // ---- JS value helpers (shared semantics with provider-capabilities) ----------
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn js_truthy(v: &Value) -> bool {
@@ -31,7 +31,7 @@ fn js_truthy(v: &Value) -> bool {
                     .map(|s| !s.trim_start_matches('-').trim_start_matches('0').is_empty())
                     .unwrap_or(true);
             }
-            if let Some(u) = crate::js::string_units(v) {
+            if let Some(u) = js_bridge::js::string_units(v) {
                 return !u.is_empty();
             }
             true
@@ -42,13 +42,13 @@ fn js_truthy(v: &Value) -> bool {
 /// Named property read on a plain data object; `$undefined` counts as absent.
 fn prop<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
     match v {
-        Value::Object(m) => m.get(key).filter(|x| !crate::js::is_undefined(x)),
+        Value::Object(m) => m.get(key).filter(|x| !js_bridge::js::is_undefined(x)),
         _ => None,
     }
 }
 
 fn units_of(v: &Value) -> Option<Vec<u16>> {
-    crate::js::string_units(v)
+    js_bridge::js::string_units(v)
 }
 
 fn units_to_string(u: &[u16]) -> String {
@@ -96,7 +96,7 @@ fn js_to_string_units(v: &Value) -> Result<Vec<u16>, String> {
     match v {
         Value::Null => Ok(units_of_str("null")),
         Value::Bool(b) => Ok(units_of_str(if *b { "true" } else { "false" })),
-        Value::Number(n) => Ok(units_of_str(&crate::js::number_to_string(
+        Value::Number(n) => Ok(units_of_str(&js_bridge::js::number_to_string(
             n.as_f64().unwrap_or(f64::NAN),
         ))),
         Value::String(s) => Ok(s.encode_utf16().collect()),
@@ -415,7 +415,7 @@ impl Slot {
                 }
             }
             Slot::ObjProto => json!({}),
-            Slot::Undef => crate::js::undefined(),
+            Slot::Undef => js_bridge::js::undefined(),
         }
     }
 }
@@ -531,16 +531,16 @@ fn is_string_typed(v: &Value) -> bool {
 /// members, so they all yield `undefined`.
 fn member_or_undef(v: &Value, key: &str) -> Value {
     if is_undef(v) || v.is_null() {
-        return crate::js::undefined();
+        return js_bridge::js::undefined();
     }
     match v {
         Value::Object(_) => {
             if is_string_typed(v) {
-                return crate::js::undefined();
+                return js_bridge::js::undefined();
             }
-            prop(v, key).cloned().unwrap_or_else(crate::js::undefined)
+            prop(v, key).cloned().unwrap_or_else(js_bridge::js::undefined)
         }
-        _ => crate::js::undefined(),
+        _ => js_bridge::js::undefined(),
     }
 }
 
@@ -664,7 +664,7 @@ fn slot_template_string(slot: &Slot) -> Result<String, String> {
         Slot::Val(v) => js_to_string(v),
         Slot::Fn { func_name, .. } => Ok(format!("function {func_name}() {{ [native code] }}")),
         Slot::ObjProto => Ok("[object Object]".into()),
-        Slot::Undef => js_to_string(&crate::js::undefined()),
+        Slot::Undef => js_to_string(&js_bridge::js::undefined()),
     }
 }
 

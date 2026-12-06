@@ -9,7 +9,8 @@
 
 use napi_derive::napi;
 
-use crate::{port, wire};
+use crate::port;
+use js_bridge::wire;
 
 #[allow(unused_imports)]
 use serde_json::Value;
@@ -37,9 +38,9 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 #[napi(js_name = "escapeUri")]
 pub fn escape_uri(value: String) -> napi::Result<String> {
     run(move || {
-        let value = crate::js::from_json(&value)?;
+        let value = js_bridge::js::from_json(&value)?;
         let out = port::escape_uri(value)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -47,9 +48,9 @@ pub fn escape_uri(value: String) -> napi::Result<String> {
 #[napi(js_name = "signAwsRequest")]
 pub fn sign_aws_request(arg0: String) -> napi::Result<String> {
     run(move || {
-        let arg0 = crate::js::from_json(&arg0)?;
+        let arg0 = js_bridge::js::from_json(&arg0)?;
         let out = port::sign_aws_request(arg0)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -97,7 +98,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -107,19 +108,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -144,30 +145,30 @@ fn wire_io(
     })
 }
 
-static S_ESCAPE_URI_0: wire::Schema = wire::Schema::Dyn;
-static S_ESCAPE_URI_OUT: wire::Schema = wire::Schema::Dyn;
+static S_ESCAPE_URI_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_ESCAPE_URI_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `escapeUri` over the binary wire.
 #[napi(js_name = "escapeUriWire")]
 pub fn escape_uri_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let value: serde_json::Value = wire::read_value(r, &S_ESCAPE_URI_0)?;
+        let value: serde_json::Value = js_bridge::wire::read_value(r, &S_ESCAPE_URI_0)?;
         let out = &port::escape_uri(value)?;
-        wire::write_value(w, out, &S_ESCAPE_URI_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_ESCAPE_URI_OUT)?;
         Ok(())
     })
 }
 
-static S_SIGN_AWS_REQUEST_0: wire::Schema = wire::Schema::Dyn;
-static S_SIGN_AWS_REQUEST_OUT: wire::Schema = wire::Schema::Dyn;
+static S_SIGN_AWS_REQUEST_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_SIGN_AWS_REQUEST_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `signAwsRequest` over the binary wire.
 #[napi(js_name = "signAwsRequestWire")]
 pub fn sign_aws_request_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let arg0: serde_json::Value = wire::read_value(r, &S_SIGN_AWS_REQUEST_0)?;
+        let arg0: serde_json::Value = js_bridge::wire::read_value(r, &S_SIGN_AWS_REQUEST_0)?;
         let out = &port::sign_aws_request(arg0)?;
-        wire::write_value(w, out, &S_SIGN_AWS_REQUEST_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_SIGN_AWS_REQUEST_OUT)?;
         Ok(())
     })
 }

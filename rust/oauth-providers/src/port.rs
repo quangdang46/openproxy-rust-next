@@ -49,7 +49,7 @@ fn is_nullish(v: &Value) -> bool {
 
 /// UTF-16 code units of a JS string (`String` or `$utf16` marker).
 fn units(v: &Value) -> Option<Vec<u16>> {
-    crate::js::string_units(v)
+    js_bridge::js::string_units(v)
 }
 
 /// `typeof v === "string"`.
@@ -116,10 +116,10 @@ fn iter_items(v: &Value, expr: &str) -> Result<Vec<Value>, String> {
                 && i + 1 < u.len()
                 && (0xDC00..0xE000).contains(&u[i + 1])
             {
-                out.push(crate::js::utf16_string(&u[i..i + 2]));
+                out.push(js_bridge::js::utf16_string(&u[i..i + 2]));
                 i += 2;
             } else {
-                out.push(crate::js::utf16_string(&u[i..i + 1]));
+                out.push(js_bridge::js::utf16_string(&u[i..i + 1]));
                 i += 1;
             }
         }
@@ -162,7 +162,7 @@ fn to_string_units(v: &Value) -> Vec<u16> {
         .into_iter()
         .map(u16::from)
         .collect(),
-        Value::Number(_) => crate::js::number_to_string(crate::js::as_number(v).unwrap_or(0.0))
+        Value::Number(_) => js_bridge::js::number_to_string(js_bridge::js::as_number(v).unwrap_or(0.0))
             .encode_utf16()
             .collect(),
         Value::String(_) => units(v).unwrap_or_default(),
@@ -181,7 +181,7 @@ fn to_string_units(v: &Value) -> Vec<u16> {
         }
         Value::Object(_) => match marker(v) {
             Some("$utf16") => units(v).unwrap_or_default(),
-            Some("$num") => crate::js::number_to_string(crate::js::as_number(v).unwrap_or(0.0))
+            Some("$num") => js_bridge::js::number_to_string(js_bridge::js::as_number(v).unwrap_or(0.0))
                 .encode_utf16()
                 .collect(),
             Some("$bigint") => v["$bigint"].as_str().unwrap_or("").encode_utf16().collect(),
@@ -236,7 +236,7 @@ fn prop_key(v: &Value) -> Vec<u16> {
         .map(u16::from)
         .collect(),
         _ if is_undef(v) => b"undefined".iter().map(|&b| b as u16).collect(),
-        _ if is_num(v) => crate::js::number_to_string(crate::js::as_number(v).unwrap_or(0.0))
+        _ if is_num(v) => js_bridge::js::number_to_string(js_bridge::js::as_number(v).unwrap_or(0.0))
             .encode_utf16()
             .collect(),
         _ if is_str(v) => units(v).unwrap_or_default(),
@@ -263,7 +263,7 @@ fn array_index(key: Option<&str>) -> Option<usize> {
 /// lookup is observationally exact — except `length`/`size`/typed-array
 /// indices which ARE observable.
 fn prop_get(cur: &Value, key: &[u16]) -> Value {
-    let undef = crate::js::undefined();
+    let undef = js_bridge::js::undefined();
     // Object keys are valid UTF-8; a lone-surrogate key can never match.
     let key_str = String::from_utf16(key).ok();
     let key_ref = key_str.as_deref();
@@ -304,7 +304,7 @@ fn prop_get(cur: &Value, key: &[u16]) -> Value {
             }
             Some("$date") => undef, // Date instances carry no own data props.
             _ => match key_str {
-                Some(k) => o.get(&k).cloned().unwrap_or_else(crate::js::undefined),
+                Some(k) => o.get(&k).cloned().unwrap_or_else(js_bridge::js::undefined),
                 None => undef,
             },
         },
@@ -320,7 +320,7 @@ pub fn extract_json_path(root: Value, paths: Value) -> Result<Value, String> {
         let mut cur = root.clone();
         for key in &keys {
             if is_nullish(&cur) || !is_obj(&cur) {
-                cur = crate::js::undefined();
+                cur = js_bridge::js::undefined();
                 break;
             }
             cur = prop_get(&cur, &prop_key(key));
@@ -333,13 +333,13 @@ pub fn extract_json_path(root: Value, paths: Value) -> Result<Value, String> {
             if let (Some(s), Some(e)) = (start, end)
                 && s <= e
             {
-                return Ok(crate::js::utf16_string(&u[s..=e]));
+                return Ok(js_bridge::js::utf16_string(&u[s..=e]));
             }
             // All-whitespace string: `cur.trim()` is "" → falsy → no return.
         } else if is_num(&cur) {
             // INFALLIBLE: `is_num` guarantees `as_number` succeeds.
-            let f = crate::js::as_number(&cur).unwrap_or(0.0);
-            return Ok(Value::String(crate::js::number_to_string(f)));
+            let f = js_bridge::js::as_number(&cur).unwrap_or(0.0);
+            return Ok(Value::String(js_bridge::js::number_to_string(f)));
         }
     }
     Ok(Value::Null)

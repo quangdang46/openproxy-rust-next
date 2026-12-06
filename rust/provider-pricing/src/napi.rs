@@ -4,7 +4,7 @@
 
 use napi_derive::napi;
 
-use crate::{port};
+use crate::port;
 
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
     payload
@@ -30,9 +30,9 @@ where
     F: FnOnce(serde_json::Value) -> Result<serde_json::Value, String>,
 {
     run(move || {
-        let arg = crate::js::from_json(&arg)?;
+        let arg = js_bridge::js::from_json(&arg)?;
         let out = f(arg)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -41,10 +41,10 @@ where
     F: FnOnce(serde_json::Value, serde_json::Value) -> Result<serde_json::Value, String>,
 {
     run(move || {
-        let a = crate::js::from_json(&a)?;
-        let b = crate::js::from_json(&b)?;
+        let a = js_bridge::js::from_json(&a)?;
+        let b = js_bridge::js::from_json(&b)?;
         let out = f(a, b)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -58,7 +58,7 @@ fn table(name: &'static str) -> napi::Result<String> {
             "PATTERN_PRICING" => port::table_pattern_pricing(),
             _ => return Err(format!("unknown table {name}")),
         };
-        crate::js::to_json(&v)
+        js_bridge::js::to_json(&v)
     })
 }
 
@@ -85,7 +85,7 @@ pub fn get_pricing_for_model(provider: String, model: String) -> napi::Result<St
 pub fn get_default_pricing() -> napi::Result<String> {
     run(|| {
         let out = port::get_default_pricing()?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 

@@ -155,7 +155,7 @@ fn spread_pairs(v: &Value) -> Vec<(String, Value)> {
     match v {
         Value::Null => Vec::new(),
         Value::Object(_) => {
-            if crate::js::is_undefined(v)
+            if js_bridge::js::is_undefined(v)
                 || [
                     "$utf16", "$num", "$bigint", "$date", "$bytes", "$buffer", "$map", "$set",
                 ]
@@ -165,11 +165,11 @@ fn spread_pairs(v: &Value) -> Vec<(String, Value)> {
                 return Vec::new();
             }
             // A $utf16-marked value is a real JS string.
-            if let Some(units) = crate::js::string_units(v) {
+            if let Some(units) = js_bridge::js::string_units(v) {
                 return units
                     .iter()
                     .enumerate()
-                    .map(|(i, &u)| (i.to_string(), crate::js::utf16_string(&[u])))
+                    .map(|(i, &u)| (i.to_string(), js_bridge::js::utf16_string(&[u])))
                     .collect();
             }
             if let Some(bytes) = marker(v, "$bytes").and_then(Value::as_array) {
@@ -179,7 +179,7 @@ fn spread_pairs(v: &Value) -> Vec<(String, Value)> {
                     .map(|(i, b)| {
                         (
                             i.to_string(),
-                            crate::js::number(crate::js::as_number(b).unwrap_or(0.0)),
+                            js_bridge::js::number(js_bridge::js::as_number(b).unwrap_or(0.0)),
                         )
                     })
                     .collect();
@@ -194,7 +194,7 @@ fn spread_pairs(v: &Value) -> Vec<(String, Value)> {
         Value::String(s) => s
             .encode_utf16()
             .enumerate()
-            .map(|(i, u)| (i.to_string(), crate::js::utf16_string(&[u])))
+            .map(|(i, u)| (i.to_string(), js_bridge::js::utf16_string(&[u])))
             .collect(),
         _ => Vec::new(),
     }
@@ -298,7 +298,7 @@ fn js_falsy(v: &Value) -> bool {
         Value::Number(n) => n.as_f64().is_some_and(|f| f == 0.0),
         Value::String(s) => s.is_empty(),
         Value::Object(_) => {
-            if crate::js::is_undefined(v) {
+            if js_bridge::js::is_undefined(v) {
                 return true;
             }
             // `{"$num": "NaN"}` / `{"$num": "-0"}` markers carry non-JSON numbers.

@@ -21,7 +21,7 @@ use serde_json::Value;
 // ── JS semantics helpers ─────────────────────────────────────────────
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn js_typeof(v: &Value) -> &'static str {
@@ -53,7 +53,7 @@ fn js_typeof(v: &Value) -> &'static str {
 
 /// UTF-16 code units of a JS string (plain or `$utf16` marker).
 fn str_units(v: &Value) -> Option<Vec<u16>> {
-    crate::js::string_units(v)
+    js_bridge::js::string_units(v)
 }
 
 /// `String(v)` as UTF-16 code units.
@@ -88,7 +88,7 @@ fn js_to_string_units(v: &Value) -> Vec<u16> {
                         "-0" => -0.0,
                         _ => b.parse::<f64>().unwrap_or(f64::NAN),
                     };
-                    return crate::js::number_to_string(n).encode_utf16().collect();
+                    return js_bridge::js::number_to_string(n).encode_utf16().collect();
                 }
                 if let Some(b) = o.get("$bigint").and_then(|x| x.as_str()) {
                     return b.encode_utf16().collect();
@@ -111,8 +111,8 @@ fn js_to_string_units(v: &Value) -> Vec<u16> {
             }
         }
         "number" => {
-            let n = crate::js::as_number(v).unwrap_or(f64::NAN);
-            crate::js::number_to_string(n).encode_utf16().collect()
+            let n = js_bridge::js::as_number(v).unwrap_or(f64::NAN);
+            js_bridge::js::number_to_string(n).encode_utf16().collect()
         }
         "bigint" => v
             .as_object()

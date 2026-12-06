@@ -81,7 +81,7 @@ fn js_truthy(v: &Value) -> bool {
         "object" => v != &Value::Null,
         "boolean" => v == &Value::Bool(true),
         "number" => match marker(v) {
-            Some(("$num", _)) => crate::js::as_number(v)
+            Some(("$num", _)) => js_bridge::js::as_number(v)
                 .map(|f| f != 0.0 && !f.is_nan())
                 .unwrap_or(false),
             _ => v.as_f64().map(|f| f != 0.0 && !f.is_nan()).unwrap_or(false),
@@ -105,7 +105,7 @@ fn string_units_of(v: &Value) -> Vec<u16> {
                     .collect()
             })
             .unwrap_or_default(),
-        _ => crate::js::string_units(v).unwrap_or_default(),
+        _ => js_bridge::js::string_units(v).unwrap_or_default(),
     }
 }
 
@@ -114,7 +114,7 @@ fn u16s(s: &str) -> Vec<u16> {
 }
 
 fn val_of(u: &[u16]) -> Value {
-    crate::js::utf16_string(u)
+    js_bridge::js::utf16_string(u)
 }
 
 fn val_of_str(s: &str) -> Value {
@@ -157,7 +157,7 @@ fn js_to_string(v: &Value) -> Result<Vec<u16>, String> {
                 return Ok(u16s("null"));
             }
             match marker(v) {
-                Some(("$num", _)) => Ok(crate::js::string_units(v).unwrap_or_default()),
+                Some(("$num", _)) => Ok(js_bridge::js::string_units(v).unwrap_or_default()),
                 Some(("$utf16", _)) | Some(("$bigint", _)) => Ok(string_units_of(v)),
                 Some(("$date", _)) => js_date_to_string(v),
                 Some(("$map", _)) => Ok(u16s("[object Map]")),
@@ -209,10 +209,10 @@ fn js_to_string(v: &Value) -> Result<Vec<u16>, String> {
         })),
         "number" => {
             let f = match marker(v) {
-                Some(("$num", _)) => crate::js::as_number(v).unwrap_or(f64::NAN),
+                Some(("$num", _)) => js_bridge::js::as_number(v).unwrap_or(f64::NAN),
                 _ => v.as_f64().unwrap_or(f64::NAN),
             };
-            Ok(u16s(&crate::js::number_to_string(f)))
+            Ok(u16s(&js_bridge::js::number_to_string(f)))
         }
         "string" => Ok(string_units_of(v)),
         "bigint" => {
@@ -343,12 +343,12 @@ fn js_to_number(v: &Value) -> f64 {
         "object" => {
             if v.is_null() {
                 0.0
-            } else if let Some(n) = crate::js::as_number(v) {
+            } else if let Some(n) = js_bridge::js::as_number(v) {
                 n
             } else if mark(v, "$date").is_some() {
                 // ToNumber(date) → valueOf → epoch ms (Invalid Date → NaN).
                 date_ms(v).unwrap_or(f64::NAN)
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 js_str_to_number(&String::from_utf16_lossy(&units))
             } else {
                 js_str_to_number(
@@ -358,7 +358,7 @@ fn js_to_number(v: &Value) -> f64 {
                 )
             }
         }
-        "number" => crate::js::as_number(v).unwrap_or(f64::NAN),
+        "number" => js_bridge::js::as_number(v).unwrap_or(f64::NAN),
         "boolean" => {
             if matches!(v, Value::Bool(true)) {
                 1.0
@@ -367,7 +367,7 @@ fn js_to_number(v: &Value) -> f64 {
             }
         }
         "string" => js_str_to_number(&String::from_utf16_lossy(
-            &crate::js::string_units(v).unwrap_or_default(),
+            &js_bridge::js::string_units(v).unwrap_or_default(),
         )),
         // ToNumber(bigint) throws in JS; callers that can see a bigint
         // intercept it before reaching here (relational/`+` handle it).
@@ -468,10 +468,10 @@ fn js_add(a: &Value, b: &Value) -> Result<Value, String> {
     // stringifies via toString; $num unwraps to its number.
     let prim = |v: &Value| -> Value {
         if js_typeof(v) == "object" && !v.is_null() {
-            if let Some(n) = crate::js::as_number(v) {
-                crate::js::number(n)
+            if let Some(n) = js_bridge::js::as_number(v) {
+                js_bridge::js::number(n)
             } else {
-                crate::js::utf16_string(&js_to_string(v).unwrap_or_default())
+                js_bridge::js::utf16_string(&js_to_string(v).unwrap_or_default())
             }
         } else {
             v.clone()
@@ -482,7 +482,7 @@ fn js_add(a: &Value, b: &Value) -> Result<Value, String> {
     if js_typeof(&pa) == "string" || js_typeof(&pb) == "string" {
         let mut units = js_to_string(&pa).unwrap_or_default();
         units.extend(js_to_string(&pb).unwrap_or_default());
-        return Ok(crate::js::utf16_string(&units));
+        return Ok(js_bridge::js::utf16_string(&units));
     }
     let a_big = js_typeof(&pa) == "bigint";
     let b_big = js_typeof(&pb) == "bigint";
@@ -502,7 +502,7 @@ fn js_add(a: &Value, b: &Value) -> Result<Value, String> {
             "TypeError: Cannot mix BigInt and other types, use explicit conversions".into(),
         );
     }
-    Ok(crate::js::number(js_to_number(&pa) + js_to_number(&pb)))
+    Ok(js_bridge::js::number(js_to_number(&pa) + js_to_number(&pb)))
 }
 
 // ── domain helpers ───────────────────────────────────────────────────────────
@@ -519,8 +519,8 @@ fn js_prop_key(v: &Value) -> Result<String, String> {
     match js_typeof(v) {
         "string" => Ok(units_str(&string_units_of(v))),
         "number" => {
-            let f = crate::js::as_number(v).unwrap_or(f64::NAN);
-            Ok(crate::js::number_to_string(f))
+            let f = js_bridge::js::as_number(v).unwrap_or(f64::NAN);
+            Ok(js_bridge::js::number_to_string(f))
         }
         "undefined" => Ok("undefined".into()),
         "object" => {
@@ -530,8 +530,8 @@ fn js_prop_key(v: &Value) -> Result<String, String> {
             match marker(v) {
                 Some(("$bigint", n)) => Ok(n.as_str().unwrap_or("0").to_string()),
                 Some(("$num", _)) => {
-                    let f = crate::js::as_number(v).unwrap_or(f64::NAN);
-                    Ok(crate::js::number_to_string(f))
+                    let f = js_bridge::js::as_number(v).unwrap_or(f64::NAN);
+                    Ok(js_bridge::js::number_to_string(f))
                 }
                 _ => Ok(units_str(&js_to_string(v)?)),
             }
@@ -591,7 +591,7 @@ fn map_get(map: &Value, key: &Value) -> Result<Option<Value>, String> {
             let eq = match (kt, et) {
                 ("string", "string") => string_units_of(k) == string_units_of(key),
                 ("number", "number") => {
-                    let (a, b) = (crate::js::as_number(k), crate::js::as_number(key));
+                    let (a, b) = (js_bridge::js::as_number(k), js_bridge::js::as_number(key));
                     match (a, b) {
                         (Some(x), Some(y)) => x == y || (x.is_nan() && y.is_nan()),
                         _ => false,
@@ -916,7 +916,7 @@ fn restore_overflow(v: &mut Value, repl: &[(String, bool)]) {
         Value::String(s) => {
             for (ph, neg) in repl {
                 if s == ph {
-                    *v = crate::js::number(if *neg {
+                    *v = js_bridge::js::number(if *neg {
                         f64::NEG_INFINITY
                     } else {
                         f64::INFINITY
@@ -967,7 +967,7 @@ fn reason_map_get(finish: &Value) -> Result<Value, String> {
         "__lookupSetter__",
     ];
     if PROTO_FNS.contains(&key.as_str()) {
-        return Ok(crate::js::undefined());
+        return Ok(js_bridge::js::undefined());
     }
     if key == "__proto__" {
         return Ok(json!({}));
@@ -1324,7 +1324,7 @@ fn js_json_stringify(v: &Value) -> Result<Option<Vec<u16>>, String> {
             if !f.is_finite() {
                 return Ok(Some(u16s("null")));
             }
-            Ok(Some(u16s(&crate::js::number_to_string(f))))
+            Ok(Some(u16s(&js_bridge::js::number_to_string(f))))
         }
         "string" => Ok(Some(json_quote_str(&string_units_of(v)))),
         "bigint" => Err("TypeError: Do not know how to serialize a BigInt".into()),
@@ -1464,7 +1464,7 @@ static CKK_RE_GPT56: LazyLock<Regex> =
 fn ck_read(v: &Value, key: &str) -> Result<Value, String> {
     Ok(js_prop_read(v, key)?
         .cloned()
-        .unwrap_or_else(crate::js::undefined))
+        .unwrap_or_else(js_bridge::js::undefined))
 }
 
 /// `v?.key` -> Option (nullish receiver -> None, no throw).
@@ -1499,7 +1499,7 @@ fn ck_strict_eq(a: &Value, b: &Value) -> bool {
             false // identity — never equal across the wire
         }
         "string" => string_units_of(a) == string_units_of(b),
-        "number" => match (crate::js::as_number(a), crate::js::as_number(b)) {
+        "number" => match (js_bridge::js::as_number(a), js_bridge::js::as_number(b)) {
             (Some(x), Some(y)) => x == y, // NaN !== NaN falls out of ==
             _ => false,
         },
@@ -1916,10 +1916,10 @@ fn ckk_resolve_model_intent(model: &Value) -> Result<CkkIntent, String> {
     let ps = concerns_rs::port::parse_suffix(model.clone())?;
     let clean = js_prop_read(&ps, "cleanModel")?
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let over = js_prop_read(&ps, "override")?
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let (upstream, agentic, thinking) = ckk_resolve_model(&clean);
     Ok(CkkIntent {
         model: clean,
@@ -2032,7 +2032,7 @@ fn ckk_resolve_thinking_budget(
     headers: &Value,
     model: &Value,
 ) -> Result<Value, String> {
-    let default = || crate::js::number(CKK_THINKING_BUDGET_DEFAULT);
+    let default = || js_bridge::js::number(CKK_THINKING_BUDGET_DEFAULT);
     let cfg = concerns_rs::port::extract_thinking(body.clone())?;
     if js_truthy(&cfg) {
         let mode = ck_read(&cfg, "mode")?;
@@ -2091,7 +2091,7 @@ fn ckk_build_thinking_prefix(budget: &Value) -> Result<Value, String> {
     let safe = base.clamp(1.0, 32000.0);
     Ok(val_of_str(&format!(
         "<thinking_mode>enabled</thinking_mode>\n<max_thinking_length>{}</max_thinking_length>",
-        crate::js::number_to_string(safe)
+        js_bridge::js::number_to_string(safe)
     )))
 }
 
@@ -2136,13 +2136,13 @@ fn ckk_effort_raw(body: &Value) -> Result<Value, String> {
     let a = ck_opt(body, "output_config")?
         .and_then(|o| opt_chain_read(o, "effort").ok().flatten())
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     if !loose_nullish(&a) {
         return Ok(a);
     }
     let b = ck_opt(body, "reasoning_effort")?
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     if !loose_nullish(&b) {
         return Ok(b);
     }
@@ -2152,7 +2152,7 @@ fn ckk_effort_raw(body: &Value) -> Result<Value, String> {
         let e = reasoning
             .and_then(|r| opt_chain_read(r, "effort").ok().flatten())
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         return Ok(e);
     }
     Ok(Value::Null)
@@ -2240,7 +2240,7 @@ fn ckk_build_amrf(body: &Value, effort_path: &Value, model: &Value) -> Result<Va
         ckk_extract_effort_level(body, model)?
     };
     let Some(effort) = effort else {
-        return Ok(crate::js::undefined());
+        return Ok(js_bridge::js::undefined());
     };
     let effort_v = val_of_str(&effort);
     if is_reasoning {
@@ -2265,7 +2265,7 @@ fn ckk_build_amrf(body: &Value, effort_path: &Value, model: &Value) -> Result<Va
 fn ckk_amrf_for_model(body: &Value, model: &Value) -> Result<Value, String> {
     let path = ckk_resolve_effort_path(model)?;
     if path == Value::Null {
-        return Ok(crate::js::undefined());
+        return Ok(js_bridge::js::undefined());
     }
     ckk_build_amrf(body, &path, model)
 }
@@ -2443,13 +2443,13 @@ fn ckk_convert(messages: &[Value], model: &Value) -> Result<(Vec<Value>, Value),
                             } else {
                                 match js_json_stringify(&bcontent)? {
                                     Some(u) => val_of(&u),
-                                    None => crate::js::undefined(),
+                                    None => js_bridge::js::undefined(),
                                 }
                             };
                         } else if js_truthy(&bcontent) {
                             result_content = match js_json_stringify(&bcontent)? {
                                 Some(u) => val_of(&u),
-                                None => crate::js::undefined(),
+                                None => js_bridge::js::undefined(),
                             };
                         } else {
                             result_content = val_of_str("");
@@ -2576,10 +2576,10 @@ fn ckk_convert(messages: &[Value], model: &Value) -> Result<(Vec<Value>, Value),
             // ctx merge
             let prev_ctx = ck_opt(&prev_u, "userInputMessageContext")?
                 .cloned()
-                .unwrap_or_else(crate::js::undefined);
+                .unwrap_or_else(js_bridge::js::undefined);
             let cur_ctx = ck_opt(&cur_u_v, "userInputMessageContext")?
                 .cloned()
-                .unwrap_or_else(crate::js::undefined);
+                .unwrap_or_else(js_bridge::js::undefined);
             if js_truthy(&cur_ctx) {
                 if !js_truthy(&prev_ctx) {
                     ck_set(&mut prev_u, "userInputMessageContext", cur_ctx)?;
@@ -2589,12 +2589,12 @@ fn ckk_convert(messages: &[Value], model: &Value) -> Result<(Vec<Value>, Value),
                         let a = ck_or(
                             ck_opt(&prev_ctx_v, "toolResults")?
                                 .cloned()
-                                .unwrap_or_else(crate::js::undefined),
+                                .unwrap_or_else(js_bridge::js::undefined),
                             json!([]),
                         );
                         let b = ck_opt(&cur_ctx, "toolResults")?
                             .cloned()
-                            .unwrap_or_else(crate::js::undefined);
+                            .unwrap_or_else(js_bridge::js::undefined);
                         let mut items = ck_spread_items(&a)?;
                         items.extend(ck_spread_items(&b)?);
                         ck_set(&mut prev_ctx_v, "toolResults", Value::Array(items))?;
@@ -2603,12 +2603,12 @@ fn ckk_convert(messages: &[Value], model: &Value) -> Result<(Vec<Value>, Value),
                         let a = ck_or(
                             ck_opt(&prev_ctx_v, "tools")?
                                 .cloned()
-                                .unwrap_or_else(crate::js::undefined),
+                                .unwrap_or_else(js_bridge::js::undefined),
                             json!([]),
                         );
                         let b = ck_opt(&cur_ctx, "tools")?
                             .cloned()
-                            .unwrap_or_else(crate::js::undefined);
+                            .unwrap_or_else(js_bridge::js::undefined);
                         let mut items = ck_spread_items(&a)?;
                         items.extend(ck_spread_items(&b)?);
                         ck_set(&mut prev_ctx_v, "tools", Value::Array(items))?;
@@ -2650,7 +2650,7 @@ fn ckk_extract_system_text(system: &Value) -> Result<Value, String> {
                 parts.push(s.clone());
             } else {
                 let t = ck_opt(s, "text")?;
-                let picked = t.cloned().unwrap_or_else(crate::js::undefined);
+                let picked = t.cloned().unwrap_or_else(js_bridge::js::undefined);
                 parts.push(ck_or(picked, val_of_str("")));
             }
         }
@@ -2842,7 +2842,7 @@ fn ckk_date_ctor_ms(v: &Value) -> Result<f64, String> {
             if v == &Value::Null {
                 return Ok(0.0); // ToNumber(null) = 0
             }
-            if let Some(n) = crate::js::as_number(v) {
+            if let Some(n) = js_bridge::js::as_number(v) {
                 return Ok(n); // $num
             }
             if mark(v, "$date").is_some() {
@@ -2856,7 +2856,7 @@ fn ckk_date_ctor_ms(v: &Value) -> Result<f64, String> {
             Ok(ckk_date_parse(&units_str(&s)))
         }
         "string" => Ok(ckk_date_parse(&units_str(&string_units_of(v)))),
-        "number" => Ok(crate::js::as_number(v).unwrap_or(f64::NAN)),
+        "number" => Ok(js_bridge::js::as_number(v).unwrap_or(f64::NAN)),
         "boolean" => Ok(if v == &Value::Bool(true) { 1.0 } else { 0.0 }),
         "bigint" => Err("TypeError: Cannot convert a BigInt value to a number".to_string()),
         _ => Ok(f64::NAN),
@@ -2887,7 +2887,7 @@ pub fn claude_to_kiro_request(
         _ => Vec::new(),
     };
     // const maxTokens = body.max_tokens || 32000;
-    let max_tokens = ck_or(ck_read(&body, "max_tokens")?, crate::js::number(32000.0));
+    let max_tokens = ck_or(ck_read(&body, "max_tokens")?, js_bridge::js::number(32000.0));
     let temperature = ck_read(&body, "temperature")?;
     let top_p = ck_read(&body, "top_p")?;
 
@@ -2895,7 +2895,7 @@ pub fn claude_to_kiro_request(
     let thinking_body = ckk_apply_thinking_override(&body, &intent.thinking_override)?;
     let cred_headers = ck_opt(&credentials, "rawHeaders")?
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let thinking_budget =
         ckk_resolve_thinking_budget(&thinking_body, &cred_headers, &intent.model)?;
     let amrf = ckk_amrf_for_model(&thinking_body, &intent.upstream)?;
@@ -2904,10 +2904,10 @@ pub fn claude_to_kiro_request(
     let specs_out = concerns_rs::port::normalize_kiro_tool_specs(Value::Array(tools))?;
     let tool_specs = js_prop_read(&specs_out, "specs")?
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let name_map = js_prop_read(&specs_out, "nameMap")?
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
 
     let (history, current_message) = ckk_convert(&messages, &intent.upstream)?;
 
@@ -2916,14 +2916,14 @@ pub fn claude_to_kiro_request(
     let auth_method = psd
         .and_then(|p| ck_opt(p, "authMethod").ok().flatten())
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let account_bound = ck_is(&auth_method, "api_key")
         || ck_is(&auth_method, "idc")
         || ck_is(&auth_method, "external_idp");
     let psd_arn = psd
         .and_then(|p| ck_opt(p, "profileArn").ok().flatten())
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let profile_arn = if account_bound {
         ck_or(psd_arn, val_of_str(""))
     } else {
@@ -2966,7 +2966,7 @@ pub fn claude_to_kiro_request(
 
     let conn_id = ck_opt(&credentials, "connectionId")?
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let session_identity = sessionmanager_rs::port::resolve_session_identity(ck_obj(vec![
         ("headers", cred_headers.clone()),
         ("body", body.clone()),
@@ -3031,7 +3031,7 @@ pub fn claude_to_kiro_request(
         eprintln!(
             "[Kiro] refusing invalid conversation (claude → kiro): {} | turns={}",
             errs_joined,
-            crate::js::number_to_string(turns)
+            js_bridge::js::number_to_string(turns)
         );
         return Ok(Value::Null);
     }
@@ -3073,8 +3073,8 @@ pub fn claude_to_kiro_request(
         payload.insert("additionalModelRequestFields".to_string(), amrf);
     }
 
-    let temp_undef = crate::js::is_undefined(&temperature);
-    let topp_undef = crate::js::is_undefined(&top_p);
+    let temp_undef = js_bridge::js::is_undefined(&temperature);
+    let topp_undef = js_bridge::js::is_undefined(&top_p);
     if js_truthy(&max_tokens) || !temp_undef || !topp_undef {
         let mut ic = Map::new();
         if js_truthy(&max_tokens) {

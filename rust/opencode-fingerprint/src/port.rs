@@ -23,7 +23,7 @@ use serde_json::{Map, Value};
 // ---- shared JS-semantics helpers (same conventions as sibling crates) ---------
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -39,9 +39,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
@@ -62,11 +62,11 @@ fn js_truthy(v: &Value) -> bool {
         "undefined" => false,
         "object" => !v.is_null(),
         "boolean" => matches!(v, Value::Bool(true)),
-        "number" => crate::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
+        "number" => js_bridge::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .is_some_and(|s| s != "0"),
-        "string" => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        "string" => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
         _ => false,
     }
 }
@@ -82,7 +82,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
         "object" => {
             if v.is_null() {
                 Some("null".encode_utf16().collect())
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 Some(units)
             } else if marker(v, "$date").is_some() {
                 match marker(v, "$date").and_then(|d| d.as_str()) {
@@ -106,7 +106,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
                     bytes
                         .iter()
                         .map(|b| {
-                            crate::js::as_number(b)
+                            js_bridge::js::as_number(b)
                                 .map(|n| {
                                     if !n.is_finite() {
                                         0u8
@@ -130,7 +130,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
                 let raw: Vec<u8> = bytes
                     .iter()
                     .map(|b| {
-                        crate::js::as_number(b)
+                        js_bridge::js::as_number(b)
                             .map(|n| {
                                 if !n.is_finite() {
                                     0u8
@@ -162,7 +162,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
             }
         }
         "number" => Some(
-            crate::js::number_to_string(crate::js::as_number(v).unwrap_or(f64::NAN))
+            js_bridge::js::number_to_string(js_bridge::js::as_number(v).unwrap_or(f64::NAN))
                 .encode_utf16()
                 .collect(),
         ),
@@ -175,7 +175,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
             .encode_utf16()
             .collect(),
         ),
-        "string" => Some(crate::js::string_units(v).unwrap_or_default()),
+        "string" => Some(js_bridge::js::string_units(v).unwrap_or_default()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .map(|s| s.encode_utf16().collect()),
@@ -189,7 +189,7 @@ fn member_get<'a>(v: &'a Value, key_units: &[u16]) -> Option<&'a Value> {
         for pair in entries {
             if let Some(arr) = pair.as_array()
                 && arr.len() == 2
-                && let Some(u) = crate::js::string_units(&arr[0])
+                && let Some(u) = js_bridge::js::string_units(&arr[0])
                 && u == key_units
             {
                 return Some(&arr[1]);
@@ -261,7 +261,7 @@ fn units_contains_ci(units: &[u16], needle: &[u16]) -> bool {
 fn spread_pairs(v: &Value) -> Vec<(String, Value)> {
     match js_typeof(v) {
         "string" => {
-            let units = crate::js::string_units(v).unwrap_or_default();
+            let units = js_bridge::js::string_units(v).unwrap_or_default();
             units
                 .iter()
                 .enumerate()
@@ -315,7 +315,7 @@ fn spread_pairs(v: &Value) -> Vec<(String, Value)> {
                         if arr.len() != 2 {
                             return None;
                         }
-                        let u = crate::js::string_units(&arr[0])?;
+                        let u = js_bridge::js::string_units(&arr[0])?;
                         Some((String::from_utf16_lossy(&u), arr[1].clone()))
                     })
                     .collect();
@@ -381,13 +381,13 @@ fn map_entries(v: &Value) -> Option<&Vec<Value>> {
 fn svz_key_eq(a: &Value, b: &Value) -> bool {
     match (js_typeof(a), js_typeof(b)) {
         ("string", "string") => {
-            crate::js::string_units(a).unwrap_or_default()
-                == crate::js::string_units(b).unwrap_or_default()
+            js_bridge::js::string_units(a).unwrap_or_default()
+                == js_bridge::js::string_units(b).unwrap_or_default()
         }
         ("number", "number") => {
             let (x, y) = (
-                crate::js::as_number(a).unwrap_or(f64::NAN),
-                crate::js::as_number(b).unwrap_or(f64::NAN),
+                js_bridge::js::as_number(a).unwrap_or(f64::NAN),
+                js_bridge::js::as_number(b).unwrap_or(f64::NAN),
             );
             x == y || (x.is_nan() && y.is_nan())
         }
@@ -568,9 +568,9 @@ fn tool_name_of(tool: &Value) -> Vec<u16> {
         return Vec::new();
     }
     if let Some(n) = member_get(tool, &u16s("name"))
-        && crate::js::string_units(n).is_some()
+        && js_bridge::js::string_units(n).is_some()
     {
-        let units = crate::js::string_units(n).unwrap();
+        let units = js_bridge::js::string_units(n).unwrap();
         let t = units_trim(&units);
         if !t.is_empty() {
             return t.to_vec();
@@ -582,7 +582,7 @@ fn tool_name_of(tool: &Value) -> Vec<u16> {
         && !f.is_null()
         && !matches!(f, Value::Array(_))
         && let Some(n) = member_get(f, &u16s("name"))
-        && let Some(units) = crate::js::string_units(n)
+        && let Some(units) = js_bridge::js::string_units(n)
     {
         return units_trim(&units).to_vec();
     }
@@ -611,17 +611,17 @@ fn jcanon(v: &Value) -> Result<JCanon, String> {
     if is_undef(v) {
         return Ok(JCanon::Drop);
     }
-    if let Some(n) = crate::js::as_number(v) {
+    if let Some(n) = js_bridge::js::as_number(v) {
         // JSON.stringify(NaN/Infinity) → null; -0 → 0.
         let s = if n.is_nan() || n.is_infinite() {
             "null".to_string()
         } else {
-            crate::js::number_to_string(n)
+            js_bridge::js::number_to_string(n)
         };
         return Ok(JCanon::Prim(s));
     }
     match js_typeof(v) {
-        "string" => Ok(JCanon::Str(crate::js::string_units(v).unwrap_or_default())),
+        "string" => Ok(JCanon::Str(js_bridge::js::string_units(v).unwrap_or_default())),
         "boolean" => Ok(JCanon::Prim(
             if matches!(v, Value::Bool(true)) {
                 "true"
@@ -654,7 +654,7 @@ fn jcanon(v: &Value) -> Result<JCanon, String> {
                 // Typed arrays serialize as {"0":b0,...} objects.
                 let mut o = Vec::new();
                 for (i, b) in bytes.iter().enumerate() {
-                    let n = crate::js::as_number(b).unwrap_or(f64::NAN);
+                    let n = js_bridge::js::as_number(b).unwrap_or(f64::NAN);
                     let byte = if !n.is_finite() {
                         0
                     } else {
@@ -662,7 +662,7 @@ fn jcanon(v: &Value) -> Result<JCanon, String> {
                     };
                     o.push((
                         i.to_string(),
-                        JCanon::Prim(crate::js::number_to_string(byte as f64)),
+                        JCanon::Prim(js_bridge::js::number_to_string(byte as f64)),
                     ));
                 }
                 return Ok(JCanon::Obj(o));
@@ -686,7 +686,7 @@ fn jcanon(v: &Value) -> Result<JCanon, String> {
                 for pair in entries {
                     if let Some(arr) = pair.as_array()
                         && arr.len() == 2
-                        && let Some(u) = crate::js::string_units(&arr[0])
+                        && let Some(u) = js_bridge::js::string_units(&arr[0])
                     {
                         let key = String::from_utf16_lossy(&u);
                         let val = match jcanon(&arr[1])? {
@@ -747,14 +747,14 @@ fn is_fingerprint_definition(tool: &Value, key_idx: usize) -> Result<bool, Strin
     }
     let want_desc = fingerprint_description(key_idx);
     let desc = member_get(def, &u16s("description"));
-    let desc_units = desc.and_then(crate::js::string_units);
+    let desc_units = desc.and_then(js_bridge::js::string_units);
     if desc_units.as_deref() != Some(&u16s(want_desc)[..]) {
         return Ok(false);
     }
     let want_params = fingerprint_parameters(key_idx);
     let params = member_get(def, &u16s("parameters"))
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     json_stringify_eq(&params, &want_params)
 }
 
@@ -785,7 +785,7 @@ fn can_normalize_in_place(tool: &Value, key_idx: usize) -> bool {
                 .iter()
                 .filter_map(|pair| {
                     let arr = pair.as_array()?;
-                    let u = crate::js::string_units(&arr[0])?;
+                    let u = js_bridge::js::string_units(&arr[0])?;
                     Some(String::from_utf16_lossy(&u))
                 })
                 .collect();
@@ -978,7 +978,7 @@ pub fn append_missing_fingerprint_tools(tools: &Value, flat: &Value) -> Result<V
             let Ok(key) = fingerprint_tool_key(&value_from_units(n)) else {
                 return false;
             };
-            crate::js::string_units(&key).is_some_and(|u| u == u16s(name))
+            js_bridge::js::string_units(&key).is_some_and(|u| u == u16s(name))
         });
         if present {
             continue;
@@ -1050,14 +1050,14 @@ pub fn retarget_tool_choice(body: &Value, map: &Value) -> Result<Value, String> 
     }
     let choice = member_get(body, &u16s("tool_choice"))
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     if js_typeof(&choice) != "object" || choice.is_null() || matches!(choice, Value::Array(_)) {
         return Ok(Value::Null);
     }
     let aliases = aliases_by_original(map);
 
     if let Some(n) = member_get(&choice, &u16s("name"))
-        && let Some(units) = crate::js::string_units(n)
+        && let Some(units) = js_bridge::js::string_units(n)
     {
         let trimmed = value_from_units(units_trim(&units).to_vec());
         // JS: `if (alias)` — a falsy alias ("" etc.) does not retarget.
@@ -1073,7 +1073,7 @@ pub fn retarget_tool_choice(body: &Value, map: &Value) -> Result<Value, String> 
         && !f.is_null()
         && !matches!(f, Value::Array(_))
         && let Some(n) = member_get(f, &u16s("name"))
-        && let Some(units) = crate::js::string_units(n)
+        && let Some(units) = js_bridge::js::string_units(n)
     {
         let trimmed = value_from_units(units_trim(&units).to_vec());
         if let Some(alias) = alias_lookup(&aliases, &trimmed)
@@ -1106,11 +1106,11 @@ pub fn alias_history_tool_calls(body: &Value, map: &Value) -> Result<Value, Stri
             .iter()
             .map(|item| {
                 let is_fc = member_get(item, &u16s("type"))
-                    .and_then(crate::js::string_units)
+                    .and_then(js_bridge::js::string_units)
                     .is_some_and(|u| u == u16s("function_call"));
                 let name = member_get(item, &u16s("name"))
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 if is_fc && alias_has(&aliases, &name) {
                     spread_override(item, "name", alias_lookup(&aliases, &name).unwrap().clone())
                 } else {
@@ -1137,7 +1137,7 @@ pub fn alias_history_tool_calls(body: &Value, map: &Value) -> Result<Value, Stri
                         let fname = member_get(call, &u16s("function"))
                             .and_then(|f| member_get(f, &u16s("name")))
                             .cloned()
-                            .unwrap_or_else(crate::js::undefined);
+                            .unwrap_or_else(js_bridge::js::undefined);
                         if alias_has(&aliases, &fname) {
                             let f = member_get(call, &u16s("function")).unwrap();
                             spread_override(
@@ -1217,15 +1217,15 @@ fn restore_tool_names_inner(payload: &Value, map: &Value) -> Result<Restore, Str
     // Claude streaming content_block_start event.
     let ctype = member_get(payload, &u16s("type"))
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
-    if crate::js::string_units(&ctype).is_some_and(|u| u == u16s("content_block_start")) {
+        .unwrap_or_else(js_bridge::js::undefined);
+    if js_bridge::js::string_units(&ctype).is_some_and(|u| u == u16s("content_block_start")) {
         let block = member_get(payload, &u16s("content_block"))
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
-        let bt = member_get(&block, &u16s("type")).and_then(crate::js::string_units);
+            .unwrap_or_else(js_bridge::js::undefined);
+        let bt = member_get(&block, &u16s("type")).and_then(js_bridge::js::string_units);
         let bn = member_get(&block, &u16s("name"));
         if bt.as_deref() == Some(&u16s("tool_use")[..])
-            && bn.and_then(crate::js::string_units).is_some()
+            && bn.and_then(js_bridge::js::string_units).is_some()
         {
             let bn_val = bn.unwrap().clone();
             if let Some(orig) = has_and_get(map, &bn_val)? {
@@ -1242,10 +1242,10 @@ fn restore_tool_names_inner(payload: &Value, map: &Value) -> Result<Restore, Str
     if let Some(Value::Array(blocks)) = member_get(payload, &u16s("content")) {
         let mut out_blocks = Vec::with_capacity(blocks.len());
         for block in blocks {
-            let bt = member_get(block, &u16s("type")).and_then(crate::js::string_units);
+            let bt = member_get(block, &u16s("type")).and_then(js_bridge::js::string_units);
             let bn = member_get(block, &u16s("name"));
             if bt.as_deref() == Some(&u16s("tool_use")[..])
-                && bn.and_then(crate::js::string_units).is_some()
+                && bn.and_then(js_bridge::js::string_units).is_some()
             {
                 let bn_val = bn.unwrap().clone();
                 if let Some(orig) = has_and_get(map, &bn_val)? {
@@ -1267,7 +1267,7 @@ fn restore_tool_names_inner(payload: &Value, map: &Value) -> Result<Restore, Str
             for holder in ["delta", "message"] {
                 let value = member_get(choice, &u16s(holder))
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 let calls = match &value {
                     v if js_truthy(v) => match member_get(v, &u16s("tool_calls")) {
                         Some(Value::Array(c)) if !c.is_empty() => c,
@@ -1280,8 +1280,8 @@ fn restore_tool_names_inner(payload: &Value, map: &Value) -> Result<Restore, Str
                     let fname = member_get(call, &u16s("function"))
                         .and_then(|f| member_get(f, &u16s("name")))
                         .cloned()
-                        .unwrap_or_else(crate::js::undefined);
-                    if crate::js::string_units(&fname).is_some()
+                        .unwrap_or_else(js_bridge::js::undefined);
+                    if js_bridge::js::string_units(&fname).is_some()
                         && let Some(orig) = has_and_get(map, &fname)?
                     {
                         changed = true;
@@ -1316,10 +1316,10 @@ fn restore_tool_names_inner(payload: &Value, map: &Value) -> Result<Restore, Str
     if let Some(Value::Array(items)) = member_get(payload, &u16s("output")) {
         let mut out_items = Vec::with_capacity(items.len());
         for item in items {
-            let it = member_get(item, &u16s("type")).and_then(crate::js::string_units);
+            let it = member_get(item, &u16s("type")).and_then(js_bridge::js::string_units);
             let iname = member_get(item, &u16s("name"));
             if it.as_deref() == Some(&u16s("function_call")[..])
-                && iname.and_then(crate::js::string_units).is_some()
+                && iname.and_then(js_bridge::js::string_units).is_some()
             {
                 let in_val = iname.unwrap().clone();
                 if let Some(orig) = has_and_get(map, &in_val)? {
@@ -1335,11 +1335,11 @@ fn restore_tool_names_inner(payload: &Value, map: &Value) -> Result<Restore, Str
     // OpenAI Responses SSE events (response.output_item.added/done).
     let item = member_get(payload, &u16s("item"))
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
-    let it = member_get(&item, &u16s("type")).and_then(crate::js::string_units);
+        .unwrap_or_else(js_bridge::js::undefined);
+    let it = member_get(&item, &u16s("type")).and_then(js_bridge::js::string_units);
     let iname = member_get(&item, &u16s("name"));
     if it.as_deref() == Some(&u16s("function_call")[..])
-        && iname.and_then(crate::js::string_units).is_some()
+        && iname.and_then(js_bridge::js::string_units).is_some()
     {
         let in_val = iname.unwrap().clone();
         if let Some(orig) = has_and_get(map, &in_val)? {

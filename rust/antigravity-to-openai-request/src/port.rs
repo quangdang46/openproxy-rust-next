@@ -63,7 +63,7 @@ fn js_truthy(v: &Value) -> bool {
         "object" => v != &Value::Null,
         "boolean" => v == &Value::Bool(true),
         "number" => match marker(v) {
-            Some(("$num", _)) => crate::js::as_number(v)
+            Some(("$num", _)) => js_bridge::js::as_number(v)
                 .map(|f| f != 0.0 && !f.is_nan())
                 .unwrap_or(false),
             _ => v.as_f64().map(|f| f != 0.0 && !f.is_nan()).unwrap_or(false),
@@ -87,7 +87,7 @@ fn string_units_of(v: &Value) -> Vec<u16> {
                     .collect()
             })
             .unwrap_or_default(),
-        _ => crate::js::string_units(v).unwrap_or_default(),
+        _ => js_bridge::js::string_units(v).unwrap_or_default(),
     }
 }
 
@@ -96,7 +96,7 @@ fn u16s(s: &str) -> Vec<u16> {
 }
 
 fn val_of(u: &[u16]) -> Value {
-    crate::js::utf16_string(u)
+    js_bridge::js::utf16_string(u)
 }
 
 fn val_of_str(s: &str) -> Value {
@@ -139,7 +139,7 @@ fn js_to_string(v: &Value) -> Result<Vec<u16>, String> {
                 return Ok(u16s("null"));
             }
             match marker(v) {
-                Some(("$num", _)) => Ok(crate::js::string_units(v).unwrap_or_default()),
+                Some(("$num", _)) => Ok(js_bridge::js::string_units(v).unwrap_or_default()),
                 Some(("$utf16", _)) | Some(("$bigint", _)) => Ok(string_units_of(v)),
                 Some(("$date", _)) => js_date_to_string(v),
                 Some(("$map", _)) => Ok(u16s("[object Map]")),
@@ -191,10 +191,10 @@ fn js_to_string(v: &Value) -> Result<Vec<u16>, String> {
         })),
         "number" => {
             let f = match marker(v) {
-                Some(("$num", _)) => crate::js::as_number(v).unwrap_or(f64::NAN),
+                Some(("$num", _)) => js_bridge::js::as_number(v).unwrap_or(f64::NAN),
                 _ => v.as_f64().unwrap_or(f64::NAN),
             };
-            Ok(u16s(&crate::js::number_to_string(f)))
+            Ok(u16s(&js_bridge::js::number_to_string(f)))
         }
         "string" => Ok(string_units_of(v)),
         "bigint" => {
@@ -325,12 +325,12 @@ fn js_to_number(v: &Value) -> f64 {
         "object" => {
             if v.is_null() {
                 0.0
-            } else if let Some(n) = crate::js::as_number(v) {
+            } else if let Some(n) = js_bridge::js::as_number(v) {
                 n
             } else if mark(v, "$date").is_some() {
                 // ToNumber(date) → valueOf → epoch ms (Invalid Date → NaN).
                 date_ms(v).unwrap_or(f64::NAN)
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 js_str_to_number(&String::from_utf16_lossy(&units))
             } else {
                 js_str_to_number(
@@ -340,7 +340,7 @@ fn js_to_number(v: &Value) -> f64 {
                 )
             }
         }
-        "number" => crate::js::as_number(v).unwrap_or(f64::NAN),
+        "number" => js_bridge::js::as_number(v).unwrap_or(f64::NAN),
         "boolean" => {
             if matches!(v, Value::Bool(true)) {
                 1.0
@@ -349,7 +349,7 @@ fn js_to_number(v: &Value) -> f64 {
             }
         }
         "string" => js_str_to_number(&String::from_utf16_lossy(
-            &crate::js::string_units(v).unwrap_or_default(),
+            &js_bridge::js::string_units(v).unwrap_or_default(),
         )),
         // ToNumber(bigint) throws in JS; callers that can see a bigint
         // intercept it before reaching here (relational/`+` handle it).
@@ -450,10 +450,10 @@ fn js_add(a: &Value, b: &Value) -> Result<Value, String> {
     // stringifies via toString; $num unwraps to its number.
     let prim = |v: &Value| -> Value {
         if js_typeof(v) == "object" && !v.is_null() {
-            if let Some(n) = crate::js::as_number(v) {
-                crate::js::number(n)
+            if let Some(n) = js_bridge::js::as_number(v) {
+                js_bridge::js::number(n)
             } else {
-                crate::js::utf16_string(&js_to_string(v).unwrap_or_default())
+                js_bridge::js::utf16_string(&js_to_string(v).unwrap_or_default())
             }
         } else {
             v.clone()
@@ -464,7 +464,7 @@ fn js_add(a: &Value, b: &Value) -> Result<Value, String> {
     if js_typeof(&pa) == "string" || js_typeof(&pb) == "string" {
         let mut units = js_to_string(&pa).unwrap_or_default();
         units.extend(js_to_string(&pb).unwrap_or_default());
-        return Ok(crate::js::utf16_string(&units));
+        return Ok(js_bridge::js::utf16_string(&units));
     }
     let a_big = js_typeof(&pa) == "bigint";
     let b_big = js_typeof(&pb) == "bigint";
@@ -484,7 +484,7 @@ fn js_add(a: &Value, b: &Value) -> Result<Value, String> {
             "TypeError: Cannot mix BigInt and other types, use explicit conversions".into(),
         );
     }
-    Ok(crate::js::number(js_to_number(&pa) + js_to_number(&pb)))
+    Ok(js_bridge::js::number(js_to_number(&pa) + js_to_number(&pb)))
 }
 
 // ── domain helpers ───────────────────────────────────────────────────────────
@@ -501,8 +501,8 @@ fn js_prop_key(v: &Value) -> Result<String, String> {
     match js_typeof(v) {
         "string" => Ok(units_str(&string_units_of(v))),
         "number" => {
-            let f = crate::js::as_number(v).unwrap_or(f64::NAN);
-            Ok(crate::js::number_to_string(f))
+            let f = js_bridge::js::as_number(v).unwrap_or(f64::NAN);
+            Ok(js_bridge::js::number_to_string(f))
         }
         "undefined" => Ok("undefined".into()),
         "object" => {
@@ -512,8 +512,8 @@ fn js_prop_key(v: &Value) -> Result<String, String> {
             match marker(v) {
                 Some(("$bigint", n)) => Ok(n.as_str().unwrap_or("0").to_string()),
                 Some(("$num", _)) => {
-                    let f = crate::js::as_number(v).unwrap_or(f64::NAN);
-                    Ok(crate::js::number_to_string(f))
+                    let f = js_bridge::js::as_number(v).unwrap_or(f64::NAN);
+                    Ok(js_bridge::js::number_to_string(f))
                 }
                 _ => Ok(units_str(&js_to_string(v)?)),
             }
@@ -573,7 +573,7 @@ fn map_get(map: &Value, key: &Value) -> Result<Option<Value>, String> {
             let eq = match (kt, et) {
                 ("string", "string") => string_units_of(k) == string_units_of(key),
                 ("number", "number") => {
-                    let (a, b) = (crate::js::as_number(k), crate::js::as_number(key));
+                    let (a, b) = (js_bridge::js::as_number(k), js_bridge::js::as_number(key));
                     match (a, b) {
                         (Some(x), Some(y)) => x == y || (x.is_nan() && y.is_nan()),
                         _ => false,
@@ -898,7 +898,7 @@ fn restore_overflow(v: &mut Value, repl: &[(String, bool)]) {
         Value::String(s) => {
             for (ph, neg) in repl {
                 if s == ph {
-                    *v = crate::js::number(if *neg {
+                    *v = js_bridge::js::number(if *neg {
                         f64::NEG_INFINITY
                     } else {
                         f64::INFINITY
@@ -949,7 +949,7 @@ fn reason_map_get(finish: &Value) -> Result<Value, String> {
         "__lookupSetter__",
     ];
     if PROTO_FNS.contains(&key.as_str()) {
-        return Ok(crate::js::undefined());
+        return Ok(js_bridge::js::undefined());
     }
     if key == "__proto__" {
         return Ok(json!({}));
@@ -1306,7 +1306,7 @@ fn js_json_stringify(v: &Value) -> Result<Option<Vec<u16>>, String> {
             if !f.is_finite() {
                 return Ok(Some(u16s("null")));
             }
-            Ok(Some(u16s(&crate::js::number_to_string(f))))
+            Ok(Some(u16s(&js_bridge::js::number_to_string(f))))
         }
         "string" => Ok(Some(json_quote_str(&string_units_of(v)))),
         "bigint" => Err("TypeError: Do not know how to serialize a BigInt".into()),
@@ -1375,12 +1375,12 @@ fn opt_chain_read<'a>(v: &'a Value, key: &str) -> Result<Option<&'a Value>, Stri
 fn ag_read(v: &Value, key: &str) -> Result<Value, String> {
     Ok(js_prop_read(v, key)?
         .cloned()
-        .unwrap_or_else(crate::js::undefined))
+        .unwrap_or_else(js_bridge::js::undefined))
 }
 
 fn ag_opt_read(v: &Value, key: &str) -> Result<Value, String> {
-    if v.is_null() || crate::js::is_undefined(v) {
-        return Ok(crate::js::undefined());
+    if v.is_null() || js_bridge::js::is_undefined(v) {
+        return Ok(js_bridge::js::undefined());
     }
     ag_read(v, key)
 }
@@ -1643,7 +1643,7 @@ fn ag_join(arr: &[Value], sep: &str) -> Result<Vec<u16>, String> {
         if i > 0 {
             out.extend(u16s(sep));
         }
-        if el.is_null() || crate::js::is_undefined(el) {
+        if el.is_null() || js_bridge::js::is_undefined(el) {
             continue;
         }
         out.extend(js_to_string(el)?);
@@ -1677,22 +1677,22 @@ fn ag_collapse_text_parts(parts: &Value) -> Result<Value, String> {
 
 // formats/maxTokens.js adjustMaxTokens(body, ceiling=64000)
 fn ag_adjust_max_tokens(body: &Value) -> Result<Value, String> {
-    let ceiling = crate::js::number(64000.0);
-    let mut max_tokens = ag_or(ag_read(body, "max_tokens")?, crate::js::number(64000.0));
+    let ceiling = js_bridge::js::number(64000.0);
+    let mut max_tokens = ag_or(ag_read(body, "max_tokens")?, js_bridge::js::number(64000.0));
     let tools = ag_read(body, "tools")?;
     if js_truthy(&tools)
         && matches!(tools, Value::Array(_))
         && let Value::Array(a) = &tools
         && !a.is_empty()
-        && ag_rel(&max_tokens, &crate::js::number(32000.0), b'<')?
+        && ag_rel(&max_tokens, &js_bridge::js::number(32000.0), b'<')?
     {
-        max_tokens = crate::js::number(32000.0);
+        max_tokens = js_bridge::js::number(32000.0);
     }
     // tempBody never carries thinking, but keep the faithful shape.
     let thinking = ag_opt_read(body, "thinking")?;
     let budget = ag_opt_read(&thinking, "budget_tokens")?;
     if js_truthy(&budget) && ag_rel(&max_tokens, &budget, b'l')? {
-        max_tokens = js_add(&budget, &crate::js::number(1024.0))?;
+        max_tokens = js_add(&budget, &js_bridge::js::number(1024.0))?;
     }
     if ag_rel(&max_tokens, &ceiling, b'>')? {
         max_tokens = ceiling;
@@ -1704,7 +1704,7 @@ fn ag_adjust_max_tokens(body: &Value) -> Result<Value, String> {
 // !budget || budget <= 0 → null; Number(budget) <=2048 low; <=16384 medium;
 // else high. (`Number()` not ToNumber — BigInt converts instead of throwing.)
 fn ag_budget_to_effort(budget: &Value) -> Result<Value, String> {
-    if !js_truthy(budget) || ag_rel(budget, &crate::js::number(0.0), b'l')? {
+    if !js_truthy(budget) || ag_rel(budget, &js_bridge::js::number(0.0), b'l')? {
         return Ok(Value::Null);
     }
     let b = ag_number_ctor(budget);
@@ -1901,7 +1901,7 @@ fn ag_convert_content(content: &Value) -> Result<Value, String> {
         let tsig = ag_read(part, "thoughtSignature")?;
         if js_truthy(&tsig) {
             let ptext = ag_read(part, "text")?;
-            if !crate::js::is_undefined(&ptext) {
+            if !js_bridge::js::is_undefined(&ptext) {
                 if js_truthy(&ptext) {
                     let mut p = Map::new();
                     js_set(&mut p, "type", val_of_str("text"));
@@ -1917,7 +1917,7 @@ fn ag_convert_content(content: &Value) -> Result<Value, String> {
         // null) are still pushed.
         let ptext = ag_read(part, "text")?;
         let is_empty_str = js_typeof(&ptext) == "string" && string_units_of(&ptext).is_empty();
-        if !crate::js::is_undefined(&ptext) && !is_empty_str {
+        if !js_bridge::js::is_undefined(&ptext) && !is_empty_str {
             let mut p = Map::new();
             js_set(&mut p, "type", val_of_str("text"));
             js_set(&mut p, "text", ptext);
@@ -1948,7 +1948,7 @@ fn ag_convert_content(content: &Value) -> Result<Value, String> {
             let fargs = ag_or(ag_read(&fc, "args")?, Value::Object(Map::new()));
             let arg_str = match js_json_stringify(&fargs)? {
                 Some(u) => val_of(&u),
-                None => crate::js::undefined(),
+                None => js_bridge::js::undefined(),
             };
             let mut f = Map::new();
             js_set(&mut f, "name", fname);
@@ -1968,7 +1968,7 @@ fn ag_convert_content(content: &Value) -> Result<Value, String> {
             let content_v = ag_or(ag_or(fr_result, fr_resp.clone()), Value::Object(Map::new()));
             let content_str = match js_json_stringify(&content_v)? {
                 Some(u) => val_of(&u),
-                None => crate::js::undefined(),
+                None => js_bridge::js::undefined(),
             };
             let fr_id = ag_read(&fr, "id")?;
             let fr_name = ag_read(&fr, "name")?;
@@ -2093,22 +2093,22 @@ pub fn antigravity_to_openai_request(
             js_set(&mut result, "max_tokens", mt);
         }
         let temp = ag_read(&config, "temperature")?;
-        if !crate::js::is_undefined(&temp) {
+        if !js_bridge::js::is_undefined(&temp) {
             js_set(&mut result, "temperature", temp);
         }
         let top_p = ag_read(&config, "topP")?;
-        if !crate::js::is_undefined(&top_p) {
+        if !js_bridge::js::is_undefined(&top_p) {
             js_set(&mut result, "top_p", top_p);
         }
         let top_k = ag_read(&config, "topK")?;
-        if !crate::js::is_undefined(&top_k) {
+        if !js_bridge::js::is_undefined(&top_k) {
             js_set(&mut result, "top_k", top_k);
         }
 
         // Thinking config → reasoning_effort
         let tcfg = ag_read(&config, "thinkingConfig")?;
         if js_truthy(&tcfg) {
-            let tb_budget = ag_or(ag_read(&tcfg, "thinkingBudget")?, crate::js::number(0.0));
+            let tb_budget = ag_or(ag_read(&tcfg, "thinkingBudget")?, js_bridge::js::number(0.0));
             let effort = ag_budget_to_effort(&tb_budget)?;
             if js_truthy(&effort) {
                 js_set(&mut result, "reasoning_effort", effort);

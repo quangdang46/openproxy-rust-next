@@ -44,7 +44,7 @@ fn replacement(ch: char) -> Option<&'static str> {
 
 /// JS `String(v ?? "")` coercion (subset).
 fn js_string(v: &Value) -> String {
-    if crate::js::is_undefined(v) || matches!(v, Value::Null) {
+    if js_bridge::js::is_undefined(v) || matches!(v, Value::Null) {
         return String::new();
     }
     match v {
@@ -56,14 +56,14 @@ fn js_string(v: &Value) -> String {
             } else if let Some(u) = n.as_u64() {
                 u.to_string()
             } else {
-                crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))
+                js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))
             }
         }
         Value::Bool(b) => b.to_string(),
         Value::Array(items) => items
             .iter()
             .map(|x| {
-                if crate::js::is_undefined(x) || matches!(x, Value::Null) {
+                if js_bridge::js::is_undefined(x) || matches!(x, Value::Null) {
                     String::new()
                 } else {
                     js_string(x)
@@ -72,9 +72,9 @@ fn js_string(v: &Value) -> String {
             .collect::<Vec<_>>()
             .join(","),
         Value::Object(_) => {
-            if let Some(n) = crate::js::as_number(v) {
-                crate::js::number_to_string(n)
-            } else if let Some(units) = crate::js::string_units(v) {
+            if let Some(n) = js_bridge::js::as_number(v) {
+                js_bridge::js::number_to_string(n)
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 String::from_utf16_lossy(&units).to_string()
             } else {
                 "[object Object]".to_string()

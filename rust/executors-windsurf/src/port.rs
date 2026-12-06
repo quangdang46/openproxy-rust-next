@@ -11,8 +11,8 @@
 
 use serde_json::{Map, Value};
 
-use crate::js;
-use crate::utf16;
+use js_bridge::js;
+use js_bridge::utf16;
 
 // ─── JS value model ──────────────────────────────────────────────────────────
 //

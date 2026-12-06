@@ -26,18 +26,13 @@
 
 use serde_json::{Map, Value};
 
-pub mod js;
 pub mod port;
-pub mod utf16;
-
-#[cfg(feature = "napi-compat")]
-pub mod wire;
 #[cfg(feature = "napi-compat")]
 mod napi;
 
 /// Decode a JS string-ish value (plain or `$utf16` marker) lossily.
 fn js_string(v: &Value) -> String {
-    crate::js::string_units(v)
+    js_bridge::js::string_units(v)
         .map(|u| String::from_utf16_lossy(&u))
         .unwrap_or_default()
 }
@@ -47,7 +42,7 @@ fn js_string_vec(v: Option<&Value>) -> Option<Vec<String>> {
         items
             .iter()
             .map(|x| {
-                crate::js::string_units(x)
+                js_bridge::js::string_units(x)
                     .map(|u| String::from_utf16_lossy(&u))
                     .unwrap_or_default()
             })
@@ -201,7 +196,7 @@ impl UcVideoModel {
                 items
                     .iter()
                     .filter_map(|n| {
-                        crate::js::as_number(n).map(|f| f as u64)
+                        js_bridge::js::as_number(n).map(|f| f as u64)
                     })
                     .collect()
             }),

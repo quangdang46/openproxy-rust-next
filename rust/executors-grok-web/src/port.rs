@@ -10,8 +10,7 @@
 use serde_json::{Map, Value, json};
 use std::sync::LazyLock;
 
-use crate::js;
-
+use js_bridge::js;
 static ASPECT_RATIO_PATTERN: LazyLock<regex::Regex> =
     LazyLock::new(|| regex::Regex::new(r"^\d{1,2}:\d{1,2}$").expect("valid regex"));
 

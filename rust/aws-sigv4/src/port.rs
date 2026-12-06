@@ -17,7 +17,7 @@ const SIGV4: (&str, &str, &str, &str, &str) = (
 );
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -57,7 +57,7 @@ fn truthy(v: &Value) -> bool {
 fn js_to_string(v: &Value) -> String {
     match v {
         Value::String(s) => s.clone(),
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Value::Bool(b) => b.to_string(),
         Value::Null => "null".to_string(),
         Value::Array(items) => items
@@ -72,9 +72,9 @@ fn js_to_string(v: &Value) -> String {
             .collect::<Vec<_>>()
             .join(","),
         Value::Object(_) => {
-            if let Some(f) = crate::js::as_number(v) {
-                crate::js::number_to_string(f)
-            } else if let Some(units) = crate::js::string_units(v) {
+            if let Some(f) = js_bridge::js::as_number(v) {
+                js_bridge::js::number_to_string(f)
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 String::from_utf16_lossy(&units)
             } else if let Some(b) = marker(v, "$bytes").and_then(|b| b.as_array()) {
                 b.iter()
@@ -99,7 +99,7 @@ fn js_to_string(v: &Value) -> String {
 
 /// UTF-16 units of a JS string value (`$utf16` markers included).
 fn string_units(v: &Value) -> Option<Vec<u16>> {
-    crate::js::string_units(v)
+    js_bridge::js::string_units(v)
 }
 
 fn lone_surrogate(units: &[u16]) -> bool {
@@ -215,7 +215,7 @@ fn spread_props(v: &Value) -> Vec<(String, Value)> {
                 return units
                     .iter()
                     .enumerate()
-                    .map(|(i, &u)| (i.to_string(), crate::js::utf16_string(&[u])))
+                    .map(|(i, &u)| (i.to_string(), js_bridge::js::utf16_string(&[u])))
                     .collect();
             }
             if let Some(bytes) = marker(v, "$bytes").and_then(|b| b.as_array()) {
@@ -246,7 +246,7 @@ fn spread_props(v: &Value) -> Vec<(String, Value)> {
         Value::String(s) => s
             .encode_utf16()
             .enumerate()
-            .map(|(i, u)| (i.to_string(), crate::js::utf16_string(&[u])))
+            .map(|(i, u)| (i.to_string(), js_bridge::js::utf16_string(&[u])))
             .collect(),
         _ => Vec::new(),
     }
@@ -498,7 +498,7 @@ fn hash_update_type_error(v: &Value) -> String {
     let desc = match v {
         Value::Number(n) => format!(
             "type number ({})",
-            crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))
+            js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))
         ),
         Value::Bool(b) => format!("type boolean ({b})"),
         Value::Array(_) => "an instance of Array".to_string(),
@@ -509,8 +509,8 @@ fn hash_update_type_error(v: &Value) -> String {
                 "an instance of Set".to_string()
             } else if marker(v, "$date").is_some() {
                 "an instance of Date".to_string()
-            } else if let Some(f) = crate::js::as_number(v) {
-                format!("type number ({})", crate::js::number_to_string(f))
+            } else if let Some(f) = js_bridge::js::as_number(v) {
+                format!("type number ({})", js_bridge::js::number_to_string(f))
             } else {
                 "an instance of Object".to_string()
             }
@@ -724,7 +724,7 @@ pub fn sign_aws_request(arg0: Value) -> Result<Value, String> {
     // `date = new Date()` default applies when the prop is absent or undefined.
     let date_v = get_prop(&props, "date")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let (amz_date, date_stamp) = signing_date(&date_v)?;
 
     // body = "" default; `sha256Hex(body)` → `payload ?? ""`.
@@ -789,7 +789,7 @@ pub fn sign_aws_request(arg0: Value) -> Result<Value, String> {
     };
     let canon_path = canonical_path(&parts.pathname, double_encode)?;
 
-    let undef = crate::js::undefined();
+    let undef = js_bridge::js::undefined();
     let region_s = js_to_string(get_prop(&props, "region").unwrap_or(&undef));
     let service_s = js_to_string(get_prop(&props, "service").unwrap_or(&undef));
 

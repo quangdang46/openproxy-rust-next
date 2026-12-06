@@ -36,10 +36,10 @@ pub fn inject_system_prompt_edits(
     prompt: String,
 ) -> napi::Result<String> {
     run(move || {
-        let body = crate::js::from_json(&body)?;
-        let format = crate::js::from_json(&format)?;
-        let prompt = crate::js::from_json(&prompt)?;
+        let body = js_bridge::js::from_json(&body)?;
+        let format = js_bridge::js::from_json(&format)?;
+        let prompt = js_bridge::js::from_json(&prompt)?;
         let out = port::inject_system_prompt_edits(body, format, prompt)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }

@@ -18,6 +18,7 @@ default = []
 napi-compat = ["dep:napi", "dep:napi-derive", "dep:serde"]
 
 [dependencies]
+js-bridge = { path = "../js-bridge" }
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "unbounded_depth"] }
 napi = { version = "3", optional = true }
 napi-derive = { version = "3", optional = true }

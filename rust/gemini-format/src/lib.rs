@@ -8,11 +8,7 @@
 //! 368-case corpus (44 recorded JS throws); `tests/unit.rs` pins
 //! corpus-derived expectations.
 
-pub mod js;
 pub mod port;
-pub mod utf16;
-#[cfg(feature = "napi-compat")]
-pub mod wire;
 #[cfg(feature = "napi-compat")]
 mod napi;
 

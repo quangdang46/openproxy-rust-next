@@ -107,7 +107,7 @@ fn js_truthy(v: &Value) -> bool {
         "object" => v != &Value::Null,
         "boolean" => v == &Value::Bool(true),
         "number" => match marker(v) {
-            Some(("$num", _)) => crate::js::as_number(v)
+            Some(("$num", _)) => js_bridge::js::as_number(v)
                 .map(|f| f != 0.0 && !f.is_nan())
                 .unwrap_or(false),
             _ => v.as_f64().map(|f| f != 0.0 && !f.is_nan()).unwrap_or(false),
@@ -131,7 +131,7 @@ fn string_units_of(v: &Value) -> Vec<u16> {
                     .collect()
             })
             .unwrap_or_default(),
-        _ => crate::js::string_units(v).unwrap_or_default(),
+        _ => js_bridge::js::string_units(v).unwrap_or_default(),
     }
 }
 
@@ -140,7 +140,7 @@ fn u16s(s: &str) -> Vec<u16> {
 }
 
 fn val_of(u: &[u16]) -> Value {
-    crate::js::utf16_string(u)
+    js_bridge::js::utf16_string(u)
 }
 
 fn val_of_str(s: &str) -> Value {
@@ -183,7 +183,7 @@ fn js_to_string(v: &Value) -> Result<Vec<u16>, String> {
                 return Ok(u16s("null"));
             }
             match marker(v) {
-                Some(("$num", _)) => Ok(crate::js::string_units(v).unwrap_or_default()),
+                Some(("$num", _)) => Ok(js_bridge::js::string_units(v).unwrap_or_default()),
                 Some(("$utf16", _)) | Some(("$bigint", _)) => Ok(string_units_of(v)),
                 Some(("$date", _)) => js_date_to_string(v),
                 Some(("$map", _)) => Ok(u16s("[object Map]")),
@@ -235,10 +235,10 @@ fn js_to_string(v: &Value) -> Result<Vec<u16>, String> {
         })),
         "number" => {
             let f = match marker(v) {
-                Some(("$num", _)) => crate::js::as_number(v).unwrap_or(f64::NAN),
+                Some(("$num", _)) => js_bridge::js::as_number(v).unwrap_or(f64::NAN),
                 _ => v.as_f64().unwrap_or(f64::NAN),
             };
-            Ok(u16s(&crate::js::number_to_string(f)))
+            Ok(u16s(&js_bridge::js::number_to_string(f)))
         }
         "string" => Ok(string_units_of(v)),
         "bigint" => {
@@ -369,12 +369,12 @@ fn js_to_number(v: &Value) -> f64 {
         "object" => {
             if v.is_null() {
                 0.0
-            } else if let Some(n) = crate::js::as_number(v) {
+            } else if let Some(n) = js_bridge::js::as_number(v) {
                 n
             } else if mark(v, "$date").is_some() {
                 // ToNumber(date) → valueOf → epoch ms (Invalid Date → NaN).
                 date_ms(v).unwrap_or(f64::NAN)
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 js_str_to_number(&String::from_utf16_lossy(&units))
             } else {
                 js_str_to_number(
@@ -384,7 +384,7 @@ fn js_to_number(v: &Value) -> f64 {
                 )
             }
         }
-        "number" => crate::js::as_number(v).unwrap_or(f64::NAN),
+        "number" => js_bridge::js::as_number(v).unwrap_or(f64::NAN),
         "boolean" => {
             if matches!(v, Value::Bool(true)) {
                 1.0
@@ -393,7 +393,7 @@ fn js_to_number(v: &Value) -> f64 {
             }
         }
         "string" => js_str_to_number(&String::from_utf16_lossy(
-            &crate::js::string_units(v).unwrap_or_default(),
+            &js_bridge::js::string_units(v).unwrap_or_default(),
         )),
         // ToNumber(bigint) throws in JS; callers that can see a bigint
         // intercept it before reaching here (relational/`+` handle it).
@@ -494,10 +494,10 @@ fn js_add(a: &Value, b: &Value) -> Result<Value, String> {
     // stringifies via toString; $num unwraps to its number.
     let prim = |v: &Value| -> Value {
         if js_typeof(v) == "object" && !v.is_null() {
-            if let Some(n) = crate::js::as_number(v) {
-                crate::js::number(n)
+            if let Some(n) = js_bridge::js::as_number(v) {
+                js_bridge::js::number(n)
             } else {
-                crate::js::utf16_string(&js_to_string(v).unwrap_or_default())
+                js_bridge::js::utf16_string(&js_to_string(v).unwrap_or_default())
             }
         } else {
             v.clone()
@@ -508,7 +508,7 @@ fn js_add(a: &Value, b: &Value) -> Result<Value, String> {
     if js_typeof(&pa) == "string" || js_typeof(&pb) == "string" {
         let mut units = js_to_string(&pa).unwrap_or_default();
         units.extend(js_to_string(&pb).unwrap_or_default());
-        return Ok(crate::js::utf16_string(&units));
+        return Ok(js_bridge::js::utf16_string(&units));
     }
     let a_big = js_typeof(&pa) == "bigint";
     let b_big = js_typeof(&pb) == "bigint";
@@ -528,7 +528,7 @@ fn js_add(a: &Value, b: &Value) -> Result<Value, String> {
             "TypeError: Cannot mix BigInt and other types, use explicit conversions".into(),
         );
     }
-    Ok(crate::js::number(js_to_number(&pa) + js_to_number(&pb)))
+    Ok(js_bridge::js::number(js_to_number(&pa) + js_to_number(&pb)))
 }
 
 // ── domain helpers ───────────────────────────────────────────────────────────
@@ -545,8 +545,8 @@ fn js_prop_key(v: &Value) -> Result<String, String> {
     match js_typeof(v) {
         "string" => Ok(units_str(&string_units_of(v))),
         "number" => {
-            let f = crate::js::as_number(v).unwrap_or(f64::NAN);
-            Ok(crate::js::number_to_string(f))
+            let f = js_bridge::js::as_number(v).unwrap_or(f64::NAN);
+            Ok(js_bridge::js::number_to_string(f))
         }
         "undefined" => Ok("undefined".into()),
         "object" => {
@@ -556,8 +556,8 @@ fn js_prop_key(v: &Value) -> Result<String, String> {
             match marker(v) {
                 Some(("$bigint", n)) => Ok(n.as_str().unwrap_or("0").to_string()),
                 Some(("$num", _)) => {
-                    let f = crate::js::as_number(v).unwrap_or(f64::NAN);
-                    Ok(crate::js::number_to_string(f))
+                    let f = js_bridge::js::as_number(v).unwrap_or(f64::NAN);
+                    Ok(js_bridge::js::number_to_string(f))
                 }
                 _ => Ok(units_str(&js_to_string(v)?)),
             }
@@ -617,7 +617,7 @@ fn map_get(map: &Value, key: &Value) -> Result<Option<Value>, String> {
             let eq = match (kt, et) {
                 ("string", "string") => string_units_of(k) == string_units_of(key),
                 ("number", "number") => {
-                    let (a, b) = (crate::js::as_number(k), crate::js::as_number(key));
+                    let (a, b) = (js_bridge::js::as_number(k), js_bridge::js::as_number(key));
                     match (a, b) {
                         (Some(x), Some(y)) => x == y || (x.is_nan() && y.is_nan()),
                         _ => false,
@@ -942,7 +942,7 @@ fn restore_overflow(v: &mut Value, repl: &[(String, bool)]) {
         Value::String(s) => {
             for (ph, neg) in repl {
                 if s == ph {
-                    *v = crate::js::number(if *neg {
+                    *v = js_bridge::js::number(if *neg {
                         f64::NEG_INFINITY
                     } else {
                         f64::INFINITY
@@ -993,7 +993,7 @@ fn reason_map_get(finish: &Value) -> Result<Value, String> {
         "__lookupSetter__",
     ];
     if PROTO_FNS.contains(&key.as_str()) {
-        return Ok(crate::js::undefined());
+        return Ok(js_bridge::js::undefined());
     }
     if key == "__proto__" {
         return Ok(json!({}));
@@ -1350,7 +1350,7 @@ fn js_json_stringify(v: &Value) -> Result<Option<Vec<u16>>, String> {
             if !f.is_finite() {
                 return Ok(Some(u16s("null")));
             }
-            Ok(Some(u16s(&crate::js::number_to_string(f))))
+            Ok(Some(u16s(&js_bridge::js::number_to_string(f))))
         }
         "string" => Ok(Some(json_quote_str(&string_units_of(v)))),
         "bigint" => Err("TypeError: Do not know how to serialize a BigInt".into()),
@@ -1419,12 +1419,12 @@ fn opt_chain_read<'a>(v: &'a Value, key: &str) -> Result<Option<&'a Value>, Stri
 fn cc_read(v: &Value, key: &str) -> Result<Value, String> {
     Ok(js_prop_read(v, key)?
         .cloned()
-        .unwrap_or_else(crate::js::undefined))
+        .unwrap_or_else(js_bridge::js::undefined))
 }
 
 fn cc_opt_read(v: &Value, key: &str) -> Result<Value, String> {
-    if v.is_null() || crate::js::is_undefined(v) {
-        return Ok(crate::js::undefined());
+    if v.is_null() || js_bridge::js::is_undefined(v) {
+        return Ok(js_bridge::js::undefined());
     }
     cc_read(v, key)
 }
@@ -1687,7 +1687,7 @@ fn cc_join(arr: &[Value], sep: &str) -> Result<Vec<u16>, String> {
         if i > 0 {
             out.extend(u16s(sep));
         }
-        if el.is_null() || crate::js::is_undefined(el) {
+        if el.is_null() || js_bridge::js::is_undefined(el) {
             continue;
         }
         out.extend(js_to_string(el)?);
@@ -1758,7 +1758,7 @@ fn otg_default_safety_settings() -> Value {
 fn otg_read(v: &Value, key: &str) -> Result<Value, String> {
     Ok(js_prop_read(v, key)?
         .cloned()
-        .unwrap_or_else(crate::js::undefined))
+        .unwrap_or_else(js_bridge::js::undefined))
 }
 
 /// Strict `===` against a string literal (covers $utf16 markers).
@@ -1865,7 +1865,7 @@ impl<'a> OtgEntropy<'a> {
                             .ok()
                             .flatten()
                             .cloned()
-                            .unwrap_or_else(crate::js::undefined);
+                            .unwrap_or_else(js_bridge::js::undefined);
                         (k, val)
                     })
                     .collect(),
@@ -1950,7 +1950,7 @@ impl<'a> OtgEntropy<'a> {
     /// generateSessionId() = uuid + Date.now().toString().
     fn generate_session_id(&mut self) -> Result<Value, String> {
         let u = self.next_uuid()?;
-        let now = crate::js::number(self.now_ms());
+        let now = js_bridge::js::number(self.now_ms());
         Ok(val_of(&otg_template(&[u, now])?))
     }
 
@@ -2241,7 +2241,7 @@ fn otg_same_value_zero(a: &Value, b: &Value) -> bool {
     match (js_typeof(a), js_typeof(b)) {
         ("string", "string") => string_units_of(a) == string_units_of(b),
         ("number", "number") => {
-            let (x, y) = (crate::js::as_number(a), crate::js::as_number(b));
+            let (x, y) = (js_bridge::js::as_number(a), js_bridge::js::as_number(b));
             match (x, y) {
                 (Some(p), Some(q)) => p == q || (p.is_nan() && q.is_nan()),
                 _ => false,
@@ -2449,7 +2449,7 @@ fn otg_opt_chain2(item: &Value, a: &str, b: &str) -> Result<Value, String> {
         Some(v) => opt_chain_read(v, b)?.cloned(),
         None => None,
     };
-    Ok(second.unwrap_or_else(crate::js::undefined))
+    Ok(second.unwrap_or_else(js_bridge::js::undefined))
 }
 
 /// `v?.startsWith("data:")` guard used by the data: branches — nullish →
@@ -2490,7 +2490,7 @@ fn otg_convert_content_to_parts(content: &Value) -> Result<Vec<Value>, String> {
     } else if let Value::Array(items) = content {
         for item in items {
             let t = js_prop_read(item, "type")?.cloned();
-            let t = t.unwrap_or_else(crate::js::undefined);
+            let t = t.unwrap_or_else(js_bridge::js::undefined);
             if otg_is(&t, "text") {
                 parts.push(otg_obj(vec![("text", otg_read(item, "text")?)]));
             } else if otg_is(&t, "image_url") {
@@ -2566,7 +2566,7 @@ fn otg_extract_text_content(content: &Value) -> Result<Vec<u16>, String> {
         let mut kept: Vec<Value> = Vec::new();
         for c in items {
             let t = js_prop_read(c, "type")?.cloned();
-            let t = t.unwrap_or_else(crate::js::undefined);
+            let t = t.unwrap_or_else(js_bridge::js::undefined);
             if otg_is(&t, "text") {
                 kept.push(otg_read(c, "text")?);
             }
@@ -2589,7 +2589,7 @@ fn otg_convert_const_to_enum(obj: &mut Value) -> Result<(), String> {
     }
     // `obj.const !== undefined && !obj.enum`
     let has_const = match js_prop_read(obj, "const")? {
-        Some(v) => !crate::js::is_undefined(v),
+        Some(v) => !js_bridge::js::is_undefined(v),
         None => false,
     };
     let enum_v = otg_read(obj, "enum")?;
@@ -2698,17 +2698,17 @@ fn otg_select_best(items: &[Value]) -> usize {
             .ok()
             .flatten()
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         let props = js_prop_read(item, "properties")
             .ok()
             .flatten()
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         let its = js_prop_read(item, "items")
             .ok()
             .flatten()
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         let mut score = 0i64;
         if otg_schema_type_is(&ty, "object") || js_truthy(&props) {
             score = 3;
@@ -2744,7 +2744,7 @@ fn otg_flatten_any_of_one_of(obj: &mut Value) -> Result<(), String> {
                         .ok()
                         .flatten()
                         .cloned()
-                        .unwrap_or_else(crate::js::undefined);
+                        .unwrap_or_else(js_bridge::js::undefined);
                     if !(js_typeof(&sty) == "string" && string_units_of(&sty) == u16s("null")) {
                         non_null.push(s.clone());
                     }
@@ -2791,7 +2791,7 @@ fn otg_flatten_type_arrays(obj: &mut Value) -> Result<(), String> {
                 .ok()
                 .flatten()
                 .cloned()
-                .unwrap_or_else(crate::js::undefined);
+                .unwrap_or_else(js_bridge::js::undefined);
             let items_keys = js_object_keys(&items_v).unwrap_or_default();
             if js_truthy(&props) && includes("object") {
                 val_of_str("object")
@@ -2883,7 +2883,7 @@ fn otg_convert_prefix_items(obj: &mut Value) -> Result<(), String> {
                     .ok()
                     .flatten()
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 let is_null = js_typeof(&sty) == "string" && string_units_of(&sty) == u16s("null");
                 if !is_null {
                     variants.push(s.clone());
@@ -2925,18 +2925,18 @@ fn otg_ensure_items_shape(obj: &mut Value) -> Result<(), String> {
         .ok()
         .flatten()
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     if !js_truthy(&ity) {
         let iprops = js_prop_read(&items, "properties")
             .ok()
             .flatten()
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         let iitems = js_prop_read(&items, "items")
             .ok()
             .flatten()
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         let new_ty = if js_truthy(&iprops) {
             "object"
         } else if js_truthy(&iitems) {
@@ -3160,7 +3160,7 @@ fn otg_sanitize_fr_part(part: &Value) -> Result<Value, String> {
         Some(f) => opt_chain_read(f, "response")?.cloned(),
         None => None,
     }
-    .unwrap_or_else(crate::js::undefined);
+    .unwrap_or_else(js_bridge::js::undefined);
     if !js_truthy(&resp) || js_typeof(&resp) != "object" {
         return Ok(part.clone());
     }
@@ -3169,7 +3169,7 @@ fn otg_sanitize_fr_part(part: &Value) -> Result<Value, String> {
     for (k, v) in otg_spread(part) {
         np.insert(k, v);
     }
-    let frv = fr.cloned().unwrap_or_else(crate::js::undefined);
+    let frv = fr.cloned().unwrap_or_else(js_bridge::js::undefined);
     let mut nfr = Map::new();
     for (k, v) in otg_spread(&frv) {
         nfr.insert(k, v);
@@ -3186,7 +3186,7 @@ fn otg_move_fr_last(parts: &[Value]) -> Result<Vec<Value>, String> {
     let mut non: Vec<Value> = Vec::new();
     for p in parts {
         let fr = js_prop_read(p, "functionResponse")?.cloned();
-        let fr = fr.unwrap_or_else(crate::js::undefined);
+        let fr = fr.unwrap_or_else(js_bridge::js::undefined);
         if js_truthy(&fr) {
             responses.push(p.clone());
         } else {
@@ -3209,7 +3209,7 @@ fn otg_strict_eq(a: &Value, b: &Value) -> bool {
     match ta {
         "string" => string_units_of(a) == string_units_of(b),
         "number" => {
-            let (x, y) = (crate::js::as_number(a), crate::js::as_number(b));
+            let (x, y) = (js_bridge::js::as_number(a), js_bridge::js::as_number(b));
             matches!((x, y), (Some(p), Some(q)) if p == q)
         }
         "object" => a == &Value::Null && b == &Value::Null,
@@ -3239,12 +3239,12 @@ fn otg_normalize_contents(contents: &Value, model: &Value) -> Result<Value, Stri
     for c in &items {
         // `!c?.role || !Array.isArray(c?.parts)`
         let role = opt_chain_read(c, "role")?.cloned();
-        let role = role.unwrap_or_else(crate::js::undefined);
+        let role = role.unwrap_or_else(js_bridge::js::undefined);
         if !js_truthy(&role) {
             continue;
         }
         let parts_v = opt_chain_read(c, "parts")?.cloned();
-        let parts_v = parts_v.unwrap_or_else(crate::js::undefined);
+        let parts_v = parts_v.unwrap_or_else(js_bridge::js::undefined);
         let Value::Array(raw_parts) = &parts_v else {
             continue;
         };
@@ -3267,7 +3267,7 @@ fn otg_normalize_contents(contents: &Value, model: &Value) -> Result<Value, Stri
         let merge = !out.is_empty() && {
             let last_role = js_prop_read(&out[last_idx], "role")?
                 .cloned()
-                .unwrap_or_else(crate::js::undefined);
+                .unwrap_or_else(js_bridge::js::undefined);
             otg_strict_eq(&last_role, &role)
         };
         if merge {
@@ -3297,7 +3297,7 @@ fn otg_normalize_contents(contents: &Value, model: &Value) -> Result<Value, Stri
     if !out.is_empty() {
         let first_role = js_prop_read(&out[0], "role")?
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         if !otg_strict_eq(&first_role, &val_of_str("user")) {
             out.insert(
                 0,
@@ -3313,11 +3313,11 @@ fn otg_normalize_contents(contents: &Value, model: &Value) -> Result<Value, Stri
         let last_idx = out.len() - 1;
         let last_role = js_prop_read(&out[last_idx], "role")?
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         if otg_strict_eq(&last_role, &val_of_str("model")) {
             let last_parts = js_prop_read(&out[last_idx], "parts")?
                 .cloned()
-                .unwrap_or_else(crate::js::undefined);
+                .unwrap_or_else(js_bridge::js::undefined);
             let last_parts = if js_truthy(&last_parts) {
                 last_parts
             } else {
@@ -3332,7 +3332,7 @@ fn otg_normalize_contents(contents: &Value, model: &Value) -> Result<Value, Stri
                     }
                     let fc = js_prop_read(p, "functionCall")?
                         .cloned()
-                        .unwrap_or_else(crate::js::undefined);
+                        .unwrap_or_else(js_bridge::js::undefined);
                     if js_truthy(&fc) {
                         fn_calls.push(p.clone());
                     }
@@ -3343,12 +3343,12 @@ fn otg_normalize_contents(contents: &Value, model: &Value) -> Result<Value, Stri
                 for p in &fn_calls {
                     let fc = js_prop_read(p, "functionCall")?
                         .cloned()
-                        .unwrap_or_else(crate::js::undefined);
+                        .unwrap_or_else(js_bridge::js::undefined);
                     let call = otg_or(fc, otg_obj(vec![]));
                     let name = otg_or(
                         js_prop_read(&call, "name")?
                             .cloned()
-                            .unwrap_or_else(crate::js::undefined),
+                            .unwrap_or_else(js_bridge::js::undefined),
                         val_of_str("tool"),
                     );
                     let mut fr_pairs = vec![
@@ -3360,7 +3360,7 @@ fn otg_normalize_contents(contents: &Value, model: &Value) -> Result<Value, Stri
                     ];
                     let cid = js_prop_read(&call, "id")?
                         .cloned()
-                        .unwrap_or_else(crate::js::undefined);
+                        .unwrap_or_else(js_bridge::js::undefined);
                     if js_truthy(&cid) {
                         fr_pairs.push(("id", cid));
                     }
@@ -3418,7 +3418,7 @@ fn otg_sanitize_function_name(name: &Value) -> Result<Value, String> {
 fn otg_messages(body: &Value) -> Result<Option<Vec<Value>>, String> {
     let m = js_prop_read(body, "messages")?
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     if js_truthy(&m)
         && matches!(m, Value::Array(_))
         && let Value::Array(a) = m
@@ -3450,7 +3450,7 @@ fn otg_base(
     let allow_sampling = !otg_is_gemini4(model)?;
     let defined = |k: &str| -> Result<bool, String> {
         let v = js_prop_read(body, k)?.cloned();
-        Ok(v.is_some() && !crate::js::is_undefined(&v.unwrap()))
+        Ok(v.is_some() && !js_bridge::js::is_undefined(&v.unwrap()))
     };
     if allow_sampling && defined("temperature")? {
         let v = otg_read(body, "temperature")?;
@@ -3494,25 +3494,25 @@ fn otg_base(
     if let Some(messages) = otg_messages(body)? {
         for msg in &messages {
             let role = js_prop_read(msg, "role")?.cloned();
-            let role = role.unwrap_or_else(crate::js::undefined);
+            let role = role.unwrap_or_else(js_bridge::js::undefined);
             if otg_is(&role, "assistant") {
                 let tcs = js_prop_read(msg, "tool_calls")?
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 if js_truthy(&tcs) {
                     // `msg.tool_calls` truthy — for..of requires iterable;
                     // non-array truthy (e.g. object) throws in JS.
                     for tc in cc_iterate(&tcs, "msg.tool_calls")? {
                         let ty = js_prop_read(&tc, "type")?
                             .cloned()
-                            .unwrap_or_else(crate::js::undefined);
+                            .unwrap_or_else(js_bridge::js::undefined);
                         let id = js_prop_read(&tc, "id")?
                             .cloned()
-                            .unwrap_or_else(crate::js::undefined);
+                            .unwrap_or_else(js_bridge::js::undefined);
                         let fname = opt_chain_read(&tc, "function")?
                             .and_then(|f| opt_chain_read(f, "name").ok().flatten())
                             .cloned()
-                            .unwrap_or_else(crate::js::undefined);
+                            .unwrap_or_else(js_bridge::js::undefined);
                         if otg_is(&ty, "function") && js_truthy(&id) && js_truthy(&fname) {
                             let key = js_prop_key(&id)?;
                             if let Some(slot) = tc_id2name.iter_mut().find(|(k, _)| *k == key) {
@@ -3528,16 +3528,16 @@ fn otg_base(
         // toolResponses cache — role === "tool" && msg.tool_call_id truthy.
         for msg in &messages {
             let role = js_prop_read(msg, "role")?.cloned();
-            let role = role.unwrap_or_else(crate::js::undefined);
+            let role = role.unwrap_or_else(js_bridge::js::undefined);
             if otg_is(&role, "tool") {
                 let tcid = js_prop_read(msg, "tool_call_id")?
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 if js_truthy(&tcid) {
                     let key = js_prop_key(&tcid)?;
                     let content = js_prop_read(msg, "content")?
                         .cloned()
-                        .unwrap_or_else(crate::js::undefined);
+                        .unwrap_or_else(js_bridge::js::undefined);
                     if let Some(slot) = tool_responses.iter_mut().find(|(k, _)| *k == key) {
                         slot.1.push(content);
                     } else {
@@ -3554,10 +3554,10 @@ fn otg_base(
         let msg_count = messages.len();
         for (i, msg) in messages.iter().enumerate() {
             let role = js_prop_read(msg, "role")?.cloned();
-            let role = role.unwrap_or_else(crate::js::undefined);
+            let role = role.unwrap_or_else(js_bridge::js::undefined);
             let content = js_prop_read(msg, "content")?
                 .cloned()
-                .unwrap_or_else(crate::js::undefined);
+                .unwrap_or_else(js_bridge::js::undefined);
 
             if otg_is(&role, "system") && msg_count > 1 {
                 // systemInstruction = { role: "user", parts: [{ text }] }
@@ -3591,7 +3591,7 @@ fn otg_base(
                 // reasoning_content → thought parts
                 let reasoning = js_prop_read(msg, "reasoning_content")?
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 if js_truthy(&reasoning) {
                     parts.push(otg_obj(vec![("thought", json!(true)), ("text", reasoning)]));
                     parts.push(otg_obj(vec![
@@ -3613,7 +3613,7 @@ fn otg_base(
 
                 let tcs = js_prop_read(msg, "tool_calls")?
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 if js_truthy(&tcs) && matches!(tcs, Value::Array(_)) {
                     // tool_calls && Array.isArray(tool_calls)
                     let mut tool_call_ids: Vec<(Value, Value, Value)> = Vec::new();
@@ -3622,20 +3622,20 @@ fn otg_base(
                         for tc in tc_arr {
                             let ty = js_prop_read(tc, "type")?
                                 .cloned()
-                                .unwrap_or_else(crate::js::undefined);
+                                .unwrap_or_else(js_bridge::js::undefined);
                             if !otg_is(&ty, "function") {
                                 continue;
                             }
                             let fargs = opt_chain_read(tc, "function")?
                                 .and_then(|f| opt_chain_read(f, "arguments").ok().flatten())
                                 .cloned()
-                                .unwrap_or_else(crate::js::undefined);
+                                .unwrap_or_else(js_bridge::js::undefined);
                             let args_src = otg_or(fargs, val_of_str("{}"));
                             let args = otg_try_parse_json(&args_src)?;
 
                             let tcid = js_prop_read(tc, "id")?
                                 .cloned()
-                                .unwrap_or_else(crate::js::undefined);
+                                .unwrap_or_else(js_bridge::js::undefined);
                             let cached_sig = if js_truthy(&tcid) {
                                 ent.thought_sig(&tcid, session_id, model)?
                                     .unwrap_or(Value::Null)
@@ -3648,7 +3648,7 @@ fn otg_base(
                             } else if !first_function_call_seen {
                                 sig_v.clone()
                             } else {
-                                crate::js::undefined()
+                                js_bridge::js::undefined()
                             };
                             first_function_call_seen = true;
 
@@ -3657,10 +3657,10 @@ fn otg_base(
                             // TypeError when `function` is null/undefined.
                             let fval = js_prop_read(tc, "function")?
                                 .cloned()
-                                .unwrap_or_else(crate::js::undefined);
+                                .unwrap_or_else(js_bridge::js::undefined);
                             let fname = js_prop_read(&fval, "name")?
                                 .cloned()
-                                .unwrap_or_else(crate::js::undefined);
+                                .unwrap_or_else(js_bridge::js::undefined);
                             let fc_name = otg_sanitize_function_name(&fname)?;
                             let mut fc_obj = otg_obj(vec![
                                 ("id", emit_id.clone()),
@@ -3677,7 +3677,7 @@ fn otg_base(
                             let call_name = opt_chain_read(tc, "function")?
                                 .and_then(|f| opt_chain_read(f, "name").ok().flatten())
                                 .cloned()
-                                .unwrap_or_else(crate::js::undefined);
+                                .unwrap_or_else(js_bridge::js::undefined);
                             tool_call_ids.push((tcid, emit_id, call_name));
                         }
                     }
@@ -3754,7 +3754,7 @@ fn otg_base(
                                     .iter()
                                     .find(|(k, _)| *k == okey)
                                     .map(|(_, v)| v.clone())
-                                    .unwrap_or_else(crate::js::undefined)
+                                    .unwrap_or_else(js_bridge::js::undefined)
                             };
                             if !js_truthy(&name) {
                                 // String(origId).split("-")
@@ -3820,7 +3820,7 @@ fn otg_base(
     // Convert tools
     let tools_v = js_prop_read(body, "tools")?
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     if js_truthy(&tools_v)
         && matches!(tools_v, Value::Array(_))
         && let Value::Array(t_arr) = &tools_v
@@ -3831,10 +3831,10 @@ fn otg_base(
             // `t.name && t.input_schema` — Claude-ish shape first.
             let tname = js_prop_read(t, "name")?
                 .cloned()
-                .unwrap_or_else(crate::js::undefined);
+                .unwrap_or_else(js_bridge::js::undefined);
             let tis = js_prop_read(t, "input_schema")?
                 .cloned()
-                .unwrap_or_else(crate::js::undefined);
+                .unwrap_or_else(js_bridge::js::undefined);
             if js_truthy(&tname) && js_truthy(&tis) {
                 let schema_src = otg_or(
                     tis,
@@ -3846,7 +3846,7 @@ fn otg_base(
                 let cleaned = otg_clean_json_schema(&schema_src)?;
                 let tdesc = js_prop_read(t, "description")?
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 function_declarations.push(otg_obj(vec![
                     ("name", otg_sanitize_function_name(&tname)?),
                     ("description", otg_or(tdesc, val_of_str(""))),
@@ -3855,14 +3855,14 @@ fn otg_base(
             } else {
                 let tty = js_prop_read(t, "type")?
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 let tf = js_prop_read(t, "function")?
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 if otg_is(&tty, "function") && js_truthy(&tf) {
                     let fn_params = js_prop_read(&tf, "parameters")?
                         .cloned()
-                        .unwrap_or_else(crate::js::undefined);
+                        .unwrap_or_else(js_bridge::js::undefined);
                     let schema_src = otg_or(
                         fn_params,
                         otg_obj(vec![
@@ -3873,10 +3873,10 @@ fn otg_base(
                     let cleaned = otg_clean_json_schema(&schema_src)?;
                     let fname = js_prop_read(&tf, "name")?
                         .cloned()
-                        .unwrap_or_else(crate::js::undefined);
+                        .unwrap_or_else(js_bridge::js::undefined);
                     let fdesc = js_prop_read(&tf, "description")?
                         .cloned()
-                        .unwrap_or_else(crate::js::undefined);
+                        .unwrap_or_else(js_bridge::js::undefined);
                     function_declarations.push(otg_obj(vec![
                         ("name", otg_sanitize_function_name(&fname)?),
                         ("description", otg_or(fdesc, val_of_str(""))),
@@ -3907,7 +3907,7 @@ fn otg_base(
 fn otg_project_id(credentials: &Value, ent: &mut OtgEntropy) -> Result<Value, String> {
     let pid = opt_chain_read(credentials, "projectId")?
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     if js_truthy(&pid) {
         return Ok(pid);
     }
@@ -3925,7 +3925,7 @@ fn otg_session_id(
 ) -> Result<Value, String> {
     let csid = opt_chain_read(credentials, "_clientSessionId")?
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let num = session_mgr::to_numeric_session_id(csid)?;
     if js_truthy(&num) {
         return Ok(num);
@@ -3933,10 +3933,10 @@ fn otg_session_id(
     if is_antigravity {
         let email = opt_chain_read(credentials, "email")?
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         let cid = opt_chain_read(credentials, "connectionId")?
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         let arg = if js_truthy(&email) { email } else { cid };
         let id = session_mgr::derive_session_id_value(&arg)?;
         return Ok(val_of_str(&id));
@@ -4042,7 +4042,7 @@ fn otg_cli_inner(
                 };
                 let params = js_prop_read(fn_obj, "parameters")?
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 if js_truthy(&params) {
                     // fn.parameters = cleanJSONSchemaForAntigravity(fn.parameters)
                     let cleaned = otg_clean_json_schema(&params)?;
@@ -4062,7 +4062,7 @@ fn otg_is_claude_model(model: &Value) -> Result<bool, String> {
     if model == &Value::Null {
         return Err("Cannot read properties of null (reading 'toLowerCase')".into());
     }
-    if crate::js::is_undefined(model) {
+    if js_bridge::js::is_undefined(model) {
         return Err("Cannot read properties of undefined (reading 'toLowerCase')".into());
     }
     if js_typeof(model) != "string" {
@@ -4088,10 +4088,10 @@ fn otg_wrap_claude_envelope(
     // generationConfig: temperature || 1, maxOutputTokens || 4096
     let temp = js_prop_read(claude_request, "temperature")?
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let max_tok = js_prop_read(claude_request, "max_tokens")?
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let generation_config = otg_obj(vec![
         ("temperature", otg_or(temp, json!(1))),
         ("maxOutputTokens", otg_or(max_tok, json!(4096))),
@@ -4107,7 +4107,7 @@ fn otg_wrap_claude_envelope(
     let mut tool_use_id_to_name: Vec<(String, Value)> = Vec::new();
     let cr_messages = js_prop_read(claude_request, "messages")?
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     if js_truthy(&cr_messages)
         && matches!(cr_messages, Value::Array(_))
         && let Value::Array(msgs) = &cr_messages
@@ -4115,20 +4115,20 @@ fn otg_wrap_claude_envelope(
         for msg in msgs {
             let content = js_prop_read(msg, "content")?
                 .cloned()
-                .unwrap_or_else(crate::js::undefined);
+                .unwrap_or_else(js_bridge::js::undefined);
             if matches!(content, Value::Array(_))
                 && let Value::Array(blocks) = &content
             {
                 for block in blocks {
                     let bty = js_prop_read(block, "type")?
                         .cloned()
-                        .unwrap_or_else(crate::js::undefined);
+                        .unwrap_or_else(js_bridge::js::undefined);
                     let bid = js_prop_read(block, "id")?
                         .cloned()
-                        .unwrap_or_else(crate::js::undefined);
+                        .unwrap_or_else(js_bridge::js::undefined);
                     let bname = js_prop_read(block, "name")?
                         .cloned()
-                        .unwrap_or_else(crate::js::undefined);
+                        .unwrap_or_else(js_bridge::js::undefined);
                     if otg_is(&bty, "tool_use") && js_truthy(&bid) && js_truthy(&bname) {
                         let key = js_prop_key(&bid)?;
                         if let Some(slot) = tool_use_id_to_name.iter_mut().find(|(k, _)| *k == key)
@@ -4152,28 +4152,28 @@ fn otg_wrap_claude_envelope(
             let mut parts: Vec<Value> = Vec::new();
             let content = js_prop_read(msg, "content")?
                 .cloned()
-                .unwrap_or_else(crate::js::undefined);
+                .unwrap_or_else(js_bridge::js::undefined);
             if matches!(content, Value::Array(_)) {
                 if let Value::Array(blocks) = &content {
                     let mut first_tool_use_seen = false;
                     for block in blocks {
                         let bty = js_prop_read(block, "type")?
                             .cloned()
-                            .unwrap_or_else(crate::js::undefined);
+                            .unwrap_or_else(js_bridge::js::undefined);
                         if otg_is(&bty, "text") {
                             parts.push(otg_obj(vec![(
                                 "text",
                                 js_prop_read(block, "text")?
                                     .cloned()
-                                    .unwrap_or_else(crate::js::undefined),
+                                    .unwrap_or_else(js_bridge::js::undefined),
                             )]));
                         } else if otg_is(&bty, "tool_use") {
                             let bid = js_prop_read(block, "id")?
                                 .cloned()
-                                .unwrap_or_else(crate::js::undefined);
+                                .unwrap_or_else(js_bridge::js::undefined);
                             let csid = opt_chain_read(credentials, "_clientSessionId")?
                                 .cloned()
-                                .unwrap_or_else(crate::js::undefined);
+                                .unwrap_or_else(js_bridge::js::undefined);
                             let cached_sig = if js_truthy(&bid) {
                                 ent.thought_sig(&bid, &csid, model)?.unwrap_or(Value::Null)
                             } else {
@@ -4184,15 +4184,15 @@ fn otg_wrap_claude_envelope(
                             } else if !first_tool_use_seen {
                                 sig_v.clone()
                             } else {
-                                crate::js::undefined()
+                                js_bridge::js::undefined()
                             };
                             first_tool_use_seen = true;
                             let bname = js_prop_read(block, "name")?
                                 .cloned()
-                                .unwrap_or_else(crate::js::undefined);
+                                .unwrap_or_else(js_bridge::js::undefined);
                             let binput = js_prop_read(block, "input")?
                                 .cloned()
-                                .unwrap_or_else(crate::js::undefined);
+                                .unwrap_or_else(js_bridge::js::undefined);
                             let mut part = otg_obj(vec![(
                                 "functionCall",
                                 otg_obj(vec![
@@ -4208,7 +4208,7 @@ fn otg_wrap_claude_envelope(
                         } else if otg_is(&bty, "tool_result") {
                             let mut content_v = js_prop_read(block, "content")?
                                 .cloned()
-                                .unwrap_or_else(crate::js::undefined);
+                                .unwrap_or_else(js_bridge::js::undefined);
                             if matches!(content_v, Value::Array(_)) {
                                 // map(c => c.type === "text" ? c.text : JSON.stringify(c)).join("\n")
                                 if let Value::Array(carr) = &content_v {
@@ -4216,17 +4216,17 @@ fn otg_wrap_claude_envelope(
                                     for c in carr {
                                         let cty = js_prop_read(c, "type")?
                                             .cloned()
-                                            .unwrap_or_else(crate::js::undefined);
+                                            .unwrap_or_else(js_bridge::js::undefined);
                                         if otg_is(&cty, "text") {
                                             mapped.push(
                                                 js_prop_read(c, "text")?
                                                     .cloned()
-                                                    .unwrap_or_else(crate::js::undefined),
+                                                    .unwrap_or_else(js_bridge::js::undefined),
                                             );
                                         } else {
                                             match js_json_stringify(c)? {
                                                 Some(u) => mapped.push(val_of(&u)),
-                                                None => mapped.push(crate::js::undefined()),
+                                                None => mapped.push(js_bridge::js::undefined()),
                                             }
                                         }
                                     }
@@ -4236,13 +4236,13 @@ fn otg_wrap_claude_envelope(
                             // resolvedName lookup
                             let tuid = js_prop_read(block, "tool_use_id")?
                                 .cloned()
-                                .unwrap_or_else(crate::js::undefined);
+                                .unwrap_or_else(js_bridge::js::undefined);
                             let tkey = js_prop_key(&tuid)?;
                             let looked_up = tool_use_id_to_name
                                 .iter()
                                 .find(|(k, _)| *k == tkey)
                                 .map(|(_, v)| v.clone())
-                                .unwrap_or_else(crate::js::undefined);
+                                .unwrap_or_else(js_bridge::js::undefined);
                             let resolved_name = if js_truthy(&looked_up) {
                                 otg_sanitize_function_name(&looked_up)?
                             } else {
@@ -4268,7 +4268,7 @@ fn otg_wrap_claude_envelope(
             if !parts.is_empty() {
                 let role_v = js_prop_read(msg, "role")?
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 let gemini_role = if otg_is(&role_v, "assistant") {
                     val_of_str("model")
                 } else {
@@ -4289,7 +4289,7 @@ fn otg_wrap_claude_envelope(
     // Claude tools → functionDeclarations (+ toolConfig together)
     let cr_tools = js_prop_read(claude_request, "tools")?
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     if js_truthy(&cr_tools)
         && matches!(cr_tools, Value::Array(_))
         && let Value::Array(tarr) = &cr_tools
@@ -4298,17 +4298,17 @@ fn otg_wrap_claude_envelope(
         for tool in tarr {
             let tname = js_prop_read(tool, "name")?
                 .cloned()
-                .unwrap_or_else(crate::js::undefined);
+                .unwrap_or_else(js_bridge::js::undefined);
             let tis = js_prop_read(tool, "input_schema")?
                 .cloned()
-                .unwrap_or_else(crate::js::undefined);
+                .unwrap_or_else(js_bridge::js::undefined);
             if js_truthy(&tname) && js_truthy(&tis) {
                 // cleanJSONSchemaForAntigravity(tool.input_schema) — mutates
                 // in place in JS; equivalent via clone here.
                 let cleaned = otg_clean_json_schema(&tis)?;
                 let tdesc = js_prop_read(tool, "description")?
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 function_declarations.push(otg_obj(vec![
                     ("name", otg_sanitize_function_name(&tname)?),
                     ("description", otg_or(tdesc, val_of_str(""))),
@@ -4336,7 +4336,7 @@ fn otg_wrap_claude_envelope(
     // system parts
     let cr_system = js_prop_read(claude_request, "system")?
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let mut system_parts: Vec<Value> = Vec::new();
     if js_truthy(&cr_system) {
         if matches!(cr_system, Value::Array(_)) {
@@ -4344,7 +4344,7 @@ fn otg_wrap_claude_envelope(
                 for block in blocks {
                     let btext = js_prop_read(block, "text")?
                         .cloned()
-                        .unwrap_or_else(crate::js::undefined);
+                        .unwrap_or_else(js_bridge::js::undefined);
                     if js_truthy(&btext) {
                         system_parts.push(otg_obj(vec![("text", btext)]));
                     }
@@ -4392,7 +4392,7 @@ pub fn openai_to_gemini_request(
     let mut ent = OtgEntropy::new(&entropy)?;
     let csid = opt_chain_read(&credentials, "_clientSessionId")?
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     otg_base(&model, &body, &stream, OTG_AG_SIGNATURE, &csid, &mut ent)
 }
 
@@ -4424,7 +4424,7 @@ pub fn openai_to_antigravity_request(
     if otg_is_claude_model(&model)? {
         let max_out = ent
             .ent_prop("maxOutput")?
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         let env = otg_obj(vec![("maxOutput", max_out)]);
         let claude = otc_port::openai_to_claude_request_for_antigravity(
             model.clone(),

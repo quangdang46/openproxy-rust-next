@@ -30,15 +30,15 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 }
 
 fn parse_arg(s: &str) -> Result<Value, String> {
-    crate::js::from_json(s)
+    js_bridge::js::from_json(s)
 }
 
 fn out_value(v: Value) -> Result<String, String> {
-    crate::js::to_json(&v)
+    js_bridge::js::to_json(&v)
 }
 
 fn out_units(units: Vec<u16>) -> Result<String, String> {
-    crate::js::to_json(&crate::js::utf16_string(&units))
+    js_bridge::js::to_json(&js_bridge::js::utf16_string(&units))
 }
 
 #[napi(js_name = "buildToolRegistry")]

@@ -17,8 +17,8 @@
 
 #![forbid(unsafe_code)]
 
-use crate::js;
-use crate::utf16;
+use js_bridge::js;
+use js_bridge::utf16;
 use serde_json::{Map, Value};
 
 /// JS property read `v[key]` for the keys this unit touches (`source`,

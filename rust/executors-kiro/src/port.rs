@@ -14,7 +14,7 @@
 
 #![forbid(unsafe_code)]
 
-use crate::js::{
+use js_bridge::js::{
     camel_to_snake_lower, cannot_create_content, disposition_of, is_primitive_marker, is_undef,
     js_is_string, js_iterate_named, js_stringify, js_to_string, js_trim, js_truthy, prop, prop_mut,
     string_or_empty, string_text, ta_byte_length, ta_from_value, ta_set,
@@ -264,7 +264,7 @@ pub fn is_short_future_action(value: serde_json::Value) -> Result<serde_json::Va
         return Ok(Value::Bool(false));
     }
     // text.length is UTF-16 code units in JS; KIRO_SHORT_FINAL_MAX_CHARS = 800.
-    let units = crate::utf16::units(&text);
+    let units = js_bridge::utf16::units(&text);
     let ok = !units.is_empty()
         && units.len() <= 800
         && SHORT_FUTURE_ACTION.is_match(&text)

@@ -41,11 +41,7 @@
 //! `napi-compat`. `src/{js,utf16,port}.rs` keep their own module-level
 //! `#![forbid(unsafe_code)]`.
 
-pub mod js;
 pub mod port;
-pub mod utf16;
-pub mod wire;
-
 #[cfg(feature = "napi-compat")]
 mod napi;
 

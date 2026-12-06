@@ -3,8 +3,8 @@
 
 use napi_derive::napi;
 
-use crate::{port, wire};
-
+use crate::port;
+use js_bridge::wire;
 
 #[allow(unused_imports)]
 use serde_json::Value;
@@ -44,10 +44,10 @@ async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -
 #[napi(js_name = "refreshXaiToken")]
 pub async fn refresh_xai_token(refresh_token: String, log: String) -> napi::Result<String> {
     run_async(async move {
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let log = crate::js::from_json(&log)?;
+        let refresh_token = js_bridge::js::from_json(&refresh_token)?;
+        let log = js_bridge::js::from_json(&log)?;
         let out = port::refresh_xai_token(refresh_token, log).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -61,12 +61,12 @@ pub async fn refresh_access_token(
     log: String,
 ) -> napi::Result<String> {
     run_async(async move {
-        let provider = crate::js::from_json(&provider)?;
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let credentials = crate::js::from_json(&credentials)?;
-        let log = crate::js::from_json(&log)?;
+        let provider = js_bridge::js::from_json(&provider)?;
+        let refresh_token = js_bridge::js::from_json(&refresh_token)?;
+        let credentials = js_bridge::js::from_json(&credentials)?;
+        let log = js_bridge::js::from_json(&log)?;
         let out = port::refresh_access_token(provider, refresh_token, credentials, log).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -79,11 +79,11 @@ pub async fn refresh_kimi_token(
     log: String,
 ) -> napi::Result<String> {
     run_async(async move {
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let credentials = crate::js::from_json(&credentials)?;
-        let log = crate::js::from_json(&log)?;
+        let refresh_token = js_bridge::js::from_json(&refresh_token)?;
+        let credentials = js_bridge::js::from_json(&credentials)?;
+        let log = js_bridge::js::from_json(&log)?;
         let out = port::refresh_kimi_token(refresh_token, credentials, log).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -92,10 +92,10 @@ pub async fn refresh_kimi_token(
 #[napi(js_name = "refreshClineToken")]
 pub async fn refresh_cline_token(refresh_token: String, log: String) -> napi::Result<String> {
     run_async(async move {
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let log = crate::js::from_json(&log)?;
+        let refresh_token = js_bridge::js::from_json(&refresh_token)?;
+        let log = js_bridge::js::from_json(&log)?;
         let out = port::refresh_cline_token(refresh_token, log).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -107,10 +107,10 @@ pub async fn refresh_claude_o_auth_token(
     log: String,
 ) -> napi::Result<String> {
     run_async(async move {
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let log = crate::js::from_json(&log)?;
+        let refresh_token = js_bridge::js::from_json(&refresh_token)?;
+        let log = js_bridge::js::from_json(&log)?;
         let out = port::refresh_claude_o_auth_token(refresh_token, log).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -124,12 +124,12 @@ pub async fn refresh_google_token(
     log: String,
 ) -> napi::Result<String> {
     run_async(async move {
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let client_id = crate::js::from_json(&client_id)?;
-        let client_secret = crate::js::from_json(&client_secret)?;
-        let log = crate::js::from_json(&log)?;
+        let refresh_token = js_bridge::js::from_json(&refresh_token)?;
+        let client_id = js_bridge::js::from_json(&client_id)?;
+        let client_secret = js_bridge::js::from_json(&client_secret)?;
+        let log = js_bridge::js::from_json(&log)?;
         let out = port::refresh_google_token(refresh_token, client_id, client_secret, log).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -142,7 +142,7 @@ pub fn classify_o_auth_refresh_error(
 ) -> napi::Result<String> {
     run(move || {
         let out = port::classify_o_auth_refresh_error(error_text, status)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -150,10 +150,10 @@ pub fn classify_o_auth_refresh_error(
 #[napi(js_name = "refreshCodexToken")]
 pub async fn refresh_codex_token(refresh_token: String, log: String) -> napi::Result<String> {
     run_async(async move {
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let log = crate::js::from_json(&log)?;
+        let refresh_token = js_bridge::js::from_json(&refresh_token)?;
+        let log = js_bridge::js::from_json(&log)?;
         let out = port::refresh_codex_token(refresh_token, log).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -167,14 +167,14 @@ pub async fn refresh_kiro_token(
     proxy_options: String,
 ) -> napi::Result<String> {
     run_async(async move {
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let provider_specific_data = crate::js::from_json(&provider_specific_data)?;
-        let log = crate::js::from_json(&log)?;
-        let proxy_options = crate::js::from_json(&proxy_options)?;
+        let refresh_token = js_bridge::js::from_json(&refresh_token)?;
+        let provider_specific_data = js_bridge::js::from_json(&provider_specific_data)?;
+        let log = js_bridge::js::from_json(&log)?;
+        let proxy_options = js_bridge::js::from_json(&proxy_options)?;
         let out =
             port::refresh_kiro_token(refresh_token, provider_specific_data, log, proxy_options)
                 .await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -183,10 +183,10 @@ pub async fn refresh_kiro_token(
 #[napi(js_name = "refreshIflowToken")]
 pub async fn refresh_iflow_token(refresh_token: String, log: String) -> napi::Result<String> {
     run_async(async move {
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let log = crate::js::from_json(&log)?;
+        let refresh_token = js_bridge::js::from_json(&refresh_token)?;
+        let log = js_bridge::js::from_json(&log)?;
         let out = port::refresh_iflow_token(refresh_token, log).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -195,10 +195,10 @@ pub async fn refresh_iflow_token(refresh_token: String, log: String) -> napi::Re
 #[napi(js_name = "refreshGitHubToken")]
 pub async fn refresh_git_hub_token(refresh_token: String, log: String) -> napi::Result<String> {
     run_async(async move {
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let log = crate::js::from_json(&log)?;
+        let refresh_token = js_bridge::js::from_json(&refresh_token)?;
+        let log = js_bridge::js::from_json(&log)?;
         let out = port::refresh_git_hub_token(refresh_token, log).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -210,10 +210,10 @@ pub async fn refresh_copilot_token(
     log: String,
 ) -> napi::Result<String> {
     run_async(async move {
-        let github_access_token = crate::js::from_json(&github_access_token)?;
-        let log = crate::js::from_json(&log)?;
+        let github_access_token = js_bridge::js::from_json(&github_access_token)?;
+        let log = js_bridge::js::from_json(&log)?;
         let out = port::refresh_copilot_token(github_access_token, log).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -222,10 +222,10 @@ pub async fn refresh_copilot_token(
 #[napi(js_name = "refreshCodebuddyToken")]
 pub async fn refresh_codebuddy_token(refresh_token: String, log: String) -> napi::Result<String> {
     run_async(async move {
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let log = crate::js::from_json(&log)?;
+        let refresh_token = js_bridge::js::from_json(&refresh_token)?;
+        let log = js_bridge::js::from_json(&log)?;
         let out = port::refresh_codebuddy_token(refresh_token, log).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -237,10 +237,10 @@ pub async fn refresh_codebuddy_intl_token(
     log: String,
 ) -> napi::Result<String> {
     run_async(async move {
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let log = crate::js::from_json(&log)?;
+        let refresh_token = js_bridge::js::from_json(&refresh_token)?;
+        let log = js_bridge::js::from_json(&log)?;
         let out = port::refresh_codebuddy_intl_token(refresh_token, log).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -253,11 +253,11 @@ pub async fn refresh_trae_token(
     log: String,
 ) -> napi::Result<String> {
     run_async(async move {
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let credentials = crate::js::from_json(&credentials)?;
-        let log = crate::js::from_json(&log)?;
+        let refresh_token = js_bridge::js::from_json(&refresh_token)?;
+        let credentials = js_bridge::js::from_json(&credentials)?;
+        let log = js_bridge::js::from_json(&log)?;
         let out = port::refresh_trae_token(refresh_token, credentials, log).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -267,7 +267,7 @@ pub async fn refresh_trae_token(
 pub fn refresh_zed_token() -> napi::Result<String> {
     run(move || {
         let out = port::refresh_zed_token()?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -275,10 +275,10 @@ pub fn refresh_zed_token() -> napi::Result<String> {
 #[napi(js_name = "refreshWindsurfToken")]
 pub async fn refresh_windsurf_token(credentials: String, log: String) -> napi::Result<String> {
     run_async(async move {
-        let credentials = crate::js::from_json(&credentials)?;
-        let log = crate::js::from_json(&log)?;
+        let credentials = js_bridge::js::from_json(&credentials)?;
+        let log = js_bridge::js::from_json(&log)?;
         let out = port::refresh_windsurf_token(credentials, log).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -291,11 +291,11 @@ pub async fn refresh_mini_max_code_token(
     log: String,
 ) -> napi::Result<String> {
     run_async(async move {
-        let provider = crate::js::from_json(&provider)?;
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let log = crate::js::from_json(&log)?;
+        let provider = js_bridge::js::from_json(&provider)?;
+        let refresh_token = js_bridge::js::from_json(&refresh_token)?;
+        let log = js_bridge::js::from_json(&log)?;
         let out = port::refresh_mini_max_code_token(provider, refresh_token, log).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -304,10 +304,10 @@ pub async fn refresh_mini_max_code_token(
 #[napi(js_name = "refreshNousToken")]
 pub async fn refresh_nous_token(refresh_token: String, log: String) -> napi::Result<String> {
     run_async(async move {
-        let refresh_token = crate::js::from_json(&refresh_token)?;
-        let log = crate::js::from_json(&log)?;
+        let refresh_token = js_bridge::js::from_json(&refresh_token)?;
+        let log = js_bridge::js::from_json(&log)?;
         let out = port::refresh_nous_token(refresh_token, log).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -370,7 +370,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -380,19 +380,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -417,7 +417,7 @@ fn wire_io(
     })
 }
 
-static S_CLASSIFY_O_AUTH_REFRESH_ERROR_OUT: wire::Schema = wire::Schema::Dyn;
+static S_CLASSIFY_O_AUTH_REFRESH_ERROR_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `classifyOAuthRefreshError` over the binary wire.
 #[napi(js_name = "classifyOAuthRefreshErrorWire")]
@@ -426,19 +426,19 @@ pub fn classify_o_auth_refresh_error_wire() -> napi::Result<f64> {
         let error_text: Option<String> = r.opt_js(|r| r.string16())?;
         let status: Option<f64> = r.opt_js(|r| r.f64())?;
         let out = &port::classify_o_auth_refresh_error(error_text, status)?;
-        wire::write_value(w, out, &S_CLASSIFY_O_AUTH_REFRESH_ERROR_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_CLASSIFY_O_AUTH_REFRESH_ERROR_OUT)?;
         Ok(())
     })
 }
 
-static S_REFRESH_ZED_TOKEN_OUT: wire::Schema = wire::Schema::Dyn;
+static S_REFRESH_ZED_TOKEN_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `refreshZedToken` over the binary wire.
 #[napi(js_name = "refreshZedTokenWire")]
 pub fn refresh_zed_token_wire() -> napi::Result<f64> {
     wire_io(|_r, w| {
         let out = &port::refresh_zed_token()?;
-        wire::write_value(w, out, &S_REFRESH_ZED_TOKEN_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_REFRESH_ZED_TOKEN_OUT)?;
         Ok(())
     })
 }

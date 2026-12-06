@@ -19,7 +19,7 @@
 use serde_json::{Map, Value};
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -35,9 +35,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
@@ -54,14 +54,14 @@ fn js_truthy(v: &Value) -> bool {
     match js_typeof(v) {
         "undefined" => false,
         "boolean" => matches!(v, Value::Bool(true)),
-        "number" => crate::js::as_number(v)
+        "number" => js_bridge::js::as_number(v)
             .map(|n| n != 0.0 && !n.is_nan())
             .unwrap_or(false),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .map(|s| s != "0")
             .unwrap_or(false),
-        "string" => !crate::js::string_units(v).unwrap_or_default().is_empty(),
+        "string" => !js_bridge::js::string_units(v).unwrap_or_default().is_empty(),
         "object" => !v.is_null(),
         _ => true,
     }
@@ -69,21 +69,21 @@ fn js_truthy(v: &Value) -> bool {
 
 fn js_to_number(v: &Value) -> Result<f64, String> {
     match js_typeof(v) {
-        "number" => Ok(crate::js::as_number(v).unwrap_or(f64::NAN)),
+        "number" => Ok(js_bridge::js::as_number(v).unwrap_or(f64::NAN)),
         "boolean" => Ok(if matches!(v, Value::Bool(true)) {
             1.0
         } else {
             0.0
         }),
         "string" => Ok(js_str_to_number(
-            &crate::js::string_units(v).unwrap_or_default(),
+            &js_bridge::js::string_units(v).unwrap_or_default(),
         )),
         "undefined" => Ok(f64::NAN),
         "bigint" => Err("TypeError: Cannot convert a BigInt value to a number".into()),
         "object" => {
             if v.is_null() {
                 Ok(0.0)
-            } else if let Some(u) = crate::js::string_units(v) {
+            } else if let Some(u) = js_bridge::js::string_units(v) {
                 Ok(js_str_to_number(&u))
             } else if marker(v, "$bigint").is_some() {
                 Err("TypeError: Cannot convert a BigInt value to a number".into())
@@ -149,10 +149,10 @@ fn to_primitive_string(v: &Value) -> Result<String, String> {
 fn template_units(v: &Value) -> Result<Vec<u16>, String> {
     let ascii = |s: &str| -> Vec<u16> { s.encode_utf16().collect() };
     Ok(match js_typeof(v) {
-        "string" => crate::js::string_units(v).unwrap_or_default(),
+        "string" => js_bridge::js::string_units(v).unwrap_or_default(),
         "number" => ascii(
-            &crate::js::as_number(v)
-                .map(crate::js::number_to_string)
+            &js_bridge::js::as_number(v)
+                .map(js_bridge::js::number_to_string)
                 .unwrap_or_default(),
         ),
         "boolean" => ascii(if matches!(v, Value::Bool(true)) {
@@ -254,9 +254,9 @@ fn template_string(v: &Value) -> Result<String, String> {
 /// JS ToPropertyKey for `obj[key]` bracket access (hint-string ToPrimitive).
 fn prop_key(v: &Value) -> Result<String, String> {
     Ok(match js_typeof(v) {
-        "string" => String::from_utf16_lossy(&crate::js::string_units(v).unwrap_or_default()),
-        "number" => crate::js::as_number(v)
-            .map(crate::js::number_to_string)
+        "string" => String::from_utf16_lossy(&js_bridge::js::string_units(v).unwrap_or_default()),
+        "number" => js_bridge::js::as_number(v)
+            .map(js_bridge::js::number_to_string)
             .unwrap_or_default(),
         "boolean" => {
             if matches!(v, Value::Bool(true)) {
@@ -470,5 +470,5 @@ pub fn describe_mode_selection_failure(
         "). Rather than silently answering under a model/mode label that may not be accurate, the request was rejected with \"unsupported_control_for_provider\"."
             .encode_utf16(),
     );
-    Ok(crate::js::utf16_string(&units))
+    Ok(js_bridge::js::utf16_string(&units))
 }

@@ -277,19 +277,19 @@ fn elem_to_string(v: &Value) -> String {
     match v {
         Value::Null => String::new(),
         Value::Bool(b) => b.to_string(),
-        Value::Number(_) => crate::js::as_number(v)
-            .map(crate::js::number_to_string)
+        Value::Number(_) => js_bridge::js::as_number(v)
+            .map(js_bridge::js::number_to_string)
             .unwrap_or_default(),
         Value::String(s) => s.clone(),
         Value::Array(a) => a.iter().map(elem_to_string).collect::<Vec<_>>().join(","),
         Value::Object(o) => {
             if is_undefined(v) {
                 String::new()
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 String::from_utf16_lossy(&units)
             } else if o.len() == 1 {
-                if let Some(n) = crate::js::as_number(v) {
-                    crate::js::number_to_string(n)
+                if let Some(n) = js_bridge::js::as_number(v) {
+                    js_bridge::js::number_to_string(n)
                 } else {
                     "[object Object]".to_string()
                 }
@@ -304,8 +304,8 @@ fn elem_to_string(v: &Value) -> String {
 fn prop_key(v: &Value) -> String {
     match v {
         Value::String(s) => s.clone(),
-        Value::Number(_) => crate::js::as_number(v)
-            .map(crate::js::number_to_string)
+        Value::Number(_) => js_bridge::js::as_number(v)
+            .map(js_bridge::js::number_to_string)
             .unwrap_or_default(),
         Value::Bool(b) => b.to_string(),
         Value::Null => "null".to_string(),
@@ -313,11 +313,11 @@ fn prop_key(v: &Value) -> String {
         Value::Object(o) => {
             if is_undefined(v) {
                 "undefined".to_string()
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 String::from_utf16_lossy(&units)
             } else if o.len() == 1 {
-                if let Some(n) = crate::js::as_number(v) {
-                    crate::js::number_to_string(n)
+                if let Some(n) = js_bridge::js::as_number(v) {
+                    js_bridge::js::number_to_string(n)
                 } else {
                     "[object Object]".to_string()
                 }
@@ -333,7 +333,7 @@ fn js_truthy(v: &Value) -> bool {
     match v {
         Value::Null => false,
         Value::Bool(b) => *b,
-        Value::Number(_) => crate::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
+        Value::Number(_) => js_bridge::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
         Value::String(s) => !s.is_empty(),
         Value::Object(_) => !is_undefined(v),
         Value::Array(_) => true,
@@ -346,7 +346,7 @@ fn strict_string_eq(v: &Value, s: &str) -> bool {
     match v {
         Value::String(x) => x == s,
         Value::Object(_) => {
-            crate::js::string_units(v).is_some_and(|u| u == s.encode_utf16().collect::<Vec<u16>>())
+            js_bridge::js::string_units(v).is_some_and(|u| u == s.encode_utf16().collect::<Vec<u16>>())
         }
         _ => false,
     }

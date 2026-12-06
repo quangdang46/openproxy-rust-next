@@ -8,7 +8,7 @@
 
 #![forbid(unsafe_code)]
 
-use crate::js::{
+use js_bridge::js::{
     is_undef, js_is_string, js_iterate, js_stringify, js_to_string, js_truthy, number_to_string,
     prop, string_text, string_units, to_number, utf16_string,
 };

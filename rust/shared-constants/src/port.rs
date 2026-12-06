@@ -19,20 +19,20 @@ use serde_json::{Map, Value};
 
 /// `v == null`: JS null or the `$undefined` wire marker.
 fn is_nullish(v: &Value) -> bool {
-    v.is_null() || crate::js::is_undefined(v)
+    v.is_null() || js_bridge::js::is_undefined(v)
 }
 
 /// A JS string carried by the wire: plain `Value::String` or `$utf16` marker.
 fn as_js_string(v: &Value) -> Option<String> {
     match v {
         Value::String(s) => Some(s.clone()),
-        _ => crate::js::string_units(v).map(|u| String::from_utf16_lossy(&u)),
+        _ => js_bridge::js::string_units(v).map(|u| String::from_utf16_lossy(&u)),
     }
 }
 
 /// `typeof v === "string"` on the wire (plain or `$utf16` marked).
 fn is_js_string(v: &Value) -> bool {
-    crate::js::string_units(v).is_some()
+    js_bridge::js::string_units(v).is_some()
 }
 
 /// JS truthiness over a wire value. Marker objects unwrap to their primitive
@@ -46,13 +46,13 @@ fn js_truthy(v: &Value) -> bool {
         Value::String(s) => !s.is_empty(),
         Value::Array(_) => true,
         Value::Object(o) => {
-            if crate::js::is_undefined(v) {
+            if js_bridge::js::is_undefined(v) {
                 return false;
             }
-            if let Some(n) = crate::js::as_number(v) {
+            if let Some(n) = js_bridge::js::as_number(v) {
                 return n != 0.0 && !n.is_nan();
             }
-            if let Some(u) = crate::js::string_units(v) {
+            if let Some(u) = js_bridge::js::string_units(v) {
                 return !u.is_empty();
             }
             if o.len() == 1
@@ -75,7 +75,7 @@ fn to_js_string(v: &Value) -> String {
     match v {
         Value::Null => "null".to_string(),
         Value::Bool(b) => b.to_string(),
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Value::String(s) => s.clone(),
         Value::Array(a) => a
             .iter()
@@ -89,13 +89,13 @@ fn to_js_string(v: &Value) -> String {
             .collect::<Vec<_>>()
             .join(","),
         Value::Object(o) => {
-            if crate::js::is_undefined(v) {
+            if js_bridge::js::is_undefined(v) {
                 return "undefined".to_string();
             }
-            if let Some(n) = crate::js::as_number(v) {
-                return crate::js::number_to_string(n);
+            if let Some(n) = js_bridge::js::as_number(v) {
+                return js_bridge::js::number_to_string(n);
             }
-            if let Some(u) = crate::js::string_units(v) {
+            if let Some(u) = js_bridge::js::string_units(v) {
                 return String::from_utf16_lossy(&u);
             }
             if o.len() == 1 {
@@ -148,7 +148,7 @@ fn get_prop<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
 /// numerically across plain/`$num` forms (NaN equals NaN); strings compare
 /// across plain/`$utf16` forms; distinct plain objects are distinct references.
 fn same_value_zero(a: &Value, b: &Value) -> bool {
-    if let (Some(x), Some(y)) = (crate::js::as_number(a), crate::js::as_number(b)) {
+    if let (Some(x), Some(y)) = (js_bridge::js::as_number(a), js_bridge::js::as_number(b)) {
         return x == y || (x.is_nan() && y.is_nan());
     }
     if let (Some(x), Some(y)) = (as_js_string(a), as_js_string(b)) {
@@ -279,7 +279,7 @@ pub fn get_provider_models_for_mapping(
         Value::Null => {
             return Err("TypeError: Cannot read properties of null (reading 'forEach')".into());
         }
-        v if crate::js::is_undefined(v) => {
+        v if js_bridge::js::is_undefined(v) => {
             return Err(
                 "TypeError: Cannot read properties of undefined (reading 'forEach')".into(),
             );
@@ -312,23 +312,23 @@ pub fn get_provider_models_for_mapping(
             "connectionId".to_string(),
             get_prop(conn, "id")
                 .cloned()
-                .unwrap_or_else(crate::js::undefined),
+                .unwrap_or_else(js_bridge::js::undefined),
         );
         entry.insert(
             "provider".to_string(),
             get_prop(conn, "provider")
                 .cloned()
-                .unwrap_or_else(crate::js::undefined),
+                .unwrap_or_else(js_bridge::js::undefined),
         );
         entry.insert(
             "name".to_string(),
             get_prop(conn, "name")
                 .cloned()
-                .unwrap_or_else(crate::js::undefined),
+                .unwrap_or_else(js_bridge::js::undefined),
         );
         let models = get_prop(conn, "models")
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         entry.insert(
             "models".to_string(),
             if js_truthy(&models) {
@@ -355,8 +355,8 @@ pub fn build_managed_mcp_servers(plugins: serde_json::Value) -> Result<serde_jso
         let url = get_prop(p, "url");
         // `!p?.name || !p?.url || seen.has(p.name)` — missing prop reads as
         // undefined (falsy); null/undefined p reads as undefined too.
-        let name_val = name.cloned().unwrap_or_else(crate::js::undefined);
-        let url_val = url.cloned().unwrap_or_else(crate::js::undefined);
+        let name_val = name.cloned().unwrap_or_else(js_bridge::js::undefined);
+        let url_val = url.cloned().unwrap_or_else(js_bridge::js::undefined);
         if !js_truthy(&name_val) || !js_truthy(&url_val) {
             continue;
         }
@@ -368,12 +368,12 @@ pub fn build_managed_mcp_servers(plugins: serde_json::Value) -> Result<serde_jso
         // transport: p.transport || (/\/sse(\b|\/)/i.test(p.url) ? "sse" : "http")
         let transport_prop = get_prop(p, "transport")
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         let transport = if js_truthy(&transport_prop) {
             transport_prop
         } else {
             // RegExp.test coerces its argument with ToString first.
-            let hay: Vec<u16> = match crate::js::string_units(&url_val) {
+            let hay: Vec<u16> = match js_bridge::js::string_units(&url_val) {
                 Some(u) => u,
                 None => to_js_string(&url_val).encode_utf16().collect(),
             };
@@ -387,7 +387,7 @@ pub fn build_managed_mcp_servers(plugins: serde_json::Value) -> Result<serde_jso
 
         let oauth = get_prop(p, "oauth")
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         if js_truthy(&oauth) {
             entry.insert("oauth".to_string(), Value::Bool(true));
         }
@@ -395,7 +395,7 @@ pub fn build_managed_mcp_servers(plugins: serde_json::Value) -> Result<serde_jso
         // toolPolicy
         let tool_names = get_prop(p, "toolNames")
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         if let Value::Array(tns) = &tool_names
             && !tns.is_empty()
         {
@@ -475,7 +475,7 @@ pub fn get_model_kind(
 /// Port of `isSttTransport` (`src/shared/constants/models.js:64`).
 /// `STT_TRANSPORT_META` has exactly one key: `"gemini-live"`.
 pub fn is_stt_transport(transport: serde_json::Value) -> Result<serde_json::Value, String> {
-    let Some(units) = crate::js::string_units(&transport) else {
+    let Some(units) = js_bridge::js::string_units(&transport) else {
         return Ok(Value::Bool(false));
     };
     let trimmed = js_trim_units(&units);
@@ -500,7 +500,7 @@ pub fn is_open_ai_compatible_provider(
     provider_id: serde_json::Value,
 ) -> Result<serde_json::Value, String> {
     const PREFIX: &str = "openai-compatible-";
-    let units = crate::js::string_units(&provider_id);
+    let units = js_bridge::js::string_units(&provider_id);
     let hit = units.is_some_and(|u| {
         let p: Vec<u16> = PREFIX.encode_utf16().collect();
         u.len() >= p.len() && u[..p.len()] == p[..]
@@ -513,7 +513,7 @@ pub fn is_anthropic_compatible_provider(
     provider_id: serde_json::Value,
 ) -> Result<serde_json::Value, String> {
     const PREFIX: &str = "anthropic-compatible-";
-    let units = crate::js::string_units(&provider_id);
+    let units = js_bridge::js::string_units(&provider_id);
     let hit = units.is_some_and(|u| {
         let p: Vec<u16> = PREFIX.encode_utf16().collect();
         u.len() >= p.len() && u[..p.len()] == p[..]
@@ -526,7 +526,7 @@ pub fn is_custom_embedding_provider(
     provider_id: serde_json::Value,
 ) -> Result<serde_json::Value, String> {
     const PREFIX: &str = "custom-embedding-";
-    let units = crate::js::string_units(&provider_id);
+    let units = js_bridge::js::string_units(&provider_id);
     let hit = units.is_some_and(|u| {
         let p: Vec<u16> = PREFIX.encode_utf16().collect();
         u.len() >= p.len() && u[..p.len()] == p[..]

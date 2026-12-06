@@ -23,13 +23,13 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
-            } else if crate::js::is_undefined(v) {
+            } else if js_bridge::js::is_undefined(v) {
                 "undefined"
             } else {
                 "object"
@@ -39,7 +39,7 @@ fn js_typeof(v: &Value) -> &'static str {
 }
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn is_nullish(v: &Value) -> bool {
@@ -55,7 +55,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
         "object" => {
             if v.is_null() {
                 Some("null".encode_utf16().collect())
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 Some(units)
             } else if marker(v, "$date").is_some() {
                 Some("Invalid Date".encode_utf16().collect())
@@ -77,7 +77,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
                     bytes
                         .iter()
                         .map(|b| {
-                            crate::js::as_number(b)
+                            js_bridge::js::as_number(b)
                                 .map(|n| {
                                     if !n.is_finite() {
                                         0u8
@@ -114,7 +114,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
             }
         }
         "number" => Some(
-            crate::js::number_to_string(crate::js::as_number(v).unwrap_or(f64::NAN))
+            js_bridge::js::number_to_string(js_bridge::js::as_number(v).unwrap_or(f64::NAN))
                 .encode_utf16()
                 .collect(),
         ),
@@ -127,7 +127,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
             .encode_utf16()
             .collect(),
         ),
-        "string" => Some(crate::js::string_units(v).unwrap_or_default()),
+        "string" => Some(js_bridge::js::string_units(v).unwrap_or_default()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .map(|s| s.encode_utf16().collect()),
@@ -164,12 +164,12 @@ fn invalid_data_received(v: &Value) -> String {
             }
         ),
         "number" => {
-            let n = crate::js::as_number(v).unwrap_or(f64::NAN);
+            let n = js_bridge::js::as_number(v).unwrap_or(f64::NAN);
             // util.inspect prints -0 as "-0" (String(-0) is "0").
             let s = if n == 0.0 && n.is_sign_negative() {
                 "-0".to_string()
             } else {
-                crate::js::number_to_string(n)
+                js_bridge::js::number_to_string(n)
             };
             format!("Received type number ({s})")
         }
@@ -190,7 +190,7 @@ fn invalid_data_received(v: &Value) -> String {
 fn update_bytes(v: &Value) -> Option<Vec<u8>> {
     match js_typeof(v) {
         "string" => Some(
-            String::from_utf16_lossy(&crate::js::string_units(v).unwrap_or_default()).into_bytes(),
+            String::from_utf16_lossy(&js_bridge::js::string_units(v).unwrap_or_default()).into_bytes(),
         ),
         "object" => {
             if v.is_null() {
@@ -204,7 +204,7 @@ fn update_bytes(v: &Value) -> Option<Vec<u8>> {
                         .map(|a| {
                             a.iter()
                                 .map(|b| {
-                                    crate::js::as_number(b)
+                                    js_bridge::js::as_number(b)
                                         .map(|n| {
                                             if !n.is_finite() {
                                                 0u8

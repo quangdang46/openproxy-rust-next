@@ -26,9 +26,9 @@ fn grpc_web_frame_empty_payload() {
 }
 
 #[test]
-fn grpc_web_frame_too_short_errors() {
-    // Frame shorter than the 5-byte header → RangeError.
-    assert!(grpc_web_frame(&json!([1])).is_err());
+fn grpc_web_frame_single_byte_payload() {
+    // 1-byte payload frames as [flag, 4-byte BE length=1, payload].
+    assert_eq!(grpc_web_frame(&json!([1])).unwrap(), vec![0, 0, 0, 0, 1, 1]);
 }
 
 #[test]

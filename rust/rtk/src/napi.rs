@@ -5,7 +5,8 @@
 
 use napi_derive::napi;
 
-use crate::{port, wire};
+use crate::port;
+use js_bridge::wire;
 
 #[allow(unused_imports)]
 use serde_json::Value;
@@ -45,9 +46,9 @@ async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -
 #[napi(js_name = "formatRtkLog")]
 pub fn format_rtk_log(stats: String) -> napi::Result<String> {
     run(move || {
-        let stats = crate::js::from_json(&stats)?;
+        let stats = js_bridge::js::from_json(&stats)?;
         let out = port::format_rtk_log(stats)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -55,9 +56,9 @@ pub fn format_rtk_log(stats: String) -> napi::Result<String> {
 #[napi(js_name = "formatHeadroomLog")]
 pub fn format_headroom_log(stats: String) -> napi::Result<String> {
     run(move || {
-        let stats = crate::js::from_json(&stats)?;
+        let stats = js_bridge::js::from_json(&stats)?;
         let out = port::format_headroom_log(stats)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -65,9 +66,9 @@ pub fn format_headroom_log(stats: String) -> napi::Result<String> {
 #[napi(js_name = "formatHeadroomSizeLog")]
 pub fn format_headroom_size_log(diagnostics: String) -> napi::Result<String> {
     run(move || {
-        let diagnostics = crate::js::from_json(&diagnostics)?;
+        let diagnostics = js_bridge::js::from_json(&diagnostics)?;
         let out = port::format_headroom_size_log(diagnostics)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -79,11 +80,11 @@ pub fn is_headroom_phantom_savings(
     min_shrink_ratio: String,
 ) -> napi::Result<String> {
     run(move || {
-        let stats = crate::js::from_json(&stats)?;
-        let diagnostics = crate::js::from_json(&diagnostics)?;
-        let min_shrink_ratio = crate::js::from_json(&min_shrink_ratio)?;
+        let stats = js_bridge::js::from_json(&stats)?;
+        let diagnostics = js_bridge::js::from_json(&diagnostics)?;
+        let min_shrink_ratio = js_bridge::js::from_json(&min_shrink_ratio)?;
         let out = port::is_headroom_phantom_savings(stats, diagnostics, min_shrink_ratio)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -91,9 +92,9 @@ pub fn is_headroom_phantom_savings(
 #[napi(js_name = "formatPxpipeLog")]
 pub fn format_pxpipe_log(summary: String) -> napi::Result<String> {
     run(move || {
-        let summary = crate::js::from_json(&summary)?;
+        let summary = js_bridge::js::from_json(&summary)?;
         let out = port::format_pxpipe_log(summary)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -101,9 +102,9 @@ pub fn format_pxpipe_log(summary: String) -> napi::Result<String> {
 #[napi(js_name = "autoDetectFilter")]
 pub fn auto_detect_filter(text: String) -> napi::Result<String> {
     run(move || {
-        let text = crate::js::from_json(&text)?;
+        let text = js_bridge::js::from_json(&text)?;
         let out = port::auto_detect_filter(text)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -111,11 +112,11 @@ pub fn auto_detect_filter(text: String) -> napi::Result<String> {
 #[napi(js_name = "injectCustomPrompt")]
 pub fn inject_custom_prompt(body: String, format: String, text: String) -> napi::Result<String> {
     run(move || {
-        let body = crate::js::from_json(&body)?;
-        let format = crate::js::from_json(&format)?;
-        let text = crate::js::from_json(&text)?;
+        let body = js_bridge::js::from_json(&body)?;
+        let format = js_bridge::js::from_json(&format)?;
+        let text = js_bridge::js::from_json(&text)?;
         let out = port::inject_custom_prompt(body, format, text)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -123,15 +124,15 @@ pub fn inject_custom_prompt(body: String, format: String, text: String) -> napi:
 #[napi(js_name = "compressWithHeadroom")]
 pub async fn compress_with_headroom(body: String, arg1: String) -> napi::Result<String> {
     run_async(async move {
-        let mut body = crate::js::from_json(&body)?;
-        let arg1 = crate::js::from_json(&arg1)?;
+        let mut body = js_bridge::js::from_json(&body)?;
+        let arg1 = js_bridge::js::from_json(&arg1)?;
         let (ret, error): (serde_json::Value, Option<String>) = match port::compress_with_headroom(&mut body, arg1).await {
             Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-            Err(e) => (crate::js::undefined(), Some(e)),
+            Err(e) => (js_bridge::js::undefined(), Some(e)),
         };
         let mut after = serde_json::Map::new();
         after.insert("0".to_string(), serde_json::to_value(&body).map_err(|e| e.to_string())?);
-        crate::js::to_json(&serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": String::new() }))
+        js_bridge::js::to_json(&serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": String::new() }))
     })
     .await
 }
@@ -140,10 +141,10 @@ pub async fn compress_with_headroom(body: String, arg1: String) -> napi::Result<
 #[napi(js_name = "compressWithPxpipe")]
 pub async fn compress_with_pxpipe(body: String, arg1: String) -> napi::Result<String> {
     run_async(async move {
-        let body = crate::js::from_json(&body)?;
-        let arg1 = crate::js::from_json(&arg1)?;
+        let body = js_bridge::js::from_json(&body)?;
+        let arg1 = js_bridge::js::from_json(&arg1)?;
         let out = port::compress_with_pxpipe(body, arg1).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -152,9 +153,9 @@ pub async fn compress_with_pxpipe(body: String, arg1: String) -> napi::Result<St
 #[napi(js_name = "resolveFilter")]
 pub fn resolve_filter(name: String) -> napi::Result<String> {
     run(move || {
-        let name = crate::js::from_json(&name)?;
+        let name = js_bridge::js::from_json(&name)?;
         let out = port::resolve_filter(name)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -163,7 +164,7 @@ pub fn resolve_filter(name: String) -> napi::Result<String> {
 pub fn all_filters() -> napi::Result<String> {
     run(move || {
         let out = port::all_filters()?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -225,7 +226,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -235,19 +236,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -272,77 +273,77 @@ fn wire_io(
     })
 }
 
-static S_FORMAT_RTK_LOG_0: wire::Schema = wire::Schema::Dyn;
-static S_FORMAT_RTK_LOG_OUT: wire::Schema = wire::Schema::Dyn;
+static S_FORMAT_RTK_LOG_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_FORMAT_RTK_LOG_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `formatRtkLog` over the binary wire.
 #[napi(js_name = "formatRtkLogWire")]
 pub fn format_rtk_log_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let stats: serde_json::Value = wire::read_value(r, &S_FORMAT_RTK_LOG_0)?;
+        let stats: serde_json::Value = js_bridge::wire::read_value(r, &S_FORMAT_RTK_LOG_0)?;
         let out = &port::format_rtk_log(stats)?;
-        wire::write_value(w, out, &S_FORMAT_RTK_LOG_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_FORMAT_RTK_LOG_OUT)?;
         Ok(())
     })
 }
 
-static S_FORMAT_HEADROOM_LOG_0: wire::Schema = wire::Schema::Dyn;
-static S_FORMAT_HEADROOM_LOG_OUT: wire::Schema = wire::Schema::Dyn;
+static S_FORMAT_HEADROOM_LOG_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_FORMAT_HEADROOM_LOG_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `formatHeadroomLog` over the binary wire.
 #[napi(js_name = "formatHeadroomLogWire")]
 pub fn format_headroom_log_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let stats: serde_json::Value = wire::read_value(r, &S_FORMAT_HEADROOM_LOG_0)?;
+        let stats: serde_json::Value = js_bridge::wire::read_value(r, &S_FORMAT_HEADROOM_LOG_0)?;
         let out = &port::format_headroom_log(stats)?;
-        wire::write_value(w, out, &S_FORMAT_HEADROOM_LOG_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_FORMAT_HEADROOM_LOG_OUT)?;
         Ok(())
     })
 }
 
-static S_FORMAT_HEADROOM_SIZE_LOG_0: wire::Schema = wire::Schema::Dyn;
-static S_FORMAT_HEADROOM_SIZE_LOG_OUT: wire::Schema = wire::Schema::Dyn;
+static S_FORMAT_HEADROOM_SIZE_LOG_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_FORMAT_HEADROOM_SIZE_LOG_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `formatHeadroomSizeLog` over the binary wire.
 #[napi(js_name = "formatHeadroomSizeLogWire")]
 pub fn format_headroom_size_log_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let diagnostics: serde_json::Value = wire::read_value(r, &S_FORMAT_HEADROOM_SIZE_LOG_0)?;
+        let diagnostics: serde_json::Value = js_bridge::wire::read_value(r, &S_FORMAT_HEADROOM_SIZE_LOG_0)?;
         let out = &port::format_headroom_size_log(diagnostics)?;
-        wire::write_value(w, out, &S_FORMAT_HEADROOM_SIZE_LOG_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_FORMAT_HEADROOM_SIZE_LOG_OUT)?;
         Ok(())
     })
 }
 
-static S_IS_HEADROOM_PHANTOM_SAVINGS_0: wire::Schema = wire::Schema::Dyn;
-static S_IS_HEADROOM_PHANTOM_SAVINGS_1: wire::Schema = wire::Schema::Dyn;
-static S_IS_HEADROOM_PHANTOM_SAVINGS_2: wire::Schema = wire::Schema::Dyn;
-static S_IS_HEADROOM_PHANTOM_SAVINGS_OUT: wire::Schema = wire::Schema::Dyn;
+static S_IS_HEADROOM_PHANTOM_SAVINGS_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_IS_HEADROOM_PHANTOM_SAVINGS_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_IS_HEADROOM_PHANTOM_SAVINGS_2: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_IS_HEADROOM_PHANTOM_SAVINGS_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `isHeadroomPhantomSavings` over the binary wire.
 #[napi(js_name = "isHeadroomPhantomSavingsWire")]
 pub fn is_headroom_phantom_savings_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let stats: serde_json::Value = wire::read_value(r, &S_IS_HEADROOM_PHANTOM_SAVINGS_0)?;
-        let diagnostics: serde_json::Value = wire::read_value(r, &S_IS_HEADROOM_PHANTOM_SAVINGS_1)?;
+        let stats: serde_json::Value = js_bridge::wire::read_value(r, &S_IS_HEADROOM_PHANTOM_SAVINGS_0)?;
+        let diagnostics: serde_json::Value = js_bridge::wire::read_value(r, &S_IS_HEADROOM_PHANTOM_SAVINGS_1)?;
         let min_shrink_ratio: serde_json::Value =
-            wire::read_value(r, &S_IS_HEADROOM_PHANTOM_SAVINGS_2)?;
+            js_bridge::wire::read_value(r, &S_IS_HEADROOM_PHANTOM_SAVINGS_2)?;
         let out = &port::is_headroom_phantom_savings(stats, diagnostics, min_shrink_ratio)?;
-        wire::write_value(w, out, &S_IS_HEADROOM_PHANTOM_SAVINGS_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_IS_HEADROOM_PHANTOM_SAVINGS_OUT)?;
         Ok(())
     })
 }
 
-static S_FORMAT_PXPIPE_LOG_0: wire::Schema = wire::Schema::Dyn;
-static S_FORMAT_PXPIPE_LOG_OUT: wire::Schema = wire::Schema::Dyn;
+static S_FORMAT_PXPIPE_LOG_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_FORMAT_PXPIPE_LOG_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `formatPxpipeLog` over the binary wire.
 #[napi(js_name = "formatPxpipeLogWire")]
 pub fn format_pxpipe_log_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let summary: serde_json::Value = wire::read_value(r, &S_FORMAT_PXPIPE_LOG_0)?;
+        let summary: serde_json::Value = js_bridge::wire::read_value(r, &S_FORMAT_PXPIPE_LOG_0)?;
         let out = &port::format_pxpipe_log(summary)?;
-        wire::write_value(w, out, &S_FORMAT_PXPIPE_LOG_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_FORMAT_PXPIPE_LOG_OUT)?;
         Ok(())
     })
 }

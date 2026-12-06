@@ -26,13 +26,7 @@ use js_bridge::js::{is_undefined, string_units, undefined as js_undefined};
 use serde_json::Value;
 use webtools_rs::Entropy;
 
-pub mod js;
 pub mod port;
-pub mod utf16;
-
-#[cfg(feature = "napi-compat")]
-pub mod wire;
-
 // ---------------------------------------------------------------------------
 // Typed API
 // ---------------------------------------------------------------------------
@@ -206,10 +200,10 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 #[napi(js_name = "serializeDeepSeekToolPrompt")]
 pub fn serialize_deep_seek_tool_prompt(tools: String, nonce: String) -> napi::Result<String> {
     run(move || {
-        let tools = crate::js::from_json(&tools)?;
-        let nonce = crate::js::from_json(&nonce)?;
+        let tools = js_bridge::js::from_json(&tools)?;
+        let nonce = js_bridge::js::from_json(&nonce)?;
         let out = crate::port::serialize_deep_seek_tool_prompt(tools, nonce)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -220,10 +214,10 @@ pub fn build_tool_conversation_prompt(
     tool_system_prompt: String,
 ) -> napi::Result<String> {
     run(move || {
-        let messages = crate::js::from_json(&messages)?;
-        let tool_system_prompt = crate::js::from_json(&tool_system_prompt)?;
+        let messages = js_bridge::js::from_json(&messages)?;
+        let tool_system_prompt = js_bridge::js::from_json(&tool_system_prompt)?;
         let out = crate::port::build_tool_conversation_prompt(messages, tool_system_prompt)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -237,14 +231,14 @@ pub fn parse_deep_seek_tool_calls(
     fork_dsml: String,
 ) -> napi::Result<String> {
     run(move || {
-        let text = crate::js::from_json(&text)?;
-        let id_seed = crate::js::from_json(&id_seed)?;
-        let requested_tools = crate::js::from_json(&requested_tools)?;
-        let entropy = crate::js::from_json(&entropy)?;
-        let fork_dsml = crate::js::from_json(&fork_dsml)?;
+        let text = js_bridge::js::from_json(&text)?;
+        let id_seed = js_bridge::js::from_json(&id_seed)?;
+        let requested_tools = js_bridge::js::from_json(&requested_tools)?;
+        let entropy = js_bridge::js::from_json(&entropy)?;
+        let fork_dsml = js_bridge::js::from_json(&fork_dsml)?;
         let out =
             crate::port::parse_deep_seek_tool_calls(text, id_seed, requested_tools, entropy, fork_dsml)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -292,7 +286,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut crate::wire::Reader, &mut crate::wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -302,19 +296,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = crate::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut crate::wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: crate::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(crate::wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = crate::wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -339,57 +333,57 @@ fn wire_io(
     })
 }
 
-static S_SERIALIZE_DEEP_SEEK_TOOL_PROMPT_0: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_SERIALIZE_DEEP_SEEK_TOOL_PROMPT_1: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_SERIALIZE_DEEP_SEEK_TOOL_PROMPT_OUT: crate::wire::Schema = crate::wire::Schema::Dyn;
+static S_SERIALIZE_DEEP_SEEK_TOOL_PROMPT_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_SERIALIZE_DEEP_SEEK_TOOL_PROMPT_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_SERIALIZE_DEEP_SEEK_TOOL_PROMPT_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `serializeDeepSeekToolPrompt` over the binary wire.
 #[napi(js_name = "serializeDeepSeekToolPromptWire")]
 pub fn serialize_deep_seek_tool_prompt_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let tools: Value = crate::wire::read_value(r, &S_SERIALIZE_DEEP_SEEK_TOOL_PROMPT_0)?;
-        let nonce: Value = crate::wire::read_value(r, &S_SERIALIZE_DEEP_SEEK_TOOL_PROMPT_1)?;
+        let tools: Value = js_bridge::wire::read_value(r, &S_SERIALIZE_DEEP_SEEK_TOOL_PROMPT_0)?;
+        let nonce: Value = js_bridge::wire::read_value(r, &S_SERIALIZE_DEEP_SEEK_TOOL_PROMPT_1)?;
         let out = &crate::port::serialize_deep_seek_tool_prompt(tools, nonce)?;
-        crate::wire::write_value(w, out, &S_SERIALIZE_DEEP_SEEK_TOOL_PROMPT_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_SERIALIZE_DEEP_SEEK_TOOL_PROMPT_OUT)?;
         Ok(())
     })
 }
 
-static S_BUILD_TOOL_CONVERSATION_PROMPT_0: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_BUILD_TOOL_CONVERSATION_PROMPT_1: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_BUILD_TOOL_CONVERSATION_PROMPT_OUT: crate::wire::Schema = crate::wire::Schema::Dyn;
+static S_BUILD_TOOL_CONVERSATION_PROMPT_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_BUILD_TOOL_CONVERSATION_PROMPT_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_BUILD_TOOL_CONVERSATION_PROMPT_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `buildToolConversationPrompt` over the binary wire.
 #[napi(js_name = "buildToolConversationPromptWire")]
 pub fn build_tool_conversation_prompt_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let messages: Value = crate::wire::read_value(r, &S_BUILD_TOOL_CONVERSATION_PROMPT_0)?;
-        let tool_system_prompt: Value = crate::wire::read_value(r, &S_BUILD_TOOL_CONVERSATION_PROMPT_1)?;
+        let messages: Value = js_bridge::wire::read_value(r, &S_BUILD_TOOL_CONVERSATION_PROMPT_0)?;
+        let tool_system_prompt: Value = js_bridge::wire::read_value(r, &S_BUILD_TOOL_CONVERSATION_PROMPT_1)?;
         let out = &crate::port::build_tool_conversation_prompt(messages, tool_system_prompt)?;
-        crate::wire::write_value(w, out, &S_BUILD_TOOL_CONVERSATION_PROMPT_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_BUILD_TOOL_CONVERSATION_PROMPT_OUT)?;
         Ok(())
     })
 }
 
-static S_PARSE_DEEP_SEEK_TOOL_CALLS_0: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_PARSE_DEEP_SEEK_TOOL_CALLS_1: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_PARSE_DEEP_SEEK_TOOL_CALLS_2: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_PARSE_DEEP_SEEK_TOOL_CALLS_3: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_PARSE_DEEP_SEEK_TOOL_CALLS_4: crate::wire::Schema = crate::wire::Schema::Dyn;
-static S_PARSE_DEEP_SEEK_TOOL_CALLS_OUT: crate::wire::Schema = crate::wire::Schema::Dyn;
+static S_PARSE_DEEP_SEEK_TOOL_CALLS_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_PARSE_DEEP_SEEK_TOOL_CALLS_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_PARSE_DEEP_SEEK_TOOL_CALLS_2: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_PARSE_DEEP_SEEK_TOOL_CALLS_3: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_PARSE_DEEP_SEEK_TOOL_CALLS_4: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_PARSE_DEEP_SEEK_TOOL_CALLS_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `parseDeepSeekToolCalls` over the binary wire.
 #[napi(js_name = "parseDeepSeekToolCallsWire")]
 pub fn parse_deep_seek_tool_calls_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let text: Value = crate::wire::read_value(r, &S_PARSE_DEEP_SEEK_TOOL_CALLS_0)?;
-        let id_seed: Value = crate::wire::read_value(r, &S_PARSE_DEEP_SEEK_TOOL_CALLS_1)?;
-        let requested_tools: Value = crate::wire::read_value(r, &S_PARSE_DEEP_SEEK_TOOL_CALLS_2)?;
-        let entropy: Value = crate::wire::read_value(r, &S_PARSE_DEEP_SEEK_TOOL_CALLS_3)?;
-        let fork_dsml: Value = crate::wire::read_value(r, &S_PARSE_DEEP_SEEK_TOOL_CALLS_4)?;
+        let text: Value = js_bridge::wire::read_value(r, &S_PARSE_DEEP_SEEK_TOOL_CALLS_0)?;
+        let id_seed: Value = js_bridge::wire::read_value(r, &S_PARSE_DEEP_SEEK_TOOL_CALLS_1)?;
+        let requested_tools: Value = js_bridge::wire::read_value(r, &S_PARSE_DEEP_SEEK_TOOL_CALLS_2)?;
+        let entropy: Value = js_bridge::wire::read_value(r, &S_PARSE_DEEP_SEEK_TOOL_CALLS_3)?;
+        let fork_dsml: Value = js_bridge::wire::read_value(r, &S_PARSE_DEEP_SEEK_TOOL_CALLS_4)?;
         let out =
             &crate::port::parse_deep_seek_tool_calls(text, id_seed, requested_tools, entropy, fork_dsml)?;
-        crate::wire::write_value(w, out, &S_PARSE_DEEP_SEEK_TOOL_CALLS_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_PARSE_DEEP_SEEK_TOOL_CALLS_OUT)?;
         Ok(())
     })
 }

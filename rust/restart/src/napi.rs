@@ -3,7 +3,6 @@
 
 use napi_derive::napi;
 
-pub mod js;
 pub mod port;
 
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
@@ -42,7 +41,7 @@ async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -
 pub async fn post() -> napi::Result<String> {
     run_async(async move {
         let out = port::post().await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }

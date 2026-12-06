@@ -21,7 +21,7 @@ fn js_to_fixed(x: f64, f: usize) -> String {
         };
     }
     if x.abs() >= 1e21 {
-        return crate::js::number_to_string(x);
+        return js_bridge::js::number_to_string(x);
     }
     let neg = x < 0.0;
     let ax = x.abs();
@@ -61,13 +61,13 @@ fn js_to_fixed(x: f64, f: usize) -> String {
 /// JS falsy test for the JSON value domain: undefined/null/false/0/NaN/"".
 fn js_falsy(v: &serde_json::Value) -> bool {
     use serde_json::Value;
-    if crate::js::is_undefined(v) {
+    if js_bridge::js::is_undefined(v) {
         return true;
     }
     match v {
         Value::Null => true,
         Value::Bool(b) => !*b,
-        Value::Number(_) => crate::js::as_number(v).is_some_and(|n| n == 0.0 || n.is_nan()),
+        Value::Number(_) => js_bridge::js::as_number(v).is_some_and(|n| n == 0.0 || n.is_nan()),
         Value::String(s) => s.is_empty(),
         _ => false,
     }
@@ -84,7 +84,7 @@ pub fn format_bytes(bytes: serde_json::Value) -> Result<serde_json::Value, Strin
         return Ok(serde_json::Value::String("0 B".into()));
     }
     let x = match &bytes {
-        serde_json::Value::Number(_) => crate::js::as_number(&bytes).unwrap_or(f64::NAN),
+        serde_json::Value::Number(_) => js_bridge::js::as_number(&bytes).unwrap_or(f64::NAN),
         // BigInt: `value >= 1024` throws "Cannot mix BigInt" before toFixed.
         serde_json::Value::Object(o) if o.len() == 1 && o.get("$bigint").is_some() => {
             return Err(

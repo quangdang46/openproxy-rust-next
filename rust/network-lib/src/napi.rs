@@ -3,8 +3,8 @@
 
 use napi_derive::napi;
 
-use crate::{port, wire};
-
+use crate::port;
+use js_bridge::wire;
 
 #[allow(unused_imports)]
 use serde_json::Value;
@@ -32,9 +32,9 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 #[napi(js_name = "sha1Hex")]
 pub fn sha1_hex(bytes: String) -> napi::Result<String> {
     run(move || {
-        let bytes = crate::js::from_json(&bytes)?;
+        let bytes = js_bridge::js::from_json(&bytes)?;
         let out = port::sha1_hex(bytes)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -42,9 +42,9 @@ pub fn sha1_hex(bytes: String) -> napi::Result<String> {
 #[napi(js_name = "sha256Hex")]
 pub fn sha256_hex(bytes: String) -> napi::Result<String> {
     run(move || {
-        let bytes = crate::js::from_json(&bytes)?;
+        let bytes = js_bridge::js::from_json(&bytes)?;
         let out = port::sha256_hex(bytes)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -52,9 +52,9 @@ pub fn sha256_hex(bytes: String) -> napi::Result<String> {
 #[napi(js_name = "crc32")]
 pub fn crc32(bytes: String) -> napi::Result<String> {
     run(move || {
-        let bytes = crate::js::from_json(&bytes)?;
+        let bytes = js_bridge::js::from_json(&bytes)?;
         let out = port::crc32(bytes)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -63,7 +63,7 @@ pub fn crc32(bytes: String) -> napi::Result<String> {
 pub fn build_relay_function_zip() -> napi::Result<String> {
     run(move || {
         let out = port::build_relay_function_zip()?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -72,7 +72,7 @@ pub fn build_relay_function_zip() -> napi::Result<String> {
 pub fn build_index_file() -> napi::Result<String> {
     run(move || {
         let out = port::build_index_file()?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -80,9 +80,9 @@ pub fn build_index_file() -> napi::Result<String> {
 #[napi(js_name = "buildRelayUrl")]
 pub fn build_relay_url(site_url: String) -> napi::Result<String> {
     run(move || {
-        let site_url = crate::js::from_json(&site_url)?;
+        let site_url = js_bridge::js::from_json(&site_url)?;
         let out = port::build_relay_url(site_url)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -90,9 +90,9 @@ pub fn build_relay_url(site_url: String) -> napi::Result<String> {
 #[napi(js_name = "netlifyHeaders")]
 pub fn netlify_headers(token: String) -> napi::Result<String> {
     run(move || {
-        let token = crate::js::from_json(&token)?;
+        let token = js_bridge::js::from_json(&token)?;
         let out = port::netlify_headers(token)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -154,7 +154,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -164,19 +164,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -201,44 +201,44 @@ fn wire_io(
     })
 }
 
-static S_SHA1_HEX_0: wire::Schema = wire::Schema::Dyn;
-static S_SHA1_HEX_OUT: wire::Schema = wire::Schema::Dyn;
+static S_SHA1_HEX_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_SHA1_HEX_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `sha1Hex` over the binary wire.
 #[napi(js_name = "sha1HexWire")]
 pub fn sha1_hex_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let bytes: serde_json::Value = wire::read_value(r, &S_SHA1_HEX_0)?;
+        let bytes: serde_json::Value = js_bridge::wire::read_value(r, &S_SHA1_HEX_0)?;
         let out = &port::sha1_hex(bytes)?;
-        wire::write_value(w, out, &S_SHA1_HEX_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_SHA1_HEX_OUT)?;
         Ok(())
     })
 }
 
-static S_SHA256_HEX_0: wire::Schema = wire::Schema::Dyn;
-static S_SHA256_HEX_OUT: wire::Schema = wire::Schema::Dyn;
+static S_SHA256_HEX_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_SHA256_HEX_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `sha256Hex` over the binary wire.
 #[napi(js_name = "sha256HexWire")]
 pub fn sha256_hex_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let bytes: serde_json::Value = wire::read_value(r, &S_SHA256_HEX_0)?;
+        let bytes: serde_json::Value = js_bridge::wire::read_value(r, &S_SHA256_HEX_0)?;
         let out = &port::sha256_hex(bytes)?;
-        wire::write_value(w, out, &S_SHA256_HEX_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_SHA256_HEX_OUT)?;
         Ok(())
     })
 }
 
-static S_CRC32_0: wire::Schema = wire::Schema::Dyn;
-static S_CRC32_OUT: wire::Schema = wire::Schema::Dyn;
+static S_CRC32_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_CRC32_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `crc32` over the binary wire.
 #[napi(js_name = "crc32Wire")]
 pub fn crc32_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let bytes: serde_json::Value = wire::read_value(r, &S_CRC32_0)?;
+        let bytes: serde_json::Value = js_bridge::wire::read_value(r, &S_CRC32_0)?;
         let out = &port::crc32(bytes)?;
-        wire::write_value(w, out, &S_CRC32_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_CRC32_OUT)?;
         Ok(())
     })
 }
@@ -253,7 +253,7 @@ pub fn build_relay_function_zip_wire() -> napi::Result<f64> {
     wire_io(|_r, _w| {
         Err(format!(
             "{}object where the original returns a Buffer",
-            wire::MISMATCH
+            js_bridge::wire::MISMATCH
         ))
     })
 }
@@ -268,35 +268,35 @@ pub fn build_index_file_wire() -> napi::Result<f64> {
     wire_io(|_r, _w| {
         Err(format!(
             "{}object where the original returns a Uint8Array",
-            wire::MISMATCH
+            js_bridge::wire::MISMATCH
         ))
     })
 }
 
-static S_BUILD_RELAY_URL_0: wire::Schema = wire::Schema::Dyn;
-static S_BUILD_RELAY_URL_OUT: wire::Schema = wire::Schema::Dyn;
+static S_BUILD_RELAY_URL_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_BUILD_RELAY_URL_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `buildRelayUrl` over the binary wire.
 #[napi(js_name = "buildRelayUrlWire")]
 pub fn build_relay_url_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let site_url: serde_json::Value = wire::read_value(r, &S_BUILD_RELAY_URL_0)?;
+        let site_url: serde_json::Value = js_bridge::wire::read_value(r, &S_BUILD_RELAY_URL_0)?;
         let out = &port::build_relay_url(site_url)?;
-        wire::write_value(w, out, &S_BUILD_RELAY_URL_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_BUILD_RELAY_URL_OUT)?;
         Ok(())
     })
 }
 
-static S_NETLIFY_HEADERS_0: wire::Schema = wire::Schema::Dyn;
-static S_NETLIFY_HEADERS_OUT: wire::Schema = wire::Schema::Dyn;
+static S_NETLIFY_HEADERS_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_NETLIFY_HEADERS_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `netlifyHeaders` over the binary wire.
 #[napi(js_name = "netlifyHeadersWire")]
 pub fn netlify_headers_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let token: serde_json::Value = wire::read_value(r, &S_NETLIFY_HEADERS_0)?;
+        let token: serde_json::Value = js_bridge::wire::read_value(r, &S_NETLIFY_HEADERS_0)?;
         let out = &port::netlify_headers(token)?;
-        wire::write_value(w, out, &S_NETLIFY_HEADERS_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_NETLIFY_HEADERS_OUT)?;
         Ok(())
     })
 }

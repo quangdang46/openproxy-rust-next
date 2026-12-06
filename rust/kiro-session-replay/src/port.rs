@@ -16,7 +16,7 @@ const MAX_SESSION_STARTS: usize = 5000;
 const SESSION_TTL_MS: i64 = 2 * 60 * 60 * 1000;
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -51,7 +51,7 @@ fn js_strict_eq(a: &Value, b: &Value) -> bool {
 fn js_to_string(v: &Value) -> String {
     match v {
         Value::String(s) => s.clone(),
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Value::Bool(b) => b.to_string(),
         Value::Null => "null".to_string(),
         Value::Array(items) => items
@@ -66,9 +66,9 @@ fn js_to_string(v: &Value) -> String {
             .collect::<Vec<_>>()
             .join(","),
         Value::Object(_) => {
-            if let Some(f) = crate::js::as_number(v) {
-                crate::js::number_to_string(f)
-            } else if let Some(units) = crate::js::string_units(v) {
+            if let Some(f) = js_bridge::js::as_number(v) {
+                js_bridge::js::number_to_string(f)
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 String::from_utf16_lossy(&units)
             } else if marker(v, "$bytes").is_some() {
                 "[object Uint8Array]".to_string()
@@ -116,18 +116,18 @@ fn json_roundtrip(v: &Value) -> Result<Value, String> {
             Ok(Value::Array(out))
         }
         Value::Object(_) => {
-            if let Some(f) = crate::js::as_number(v) {
+            if let Some(f) = js_bridge::js::as_number(v) {
                 // $num: NaN/±Infinity → null, -0 → 0, finite → number
                 return Ok(if f.is_nan() || f.is_infinite() {
                     Value::Null
                 } else if f == 0.0 {
                     Value::from(0)
                 } else {
-                    let s = crate::js::number_to_string(f);
+                    let s = js_bridge::js::number_to_string(f);
                     serde_json::from_str(&s).unwrap_or(Value::Null)
                 });
             }
-            if let Some(units) = crate::js::string_units(v) {
+            if let Some(units) = js_bridge::js::string_units(v) {
                 return Ok(Value::String(String::from_utf16_lossy(&units)));
             }
             if marker(v, "$bigint").is_some() {
@@ -354,7 +354,7 @@ fn primitive_desc(v: &Value) -> String {
     match v {
         Value::Number(n) => format!(
             "number '{}'",
-            crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))
+            js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))
         ),
         Value::String(s) => format!("string '{s}'"),
         Value::Bool(b) => format!("boolean '{b}'"),
@@ -427,7 +427,7 @@ pub fn apply_kiro_session_replay(arg0: Value) -> Result<Value, String> {
     let props = destructure(&arg0)?;
     let empty_str = Value::String(String::new());
     let empty_arr = Value::Array(Vec::new());
-    let undef_v = crate::js::undefined();
+    let undef_v = js_bridge::js::undefined();
 
     let conversation_id = props.get("conversationId");
     let connection_id = props.get("connectionId");
@@ -547,5 +547,5 @@ pub fn clear_kiro_session_replay_store() -> Result<Value, String> {
         s.order.clear();
     }
     // JS returns undefined.
-    Ok(crate::js::undefined())
+    Ok(js_bridge::js::undefined())
 }

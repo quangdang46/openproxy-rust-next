@@ -22,11 +22,11 @@ const BASE64_BLOCK_SIZE: usize = 4;
 const KIMCHI_WEB_APP_URL: &str = "https://app.kimchi.dev";
 
 fn undef() -> Value {
-    crate::js::undefined()
+    js_bridge::js::undefined()
 }
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn js_truthy(v: &Value) -> bool {
@@ -38,7 +38,7 @@ fn js_truthy(v: &Value) -> bool {
         _ => {
             if is_undef(v) {
                 false
-            } else if let Some(n) = crate::js::as_number(v) {
+            } else if let Some(n) = js_bridge::js::as_number(v) {
                 // `{"$num": ...}` markers are JS numbers.
                 n != 0.0 && !n.is_nan()
             } else {
@@ -58,7 +58,7 @@ fn js_to_string(v: &Value) -> String {
     match v {
         Value::Null => "null".to_string(),
         Value::Bool(b) => b.to_string(),
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Value::String(s) => s.clone(),
         Value::Array(a) => a
             .iter()
@@ -73,10 +73,10 @@ fn js_to_string(v: &Value) -> String {
             .join(","),
         Value::Object(o) => {
             // `{"$num": ...}` markers are JS numbers; `{"$utf16": ...}` are JS strings.
-            if let Some(n) = crate::js::as_number(v) {
-                return crate::js::number_to_string(n);
+            if let Some(n) = js_bridge::js::as_number(v) {
+                return js_bridge::js::number_to_string(n);
             }
-            if let Some(units) = crate::js::string_units(v) {
+            if let Some(units) = js_bridge::js::string_units(v) {
                 return String::from_utf16_lossy(&units);
             }
             let _ = o;

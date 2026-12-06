@@ -666,10 +666,6 @@ pub fn normalize_kiro_external_idp_auth(raw_auth: &Value) -> Result<KiroExternal
 // ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
 
 #[cfg(feature = "napi-compat")]
-pub mod js;
-#[cfg(feature = "napi-compat")]
 mod napi;
 #[cfg(feature = "napi-compat")]
 pub mod port;
-#[cfg(feature = "napi-compat")]
-pub(crate) mod wire;

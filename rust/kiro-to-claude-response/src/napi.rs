@@ -3,10 +3,7 @@
 
 use napi_derive::napi;
 
-pub mod js;
 pub mod port;
-pub mod utf16;
-
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
     payload
         .downcast_ref::<&str>()
@@ -34,11 +31,11 @@ pub fn kiro_to_claude_response(
     entropy: String,
 ) -> napi::Result<String> {
     run(move || {
-        let chunk = crate::js::from_json(&chunk)?;
-        let state = crate::js::from_json(&state)?;
-        let entropy = crate::js::from_json(&entropy)?;
+        let chunk = js_bridge::js::from_json(&chunk)?;
+        let state = js_bridge::js::from_json(&state)?;
+        let entropy = js_bridge::js::from_json(&entropy)?;
         let out = port::kiro_to_claude_response(chunk, state, entropy)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -46,9 +43,9 @@ pub fn kiro_to_claude_response(
 #[napi(js_name = "kiroToClaudeNonStreaming")]
 pub fn kiro_to_claude_non_streaming(data: String, entropy: String) -> napi::Result<String> {
     run(move || {
-        let data = crate::js::from_json(&data)?;
-        let entropy = crate::js::from_json(&entropy)?;
+        let data = js_bridge::js::from_json(&data)?;
+        let entropy = js_bridge::js::from_json(&entropy)?;
         let out = port::kiro_to_claude_non_streaming(data, entropy)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }

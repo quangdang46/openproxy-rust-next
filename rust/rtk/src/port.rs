@@ -11,7 +11,7 @@
 use serde_json::Value;
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn js_truthy(v: &Value) -> bool {
@@ -21,10 +21,10 @@ fn js_truthy(v: &Value) -> bool {
         Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0 && !f.is_nan()),
         Value::String(s) => !s.is_empty(),
         Value::Array(_) | Value::Object(_) => {
-            if let Some(f) = crate::js::as_number(v) {
+            if let Some(f) = js_bridge::js::as_number(v) {
                 return f != 0.0 && !f.is_nan();
             }
-            if let Some(u) = crate::js::string_units(v) {
+            if let Some(u) = js_bridge::js::string_units(v) {
                 return !u.is_empty();
             }
             !is_undef(v)
@@ -64,7 +64,7 @@ fn js_to_string(v: &Value) -> String {
     match v {
         Value::Null => "null".to_string(),
         Value::Bool(b) => b.to_string(),
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Value::String(s) => s.clone(),
         Value::Array(a) => a
             .iter()
@@ -79,10 +79,10 @@ fn js_to_string(v: &Value) -> String {
             .join(","),
         Value::Object(o) => {
             if o.len() == 1 {
-                if let Some(x) = crate::js::as_number(v) {
-                    return crate::js::number_to_string(x);
+                if let Some(x) = js_bridge::js::as_number(v) {
+                    return js_bridge::js::number_to_string(x);
                 }
-                if let Some(u) = crate::js::string_units(v) {
+                if let Some(u) = js_bridge::js::string_units(v) {
                     return String::from_utf16_lossy(&u);
                 }
             }
@@ -216,7 +216,7 @@ fn js_to_fixed(x: f64, f: usize) -> String {
         };
     }
     if x.abs() >= 1e21 {
-        return crate::js::number_to_string(x);
+        return js_bridge::js::number_to_string(x);
     }
     let neg = x < 0.0;
     let ax = x.abs();
@@ -297,10 +297,10 @@ pub fn format_rtk_log(stats: serde_json::Value) -> Result<serde_json::Value, Str
 
     let bytes_before = prop(&stats, "bytesBefore")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let bytes_after = prop(&stats, "bytesAfter")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let saved_num = js_to_number(&bytes_before) - js_to_number(&bytes_after);
     let saved = if saved_num.is_nan() {
         f64::NAN
@@ -330,7 +330,7 @@ pub fn format_rtk_log(stats: serde_json::Value) -> Result<serde_json::Value, Str
         } else {
             prop(h, "filter")
                 .cloned()
-                .unwrap_or_else(crate::js::undefined)
+                .unwrap_or_else(js_bridge::js::undefined)
         };
         // `new Set(...)`: SameValueZero dedup — primitives by value (NaN
         // included), objects/arrays/markers by identity (never dedup).
@@ -368,7 +368,7 @@ pub fn format_rtk_log(stats: serde_json::Value) -> Result<serde_json::Value, Str
 fn number_value(x: f64) -> Value {
     serde_json::Number::from_f64(x)
         .map(Value::Number)
-        .unwrap_or_else(|| Value::String(crate::js::number_to_string(x)))
+        .unwrap_or_else(|| Value::String(js_bridge::js::number_to_string(x)))
 }
 
 /// Set's SameValueZero: NaN equals NaN; +0/-0 equal; objects by identity
@@ -380,7 +380,7 @@ fn same_value_zero(a: &Value, b: &Value) -> bool {
     if let (Some(x), Some(y)) = (is_func_marker(a), is_func_marker(b)) {
         return x == y;
     }
-    if let (Some(x), Some(y)) = (crate::js::string_units(a), crate::js::string_units(b)) {
+    if let (Some(x), Some(y)) = (js_bridge::js::string_units(a), js_bridge::js::string_units(b)) {
         // $utf16-marked lone-surrogate strings dedup by code units.
         if matches!(a, Value::Object(_)) && matches!(b, Value::Object(_)) {
             return x == y;
@@ -447,16 +447,16 @@ pub fn format_headroom_size_log(
     }
     let bb = prop(&before, "bodyBytes")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let ab = prop(&after, "bodyBytes")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let mb = prop(&before, "messageBytes")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let ma = prop(&after, "messageBytes")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let tb = or_zero(prop(&before, "toolSchemaBytes"));
     let ta = or_zero(prop(&after, "toolSchemaBytes"));
     let hb = or_zero(prop(&before, "toolHistoryBytes"));

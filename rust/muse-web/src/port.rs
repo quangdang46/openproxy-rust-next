@@ -11,7 +11,7 @@ use serde_json::{Map, Value};
 // ============================ JS value helpers ==============================
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -27,9 +27,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
@@ -54,11 +54,11 @@ fn js_truthy(v: &Value) -> bool {
         "undefined" => false,
         "object" => !v.is_null(),
         "boolean" => matches!(v, Value::Bool(true)),
-        "number" => crate::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
+        "number" => js_bridge::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .is_some_and(|s| s != "0"),
-        "string" => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        "string" => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
         _ => false,
     }
 }
@@ -107,7 +107,7 @@ fn js_trim(u: &[u16]) -> Vec<u16> {
 }
 
 fn units(v: &[u16]) -> Value {
-    crate::js::utf16_string(v)
+    js_bridge::js::utf16_string(v)
 }
 
 /// `String(v)` over UTF-16 units (lossless for strings, JS rules for the rest).
@@ -117,7 +117,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
         "object" => {
             if v.is_null() {
                 Some("null".encode_utf16().collect())
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 Some(units)
             } else if marker(v, "$date").is_some() {
                 // Date#toString is locale/TZ dependent; recorded inputs never
@@ -141,7 +141,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
                     bytes
                         .iter()
                         .map(|b| {
-                            crate::js::as_number(b)
+                            js_bridge::js::as_number(b)
                                 .map(|n| {
                                     if !n.is_finite() {
                                         0u8
@@ -178,7 +178,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
             }
         }
         "number" => Some(
-            crate::js::number_to_string(crate::js::as_number(v).unwrap_or(f64::NAN))
+            js_bridge::js::number_to_string(js_bridge::js::as_number(v).unwrap_or(f64::NAN))
                 .encode_utf16()
                 .collect(),
         ),
@@ -191,7 +191,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
             .encode_utf16()
             .collect(),
         ),
-        "string" => Some(crate::js::string_units(v).unwrap_or_default()),
+        "string" => Some(js_bridge::js::string_units(v).unwrap_or_default()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .map(|s| s.encode_utf16().collect()),
@@ -278,11 +278,11 @@ fn js_json_write(v: &Value, out: &mut String, depth: usize) -> Result<(), String
     if marker(v, "$bigint").is_some() {
         return Err("TypeError: Do not know how to serialize a BigInt".into());
     }
-    if let Some(n) = crate::js::as_number(v) {
+    if let Some(n) = js_bridge::js::as_number(v) {
         if n.is_nan() || n.is_infinite() {
             out.push_str("null");
         } else {
-            out.push_str(&crate::js::number_to_string(n));
+            out.push_str(&js_bridge::js::number_to_string(n));
         }
         return Ok(());
     }
@@ -325,7 +325,7 @@ fn js_json_write(v: &Value, out: &mut String, depth: usize) -> Result<(), String
     }
     // Strings (plain or $utf16-marked) — JSON.stringify escapes lone
     // surrogates as \uXXXX.
-    if let Some(u) = crate::js::string_units(v) {
+    if let Some(u) = js_bridge::js::string_units(v) {
         js_json_quote_units(&u, out);
         return Ok(());
     }
@@ -337,7 +337,7 @@ fn js_json_write(v: &Value, out: &mut String, depth: usize) -> Result<(), String
             if f.is_nan() || f.is_infinite() {
                 out.push_str("null");
             } else {
-                out.push_str(&crate::js::number_to_string(f));
+                out.push_str(&js_bridge::js::number_to_string(f));
             }
         }
         Value::String(s) => js_json_quote_str(s, out),
@@ -558,7 +558,7 @@ pub fn missing_session_cookies(pairs: Value) -> Result<Value, String> {
     for p in items {
         let name = js_prop_read(p, "name")?;
         if let Some(n) = name
-            && let Some(u) = crate::js::string_units(n)
+            && let Some(u) = js_bridge::js::string_units(n)
             && !names.contains(&u)
         {
             names.push(u);

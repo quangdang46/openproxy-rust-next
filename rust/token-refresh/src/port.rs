@@ -12,7 +12,7 @@
 use serde_json::{Map, Value};
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -29,9 +29,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
@@ -53,11 +53,11 @@ fn js_truthy(v: &Value) -> bool {
         "undefined" => false,
         "object" => !v.is_null(),
         "boolean" => matches!(v, Value::Bool(true)),
-        "number" => crate::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
+        "number" => js_bridge::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .is_some_and(|s| s != "0"),
-        "string" => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        "string" => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
         _ => false,
     }
 }
@@ -85,7 +85,7 @@ fn js_to_string(v: &Value) -> String {
         "object" => {
             if v.is_null() {
                 "null".into()
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 String::from_utf16_lossy(&units)
             } else if marker(v, "$date").is_some() {
                 // Date#toString is locale/TZ dependent; approximation
@@ -109,7 +109,7 @@ fn js_to_string(v: &Value) -> String {
                 bytes
                     .iter()
                     .map(|b| {
-                        crate::js::as_number(b)
+                        js_bridge::js::as_number(b)
                             .map(|n| {
                                 if !n.is_finite() {
                                     0
@@ -140,9 +140,9 @@ fn js_to_string(v: &Value) -> String {
                 }
             }
         }
-        "number" => crate::js::number_to_string(crate::js::as_number(v).unwrap_or(f64::NAN)),
+        "number" => js_bridge::js::number_to_string(js_bridge::js::as_number(v).unwrap_or(f64::NAN)),
         "boolean" => matches!(v, Value::Bool(true)).to_string(),
-        "string" => String::from_utf16_lossy(&crate::js::string_units(v).unwrap_or_default()),
+        "string" => String::from_utf16_lossy(&js_bridge::js::string_units(v).unwrap_or_default()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .unwrap_or_default()
@@ -158,7 +158,7 @@ fn units_is(u: &[u16], s: &str) -> bool {
 
 /// `v === "literal"` for string literals (unit-faithful for `$utf16`).
 fn is_str(v: &Value, s: &str) -> bool {
-    crate::js::string_units(v).is_some_and(|u| units_is(&u, s))
+    js_bridge::js::string_units(v).is_some_and(|u| units_is(&u, s))
 }
 
 /// `v === "literal"` strict equality for the `error` field checks —
@@ -346,7 +346,7 @@ pub fn is_unrecoverable_refresh_error(result: Value) -> Result<Value, String> {
 fn refresh_lead_lookup(key: &str) -> Option<Value> {
     for (id, ms) in REFRESH_LEAD_MS {
         if *id == key {
-            return Some(crate::js::number(*ms));
+            return Some(js_bridge::js::number(*ms));
         }
     }
     if OBJECT_PROTO_MEMBERS.contains(&key) {
@@ -367,7 +367,7 @@ pub fn get_refresh_lead_ms(provider: Value) -> Result<Value, String> {
     {
         return Ok(v);
     }
-    Ok(crate::js::number(300000.0))
+    Ok(js_bridge::js::number(300000.0))
 }
 
 // ---- parseVertexSaJson ------------------------------------------------------------
@@ -382,7 +382,7 @@ pub fn parse_vertex_sa_json_value(parsed: Value) -> Result<Value, String> {
         return Ok(Value::Null);
     }
     let is_sa = safe_prop(&parsed, "type")
-        .and_then(crate::js::string_units)
+        .and_then(js_bridge::js::string_units)
         .is_some_and(|u| units_is(&u, "service_account"));
     if !is_sa {
         return Ok(Value::Null);
@@ -416,7 +416,7 @@ fn prop_or_throw<'a>(v: &'a Value, key: &str) -> Result<Option<&'a Value>, Strin
 fn field(v: &Value, key: &str) -> Result<Value, String> {
     Ok(prop_or_throw(v, key)?
         .cloned()
-        .unwrap_or_else(crate::js::undefined))
+        .unwrap_or_else(js_bridge::js::undefined))
 }
 
 /// `formatProviderCredentials(provider, credentials)` — the `log?.warn?.`

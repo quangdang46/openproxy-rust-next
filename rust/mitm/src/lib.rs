@@ -1403,10 +1403,4 @@ pub fn quote_ps(value: serde_json::Value) -> Result<serde_json::Value, String> {
 #[cfg(feature = "napi-compat")]
 mod napi;
 #[cfg(feature = "napi-compat")]
-pub mod js;
-#[cfg(feature = "napi-compat")]
 pub mod port;
-#[cfg(feature = "napi-compat")]
-pub mod utf16;
-#[cfg(feature = "napi-compat")]
-pub(crate) mod wire;

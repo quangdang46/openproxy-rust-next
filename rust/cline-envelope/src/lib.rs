@@ -68,16 +68,9 @@
 //! see the feature comment in `Cargo.toml`.
 
 #[cfg(feature = "napi-compat")]
-pub mod js;
-#[cfg(feature = "napi-compat")]
 mod napi;
 #[cfg(feature = "napi-compat")]
 pub mod port;
-#[cfg(feature = "napi-compat")]
-pub mod utf16;
-#[cfg(feature = "napi-compat")]
-pub(crate) mod wire;
-
 use std::sync::OnceLock;
 
 use serde_json::Value;

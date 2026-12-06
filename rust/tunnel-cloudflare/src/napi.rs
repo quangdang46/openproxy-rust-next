@@ -3,10 +3,7 @@
 
 use napi_derive::napi;
 
-pub mod js;
 pub mod port;
-pub mod utf16;
-
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
     payload
         .downcast_ref::<&str>()
@@ -43,7 +40,7 @@ async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -
 pub fn get_download_status() -> napi::Result<String> {
     run(move || {
         let out = port::get_download_status()?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -52,7 +49,7 @@ pub fn get_download_status() -> napi::Result<String> {
 pub async fn ensure_cloudflared() -> napi::Result<String> {
     run_async(async move {
         let out = port::ensure_cloudflared().await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -61,9 +58,9 @@ pub async fn ensure_cloudflared() -> napi::Result<String> {
 #[napi(js_name = "spawnCloudflared")]
 pub async fn spawn_cloudflared(_tunnel_token: String) -> napi::Result<String> {
     run_async(async move {
-        let _tunnel_token = crate::js::from_json(&_tunnel_token)?;
+        let _tunnel_token = js_bridge::js::from_json(&_tunnel_token)?;
         let out = port::spawn_cloudflared(_tunnel_token).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -73,7 +70,7 @@ pub async fn spawn_cloudflared(_tunnel_token: String) -> napi::Result<String> {
 pub fn is_cloudflared_running() -> napi::Result<String> {
     run(move || {
         let out = port::is_cloudflared_running()?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -81,9 +78,9 @@ pub fn is_cloudflared_running() -> napi::Result<String> {
 #[napi(js_name = "probeUrlAlive")]
 pub async fn probe_url_alive(url: String) -> napi::Result<String> {
     run_async(async move {
-        let url = crate::js::from_json(&url)?;
+        let url = js_bridge::js::from_json(&url)?;
         let out = port::probe_url_alive(url).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -92,10 +89,10 @@ pub async fn probe_url_alive(url: String) -> napi::Result<String> {
 #[napi(js_name = "waitForHealth")]
 pub async fn wait_for_health(_url: String, _cancel_token: String) -> napi::Result<String> {
     run_async(async move {
-        let _url = crate::js::from_json(&_url)?;
-        let _cancel_token = crate::js::from_json(&_cancel_token)?;
+        let _url = js_bridge::js::from_json(&_url)?;
+        let _cancel_token = js_bridge::js::from_json(&_cancel_token)?;
         let out = port::wait_for_health(_url, _cancel_token).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -105,7 +102,7 @@ pub async fn wait_for_health(_url: String, _cancel_token: String) -> napi::Resul
 pub fn get_tunnel_service() -> napi::Result<String> {
     run(move || {
         let out = port::get_tunnel_service()?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -114,7 +111,7 @@ pub fn get_tunnel_service() -> napi::Result<String> {
 pub fn is_tunnel_manually_disabled() -> napi::Result<String> {
     run(move || {
         let out = port::is_tunnel_manually_disabled()?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -123,7 +120,7 @@ pub fn is_tunnel_manually_disabled() -> napi::Result<String> {
 pub fn is_tunnel_reconnecting() -> napi::Result<String> {
     run(move || {
         let out = port::is_tunnel_reconnecting()?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -132,7 +129,7 @@ pub fn is_tunnel_reconnecting() -> napi::Result<String> {
 pub async fn get_tunnel_status() -> napi::Result<String> {
     run_async(async move {
         let out = port::get_tunnel_status().await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -142,7 +139,7 @@ pub async fn get_tunnel_status() -> napi::Result<String> {
 pub fn load_pid() -> napi::Result<String> {
     run(move || {
         let out = port::load_pid()?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -150,8 +147,8 @@ pub fn load_pid() -> napi::Result<String> {
 #[napi(js_name = "clearPid")]
 pub fn clear_pid(expected_pid: String) -> napi::Result<String> {
     run(move || {
-        let expected_pid = crate::js::from_json(&expected_pid)?;
+        let expected_pid = js_bridge::js::from_json(&expected_pid)?;
         let out = port::clear_pid(expected_pid)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }

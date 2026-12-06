@@ -10,7 +10,7 @@
 use serde_json::{Map, Value};
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 /// `a?.b` / member access: primitives yield undefined.
@@ -66,8 +66,8 @@ const CN_BASES: RegionBases = RegionBases {
 fn to_property_key(v: &Value) -> String {
     match v {
         Value::String(s) => s.clone(),
-        Value::Number(_) => crate::js::as_number(v)
-            .map(crate::js::number_to_string)
+        Value::Number(_) => js_bridge::js::as_number(v)
+            .map(js_bridge::js::number_to_string)
             .unwrap_or_default(),
         Value::Bool(b) => b.to_string(),
         Value::Null => "null".into(),
@@ -78,8 +78,8 @@ fn to_property_key(v: &Value) -> String {
                 other if is_undef(other) => String::new(),
                 Value::String(s) => s.clone(),
                 Value::Bool(b) => b.to_string(),
-                Value::Number(_) => crate::js::as_number(x)
-                    .map(crate::js::number_to_string)
+                Value::Number(_) => js_bridge::js::as_number(x)
+                    .map(js_bridge::js::number_to_string)
                     .unwrap_or_default(),
                 Value::Array(_) | Value::Object(_) => "[object Object]".into(),
             })
@@ -187,7 +187,7 @@ fn member<'a>(
 pub fn qoder_open_api_base(region: Value) -> Result<Value, String> {
     match member(&region_kind(&region), |b| b.open_api) {
         Some(s) => Ok(Value::String(s.into())),
-        None => Ok(crate::js::undefined()),
+        None => Ok(js_bridge::js::undefined()),
     }
 }
 
@@ -225,7 +225,7 @@ pub fn qoder_refresh_token_url(region: Value) -> Result<Value, String> {
 pub fn qoder_login_url(region: Value) -> Result<Value, String> {
     match member(&region_kind(&region), |b| b.login) {
         Some(s) => Ok(Value::String(s.into())),
-        None => Ok(crate::js::undefined()),
+        None => Ok(js_bridge::js::undefined()),
     }
 }
 
@@ -233,7 +233,7 @@ pub fn qoder_login_url(region: Value) -> Result<Value, String> {
 pub fn qoder_website_url(region: Value) -> Result<Value, String> {
     match member(&region_kind(&region), |b| b.website) {
         Some(s) => Ok(Value::String(s.into())),
-        None => Ok(crate::js::undefined()),
+        None => Ok(js_bridge::js::undefined()),
     }
 }
 
@@ -297,7 +297,7 @@ fn static_model_config(key: &str, display_name: &str) -> Value {
     m.insert("display_name".into(), Value::String(display_name.into()));
     m.insert("is_vl".into(), Value::Bool(true));
     m.insert("is_reasoning".into(), Value::Bool(true));
-    m.insert("max_input_tokens".into(), crate::js::number(180000.0));
+    m.insert("max_input_tokens".into(), js_bridge::js::number(180000.0));
     Value::Object(m)
 }
 

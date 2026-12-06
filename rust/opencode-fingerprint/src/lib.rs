@@ -69,13 +69,9 @@ use serde_json::{Map, Value};
 
 // `js`/`port` are pure (serde_json + js-bridge only) and always compiled —
 // the typed API is built on `port`.
-mod js;
 mod port;
 #[cfg(feature = "napi-compat")]
 mod napi;
-#[cfg(feature = "napi-compat")]
-pub mod utf16;
-
 // ---- ToolAliasMap -------------------------------------------------------------
 
 /// Rename map produced by [`conceal_fingerprint_tool_names`] and consumed by

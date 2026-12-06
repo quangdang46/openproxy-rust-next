@@ -3,7 +3,6 @@
 
 use napi_derive::napi;
 
-pub mod js;
 pub mod port;
 
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
@@ -29,7 +28,7 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 #[napi(js_name = "isDirectConnect")]
 pub fn is_direct_connect(url: String) -> napi::Result<bool> {
     run(move || {
-        let url = crate::js::from_json(&url)?;
+        let url = js_bridge::js::from_json(&url)?;
         let out = port::is_direct_connect(url);
         Ok(out)
     })

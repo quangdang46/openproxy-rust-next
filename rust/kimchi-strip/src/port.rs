@@ -37,7 +37,7 @@ pub fn strip_reasoning_content(mut body: serde_json::Value) -> Result<serde_json
             continue;
         }
         if let Some(serde_json::Value::String(rc)) = m.get("reasoning_content")
-            && crate::utf16::units(rc).len() > REASONING_PLACEHOLDER_MAX_LEN
+            && js_bridge::utf16::units(rc).len() > REASONING_PLACEHOLDER_MAX_LEN
         {
             strip.push(i);
         }

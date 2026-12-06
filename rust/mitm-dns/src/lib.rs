@@ -6,10 +6,7 @@
 //! `napi-compat` feature for the JS transition; `js-bridge` is a
 //! plain dependency.
 
-pub mod js;
 pub mod port;
-#[cfg(feature = "napi-compat")]
-pub mod wire;
 #[cfg(feature = "napi-compat")]
 mod napi;
 

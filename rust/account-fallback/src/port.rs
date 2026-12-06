@@ -30,7 +30,7 @@ use crate::time::{epoch_to_iso, js_date_parse_str, js_date_parse_units, time_cli
 // ---- shared JS-semantics helpers (same conventions as sibling crates) ---------
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -46,9 +46,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
@@ -69,11 +69,11 @@ fn js_truthy(v: &Value) -> bool {
         "undefined" => false,
         "object" => !v.is_null(),
         "boolean" => matches!(v, Value::Bool(true)),
-        "number" => crate::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
+        "number" => js_bridge::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .is_some_and(|s| s != "0"),
-        "string" => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        "string" => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
         _ => false,
     }
 }
@@ -116,7 +116,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
         "object" => {
             if v.is_null() {
                 Some("null".encode_utf16().collect())
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 Some(units)
             } else if marker(v, "$date").is_some() {
                 // Date#toString is locale/TZ dependent; only ever feeds
@@ -140,7 +140,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
                     bytes
                         .iter()
                         .map(|b| {
-                            crate::js::as_number(b)
+                            js_bridge::js::as_number(b)
                                 .map(|n| {
                                     if !n.is_finite() {
                                         0u8
@@ -177,7 +177,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
             }
         }
         "number" => Some(
-            crate::js::number_to_string(crate::js::as_number(v).unwrap_or(f64::NAN))
+            js_bridge::js::number_to_string(js_bridge::js::as_number(v).unwrap_or(f64::NAN))
                 .encode_utf16()
                 .collect(),
         ),
@@ -190,7 +190,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
             .encode_utf16()
             .collect(),
         ),
-        "string" => Some(crate::js::string_units(v).unwrap_or_default()),
+        "string" => Some(js_bridge::js::string_units(v).unwrap_or_default()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .map(|s| s.encode_utf16().collect()),
@@ -204,9 +204,9 @@ fn js_to_number(v: &Value) -> f64 {
         "object" => {
             if v.is_null() {
                 0.0
-            } else if let Some(n) = crate::js::as_number(v) {
+            } else if let Some(n) = js_bridge::js::as_number(v) {
                 n
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 js_str_to_number(&String::from_utf16_lossy(&units))
             } else if let Some(d) = marker(v, "$date").and_then(|d| d.as_str()) {
                 js_date_parse_str(d)
@@ -214,7 +214,7 @@ fn js_to_number(v: &Value) -> f64 {
                 js_str_to_number(&js_to_string(v))
             }
         }
-        "number" => crate::js::as_number(v).unwrap_or(f64::NAN),
+        "number" => js_bridge::js::as_number(v).unwrap_or(f64::NAN),
         "boolean" => {
             if matches!(v, Value::Bool(true)) {
                 1.0
@@ -223,7 +223,7 @@ fn js_to_number(v: &Value) -> f64 {
             }
         }
         "string" => js_str_to_number(&String::from_utf16_lossy(
-            &crate::js::string_units(v).unwrap_or_default(),
+            &js_bridge::js::string_units(v).unwrap_or_default(),
         )),
         "bigint" => f64::NAN,
         _ => f64::NAN,
@@ -298,7 +298,7 @@ fn js_add(a: &Value, b: &Value) -> Result<Value, String> {
         // lossy string feeds only `js_date_parse_str` → NaN.
         return Ok(Value::String(format!("{sa}{sb}")));
     }
-    Ok(crate::js::number(js_to_number(a) + js_to_number(b)))
+    Ok(js_bridge::js::number(js_to_number(a) + js_to_number(b)))
 }
 
 /// Does this operand's ToPrimitive yield a String (→ `+` concatenates)?
@@ -307,7 +307,7 @@ fn js_add(a: &Value, b: &Value) -> Result<Value, String> {
 fn add_side_is_string(v: &Value) -> bool {
     match js_typeof(v) {
         "string" => true,
-        "object" => !v.is_null() && crate::js::as_number(v).is_none(),
+        "object" => !v.is_null() && js_bridge::js::as_number(v).is_none(),
         _ => false,
     }
 }
@@ -315,7 +315,7 @@ fn add_side_is_string(v: &Value) -> bool {
 /// Render a numeric-side primitive for `+` string concat.
 fn number_prim_string(v: &Value) -> String {
     match js_typeof(v) {
-        "number" => crate::js::number_to_string(crate::js::as_number(v).unwrap_or(f64::NAN)),
+        "number" => js_bridge::js::number_to_string(js_bridge::js::as_number(v).unwrap_or(f64::NAN)),
         "boolean" => {
             if matches!(v, Value::Bool(true)) {
                 "1".into()
@@ -328,7 +328,7 @@ fn number_prim_string(v: &Value) -> String {
             if v.is_null() {
                 "0".into()
             } else {
-                crate::js::number_to_string(js_to_number(v))
+                js_bridge::js::number_to_string(js_to_number(v))
             }
         }
         _ => js_to_string(v),
@@ -345,14 +345,14 @@ fn strict_eq(a: &Value, b: &Value) -> bool {
     match ta {
         "number" => {
             let (x, y) = (
-                crate::js::as_number(a).unwrap_or(f64::NAN),
-                crate::js::as_number(b).unwrap_or(f64::NAN),
+                js_bridge::js::as_number(a).unwrap_or(f64::NAN),
+                js_bridge::js::as_number(b).unwrap_or(f64::NAN),
             );
             x == y // NaN !== NaN; -0 === +0
         }
         "string" => {
-            crate::js::string_units(a).unwrap_or_default()
-                == crate::js::string_units(b).unwrap_or_default()
+            js_bridge::js::string_units(a).unwrap_or_default()
+                == js_bridge::js::string_units(b).unwrap_or_default()
         }
         "boolean" => matches!(a, Value::Bool(true)) == matches!(b, Value::Bool(true)),
         "bigint" => {
@@ -366,7 +366,7 @@ fn strict_eq(a: &Value, b: &Value) -> bool {
 }
 
 fn strict_eq_num(a: &Value, n: f64) -> bool {
-    js_typeof(a) == "number" && crate::js::as_number(a) == Some(n)
+    js_typeof(a) == "number" && js_bridge::js::as_number(a) == Some(n)
 }
 
 /// `now` arg: explicit epoch-ms value, or — when omitted (`$undefined`, as the
@@ -392,7 +392,7 @@ fn write_json(v: &Value, out: &mut String) -> Result<(), String> {
         Value::Number(n) => {
             let f = n.as_f64().unwrap_or(f64::NAN);
             if f.is_finite() {
-                out.push_str(&crate::js::number_to_string(f));
+                out.push_str(&js_bridge::js::number_to_string(f));
             } else {
                 out.push_str("null");
             }
@@ -439,15 +439,15 @@ fn write_json(v: &Value, out: &mut String) -> Result<(), String> {
                     out.push_str("]}");
                     return Ok(());
                 }
-                if let Some(n) = crate::js::as_number(v) {
+                if let Some(n) = js_bridge::js::as_number(v) {
                     if n.is_finite() {
-                        out.push_str(&crate::js::number_to_string(n));
+                        out.push_str(&js_bridge::js::number_to_string(n));
                     } else {
                         out.push_str("null");
                     }
                     return Ok(());
                 }
-                if let Some(s) = crate::js::string_units(v) {
+                if let Some(s) = js_bridge::js::string_units(v) {
                     out.push_str(
                         &serde_json::to_string(&String::from_utf16_lossy(&s)).unwrap_or_default(),
                     );
@@ -581,7 +581,7 @@ fn is_markerish(v: &Value) -> bool {
 fn spread_pairs(v: &Value) -> Vec<(String, Value)> {
     match js_typeof(v) {
         "string" => {
-            let units = crate::js::string_units(v).unwrap_or_default();
+            let units = js_bridge::js::string_units(v).unwrap_or_default();
             units
                 .iter()
                 .enumerate()
@@ -609,7 +609,7 @@ fn spread_pairs(v: &Value) -> Vec<(String, Value)> {
                     .map(|(i, b)| {
                         (
                             i.to_string(),
-                            crate::js::number(crate::js::as_number(b).unwrap_or(0.0)),
+                            js_bridge::js::number(js_bridge::js::as_number(b).unwrap_or(0.0)),
                         )
                     })
                     .collect();
@@ -657,9 +657,9 @@ fn member_read<'a>(v: &'a Value, key: &str) -> Result<Option<&'a Value>, String>
 fn js_date_get_time(v: &Value) -> Result<f64, String> {
     match js_typeof(v) {
         "bigint" => Err("TypeError: Cannot convert a BigInt value to a number".into()),
-        "number" => Ok(time_clip(crate::js::as_number(v).unwrap_or(f64::NAN))),
+        "number" => Ok(time_clip(js_bridge::js::as_number(v).unwrap_or(f64::NAN))),
         "string" => Ok(js_date_parse_units(
-            &crate::js::string_units(v).unwrap_or_default(),
+            &js_bridge::js::string_units(v).unwrap_or_default(),
         )),
         "boolean" => Ok(if matches!(v, Value::Bool(true)) {
             1.0
@@ -671,10 +671,10 @@ fn js_date_get_time(v: &Value) -> Result<f64, String> {
             if v.is_null() {
                 return Ok(0.0);
             }
-            if let Some(n) = crate::js::as_number(v) {
+            if let Some(n) = js_bridge::js::as_number(v) {
                 return Ok(time_clip(n));
             }
-            if let Some(units) = crate::js::string_units(v) {
+            if let Some(units) = js_bridge::js::string_units(v) {
                 return Ok(js_date_parse_units(&units));
             }
             if let Some(d) = marker(v, "$date").and_then(|d| d.as_str()) {
@@ -888,7 +888,7 @@ pub fn get_quota_cooldown(backoff_level: Value) -> Result<Value, String> {
     };
     let level = js_max(0.0, diff);
     let cooldown = js_min(BACKOFF_BASE * 2f64.powf(level), BACKOFF_MAX);
-    Ok(crate::js::number(cooldown))
+    Ok(js_bridge::js::number(cooldown))
 }
 
 /// Shared decision logic for `checkFallbackError` / `applyErrorState`.
@@ -902,7 +902,7 @@ fn fallback_decision(
     let lower: Vec<u16> = if !js_truthy(error_text) {
         vec![]
     } else if js_typeof(error_text) == "string" {
-        js_lower_units(&crate::js::string_units(error_text).unwrap_or_default())
+        js_lower_units(&js_bridge::js::string_units(error_text).unwrap_or_default())
     } else {
         let json = js_json_stringify(error_text)?.ok_or_else(|| {
             "TypeError: Cannot read properties of undefined (reading 'toLowerCase')".to_string()
@@ -929,13 +929,13 @@ fn fallback_decision(
                     let cooldown = quota_cooldown_from_level(new_level);
                     let mut o = Map::new();
                     o.insert("shouldFallback".into(), Value::Bool(true));
-                    o.insert("cooldownMs".into(), crate::js::number(cooldown));
-                    o.insert("newBackoffLevel".into(), crate::js::number(new_level));
+                    o.insert("cooldownMs".into(), js_bridge::js::number(cooldown));
+                    o.insert("newBackoffLevel".into(), js_bridge::js::number(new_level));
                     return Ok(Value::Object(o));
                 }
                 let mut o = Map::new();
                 o.insert("shouldFallback".into(), Value::Bool(true));
-                o.insert("cooldownMs".into(), crate::js::number(rule.cooldown_ms));
+                o.insert("cooldownMs".into(), js_bridge::js::number(rule.cooldown_ms));
                 o.insert("modelScoped".into(), Value::Bool(rule.model_scoped));
                 return Ok(Value::Object(o));
             }
@@ -943,7 +943,7 @@ fn fallback_decision(
         // Status rule: rule.status === status (strict).
         if let Some(rs) = rule.status {
             let status_is_num =
-                js_typeof(status) == "number" && crate::js::as_number(status) == Some(rs as f64);
+                js_typeof(status) == "number" && js_bridge::js::as_number(status) == Some(rs as f64);
             if status_is_num {
                 if rule.backoff {
                     let sum = js_add(backoff_level, &Value::from(1))?;
@@ -951,13 +951,13 @@ fn fallback_decision(
                     let cooldown = quota_cooldown_from_level(new_level);
                     let mut o = Map::new();
                     o.insert("shouldFallback".into(), Value::Bool(true));
-                    o.insert("cooldownMs".into(), crate::js::number(cooldown));
-                    o.insert("newBackoffLevel".into(), crate::js::number(new_level));
+                    o.insert("cooldownMs".into(), js_bridge::js::number(cooldown));
+                    o.insert("newBackoffLevel".into(), js_bridge::js::number(new_level));
                     return Ok(Value::Object(o));
                 }
                 let mut o = Map::new();
                 o.insert("shouldFallback".into(), Value::Bool(true));
-                o.insert("cooldownMs".into(), crate::js::number(rule.cooldown_ms));
+                o.insert("cooldownMs".into(), js_bridge::js::number(rule.cooldown_ms));
                 return Ok(Value::Object(o));
             }
         }
@@ -971,14 +971,14 @@ fn fallback_decision(
     if in_4xx && !excluded {
         let mut o = Map::new();
         o.insert("shouldFallback".into(), Value::Bool(false));
-        o.insert("cooldownMs".into(), crate::js::number(0.0));
+        o.insert("cooldownMs".into(), js_bridge::js::number(0.0));
         o.insert("requestScoped".into(), Value::Bool(true));
         return Ok(Value::Object(o));
     }
 
     let mut o = Map::new();
     o.insert("shouldFallback".into(), Value::Bool(true));
-    o.insert("cooldownMs".into(), crate::js::number(TRANSIENT));
+    o.insert("cooldownMs".into(), js_bridge::js::number(TRANSIENT));
     Ok(Value::Object(o))
 }
 
@@ -1035,7 +1035,7 @@ pub fn is_account_unavailable(unavailable_until: Value, now: Value) -> Result<Va
 /// `getUnavailableUntil(cooldownMs)` — now injected.
 pub fn get_unavailable_until(cooldown_ms: Value, now: Value) -> Result<Value, String> {
     let now_ms = resolve_now(&now);
-    let sum = js_add(&crate::js::number(now_ms), &cooldown_ms)?;
+    let sum = js_add(&js_bridge::js::number(now_ms), &cooldown_ms)?;
     let ms = date_from_add_result(&sum)?;
     let iso = epoch_to_iso(ms)?;
     Ok(Value::String(iso))
@@ -1044,7 +1044,7 @@ pub fn get_unavailable_until(cooldown_ms: Value, now: Value) -> Result<Value, St
 /// `new Date(x)` where x is the result of `Date.now() + cooldownMs`.
 fn date_from_add_result(sum: &Value) -> Result<f64, String> {
     match js_typeof(sum) {
-        "number" => Ok(time_clip(crate::js::as_number(sum).unwrap_or(f64::NAN))),
+        "number" => Ok(time_clip(js_bridge::js::as_number(sum).unwrap_or(f64::NAN))),
         "string" => Ok(js_date_parse_str(&js_to_string(sum))),
         "bigint" => Err("TypeError: Cannot convert a BigInt value to a number".into()),
         "undefined" => Ok(f64::NAN),
@@ -1106,7 +1106,7 @@ fn iterable_items(v: &Value) -> Result<Vec<Value>, String> {
             if let Value::Array(items) = v {
                 return Ok(items.clone());
             }
-            if let Some(units) = crate::js::string_units(v) {
+            if let Some(units) = js_bridge::js::string_units(v) {
                 return Ok(units_to_codepoints(&units));
             }
             if let Some(m) = marker(v, "$map").and_then(|m| m.as_array()) {
@@ -1132,7 +1132,7 @@ fn iterable_items(v: &Value) -> Result<Vec<Value>, String> {
             Err("TypeError: accounts is not iterable".into())
         }
         "string" => Ok(units_to_codepoints(
-            &crate::js::string_units(v).unwrap_or_default(),
+            &js_bridge::js::string_units(v).unwrap_or_default(),
         )),
         _ => Err("TypeError: accounts is not iterable".into()),
     }
@@ -1185,13 +1185,13 @@ pub fn format_retry_after(rate_limited_until: Value, now: Value) -> Result<Value
     let s = js_fmod(total_sec, 60.0);
     let mut parts: Vec<String> = vec![];
     if h > 0.0 {
-        parts.push(format!("{}h", crate::js::number_to_string(h)));
+        parts.push(format!("{}h", js_bridge::js::number_to_string(h)));
     }
     if m > 0.0 {
-        parts.push(format!("{}m", crate::js::number_to_string(m)));
+        parts.push(format!("{}m", js_bridge::js::number_to_string(m)));
     }
     if s > 0.0 || parts.is_empty() {
-        parts.push(format!("{}s", crate::js::number_to_string(s)));
+        parts.push(format!("{}s", js_bridge::js::number_to_string(s)));
     }
     Ok(Value::String(format!("reset after {}", parts.join(" "))))
 }
@@ -1323,7 +1323,7 @@ fn object_entries(v: &Value) -> Vec<(String, Value)> {
             own_pairs(v)
         }
         "string" => {
-            let units = crate::js::string_units(v).unwrap_or_default();
+            let units = js_bridge::js::string_units(v).unwrap_or_default();
             units
                 .iter()
                 .enumerate()
@@ -1349,7 +1349,7 @@ pub fn build_model_lock_update(
 ) -> Result<Value, String> {
     let key_units = lock_key_units(&model);
     let now_ms = resolve_now(&now);
-    let sum = js_add(&crate::js::number(now_ms), &cooldown_ms)?;
+    let sum = js_add(&js_bridge::js::number(now_ms), &cooldown_ms)?;
     let ms = date_from_add_result(&sum)?;
     let iso = epoch_to_iso(ms)?;
     // Emit $utf16obj when the key isn't well-formed UTF-8.
@@ -1439,7 +1439,7 @@ pub fn reset_account_state(account: Value) -> Result<Value, String> {
         &account,
         &[
             ("rateLimitedUntil", Value::Null),
-            ("backoffLevel", crate::js::number(0.0)),
+            ("backoffLevel", js_bridge::js::number(0.0)),
             ("lastError", Value::Null),
             ("status", Value::String("active".into())),
         ],
@@ -1458,7 +1458,7 @@ pub fn apply_error_state(
     }
     let backoff_level = match member_read(&account, "backoffLevel")? {
         Some(v) if js_truthy(v) => v.clone(),
-        _ => crate::js::number(0.0),
+        _ => js_bridge::js::number(0.0),
     };
     // checkFallbackError(status, errorText, backoffLevel) — provider defaults null.
     let fb = fallback_decision(&status, &error_text, &backoff_level, &Value::Null)?;
@@ -1469,7 +1469,7 @@ pub fn apply_error_state(
     };
     let now_ms = resolve_now(&now);
     let rate_limited = if js_to_number(&cooldown_ms) > 0.0 {
-        let sum = js_add(&crate::js::number(now_ms), &cooldown_ms)?;
+        let sum = js_add(&js_bridge::js::number(now_ms), &cooldown_ms)?;
         let ms = date_from_add_result(&sum)?;
         Value::String(epoch_to_iso(ms)?)
     } else {

@@ -12,7 +12,7 @@
 use serde_json::{Map, Value};
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -28,9 +28,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
@@ -49,7 +49,7 @@ fn member_get<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
         for pair in entries {
             if let Some(arr) = pair.as_array()
                 && arr.len() == 2
-                && let Some(u) = crate::js::string_units(&arr[0])
+                && let Some(u) = js_bridge::js::string_units(&arr[0])
                 && u == ku
             {
                 return Some(&arr[1]);
@@ -62,7 +62,7 @@ fn member_get<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
 
 fn js_to_number(v: &Value) -> f64 {
     match js_typeof(v) {
-        "number" => crate::js::as_number(v).unwrap_or(f64::NAN),
+        "number" => js_bridge::js::as_number(v).unwrap_or(f64::NAN),
         "boolean" => {
             if matches!(v, Value::Bool(true)) {
                 1.0
@@ -70,12 +70,12 @@ fn js_to_number(v: &Value) -> f64 {
                 0.0
             }
         }
-        "string" => js_str_to_number(&crate::js::string_units(v).unwrap_or_default()),
+        "string" => js_str_to_number(&js_bridge::js::string_units(v).unwrap_or_default()),
         "undefined" => f64::NAN,
         "object" => {
             if v.is_null() {
                 0.0
-            } else if let Some(u) = crate::js::string_units(v) {
+            } else if let Some(u) = js_bridge::js::string_units(v) {
                 js_str_to_number(&u)
             } else {
                 f64::NAN
@@ -137,7 +137,7 @@ fn b_len(v: &Value) -> Result<f64, String> {
         return Err("TypeError: Cannot read properties of undefined (reading 'length')".into());
     }
     match js_typeof(v) {
-        "string" => Ok(crate::js::string_units(v).unwrap_or_default().len() as f64),
+        "string" => Ok(js_bridge::js::string_units(v).unwrap_or_default().len() as f64),
         "object" => {
             if let Value::Array(a) = v {
                 return Ok(a.len() as f64);
@@ -186,12 +186,12 @@ fn idx_eq(v: &Value, i: usize, want: u8) -> bool {
                 member_get(v, &i.to_string()).cloned()
             }
         }
-        "string" => crate::js::string_units(v)
-            .and_then(|u| u.get(i).map(|&c| crate::js::utf16_string(&[c]))),
+        "string" => js_bridge::js::string_units(v)
+            .and_then(|u| u.get(i).map(|&c| js_bridge::js::utf16_string(&[c]))),
         _ => None,
     };
     match elem {
-        Some(e) => js_typeof(&e) == "number" && crate::js::as_number(&e) == Some(want as f64),
+        Some(e) => js_typeof(&e) == "number" && js_bridge::js::as_number(&e) == Some(want as f64),
         None => false,
     }
 }
@@ -286,7 +286,7 @@ fn b_to_string(v: &Value, start: f64, end: f64) -> Result<String, String> {
             }
             Ok("[object Object]".into())
         }
-        "string" => Ok(crate::js::string_units(v)
+        "string" => Ok(js_bridge::js::string_units(v)
             .map(|u| String::from_utf16_lossy(&u))
             .unwrap_or_default()),
         "number" | "bigint" => {
@@ -307,11 +307,11 @@ fn b_to_string(v: &Value, start: f64, end: f64) -> Result<String, String> {
 
 fn js_plain_string(v: &Value) -> String {
     match js_typeof(v) {
-        "string" => crate::js::string_units(v)
+        "string" => js_bridge::js::string_units(v)
             .map(|u| String::from_utf16_lossy(&u))
             .unwrap_or_default(),
-        "number" => crate::js::as_number(v)
-            .map(crate::js::number_to_string)
+        "number" => js_bridge::js::as_number(v)
+            .map(js_bridge::js::number_to_string)
             .unwrap_or_default(),
         "boolean" => v.as_bool().unwrap_or(false).to_string(),
         "object" if v.is_null() => String::new(),
@@ -430,7 +430,7 @@ fn idx_or(b: &Value, i: usize) -> u32 {
             }
             0
         }
-        "string" => crate::js::string_units(b)
+        "string" => js_bridge::js::string_units(b)
             .and_then(|u| u.get(i).copied())
             .map(|c| to_int32(js_str_to_number(&[c])) as u32)
             .unwrap_or(0),
@@ -486,7 +486,7 @@ fn idx_num(b: &Value, i: usize) -> f64 {
                     .unwrap_or(f64::NAN)
             }
         }
-        "string" => crate::js::string_units(b)
+        "string" => js_bridge::js::string_units(b)
             .and_then(|u| u.get(i).copied())
             .map(|c| {
                 let n = js_str_to_number(&[c]);

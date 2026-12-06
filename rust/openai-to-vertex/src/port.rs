@@ -32,12 +32,12 @@ fn js_truthy(v: &Value) -> bool {
         Value::Array(_) => true,
         Value::Object(m) if m.len() == 1 => {
             if m.contains_key("$num") {
-                return crate::js::as_number(v)
+                return js_bridge::js::as_number(v)
                     .map(|f| f != 0.0 && !f.is_nan())
                     .unwrap_or(false);
             }
             if m.contains_key("$utf16") {
-                return crate::js::string_units(v).is_some_and(|u| !u.is_empty());
+                return js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty());
             }
             if let Some(Value::String(digits)) = m.get("$bigint") {
                 return digits != "0";

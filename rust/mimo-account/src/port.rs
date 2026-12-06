@@ -18,9 +18,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else {
                 "object"
@@ -35,10 +35,10 @@ fn js_falsy(v: &Value) -> bool {
         "object" => v.is_null(),
         "boolean" => !v.as_bool().unwrap_or(false),
         "number" => {
-            let n = crate::js::as_number(v).unwrap_or(f64::NAN);
+            let n = js_bridge::js::as_number(v).unwrap_or(f64::NAN);
             n == 0.0 || n.is_nan()
         }
-        "string" => crate::js::string_units(v)
+        "string" => js_bridge::js::string_units(v)
             .map(|u| u.is_empty())
             .unwrap_or_else(|| v.as_str().map(|s| s.is_empty()).unwrap_or(false)),
         _ => false,
@@ -53,7 +53,7 @@ fn js_to_string(v: &Value) -> String {
         "object" => {
             if v.is_null() {
                 "null".to_string()
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 String::from_utf16_lossy(&units)
             } else if let Some(items) = v.as_array() {
                 items
@@ -72,8 +72,8 @@ fn js_to_string(v: &Value) -> String {
             }
         }
         "boolean" => v.as_bool().unwrap_or(false).to_string(),
-        "number" => crate::js::number_to_string(crate::js::as_number(v).unwrap_or(f64::NAN)),
-        "string" => crate::js::string_units(v)
+        "number" => js_bridge::js::number_to_string(js_bridge::js::as_number(v).unwrap_or(f64::NAN)),
+        "string" => js_bridge::js::string_units(v)
             .map(|u| String::from_utf16_lossy(&u))
             .unwrap_or_default(),
         _ => String::new(),

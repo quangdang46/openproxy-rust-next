@@ -11,9 +11,8 @@ use serde_json::{Map, Value, json};
 use std::collections::HashSet;
 use std::sync::LazyLock;
 
-use crate::js;
-use crate::utf16;
-
+use js_bridge::js;
+use js_bridge::utf16;
 /// `cx` (codex) registry model ids whose entries carry `responsesLite: true`,
 /// generated from `getProviderModels("cx")` at record time
 /// (`open-sse/providers/registry/codex.js` via `withCodexReviewModels` +

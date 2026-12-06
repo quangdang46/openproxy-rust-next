@@ -12,7 +12,7 @@ use serde_json::{Map, Value};
 // ---- shared JS-semantics helpers (same conventions as sibling crates) ---------
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -28,9 +28,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
@@ -51,11 +51,11 @@ fn js_truthy(v: &Value) -> bool {
         "undefined" => false,
         "object" => !v.is_null(),
         "boolean" => matches!(v, Value::Bool(true)),
-        "number" => crate::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
+        "number" => js_bridge::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .is_some_and(|s| s != "0"),
-        "string" => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        "string" => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
         _ => false,
     }
 }
@@ -70,7 +70,7 @@ fn safe_prop<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
 
 /// `v === "literal"` — strict equality, string type required (UTF-16 units).
 fn is_str(v: &Value, s: &str) -> bool {
-    js_typeof(v) == "string" && crate::js::string_units(v).is_some_and(|u| units_is(&u, s))
+    js_typeof(v) == "string" && js_bridge::js::string_units(v).is_some_and(|u| units_is(&u, s))
 }
 
 fn units_is(u: &[u16], s: &str) -> bool {
@@ -147,7 +147,7 @@ fn collapse_js_ws(units: &[u16]) -> Vec<u16> {
 
 /// JS `String(value)` / `${value}` for the wire domain, as UTF-16 units.
 fn js_to_string_units(v: &Value) -> Vec<u16> {
-    if let Some(u) = crate::js::string_units(v) {
+    if let Some(u) = js_bridge::js::string_units(v) {
         return u;
     }
     match js_typeof(v) {
@@ -158,8 +158,8 @@ fn js_to_string_units(v: &Value) -> Vec<u16> {
             "false"
         }),
         "number" => {
-            let n = crate::js::as_number(v).unwrap_or(f64::NAN);
-            u16s(&crate::js::number_to_string(n))
+            let n = js_bridge::js::as_number(v).unwrap_or(f64::NAN);
+            u16s(&js_bridge::js::number_to_string(n))
         }
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
@@ -186,7 +186,7 @@ fn js_to_string_units(v: &Value) -> Vec<u16> {
                     let bytes: Vec<u8> = arr
                         .iter()
                         .map(|b| {
-                            crate::js::as_number(b)
+                            js_bridge::js::as_number(b)
                                 .map(|n| {
                                     if !n.is_finite() {
                                         0u8
@@ -205,8 +205,8 @@ fn js_to_string_units(v: &Value) -> Vec<u16> {
                         if i > 0 {
                             out.push(0x2C);
                         }
-                        let n = crate::js::as_number(b).unwrap_or(f64::NAN);
-                        out.extend(u16s(&crate::js::number_to_string(n)));
+                        let n = js_bridge::js::as_number(b).unwrap_or(f64::NAN);
+                        out.extend(u16s(&js_bridge::js::number_to_string(n)));
                     }
                     out
                 }
@@ -302,14 +302,14 @@ fn strict_eq(a: &Value, b: &Value) -> bool {
     }
     match ta {
         "number" => {
-            let (x, y) = (crate::js::as_number(a), crate::js::as_number(b));
+            let (x, y) = (js_bridge::js::as_number(a), js_bridge::js::as_number(b));
             match (x, y) {
                 (Some(x), Some(y)) => x == y && !x.is_nan() && !y.is_nan(),
                 _ => false,
             }
         }
-        "string" => crate::js::string_units(a)
-            .zip(crate::js::string_units(b))
+        "string" => js_bridge::js::string_units(a)
+            .zip(js_bridge::js::string_units(b))
             .is_some_and(|(x, y)| x == y),
         "bigint" => marker(a, "$bigint") == marker(b, "$bigint"),
         "undefined" => true,
@@ -333,7 +333,7 @@ fn same_value_zero(a: &Value, b: &Value) -> bool {
     }
     if js_typeof(a) == "number"
         && js_typeof(b) == "number"
-        && let (Some(x), Some(y)) = (crate::js::as_number(a), crate::js::as_number(b))
+        && let (Some(x), Some(y)) = (js_bridge::js::as_number(a), js_bridge::js::as_number(b))
     {
         return x.is_nan() && y.is_nan();
     }
@@ -396,7 +396,7 @@ fn js_json_string_array(items: &[Value]) -> String {
         if i > 0 {
             out.push(',');
         }
-        let units = crate::js::string_units(item).unwrap_or_default();
+        let units = js_bridge::js::string_units(item).unwrap_or_default();
         out.push_str(&js_json_quote_units(&units));
     }
     out.push(']');
@@ -588,7 +588,7 @@ pub fn plan_bulk_add(
     {
         for n in items {
             if js_typeof(n) == "string" {
-                let units = crate::js::string_units(n).unwrap_or_default();
+                let units = js_bridge::js::string_units(n).unwrap_or_default();
                 used.push(String::from_utf16_lossy(&units).to_lowercase());
             } else {
                 used.push(String::new());
@@ -652,7 +652,7 @@ pub fn cn(classes: Option<Vec<serde_json::Value>>) -> Result<serde_json::Value, 
         joined.extend(js_to_string_units(&c));
     }
     let collapsed = collapse_js_ws(&joined);
-    Ok(crate::js::utf16_string(trim_units(&collapsed)))
+    Ok(js_bridge::js::utf16_string(trim_units(&collapsed)))
 }
 
 // ---- connectionStatus.js --------------------------------------------------------
@@ -764,7 +764,7 @@ pub fn get_deactivated_provider_ids(
     let mut out = Vec::new();
     for (_, i) in indexed.into_iter().chain(rest.into_iter().map(|i| (0, i))) {
         if totals[i] > 0 && actives[i] == 0 {
-            out.push(crate::js::utf16_string(&keys[i]));
+            out.push(js_bridge::js::utf16_string(&keys[i]));
         }
     }
     Ok(set_marker(out))
@@ -818,7 +818,7 @@ fn normalize_allow_entries(list: &Value) -> Vec<Value> {
         if js_typeof(item) != "string" {
             continue;
         }
-        let units = crate::js::string_units(item).unwrap_or_default();
+        let units = js_bridge::js::string_units(item).unwrap_or_default();
         let trimmed = trim_units(&units);
         if trimmed.is_empty() {
             continue;
@@ -828,7 +828,7 @@ fn normalize_allow_entries(list: &Value) -> Vec<Value> {
             continue;
         }
         seen.push(key);
-        out.push(crate::js::utf16_string(trimmed));
+        out.push(js_bridge::js::utf16_string(trimmed));
     }
     out
 }
@@ -845,7 +845,7 @@ pub fn key_access_from_columns(
 ) -> Result<serde_json::Value, String> {
     // `restrictedCol === 1 || restrictedCol === true`
     let restricted = (js_typeof(&restricted_col) == "number"
-        && crate::js::as_number(&restricted_col) == Some(1.0))
+        && js_bridge::js::as_number(&restricted_col) == Some(1.0))
         || restricted_col == Value::Bool(true);
     if !restricted {
         let mut o = Map::new();
@@ -856,7 +856,7 @@ pub fn key_access_from_columns(
     // `typeof allowCol === "string" && allowCol` → JSON.parse try/catch.
     let mut parsed = Value::Array(vec![]);
     if js_typeof(&allow_col) == "string"
-        && let Some(units) = crate::js::string_units(&allow_col)
+        && let Some(units) = js_bridge::js::string_units(&allow_col)
         && !units.is_empty()
     {
         parsed = js_json_parse_str(&units).unwrap_or(Value::Array(vec![]));
@@ -953,7 +953,7 @@ pub fn validate_key_access_input(input: serde_json::Value) -> Result<serde_json:
     }
     // `e.trim().length > 256` — JS .length counts UTF-16 units.
     if allow_items.iter().any(|e| {
-        crate::js::string_units(e)
+        js_bridge::js::string_units(e)
             .map(|u| trim_units(&u).len() > KEY_ACCESS_MAX_ENTRY_LENGTH)
             .unwrap_or(false)
     }) {
@@ -999,7 +999,7 @@ fn prop_or_throw(v: &Value, key: &str) -> Result<Value, String> {
     }
     Ok(safe_prop(v, key)
         .cloned()
-        .unwrap_or_else(crate::js::undefined))
+        .unwrap_or_else(js_bridge::js::undefined))
 }
 
 /// `{ ...model, name }` — object spread preserving key order, JS semantics
@@ -1039,7 +1039,7 @@ fn spread_with_name(model: &Value, name: &Value) -> Value {
         }
         "string" => {
             // {..."ab"} → {"0":"a","1":"b"} — iterates code points.
-            if let Some(units) = crate::js::string_units(model) {
+            if let Some(units) = js_bridge::js::string_units(model) {
                 let s = String::from_utf16_lossy(&units);
                 for (i, c) in s.chars().enumerate() {
                     o.insert(i.to_string(), Value::String(c.to_string()));
@@ -1117,8 +1117,8 @@ pub fn apply_qoder_model_names(
             continue;
         }
         names.set(
-            id.unwrap_or_else(crate::js::undefined),
-            name.unwrap_or_else(crate::js::undefined),
+            id.unwrap_or_else(js_bridge::js::undefined),
+            name.unwrap_or_else(js_bridge::js::undefined),
         );
     }
     // `models.map(...)` — array required.
@@ -1136,7 +1136,7 @@ pub fn apply_qoder_model_names(
         }
         let id = safe_prop(m, "id")
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         if let Some(name) = names.get(&id) {
             out.push(spread_with_name(m, name));
         } else {
@@ -1169,7 +1169,7 @@ pub fn get_provider_custom_model_rows(
     };
     let custom_models = get("customModels", Value::Array(vec![]));
     let model_aliases = get("modelAliases", Value::Object(Map::new()));
-    let provider_alias = get("providerAlias", crate::js::undefined());
+    let provider_alias = get("providerAlias", js_bridge::js::undefined());
     let built_in_models = get("builtInModels", Value::Array(vec![]));
     let kind_type = get("type", Value::String("llm".into()));
     let include_legacy = get("includeLegacyAliases", Value::Bool(true));
@@ -1189,7 +1189,7 @@ pub fn get_provider_custom_model_rows(
         built_in_ids.push(
             safe_prop(m, "id")
                 .cloned()
-                .unwrap_or_else(crate::js::undefined),
+                .unwrap_or_else(js_bridge::js::undefined),
         );
     }
     let built_in_has = |v: &Value| built_in_ids.iter().any(|x| same_value_zero(x, v));
@@ -1199,7 +1199,7 @@ pub fn get_provider_custom_model_rows(
         Value::Array(a) => a.clone(),
         Value::String(_) => {
             // for..of string yields code points.
-            let units = crate::js::string_units(&custom_models).unwrap_or_default();
+            let units = js_bridge::js::string_units(&custom_models).unwrap_or_default();
             String::from_utf16_lossy(&units)
                 .chars()
                 .map(|c| Value::String(c.to_string()))
@@ -1233,7 +1233,7 @@ pub fn get_provider_custom_model_rows(
             Value::Object(_) => safe_prop(model, "id"),
             _ => None,
         };
-        let id_v = id_prop.cloned().unwrap_or_else(crate::js::undefined);
+        let id_v = id_prop.cloned().unwrap_or_else(js_bridge::js::undefined);
         if !js_truthy(&id_v) {
             continue;
         }
@@ -1241,7 +1241,7 @@ pub fn get_provider_custom_model_rows(
             Value::Object(_) => safe_prop(model, "providerAlias"),
             _ => None,
         };
-        let pa_v = pa.cloned().unwrap_or_else(crate::js::undefined);
+        let pa_v = pa.cloned().unwrap_or_else(js_bridge::js::undefined);
         if !strict_eq(&pa_v, &provider_alias) {
             continue;
         }
@@ -1273,7 +1273,7 @@ pub fn get_provider_custom_model_rows(
         let mut row = Map::new();
         row.insert("id".into(), id_v);
         row.insert("name".into(), name_v);
-        row.insert("fullModel".into(), crate::js::utf16_string(&full));
+        row.insert("fullModel".into(), js_bridge::js::utf16_string(&full));
         row.insert("source".into(), Value::String("custom".into()));
         row.insert("type".into(), row_type);
         rows.push(Value::Object(row));
@@ -1301,11 +1301,11 @@ pub fn get_provider_custom_model_rows(
             .collect(),
         Value::String(_) => {
             // Object.entries("ab") → [["0","a"],["1","b"]] per code unit.
-            crate::js::string_units(&aliases_src)
+            js_bridge::js::string_units(&aliases_src)
                 .unwrap_or_default()
                 .iter()
                 .enumerate()
-                .map(|(i, u)| (i.to_string(), crate::js::utf16_string(&[*u])))
+                .map(|(i, u)| (i.to_string(), js_bridge::js::utf16_string(&[*u])))
                 .collect()
         }
         _ => Vec::new(),
@@ -1317,7 +1317,7 @@ pub fn get_provider_custom_model_rows(
         if js_typeof(&full_model) != "string" {
             continue;
         }
-        let fm_units = crate::js::string_units(&full_model).unwrap_or_default();
+        let fm_units = js_bridge::js::string_units(&full_model).unwrap_or_default();
         if fm_units.len() < prefix.len() || fm_units[..prefix.len()] != prefix[..] {
             continue;
         }
@@ -1325,7 +1325,7 @@ pub fn get_provider_custom_model_rows(
         if id_units.is_empty() {
             continue;
         }
-        let id_str = crate::js::utf16_string(id_units);
+        let id_str = js_bridge::js::utf16_string(id_units);
         if built_in_has(&id_str) {
             continue;
         }
@@ -1384,7 +1384,7 @@ fn set_items(iterable: &Value) -> Result<Vec<Value>, String> {
         Value::Array(a) => Ok(a.clone()),
         Value::String(_) => {
             // new Set("ab") iterates code points.
-            let units = crate::js::string_units(iterable).unwrap_or_default();
+            let units = js_bridge::js::string_units(iterable).unwrap_or_default();
             Ok(String::from_utf16_lossy(&units)
                 .chars()
                 .map(|c| Value::String(c.to_string()))
@@ -1484,16 +1484,16 @@ pub fn update_proxy_pool_selection(
     }
     let id = safe_prop(&arg2, "id")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let anchor_id = safe_prop(&arg2, "anchorId")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let checked = safe_prop(&arg2, "checked")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let shift_key = safe_prop(&arg2, "shiftKey")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
 
     // `const ids = pools.map(pool => pool.id)` — runs before getVisible.
     let pool_items = pools_method_array(&pools, "map")?;

@@ -10,7 +10,7 @@
 use serde_json::{Map, Value};
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn js_truthy(v: &Value) -> bool {
@@ -141,7 +141,7 @@ fn js_string(v: &Value) -> String {
         // only reach here through array join where null → "".
         Value::Bool(b) => b.to_string(),
         Value::Number(_) => {
-            crate::js::number_to_string(crate::js::as_number(v).unwrap_or(f64::NAN))
+            js_bridge::js::number_to_string(js_bridge::js::as_number(v).unwrap_or(f64::NAN))
         }
         Value::String(s) => s.clone(),
         Value::Array(a) => a.iter().map(js_string).collect::<Vec<_>>().join(","),
@@ -179,7 +179,7 @@ fn spread_object(src: Option<&Value>) -> Value {
 }
 
 fn set_num(out: &mut Map<String, Value>, key: &str, v: f64) {
-    out.insert(key.to_string(), crate::js::number(v));
+    out.insert(key.to_string(), js_bridge::js::number(v));
 }
 
 /// Port of `canonicalizeQoderUsage` (`open-sse/shared/qoder/sse.js:23`).

@@ -30,11 +30,11 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 #[napi(js_name = "getThinkingLevels")]
 pub fn get_thinking_levels(provider: String, model: String, caps: String) -> napi::Result<String> {
     run(move || {
-        let provider = crate::js::from_json(&provider)?;
-        let model = crate::js::from_json(&model)?;
-        let caps = crate::js::from_json(&caps)?;
+        let provider = js_bridge::js::from_json(&provider)?;
+        let model = js_bridge::js::from_json(&model)?;
+        let caps = js_bridge::js::from_json(&caps)?;
         let out = port::get_thinking_levels(provider, model, caps)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -44,7 +44,7 @@ pub fn get_thinking_levels(provider: String, model: String, caps: String) -> nap
 #[napi(js_name = "kiroEffortPath")]
 pub fn kiro_effort_path(model: String) -> napi::Result<String> {
     run(move || {
-        let model = crate::js::from_json(&model)?;
-        crate::js::to_json(&port::kiro_effort_path(&model))
+        let model = js_bridge::js::from_json(&model)?;
+        js_bridge::js::to_json(&port::kiro_effort_path(&model))
     })
 }

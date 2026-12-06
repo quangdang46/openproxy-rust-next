@@ -26,7 +26,7 @@ fn gemini_request_minimal_shape() {
         &json!(5),
         &json!(true),
         &json!(null),
-        &json!({"now": 1767225600000, "uuids": [], "rands": [], "thoughtSigs": {}}),
+        &json!({"now": 1767225600000_i64, "uuids": [], "rands": [], "thoughtSigs": {}}),
     )
     .unwrap();
     assert_eq!(out["model"], json!("gemini-2.5-pro"));

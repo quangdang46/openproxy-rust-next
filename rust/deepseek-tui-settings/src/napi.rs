@@ -3,7 +3,6 @@
 
 use napi_derive::napi;
 
-pub mod js;
 pub mod port;
 
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
@@ -44,10 +43,10 @@ pub async fn get() -> napi::Result<String> {
         let mut stdout = String::new();
         let (ret, error): (serde_json::Value, Option<String>) = match port::get(&mut stdout).await {
             Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-            Err(e) => (crate::js::undefined(), Some(e)),
+            Err(e) => (js_bridge::js::undefined(), Some(e)),
         };
         let mut after = serde_json::Map::new();
-        crate::js::to_json(
+        js_bridge::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
         )
     })
@@ -58,15 +57,15 @@ pub async fn get() -> napi::Result<String> {
 #[napi(js_name = "POST")]
 pub async fn post(request: String) -> napi::Result<String> {
     run_async(async move {
-        let request = crate::js::from_json(&request)?;
+        let request = js_bridge::js::from_json(&request)?;
         let mut stdout = String::new();
         let (ret, error): (serde_json::Value, Option<String>) =
             match port::post(request, &mut stdout).await {
                 Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-                Err(e) => (crate::js::undefined(), Some(e)),
+                Err(e) => (js_bridge::js::undefined(), Some(e)),
             };
         let mut after = serde_json::Map::new();
-        crate::js::to_json(
+        js_bridge::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
         )
     })
@@ -81,10 +80,10 @@ pub async fn delete() -> napi::Result<String> {
         let (ret, error): (serde_json::Value, Option<String>) =
             match port::delete(&mut stdout).await {
                 Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-                Err(e) => (crate::js::undefined(), Some(e)),
+                Err(e) => (js_bridge::js::undefined(), Some(e)),
             };
         let mut after = serde_json::Map::new();
-        crate::js::to_json(
+        js_bridge::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
         )
     })

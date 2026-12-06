@@ -28,7 +28,7 @@ const BACKGROUND_REFRESH_LEAD_MS: f64 = 30.0 * 60.0 * 1000.0;
 // ---- JS-semantics helpers (same conventions as sibling port crates) ----------
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -44,9 +44,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
@@ -68,11 +68,11 @@ fn js_truthy(v: &Value) -> bool {
         "undefined" => false,
         "object" => !v.is_null(),
         "boolean" => matches!(v, Value::Bool(true)),
-        "number" => crate::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
+        "number" => js_bridge::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .is_some_and(|s| s != "0"),
-        "string" => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        "string" => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
         _ => false,
     }
 }
@@ -93,7 +93,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
         "object" => {
             if v.is_null() {
                 Some("null".encode_utf16().collect())
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 Some(units)
             } else if marker(v, "$date").is_some() {
                 Some("Invalid Date".encode_utf16().collect())
@@ -124,7 +124,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
             }
         }
         "number" => Some(
-            crate::js::number_to_string(crate::js::as_number(v).unwrap_or(f64::NAN))
+            js_bridge::js::number_to_string(js_bridge::js::as_number(v).unwrap_or(f64::NAN))
                 .encode_utf16()
                 .collect(),
         ),
@@ -137,7 +137,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
             .encode_utf16()
             .collect(),
         ),
-        "string" => Some(crate::js::string_units(v).unwrap_or_default()),
+        "string" => Some(js_bridge::js::string_units(v).unwrap_or_default()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .map(|s| s.encode_utf16().collect()),
@@ -232,9 +232,9 @@ fn js_to_number(v: &Value) -> Result<f64, String> {
         "object" => {
             if v.is_null() {
                 Ok(0.0)
-            } else if let Some(n) = crate::js::as_number(v) {
+            } else if let Some(n) = js_bridge::js::as_number(v) {
                 Ok(n)
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 Ok(js_string_to_number(&String::from_utf16_lossy(&units)))
             } else if let Value::Array(items) = v {
                 // Number(array) → ToPrimitive → join(",") → ToNumber.
@@ -249,14 +249,14 @@ fn js_to_number(v: &Value) -> Result<f64, String> {
                 Ok(f64::NAN)
             }
         }
-        "number" => Ok(crate::js::as_number(v).unwrap_or(f64::NAN)),
+        "number" => Ok(js_bridge::js::as_number(v).unwrap_or(f64::NAN)),
         "boolean" => Ok(if matches!(v, Value::Bool(true)) {
             1.0
         } else {
             0.0
         }),
         "string" => Ok(js_string_to_number(&String::from_utf16_lossy(
-            &crate::js::string_units(v).unwrap_or_default(),
+            &js_bridge::js::string_units(v).unwrap_or_default(),
         ))),
         "bigint" => Err(
             "TypeError: Cannot mix BigInt and other types, use explicit conversions".to_string(),
@@ -267,7 +267,7 @@ fn js_to_number(v: &Value) -> Result<f64, String> {
 
 /// Decode a JS number result (`Value::Number`, `{"$num": …}`) to f64.
 fn value_as_f64(v: &Value) -> Option<f64> {
-    crate::js::as_number(v)
+    js_bridge::js::as_number(v)
 }
 
 /// `Date.now()` — real clock in production.
@@ -288,7 +288,7 @@ fn now_ms() -> f64 {
 /// is the defaulted `Date.now()`.
 pub fn select_connections_needing_refresh(
     connections: Value,
-    now_ms: Option<Value>,
+    now_ms_arg: Option<Value>,
 ) -> Result<Value, String> {
     // `if (!Array.isArray(connections) || connections.length === 0) return [];`
     let items = match &connections {
@@ -306,7 +306,7 @@ pub fn select_connections_needing_refresh(
         // `String(conn.authType || "").toLowerCase().replace(/_/g, "")`
         let auth_raw = safe_prop(conn, "authType")
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         let auth_type = if js_truthy(&auth_raw) {
             js_to_string(&auth_raw)
         } else {
@@ -324,7 +324,7 @@ pub fn select_connections_needing_refresh(
         // `if (!conn.refreshToken) continue;`
         let refresh_token = safe_prop(conn, "refreshToken")
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         if !js_truthy(&refresh_token) {
             continue;
         }
@@ -344,7 +344,7 @@ pub fn select_connections_needing_refresh(
         // `Number.isFinite(providerLead)` is then false → treated as 0.
         let provider = safe_prop(conn, "provider")
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         let provider_lead = tokenrefresh_rs::port::get_refresh_lead_ms(provider)?;
         let provider_lead = value_as_f64(&provider_lead).unwrap_or(0.0);
         let provider_lead = if provider_lead.is_finite() {
@@ -359,7 +359,7 @@ pub fn select_connections_needing_refresh(
         // exactly where JS performs the subtraction: a BigInt `nowMs` throws
         // only once a connection reaches this line, and `NaN` comparisons are
         // false, matching JS.
-        let now = match &now_ms {
+        let now = match &now_ms_arg {
             Some(v) if !is_undef(v) => js_to_number(v)?,
             _ => now_ms(),
         };

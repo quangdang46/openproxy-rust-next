@@ -15,7 +15,7 @@ use serde_json::Value;
 
 /// `v == null`: JS null or the `$undefined` wire marker.
 fn is_nullish(v: &Value) -> bool {
-    v.is_null() || crate::js::is_undefined(v)
+    v.is_null() || js_bridge::js::is_undefined(v)
 }
 
 /// JS `ToString(v)` for the primitives and plain structures JSON can carry.
@@ -23,7 +23,7 @@ fn to_js_string(v: &Value) -> String {
     match v {
         Value::Null => "null".to_string(),
         Value::Bool(b) => b.to_string(),
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Value::String(s) => s.clone(),
         Value::Array(a) => a
             .iter()
@@ -37,13 +37,13 @@ fn to_js_string(v: &Value) -> String {
             .collect::<Vec<_>>()
             .join(","),
         Value::Object(o) => {
-            if crate::js::is_undefined(v) {
+            if js_bridge::js::is_undefined(v) {
                 return "undefined".to_string();
             }
-            if let Some(n) = crate::js::as_number(v) {
-                return crate::js::number_to_string(n);
+            if let Some(n) = js_bridge::js::as_number(v) {
+                return js_bridge::js::number_to_string(n);
             }
-            if let Some(u) = crate::js::string_units(v) {
+            if let Some(u) = js_bridge::js::string_units(v) {
                 return String::from_utf16_lossy(&u);
             }
             if o.len() == 1 {
@@ -78,13 +78,13 @@ fn js_truthy(v: &Value) -> bool {
         Value::String(s) => !s.is_empty(),
         Value::Array(_) => true,
         Value::Object(o) => {
-            if crate::js::is_undefined(v) {
+            if js_bridge::js::is_undefined(v) {
                 return false;
             }
-            if let Some(n) = crate::js::as_number(v) {
+            if let Some(n) = js_bridge::js::as_number(v) {
                 return n != 0.0 && !n.is_nan();
             }
-            if let Some(u) = crate::js::string_units(v) {
+            if let Some(u) = js_bridge::js::string_units(v) {
                 return !u.is_empty();
             }
             if o.len() == 1
@@ -136,7 +136,7 @@ fn js_entries(v: &Value) -> Result<Vec<(String, Value)>, String> {
                     return Ok(units
                         .iter()
                         .enumerate()
-                        .map(|(i, &c)| (i.to_string(), crate::js::utf16_string(&[c])))
+                        .map(|(i, &c)| (i.to_string(), js_bridge::js::utf16_string(&[c])))
                         .collect());
                 }
                 if o.contains_key("$bytes") || o.contains_key("$buffer") {
@@ -191,11 +191,11 @@ fn js_entries(v: &Value) -> Result<Vec<(String, Value)>, String> {
             Ok(units
                 .iter()
                 .enumerate()
-                .map(|(i, &u)| (i.to_string(), crate::js::utf16_string(&[u])))
+                .map(|(i, &u)| (i.to_string(), js_bridge::js::utf16_string(&[u])))
                 .collect())
         }
         Value::Null => Err("TypeError: Cannot convert undefined or null to object".to_string()),
-        v if crate::js::is_undefined(v) => {
+        v if js_bridge::js::is_undefined(v) => {
             Err("TypeError: Cannot convert undefined or null to object".to_string())
         }
         _ => Ok(Vec::new()), // numbers, bools → no own enumerable keys
@@ -221,7 +221,7 @@ pub fn build_create_table_sql(
                 "TypeError: Cannot read properties of null (reading 'columns')".to_string(),
             );
         }
-        v if crate::js::is_undefined(v) => {
+        v if js_bridge::js::is_undefined(v) => {
             return Err(
                 "TypeError: Cannot read properties of undefined (reading 'columns')".to_string(),
             );
@@ -244,13 +244,13 @@ pub fn build_create_table_sql(
                 Some(
                     o.get("columns")
                         .cloned()
-                        .unwrap_or_else(crate::js::undefined),
+                        .unwrap_or_else(js_bridge::js::undefined),
                 )
             }
         }
-        _ => Some(crate::js::undefined()), // primitives: no 'columns' prop
+        _ => Some(js_bridge::js::undefined()), // primitives: no 'columns' prop
     };
-    let columns = columns.unwrap_or_else(crate::js::undefined);
+    let columns = columns.unwrap_or_else(js_bridge::js::undefined);
 
     let mut cols: Vec<String> = Vec::new();
     for (k, v) in js_entries(&columns)? {
@@ -273,9 +273,9 @@ pub fn build_create_table_sql(
         {
             o.get("primaryKey")
                 .cloned()
-                .unwrap_or_else(crate::js::undefined)
+                .unwrap_or_else(js_bridge::js::undefined)
         }
-        _ => crate::js::undefined(),
+        _ => js_bridge::js::undefined(),
     };
     if js_truthy(&primary_key) {
         cols.push(to_js_string(&primary_key));

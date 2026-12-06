@@ -8,7 +8,7 @@
 use serde_json::{Map, Value, json};
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -25,9 +25,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
@@ -49,11 +49,11 @@ fn js_truthy(v: &Value) -> bool {
         "undefined" => false,
         "object" => !v.is_null(),
         "boolean" => matches!(v, Value::Bool(true)),
-        "number" => crate::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
+        "number" => js_bridge::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .is_some_and(|s| s != "0"),
-        "string" => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        "string" => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
         _ => false,
     }
 }
@@ -112,7 +112,7 @@ fn js_to_string(v: &Value) -> String {
         "object" => {
             if v.is_null() {
                 "null".into()
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 String::from_utf16_lossy(&units)
             } else if marker(v, "$date").is_some() {
                 "Invalid Date".into()
@@ -135,7 +135,7 @@ fn js_to_string(v: &Value) -> String {
                 bytes
                     .iter()
                     .map(|b| {
-                        crate::js::as_number(b)
+                        js_bridge::js::as_number(b)
                             .map(|n| js_to_uint8(n).to_string())
                             .unwrap_or_default()
                     })
@@ -159,9 +159,9 @@ fn js_to_string(v: &Value) -> String {
                 }
             }
         }
-        "number" => crate::js::number_to_string(crate::js::as_number(v).unwrap_or(f64::NAN)),
+        "number" => js_bridge::js::number_to_string(js_bridge::js::as_number(v).unwrap_or(f64::NAN)),
         "boolean" => matches!(v, Value::Bool(true)).to_string(),
-        "string" => String::from_utf16_lossy(&crate::js::string_units(v).unwrap_or_default()),
+        "string" => String::from_utf16_lossy(&js_bridge::js::string_units(v).unwrap_or_default()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .unwrap_or_default()
@@ -184,9 +184,9 @@ fn js_to_number(v: &Value) -> f64 {
         "object" => {
             if v.is_null() {
                 0.0
-            } else if let Some(n) = crate::js::as_number(v) {
+            } else if let Some(n) = js_bridge::js::as_number(v) {
                 n
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 js_str_to_number(&String::from_utf16_lossy(&units))
             } else {
                 // ToNumber(object) → ToPrimitive → toString. Arrays join with
@@ -194,7 +194,7 @@ fn js_to_number(v: &Value) -> f64 {
                 js_str_to_number(&js_to_string(v))
             }
         }
-        "number" => crate::js::as_number(v).unwrap_or(f64::NAN),
+        "number" => js_bridge::js::as_number(v).unwrap_or(f64::NAN),
         "boolean" => {
             if matches!(v, Value::Bool(true)) {
                 1.0
@@ -203,7 +203,7 @@ fn js_to_number(v: &Value) -> f64 {
             }
         }
         "string" => js_str_to_number(&String::from_utf16_lossy(
-            &crate::js::string_units(v).unwrap_or_default(),
+            &js_bridge::js::string_units(v).unwrap_or_default(),
         )),
         "bigint" => f64::NAN, // Number(bigint) actually works in JS! see below
         _ => f64::NAN,
@@ -290,8 +290,8 @@ fn is_js_decimal_literal(s: &str) -> bool {
 /// `String(v)` as UTF-16 units (keeps lone surrogates exact).
 fn js_string_value(v: &Value) -> Vec<u16> {
     match js_typeof(v) {
-        "string" => crate::js::string_units(v).unwrap_or_default(),
-        "number" => crate::js::number_to_string(crate::js::as_number(v).unwrap_or(f64::NAN))
+        "string" => js_bridge::js::string_units(v).unwrap_or_default(),
+        "number" => js_bridge::js::number_to_string(js_bridge::js::as_number(v).unwrap_or(f64::NAN))
             .encode_utf16()
             .collect(),
         "boolean" => {
@@ -521,11 +521,11 @@ pub fn parse_grok_cli_models(data: Value) -> Result<Value, String> {
         // (raw value, no coercion; `id` fallback is the trimmed id string).
         let name_val = match nullish_prop(item, &["display_name", "displayName", "name"])? {
             Some(v) => v.clone(),
-            None => crate::js::utf16_string(&id_units),
+            None => js_bridge::js::utf16_string(&id_units),
         };
 
         let mut model = spread_js_ordered(item);
-        js_set(&mut model, "id", crate::js::utf16_string(&id_units));
+        js_set(&mut model, "id", js_bridge::js::utf16_string(&id_units));
         js_set(&mut model, "name", name_val);
 
         let context_length = chain_number(nullish_prop(
@@ -541,7 +541,7 @@ pub fn parse_grok_cli_models(data: Value) -> Result<Value, String> {
             js_set(
                 &mut model,
                 "contextLength",
-                crate::js::number(context_length),
+                js_bridge::js::number(context_length),
             );
         }
         let max_output = chain_number(nullish_prop(
@@ -549,7 +549,7 @@ pub fn parse_grok_cli_models(data: Value) -> Result<Value, String> {
             &["max_output_tokens", "maxOutputTokens"],
         )?);
         if max_output.is_finite() && max_output > 0.0 {
-            js_set(&mut model, "maxOutputTokens", crate::js::number(max_output));
+            js_set(&mut model, "maxOutputTokens", js_bridge::js::number(max_output));
         }
 
         if units_is(&id_units, GROK_CLI_MODEL) {
@@ -557,11 +557,11 @@ pub fn parse_grok_cli_models(data: Value) -> Result<Value, String> {
             // current value is JS-falsy (absent, 0, "", false, NaN, null).
             let cl = model.get("contextLength");
             if !cl.is_some_and(js_truthy) {
-                js_set(&mut model, "contextLength", crate::js::number(500000.0));
+                js_set(&mut model, "contextLength", js_bridge::js::number(500000.0));
             }
             let mo = model.get("maxOutputTokens");
             if !mo.is_some_and(js_truthy) {
-                js_set(&mut model, "maxOutputTokens", crate::js::number(64000.0));
+                js_set(&mut model, "maxOutputTokens", js_bridge::js::number(64000.0));
             }
         }
 

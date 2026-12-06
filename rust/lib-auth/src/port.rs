@@ -10,7 +10,7 @@
 use serde_json::{Value, json};
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn js_truthy(v: &Value) -> bool {
@@ -20,10 +20,10 @@ fn js_truthy(v: &Value) -> bool {
         Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0 && !f.is_nan()),
         Value::String(s) => !s.is_empty(),
         Value::Array(_) | Value::Object(_) => {
-            if let Some(f) = crate::js::as_number(v) {
+            if let Some(f) = js_bridge::js::as_number(v) {
                 return f != 0.0 && !f.is_nan();
             }
-            if let Some(u) = crate::js::string_units(v) {
+            if let Some(u) = js_bridge::js::string_units(v) {
                 return !u.is_empty();
             }
             !is_undef(v)
@@ -147,7 +147,7 @@ fn js_get(v: &Value, key: &str) -> Option<Value> {
             if let Some(i) = array_index(key) {
                 return a.get(i).map(|x| {
                     if is_undef(x) {
-                        crate::js::undefined()
+                        js_bridge::js::undefined()
                     } else {
                         x.clone()
                     }
@@ -163,7 +163,7 @@ fn js_get(v: &Value, key: &str) -> Option<Value> {
             if let Some(i) = array_index(key) {
                 // UTF-16 code-unit indexing, not bytes/chars.
                 let units: Vec<u16> = s.encode_utf16().collect();
-                return units.get(i).map(|&u| crate::js::utf16_string(&[u]));
+                return units.get(i).map(|&u| js_bridge::js::utf16_string(&[u]));
             }
             if key == "length" {
                 return Some(json!(s.encode_utf16().count()));
@@ -188,7 +188,7 @@ fn js_to_string(v: &Value) -> String {
     match v {
         Value::Null => "null".to_string(),
         Value::Bool(b) => b.to_string(),
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Value::String(s) => s.clone(),
         Value::Array(a) => a
             .iter()
@@ -203,10 +203,10 @@ fn js_to_string(v: &Value) -> String {
             .join(","),
         Value::Object(o) => {
             if o.len() == 1 {
-                if let Some(x) = crate::js::as_number(v) {
-                    return crate::js::number_to_string(x);
+                if let Some(x) = js_bridge::js::as_number(v) {
+                    return js_bridge::js::number_to_string(x);
                 }
-                if let Some(u) = crate::js::string_units(v) {
+                if let Some(u) = js_bridge::js::string_units(v) {
                     return String::from_utf16_lossy(&u);
                 }
             }
@@ -586,12 +586,12 @@ fn pick_value(val: &Value) -> Value {
             .cloned()
             .map(|x| {
                 if is_undef(&x) {
-                    crate::js::undefined()
+                    js_bridge::js::undefined()
                 } else {
                     x
                 }
             })
-            .unwrap_or_else(crate::js::undefined)
+            .unwrap_or_else(js_bridge::js::undefined)
     } else {
         Value::String(js_to_string(val))
     }

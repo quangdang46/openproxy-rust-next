@@ -11,11 +11,7 @@
 //! `src/napi.rs`/`src/wire.rs` stay behind `napi-compat`;
 //! `js-bridge` is a plain dependency.
 
-pub mod js;
 pub mod port;
-pub mod utf16;
-#[cfg(feature = "napi-compat")]
-pub mod wire;
 #[cfg(feature = "napi-compat")]
 mod napi;
 

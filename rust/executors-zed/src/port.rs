@@ -9,8 +9,7 @@
 
 use serde_json::{Map, Value, json};
 
-use crate::js;
-
+use js_bridge::js;
 // ─── normalizeZedProvider ────────────────────────────────────────────────────
 
 /// Port of `normalizeZedProvider` (`oracle.mjs`).

@@ -16,7 +16,7 @@ use serde_json::{Map, Value, json};
 use std::sync::LazyLock;
 
 static DATA: LazyLock<Value> = LazyLock::new(|| {
-    crate::js::from_json(include_str!("../pricing-data.json")).expect("pricing-data.json")
+    js_bridge::js::from_json(include_str!("../pricing-data.json")).expect("pricing-data.json")
 });
 
 fn free_namespaces() -> &'static [Value] {
@@ -67,7 +67,7 @@ pub fn table_pattern_pricing() -> Value {
 // ---- JS value helpers --------------------------------------------------------
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn js_truthy(v: &Value) -> bool {
@@ -90,7 +90,7 @@ fn js_truthy(v: &Value) -> bool {
                     .map(|s| !s.trim_start_matches('-').trim_start_matches('0').is_empty())
                     .unwrap_or(true);
             }
-            if let Some(u) = crate::js::string_units(v) {
+            if let Some(u) = js_bridge::js::string_units(v) {
                 return !u.is_empty();
             }
             true
@@ -101,13 +101,13 @@ fn js_truthy(v: &Value) -> bool {
 /// Named property read on a plain data object; `$undefined` counts as absent.
 fn prop<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
     match v {
-        Value::Object(m) => m.get(key).filter(|x| !crate::js::is_undefined(x)),
+        Value::Object(m) => m.get(key).filter(|x| !js_bridge::js::is_undefined(x)),
         _ => None,
     }
 }
 
 fn units_of(v: &Value) -> Option<Vec<u16>> {
-    crate::js::string_units(v)
+    js_bridge::js::string_units(v)
 }
 
 fn units_to_string(u: &[u16]) -> String {
@@ -139,7 +139,7 @@ fn js_to_string(v: &Value) -> Result<String, String> {
     match v {
         Value::Null => Ok("null".into()),
         Value::Bool(b) => Ok(b.to_string()),
-        Value::Number(n) => Ok(crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))),
+        Value::Number(n) => Ok(js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))),
         Value::String(s) => Ok(s.clone()),
         Value::Array(a) => {
             // join(","): null and undefined elements become "".
@@ -464,7 +464,7 @@ impl Slot {
             }
             Slot::ObjProto => json!({}),
             Slot::FuncProto => json!({ "$function": "" }),
-            Slot::Undef => crate::js::undefined(),
+            Slot::Undef => js_bridge::js::undefined(),
         }
     }
 }
@@ -526,7 +526,7 @@ const STRICT_ACCESSOR_ERR: &str = "TypeError: 'caller', 'callee', and 'arguments
 /// Member lookup on `Function.prototype`.
 fn func_proto_lookup(key: &str) -> Result<Slot, String> {
     match key {
-        "length" => return Ok(Slot::Val(crate::js::number(0.0))),
+        "length" => return Ok(Slot::Val(js_bridge::js::number(0.0))),
         "name" => return Ok(Slot::Val(Value::String(String::new()))),
         "arguments" | "caller" => return Err(STRICT_ACCESSOR_ERR.to_string()),
         "call" => return Ok(func_member("call", 1.0)),
@@ -548,7 +548,7 @@ fn fn_lookup(
     key: &str,
 ) -> Result<Slot, String> {
     match key {
-        "length" => return Ok(Slot::Val(crate::js::number(arity))),
+        "length" => return Ok(Slot::Val(js_bridge::js::number(arity))),
         "name" => return Ok(Slot::Val(Value::String(func_name.to_string()))),
         "arguments" | "caller" => return Err(STRICT_ACCESSOR_ERR.to_string()),
         "prototype" => {
@@ -572,7 +572,7 @@ fn slot_lookup(recv: &Slot, key: &str) -> Result<Slot, String> {
     match recv {
         Slot::Val(v) => match v {
             Value::Object(m) => {
-                if let Some(x) = m.get(key).filter(|x| !crate::js::is_undefined(x)) {
+                if let Some(x) = m.get(key).filter(|x| !js_bridge::js::is_undefined(x)) {
                     return Ok(Slot::Val(x.clone()));
                 }
                 Ok(obj_proto_member(key).unwrap_or(Slot::Undef))
@@ -705,7 +705,7 @@ fn model_base(model: &Value) -> Result<Value, String> {
     let is_stringish = matches!(model, Value::String(_)) || units_of(model).is_some();
     let includes_hit = if is_stringish {
         let u = units_of(model).unwrap();
-        crate::utf16::index_of(&u, &crate::utf16::units("/"), 0).is_some()
+        js_bridge::utf16::index_of(&u, &js_bridge::utf16::units("/"), 0).is_some()
     } else {
         match model {
             Value::Array(a) => a.iter().any(|x| {
@@ -779,7 +779,7 @@ fn js_to_fixed(x: f64, f: usize) -> String {
         };
     }
     if x.abs() >= 1e21 {
-        return crate::js::number_to_string(x);
+        return js_bridge::js::number_to_string(x);
     }
     let neg = x < 0.0;
     let ax = x.abs();
@@ -821,7 +821,7 @@ fn js_to_fixed(x: f64, f: usize) -> String {
 /// `calculateCostFromTokens(tokens, pricing)`.
 pub fn calculate_cost_from_tokens(tokens: Value, pricing: Value) -> Result<Value, String> {
     if !js_truthy(&tokens) || !js_truthy(&pricing) {
-        return Ok(crate::js::number(0.0));
+        return Ok(js_bridge::js::number(0.0));
     }
     let input_tokens = or_chain(&tokens, &["prompt_tokens", "input_tokens"])?;
     let cached_tokens = or_chain(&tokens, &["cached_tokens", "cache_read_input_tokens"])?;
@@ -831,19 +831,19 @@ pub fn calculate_cost_from_tokens(tokens: Value, pricing: Value) -> Result<Value
 
     let pricing_input = prop(&pricing, "input")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let pricing_output = prop(&pricing, "output")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let pricing_cached = prop(&pricing, "cached")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let pricing_reasoning = prop(&pricing, "reasoning")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let pricing_cache_creation = prop(&pricing, "cache_creation")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
 
     // nonCachedInput = Math.max(0, input - cached - creation)
     let inner = js_sub(&input_tokens, &cached_tokens)?;
@@ -885,7 +885,7 @@ pub fn calculate_cost_from_tokens(tokens: Value, pricing: Value) -> Result<Value
         let rate = js_div(js_to_numeric(&src)?, Num::F(1_000_000.0))?;
         cost += js_mul(js_to_numeric(&cache_creation)?, rate)?;
     }
-    Ok(crate::js::number(cost))
+    Ok(js_bridge::js::number(cost))
 }
 
 /// `a || b || 0` over named props.
@@ -897,14 +897,14 @@ fn or_chain(v: &Value, keys: &[&str]) -> Result<Value, String> {
             return Ok(p.clone());
         }
     }
-    Ok(crate::js::number(0.0))
+    Ok(js_bridge::js::number(0.0))
 }
 
 /// `obj.key || 0` — single prop with falsy→0.
 fn or_default(v: &Value, key: &str) -> Result<Value, String> {
     match prop(v, key) {
         Some(p) if js_truthy(p) => Ok(p.clone()),
-        _ => Ok(crate::js::number(0.0)),
+        _ => Ok(js_bridge::js::number(0.0)),
     }
 }
 

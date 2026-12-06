@@ -10,7 +10,7 @@
 use serde_json::Value;
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn js_truthy(v: &Value) -> bool {
@@ -26,7 +26,7 @@ fn js_truthy(v: &Value) -> bool {
         Value::Object(o) => {
             // $num markers revive to numbers before truthiness is evaluated.
             if o.contains_key("$num")
-                && let Some(n) = crate::js::as_number(v)
+                && let Some(n) = js_bridge::js::as_number(v)
             {
                 return n != 0.0 && !n.is_nan();
             }
@@ -39,7 +39,7 @@ fn as_str(v: &Value) -> Option<String> {
     match v {
         Value::String(s) => Some(s.clone()),
         Value::Object(_) => {
-            crate::js::string_units(v).map(|u| String::from_utf16_lossy(&u).to_string())
+            js_bridge::js::string_units(v).map(|u| String::from_utf16_lossy(&u).to_string())
         }
         _ => None,
     }
@@ -50,7 +50,7 @@ fn as_str(v: &Value) -> Option<String> {
 fn prop<'a>(obj: &'a Value, key: &str) -> Option<&'a Value> {
     match obj {
         Value::Object(o) if !is_undef(obj) => {
-            if crate::js::string_units(obj).is_some() {
+            if js_bridge::js::string_units(obj).is_some() {
                 return None;
             }
             o.get(key)

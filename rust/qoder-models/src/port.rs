@@ -8,7 +8,7 @@
 use serde_json::{Map, Value};
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -25,9 +25,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
@@ -49,11 +49,11 @@ fn js_truthy(v: &Value) -> bool {
         "undefined" => false,
         "object" => !v.is_null(),
         "boolean" => matches!(v, Value::Bool(true)),
-        "number" => crate::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
+        "number" => js_bridge::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .is_some_and(|s| s.parse::<i128>().map(|n| n != 0).unwrap_or(true)),
-        "string" => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        "string" => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
         _ => false,
     }
 }
@@ -69,11 +69,11 @@ fn safe_prop<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
 /// `SameValueZero` for `Set.has`/`Set.add`/`new Set([...])`.
 fn same_value_zero(a: &Value, b: &Value) -> bool {
     match (js_typeof(a), js_typeof(b)) {
-        ("string", "string") => crate::js::string_units(a) == crate::js::string_units(b),
+        ("string", "string") => js_bridge::js::string_units(a) == js_bridge::js::string_units(b),
         ("number", "number") => {
             let (x, y) = (
-                crate::js::as_number(a).unwrap_or(f64::NAN),
-                crate::js::as_number(b).unwrap_or(f64::NAN),
+                js_bridge::js::as_number(a).unwrap_or(f64::NAN),
+                js_bridge::js::as_number(b).unwrap_or(f64::NAN),
             );
             x == y || (x.is_nan() && y.is_nan())
         }
@@ -132,7 +132,7 @@ fn not_iterable_msg(v: &Value) -> String {
     let desc = match js_typeof(v) {
         "number" => format!(
             "number {}",
-            crate::js::number_to_string(crate::js::as_number(v).unwrap_or(f64::NAN))
+            js_bridge::js::number_to_string(js_bridge::js::as_number(v).unwrap_or(f64::NAN))
         ),
         "boolean" => format!(
             "boolean {}",
@@ -155,7 +155,7 @@ fn for_of_items(v: &Value) -> Result<Vec<Value>, String> {
             // for..of iterates CODE POINTS; every item is a string → all
             // downstream `?.id`/destructure reads skip or yield chars.
             // Represent each code point as its own string value.
-            let units = crate::js::string_units(v).unwrap_or_default();
+            let units = js_bridge::js::string_units(v).unwrap_or_default();
             let mut items = Vec::new();
             let mut i = 0;
             while i < units.len() {
@@ -167,7 +167,7 @@ fn for_of_items(v: &Value) -> Result<Vec<Value>, String> {
                 } else {
                     1
                 };
-                items.push(crate::js::utf16_string(&units[i..i + cp_len]));
+                items.push(js_bridge::js::utf16_string(&units[i..i + cp_len]));
                 i += cp_len;
             }
             Ok(items)
@@ -192,8 +192,8 @@ fn for_of_items(v: &Value) -> Result<Vec<Value>, String> {
                     .map(|entry| {
                         let pair = entry.as_array().cloned().unwrap_or_default();
                         Value::Array(vec![
-                            pair.first().cloned().unwrap_or_else(crate::js::undefined),
-                            pair.get(1).cloned().unwrap_or_else(crate::js::undefined),
+                            pair.first().cloned().unwrap_or_else(js_bridge::js::undefined),
+                            pair.get(1).cloned().unwrap_or_else(js_bridge::js::undefined),
                         ])
                     })
                     .collect());
@@ -205,7 +205,7 @@ fn for_of_items(v: &Value) -> Result<Vec<Value>, String> {
                     .cloned()
                     .unwrap_or_default()
                     .into_iter()
-                    .map(|b| crate::js::number(crate::js::as_number(&b).unwrap_or(f64::NAN)))
+                    .map(|b| js_bridge::js::number(js_bridge::js::as_number(&b).unwrap_or(f64::NAN)))
                     .collect());
             }
             Err(not_iterable_msg(v))
@@ -246,7 +246,7 @@ fn models_map_ids(models: &Value) -> Result<Vec<Value>, String> {
         .map(|m| {
             safe_prop(m, "id")
                 .cloned()
-                .unwrap_or_else(crate::js::undefined)
+                .unwrap_or_else(js_bridge::js::undefined)
         })
         .collect())
 }
@@ -259,7 +259,7 @@ fn raw_configs_keys(raw_configs: &Value) -> Result<Vec<Value>, String> {
         return Err(ERR.into());
     }
     match raw_configs {
-        Value::Array(a) => Ok((0..a.len()).map(|i| crate::js::number(i as f64)).collect()),
+        Value::Array(a) => Ok((0..a.len()).map(|i| js_bridge::js::number(i as f64)).collect()),
         _ => {
             if let Some(map) = marker(raw_configs, "$map") {
                 // Map.keys() → key iterator.
@@ -273,7 +273,7 @@ fn raw_configs_keys(raw_configs: &Value) -> Result<Vec<Value>, String> {
                             .as_array()
                             .and_then(|p| p.first())
                             .cloned()
-                            .unwrap_or_else(crate::js::undefined)
+                            .unwrap_or_else(js_bridge::js::undefined)
                     })
                     .collect());
             }
@@ -287,7 +287,7 @@ fn raw_configs_keys(raw_configs: &Value) -> Result<Vec<Value>, String> {
                 .and_then(|b| b.as_array())
                 .map(|a| a.len())
                 .unwrap_or(0);
-            Ok((0..n).map(|i| crate::js::number(i as f64)).collect())
+            Ok((0..n).map(|i| js_bridge::js::number(i as f64)).collect())
         }
     }
 }
@@ -297,7 +297,7 @@ fn raw_configs_keys(raw_configs: &Value) -> Result<Vec<Value>, String> {
 fn destructure_pair(item: &Value) -> Result<(Value, Value), String> {
     const ERR: &str = ".for is not iterable";
     // String iteration yields code points — first two become key/cfg.
-    let units = crate::js::string_units(item);
+    let units = js_bridge::js::string_units(item);
     if let Some(units) = units {
         let mut chars = Vec::new();
         let mut i = 0;
@@ -310,12 +310,12 @@ fn destructure_pair(item: &Value) -> Result<(Value, Value), String> {
             } else {
                 1
             };
-            chars.push(crate::js::utf16_string(&units[i..i + cp_len]));
+            chars.push(js_bridge::js::utf16_string(&units[i..i + cp_len]));
             i += cp_len;
         }
         return Ok((
-            chars.first().cloned().unwrap_or_else(crate::js::undefined),
-            chars.get(1).cloned().unwrap_or_else(crate::js::undefined),
+            chars.first().cloned().unwrap_or_else(js_bridge::js::undefined),
+            chars.get(1).cloned().unwrap_or_else(js_bridge::js::undefined),
         ));
     }
     match js_typeof(item) {
@@ -325,15 +325,15 @@ fn destructure_pair(item: &Value) -> Result<(Value, Value), String> {
             }
             if let Value::Array(pair) = item {
                 return Ok((
-                    pair.first().cloned().unwrap_or_else(crate::js::undefined),
-                    pair.get(1).cloned().unwrap_or_else(crate::js::undefined),
+                    pair.first().cloned().unwrap_or_else(js_bridge::js::undefined),
+                    pair.get(1).cloned().unwrap_or_else(js_bridge::js::undefined),
                 ));
             }
             if let Some(set) = marker(item, "$set") {
                 let vals = set.as_array().cloned().unwrap_or_default();
                 return Ok((
-                    vals.first().cloned().unwrap_or_else(crate::js::undefined),
-                    vals.get(1).cloned().unwrap_or_else(crate::js::undefined),
+                    vals.first().cloned().unwrap_or_else(js_bridge::js::undefined),
+                    vals.get(1).cloned().unwrap_or_else(js_bridge::js::undefined),
                 ));
             }
             if let Some(map) = marker(item, "$map") {
@@ -344,8 +344,8 @@ fn destructure_pair(item: &Value) -> Result<(Value, Value), String> {
                     entries
                         .first()
                         .cloned()
-                        .unwrap_or_else(crate::js::undefined),
-                    entries.get(1).cloned().unwrap_or_else(crate::js::undefined),
+                        .unwrap_or_else(js_bridge::js::undefined),
+                    entries.get(1).cloned().unwrap_or_else(js_bridge::js::undefined),
                 ));
             }
             if marker(item, "$bytes").is_some() || marker(item, "$buffer").is_some() {
@@ -363,7 +363,7 @@ fn destructure_pair(item: &Value) -> Result<(Value, Value), String> {
 pub fn is_qoder_pat(token: Value) -> Result<Value, String> {
     let is_pat = match js_typeof(&token) {
         "string" => {
-            let units = crate::js::string_units(&token).unwrap_or_default();
+            let units = js_bridge::js::string_units(&token).unwrap_or_default();
             units.starts_with(&[b'p' as u16, b't' as u16, b'-' as u16])
         }
         _ => false,

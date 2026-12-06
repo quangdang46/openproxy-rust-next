@@ -133,13 +133,13 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::is_undefined(v) {
+            if js_bridge::js::is_undefined(v) {
                 "undefined"
             } else if marker(v, "$num").is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
-            } else if crate::js::string_units(v).is_some() {
+            } else if js_bridge::js::string_units(v).is_some() {
                 "string"
             } else {
                 "object"
@@ -158,8 +158,8 @@ fn js_truthy(v: &Value) -> bool {
         Value::Array(_) => true,
         Value::Object(_) => match js_typeof(v) {
             "undefined" => false,
-            "number" => crate::js::as_number(v).is_some_and(|f| f != 0.0 && !f.is_nan()),
-            "string" => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+            "number" => js_bridge::js::as_number(v).is_some_and(|f| f != 0.0 && !f.is_nan()),
+            "string" => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
             "bigint" => marker(v, "$bigint")
                 .and_then(Value::as_str)
                 .is_some_and(|s| s != "0"),
@@ -180,16 +180,16 @@ fn spread_props(raw: &Value) -> Vec<(String, Value)> {
     let mut out = Vec::new();
     match raw {
         Value::Object(o) => {
-            if crate::js::is_undefined(raw)
+            if js_bridge::js::is_undefined(raw)
                 || marker(raw, "$num").is_some()
                 || marker(raw, "$bigint").is_some()
             {
                 return out; // primitives: no own enumerable props
             }
-            if let Some(units) = crate::js::string_units(raw) {
+            if let Some(units) = js_bridge::js::string_units(raw) {
                 // String spread: one index per UTF-16 code unit.
                 for (i, u) in units.iter().enumerate() {
-                    out.push((i.to_string(), crate::js::utf16_string(&[*u])));
+                    out.push((i.to_string(), js_bridge::js::utf16_string(&[*u])));
                 }
                 return out;
             }
@@ -217,7 +217,7 @@ fn spread_props(raw: &Value) -> Vec<(String, Value)> {
         }
         Value::String(s) => {
             for (i, u) in s.encode_utf16().enumerate() {
-                out.push((i.to_string(), crate::js::utf16_string(&[u])));
+                out.push((i.to_string(), js_bridge::js::utf16_string(&[u])));
             }
         }
         _ => {}
@@ -255,7 +255,7 @@ pub fn merge_with_defaults(raw: serde_json::Value) -> Result<serde_json::Value, 
     // Fill keys still `undefined` (absent keys cannot occur: defaults seed them all).
     if let Some(defs) = defaults.as_object() {
         for (key, def_val) in defs {
-            let still_undefined = merged.get(key).is_none_or(crate::js::is_undefined);
+            let still_undefined = merged.get(key).is_none_or(js_bridge::js::is_undefined);
             if !still_undefined {
                 continue;
             }
@@ -263,7 +263,7 @@ pub fn merge_with_defaults(raw: serde_json::Value) -> Result<serde_json::Value, 
                 let url = merged.get("outboundProxyUrl");
                 let url_is_nonempty_string = url.is_some_and(|u| match u {
                     Value::String(s) => !js_trim(s).is_empty(),
-                    _ => crate::js::string_units(u).is_some_and(|units| {
+                    _ => js_bridge::js::string_units(u).is_some_and(|units| {
                         !js_trim(&String::from_utf16_lossy(&units)).is_empty()
                     }),
                 });

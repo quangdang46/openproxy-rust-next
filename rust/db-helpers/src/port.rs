@@ -11,14 +11,14 @@ use serde_json::Value;
 
 /// `str == null`: JS null or the `undefined` wire marker.
 fn is_nullish(v: &Value) -> bool {
-    v.is_null() || crate::js::is_undefined(v)
+    v.is_null() || js_bridge::js::is_undefined(v)
 }
 
 /// The JS string a wire value carries, plain or `$utf16`-marked.
 fn as_js_string(v: &Value) -> Option<String> {
     match v {
         Value::String(s) => Some(s.clone()),
-        _ => crate::js::string_units(v).map(|u| String::from_utf16_lossy(&u)),
+        _ => js_bridge::js::string_units(v).map(|u| String::from_utf16_lossy(&u)),
     }
 }
 
@@ -42,7 +42,7 @@ pub fn parse_json(
             if is_json_number(t)
                 && let Ok(n) = t.parse::<f64>()
             {
-                return Ok(crate::js::number(n));
+                return Ok(js_bridge::js::number(n));
             }
             Ok(fallback.unwrap_or(Value::Null))
         }
@@ -118,7 +118,7 @@ fn write_json(v: &Value, out: &mut String) {
         Value::Number(n) => {
             let f = n.as_f64().unwrap_or(f64::NAN);
             if f.is_finite() {
-                out.push_str(&crate::js::number_to_string(f));
+                out.push_str(&js_bridge::js::number_to_string(f));
             } else {
                 out.push_str("null");
             }
@@ -139,9 +139,9 @@ fn write_json(v: &Value, out: &mut String) {
         }
         Value::Object(o) => {
             if o.len() == 1 {
-                if let Some(n) = crate::js::as_number(v) {
+                if let Some(n) = js_bridge::js::as_number(v) {
                     if n.is_finite() {
-                        out.push_str(&crate::js::number_to_string(n));
+                        out.push_str(&js_bridge::js::number_to_string(n));
                     } else {
                         out.push_str("null");
                     }
@@ -172,11 +172,11 @@ fn write_json(v: &Value, out: &mut String) {
 }
 
 fn is_undefined_marker(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn string_units_string(v: &Value) -> Option<String> {
-    crate::js::string_units(v).map(|u| String::from_utf16_lossy(&u))
+    js_bridge::js::string_units(v).map(|u| String::from_utf16_lossy(&u))
 }
 
 /// Port of `stripNullBytes` (`src/lib/db/helpers/nullBytes.js:24`).
@@ -190,11 +190,11 @@ pub fn strip_null_bytes(value: serde_json::Value) -> Result<serde_json::Value, S
             }
         }
         _ => {
-            if let Some(units) = crate::js::string_units(&value)
+            if let Some(units) = js_bridge::js::string_units(&value)
                 && units.contains(&0)
             {
                 let kept: Vec<u16> = units.into_iter().filter(|&u| u != 0).collect();
-                return Ok(crate::js::utf16_string(&kept));
+                return Ok(js_bridge::js::utf16_string(&kept));
             }
             Ok(value)
         }

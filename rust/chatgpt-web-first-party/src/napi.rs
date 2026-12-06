@@ -10,7 +10,8 @@ use napi_derive::napi;
 #[allow(unused_imports)]
 use serde_json::Value;
 
-use crate::{port, wire};
+use crate::port;
+use js_bridge::wire;
 
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
     payload
@@ -35,9 +36,9 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 #[napi(js_name = "parseChatGptWebFirstPartyModuleContract")]
 pub fn parse_chat_gpt_web_first_party_module_contract(source: String) -> napi::Result<String> {
     run(move || {
-        let source = crate::js::from_json(&source)?;
+        let source = js_bridge::js::from_json(&source)?;
         let out = port::parse_chat_gpt_web_first_party_module_contract(source)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -48,13 +49,13 @@ pub fn collect_chat_gpt_web_first_party_asset_candidates(
     module_preload_urls: String,
 ) -> napi::Result<String> {
     run(move || {
-        let resource_urls = crate::js::from_json(&resource_urls)?;
-        let module_preload_urls = crate::js::from_json(&module_preload_urls)?;
+        let resource_urls = js_bridge::js::from_json(&resource_urls)?;
+        let module_preload_urls = js_bridge::js::from_json(&module_preload_urls)?;
         let out = port::collect_chat_gpt_web_first_party_asset_candidates(
             resource_urls,
             module_preload_urls,
         )?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -65,11 +66,11 @@ pub fn extract_chat_gpt_web_first_party_asset_references(
     parent_asset_url: String,
 ) -> napi::Result<String> {
     run(move || {
-        let source = crate::js::from_json(&source)?;
-        let parent_asset_url = crate::js::from_json(&parent_asset_url)?;
+        let source = js_bridge::js::from_json(&source)?;
+        let parent_asset_url = js_bridge::js::from_json(&parent_asset_url)?;
         let out =
             port::extract_chat_gpt_web_first_party_asset_references(source, parent_asset_url)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -77,9 +78,9 @@ pub fn extract_chat_gpt_web_first_party_asset_references(
 #[napi(js_name = "describeBridgeLoadFailure")]
 pub fn describe_bridge_load_failure(signals: String) -> napi::Result<String> {
     run(move || {
-        let signals = crate::js::from_json(&signals)?;
+        let signals = js_bridge::js::from_json(&signals)?;
         let out = port::describe_bridge_load_failure(signals)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -87,9 +88,9 @@ pub fn describe_bridge_load_failure(signals: String) -> napi::Result<String> {
 #[napi(js_name = "directModel")]
 pub fn direct_model(selection: String) -> napi::Result<String> {
     run(move || {
-        let selection = crate::js::from_json(&selection)?;
+        let selection = js_bridge::js::from_json(&selection)?;
         let out = port::direct_model(selection)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -151,7 +152,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -161,19 +162,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -198,17 +199,17 @@ fn wire_io(
     })
 }
 
-static S_PARSE_CHAT_GPT_WEB_FIRST_PARTY_MODULE_CONTRACT_0: wire::Schema = wire::Schema::Dyn;
-static S_PARSE_CHAT_GPT_WEB_FIRST_PARTY_MODULE_CONTRACT_OUT: wire::Schema = wire::Schema::Dyn;
+static S_PARSE_CHAT_GPT_WEB_FIRST_PARTY_MODULE_CONTRACT_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_PARSE_CHAT_GPT_WEB_FIRST_PARTY_MODULE_CONTRACT_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `parseChatGptWebFirstPartyModuleContract` over the binary wire.
 #[napi(js_name = "parseChatGptWebFirstPartyModuleContractWire")]
 pub fn parse_chat_gpt_web_first_party_module_contract_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
         let source: serde_json::Value =
-            wire::read_value(r, &S_PARSE_CHAT_GPT_WEB_FIRST_PARTY_MODULE_CONTRACT_0)?;
+            js_bridge::wire::read_value(r, &S_PARSE_CHAT_GPT_WEB_FIRST_PARTY_MODULE_CONTRACT_0)?;
         let out = &port::parse_chat_gpt_web_first_party_module_contract(source)?;
-        wire::write_value(
+        js_bridge::wire::write_value(
             w,
             out,
             &S_PARSE_CHAT_GPT_WEB_FIRST_PARTY_MODULE_CONTRACT_OUT,
@@ -217,23 +218,23 @@ pub fn parse_chat_gpt_web_first_party_module_contract_wire() -> napi::Result<f64
     })
 }
 
-static S_COLLECT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_CANDIDATES_0: wire::Schema = wire::Schema::Dyn;
-static S_COLLECT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_CANDIDATES_1: wire::Schema = wire::Schema::Dyn;
-static S_COLLECT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_CANDIDATES_OUT: wire::Schema = wire::Schema::Dyn;
+static S_COLLECT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_CANDIDATES_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_COLLECT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_CANDIDATES_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_COLLECT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_CANDIDATES_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `collectChatGptWebFirstPartyAssetCandidates` over the binary wire.
 #[napi(js_name = "collectChatGptWebFirstPartyAssetCandidatesWire")]
 pub fn collect_chat_gpt_web_first_party_asset_candidates_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
         let resource_urls: serde_json::Value =
-            wire::read_value(r, &S_COLLECT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_CANDIDATES_0)?;
+            js_bridge::wire::read_value(r, &S_COLLECT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_CANDIDATES_0)?;
         let module_preload_urls: serde_json::Value =
-            wire::read_value(r, &S_COLLECT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_CANDIDATES_1)?;
+            js_bridge::wire::read_value(r, &S_COLLECT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_CANDIDATES_1)?;
         let out = &port::collect_chat_gpt_web_first_party_asset_candidates(
             resource_urls,
             module_preload_urls,
         )?;
-        wire::write_value(
+        js_bridge::wire::write_value(
             w,
             out,
             &S_COLLECT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_CANDIDATES_OUT,
@@ -242,21 +243,21 @@ pub fn collect_chat_gpt_web_first_party_asset_candidates_wire() -> napi::Result<
     })
 }
 
-static S_EXTRACT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_REFERENCES_0: wire::Schema = wire::Schema::Dyn;
-static S_EXTRACT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_REFERENCES_1: wire::Schema = wire::Schema::Dyn;
-static S_EXTRACT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_REFERENCES_OUT: wire::Schema = wire::Schema::Dyn;
+static S_EXTRACT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_REFERENCES_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_EXTRACT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_REFERENCES_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_EXTRACT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_REFERENCES_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `extractChatGptWebFirstPartyAssetReferences` over the binary wire.
 #[napi(js_name = "extractChatGptWebFirstPartyAssetReferencesWire")]
 pub fn extract_chat_gpt_web_first_party_asset_references_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
         let source: serde_json::Value =
-            wire::read_value(r, &S_EXTRACT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_REFERENCES_0)?;
+            js_bridge::wire::read_value(r, &S_EXTRACT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_REFERENCES_0)?;
         let parent_asset_url: serde_json::Value =
-            wire::read_value(r, &S_EXTRACT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_REFERENCES_1)?;
+            js_bridge::wire::read_value(r, &S_EXTRACT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_REFERENCES_1)?;
         let out =
             &port::extract_chat_gpt_web_first_party_asset_references(source, parent_asset_url)?;
-        wire::write_value(
+        js_bridge::wire::write_value(
             w,
             out,
             &S_EXTRACT_CHAT_GPT_WEB_FIRST_PARTY_ASSET_REFERENCES_OUT,
@@ -265,30 +266,30 @@ pub fn extract_chat_gpt_web_first_party_asset_references_wire() -> napi::Result<
     })
 }
 
-static S_DESCRIBE_BRIDGE_LOAD_FAILURE_0: wire::Schema = wire::Schema::Dyn;
-static S_DESCRIBE_BRIDGE_LOAD_FAILURE_OUT: wire::Schema = wire::Schema::Dyn;
+static S_DESCRIBE_BRIDGE_LOAD_FAILURE_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_DESCRIBE_BRIDGE_LOAD_FAILURE_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `describeBridgeLoadFailure` over the binary wire.
 #[napi(js_name = "describeBridgeLoadFailureWire")]
 pub fn describe_bridge_load_failure_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let signals: serde_json::Value = wire::read_value(r, &S_DESCRIBE_BRIDGE_LOAD_FAILURE_0)?;
+        let signals: serde_json::Value = js_bridge::wire::read_value(r, &S_DESCRIBE_BRIDGE_LOAD_FAILURE_0)?;
         let out = &port::describe_bridge_load_failure(signals)?;
-        wire::write_value(w, out, &S_DESCRIBE_BRIDGE_LOAD_FAILURE_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_DESCRIBE_BRIDGE_LOAD_FAILURE_OUT)?;
         Ok(())
     })
 }
 
-static S_DIRECT_MODEL_0: wire::Schema = wire::Schema::Dyn;
-static S_DIRECT_MODEL_OUT: wire::Schema = wire::Schema::Dyn;
+static S_DIRECT_MODEL_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_DIRECT_MODEL_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `directModel` over the binary wire.
 #[napi(js_name = "directModelWire")]
 pub fn direct_model_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let selection: serde_json::Value = wire::read_value(r, &S_DIRECT_MODEL_0)?;
+        let selection: serde_json::Value = js_bridge::wire::read_value(r, &S_DIRECT_MODEL_0)?;
         let out = &port::direct_model(selection)?;
-        wire::write_value(w, out, &S_DIRECT_MODEL_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_DIRECT_MODEL_OUT)?;
         Ok(())
     })
 }

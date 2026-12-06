@@ -5,7 +5,8 @@
 
 use napi_derive::napi;
 
-use crate::{port, wire};
+use crate::port;
+use js_bridge::wire;
 
 #[allow(unused_imports)]
 use serde_json::Value;
@@ -33,9 +34,9 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 #[napi(js_name = "qoderRegionBases")]
 pub fn qoder_region_bases(region: String) -> napi::Result<String> {
     run(move || {
-        let region = crate::js::from_json(&region)?;
+        let region = js_bridge::js::from_json(&region)?;
         let out = port::qoder_region_bases(region)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -43,9 +44,9 @@ pub fn qoder_region_bases(region: String) -> napi::Result<String> {
 #[napi(js_name = "qoderRegionOf")]
 pub fn qoder_region_of(provider_id: String) -> napi::Result<String> {
     run(move || {
-        let provider_id = crate::js::from_json(&provider_id)?;
+        let provider_id = js_bridge::js::from_json(&provider_id)?;
         let out = port::qoder_region_of(provider_id)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -53,9 +54,9 @@ pub fn qoder_region_of(provider_id: String) -> napi::Result<String> {
 #[napi(js_name = "qoderOpenApiBase")]
 pub fn qoder_open_api_base(region: String) -> napi::Result<String> {
     run(move || {
-        let region = crate::js::from_json(&region)?;
+        let region = js_bridge::js::from_json(&region)?;
         let out = port::qoder_open_api_base(region)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -63,9 +64,9 @@ pub fn qoder_open_api_base(region: String) -> napi::Result<String> {
 #[napi(js_name = "qoderDeviceTokenUrl")]
 pub fn qoder_device_token_url(region: String) -> napi::Result<String> {
     run(move || {
-        let region = crate::js::from_json(&region)?;
+        let region = js_bridge::js::from_json(&region)?;
         let out = port::qoder_device_token_url(region)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -73,9 +74,9 @@ pub fn qoder_device_token_url(region: String) -> napi::Result<String> {
 #[napi(js_name = "qoderUserInfoUrl")]
 pub fn qoder_user_info_url(region: String) -> napi::Result<String> {
     run(move || {
-        let region = crate::js::from_json(&region)?;
+        let region = js_bridge::js::from_json(&region)?;
         let out = port::qoder_user_info_url(region)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -83,9 +84,9 @@ pub fn qoder_user_info_url(region: String) -> napi::Result<String> {
 #[napi(js_name = "qoderQuotaUsageUrl")]
 pub fn qoder_quota_usage_url(region: String) -> napi::Result<String> {
     run(move || {
-        let region = crate::js::from_json(&region)?;
+        let region = js_bridge::js::from_json(&region)?;
         let out = port::qoder_quota_usage_url(region)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -93,9 +94,9 @@ pub fn qoder_quota_usage_url(region: String) -> napi::Result<String> {
 #[napi(js_name = "qoderRefreshTokenUrl")]
 pub fn qoder_refresh_token_url(region: String) -> napi::Result<String> {
     run(move || {
-        let region = crate::js::from_json(&region)?;
+        let region = js_bridge::js::from_json(&region)?;
         let out = port::qoder_refresh_token_url(region)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -103,9 +104,9 @@ pub fn qoder_refresh_token_url(region: String) -> napi::Result<String> {
 #[napi(js_name = "qoderLoginUrl")]
 pub fn qoder_login_url(region: String) -> napi::Result<String> {
     run(move || {
-        let region = crate::js::from_json(&region)?;
+        let region = js_bridge::js::from_json(&region)?;
         let out = port::qoder_login_url(region)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -113,9 +114,9 @@ pub fn qoder_login_url(region: String) -> napi::Result<String> {
 #[napi(js_name = "qoderWebsiteUrl")]
 pub fn qoder_website_url(region: String) -> napi::Result<String> {
     run(move || {
-        let region = crate::js::from_json(&region)?;
+        let region = js_bridge::js::from_json(&region)?;
         let out = port::qoder_website_url(region)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -123,9 +124,9 @@ pub fn qoder_website_url(region: String) -> napi::Result<String> {
 #[napi(js_name = "qoderJobTokenExchangeUrl")]
 pub fn qoder_job_token_exchange_url(region: String) -> napi::Result<String> {
     run(move || {
-        let region = crate::js::from_json(&region)?;
+        let region = js_bridge::js::from_json(&region)?;
         let out = port::qoder_job_token_exchange_url(region)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -133,9 +134,9 @@ pub fn qoder_job_token_exchange_url(region: String) -> napi::Result<String> {
 #[napi(js_name = "qoderModelListUrl")]
 pub fn qoder_model_list_url(region: String) -> napi::Result<String> {
     run(move || {
-        let region = crate::js::from_json(&region)?;
+        let region = js_bridge::js::from_json(&region)?;
         let out = port::qoder_model_list_url(region)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -143,10 +144,10 @@ pub fn qoder_model_list_url(region: String) -> napi::Result<String> {
 #[napi(js_name = "qoderInferenceBase")]
 pub fn qoder_inference_base(credentials: String, region: String) -> napi::Result<String> {
     run(move || {
-        let credentials = crate::js::from_json(&credentials)?;
-        let region = crate::js::from_json(&region)?;
+        let credentials = js_bridge::js::from_json(&credentials)?;
+        let region = js_bridge::js::from_json(&region)?;
         let out = port::qoder_inference_base(credentials, region)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -154,9 +155,9 @@ pub fn qoder_inference_base(credentials: String, region: String) -> napi::Result
 #[napi(js_name = "getQoderStaticModelConfig")]
 pub fn get_qoder_static_model_config(key: String) -> napi::Result<String> {
     run(move || {
-        let key = crate::js::from_json(&key)?;
+        let key = js_bridge::js::from_json(&key)?;
         let out = port::get_qoder_static_model_config(key)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -204,7 +205,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -214,19 +215,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -251,185 +252,185 @@ fn wire_io(
     })
 }
 
-static S_QODER_REGION_BASES_0: wire::Schema = wire::Schema::Dyn;
-static S_QODER_REGION_BASES_OUT: wire::Schema = wire::Schema::Dyn;
+static S_QODER_REGION_BASES_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_QODER_REGION_BASES_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `qoderRegionBases` over the binary wire.
 #[napi(js_name = "qoderRegionBasesWire")]
 pub fn qoder_region_bases_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let region: serde_json::Value = wire::read_value(r, &S_QODER_REGION_BASES_0)?;
+        let region: serde_json::Value = js_bridge::wire::read_value(r, &S_QODER_REGION_BASES_0)?;
         let out = &port::qoder_region_bases(region)?;
-        wire::write_value(w, out, &S_QODER_REGION_BASES_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_QODER_REGION_BASES_OUT)?;
         Ok(())
     })
 }
 
-static S_QODER_REGION_OF_0: wire::Schema = wire::Schema::Dyn;
-static S_QODER_REGION_OF_OUT: wire::Schema = wire::Schema::Dyn;
+static S_QODER_REGION_OF_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_QODER_REGION_OF_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `qoderRegionOf` over the binary wire.
 #[napi(js_name = "qoderRegionOfWire")]
 pub fn qoder_region_of_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let provider_id: serde_json::Value = wire::read_value(r, &S_QODER_REGION_OF_0)?;
+        let provider_id: serde_json::Value = js_bridge::wire::read_value(r, &S_QODER_REGION_OF_0)?;
         let out = &port::qoder_region_of(provider_id)?;
-        wire::write_value(w, out, &S_QODER_REGION_OF_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_QODER_REGION_OF_OUT)?;
         Ok(())
     })
 }
 
-static S_QODER_OPEN_API_BASE_0: wire::Schema = wire::Schema::Dyn;
-static S_QODER_OPEN_API_BASE_OUT: wire::Schema = wire::Schema::Dyn;
+static S_QODER_OPEN_API_BASE_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_QODER_OPEN_API_BASE_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `qoderOpenApiBase` over the binary wire.
 #[napi(js_name = "qoderOpenApiBaseWire")]
 pub fn qoder_open_api_base_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let region: serde_json::Value = wire::read_value(r, &S_QODER_OPEN_API_BASE_0)?;
+        let region: serde_json::Value = js_bridge::wire::read_value(r, &S_QODER_OPEN_API_BASE_0)?;
         let out = &port::qoder_open_api_base(region)?;
-        wire::write_value(w, out, &S_QODER_OPEN_API_BASE_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_QODER_OPEN_API_BASE_OUT)?;
         Ok(())
     })
 }
 
-static S_QODER_DEVICE_TOKEN_URL_0: wire::Schema = wire::Schema::Dyn;
-static S_QODER_DEVICE_TOKEN_URL_OUT: wire::Schema = wire::Schema::Dyn;
+static S_QODER_DEVICE_TOKEN_URL_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_QODER_DEVICE_TOKEN_URL_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `qoderDeviceTokenUrl` over the binary wire.
 #[napi(js_name = "qoderDeviceTokenUrlWire")]
 pub fn qoder_device_token_url_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let region: serde_json::Value = wire::read_value(r, &S_QODER_DEVICE_TOKEN_URL_0)?;
+        let region: serde_json::Value = js_bridge::wire::read_value(r, &S_QODER_DEVICE_TOKEN_URL_0)?;
         let out = &port::qoder_device_token_url(region)?;
-        wire::write_value(w, out, &S_QODER_DEVICE_TOKEN_URL_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_QODER_DEVICE_TOKEN_URL_OUT)?;
         Ok(())
     })
 }
 
-static S_QODER_USER_INFO_URL_0: wire::Schema = wire::Schema::Dyn;
-static S_QODER_USER_INFO_URL_OUT: wire::Schema = wire::Schema::Dyn;
+static S_QODER_USER_INFO_URL_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_QODER_USER_INFO_URL_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `qoderUserInfoUrl` over the binary wire.
 #[napi(js_name = "qoderUserInfoUrlWire")]
 pub fn qoder_user_info_url_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let region: serde_json::Value = wire::read_value(r, &S_QODER_USER_INFO_URL_0)?;
+        let region: serde_json::Value = js_bridge::wire::read_value(r, &S_QODER_USER_INFO_URL_0)?;
         let out = &port::qoder_user_info_url(region)?;
-        wire::write_value(w, out, &S_QODER_USER_INFO_URL_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_QODER_USER_INFO_URL_OUT)?;
         Ok(())
     })
 }
 
-static S_QODER_QUOTA_USAGE_URL_0: wire::Schema = wire::Schema::Dyn;
-static S_QODER_QUOTA_USAGE_URL_OUT: wire::Schema = wire::Schema::Dyn;
+static S_QODER_QUOTA_USAGE_URL_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_QODER_QUOTA_USAGE_URL_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `qoderQuotaUsageUrl` over the binary wire.
 #[napi(js_name = "qoderQuotaUsageUrlWire")]
 pub fn qoder_quota_usage_url_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let region: serde_json::Value = wire::read_value(r, &S_QODER_QUOTA_USAGE_URL_0)?;
+        let region: serde_json::Value = js_bridge::wire::read_value(r, &S_QODER_QUOTA_USAGE_URL_0)?;
         let out = &port::qoder_quota_usage_url(region)?;
-        wire::write_value(w, out, &S_QODER_QUOTA_USAGE_URL_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_QODER_QUOTA_USAGE_URL_OUT)?;
         Ok(())
     })
 }
 
-static S_QODER_REFRESH_TOKEN_URL_0: wire::Schema = wire::Schema::Dyn;
-static S_QODER_REFRESH_TOKEN_URL_OUT: wire::Schema = wire::Schema::Dyn;
+static S_QODER_REFRESH_TOKEN_URL_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_QODER_REFRESH_TOKEN_URL_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `qoderRefreshTokenUrl` over the binary wire.
 #[napi(js_name = "qoderRefreshTokenUrlWire")]
 pub fn qoder_refresh_token_url_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let region: serde_json::Value = wire::read_value(r, &S_QODER_REFRESH_TOKEN_URL_0)?;
+        let region: serde_json::Value = js_bridge::wire::read_value(r, &S_QODER_REFRESH_TOKEN_URL_0)?;
         let out = &port::qoder_refresh_token_url(region)?;
-        wire::write_value(w, out, &S_QODER_REFRESH_TOKEN_URL_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_QODER_REFRESH_TOKEN_URL_OUT)?;
         Ok(())
     })
 }
 
-static S_QODER_LOGIN_URL_0: wire::Schema = wire::Schema::Dyn;
-static S_QODER_LOGIN_URL_OUT: wire::Schema = wire::Schema::Dyn;
+static S_QODER_LOGIN_URL_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_QODER_LOGIN_URL_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `qoderLoginUrl` over the binary wire.
 #[napi(js_name = "qoderLoginUrlWire")]
 pub fn qoder_login_url_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let region: serde_json::Value = wire::read_value(r, &S_QODER_LOGIN_URL_0)?;
+        let region: serde_json::Value = js_bridge::wire::read_value(r, &S_QODER_LOGIN_URL_0)?;
         let out = &port::qoder_login_url(region)?;
-        wire::write_value(w, out, &S_QODER_LOGIN_URL_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_QODER_LOGIN_URL_OUT)?;
         Ok(())
     })
 }
 
-static S_QODER_WEBSITE_URL_0: wire::Schema = wire::Schema::Dyn;
-static S_QODER_WEBSITE_URL_OUT: wire::Schema = wire::Schema::Dyn;
+static S_QODER_WEBSITE_URL_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_QODER_WEBSITE_URL_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `qoderWebsiteUrl` over the binary wire.
 #[napi(js_name = "qoderWebsiteUrlWire")]
 pub fn qoder_website_url_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let region: serde_json::Value = wire::read_value(r, &S_QODER_WEBSITE_URL_0)?;
+        let region: serde_json::Value = js_bridge::wire::read_value(r, &S_QODER_WEBSITE_URL_0)?;
         let out = &port::qoder_website_url(region)?;
-        wire::write_value(w, out, &S_QODER_WEBSITE_URL_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_QODER_WEBSITE_URL_OUT)?;
         Ok(())
     })
 }
 
-static S_QODER_JOB_TOKEN_EXCHANGE_URL_0: wire::Schema = wire::Schema::Dyn;
-static S_QODER_JOB_TOKEN_EXCHANGE_URL_OUT: wire::Schema = wire::Schema::Dyn;
+static S_QODER_JOB_TOKEN_EXCHANGE_URL_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_QODER_JOB_TOKEN_EXCHANGE_URL_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `qoderJobTokenExchangeUrl` over the binary wire.
 #[napi(js_name = "qoderJobTokenExchangeUrlWire")]
 pub fn qoder_job_token_exchange_url_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let region: serde_json::Value = wire::read_value(r, &S_QODER_JOB_TOKEN_EXCHANGE_URL_0)?;
+        let region: serde_json::Value = js_bridge::wire::read_value(r, &S_QODER_JOB_TOKEN_EXCHANGE_URL_0)?;
         let out = &port::qoder_job_token_exchange_url(region)?;
-        wire::write_value(w, out, &S_QODER_JOB_TOKEN_EXCHANGE_URL_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_QODER_JOB_TOKEN_EXCHANGE_URL_OUT)?;
         Ok(())
     })
 }
 
-static S_QODER_MODEL_LIST_URL_0: wire::Schema = wire::Schema::Dyn;
-static S_QODER_MODEL_LIST_URL_OUT: wire::Schema = wire::Schema::Dyn;
+static S_QODER_MODEL_LIST_URL_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_QODER_MODEL_LIST_URL_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `qoderModelListUrl` over the binary wire.
 #[napi(js_name = "qoderModelListUrlWire")]
 pub fn qoder_model_list_url_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let region: serde_json::Value = wire::read_value(r, &S_QODER_MODEL_LIST_URL_0)?;
+        let region: serde_json::Value = js_bridge::wire::read_value(r, &S_QODER_MODEL_LIST_URL_0)?;
         let out = &port::qoder_model_list_url(region)?;
-        wire::write_value(w, out, &S_QODER_MODEL_LIST_URL_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_QODER_MODEL_LIST_URL_OUT)?;
         Ok(())
     })
 }
 
-static S_QODER_INFERENCE_BASE_0: wire::Schema = wire::Schema::Dyn;
-static S_QODER_INFERENCE_BASE_OUT: wire::Schema = wire::Schema::Dyn;
+static S_QODER_INFERENCE_BASE_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_QODER_INFERENCE_BASE_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `qoderInferenceBase` over the binary wire.
 #[napi(js_name = "qoderInferenceBaseWire")]
 pub fn qoder_inference_base_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let credentials: serde_json::Value = wire::read_value(r, &S_QODER_INFERENCE_BASE_0)?;
-        let region: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
+        let credentials: serde_json::Value = js_bridge::wire::read_value(r, &S_QODER_INFERENCE_BASE_0)?;
+        let region: Option<serde_json::Value> = js_bridge::wire::read_dyn_opt(r)?;
         let out = &port::qoder_inference_base(credentials, region)?;
-        wire::write_value(w, out, &S_QODER_INFERENCE_BASE_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_QODER_INFERENCE_BASE_OUT)?;
         Ok(())
     })
 }
 
-static S_GET_QODER_STATIC_MODEL_CONFIG_0: wire::Schema = wire::Schema::Dyn;
-static S_GET_QODER_STATIC_MODEL_CONFIG_OUT: wire::Schema = wire::Schema::Dyn;
+static S_GET_QODER_STATIC_MODEL_CONFIG_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_GET_QODER_STATIC_MODEL_CONFIG_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `getQoderStaticModelConfig` over the binary wire.
 #[napi(js_name = "getQoderStaticModelConfigWire")]
 pub fn get_qoder_static_model_config_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let key: serde_json::Value = wire::read_value(r, &S_GET_QODER_STATIC_MODEL_CONFIG_0)?;
+        let key: serde_json::Value = js_bridge::wire::read_value(r, &S_GET_QODER_STATIC_MODEL_CONFIG_0)?;
         let out = &port::get_qoder_static_model_config(key)?;
-        wire::write_value(w, out, &S_GET_QODER_STATIC_MODEL_CONFIG_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_GET_QODER_STATIC_MODEL_CONFIG_OUT)?;
         Ok(())
     })
 }

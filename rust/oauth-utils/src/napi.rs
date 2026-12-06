@@ -44,9 +44,9 @@ async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -
 #[napi(js_name = "generateCodeChallenge")]
 pub fn generate_code_challenge(verifier: String) -> napi::Result<String> {
     run(move || {
-        let verifier = crate::js::from_json(&verifier)?;
+        let verifier = js_bridge::js::from_json(&verifier)?;
         let out = port::generate_code_challenge(verifier)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -54,15 +54,15 @@ pub fn generate_code_challenge(verifier: String) -> napi::Result<String> {
 #[napi(js_name = "success")]
 pub fn success(message: String) -> napi::Result<String> {
     run(move || {
-        let message = crate::js::from_json(&message)?;
+        let message = js_bridge::js::from_json(&message)?;
         let mut stdout = String::new();
         let (ret, error): (serde_json::Value, Option<String>) =
             match port::success(message, &mut stdout) {
-                Ok(_) => (crate::js::undefined(), None),
-                Err(e) => (crate::js::undefined(), Some(e)),
+                Ok(_) => (js_bridge::js::undefined(), None),
+                Err(e) => (js_bridge::js::undefined(), Some(e)),
             };
         let after = serde_json::Map::new();
-        crate::js::to_json(
+        js_bridge::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
         )
     })
@@ -72,15 +72,15 @@ pub fn success(message: String) -> napi::Result<String> {
 #[napi(js_name = "error")]
 pub fn error(message: String) -> napi::Result<String> {
     run(move || {
-        let message = crate::js::from_json(&message)?;
+        let message = js_bridge::js::from_json(&message)?;
         let mut stdout = String::new();
         let (ret, error): (serde_json::Value, Option<String>) =
             match port::error(message, &mut stdout) {
-                Ok(_) => (crate::js::undefined(), None),
-                Err(e) => (crate::js::undefined(), Some(e)),
+                Ok(_) => (js_bridge::js::undefined(), None),
+                Err(e) => (js_bridge::js::undefined(), Some(e)),
             };
         let after = serde_json::Map::new();
-        crate::js::to_json(
+        js_bridge::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
         )
     })
@@ -90,15 +90,15 @@ pub fn error(message: String) -> napi::Result<String> {
 #[napi(js_name = "info")]
 pub fn info(message: String) -> napi::Result<String> {
     run(move || {
-        let message = crate::js::from_json(&message)?;
+        let message = js_bridge::js::from_json(&message)?;
         let mut stdout = String::new();
         let (ret, error): (serde_json::Value, Option<String>) =
             match port::info(message, &mut stdout) {
-                Ok(_) => (crate::js::undefined(), None),
-                Err(e) => (crate::js::undefined(), Some(e)),
+                Ok(_) => (js_bridge::js::undefined(), None),
+                Err(e) => (js_bridge::js::undefined(), Some(e)),
             };
         let after = serde_json::Map::new();
-        crate::js::to_json(
+        js_bridge::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
         )
     })
@@ -108,15 +108,15 @@ pub fn info(message: String) -> napi::Result<String> {
 #[napi(js_name = "warn")]
 pub fn warn(message: String) -> napi::Result<String> {
     run(move || {
-        let message = crate::js::from_json(&message)?;
+        let message = js_bridge::js::from_json(&message)?;
         let mut stdout = String::new();
         let (ret, error): (serde_json::Value, Option<String>) =
             match port::warn(message, &mut stdout) {
-                Ok(_) => (crate::js::undefined(), None),
-                Err(e) => (crate::js::undefined(), Some(e)),
+                Ok(_) => (js_bridge::js::undefined(), None),
+                Err(e) => (js_bridge::js::undefined(), Some(e)),
             };
         let after = serde_json::Map::new();
-        crate::js::to_json(
+        js_bridge::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
         )
     })
@@ -126,15 +126,15 @@ pub fn warn(message: String) -> napi::Result<String> {
 #[napi(js_name = "gray")]
 pub fn gray(message: String) -> napi::Result<String> {
     run(move || {
-        let message = crate::js::from_json(&message)?;
+        let message = js_bridge::js::from_json(&message)?;
         let mut stdout = String::new();
         let (ret, error): (serde_json::Value, Option<String>) =
             match port::gray(message, &mut stdout) {
-                Ok(_) => (crate::js::undefined(), None),
-                Err(e) => (crate::js::undefined(), Some(e)),
+                Ok(_) => (js_bridge::js::undefined(), None),
+                Err(e) => (js_bridge::js::undefined(), Some(e)),
             };
         let after = serde_json::Map::new();
-        crate::js::to_json(
+        js_bridge::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
         )
     })
@@ -144,15 +144,15 @@ pub fn gray(message: String) -> napi::Result<String> {
 #[napi(js_name = "printSection")]
 pub fn print_section(title: String) -> napi::Result<String> {
     run(move || {
-        let title = crate::js::from_json(&title)?;
+        let title = js_bridge::js::from_json(&title)?;
         let mut stdout = String::new();
         let (ret, error): (serde_json::Value, Option<String>) =
             match port::print_section(title, &mut stdout) {
-                Ok(_) => (crate::js::undefined(), None),
-                Err(e) => (crate::js::undefined(), Some(e)),
+                Ok(_) => (js_bridge::js::undefined(), None),
+                Err(e) => (js_bridge::js::undefined(), Some(e)),
             };
         let after = serde_json::Map::new();
-        crate::js::to_json(
+        js_bridge::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
         )
     })
@@ -166,16 +166,16 @@ pub fn print_key_value(
     _is_success: Option<bool>,
 ) -> napi::Result<String> {
     run(move || {
-        let key = crate::js::from_json(&key)?;
-        let value = crate::js::from_json(&value)?;
+        let key = js_bridge::js::from_json(&key)?;
+        let value = js_bridge::js::from_json(&value)?;
         let mut stdout = String::new();
         let (ret, error): (serde_json::Value, Option<String>) =
             match port::print_key_value(key, value, _is_success, &mut stdout) {
-                Ok(_) => (crate::js::undefined(), None),
-                Err(e) => (crate::js::undefined(), Some(e)),
+                Ok(_) => (js_bridge::js::undefined(), None),
+                Err(e) => (js_bridge::js::undefined(), Some(e)),
             };
         let after = serde_json::Map::new();
-        crate::js::to_json(
+        js_bridge::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
         )
     })
@@ -185,15 +185,15 @@ pub fn print_key_value(
 #[napi(js_name = "printList")]
 pub fn print_list(items: String, is_success: Option<bool>) -> napi::Result<String> {
     run(move || {
-        let items = crate::js::from_json(&items)?;
+        let items = js_bridge::js::from_json(&items)?;
         let mut stdout = String::new();
         let (ret, error): (serde_json::Value, Option<String>) =
             match port::print_list(items, is_success, &mut stdout) {
-                Ok(_) => (crate::js::undefined(), None),
-                Err(e) => (crate::js::undefined(), Some(e)),
+                Ok(_) => (js_bridge::js::undefined(), None),
+                Err(e) => (js_bridge::js::undefined(), Some(e)),
             };
         let after = serde_json::Map::new();
-        crate::js::to_json(
+        js_bridge::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
         )
     })
@@ -206,15 +206,15 @@ pub fn show_banner(_stdout: String) -> napi::Result<String> {
         let mut _stdout = _stdout;
         let (ret, error): (serde_json::Value, Option<String>) =
             match port::show_banner(&mut _stdout) {
-                Ok(_) => (crate::js::undefined(), None),
-                Err(e) => (crate::js::undefined(), Some(e)),
+                Ok(_) => (js_bridge::js::undefined(), None),
+                Err(e) => (js_bridge::js::undefined(), Some(e)),
             };
         let mut after = serde_json::Map::new();
         after.insert(
             "0".to_string(),
             serde_json::to_value(&_stdout).map_err(|e| e.to_string())?,
         );
-        crate::js::to_json(
+        js_bridge::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": String::new() }),
         )
     })
@@ -227,15 +227,15 @@ pub fn show_simple_banner(_stdout: String) -> napi::Result<String> {
         let mut _stdout = _stdout;
         let (ret, error): (serde_json::Value, Option<String>) =
             match port::show_simple_banner(&mut _stdout) {
-                Ok(_) => (crate::js::undefined(), None),
-                Err(e) => (crate::js::undefined(), Some(e)),
+                Ok(_) => (js_bridge::js::undefined(), None),
+                Err(e) => (js_bridge::js::undefined(), Some(e)),
             };
         let mut after = serde_json::Map::new();
         after.insert(
             "0".to_string(),
             serde_json::to_value(&_stdout).map_err(|e| e.to_string())?,
         );
-        crate::js::to_json(
+        js_bridge::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": String::new() }),
         )
     })
@@ -245,9 +245,9 @@ pub fn show_simple_banner(_stdout: String) -> napi::Result<String> {
 #[napi(js_name = "showSuccess")]
 pub async fn show_success(_message: String) -> napi::Result<String> {
     run_async(async move {
-        let _message = crate::js::from_json(&_message)?;
+        let _message = js_bridge::js::from_json(&_message)?;
         let out = port::show_success(_message).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -256,19 +256,19 @@ pub async fn show_success(_message: String) -> napi::Result<String> {
 #[napi(js_name = "showLoading")]
 pub fn show_loading(_text: String, _stdout: String) -> napi::Result<String> {
     run(move || {
-        let _text = crate::js::from_json(&_text)?;
+        let _text = js_bridge::js::from_json(&_text)?;
         let mut _stdout = _stdout;
         let (ret, error): (serde_json::Value, Option<String>) =
             match port::show_loading(_text, &mut _stdout) {
                 Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-                Err(e) => (crate::js::undefined(), Some(e)),
+                Err(e) => (js_bridge::js::undefined(), Some(e)),
             };
         let mut after = serde_json::Map::new();
         after.insert(
             "1".to_string(),
             serde_json::to_value(&_stdout).map_err(|e| e.to_string())?,
         );
-        crate::js::to_json(
+        js_bridge::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": String::new() }),
         )
     })
@@ -278,9 +278,9 @@ pub fn show_loading(_text: String, _stdout: String) -> napi::Result<String> {
 #[napi(js_name = "detectIdeInstalled")]
 pub async fn detect_ide_installed(_provider_id: String) -> napi::Result<String> {
     run_async(async move {
-        let _provider_id = crate::js::from_json(&_provider_id)?;
+        let _provider_id = js_bridge::js::from_json(&_provider_id)?;
         let out = port::detect_ide_installed(_provider_id).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -290,7 +290,7 @@ pub async fn detect_ide_installed(_provider_id: String) -> napi::Result<String> 
 pub fn generate_code_verifier(_bytes: Option<f64>) -> napi::Result<String> {
     run(move || {
         let out = port::generate_code_verifier(_bytes)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -299,7 +299,7 @@ pub fn generate_code_verifier(_bytes: Option<f64>) -> napi::Result<String> {
 pub fn generate_pkce(_bytes: Option<f64>) -> napi::Result<String> {
     run(move || {
         let out = port::generate_pkce(_bytes)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -308,7 +308,7 @@ pub fn generate_pkce(_bytes: Option<f64>) -> napi::Result<String> {
 pub async fn wait_for_callback(_timeout_ms: Option<f64>) -> napi::Result<String> {
     run_async(async move {
         let out = port::wait_for_callback(_timeout_ms).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -317,9 +317,9 @@ pub async fn wait_for_callback(_timeout_ms: Option<f64>) -> napi::Result<String>
 #[napi(js_name = "registerCodexSession")]
 pub fn register_codex_session(_arg0: String) -> napi::Result<String> {
     run(move || {
-        let _arg0 = crate::js::from_json(&_arg0)?;
+        let _arg0 = js_bridge::js::from_json(&_arg0)?;
         let out = port::register_codex_session(_arg0)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -327,9 +327,9 @@ pub fn register_codex_session(_arg0: String) -> napi::Result<String> {
 #[napi(js_name = "getCodexSessionStatus")]
 pub fn get_codex_session_status(_state: String) -> napi::Result<String> {
     run(move || {
-        let _state = crate::js::from_json(&_state)?;
+        let _state = js_bridge::js::from_json(&_state)?;
         let out = port::get_codex_session_status(_state)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -337,9 +337,9 @@ pub fn get_codex_session_status(_state: String) -> napi::Result<String> {
 #[napi(js_name = "startCodexProxy")]
 pub fn start_codex_proxy(_app_port: String) -> napi::Result<String> {
     run(move || {
-        let _app_port = crate::js::from_json(&_app_port)?;
+        let _app_port = js_bridge::js::from_json(&_app_port)?;
         let out = port::start_codex_proxy(_app_port)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -347,9 +347,9 @@ pub fn start_codex_proxy(_app_port: String) -> napi::Result<String> {
 #[napi(js_name = "registerXaiSession")]
 pub fn register_xai_session(_arg0: String) -> napi::Result<String> {
     run(move || {
-        let _arg0 = crate::js::from_json(&_arg0)?;
+        let _arg0 = js_bridge::js::from_json(&_arg0)?;
         let out = port::register_xai_session(_arg0)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -357,9 +357,9 @@ pub fn register_xai_session(_arg0: String) -> napi::Result<String> {
 #[napi(js_name = "getXaiSessionStatus")]
 pub fn get_xai_session_status(_state: String) -> napi::Result<String> {
     run(move || {
-        let _state = crate::js::from_json(&_state)?;
+        let _state = js_bridge::js::from_json(&_state)?;
         let out = port::get_xai_session_status(_state)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -367,9 +367,9 @@ pub fn get_xai_session_status(_state: String) -> napi::Result<String> {
 #[napi(js_name = "startXaiProxy")]
 pub fn start_xai_proxy(_app_port: String) -> napi::Result<String> {
     run(move || {
-        let _app_port = crate::js::from_json(&_app_port)?;
+        let _app_port = js_bridge::js::from_json(&_app_port)?;
         let out = port::start_xai_proxy(_app_port)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -377,9 +377,9 @@ pub fn start_xai_proxy(_app_port: String) -> napi::Result<String> {
 #[napi(js_name = "registerTraeSession")]
 pub fn register_trae_session(_arg0: String) -> napi::Result<String> {
     run(move || {
-        let _arg0 = crate::js::from_json(&_arg0)?;
+        let _arg0 = js_bridge::js::from_json(&_arg0)?;
         let out = port::register_trae_session(_arg0)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -387,9 +387,9 @@ pub fn register_trae_session(_arg0: String) -> napi::Result<String> {
 #[napi(js_name = "getTraeSessionStatus")]
 pub fn get_trae_session_status(_state: String) -> napi::Result<String> {
     run(move || {
-        let _state = crate::js::from_json(&_state)?;
+        let _state = js_bridge::js::from_json(&_state)?;
         let out = port::get_trae_session_status(_state)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -397,9 +397,9 @@ pub fn get_trae_session_status(_state: String) -> napi::Result<String> {
 #[napi(js_name = "registerWindsurfSession")]
 pub fn register_windsurf_session(_arg0: String) -> napi::Result<String> {
     run(move || {
-        let _arg0 = crate::js::from_json(&_arg0)?;
+        let _arg0 = js_bridge::js::from_json(&_arg0)?;
         let out = port::register_windsurf_session(_arg0)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -407,9 +407,9 @@ pub fn register_windsurf_session(_arg0: String) -> napi::Result<String> {
 #[napi(js_name = "getWindsurfSessionStatus")]
 pub fn get_windsurf_session_status(_state: String) -> napi::Result<String> {
     run(move || {
-        let _state = crate::js::from_json(&_state)?;
+        let _state = js_bridge::js::from_json(&_state)?;
         let out = port::get_windsurf_session_status(_state)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -418,7 +418,7 @@ pub fn get_windsurf_session_status(_state: String) -> napi::Result<String> {
 pub fn start_windsurf_proxy() -> napi::Result<String> {
     run(move || {
         let out = port::start_windsurf_proxy()?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -426,9 +426,9 @@ pub fn start_windsurf_proxy() -> napi::Result<String> {
 #[napi(js_name = "registerZedSession")]
 pub fn register_zed_session(_arg0: String) -> napi::Result<String> {
     run(move || {
-        let _arg0 = crate::js::from_json(&_arg0)?;
+        let _arg0 = js_bridge::js::from_json(&_arg0)?;
         let out = port::register_zed_session(_arg0)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -436,9 +436,9 @@ pub fn register_zed_session(_arg0: String) -> napi::Result<String> {
 #[napi(js_name = "getZedSessionStatus")]
 pub fn get_zed_session_status(_state: String) -> napi::Result<String> {
     run(move || {
-        let _state = crate::js::from_json(&_state)?;
+        let _state = js_bridge::js::from_json(&_state)?;
         let out = port::get_zed_session_status(_state)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -450,14 +450,14 @@ pub fn start_zed_proxy(_preferred_port: Option<f64>, _stdout: String) -> napi::R
         let (ret, error): (serde_json::Value, Option<String>) =
             match port::start_zed_proxy(_preferred_port, &mut _stdout) {
                 Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-                Err(e) => (crate::js::undefined(), Some(e)),
+                Err(e) => (js_bridge::js::undefined(), Some(e)),
             };
         let mut after = serde_json::Map::new();
         after.insert(
             "1".to_string(),
             serde_json::to_value(&_stdout).map_err(|e| e.to_string())?,
         );
-        crate::js::to_json(
+        js_bridge::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": String::new() }),
         )
     })
@@ -470,15 +470,15 @@ pub fn stop_zed_proxy(_stdout: String) -> napi::Result<String> {
         let mut _stdout = _stdout;
         let (ret, error): (serde_json::Value, Option<String>) =
             match port::stop_zed_proxy(&mut _stdout) {
-                Ok(_) => (crate::js::undefined(), None),
-                Err(e) => (crate::js::undefined(), Some(e)),
+                Ok(_) => (js_bridge::js::undefined(), None),
+                Err(e) => (js_bridge::js::undefined(), Some(e)),
             };
         let mut after = serde_json::Map::new();
         after.insert(
             "0".to_string(),
             serde_json::to_value(&_stdout).map_err(|e| e.to_string())?,
         );
-        crate::js::to_json(
+        js_bridge::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": String::new() }),
         )
     })
@@ -488,9 +488,9 @@ pub fn stop_zed_proxy(_stdout: String) -> napi::Result<String> {
 #[napi(js_name = "registerXiaomiMimoSession")]
 pub fn register_xiaomi_mimo_session(_arg0: String) -> napi::Result<String> {
     run(move || {
-        let _arg0 = crate::js::from_json(&_arg0)?;
+        let _arg0 = js_bridge::js::from_json(&_arg0)?;
         let out = port::register_xiaomi_mimo_session(_arg0)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -498,9 +498,9 @@ pub fn register_xiaomi_mimo_session(_arg0: String) -> napi::Result<String> {
 #[napi(js_name = "getXiaomiMimoSessionStatus")]
 pub fn get_xiaomi_mimo_session_status(_state: String) -> napi::Result<String> {
     run(move || {
-        let _state = crate::js::from_json(&_state)?;
+        let _state = js_bridge::js::from_json(&_state)?;
         let out = port::get_xiaomi_mimo_session_status(_state)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -511,15 +511,15 @@ pub fn stop_xiaomi_mimo_proxy(_stdout: String) -> napi::Result<String> {
         let mut _stdout = _stdout;
         let (ret, error): (serde_json::Value, Option<String>) =
             match port::stop_xiaomi_mimo_proxy(&mut _stdout) {
-                Ok(_) => (crate::js::undefined(), None),
-                Err(e) => (crate::js::undefined(), Some(e)),
+                Ok(_) => (js_bridge::js::undefined(), None),
+                Err(e) => (js_bridge::js::undefined(), Some(e)),
             };
         let mut after = serde_json::Map::new();
         after.insert(
             "0".to_string(),
             serde_json::to_value(&_stdout).map_err(|e| e.to_string())?,
         );
-        crate::js::to_json(
+        js_bridge::js::to_json(
             &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": String::new() }),
         )
     })
@@ -529,9 +529,9 @@ pub fn stop_xiaomi_mimo_proxy(_stdout: String) -> napi::Result<String> {
 #[napi(js_name = "spinner")]
 pub fn spinner(_text: String) -> napi::Result<String> {
     run(move || {
-        let _text = crate::js::from_json(&_text)?;
+        let _text = js_bridge::js::from_json(&_text)?;
         let out = port::spinner(_text)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -540,7 +540,7 @@ pub fn spinner(_text: String) -> napi::Result<String> {
 pub async fn resolve_zed_credentials_url() -> napi::Result<String> {
     run_async(async move {
         let out = port::resolve_zed_credentials_url().await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -550,7 +550,7 @@ pub async fn resolve_zed_credentials_url() -> napi::Result<String> {
 pub async fn read_zed_system_id() -> napi::Result<String> {
     run_async(async move {
         let out = port::read_zed_system_id().await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -560,7 +560,7 @@ pub async fn read_zed_system_id() -> napi::Result<String> {
 pub async fn read_zed_ide_credentials() -> napi::Result<String> {
     run_async(async move {
         let out = port::read_zed_ide_credentials().await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -623,7 +623,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -633,19 +633,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -670,16 +670,16 @@ fn wire_io(
     })
 }
 
-static S_GENERATE_CODE_CHALLENGE_0: wire::Schema = wire::Schema::Dyn;
-static S_GENERATE_CODE_CHALLENGE_OUT: wire::Schema = wire::Schema::Dyn;
+static S_GENERATE_CODE_CHALLENGE_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_GENERATE_CODE_CHALLENGE_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `generateCodeChallenge` over the binary wire.
 #[napi(js_name = "generateCodeChallengeWire")]
 pub fn generate_code_challenge_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let verifier: serde_json::Value = wire::read_value(r, &S_GENERATE_CODE_CHALLENGE_0)?;
+        let verifier: serde_json::Value = js_bridge::wire::read_value(r, &S_GENERATE_CODE_CHALLENGE_0)?;
         let out = &port::generate_code_challenge(verifier)?;
-        wire::write_value(w, out, &S_GENERATE_CODE_CHALLENGE_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_GENERATE_CODE_CHALLENGE_OUT)?;
         Ok(())
     })
 }

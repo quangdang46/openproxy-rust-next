@@ -10,13 +10,9 @@
 //! comparison is modulo the `TypeError: ` prefix and int/float
 //! normalization.
 
-pub mod js;
 pub mod num;
 pub mod port;
 pub mod time;
-pub mod utf16;
-#[cfg(feature = "napi-compat")]
-pub mod wire;
 #[cfg(feature = "napi-compat")]
 mod napi;
 

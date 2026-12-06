@@ -38,13 +38,13 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
-            } else if crate::js::is_undefined(v) {
+            } else if js_bridge::js::is_undefined(v) {
                 "undefined"
             } else {
                 "object"
@@ -54,7 +54,7 @@ fn js_typeof(v: &Value) -> &'static str {
 }
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn is_nullish(v: &Value) -> bool {
@@ -69,11 +69,11 @@ fn js_truthy(v: &Value) -> bool {
         "undefined" => false,
         "object" => !v.is_null(),
         "boolean" => matches!(v, Value::Bool(true)),
-        "number" => crate::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
+        "number" => js_bridge::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .is_some_and(|s| s != "0"),
-        "string" => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        "string" => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
         _ => false,
     }
 }
@@ -98,7 +98,7 @@ fn js_to_string_units(v: &Value) -> Vec<u16> {
         "object" => {
             if v.is_null() {
                 u16s("null")
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 units
             } else if marker(v, "$date").is_some() {
                 js_date_to_string_units(v)
@@ -118,7 +118,7 @@ fn js_to_string_units(v: &Value) -> Vec<u16> {
                 let parts: Vec<String> = bytes
                     .iter()
                     .map(|b| {
-                        crate::js::as_number(b)
+                        js_bridge::js::as_number(b)
                             .map(|n| {
                                 if !n.is_finite() {
                                     "NaN".to_string()
@@ -152,15 +152,15 @@ fn js_to_string_units(v: &Value) -> Vec<u16> {
                 }
             }
         }
-        "number" => u16s(&crate::js::number_to_string(
-            crate::js::as_number(v).unwrap_or(f64::NAN),
+        "number" => u16s(&js_bridge::js::number_to_string(
+            js_bridge::js::as_number(v).unwrap_or(f64::NAN),
         )),
         "boolean" => u16s(if matches!(v, Value::Bool(true)) {
             "true"
         } else {
             "false"
         }),
-        "string" => crate::js::string_units(v).unwrap_or_default(),
+        "string" => js_bridge::js::string_units(v).unwrap_or_default(),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .map(u16s)
@@ -391,9 +391,9 @@ fn js_to_number(v: &Value) -> f64 {
         "object" => {
             if v.is_null() {
                 0.0
-            } else if let Some(n) = crate::js::as_number(v) {
+            } else if let Some(n) = js_bridge::js::as_number(v) {
                 n
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 js_str_to_number(&String::from_utf16_lossy(&units))
             } else if marker(v, "$date").is_some() {
                 js_date_to_number(v)
@@ -406,7 +406,7 @@ fn js_to_number(v: &Value) -> f64 {
                 js_str_to_number(&String::from_utf16_lossy(&js_to_string_units(v)))
             }
         }
-        "number" => crate::js::as_number(v).unwrap_or(f64::NAN),
+        "number" => js_bridge::js::as_number(v).unwrap_or(f64::NAN),
         "boolean" => {
             if matches!(v, Value::Bool(true)) {
                 1.0
@@ -415,7 +415,7 @@ fn js_to_number(v: &Value) -> f64 {
             }
         }
         "string" => js_str_to_number(&String::from_utf16_lossy(
-            &crate::js::string_units(v).unwrap_or_default(),
+            &js_bridge::js::string_units(v).unwrap_or_default(),
         )),
         "bigint" => f64::NAN,
         _ => f64::NAN,
@@ -543,7 +543,7 @@ fn sha256_hex_bytes(data: &[u8]) -> String {
 fn hash_update_bytes(v: &Value) -> Result<Vec<u8>, String> {
     match js_typeof(v) {
         "string" => {
-            let units = crate::js::string_units(v).unwrap_or_default();
+            let units = js_bridge::js::string_units(v).unwrap_or_default();
             // Node encodes utf8; lone surrogates become U+FFFD — same as
             // String::from_utf16_lossy.
             Ok(String::from_utf16_lossy(&units).into_bytes())
@@ -554,7 +554,7 @@ fn hash_update_bytes(v: &Value) -> Result<Vec<u8>, String> {
                 Ok(items
                     .iter()
                     .map(|b| {
-                        crate::js::as_number(b)
+                        js_bridge::js::as_number(b)
                             .map(|n| {
                                 if !n.is_finite() {
                                     0u8
@@ -681,7 +681,7 @@ pub fn crc32(bytes: Value) -> Result<Value, String> {
     // `bytes.length` as a JS number; missing/NaN → the `i < len` test is
     // false for every i, so the loop body never runs.
     let len: f64 = match js_typeof(&bytes) {
-        "string" => crate::js::string_units(&bytes)
+        "string" => js_bridge::js::string_units(&bytes)
             .map(|u| u.len() as f64)
             .unwrap_or(0.0),
         "object" => {
@@ -712,7 +712,7 @@ pub fn crc32(bytes: Value) -> Result<Value, String> {
             break;
         }
     }
-    Ok(crate::js::number((crc ^ 0xffff_ffff) as f64))
+    Ok(js_bridge::js::number((crc ^ 0xffff_ffff) as f64))
 }
 
 /// `bytes[i]` element read for the crc32 loop.
@@ -721,7 +721,7 @@ fn element_at(bytes: &Value, i: usize) -> Value {
         "string" => {
             // `s[i]` is a one-code-unit string; ToInt32 of it is the digit
             // for '0'..'9' and 0 for everything else (NaN → 0, ws → 0).
-            let units = crate::js::string_units(bytes).unwrap_or_default();
+            let units = js_bridge::js::string_units(bytes).unwrap_or_default();
             match units.get(i) {
                 Some(u) if (0x30..=0x39).contains(u) => Value::from((*u - 0x30) as u64),
                 _ => Value::from(0u64),
@@ -745,7 +745,7 @@ fn element_at(bytes: &Value, i: usize) -> Value {
 }
 
 fn is_undef_value() -> Value {
-    crate::js::undefined()
+    js_bridge::js::undefined()
 }
 
 /// Port of `buildRelayFunctionZip` (`src/lib/network/netlifyRelay.js:176`).
@@ -781,7 +781,7 @@ pub fn build_relay_url(site_url: Value) -> Result<Value, String> {
         units.pop(); // one trailing '/'
     }
     units.extend(u16s(NETLIFY_FUNCTION_PATH));
-    Ok(crate::js::utf16_string(&units))
+    Ok(js_bridge::js::utf16_string(&units))
 }
 
 /// Port of `netlifyHeaders` (`src/lib/network/netlifyRelay.js:191`).
@@ -789,7 +789,7 @@ pub fn netlify_headers(token: Value) -> Result<Value, String> {
     let mut auth = u16s("Bearer ");
     auth.extend(js_to_string_units(&token));
     let mut map = serde_json::Map::new();
-    map.insert("Authorization".to_string(), crate::js::utf16_string(&auth));
+    map.insert("Authorization".to_string(), js_bridge::js::utf16_string(&auth));
     map.insert(
         "User-Agent".to_string(),
         Value::String("9Router".to_string()),

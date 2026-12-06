@@ -10,7 +10,8 @@ use napi_derive::napi;
 #[allow(unused_imports)]
 use serde_json::Value;
 
-use crate::{port, wire};
+use crate::port;
+use js_bridge::wire;
 
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
     payload
@@ -36,7 +37,7 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 pub fn get_claude_cli_version() -> napi::Result<String> {
     run(move || {
         let out = port::get_claude_cli_version()?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -46,7 +47,7 @@ pub fn get_claude_cli_version() -> napi::Result<String> {
 pub fn set_claude_cli_fallback(version: String) -> napi::Result<String> {
     run(move || {
         let out = port::set_claude_cli_fallback(&version)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -57,7 +58,7 @@ pub fn set_claude_cli_fallback(version: String) -> napi::Result<String> {
 pub fn set_claude_cli_current(version: String) -> napi::Result<String> {
     run(move || {
         let out = port::set_claude_cli_current(&version)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -119,7 +120,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -129,19 +130,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -166,14 +167,14 @@ fn wire_io(
     })
 }
 
-static S_GET_CLAUDE_CLI_VERSION_OUT: wire::Schema = wire::Schema::Dyn;
+static S_GET_CLAUDE_CLI_VERSION_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `getClaudeCliVersion` over the binary wire.
 #[napi(js_name = "getClaudeCliVersionWire")]
 pub fn get_claude_cli_version_wire() -> napi::Result<f64> {
     wire_io(|_r, w| {
         let out = &port::get_claude_cli_version()?;
-        wire::write_value(w, out, &S_GET_CLAUDE_CLI_VERSION_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_GET_CLAUDE_CLI_VERSION_OUT)?;
         Ok(())
     })
 }

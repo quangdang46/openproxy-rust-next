@@ -11,6 +11,7 @@ crate-type = ["rlib"]
 
 [dependencies]
 serde = "1"
+regex = "1"
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "unbounded_depth"] }
 
 [lints.clippy]

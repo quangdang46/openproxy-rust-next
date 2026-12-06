@@ -9,8 +9,7 @@
 use serde_json::Value;
 use sha2::{Digest, Sha256};
 
-use crate::js;
-
+use js_bridge::js;
 // ─── JS value helpers (JSON + marker domain) ─────────────────────────────────
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {

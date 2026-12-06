@@ -3,11 +3,7 @@
 
 use napi_derive::napi;
 
-pub mod js;
 pub mod port;
-pub mod utf16;
-pub mod wire;
-
 #[allow(unused_imports)]
 use serde_json::Value;
 
@@ -34,10 +30,10 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 #[napi(js_name = "resolveModelOptions")]
 pub fn resolve_model_options(model: String, body_obj: String) -> napi::Result<String> {
     run(move || {
-        let model = crate::js::from_json(&model)?;
-        let body_obj = crate::js::from_json(&body_obj)?;
+        let model = js_bridge::js::from_json(&model)?;
+        let body_obj = js_bridge::js::from_json(&body_obj)?;
         let out = port::resolve_model_options(model, body_obj)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -45,9 +41,9 @@ pub fn resolve_model_options(model: String, body_obj: String) -> napi::Result<St
 #[napi(js_name = "parseDeepSeekErrorPayload")]
 pub fn parse_deep_seek_error_payload(payload: String) -> napi::Result<String> {
     run(move || {
-        let payload = crate::js::from_json(&payload)?;
+        let payload = js_bridge::js::from_json(&payload)?;
         let out = port::parse_deep_seek_error_payload(payload)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -95,7 +91,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -105,19 +101,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -142,32 +138,32 @@ fn wire_io(
     })
 }
 
-static S_RESOLVE_MODEL_OPTIONS_0: wire::Schema = wire::Schema::Dyn;
-static S_RESOLVE_MODEL_OPTIONS_1: wire::Schema = wire::Schema::Dyn;
-static S_RESOLVE_MODEL_OPTIONS_OUT: wire::Schema = wire::Schema::Dyn;
+static S_RESOLVE_MODEL_OPTIONS_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_RESOLVE_MODEL_OPTIONS_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_RESOLVE_MODEL_OPTIONS_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `resolveModelOptions` over the binary wire.
 #[napi(js_name = "resolveModelOptionsWire")]
 pub fn resolve_model_options_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let model: serde_json::Value = wire::read_value(r, &S_RESOLVE_MODEL_OPTIONS_0)?;
-        let body_obj: serde_json::Value = wire::read_value(r, &S_RESOLVE_MODEL_OPTIONS_1)?;
+        let model: serde_json::Value = js_bridge::wire::read_value(r, &S_RESOLVE_MODEL_OPTIONS_0)?;
+        let body_obj: serde_json::Value = js_bridge::wire::read_value(r, &S_RESOLVE_MODEL_OPTIONS_1)?;
         let out = &port::resolve_model_options(model, body_obj)?;
-        wire::write_value(w, out, &S_RESOLVE_MODEL_OPTIONS_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_RESOLVE_MODEL_OPTIONS_OUT)?;
         Ok(())
     })
 }
 
-static S_PARSE_DEEP_SEEK_ERROR_PAYLOAD_0: wire::Schema = wire::Schema::Dyn;
-static S_PARSE_DEEP_SEEK_ERROR_PAYLOAD_OUT: wire::Schema = wire::Schema::Dyn;
+static S_PARSE_DEEP_SEEK_ERROR_PAYLOAD_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_PARSE_DEEP_SEEK_ERROR_PAYLOAD_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `parseDeepSeekErrorPayload` over the binary wire.
 #[napi(js_name = "parseDeepSeekErrorPayloadWire")]
 pub fn parse_deep_seek_error_payload_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let payload: serde_json::Value = wire::read_value(r, &S_PARSE_DEEP_SEEK_ERROR_PAYLOAD_0)?;
+        let payload: serde_json::Value = js_bridge::wire::read_value(r, &S_PARSE_DEEP_SEEK_ERROR_PAYLOAD_0)?;
         let out = &port::parse_deep_seek_error_payload(payload)?;
-        wire::write_value(w, out, &S_PARSE_DEEP_SEEK_ERROR_PAYLOAD_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_PARSE_DEEP_SEEK_ERROR_PAYLOAD_OUT)?;
         Ok(())
     })
 }

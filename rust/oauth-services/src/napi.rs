@@ -3,8 +3,8 @@
 
 use napi_derive::napi;
 
-use crate::{port, wire};
-
+use crate::port;
+use js_bridge::wire;
 
 #[allow(unused_imports)]
 use serde_json::Value;
@@ -44,10 +44,10 @@ async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -
 #[napi(js_name = "buildKimchiAuthUrl")]
 pub fn build_kimchi_auth_url(callback_url: String, state: String) -> napi::Result<String> {
     run(move || {
-        let callback_url = crate::js::from_json(&callback_url)?;
-        let state = crate::js::from_json(&state)?;
+        let callback_url = js_bridge::js::from_json(&callback_url)?;
+        let state = js_bridge::js::from_json(&state)?;
         let out = port::build_kimchi_auth_url(callback_url, state)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -56,7 +56,7 @@ pub fn build_kimchi_auth_url(callback_url: String, state: String) -> napi::Resul
 pub fn generate_state() -> napi::Result<String> {
     run(move || {
         let out = port::generate_state()?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -64,9 +64,9 @@ pub fn generate_state() -> napi::Result<String> {
 #[napi(js_name = "getResolvedSession")]
 pub fn get_resolved_session(state: String) -> napi::Result<String> {
     run(move || {
-        let state = crate::js::from_json(&state)?;
+        let state = js_bridge::js::from_json(&state)?;
         let out = port::get_resolved_session(state)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -74,10 +74,10 @@ pub fn get_resolved_session(state: String) -> napi::Result<String> {
 #[napi(js_name = "validateOAuthEndpoint")]
 pub fn validate_o_auth_endpoint(raw_url: String, field: String) -> napi::Result<String> {
     run(move || {
-        let raw_url = crate::js::from_json(&raw_url)?;
-        let field = crate::js::from_json(&field)?;
+        let raw_url = js_bridge::js::from_json(&raw_url)?;
+        let field = js_bridge::js::from_json(&field)?;
         let out = port::validate_o_auth_endpoint(raw_url, field)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -86,7 +86,7 @@ pub fn validate_o_auth_endpoint(raw_url: String, field: String) -> napi::Result<
 pub async fn discover_endpoints() -> napi::Result<String> {
     run_async(async move {
         let out = port::discover_endpoints().await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -95,9 +95,9 @@ pub async fn discover_endpoints() -> napi::Result<String> {
 #[napi(js_name = "decodeIdTokenEmail")]
 pub fn decode_id_token_email(id_token: String) -> napi::Result<String> {
     run(move || {
-        let id_token = crate::js::from_json(&id_token)?;
+        let id_token = js_bridge::js::from_json(&id_token)?;
         let out = port::decode_id_token_email(id_token)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -159,7 +159,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -169,19 +169,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -206,48 +206,48 @@ fn wire_io(
     })
 }
 
-static S_BUILD_KIMCHI_AUTH_URL_0: wire::Schema = wire::Schema::Dyn;
-static S_BUILD_KIMCHI_AUTH_URL_1: wire::Schema = wire::Schema::Dyn;
-static S_BUILD_KIMCHI_AUTH_URL_OUT: wire::Schema = wire::Schema::Dyn;
+static S_BUILD_KIMCHI_AUTH_URL_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_BUILD_KIMCHI_AUTH_URL_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_BUILD_KIMCHI_AUTH_URL_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `buildKimchiAuthUrl` over the binary wire.
 #[napi(js_name = "buildKimchiAuthUrlWire")]
 pub fn build_kimchi_auth_url_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let callback_url: serde_json::Value = wire::read_value(r, &S_BUILD_KIMCHI_AUTH_URL_0)?;
-        let state: serde_json::Value = wire::read_value(r, &S_BUILD_KIMCHI_AUTH_URL_1)?;
+        let callback_url: serde_json::Value = js_bridge::wire::read_value(r, &S_BUILD_KIMCHI_AUTH_URL_0)?;
+        let state: serde_json::Value = js_bridge::wire::read_value(r, &S_BUILD_KIMCHI_AUTH_URL_1)?;
         let out = &port::build_kimchi_auth_url(callback_url, state)?;
-        wire::write_value(w, out, &S_BUILD_KIMCHI_AUTH_URL_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_BUILD_KIMCHI_AUTH_URL_OUT)?;
         Ok(())
     })
 }
 
-static S_VALIDATE_O_AUTH_ENDPOINT_0: wire::Schema = wire::Schema::Dyn;
-static S_VALIDATE_O_AUTH_ENDPOINT_1: wire::Schema = wire::Schema::Dyn;
-static S_VALIDATE_O_AUTH_ENDPOINT_OUT: wire::Schema = wire::Schema::Dyn;
+static S_VALIDATE_O_AUTH_ENDPOINT_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_VALIDATE_O_AUTH_ENDPOINT_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_VALIDATE_O_AUTH_ENDPOINT_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `validateOAuthEndpoint` over the binary wire.
 #[napi(js_name = "validateOAuthEndpointWire")]
 pub fn validate_o_auth_endpoint_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let raw_url: serde_json::Value = wire::read_value(r, &S_VALIDATE_O_AUTH_ENDPOINT_0)?;
-        let field: serde_json::Value = wire::read_value(r, &S_VALIDATE_O_AUTH_ENDPOINT_1)?;
+        let raw_url: serde_json::Value = js_bridge::wire::read_value(r, &S_VALIDATE_O_AUTH_ENDPOINT_0)?;
+        let field: serde_json::Value = js_bridge::wire::read_value(r, &S_VALIDATE_O_AUTH_ENDPOINT_1)?;
         let out = &port::validate_o_auth_endpoint(raw_url, field)?;
-        wire::write_value(w, out, &S_VALIDATE_O_AUTH_ENDPOINT_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_VALIDATE_O_AUTH_ENDPOINT_OUT)?;
         Ok(())
     })
 }
 
-static S_DECODE_ID_TOKEN_EMAIL_0: wire::Schema = wire::Schema::Dyn;
-static S_DECODE_ID_TOKEN_EMAIL_OUT: wire::Schema = wire::Schema::Dyn;
+static S_DECODE_ID_TOKEN_EMAIL_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_DECODE_ID_TOKEN_EMAIL_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `decodeIdTokenEmail` over the binary wire.
 #[napi(js_name = "decodeIdTokenEmailWire")]
 pub fn decode_id_token_email_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let id_token: serde_json::Value = wire::read_value(r, &S_DECODE_ID_TOKEN_EMAIL_0)?;
+        let id_token: serde_json::Value = js_bridge::wire::read_value(r, &S_DECODE_ID_TOKEN_EMAIL_0)?;
         let out = &port::decode_id_token_email(id_token)?;
-        wire::write_value(w, out, &S_DECODE_ID_TOKEN_EMAIL_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_DECODE_ID_TOKEN_EMAIL_OUT)?;
         Ok(())
     })
 }

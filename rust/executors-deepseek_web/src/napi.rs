@@ -3,8 +3,8 @@
 
 use napi_derive::napi;
 
-use crate::{port, wire};
-
+use crate::port;
+use js_bridge::wire;
 
 #[allow(unused_imports)]
 use serde_json::Value;
@@ -44,9 +44,9 @@ async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -
 #[napi(js_name = "extractUserToken")]
 pub fn extract_user_token(credentials: String) -> napi::Result<String> {
     run(move || {
-        let credentials = crate::js::from_json(&credentials)?;
+        let credentials = js_bridge::js::from_json(&credentials)?;
         let out = port::extract_user_token(credentials)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -54,9 +54,9 @@ pub fn extract_user_token(credentials: String) -> napi::Result<String> {
 #[napi(js_name = "messagesToPrompt")]
 pub fn messages_to_prompt(messages: String, history_window: Option<f64>) -> napi::Result<String> {
     run(move || {
-        let messages = crate::js::from_json(&messages)?;
+        let messages = js_bridge::js::from_json(&messages)?;
         let out = port::messages_to_prompt(messages, history_window)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -68,11 +68,11 @@ pub async fn acquire_access_token(
     log: String,
 ) -> napi::Result<String> {
     run_async(async move {
-        let user_token = crate::js::from_json(&user_token)?;
-        let signal = crate::js::from_json(&signal)?;
-        let log = crate::js::from_json(&log)?;
+        let user_token = js_bridge::js::from_json(&user_token)?;
+        let signal = js_bridge::js::from_json(&signal)?;
+        let log = js_bridge::js::from_json(&log)?;
         let out = port::acquire_access_token(user_token, signal, log).await?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
     .await
 }
@@ -135,7 +135,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -145,19 +145,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -182,31 +182,31 @@ fn wire_io(
     })
 }
 
-static S_EXTRACT_USER_TOKEN_0: wire::Schema = wire::Schema::Dyn;
-static S_EXTRACT_USER_TOKEN_OUT: wire::Schema = wire::Schema::Dyn;
+static S_EXTRACT_USER_TOKEN_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_EXTRACT_USER_TOKEN_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `extractUserToken` over the binary wire.
 #[napi(js_name = "extractUserTokenWire")]
 pub fn extract_user_token_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let credentials: serde_json::Value = wire::read_value(r, &S_EXTRACT_USER_TOKEN_0)?;
+        let credentials: serde_json::Value = js_bridge::wire::read_value(r, &S_EXTRACT_USER_TOKEN_0)?;
         let out = &port::extract_user_token(credentials)?;
-        wire::write_value(w, out, &S_EXTRACT_USER_TOKEN_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_EXTRACT_USER_TOKEN_OUT)?;
         Ok(())
     })
 }
 
-static S_MESSAGES_TO_PROMPT_0: wire::Schema = wire::Schema::Dyn;
-static S_MESSAGES_TO_PROMPT_OUT: wire::Schema = wire::Schema::Dyn;
+static S_MESSAGES_TO_PROMPT_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_MESSAGES_TO_PROMPT_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `messagesToPrompt` over the binary wire.
 #[napi(js_name = "messagesToPromptWire")]
 pub fn messages_to_prompt_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let messages: serde_json::Value = wire::read_value(r, &S_MESSAGES_TO_PROMPT_0)?;
+        let messages: serde_json::Value = js_bridge::wire::read_value(r, &S_MESSAGES_TO_PROMPT_0)?;
         let history_window: Option<f64> = r.opt_js(|r| r.f64())?;
         let out = &port::messages_to_prompt(messages, history_window)?;
-        wire::write_value(w, out, &S_MESSAGES_TO_PROMPT_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_MESSAGES_TO_PROMPT_OUT)?;
         Ok(())
     })
 }

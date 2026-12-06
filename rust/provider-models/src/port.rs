@@ -60,13 +60,13 @@ fn js_truthy(v: &Value) -> bool {
 /// `{"$undefined":true}` counts as `undefined` — i.e. absent here.
 fn prop<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
     match v {
-        Value::Object(m) => m.get(key).filter(|x| !crate::js::is_undefined(x)),
+        Value::Object(m) => m.get(key).filter(|x| !js_bridge::js::is_undefined(x)),
         _ => None,
     }
 }
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 /// JS ToString for template literals / string concatenation.
@@ -391,7 +391,7 @@ pub fn normalize_model(raw: Value) -> Result<Value, String> {
     // `undefined`, which the wire records as the {$undefined:true} marker.
     let id_val = prop(&model, "id")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let name = derive_model_name(id_val)?;
     obj.insert("name".to_string(), name);
     Ok(Value::Object(obj))

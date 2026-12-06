@@ -10,10 +10,7 @@
 //! Recorded-case verification: `tests/recorded.rs` replays
 //! `cases.jsonl`; `tests/unit.rs` pins corpus-derived expectations.
 
-pub mod js;
 pub mod port;
-#[cfg(feature = "napi-compat")]
-pub mod wire;
 #[cfg(feature = "napi-compat")]
 mod napi;
 

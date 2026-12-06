@@ -7,8 +7,8 @@
 use serde_json::Value;
 use serde_json::map::Map;
 
-use crate::js;
-use crate::utf16;
+use js_bridge::js;
+use js_bridge::utf16;
 
 use super::pinned;
 

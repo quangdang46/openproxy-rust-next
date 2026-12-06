@@ -58,7 +58,7 @@ const KIRO_TOOL_ID_MAX: usize = 64;
 // ---------------------------------------------------------------------------
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn js_truthy(v: &Value) -> bool {
@@ -69,10 +69,10 @@ fn js_truthy(v: &Value) -> bool {
         Value::String(s) => !s.is_empty(),
         Value::Array(_) | Value::Object(_) => {
             // $num/$utf16 markers stand for numbers/strings.
-            if let Some(f) = crate::js::as_number(v) {
+            if let Some(f) = js_bridge::js::as_number(v) {
                 return f != 0.0 && !f.is_nan();
             }
-            if let Some(u) = crate::js::string_units(v) {
+            if let Some(u) = js_bridge::js::string_units(v) {
                 return !u.is_empty();
             }
             !is_undef(v)
@@ -105,7 +105,7 @@ fn prop_nn<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
 fn js_str(v: &Value) -> Option<String> {
     match v {
         Value::String(s) => Some(s.clone()),
-        _ => crate::js::string_units(v).map(|u| String::from_utf16_lossy(&u)),
+        _ => js_bridge::js::string_units(v).map(|u| String::from_utf16_lossy(&u)),
     }
 }
 
@@ -117,7 +117,7 @@ fn js_to_string(v: &Value) -> String {
     match v {
         Value::Null => "null".to_string(),
         Value::Bool(b) => b.to_string(),
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Value::String(s) => s.clone(),
         Value::Array(a) => a
             .iter()
@@ -132,10 +132,10 @@ fn js_to_string(v: &Value) -> String {
             .join(","),
         Value::Object(o) => {
             if o.len() == 1 {
-                if let Some(x) = crate::js::as_number(v) {
-                    return crate::js::number_to_string(x);
+                if let Some(x) = js_bridge::js::as_number(v) {
+                    return js_bridge::js::number_to_string(x);
                 }
-                if let Some(u) = crate::js::string_units(v) {
+                if let Some(u) = js_bridge::js::string_units(v) {
                     return String::from_utf16_lossy(&u);
                 }
                 if o.contains_key("$map") {
@@ -182,10 +182,10 @@ fn js_to_number(v: &Value) -> f64 {
         }
         Value::Object(o) => {
             if o.len() == 1 {
-                if let Some(x) = crate::js::as_number(v) {
+                if let Some(x) = js_bridge::js::as_number(v) {
                     return x;
                 }
-                if let Some(u) = crate::js::string_units(v) {
+                if let Some(u) = js_bridge::js::string_units(v) {
                     return js_number_from_string(&String::from_utf16_lossy(&u));
                 }
                 if let Some(b) = o.get("$bigint").and_then(Value::as_str) {
@@ -268,7 +268,7 @@ fn js_strict_eq(a: &Value, b: &Value) -> bool {
     if is_undef(a) || is_undef(b) {
         return is_undef(a) && is_undef(b);
     }
-    match (crate::js::as_number(a), crate::js::as_number(b)) {
+    match (js_bridge::js::as_number(a), js_bridge::js::as_number(b)) {
         (Some(x), Some(y)) => return x == y,
         (Some(_), None) | (None, Some(_)) => return false,
         (None, None) => {}
@@ -283,7 +283,7 @@ fn js_strict_eq(a: &Value, b: &Value) -> bool {
 
 /// SameValueZero for Set/Map membership (NaN equals NaN, -0 equals +0).
 fn same_value_zero(a: &Value, b: &Value) -> bool {
-    if let (Some(x), Some(y)) = (crate::js::as_number(a), crate::js::as_number(b)) {
+    if let (Some(x), Some(y)) = (js_bridge::js::as_number(a), js_bridge::js::as_number(b)) {
         return x == y || (x.is_nan() && y.is_nan());
     }
     js_strict_eq(a, b)
@@ -355,7 +355,7 @@ fn name_map_output(m: &NameMap) -> Value {
         NameMap::Map(entries) => json!({
             "$map": entries.iter().map(|(k, v)| json!([k, v])).collect::<Vec<_>>()
         }),
-        NameMap::Invalid => crate::js::undefined(),
+        NameMap::Invalid => js_bridge::js::undefined(),
     }
 }
 
@@ -369,7 +369,7 @@ fn json_clone(v: &Value) -> Result<Value, String> {
                     Value::Number(n) => {
                         let f = n.as_f64().unwrap_or(f64::NAN);
                         if f.is_finite() {
-                            crate::js::number(f)
+                            js_bridge::js::number(f)
                         } else {
                             Value::Null
                         }
@@ -390,18 +390,18 @@ fn json_clone(v: &Value) -> Result<Value, String> {
             Value::Object(o) => {
                 if o.len() == 1 {
                     if is_undef(v) {
-                        *out = crate::js::undefined();
+                        *out = js_bridge::js::undefined();
                         return Ok(());
                     }
-                    if let Some(x) = crate::js::as_number(v) {
+                    if let Some(x) = js_bridge::js::as_number(v) {
                         *out = if x.is_finite() {
-                            crate::js::number(x)
+                            js_bridge::js::number(x)
                         } else {
                             Value::Null
                         };
                         return Ok(());
                     }
-                    if let Some(u) = crate::js::string_units(v) {
+                    if let Some(u) = js_bridge::js::string_units(v) {
                         *out = Value::String(String::from_utf16_lossy(&u));
                         return Ok(());
                     }
@@ -465,7 +465,7 @@ fn js_stringify_text(v: &Value) -> Result<String, String> {
             Value::Number(n) => {
                 let f = n.as_f64().unwrap_or(f64::NAN);
                 if f.is_finite() {
-                    out.push_str(&crate::js::number_to_string(f));
+                    out.push_str(&js_bridge::js::number_to_string(f));
                 } else {
                     out.push_str("null");
                 }
@@ -489,15 +489,15 @@ fn js_stringify_text(v: &Value) -> Result<String, String> {
             }
             Value::Object(o) => {
                 if o.len() == 1 {
-                    if let Some(x) = crate::js::as_number(v) {
+                    if let Some(x) = js_bridge::js::as_number(v) {
                         if x.is_finite() {
-                            out.push_str(&crate::js::number_to_string(x));
+                            out.push_str(&js_bridge::js::number_to_string(x));
                         } else {
                             out.push_str("null");
                         }
                         return Ok(());
                     }
-                    if let Some(u) = crate::js::string_units(v) {
+                    if let Some(u) = js_bridge::js::string_units(v) {
                         out.push_str(
                             &serde_json::to_string(&String::from_utf16_lossy(&u))
                                 .unwrap_or_default(),
@@ -784,7 +784,7 @@ pub fn safe_parse_json(
             if is_json_number_literal(t)
                 && let Ok(n) = t.parse::<f64>()
             {
-                return Ok(crate::js::number(n));
+                return Ok(js_bridge::js::number(n));
             }
             Ok(fallback)
         }
@@ -941,12 +941,12 @@ fn level_to_budget(level: &str) -> Option<f64> {
 /// Port of `effortToBudget` (`open-sse/translator/concerns/thinking.js:21`).
 pub fn effort_to_budget(effort: serde_json::Value) -> Result<serde_json::Value, String> {
     if !js_truthy(&effort) {
-        return Ok(crate::js::undefined());
+        return Ok(js_bridge::js::undefined());
     }
     let key = js_to_string(&effort).to_lowercase();
     Ok(match level_to_budget(&key) {
-        Some(b) => crate::js::number(b),
-        None => crate::js::undefined(),
+        Some(b) => js_bridge::js::number(b),
+        None => js_bridge::js::undefined(),
     })
 }
 
@@ -1054,7 +1054,7 @@ pub fn parse_suffix(model: serde_json::Value) -> Result<serde_json::Value, Strin
     } else if raw == "ultra" {
         json!({ "mode": "level", "level": raw })
     } else if RE_DIGITS.is_match(&raw) {
-        json!({ "mode": "budget", "budget": crate::js::number(raw.parse::<f64>().unwrap_or(f64::NAN)) })
+        json!({ "mode": "budget", "budget": js_bridge::js::number(raw.parse::<f64>().unwrap_or(f64::NAN)) })
     } else if level_to_budget(&raw).is_some() || is_object_proto_member(&raw) {
         // `LEVEL_TO_BUDGET[raw] !== undefined` — inherited Object.prototype
         // members ("__proto__", "constructor", ...) also satisfy the check.
@@ -1249,8 +1249,8 @@ pub fn generate_tool_call_id(
     };
     Ok(json!(format!(
         "call_msg{}_tc{}{}",
-        crate::js::number_to_string(msg_index.unwrap_or(0.0)),
-        crate::js::number_to_string(tc_index.unwrap_or(0.0)),
+        js_bridge::js::number_to_string(msg_index.unwrap_or(0.0)),
+        js_bridge::js::number_to_string(tc_index.unwrap_or(0.0)),
         name
     )))
 }
@@ -1382,7 +1382,7 @@ pub fn has_tool_results(
                 // `block.tool_use_id` may be absent → JS passes `undefined`.
                 let tuid = prop(b, "tool_use_id")
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 if includes(&tuid)? {
                     return Ok(json!(true));
                 }
@@ -1445,7 +1445,7 @@ fn to_property_key(v: &Value) -> String {
         Value::String(s) => s.clone(),
         Value::Null => "null".to_string(),
         Value::Bool(b) => b.to_string(),
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Value::Array(a) => a
             .iter()
             .map(|x| {
@@ -1502,13 +1502,13 @@ pub fn build_usage(arg0: serde_json::Value) -> Result<serde_json::Value, String>
     let reasoning = get_num("reasoningTokens", 0.0);
     let prompt_tokens = obj_get(src, "promptTokens")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let completion_tokens = obj_get(src, "completionTokens")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let total_tokens = obj_get(src, "totalTokens")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let mut usage = Map::new();
     usage.insert("prompt_tokens".to_string(), prompt_tokens);
     usage.insert("completion_tokens".to_string(), completion_tokens);
@@ -1520,7 +1520,7 @@ pub fn build_usage(arg0: serde_json::Value) -> Result<serde_json::Value, String>
                 "cached_tokens".to_string(),
                 obj_get(src, "cachedTokens")
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined),
+                    .unwrap_or_else(js_bridge::js::undefined),
             );
         }
         if cache_create > 0.0 {
@@ -1528,7 +1528,7 @@ pub fn build_usage(arg0: serde_json::Value) -> Result<serde_json::Value, String>
                 "cache_creation_tokens".to_string(),
                 obj_get(src, "cacheCreationTokens")
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined),
+                    .unwrap_or_else(js_bridge::js::undefined),
             );
         }
         usage.insert("prompt_tokens_details".to_string(), Value::Object(details));
@@ -1536,7 +1536,7 @@ pub fn build_usage(arg0: serde_json::Value) -> Result<serde_json::Value, String>
     if reasoning > 0.0 {
         usage.insert(
             "completion_tokens_details".to_string(),
-            json!({ "reasoning_tokens": obj_get(src, "reasoningTokens").cloned().unwrap_or_else(crate::js::undefined) }),
+            json!({ "reasoning_tokens": obj_get(src, "reasoningTokens").cloned().unwrap_or_else(js_bridge::js::undefined) }),
         );
     }
     Ok(Value::Object(usage))
@@ -1545,7 +1545,7 @@ pub fn build_usage(arg0: serde_json::Value) -> Result<serde_json::Value, String>
 /// `n(v)` from usage.js: typeof number passthrough, else 0. `$num` markers are numbers.
 fn usage_n(v: Option<&Value>) -> f64 {
     match v {
-        Some(x) => crate::js::as_number(x).unwrap_or(0.0),
+        Some(x) => js_bridge::js::as_number(x).unwrap_or(0.0),
         None => 0.0,
     }
 }
@@ -1623,7 +1623,7 @@ fn usage_extract(kind: &str, raw: &Value) -> Option<Value> {
         "commandcode" => {
             let input = usage_n(prop(raw, "inputTokens"));
             let output = usage_n(prop(raw, "outputTokens"));
-            let total = match prop(raw, "totalTokens").and_then(crate::js::as_number) {
+            let total = match prop(raw, "totalTokens").and_then(js_bridge::js::as_number) {
                 Some(t) => t,
                 None => input + output,
             };
@@ -1703,19 +1703,19 @@ pub fn to_open_ai_usage(
 /// read the numeric-string key, everything else yields undefined.
 fn js_index(v: &Value, i: usize) -> Value {
     match v {
-        Value::Array(a) => a.get(i).cloned().unwrap_or_else(crate::js::undefined),
+        Value::Array(a) => a.get(i).cloned().unwrap_or_else(js_bridge::js::undefined),
         Value::String(s) => {
             let units: Vec<u16> = s.encode_utf16().collect();
             match units.get(i) {
-                Some(&u) => crate::js::utf16_string(&[u]),
-                None => crate::js::undefined(),
+                Some(&u) => js_bridge::js::utf16_string(&[u]),
+                None => js_bridge::js::undefined(),
             }
         }
         Value::Object(m) => m
             .get(&i.to_string())
             .cloned()
-            .unwrap_or_else(crate::js::undefined),
-        _ => crate::js::undefined(),
+            .unwrap_or_else(js_bridge::js::undefined),
+        _ => js_bridge::js::undefined(),
     }
 }
 
@@ -1739,8 +1739,8 @@ pub fn collapse_text_parts(
         Value::Object(m) => m
             .get("length")
             .cloned()
-            .unwrap_or_else(crate::js::undefined),
-        _ => crate::js::undefined(),
+            .unwrap_or_else(js_bridge::js::undefined),
+        _ => js_bridge::js::undefined(),
     };
     if !js_strict_eq(&len_val, &json!(1)) {
         return Ok(parts);
@@ -1771,7 +1771,7 @@ pub fn collapse_text_parts(
     }
     Ok(prop(&part, "text")
         .cloned()
-        .unwrap_or_else(crate::js::undefined))
+        .unwrap_or_else(js_bridge::js::undefined))
 }
 
 /// Port of `kiroEmptyUserContent` (`open-sse/translator/concerns/kiroConversation.js:19`).
@@ -2607,7 +2607,7 @@ pub fn validate_kiro_conversation(
                 .map(|c| {
                     prop(c, "toolUseId")
                         .cloned()
-                        .unwrap_or_else(crate::js::undefined)
+                        .unwrap_or_else(js_bridge::js::undefined)
                 })
                 .collect();
             let result_ids: Vec<Value> = results
@@ -2615,7 +2615,7 @@ pub fn validate_kiro_conversation(
                 .map(|r| {
                     prop(r, "toolUseId")
                         .cloned()
-                        .unwrap_or_else(crate::js::undefined)
+                        .unwrap_or_else(js_bridge::js::undefined)
                 })
                 .collect();
             let pair_bad = calls.len() != results.len()
@@ -2626,14 +2626,14 @@ pub fn validate_kiro_conversation(
             for call in &calls {
                 let id = prop(call, "toolUseId")
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 if !js_truthy(&id) || vec_contains(&used_ids, &id) {
                     errors.push(format!("id:{}", index));
                 }
                 used_ids.push(id);
                 let name = prop(call, "name")
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 if !spec_names.iter().any(|s| same_value_zero(s, &name)) {
                     errors.push(format!("spec:{}", index));
                 }
@@ -2679,11 +2679,11 @@ pub fn canonicalize_kiro_conversation(
     let current_message = prop(&src, "currentMessage").cloned();
     let model_id = prop(&src, "modelId")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let tool_specs = tool_specs_arg(
         &prop(&src, "toolSpecs")
             .cloned()
-            .unwrap_or_else(crate::js::undefined),
+            .unwrap_or_else(js_bridge::js::undefined),
     )?;
     let name_map = parse_name_map(prop(&src, "nameMap"));
 
@@ -2879,7 +2879,7 @@ fn parse_tool_arguments(value: &Value) -> Value {
     // the JSON.parse path like their JS counterparts.
     let is_object = match value {
         Value::Array(_) => true,
-        Value::Object(_) => js_str(value).is_none() && crate::js::as_number(value).is_none(),
+        Value::Object(_) => js_str(value).is_none() && js_bridge::js::as_number(value).is_none(),
         _ => false,
     };
     // `typeof value === "object"` → returned as-is (arrays, Map, Uint8Array…)
@@ -3044,7 +3044,7 @@ pub fn open_ai_completion_to_claude_message(response_body: Value) -> Result<Valu
     };
     let finish = prop(&choice, "finish_reason")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     let stop_reason = from_open_ai_finish(finish, json!("claude"))?;
 
     Ok(json!({
@@ -3105,7 +3105,7 @@ fn sanitize_tool_id_opt(id: &Value) -> Option<Value> {
     if !js_truthy(id) {
         return None;
     }
-    let units = crate::js::string_units(id)?;
+    let units = js_bridge::js::string_units(id)?;
     let kept: Vec<u16> = units
         .into_iter()
         .filter(|u| matches!(u, 0x30..=0x39 | 0x41..=0x5a | 0x61..=0x7a | 0x5f | 0x2d))
@@ -3113,7 +3113,7 @@ fn sanitize_tool_id_opt(id: &Value) -> Option<Value> {
     if kept.is_empty() {
         None
     } else {
-        Some(crate::js::utf16_string(&kept))
+        Some(js_bridge::js::utf16_string(&kept))
     }
 }
 
@@ -3131,8 +3131,8 @@ fn gen_tool_call_id(i: usize, j: usize, name: Option<&Value>) -> Result<String, 
     };
     Ok(format!(
         "call_msg{}_tc{}{}",
-        crate::js::number_to_string(i as f64),
-        crate::js::number_to_string(j as f64),
+        js_bridge::js::number_to_string(i as f64),
+        js_bridge::js::number_to_string(j as f64),
         suffix
     ))
 }
@@ -3142,8 +3142,8 @@ fn gen_tool_call_id(i: usize, j: usize, name: Option<&Value>) -> Result<String, 
 fn cannot_create_property(prop: &str, v: &Value) -> String {
     let (ty, shown) = if let Some(s) = js_str(v) {
         ("string", s)
-    } else if let Some(f) = crate::js::as_number(v) {
-        ("number", crate::js::number_to_string(f))
+    } else if let Some(f) = js_bridge::js::as_number(v) {
+        ("number", js_bridge::js::number_to_string(f))
     } else if let Value::Bool(b) = v {
         ("boolean", b.to_string())
     } else if let Some(b) = marker(v, "$bigint").and_then(Value::as_str) {
@@ -3337,7 +3337,7 @@ fn ensure_tc_edits(i: usize, j: usize, tc: &Value, edits: &mut Vec<Edit>) -> Res
             "TypeError: Cannot read properties of {name} (reading 'id')"
         ));
     }
-    let idv = prop(tc, "id").cloned().unwrap_or_else(crate::js::undefined);
+    let idv = prop(tc, "id").cloned().unwrap_or_else(js_bridge::js::undefined);
     // `!tc.id || !TOOL_ID_PATTERN.test(tc.id)` — falsy ids are regenerated too.
     if !js_truthy(&idv) || !tool_id_pattern_ok(&idv) {
         let new_id = match sanitize_tool_id_opt(&idv) {
@@ -3365,7 +3365,7 @@ fn ensure_tc_edits(i: usize, j: usize, tc: &Value, edits: &mut Vec<Edit>) -> Res
     }
     let typev = prop(tc, "type")
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
     if !js_truthy(&typev) {
         if !matches!(tc, Value::Object(_) | Value::Array(_)) {
             return Err(cannot_create_property("type", tc));
@@ -4056,7 +4056,7 @@ static RE_PARAM_DEEPSEEK: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^d
 
 /// `typeof v === "number"` and finite — `$num` markers count as numbers.
 fn js_finite_number(v: &Value) -> Option<f64> {
-    let f = crate::js::as_number(v)?;
+    let f = js_bridge::js::as_number(v)?;
     f.is_finite().then_some(f)
 }
 
@@ -5479,7 +5479,7 @@ fn collect_apply_thinking(
         Some(s) => json!(s),
         None => prop(&intent, "display")
             .cloned()
-            .unwrap_or_else(crate::js::undefined),
+            .unwrap_or_else(js_bridge::js::undefined),
     };
 
     think_strip_all(&mut work, &mut edits);

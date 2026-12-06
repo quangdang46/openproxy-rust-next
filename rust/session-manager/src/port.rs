@@ -39,7 +39,7 @@ const CLAUDE_CODE_SESSION_HEADER: &str = "x-claude-code-session-id";
 // ---------- JS value helpers ----------
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -65,7 +65,7 @@ fn truthy(v: &Value) -> bool {
 fn js_to_string(v: &Value) -> String {
     match v {
         Value::String(s) => s.clone(),
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Value::Bool(b) => b.to_string(),
         Value::Null => "null".to_string(),
         Value::Array(items) => items
@@ -80,9 +80,9 @@ fn js_to_string(v: &Value) -> String {
             .collect::<Vec<_>>()
             .join(","),
         Value::Object(_) => {
-            if let Some(f) = crate::js::as_number(v) {
-                crate::js::number_to_string(f)
-            } else if let Some(units) = crate::js::string_units(v) {
+            if let Some(f) = js_bridge::js::as_number(v) {
+                js_bridge::js::number_to_string(f)
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 String::from_utf16_lossy(&units)
             } else if marker(v, "$bytes").is_some() {
                 "[object Uint8Array]".to_string()
@@ -136,7 +136,7 @@ fn opt_get<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
 }
 
 fn utf16_len(s: &str) -> usize {
-    crate::utf16::units(s).len()
+    js_bridge::utf16::units(s).len()
 }
 
 // ---------- destructure `{...} = {}` ----------
@@ -304,7 +304,7 @@ fn store_key(v: &Value) -> Option<String> {
             if f == 0.0 {
                 Some("n\u{0}0".to_string()) // -0 === +0 under SameValueZero
             } else {
-                Some(format!("n\u{0}{}", crate::js::number_to_string(f)))
+                Some(format!("n\u{0}{}", js_bridge::js::number_to_string(f)))
             }
         }
         Value::Bool(b) => Some(format!("b\u{0}{b}")),
@@ -565,7 +565,7 @@ fn accumulate_assistant_text(body: &Value) -> Vec<u16> {
             continue;
         }
         match opt_get(item, "content") {
-            Some(Value::String(s)) => units.extend(crate::utf16::units(s)),
+            Some(Value::String(s)) => units.extend(js_bridge::utf16::units(s)),
             Some(Value::Array(parts)) => {
                 for c in parts {
                     let text = opt_get(c, "text");
@@ -575,7 +575,7 @@ fn accumulate_assistant_text(body: &Value) -> Vec<u16> {
                         (_, Some(o)) if truthy(o) => o,
                         _ => &empty_str,
                     };
-                    units.extend(crate::utf16::units(&js_to_string(picked)));
+                    units.extend(js_bridge::utf16::units(&js_to_string(picked)));
                 }
             }
             _ => {}
@@ -594,7 +594,7 @@ fn assistant_text_session_id(scope: &str, body: &Value) -> Option<String> {
     if units.len() < ASSISTANT_MIN_LEN {
         return None;
     }
-    let sliced = crate::utf16::slice(&units, 0, ASSISTANT_CAP_LEN);
+    let sliced = js_bridge::utf16::slice(&units, 0, ASSISTANT_CAP_LEN);
     let hash = sha16(&format!("{scope}:{sliced}"));
     if let Some(e) = store_get(assistant_map, &hash) {
         store_touch(assistant_map, &hash);
@@ -627,7 +627,7 @@ pub fn clear_session_store() -> Result<Value, String> {
         s.assistant = OrderedMap::default();
         s.continuation = OrderedMap::default();
     }
-    Ok(crate::js::undefined())
+    Ok(js_bridge::js::undefined())
 }
 
 fn identity_result(session_id: String, ephemeral: bool) -> Value {

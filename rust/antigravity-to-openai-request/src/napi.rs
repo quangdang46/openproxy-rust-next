@@ -37,10 +37,10 @@ pub fn antigravity_to_openai_request(
     stream: String,
 ) -> napi::Result<String> {
     run(move || {
-        let model = crate::js::from_json(&model)?;
-        let body = crate::js::from_json(&body)?;
-        let stream = crate::js::from_json(&stream)?;
+        let model = js_bridge::js::from_json(&model)?;
+        let body = js_bridge::js::from_json(&body)?;
+        let stream = js_bridge::js::from_json(&stream)?;
         let out = port::antigravity_to_openai_request(model, body, stream)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }

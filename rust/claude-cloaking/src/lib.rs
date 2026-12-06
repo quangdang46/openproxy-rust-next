@@ -53,14 +53,9 @@ use std::collections::HashMap;
 // ---- transition-only NAPI bridge (feature `napi-compat`) --------------------
 
 #[cfg(feature = "napi-compat")]
-pub mod js;
-#[cfg(feature = "napi-compat")]
 mod napi;
 #[cfg(feature = "napi-compat")]
 pub mod port;
-#[cfg(feature = "napi-compat")]
-pub mod utf16;
-
 // ---- constants -----------------------------------------------------------------
 
 /// Suffix appended to client tool names before sending to Claude.

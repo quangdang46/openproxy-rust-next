@@ -12,7 +12,7 @@ fn units_is(u: &[u16], s: &str) -> bool {
 }
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -29,9 +29,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
@@ -53,11 +53,11 @@ fn js_truthy(v: &Value) -> bool {
         "undefined" => false,
         "object" => !v.is_null(),
         "boolean" => matches!(v, Value::Bool(true)),
-        "number" => crate::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
+        "number" => js_bridge::js::as_number(v).is_some_and(|n| n != 0.0 && !n.is_nan()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .is_some_and(|s| s.parse::<i128>().map(|n| n != 0).unwrap_or(true)),
-        "string" => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        "string" => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
         _ => false,
     }
 }
@@ -74,11 +74,11 @@ fn safe_prop<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
 /// `SameValueZero` for `Set.has`/`Set.add` on wire values.
 fn same_value_zero(a: &Value, b: &Value) -> bool {
     match (js_typeof(a), js_typeof(b)) {
-        ("string", "string") => crate::js::string_units(a) == crate::js::string_units(b),
+        ("string", "string") => js_bridge::js::string_units(a) == js_bridge::js::string_units(b),
         ("number", "number") => {
             let (x, y) = (
-                crate::js::as_number(a).unwrap_or(f64::NAN),
-                crate::js::as_number(b).unwrap_or(f64::NAN),
+                js_bridge::js::as_number(a).unwrap_or(f64::NAN),
+                js_bridge::js::as_number(b).unwrap_or(f64::NAN),
             );
             x == y || (x.is_nan() && y.is_nan())
         }
@@ -153,7 +153,7 @@ pub fn expand_catalog(raw: Value) -> Result<Value, String> {
         // `m.capabilities?.type !== "chat"` → continue
         let cap_type = safe_prop(safe_prop(m, "capabilities").unwrap_or(&Value::Null), "type");
         let is_chat = cap_type
-            .and_then(crate::js::string_units)
+            .and_then(js_bridge::js::string_units)
             .is_some_and(|u| units_is(&u, "chat"));
         if !is_chat {
             continue;
@@ -163,7 +163,7 @@ pub fn expand_catalog(raw: Value) -> Result<Value, String> {
             && js_truthy(policy)
         {
             let enabled = safe_prop(policy, "state")
-                .and_then(crate::js::string_units)
+                .and_then(js_bridge::js::string_units)
                 .is_some_and(|u| units_is(&u, "enabled"));
             if !enabled {
                 continue;

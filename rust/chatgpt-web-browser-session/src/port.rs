@@ -81,7 +81,7 @@ fn prop<'a>(v: &'a Value, key: &str) -> Result<Option<&'a Value>, String> {
 }
 
 fn js_string(v: &Value) -> String {
-    match crate::js::string_units(v) {
+    match js_bridge::js::string_units(v) {
         Some(units) => String::from_utf16_lossy(&units),
         None => String::new(),
     }
@@ -96,7 +96,7 @@ fn string_eq(a: Option<&Value>, b: &str) -> bool {
 
 /// UTF-16 code units of a JS string value.
 fn units_of(v: &Value) -> Vec<u16> {
-    crate::js::string_units(v).unwrap_or_default()
+    js_bridge::js::string_units(v).unwrap_or_default()
 }
 
 /// `parts.join("")` over JS strings — concatenates UTF-16 units.
@@ -105,7 +105,7 @@ fn join_strings(parts: &[Value]) -> Value {
     for p in parts {
         out.extend(units_of(p));
     }
-    crate::js::utf16_string(&out)
+    js_bridge::js::utf16_string(&out)
 }
 
 // ---- JSON.stringify ------------------------------------------------------------
@@ -139,13 +139,13 @@ fn js_json_stringify(v: &Value) -> Result<Option<String>, String> {
             Ok(Some(s))
         }
         "number" => {
-            let n = crate::js::as_number(v).unwrap_or(f64::NAN);
+            let n = js_bridge::js::as_number(v).unwrap_or(f64::NAN);
             if n.is_nan() || n.is_infinite() {
                 Ok(Some("null".into()))
             } else if n == 0.0 {
                 Ok(Some("0".into())) // -0 stringifies as 0
             } else {
-                Ok(Some(crate::js::number_to_string(n)))
+                Ok(Some(js_bridge::js::number_to_string(n)))
             }
         }
         "boolean" => Ok(Some(if matches!(v, Value::Bool(true)) {
@@ -334,7 +334,7 @@ fn terminal_result(
     // `?? null` — undefined AND null collapse to null.
     let nullish_to_null = |v: Option<&Value>| -> Value {
         match v {
-            Some(x) if !(x.is_null() || crate::js::is_undefined(x)) => x.clone(),
+            Some(x) if !(x.is_null() || js_bridge::js::is_undefined(x)) => x.clone(),
             _ => Value::Null,
         }
     };
@@ -352,7 +352,7 @@ fn terminal_result(
     let message_keys_json = js_json_stringify(&Value::Array(
         message_keys
             .iter()
-            .map(|u| crate::js::utf16_string(u))
+            .map(|u| js_bridge::js::utf16_string(u))
             .collect(),
     ))?
     .unwrap_or_else(|| "[]".into());

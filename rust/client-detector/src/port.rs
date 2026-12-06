@@ -12,7 +12,7 @@ use serde_json::Value;
 // ---- JS semantics helpers ----
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn js_truthy(v: &Value) -> bool {
@@ -55,7 +55,7 @@ fn as_str(v: &Value) -> Option<String> {
     match v {
         Value::String(s) => Some(s.clone()),
         Value::Object(_) => {
-            crate::js::string_units(v).map(|u| String::from_utf16_lossy(&u).to_string())
+            js_bridge::js::string_units(v).map(|u| String::from_utf16_lossy(&u).to_string())
         }
         _ => None,
     }
@@ -95,7 +95,7 @@ fn to_key_string(v: &Value) -> String {
             } else if let Some(u) = n.as_u64() {
                 u.to_string()
             } else {
-                crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))
+                js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))
             }
         }
         Value::Bool(b) => b.to_string(),
@@ -103,7 +103,7 @@ fn to_key_string(v: &Value) -> String {
         Value::Array(items) => items
             .iter()
             .map(|x| {
-                if crate::js::is_undefined(x) || matches!(x, Value::Null) {
+                if js_bridge::js::is_undefined(x) || matches!(x, Value::Null) {
                     String::new()
                 } else {
                     to_key_string(x)
@@ -112,9 +112,9 @@ fn to_key_string(v: &Value) -> String {
             .collect::<Vec<_>>()
             .join(","),
         Value::Object(_) => {
-            if let Some(n) = crate::js::as_number(v) {
-                crate::js::number_to_string(n)
-            } else if let Some(units) = crate::js::string_units(v) {
+            if let Some(n) = js_bridge::js::as_number(v) {
+                js_bridge::js::number_to_string(n)
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 String::from_utf16_lossy(&units).to_string()
             } else {
                 "[object Object]".to_string()

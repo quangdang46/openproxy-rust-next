@@ -13,7 +13,7 @@ const PLACEHOLDER: &str = " ";
 const DEEPSEEK_V4_PRO: &str = "deepseek-v4-pro";
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -34,10 +34,10 @@ fn truthy(v: &Value) -> bool {
             if is_undef(v) {
                 return false;
             }
-            if let Some(f) = crate::js::as_number(v) {
+            if let Some(f) = js_bridge::js::as_number(v) {
                 return f != 0.0 && !f.is_nan();
             }
-            if let Some(units) = crate::js::string_units(v) {
+            if let Some(units) = js_bridge::js::string_units(v) {
                 return !units.is_empty();
             }
             true
@@ -50,7 +50,7 @@ fn js_to_string(v: &Value) -> String {
     match v {
         Value::Null => "null".to_string(),
         Value::Bool(b) => b.to_string(),
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Value::String(s) => s.clone(),
         Value::Array(items) => items
             .iter()
@@ -64,9 +64,9 @@ fn js_to_string(v: &Value) -> String {
             .collect::<Vec<_>>()
             .join(","),
         Value::Object(_) => {
-            if let Some(f) = crate::js::as_number(v) {
-                crate::js::number_to_string(f)
-            } else if let Some(units) = crate::js::string_units(v) {
+            if let Some(f) = js_bridge::js::as_number(v) {
+                js_bridge::js::number_to_string(f)
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 String::from_utf16_lossy(&units)
             } else if let Some(b) = marker(v, "$bytes").and_then(|b| b.as_array()) {
                 b.iter()
@@ -91,7 +91,7 @@ fn js_to_string(v: &Value) -> String {
 fn to_property_key(v: &Value) -> String {
     match v {
         Value::String(s) => s.clone(),
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Value::Bool(b) => b.to_string(),
         Value::Null => "null".to_string(),
         Value::Array(items) => items
@@ -106,9 +106,9 @@ fn to_property_key(v: &Value) -> String {
             .collect::<Vec<_>>()
             .join(","),
         Value::Object(_) => {
-            if let Some(f) = crate::js::as_number(v) {
-                crate::js::number_to_string(f)
-            } else if let Some(units) = crate::js::string_units(v) {
+            if let Some(f) = js_bridge::js::as_number(v) {
+                js_bridge::js::number_to_string(f)
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 String::from_utf16_lossy(&units)
             } else {
                 js_to_string(v)
@@ -167,7 +167,7 @@ fn ci_contains(text: &str, needle: &str) -> bool {
 fn is_assistant(m: &Value) -> bool {
     prop(m, "role")
         .and_then(|r| {
-            crate::js::string_units(r).map(|u| String::from_utf16_lossy(&u) == "assistant")
+            js_bridge::js::string_units(r).map(|u| String::from_utf16_lossy(&u) == "assistant")
         })
         .unwrap_or(false)
 }
@@ -176,7 +176,7 @@ fn is_assistant(m: &Value) -> bool {
 fn has_reasoning(m: &Value) -> bool {
     match prop(m, "reasoning_content") {
         Some(Value::String(s)) => !s.is_empty(),
-        Some(v) => crate::js::string_units(v).is_some_and(|u| !u.is_empty()),
+        Some(v) => js_bridge::js::string_units(v).is_some_and(|u| !u.is_empty()),
         None => false,
     }
 }
@@ -231,7 +231,7 @@ fn object_spread(v: &Value) -> Map<String, Value> {
             {
                 return Map::new();
             }
-            if let Some(units) = crate::js::string_units(v) {
+            if let Some(units) = js_bridge::js::string_units(v) {
                 return string_spread_units(&units);
             }
             o.clone()
@@ -388,9 +388,9 @@ pub fn inject_reasoning_content(arg0: Value) -> Result<Value, String> {
     let get = |key: &str| -> Value {
         match &arg0 {
             Value::Object(o) if !is_undef(&arg0) => {
-                o.get(key).cloned().unwrap_or_else(crate::js::undefined)
+                o.get(key).cloned().unwrap_or_else(js_bridge::js::undefined)
             }
-            _ => crate::js::undefined(),
+            _ => js_bridge::js::undefined(),
         }
     };
     let provider = get("provider");
@@ -436,6 +436,6 @@ mod tests {
     #[test]
     fn destructure_null_throws() {
         assert!(inject_reasoning_content(Value::Null).is_err());
-        assert!(inject_reasoning_content(crate::js::undefined()).is_err());
+        assert!(inject_reasoning_content(js_bridge::js::undefined()).is_err());
     }
 }

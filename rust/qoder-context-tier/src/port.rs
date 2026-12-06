@@ -18,7 +18,7 @@ static RE_WS: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\s+").unwrap());
 const HEADROOM_DEFAULT: f64 = 0.15;
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn js_truthy(v: &Value) -> bool {
@@ -61,7 +61,7 @@ fn js_to_string(v: &Value) -> String {
     match v {
         Value::Null => "null".to_string(),
         Value::Bool(b) => b.to_string(),
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Value::String(s) => s.clone(),
         Value::Array(a) => a
             .iter()
@@ -99,7 +99,7 @@ pub fn parse_tier_token_count(value: Value) -> Result<Value, String> {
             } else {
                 0.0
             };
-            Ok(crate::js::number(out))
+            Ok(js_bridge::js::number(out))
         }
         Value::String(s) => {
             let up = s.trim().to_uppercase();
@@ -120,9 +120,9 @@ pub fn parse_tier_token_count(value: Value) -> Result<Value, String> {
                 }
                 None => 0.0,
             };
-            Ok(crate::js::number(n_out))
+            Ok(js_bridge::js::number(n_out))
         }
-        _ => Ok(crate::js::number(0.0)),
+        _ => Ok(js_bridge::js::number(0.0)),
     }
 }
 
@@ -154,7 +154,7 @@ fn tier_obj(name: String, token_count: i64, is_default: bool) -> Value {
     m.insert("name".to_string(), Value::String(name));
     m.insert(
         "tokenCount".to_string(),
-        crate::js::number(token_count as f64),
+        js_bridge::js::number(token_count as f64),
     );
     m.insert("isDefault".to_string(), Value::Bool(is_default));
     Value::Object(m)
@@ -190,7 +190,7 @@ pub fn get_qoder_context_tiers(model_config: Value) -> Result<Value, String> {
             ],
         )
         .cloned()
-        .unwrap_or_else(crate::js::undefined);
+        .unwrap_or_else(js_bridge::js::undefined);
         let tc_num = parse_tier_token_count(tc_val)?;
         let token_count = tc_num.as_f64().unwrap_or(0.0) as i64;
         if token_count == 0 {
@@ -270,8 +270,8 @@ pub fn estimate_qoder_prompt_tokens(prompt: Value) -> Result<Value, String> {
         match &prompt {
             Value::Object(_) => prop(&prompt, k)
                 .cloned()
-                .unwrap_or_else(crate::js::undefined),
-            _ => crate::js::undefined(),
+                .unwrap_or_else(js_bridge::js::undefined),
+            _ => js_bridge::js::undefined(),
         }
     };
     let system = {
@@ -310,7 +310,7 @@ pub fn estimate_qoder_prompt_tokens(prompt: Value) -> Result<Value, String> {
     let units: Vec<u16> = text.encode_utf16().collect();
     let cjk = units.iter().filter(|&&u| is_cjk_unit(u)).count();
     let est = (cjk as f64 + (units.len() - cjk) as f64 / 4.0).ceil();
-    Ok(crate::js::number(est))
+    Ok(js_bridge::js::number(est))
 }
 
 fn find_named_tier(tiers: &[Value], name: &str) -> Option<Value> {
@@ -400,7 +400,7 @@ pub fn resolve_qoder_context_tier(
         let current_max = parse_tier_token_count(
             first_nullish(&model_config, &["max_input_tokens", "maxInputTokens"])
                 .cloned()
-                .unwrap_or_else(crate::js::undefined),
+                .unwrap_or_else(js_bridge::js::undefined),
         )?
         .as_f64()
         .unwrap_or(0.0);
@@ -440,7 +440,7 @@ pub fn resolve_qoder_context_tier(
     out.insert("tier".to_string(), tier);
     out.insert(
         "estimatedTokens".to_string(),
-        crate::js::number(estimated_tokens),
+        js_bridge::js::number(estimated_tokens),
     );
     out.insert(
         "reason".to_string(),

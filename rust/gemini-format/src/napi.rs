@@ -3,14 +3,9 @@
 
 use napi_derive::napi;
 
-pub mod js;
 pub mod port;
-pub mod wire;
-
 #[allow(unused_imports)]
 use serde_json::Value;
-pub mod utf16;
-
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
     payload
         .downcast_ref::<&str>()
@@ -34,9 +29,9 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 #[napi(js_name = "convertOpenAIContentToParts")]
 pub fn convert_open_ai_content_to_parts(content: String) -> napi::Result<String> {
     run(move || {
-        let content = crate::js::from_json(&content)?;
+        let content = js_bridge::js::from_json(&content)?;
         let out = port::convert_open_ai_content_to_parts(content)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -44,9 +39,9 @@ pub fn convert_open_ai_content_to_parts(content: String) -> napi::Result<String>
 #[napi(js_name = "extractTextContent")]
 pub fn extract_text_content(content: String, separator: Option<String>) -> napi::Result<String> {
     run(move || {
-        let content = crate::js::from_json(&content)?;
+        let content = js_bridge::js::from_json(&content)?;
         let out = port::extract_text_content(content, separator)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -54,9 +49,9 @@ pub fn extract_text_content(content: String, separator: Option<String>) -> napi:
 #[napi(js_name = "tryParseJSON")]
 pub fn try_parse_json(str: String) -> napi::Result<String> {
     run(move || {
-        let str = crate::js::from_json(&str)?;
+        let str = js_bridge::js::from_json(&str)?;
         let out = port::try_parse_json(str)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -64,9 +59,9 @@ pub fn try_parse_json(str: String) -> napi::Result<String> {
 #[napi(js_name = "cleanJSONSchemaForAntigravity")]
 pub fn clean_json_schema_for_antigravity(schema: String) -> napi::Result<String> {
     run(move || {
-        let schema = crate::js::from_json(&schema)?;
+        let schema = js_bridge::js::from_json(&schema)?;
         let out = port::clean_json_schema_for_antigravity(schema)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -74,9 +69,9 @@ pub fn clean_json_schema_for_antigravity(schema: String) -> napi::Result<String>
 #[napi(js_name = "sanitizeFunctionResponsePayload")]
 pub fn sanitize_function_response_payload(value: String) -> napi::Result<String> {
     run(move || {
-        let value = crate::js::from_json(&value)?;
+        let value = js_bridge::js::from_json(&value)?;
         let out = port::sanitize_function_response_payload(value)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -84,10 +79,10 @@ pub fn sanitize_function_response_payload(value: String) -> napi::Result<String>
 #[napi(js_name = "normalizeGeminiContents")]
 pub fn normalize_gemini_contents(contents: String, model: String) -> napi::Result<String> {
     run(move || {
-        let contents = crate::js::from_json(&contents)?;
-        let model = crate::js::from_json(&model)?;
+        let contents = js_bridge::js::from_json(&contents)?;
+        let model = js_bridge::js::from_json(&model)?;
         let out = port::normalize_gemini_contents(contents, model)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -135,7 +130,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -145,19 +140,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -182,91 +177,91 @@ fn wire_io(
     })
 }
 
-static S_CONVERT_OPEN_AI_CONTENT_TO_PARTS_0: wire::Schema = wire::Schema::Dyn;
-static S_CONVERT_OPEN_AI_CONTENT_TO_PARTS_OUT: wire::Schema = wire::Schema::Dyn;
+static S_CONVERT_OPEN_AI_CONTENT_TO_PARTS_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_CONVERT_OPEN_AI_CONTENT_TO_PARTS_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `convertOpenAIContentToParts` over the binary wire.
 #[napi(js_name = "convertOpenAIContentToPartsWire")]
 pub fn convert_open_ai_content_to_parts_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
         let content: serde_json::Value =
-            wire::read_value(r, &S_CONVERT_OPEN_AI_CONTENT_TO_PARTS_0)?;
+            js_bridge::wire::read_value(r, &S_CONVERT_OPEN_AI_CONTENT_TO_PARTS_0)?;
         let out = &port::convert_open_ai_content_to_parts(content)?;
-        wire::write_value(w, out, &S_CONVERT_OPEN_AI_CONTENT_TO_PARTS_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_CONVERT_OPEN_AI_CONTENT_TO_PARTS_OUT)?;
         Ok(())
     })
 }
 
-static S_EXTRACT_TEXT_CONTENT_0: wire::Schema = wire::Schema::Dyn;
-static S_EXTRACT_TEXT_CONTENT_OUT: wire::Schema = wire::Schema::Dyn;
+static S_EXTRACT_TEXT_CONTENT_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_EXTRACT_TEXT_CONTENT_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `extractTextContent` over the binary wire.
 #[napi(js_name = "extractTextContentWire")]
 pub fn extract_text_content_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let content: serde_json::Value = wire::read_value(r, &S_EXTRACT_TEXT_CONTENT_0)?;
+        let content: serde_json::Value = js_bridge::wire::read_value(r, &S_EXTRACT_TEXT_CONTENT_0)?;
         let separator: Option<String> = r.opt_js(|r| r.string16())?;
         let out = &port::extract_text_content(content, separator)?;
-        wire::write_value(w, out, &S_EXTRACT_TEXT_CONTENT_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_EXTRACT_TEXT_CONTENT_OUT)?;
         Ok(())
     })
 }
 
-static S_TRY_PARSE_JSON_0: wire::Schema = wire::Schema::Dyn;
-static S_TRY_PARSE_JSON_OUT: wire::Schema = wire::Schema::Dyn;
+static S_TRY_PARSE_JSON_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_TRY_PARSE_JSON_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `tryParseJSON` over the binary wire.
 #[napi(js_name = "tryParseJSONWire")]
 pub fn try_parse_json_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let str: serde_json::Value = wire::read_value(r, &S_TRY_PARSE_JSON_0)?;
+        let str: serde_json::Value = js_bridge::wire::read_value(r, &S_TRY_PARSE_JSON_0)?;
         let out = &port::try_parse_json(str)?;
-        wire::write_value(w, out, &S_TRY_PARSE_JSON_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_TRY_PARSE_JSON_OUT)?;
         Ok(())
     })
 }
 
-static S_CLEAN_JSON_SCHEMA_FOR_ANTIGRAVITY_0: wire::Schema = wire::Schema::Dyn;
-static S_CLEAN_JSON_SCHEMA_FOR_ANTIGRAVITY_OUT: wire::Schema = wire::Schema::Dyn;
+static S_CLEAN_JSON_SCHEMA_FOR_ANTIGRAVITY_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_CLEAN_JSON_SCHEMA_FOR_ANTIGRAVITY_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `cleanJSONSchemaForAntigravity` over the binary wire.
 #[napi(js_name = "cleanJSONSchemaForAntigravityWire")]
 pub fn clean_json_schema_for_antigravity_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
         let schema: serde_json::Value =
-            wire::read_value(r, &S_CLEAN_JSON_SCHEMA_FOR_ANTIGRAVITY_0)?;
+            js_bridge::wire::read_value(r, &S_CLEAN_JSON_SCHEMA_FOR_ANTIGRAVITY_0)?;
         let out = &port::clean_json_schema_for_antigravity(schema)?;
-        wire::write_value(w, out, &S_CLEAN_JSON_SCHEMA_FOR_ANTIGRAVITY_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_CLEAN_JSON_SCHEMA_FOR_ANTIGRAVITY_OUT)?;
         Ok(())
     })
 }
 
-static S_SANITIZE_FUNCTION_RESPONSE_PAYLOAD_0: wire::Schema = wire::Schema::Dyn;
-static S_SANITIZE_FUNCTION_RESPONSE_PAYLOAD_OUT: wire::Schema = wire::Schema::Dyn;
+static S_SANITIZE_FUNCTION_RESPONSE_PAYLOAD_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_SANITIZE_FUNCTION_RESPONSE_PAYLOAD_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `sanitizeFunctionResponsePayload` over the binary wire.
 #[napi(js_name = "sanitizeFunctionResponsePayloadWire")]
 pub fn sanitize_function_response_payload_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
         let value: serde_json::Value =
-            wire::read_value(r, &S_SANITIZE_FUNCTION_RESPONSE_PAYLOAD_0)?;
+            js_bridge::wire::read_value(r, &S_SANITIZE_FUNCTION_RESPONSE_PAYLOAD_0)?;
         let out = &port::sanitize_function_response_payload(value)?;
-        wire::write_value(w, out, &S_SANITIZE_FUNCTION_RESPONSE_PAYLOAD_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_SANITIZE_FUNCTION_RESPONSE_PAYLOAD_OUT)?;
         Ok(())
     })
 }
 
-static S_NORMALIZE_GEMINI_CONTENTS_0: wire::Schema = wire::Schema::Dyn;
-static S_NORMALIZE_GEMINI_CONTENTS_OUT: wire::Schema = wire::Schema::Dyn;
+static S_NORMALIZE_GEMINI_CONTENTS_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_NORMALIZE_GEMINI_CONTENTS_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `normalizeGeminiContents` over the binary wire.
 #[napi(js_name = "normalizeGeminiContentsWire")]
 pub fn normalize_gemini_contents_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let contents: serde_json::Value = wire::read_value(r, &S_NORMALIZE_GEMINI_CONTENTS_0)?;
-        let model: Option<serde_json::Value> = wire::read_dyn_opt(r)?;
+        let contents: serde_json::Value = js_bridge::wire::read_value(r, &S_NORMALIZE_GEMINI_CONTENTS_0)?;
+        let model: Option<serde_json::Value> = js_bridge::wire::read_dyn_opt(r)?;
         let out = &port::normalize_gemini_contents(contents, model)?;
-        wire::write_value(w, out, &S_NORMALIZE_GEMINI_CONTENTS_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_NORMALIZE_GEMINI_CONTENTS_OUT)?;
         Ok(())
     })
 }

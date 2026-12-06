@@ -67,7 +67,7 @@ fn js_truthy(v: &Value) -> bool {
         "object" => v != &Value::Null,
         "boolean" => v == &Value::Bool(true),
         "number" => match marker(v) {
-            Some(("$num", _)) => crate::js::as_number(v)
+            Some(("$num", _)) => js_bridge::js::as_number(v)
                 .map(|f| f != 0.0 && !f.is_nan())
                 .unwrap_or(false),
             _ => v.as_f64().map(|f| f != 0.0 && !f.is_nan()).unwrap_or(false),
@@ -91,7 +91,7 @@ fn string_units_of(v: &Value) -> Vec<u16> {
                     .collect()
             })
             .unwrap_or_default(),
-        _ => crate::js::string_units(v).unwrap_or_default(),
+        _ => js_bridge::js::string_units(v).unwrap_or_default(),
     }
 }
 
@@ -100,7 +100,7 @@ fn u16s(s: &str) -> Vec<u16> {
 }
 
 fn val_of(u: &[u16]) -> Value {
-    crate::js::utf16_string(u)
+    js_bridge::js::utf16_string(u)
 }
 
 fn val_of_str(s: &str) -> Value {
@@ -143,7 +143,7 @@ fn js_to_string(v: &Value) -> Result<Vec<u16>, String> {
                 return Ok(u16s("null"));
             }
             match marker(v) {
-                Some(("$num", _)) => Ok(crate::js::string_units(v).unwrap_or_default()),
+                Some(("$num", _)) => Ok(js_bridge::js::string_units(v).unwrap_or_default()),
                 Some(("$utf16", _)) | Some(("$bigint", _)) => Ok(string_units_of(v)),
                 Some(("$date", _)) => js_date_to_string(v),
                 Some(("$map", _)) => Ok(u16s("[object Map]")),
@@ -195,10 +195,10 @@ fn js_to_string(v: &Value) -> Result<Vec<u16>, String> {
         })),
         "number" => {
             let f = match marker(v) {
-                Some(("$num", _)) => crate::js::as_number(v).unwrap_or(f64::NAN),
+                Some(("$num", _)) => js_bridge::js::as_number(v).unwrap_or(f64::NAN),
                 _ => v.as_f64().unwrap_or(f64::NAN),
             };
-            Ok(u16s(&crate::js::number_to_string(f)))
+            Ok(u16s(&js_bridge::js::number_to_string(f)))
         }
         "string" => Ok(string_units_of(v)),
         "bigint" => {
@@ -329,12 +329,12 @@ fn js_to_number(v: &Value) -> f64 {
         "object" => {
             if v.is_null() {
                 0.0
-            } else if let Some(n) = crate::js::as_number(v) {
+            } else if let Some(n) = js_bridge::js::as_number(v) {
                 n
             } else if mark(v, "$date").is_some() {
                 // ToNumber(date) → valueOf → epoch ms (Invalid Date → NaN).
                 date_ms(v).unwrap_or(f64::NAN)
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 js_str_to_number(&String::from_utf16_lossy(&units))
             } else {
                 js_str_to_number(
@@ -344,7 +344,7 @@ fn js_to_number(v: &Value) -> f64 {
                 )
             }
         }
-        "number" => crate::js::as_number(v).unwrap_or(f64::NAN),
+        "number" => js_bridge::js::as_number(v).unwrap_or(f64::NAN),
         "boolean" => {
             if matches!(v, Value::Bool(true)) {
                 1.0
@@ -353,7 +353,7 @@ fn js_to_number(v: &Value) -> f64 {
             }
         }
         "string" => js_str_to_number(&String::from_utf16_lossy(
-            &crate::js::string_units(v).unwrap_or_default(),
+            &js_bridge::js::string_units(v).unwrap_or_default(),
         )),
         // ToNumber(bigint) throws in JS; callers that can see a bigint
         // intercept it before reaching here (relational/`+` handle it).
@@ -454,10 +454,10 @@ fn js_add(a: &Value, b: &Value) -> Result<Value, String> {
     // stringifies via toString; $num unwraps to its number.
     let prim = |v: &Value| -> Value {
         if js_typeof(v) == "object" && !v.is_null() {
-            if let Some(n) = crate::js::as_number(v) {
-                crate::js::number(n)
+            if let Some(n) = js_bridge::js::as_number(v) {
+                js_bridge::js::number(n)
             } else {
-                crate::js::utf16_string(&js_to_string(v).unwrap_or_default())
+                js_bridge::js::utf16_string(&js_to_string(v).unwrap_or_default())
             }
         } else {
             v.clone()
@@ -468,7 +468,7 @@ fn js_add(a: &Value, b: &Value) -> Result<Value, String> {
     if js_typeof(&pa) == "string" || js_typeof(&pb) == "string" {
         let mut units = js_to_string(&pa).unwrap_or_default();
         units.extend(js_to_string(&pb).unwrap_or_default());
-        return Ok(crate::js::utf16_string(&units));
+        return Ok(js_bridge::js::utf16_string(&units));
     }
     let a_big = js_typeof(&pa) == "bigint";
     let b_big = js_typeof(&pb) == "bigint";
@@ -488,7 +488,7 @@ fn js_add(a: &Value, b: &Value) -> Result<Value, String> {
             "TypeError: Cannot mix BigInt and other types, use explicit conversions".into(),
         );
     }
-    Ok(crate::js::number(js_to_number(&pa) + js_to_number(&pb)))
+    Ok(js_bridge::js::number(js_to_number(&pa) + js_to_number(&pb)))
 }
 
 // ── domain helpers ───────────────────────────────────────────────────────────
@@ -505,8 +505,8 @@ fn js_prop_key(v: &Value) -> Result<String, String> {
     match js_typeof(v) {
         "string" => Ok(units_str(&string_units_of(v))),
         "number" => {
-            let f = crate::js::as_number(v).unwrap_or(f64::NAN);
-            Ok(crate::js::number_to_string(f))
+            let f = js_bridge::js::as_number(v).unwrap_or(f64::NAN);
+            Ok(js_bridge::js::number_to_string(f))
         }
         "undefined" => Ok("undefined".into()),
         "object" => {
@@ -516,8 +516,8 @@ fn js_prop_key(v: &Value) -> Result<String, String> {
             match marker(v) {
                 Some(("$bigint", n)) => Ok(n.as_str().unwrap_or("0").to_string()),
                 Some(("$num", _)) => {
-                    let f = crate::js::as_number(v).unwrap_or(f64::NAN);
-                    Ok(crate::js::number_to_string(f))
+                    let f = js_bridge::js::as_number(v).unwrap_or(f64::NAN);
+                    Ok(js_bridge::js::number_to_string(f))
                 }
                 _ => Ok(units_str(&js_to_string(v)?)),
             }
@@ -577,7 +577,7 @@ fn map_get(map: &Value, key: &Value) -> Result<Option<Value>, String> {
             let eq = match (kt, et) {
                 ("string", "string") => string_units_of(k) == string_units_of(key),
                 ("number", "number") => {
-                    let (a, b) = (crate::js::as_number(k), crate::js::as_number(key));
+                    let (a, b) = (js_bridge::js::as_number(k), js_bridge::js::as_number(key));
                     match (a, b) {
                         (Some(x), Some(y)) => x == y || (x.is_nan() && y.is_nan()),
                         _ => false,
@@ -902,7 +902,7 @@ fn restore_overflow(v: &mut Value, repl: &[(String, bool)]) {
         Value::String(s) => {
             for (ph, neg) in repl {
                 if s == ph {
-                    *v = crate::js::number(if *neg {
+                    *v = js_bridge::js::number(if *neg {
                         f64::NEG_INFINITY
                     } else {
                         f64::INFINITY
@@ -953,7 +953,7 @@ fn reason_map_get(finish: &Value) -> Result<Value, String> {
         "__lookupSetter__",
     ];
     if PROTO_FNS.contains(&key.as_str()) {
-        return Ok(crate::js::undefined());
+        return Ok(js_bridge::js::undefined());
     }
     if key == "__proto__" {
         return Ok(json!({}));
@@ -1310,7 +1310,7 @@ fn js_json_stringify(v: &Value) -> Result<Option<Vec<u16>>, String> {
             if !f.is_finite() {
                 return Ok(Some(u16s("null")));
             }
-            Ok(Some(u16s(&crate::js::number_to_string(f))))
+            Ok(Some(u16s(&js_bridge::js::number_to_string(f))))
         }
         "string" => Ok(Some(json_quote_str(&string_units_of(v)))),
         "bigint" => Err("TypeError: Do not know how to serialize a BigInt".into()),
@@ -1378,7 +1378,7 @@ fn opt_chain_read<'a>(v: &'a Value, key: &str) -> Result<Option<&'a Value>, Stri
 fn entropy_now(entropy: &Value) -> Result<Value, String> {
     Ok(js_prop_read(entropy, "now")?
         .cloned()
-        .unwrap_or_else(crate::js::undefined))
+        .unwrap_or_else(js_bridge::js::undefined))
 }
 
 /// Template-literal `${now}` → JS ToString of the raw value.
@@ -1388,7 +1388,7 @@ fn now_string(now: &Value) -> Result<String, String> {
 
 fn chatcmpl_id(state: &Value) -> Result<Value, String> {
     let mid = js_prop_read(state, "messageId")?.cloned();
-    let mid = mid.unwrap_or_else(crate::js::undefined);
+    let mid = mid.unwrap_or_else(js_bridge::js::undefined);
     Ok(val_of_str(&format!(
         "chatcmpl-{}",
         units_str(&js_to_string(&mid)?)
@@ -1396,7 +1396,7 @@ fn chatcmpl_id(state: &Value) -> Result<Value, String> {
 }
 
 fn created_seconds(now: &Value) -> Value {
-    crate::js::number((js_to_number(now) / 1000.0).floor())
+    js_bridge::js::number((js_to_number(now) / 1000.0).floor())
 }
 
 fn msg_id(now: &Value) -> Result<Value, String> {
@@ -1406,7 +1406,7 @@ fn msg_id(now: &Value) -> Result<Value, String> {
 /// `n(v)` from concerns/usage.js: `typeof v === "number" ? v : 0`.
 fn usage_n(v: Option<&Value>) -> f64 {
     match v {
-        Some(x) if js_typeof(x) == "number" => crate::js::as_number(x).unwrap_or(0.0),
+        Some(x) if js_typeof(x) == "number" => js_bridge::js::as_number(x).unwrap_or(0.0),
         _ => 0.0,
     }
 }
@@ -1414,7 +1414,7 @@ fn usage_n(v: Option<&Value>) -> f64 {
 /// concerns `prop()`: own-prop read on plain objects only.
 fn usage_prop<'a>(raw: &'a Value, key: &str) -> Option<&'a Value> {
     match raw {
-        Value::Object(m) => m.get(key).filter(|x| !crate::js::is_undefined(x)),
+        Value::Object(m) => m.get(key).filter(|x| !js_bridge::js::is_undefined(x)),
         _ => None,
     }
 }
@@ -1432,7 +1432,7 @@ fn build_chunk(id: &Value, created: &Value, model: &Value, delta: Value, finish:
     js_set(&mut o, "created", created.clone());
     js_set(&mut o, "model", model.clone());
     let mut choice = Map::new();
-    js_set(&mut choice, "index", crate::js::number(0.0));
+    js_set(&mut choice, "index", js_bridge::js::number(0.0));
     js_set(&mut choice, "delta", delta);
     js_set(&mut choice, "finish_reason", finish);
     js_set(&mut o, "choices", Value::Array(vec![Value::Object(choice)]));
@@ -1445,7 +1445,7 @@ fn build_chunk(id: &Value, created: &Value, model: &Value, delta: Value, finish:
 fn cr_read(v: &Value, key: &str) -> Result<Value, String> {
     Ok(js_prop_read(v, key)?
         .cloned()
-        .unwrap_or_else(crate::js::undefined))
+        .unwrap_or_else(js_bridge::js::undefined))
 }
 
 fn cr_or(a: Value, b: Value) -> Value {
@@ -1464,8 +1464,8 @@ fn u16s_of(s: &str) -> Vec<u16> {
 // stop_reason === "refusal", block?.type === const — the const compares use
 // cr_str_eq; this is the general one).
 fn cr_strict_eq(a: &Value, b: &Value) -> bool {
-    let au = crate::js::is_undefined(a);
-    let bu = crate::js::is_undefined(b);
+    let au = js_bridge::js::is_undefined(a);
+    let bu = js_bridge::js::is_undefined(b);
     if au || bu {
         return au && bu;
     }
@@ -1500,7 +1500,7 @@ fn cr_is_map(v: &Value) -> bool {
 
 // SameValueZero for Map keys (NaN ≡ NaN, +0 ≡ -0, strings by units).
 fn cr_svz(a: &Value, b: &Value) -> bool {
-    if crate::js::is_undefined(a) && crate::js::is_undefined(b) {
+    if js_bridge::js::is_undefined(a) && js_bridge::js::is_undefined(b) {
         return true;
     }
     let (ta, tb) = (js_typeof(a), js_typeof(b));
@@ -1535,7 +1535,7 @@ fn cr_svz(a: &Value, b: &Value) -> bool {
 // state.toolCalls read for .set/.get — faithful error ladder.
 fn cr_tool_calls(state: &Value, op: &str) -> Result<Value, String> {
     let tc = cr_read(state, "toolCalls")?;
-    if crate::js::is_undefined(&tc) {
+    if js_bridge::js::is_undefined(&tc) {
         return Err(format!(
             "TypeError: Cannot read properties of undefined (reading '{op}')"
         ));
@@ -1642,7 +1642,7 @@ fn cr_tool_call_append_args(
 // state.toolNameMap?.get(block.name) || block.name
 fn cr_tool_name(state: &Value, name: &Value) -> Result<Value, String> {
     let tnm = cr_read(state, "toolNameMap")?;
-    if tnm.is_null() || crate::js::is_undefined(&tnm) {
+    if tnm.is_null() || js_bridge::js::is_undefined(&tnm) {
         return Ok(name.clone());
     }
     if !cr_is_map(&tnm) {
@@ -1659,7 +1659,7 @@ fn cr_tool_name(state: &Value, name: &Value) -> Result<Value, String> {
         }
     });
     Ok(cr_or(
-        got.unwrap_or_else(crate::js::undefined),
+        got.unwrap_or_else(js_bridge::js::undefined),
         name.clone(),
     ))
 }
@@ -1667,7 +1667,7 @@ fn cr_tool_name(state: &Value, name: &Value) -> Result<Value, String> {
 // state.toolCalls?.size > 0 — optional chain + prop read
 fn cr_tool_calls_size_gt0(state: &Value) -> Result<bool, String> {
     let tc = cr_read(state, "toolCalls")?;
-    if tc.is_null() || crate::js::is_undefined(&tc) {
+    if tc.is_null() || js_bridge::js::is_undefined(&tc) {
         return Ok(false); // undefined > 0 -> false
     }
     let size = if cr_is_map(&tc) {
@@ -1717,19 +1717,19 @@ fn cr_openai_usage(raw: &Value) -> Value {
     let prompt = input + cache_read + cache_create;
     // buildUsage — claude never passes reasoningTokens
     let mut u = Map::new();
-    js_set(&mut u, "prompt_tokens", crate::js::number(prompt));
-    js_set(&mut u, "completion_tokens", crate::js::number(output));
-    js_set(&mut u, "total_tokens", crate::js::number(prompt + output));
+    js_set(&mut u, "prompt_tokens", js_bridge::js::number(prompt));
+    js_set(&mut u, "completion_tokens", js_bridge::js::number(output));
+    js_set(&mut u, "total_tokens", js_bridge::js::number(prompt + output));
     if cache_read > 0.0 || cache_create > 0.0 {
         let mut det = Map::new();
         if cache_read > 0.0 {
-            js_set(&mut det, "cached_tokens", crate::js::number(cache_read));
+            js_set(&mut det, "cached_tokens", js_bridge::js::number(cache_read));
         }
         if cache_create > 0.0 {
             js_set(
                 &mut det,
                 "cache_creation_tokens",
-                crate::js::number(cache_create),
+                js_bridge::js::number(cache_create),
             );
         }
         js_set(&mut u, "prompt_tokens_details", Value::Object(det));
@@ -1762,65 +1762,65 @@ fn cr_inner(chunk: &Value, state: &mut Value, now: &Value) -> Result<Value, Stri
     if cr_str_eq(&event, "message_start") {
         let message = opt_chain_read(chunk, "message")?
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         let mid = opt_chain_read(&message, "id")?
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         let new_id = cr_or(mid, msg_id(now)?);
         index_write(state, "messageId", new_id)?;
         let model = opt_chain_read(&message, "model")?
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         index_write(state, "model", model)?;
-        index_write(state, "toolCallIndex", crate::js::number(0.0))?;
+        index_write(state, "toolCallIndex", js_bridge::js::number(0.0))?;
 
         let start_usage = opt_chain_read(&message, "usage")?
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         if js_truthy(&start_usage) && js_typeof(&start_usage) == "object" {
             let it = opt_chain_read(&start_usage, "input_tokens")?
                 .cloned()
-                .unwrap_or_else(crate::js::undefined);
+                .unwrap_or_else(js_bridge::js::undefined);
             let crt = opt_chain_read(&start_usage, "cache_read_input_tokens")?
                 .cloned()
-                .unwrap_or_else(crate::js::undefined);
+                .unwrap_or_else(js_bridge::js::undefined);
             let cct = opt_chain_read(&start_usage, "cache_creation_input_tokens")?
                 .cloned()
-                .unwrap_or_else(crate::js::undefined);
+                .unwrap_or_else(js_bridge::js::undefined);
             let is_num = |v: &Value| js_typeof(v) == "number";
             let input_tokens = if is_num(&it) {
                 it
             } else {
-                crate::js::number(0.0)
+                js_bridge::js::number(0.0)
             };
             let cache_read = if is_num(&crt) {
                 crt
             } else {
-                crate::js::number(0.0)
+                js_bridge::js::number(0.0)
             };
             let cache_create = if is_num(&cct) {
                 cct
             } else {
-                crate::js::number(0.0)
+                js_bridge::js::number(0.0)
             };
             let fi = js_number_value(&input_tokens);
             let fr = js_number_value(&cache_read);
             let fc = js_number_value(&cache_create);
             let prompt = fi + fr + fc;
             let mut usage = Map::new();
-            js_set(&mut usage, "prompt_tokens", crate::js::number(prompt));
-            js_set(&mut usage, "completion_tokens", crate::js::number(0.0));
-            js_set(&mut usage, "total_tokens", crate::js::number(prompt));
+            js_set(&mut usage, "prompt_tokens", js_bridge::js::number(prompt));
+            js_set(&mut usage, "completion_tokens", js_bridge::js::number(0.0));
+            js_set(&mut usage, "total_tokens", js_bridge::js::number(prompt));
             js_set(&mut usage, "input_tokens", input_tokens);
-            js_set(&mut usage, "output_tokens", crate::js::number(0.0));
+            js_set(&mut usage, "output_tokens", js_bridge::js::number(0.0));
             if fr > 0.0 {
-                js_set(&mut usage, "cache_read_input_tokens", crate::js::number(fr));
+                js_set(&mut usage, "cache_read_input_tokens", js_bridge::js::number(fr));
             }
             if fc > 0.0 {
                 js_set(
                     &mut usage,
                     "cache_creation_input_tokens",
-                    crate::js::number(fc),
+                    js_bridge::js::number(fc),
                 );
             }
             index_write(state, "usage", Value::Object(usage))?;
@@ -1832,7 +1832,7 @@ fn cr_inner(chunk: &Value, state: &mut Value, now: &Value) -> Result<Value, Stri
         let block = cr_read(chunk, "content_block")?;
         let bt = opt_chain_read(&block, "type")?
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         if cr_str_eq(&bt, "server_tool_use") {
             let idx = cr_read(chunk, "index")?;
             index_write(state, "serverToolBlockIndex", idx)?;
@@ -1842,19 +1842,19 @@ fn cr_inner(chunk: &Value, state: &mut Value, now: &Value) -> Result<Value, Stri
             // state.toolCallIndex++ — postfix returns ToNumber(old)
             let old_idx = cr_read(state, "toolCallIndex")?;
             let num = js_to_number(&old_idx);
-            index_write(state, "toolCallIndex", crate::js::number(num + 1.0))?;
+            index_write(state, "toolCallIndex", js_bridge::js::number(num + 1.0))?;
             let bname = opt_chain_read(&block, "name")?
                 .cloned()
-                .unwrap_or_else(crate::js::undefined);
+                .unwrap_or_else(js_bridge::js::undefined);
             let tool_name = cr_tool_name(state, &bname)?;
             let bid = opt_chain_read(&block, "id")?
                 .cloned()
-                .unwrap_or_else(crate::js::undefined);
+                .unwrap_or_else(js_bridge::js::undefined);
             let mut f = Map::new();
             js_set(&mut f, "name", tool_name);
             js_set(&mut f, "arguments", val_of_str(""));
             let mut tc = Map::new();
-            js_set(&mut tc, "index", crate::js::number(num));
+            js_set(&mut tc, "index", js_bridge::js::number(num));
             js_set(&mut tc, "id", bid);
             js_set(&mut tc, "type", val_of_str("function"));
             js_set(&mut tc, "function", Value::Object(f));
@@ -1872,11 +1872,11 @@ fn cr_inner(chunk: &Value, state: &mut Value, now: &Value) -> Result<Value, Stri
             let delta = cr_read(chunk, "delta")?;
             let dt = opt_chain_read(&delta, "type")?
                 .cloned()
-                .unwrap_or_else(crate::js::undefined);
+                .unwrap_or_else(js_bridge::js::undefined);
             if cr_str_eq(&dt, "text_delta") {
                 let text = opt_chain_read(&delta, "text")?
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 if js_truthy(&text) {
                     let mut d = Map::new();
                     js_set(&mut d, "content", text);
@@ -1885,7 +1885,7 @@ fn cr_inner(chunk: &Value, state: &mut Value, now: &Value) -> Result<Value, Stri
             } else if cr_str_eq(&dt, "thinking_delta") {
                 let thinking = opt_chain_read(&delta, "thinking")?
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 if js_truthy(&thinking) {
                     results.push(make_chunk(
                         state,
@@ -1896,7 +1896,7 @@ fn cr_inner(chunk: &Value, state: &mut Value, now: &Value) -> Result<Value, Stri
             } else if cr_str_eq(&dt, "input_json_delta") {
                 let pj = opt_chain_read(&delta, "partial_json")?
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 if js_truthy(&pj)
                     && let Some((tidx, tid)) = cr_tool_call_append_args(state, &cidx, &pj)?
                 {
@@ -1916,7 +1916,7 @@ fn cr_inner(chunk: &Value, state: &mut Value, now: &Value) -> Result<Value, Stri
         let cidx = cr_read(chunk, "index")?;
         let stbi = cr_read(state, "serverToolBlockIndex")?;
         if cr_strict_eq(&cidx, &stbi) {
-            index_write(state, "serverToolBlockIndex", crate::js::number(-1.0))?;
+            index_write(state, "serverToolBlockIndex", js_bridge::js::number(-1.0))?;
         } else {
             index_write(state, "textBlockStarted", Value::Bool(false))?;
             index_write(state, "thinkingBlockStarted", Value::Bool(false))?;
@@ -1930,50 +1930,50 @@ fn cr_inner(chunk: &Value, state: &mut Value, now: &Value) -> Result<Value, Stri
             let input_tokens = {
                 let v = opt_chain_read(&usage, "input_tokens")?
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 if js_typeof(&v) == "number" {
                     v
                 } else {
                     let pv = opt_chain_read(&prev, "input_tokens")?
                         .cloned()
-                        .unwrap_or_else(crate::js::undefined);
-                    cr_or(pv, crate::js::number(0.0))
+                        .unwrap_or_else(js_bridge::js::undefined);
+                    cr_or(pv, js_bridge::js::number(0.0))
                 }
             };
             let output_tokens = {
                 let v = opt_chain_read(&usage, "output_tokens")?
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 if js_typeof(&v) == "number" {
                     v
                 } else {
-                    crate::js::number(0.0)
+                    js_bridge::js::number(0.0)
                 }
             };
             let cache_read = {
                 let v = opt_chain_read(&usage, "cache_read_input_tokens")?
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 if js_typeof(&v) == "number" {
                     v
                 } else {
                     let pv = opt_chain_read(&prev, "cache_read_input_tokens")?
                         .cloned()
-                        .unwrap_or_else(crate::js::undefined);
-                    cr_or(pv, crate::js::number(0.0))
+                        .unwrap_or_else(js_bridge::js::undefined);
+                    cr_or(pv, js_bridge::js::number(0.0))
                 }
             };
             let cache_create = {
                 let v = opt_chain_read(&usage, "cache_creation_input_tokens")?
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 if js_typeof(&v) == "number" {
                     v
                 } else {
                     let pv = opt_chain_read(&prev, "cache_creation_input_tokens")?
                         .cloned()
-                        .unwrap_or_else(crate::js::undefined);
-                    cr_or(pv, crate::js::number(0.0))
+                        .unwrap_or_else(js_bridge::js::undefined);
+                    cr_or(pv, js_bridge::js::number(0.0))
                 }
             };
             let fi = js_number_value(&input_tokens);
@@ -1982,12 +1982,12 @@ fn cr_inner(chunk: &Value, state: &mut Value, now: &Value) -> Result<Value, Stri
             let fc = js_number_value(&cache_create);
             let prompt = fi + fr + fc;
             let mut usage_obj = Map::new();
-            js_set(&mut usage_obj, "prompt_tokens", crate::js::number(prompt));
-            js_set(&mut usage_obj, "completion_tokens", crate::js::number(fo));
+            js_set(&mut usage_obj, "prompt_tokens", js_bridge::js::number(prompt));
+            js_set(&mut usage_obj, "completion_tokens", js_bridge::js::number(fo));
             js_set(
                 &mut usage_obj,
                 "total_tokens",
-                crate::js::number(prompt + fo),
+                js_bridge::js::number(prompt + fo),
             );
             js_set(&mut usage_obj, "input_tokens", input_tokens);
             js_set(&mut usage_obj, "output_tokens", output_tokens);
@@ -1995,14 +1995,14 @@ fn cr_inner(chunk: &Value, state: &mut Value, now: &Value) -> Result<Value, Stri
                 js_set(
                     &mut usage_obj,
                     "cache_read_input_tokens",
-                    crate::js::number(fr),
+                    js_bridge::js::number(fr),
                 );
             }
             if fc > 0.0 {
                 js_set(
                     &mut usage_obj,
                     "cache_creation_input_tokens",
-                    crate::js::number(fc),
+                    js_bridge::js::number(fc),
                 );
             }
             index_write(state, "usage", Value::Object(usage_obj))?;
@@ -2010,10 +2010,10 @@ fn cr_inner(chunk: &Value, state: &mut Value, now: &Value) -> Result<Value, Stri
 
         let cdelta = opt_chain_read(chunk, "delta")?
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         let stop_reason = opt_chain_read(&cdelta, "stop_reason")?
             .cloned()
-            .unwrap_or_else(crate::js::undefined);
+            .unwrap_or_else(js_bridge::js::undefined);
         if js_truthy(&stop_reason) {
             let finish = cr_finish(&stop_reason);
             index_write(state, "finishReason", finish.clone())?;
@@ -2024,8 +2024,8 @@ fn cr_inner(chunk: &Value, state: &mut Value, now: &Value) -> Result<Value, Stri
                 let expl = match stop_details {
                     Some(sd) => opt_chain_read(sd, "explanation")?
                         .cloned()
-                        .unwrap_or_else(crate::js::undefined),
-                    None => crate::js::undefined(),
+                        .unwrap_or_else(js_bridge::js::undefined),
+                    None => js_bridge::js::undefined(),
                 };
                 if js_truthy(&expl) {
                     let mut d = Map::new();
@@ -2043,20 +2043,20 @@ fn cr_inner(chunk: &Value, state: &mut Value, now: &Value) -> Result<Value, Stri
                         .ok()
                         .flatten()
                         .cloned()
-                        .unwrap_or_else(crate::js::undefined);
-                    cr_or(v, crate::js::number(0.0))
+                        .unwrap_or_else(js_bridge::js::undefined);
+                    cr_or(v, js_bridge::js::number(0.0))
                 };
                 // cache_* are passed RAW (no ||0) in the original
                 let raw_cache_r = opt_chain_read(&susage, "cache_read_input_tokens")
                     .ok()
                     .flatten()
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 let raw_cache_c = opt_chain_read(&susage, "cache_creation_input_tokens")
                     .ok()
                     .flatten()
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 let mut raw = Map::new();
                 js_set(&mut raw, "input_tokens", pick("input_tokens"));
                 js_set(&mut raw, "output_tokens", pick("output_tokens"));
@@ -2092,19 +2092,19 @@ fn cr_inner(chunk: &Value, state: &mut Value, now: &Value) -> Result<Value, Stri
             if js_truthy(&susage) && js_typeof(&susage) == "object" {
                 let i = opt_chain_read(&susage, "input_tokens")?
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
+                    .unwrap_or_else(js_bridge::js::undefined);
                 let o = opt_chain_read(&susage, "output_tokens")?
                     .cloned()
-                    .unwrap_or_else(crate::js::undefined);
-                let fi = cr_or(i, crate::js::number(0.0));
-                let fo = cr_or(o, crate::js::number(0.0));
+                    .unwrap_or_else(js_bridge::js::undefined);
+                let fi = cr_or(i, js_bridge::js::number(0.0));
+                let fo = cr_or(o, js_bridge::js::number(0.0));
                 let mut u = Map::new();
                 js_set(&mut u, "prompt_tokens", fi.clone());
                 js_set(&mut u, "completion_tokens", fo.clone());
                 js_set(
                     &mut u,
                     "total_tokens",
-                    js_add(&fi, &fo).unwrap_or_else(|_| crate::js::number(f64::NAN)),
+                    js_add(&fi, &fo).unwrap_or_else(|_| js_bridge::js::number(f64::NAN)),
                 );
                 let mut uo = Map::new();
                 js_set(&mut uo, "usage", Value::Object(u));

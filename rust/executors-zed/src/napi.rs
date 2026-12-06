@@ -5,7 +5,8 @@
 
 use napi_derive::napi;
 
-use crate::{port, wire};
+use crate::port;
+use js_bridge::wire;
 
 fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
     payload
@@ -30,10 +31,10 @@ fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
 #[napi(js_name = "normalizeZedProvider")]
 pub fn normalize_zed_provider(value: String, model: String) -> napi::Result<String> {
     run(move || {
-        let value = crate::js::from_json(&value)?;
-        let model = crate::js::from_json(&model)?;
+        let value = js_bridge::js::from_json(&value)?;
+        let model = js_bridge::js::from_json(&model)?;
         let out = port::normalize_zed_provider(value, model)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -41,9 +42,9 @@ pub fn normalize_zed_provider(value: String, model: String) -> napi::Result<Stri
 #[napi(js_name = "unwrapZedLine")]
 pub fn unwrap_zed_line(line: String) -> napi::Result<String> {
     run(move || {
-        let line = crate::js::from_json(&line)?;
+        let line = js_bridge::js::from_json(&line)?;
         let out = port::unwrap_zed_line(line)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -51,9 +52,9 @@ pub fn unwrap_zed_line(line: String) -> napi::Result<String> {
 #[napi(js_name = "normalizeStatus")]
 pub fn normalize_status(status: String) -> napi::Result<String> {
     run(move || {
-        let status = crate::js::from_json(&status)?;
+        let status = js_bridge::js::from_json(&status)?;
         let out = port::normalize_status(status)?;
-        crate::js::to_json(&out)
+        js_bridge::js::to_json(&out)
     })
 }
 
@@ -101,7 +102,7 @@ pub fn rust_anything_wire_flush() -> f64 {
 /// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
 /// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
 fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
+    f: impl FnOnce(&mut js_bridge::wire::Reader, &mut js_bridge::wire::Writer) -> Result<(), String>,
 ) -> napi::Result<f64> {
     WIRE.with(|cell| {
         let mut guard = cell.borrow_mut();
@@ -111,19 +112,19 @@ fn wire_io(
             ));
         };
         let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
+        let mut w = js_bridge::wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
         w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
+        let result = run(|| f(&mut js_bridge::wire::Reader::new(&input[..len]), &mut w));
+        let keep = |w: js_bridge::wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
         match result {
             // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
+            Err(e) if e.reason.starts_with(js_bridge::wire::MISMATCH) => {
                 keep(w);
                 return Ok(f64::NAN);
             }
             Err(e) => {
                 keep(w);
-                let mut m = wire::Writer::default();
+                let mut m = js_bridge::wire::Writer::default();
                 m.string16(&e.reason);
                 // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
                 let out = unsafe { output.as_mut() };
@@ -148,46 +149,46 @@ fn wire_io(
     })
 }
 
-static S_NORMALIZE_ZED_PROVIDER_0: wire::Schema = wire::Schema::Dyn;
-static S_NORMALIZE_ZED_PROVIDER_1: wire::Schema = wire::Schema::Dyn;
-static S_NORMALIZE_ZED_PROVIDER_OUT: wire::Schema = wire::Schema::Dyn;
+static S_NORMALIZE_ZED_PROVIDER_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_NORMALIZE_ZED_PROVIDER_1: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_NORMALIZE_ZED_PROVIDER_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `normalizeZedProvider` over the binary wire.
 #[napi(js_name = "normalizeZedProviderWire")]
 pub fn normalize_zed_provider_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let value: serde_json::Value = wire::read_value(r, &S_NORMALIZE_ZED_PROVIDER_0)?;
-        let model: serde_json::Value = wire::read_value(r, &S_NORMALIZE_ZED_PROVIDER_1)?;
+        let value: serde_json::Value = js_bridge::wire::read_value(r, &S_NORMALIZE_ZED_PROVIDER_0)?;
+        let model: serde_json::Value = js_bridge::wire::read_value(r, &S_NORMALIZE_ZED_PROVIDER_1)?;
         let out = &port::normalize_zed_provider(value, model)?;
-        wire::write_value(w, out, &S_NORMALIZE_ZED_PROVIDER_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_NORMALIZE_ZED_PROVIDER_OUT)?;
         Ok(())
     })
 }
 
-static S_UNWRAP_ZED_LINE_0: wire::Schema = wire::Schema::Dyn;
-static S_UNWRAP_ZED_LINE_OUT: wire::Schema = wire::Schema::Dyn;
+static S_UNWRAP_ZED_LINE_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_UNWRAP_ZED_LINE_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `unwrapZedLine` over the binary wire.
 #[napi(js_name = "unwrapZedLineWire")]
 pub fn unwrap_zed_line_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let line: serde_json::Value = wire::read_value(r, &S_UNWRAP_ZED_LINE_0)?;
+        let line: serde_json::Value = js_bridge::wire::read_value(r, &S_UNWRAP_ZED_LINE_0)?;
         let out = &port::unwrap_zed_line(line)?;
-        wire::write_value(w, out, &S_UNWRAP_ZED_LINE_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_UNWRAP_ZED_LINE_OUT)?;
         Ok(())
     })
 }
 
-static S_NORMALIZE_STATUS_0: wire::Schema = wire::Schema::Dyn;
-static S_NORMALIZE_STATUS_OUT: wire::Schema = wire::Schema::Dyn;
+static S_NORMALIZE_STATUS_0: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
+static S_NORMALIZE_STATUS_OUT: js_bridge::wire::Schema = js_bridge::wire::Schema::Dyn;
 
 /// `normalizeStatus` over the binary wire.
 #[napi(js_name = "normalizeStatusWire")]
 pub fn normalize_status_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let status: serde_json::Value = wire::read_value(r, &S_NORMALIZE_STATUS_0)?;
+        let status: serde_json::Value = js_bridge::wire::read_value(r, &S_NORMALIZE_STATUS_0)?;
         let out = &port::normalize_status(status)?;
-        wire::write_value(w, out, &S_NORMALIZE_STATUS_OUT)?;
+        js_bridge::wire::write_value(w, out, &S_NORMALIZE_STATUS_OUT)?;
         Ok(())
     })
 }

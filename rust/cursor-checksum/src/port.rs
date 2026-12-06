@@ -19,7 +19,7 @@ use sha2::{Digest, Sha256};
 // ---- shared JS-semantics helpers (same conventions as sibling crates) ---------
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -35,9 +35,9 @@ fn js_typeof(v: &Value) -> &'static str {
         Value::String(_) => "string",
         Value::Array(_) => "object",
         Value::Object(_) => {
-            if crate::js::string_units(v).is_some() {
+            if js_bridge::js::string_units(v).is_some() {
                 "string"
-            } else if crate::js::as_number(v).is_some() {
+            } else if js_bridge::js::as_number(v).is_some() {
                 "number"
             } else if marker(v, "$bigint").is_some() {
                 "bigint"
@@ -58,7 +58,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
         "object" => {
             if v.is_null() {
                 Some("null".encode_utf16().collect())
-            } else if let Some(units) = crate::js::string_units(v) {
+            } else if let Some(units) = js_bridge::js::string_units(v) {
                 Some(units)
             } else if marker(v, "$date").is_some() {
                 // Date#toString embeds the host TZ name — unrepresentable;
@@ -85,7 +85,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
                     bytes
                         .iter()
                         .map(|b| {
-                            crate::js::as_number(b)
+                            js_bridge::js::as_number(b)
                                 .map(|n| {
                                     if !n.is_finite() {
                                         0u8
@@ -110,7 +110,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
                 let raw: Vec<u8> = bytes
                     .iter()
                     .map(|b| {
-                        crate::js::as_number(b)
+                        js_bridge::js::as_number(b)
                             .map(|n| {
                                 if !n.is_finite() {
                                     0u8
@@ -143,7 +143,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
             }
         }
         "number" => Some(
-            crate::js::number_to_string(crate::js::as_number(v).unwrap_or(f64::NAN))
+            js_bridge::js::number_to_string(js_bridge::js::as_number(v).unwrap_or(f64::NAN))
                 .encode_utf16()
                 .collect(),
         ),
@@ -156,7 +156,7 @@ fn js_to_string_units(v: &Value) -> Option<Vec<u16>> {
             .encode_utf16()
             .collect(),
         ),
-        "string" => Some(crate::js::string_units(v).unwrap_or_default()),
+        "string" => Some(js_bridge::js::string_units(v).unwrap_or_default()),
         "bigint" => marker(v, "$bigint")
             .and_then(|b| b.as_str())
             .map(|s| s.encode_utf16().collect()),
@@ -172,7 +172,7 @@ fn js_to_number(v: &Value) -> f64 {
         "object" => {
             if v.is_null() {
                 0.0
-            } else if let Some(n) = crate::js::as_number(v) {
+            } else if let Some(n) = js_bridge::js::as_number(v) {
                 n
             } else if let Some(units) = js_to_string_units(v) {
                 js_str_to_number(&units)
@@ -187,8 +187,8 @@ fn js_to_number(v: &Value) -> f64 {
                 0.0
             }
         }
-        "number" => crate::js::as_number(v).unwrap_or(f64::NAN),
-        "string" => js_str_to_number(&crate::js::string_units(v).unwrap_or_default()),
+        "number" => js_bridge::js::as_number(v).unwrap_or(f64::NAN),
+        "string" => js_str_to_number(&js_bridge::js::string_units(v).unwrap_or_default()),
         "bigint" => f64::NAN, // Number(bigint) throws in JS; `+` path throws earlier
         _ => f64::NAN,
     }
@@ -355,7 +355,7 @@ fn inspect_number(n: f64) -> String {
     if n == 0.0 && n.is_sign_negative() {
         "-0".into()
     } else {
-        crate::js::number_to_string(n)
+        js_bridge::js::number_to_string(n)
     }
 }
 
@@ -526,7 +526,7 @@ fn to_length_js(v: Option<&Value>) -> usize {
 pub fn generate_session_id(name: &Value) -> Result<Value, String> {
     let name_bytes: Vec<u8> = match js_typeof(name) {
         "string" => {
-            let units = crate::js::string_units(name).unwrap_or_default();
+            let units = js_bridge::js::string_units(name).unwrap_or_default();
             // encodeURIComponent throws URIError on any lone surrogate.
             match String::from_utf16(&units) {
                 Ok(s) => s.into_bytes(),
@@ -567,7 +567,7 @@ pub fn generate_session_id(name: &Value) -> Result<Value, String> {
                     .map(|a| {
                         a.iter()
                             .map(|x| {
-                                crate::js::as_number(x)
+                                js_bridge::js::as_number(x)
                                     .map(|n| {
                                         if n.is_nan() {
                                             0u8
@@ -640,7 +640,7 @@ fn to_int32_js(x: f64) -> i32 {
 
 /// `generateCursorChecksum(machineId)` with `Date.now()` injected as `now`.
 pub fn generate_cursor_checksum(machine_id: &Value, now: &Value) -> Result<Value, String> {
-    let now_ms = crate::js::as_number(now).unwrap_or(f64::NAN);
+    let now_ms = js_bridge::js::as_number(now).unwrap_or(f64::NAN);
     // Math.floor(Date.now() / 1e6)
     let timestamp = (now_ms / 1_000_000.0).floor();
     let t32 = to_int32_js(timestamp);
@@ -689,5 +689,5 @@ pub fn generate_cursor_checksum(machine_id: &Value, now: &Value) -> Result<Value
     // `${encoded}${machineId}` — template ToString on machineId.
     let mut units: Vec<u16> = encoded.encode_utf16().collect();
     units.extend(js_to_string_units(machine_id).unwrap_or_default());
-    Ok(crate::js::utf16_string(&units))
+    Ok(js_bridge::js::utf16_string(&units))
 }

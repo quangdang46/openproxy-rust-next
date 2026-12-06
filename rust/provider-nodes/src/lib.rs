@@ -4,9 +4,7 @@
 //! `src/napi.rs` stays behind the non-default `napi-compat`
 //! feature; `js-bridge` is a plain dependency.
 
-pub mod js;
 pub mod port;
-pub mod utf16;
 #[cfg(feature = "napi-compat")]
 mod napi;
 

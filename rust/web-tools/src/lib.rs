@@ -35,12 +35,7 @@
 use js_bridge::js::{number as js_number, string_units, undefined as js_undefined};
 use serde_json::{Map, Value, json};
 
-pub mod js;
 pub mod port;
-pub mod utf16;
-
-#[cfg(feature = "napi-compat")]
-pub mod wire;
 #[cfg(feature = "napi-compat")]
 mod napi_api;
 

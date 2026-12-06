@@ -25,7 +25,7 @@ fn marker<'a>(v: &'a Value, tag: &str) -> Option<&'a Value> {
 }
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn js_truthy(v: &Value) -> bool {
@@ -55,9 +55,9 @@ fn tmpl(v: &Value) -> String {
     match v {
         Value::Null => "null".into(),
         Value::Bool(b) => b.to_string(),
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Value::String(s) => {
-            crate::utf16::slice(&crate::utf16::units(s), 0, crate::utf16::units(s).len())
+            js_bridge::utf16::slice(&js_bridge::utf16::units(s), 0, js_bridge::utf16::units(s).len())
         }
         Value::Array(a) => {
             // Array.prototype.toString → join(","); null/undefined → ""
@@ -86,7 +86,7 @@ fn tmpl(v: &Value) -> String {
                             "-0" => -0.0,
                             _ => s.parse::<f64>().unwrap_or(f64::NAN),
                         };
-                        return crate::js::number_to_string(f);
+                        return js_bridge::js::number_to_string(f);
                     }
                     "$bigint" => {
                         return inner.as_str().unwrap_or("").to_string();
@@ -230,17 +230,17 @@ fn concat_arg_error(v: &Value) -> String {
                         Some("Infinity") => "Infinity".into(),
                         Some("-Infinity") => "-Infinity".into(),
                         Some("-0") => "-0".into(),
-                        _ => crate::js::number_to_string(f),
+                        _ => js_bridge::js::number_to_string(f),
                     }
                 } else {
-                    crate::js::number_to_string(f)
+                    js_bridge::js::number_to_string(f)
                 };
                 format!("Received type number ({s})")
             }
             Value::String(s) => {
                 // `Received type string ('…')` — the raw string inside quotes.
                 let text =
-                    crate::utf16::slice(&crate::utf16::units(s), 0, crate::utf16::units(s).len());
+                    js_bridge::utf16::slice(&js_bridge::utf16::units(s), 0, js_bridge::utf16::units(s).len());
                 format!("Received type string ('{text}')")
             }
             Value::Array(_) => "Received an instance of Array".into(),
@@ -261,7 +261,7 @@ fn concat_arg_error(v: &Value) -> String {
                             "-0" => -0.0,
                             _ => s.parse::<f64>().unwrap_or(f64::NAN),
                         };
-                        format!("Received type number ({})", crate::js::number_to_string(f))
+                        format!("Received type number ({})", js_bridge::js::number_to_string(f))
                     }
                     "$map" => "Received an instance of Map".into(),
                     "$set" => "Received an instance of Set".into(),
@@ -363,5 +363,5 @@ pub fn build_multipart_file(
 /// — an empty function in the JS original ("upload memo is now
 /// per-request").
 pub fn clear_qoder_upload_cache() -> Result<serde_json::Value, String> {
-    Ok(crate::js::undefined())
+    Ok(js_bridge::js::undefined())
 }

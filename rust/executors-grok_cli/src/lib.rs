@@ -63,16 +63,9 @@ use serde_json::{Map, Value};
 // ---------------------------------------------------------------------------
 
 #[cfg(feature = "napi-compat")]
-pub mod js;
-#[cfg(feature = "napi-compat")]
 mod napi;
 #[cfg(feature = "napi-compat")]
 pub mod port;
-#[cfg(feature = "napi-compat")]
-pub mod utf16;
-#[cfg(feature = "napi-compat")]
-pub(crate) mod wire;
-
 // ---------------------------------------------------------------------------
 // Plain-JSON JS-semantics helpers
 // ---------------------------------------------------------------------------

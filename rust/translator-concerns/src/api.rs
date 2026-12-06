@@ -49,7 +49,7 @@
 
 use serde_json::Value;
 
-use crate::js::{self, string_units};
+use js_bridge::js::{self, string_units};
 use crate::port;
 
 // ---------------------------------------------------------------------------

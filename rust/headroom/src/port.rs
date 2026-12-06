@@ -25,7 +25,7 @@ use serde_json::Value;
 /// parseable absolute URL anyway.
 fn js_to_string(v: &Value) -> String {
     fn is_nullish(v: &Value) -> bool {
-        v.is_null() || crate::js::is_undefined(v)
+        v.is_null() || js_bridge::js::is_undefined(v)
     }
     match v {
         Value::String(s) => s.clone(),
@@ -33,7 +33,7 @@ fn js_to_string(v: &Value) -> String {
         Value::Null => "null".into(),
         Value::Number(n) => n
             .as_f64()
-            .map(crate::js::number_to_string)
+            .map(js_bridge::js::number_to_string)
             .unwrap_or_default(),
         Value::Array(items) => items
             .iter()
@@ -47,15 +47,15 @@ fn js_to_string(v: &Value) -> String {
             .collect::<Vec<_>>()
             .join(","),
         Value::Object(o) => {
-            if crate::js::is_undefined(v) {
+            if js_bridge::js::is_undefined(v) {
                 return "undefined".into();
             }
             if o.len() == 1 {
-                if let Some(units) = crate::js::string_units(v) {
+                if let Some(units) = js_bridge::js::string_units(v) {
                     return String::from_utf16_lossy(&units);
                 }
-                if let Some(n) = crate::js::as_number(v) {
-                    return crate::js::number_to_string(n);
+                if let Some(n) = js_bridge::js::as_number(v) {
+                    return js_bridge::js::number_to_string(n);
                 }
                 if let Some(b) = o.get("$bigint").and_then(|b| b.as_str()) {
                     return b.to_string();

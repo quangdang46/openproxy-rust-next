@@ -10,6 +10,7 @@ description = "Rust port of `src/sse/services/backgroundTokenRefresh.js`, genera
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+js-bridge = { path = "../js-bridge" }
 napi = "3"
 napi-derive = "3"
 serde = "1"

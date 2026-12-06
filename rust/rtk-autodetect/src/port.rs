@@ -30,7 +30,7 @@ const N_DEDUP_LOG: &str = "dedup-log";
 const N_SMART_TRUNCATE: &str = "smart-truncate";
 
 fn is_undef(v: &Value) -> bool {
-    crate::js::is_undefined(v)
+    js_bridge::js::is_undefined(v)
 }
 
 fn prop<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -54,10 +54,10 @@ fn js_to_number(v: &Value) -> f64 {
         Value::Number(n) => n.as_f64().unwrap_or(f64::NAN),
         Value::String(s) => js_str_to_number(s),
         _ => {
-            if let Some(u) = crate::js::string_units(v) {
+            if let Some(u) = js_bridge::js::string_units(v) {
                 return js_str_to_number(&String::from_utf16_lossy(&u));
             }
-            if let Some(f) = crate::js::as_number(v) {
+            if let Some(f) = js_bridge::js::as_number(v) {
                 return f;
             }
             f64::NAN
@@ -188,7 +188,7 @@ fn js_trim(u: &[u16]) -> &[u16] {
 }
 
 fn index_of_u16(hay: &[u16], needle: &[u16], from: usize) -> Option<usize> {
-    crate::utf16::index_of(hay, needle, from)
+    js_bridge::utf16::index_of(hay, needle, from)
 }
 
 fn js_to_string(v: &Value) -> String {
@@ -198,7 +198,7 @@ fn js_to_string(v: &Value) -> String {
     match v {
         Value::Null => "null".to_string(),
         Value::Bool(b) => b.to_string(),
-        Value::Number(n) => crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
+        Value::Number(n) => js_bridge::js::number_to_string(n.as_f64().unwrap_or(f64::NAN)),
         Value::String(s) => s.clone(),
         Value::Array(a) => a
             .iter()
@@ -213,10 +213,10 @@ fn js_to_string(v: &Value) -> String {
             .join(","),
         Value::Object(o) => {
             if o.len() == 1 {
-                if let Some(x) = crate::js::as_number(v) {
-                    return crate::js::number_to_string(x);
+                if let Some(x) = js_bridge::js::as_number(v) {
+                    return js_bridge::js::number_to_string(x);
                 }
-                if let Some(u) = crate::js::string_units(v) {
+                if let Some(u) = js_bridge::js::string_units(v) {
                     return String::from_utf16_lossy(&u);
                 }
             }
@@ -576,7 +576,7 @@ pub fn auto_detect_filter_name(text: Value) -> Result<Value, String> {
 
     // `text.length > DETECT_WINDOW ? text.slice(0, DETECT_WINDOW) : text`
     // `string_units` covers both `Value::String` and `$utf16` marker objects.
-    let text_units_opt = crate::js::string_units(&text);
+    let text_units_opt = js_bridge::js::string_units(&text);
     let is_string = text_units_opt.is_some();
     let length = if is_string {
         text_units_opt.as_ref().map(|u| u.len() as f64)
@@ -672,7 +672,7 @@ pub fn auto_detect_filter_name(text: Value) -> Result<Value, String> {
     }
 
     // `text.split("\n").length` — the ORIGINAL text, not head.
-    let Some(text_units) = crate::js::string_units(&text) else {
+    let Some(text_units) = js_bridge::js::string_units(&text) else {
         return Err("TypeError: text.split is not a function".to_string());
     };
     if split_lf(&text_units).len() >= SMART_TRUNCATE_MIN_LINES {
