@@ -818,6 +818,11 @@ Crates converted to the real-API pattern (hybrid: typed API default +
 - `ollama-to-openai` — **real** (2 exports). `ollama_to_open_ai_response(&Value×3)` / `ollama_body_to_open_ai(&Value×2) -> Result<Value, String>` delegate to the graduated `port::` (js/utf16/port always compiled via plain `js-bridge` dep; wire/napi behind `napi-compat`). Staged `(chunk,state,entropy)->{response,state}` contract with `state.ollama` init preserved; 299-case corpus replay in `tests/recorded.rs`.
 - `kiro-to-openai` — **real** (1 export). `kiro_to_open_ai_response(&Value×3) -> Result<Value, String>` delegates to the graduated `port::` (js/utf16/port always compiled via plain `js-bridge` dep; wire/napi behind `napi-compat`). SSE line parser + toolNameMap restore preserved; 303-case corpus replay in `tests/recorded.rs`.
 
+- `browser-profile-cache` — **real** (1 export). `format_bytes(&Value) -> Result<Value, String>` delegates to graduated `port::` (js-bridge plain dep; wire/napi behind `napi-compat`); 43-case corpus replay.
+- `chat-core-file` — **real** (2 exports). `strip_continuity_fields(&Value)` / `is_token_expiring_soon(&Value, &Value)` delegate to graduated `port::`; 108-case corpus replay.
+- `kimchi-strip` — **real** (1 export). `strip_reasoning_content(&Value)` delegates to graduated `port::`; 20-case corpus replay (`$undefined` marker preserved).
+- `minimax-code-lease` — **BLOCKED/stub**: `src/port.rs` (110 lines) is 14× `unimplemented!()` — never actually ported. Real-crate conversion needs a true port from `open-sse/services/minimaxCodeLease.js` first; do not mark real until then.
+
 ## 7. Risks / open questions
 
 - **JS call sites**: every migrated crate's `index.cjs` is `require`d by a
