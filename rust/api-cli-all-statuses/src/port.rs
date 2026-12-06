@@ -1,17 +1,30 @@
-//! The Rust port of `src/app/api/cli-tools/all-statuses/`.
-//!
-//! Replace each `unimplemented!` with the port of the source function. Return `Err` where
-//! the source throws or raises: the caller gets an error there too. After changing a
-//! signature, run `rust-anything refresh` to regenerate the bindings. `rust-anything diff` checks
-//! behavior against what the source recorded.
+//! Pure core ported from
+//! `src/app/api/cli-tools/all-statuses/route.js`
+//! (`STATUS_GETTERS` keys + the `Object.fromEntries` assembly);
+//! the per-tool GET calls (fs/exec IO) stay JS.
 
 #![forbid(unsafe_code)]
 
-// Every export is js_only (see rust-anything.json): the stubs below exist
-// only so the crate binds; the JS wrapper keeps the original handlers.
+use serde_json::{Map, Value};
 
+/// `STATUS_GETTERS` keys in declaration order (`route.js:28`).
+pub const STATUS_TOOL_IDS: &[&str] = &[
+    "claude", "codex", "opencode", "droid", "openclaw", "hermes", "cowork", "cline", "kilo",
+    "deepseek-tui", "jcode", "grok-build", "devin", "pi", "omp", "crush", "forge", "smelt",
+    "codewhale",
+];
 
-/// Port of `GET` (`src/app/api/cli-tools/all-statuses/route.js:47`).
-pub async fn get() -> Result<serde_json::Value, String> {
-    unimplemented!("port `GET` from src/app/api/cli-tools/all-statuses/route.js")
+/// `Object.fromEntries(entries)` (`route.js:58`): later values
+/// overwrite earlier ones; key order follows first insertion.
+pub fn from_entries(entries: &[(String, Value)]) -> Value {
+    let mut map = Map::new();
+    for (k, v) in entries {
+        map.insert(k.clone(), v.clone());
+    }
+    Value::Object(map)
+}
+
+/// GET handler — IO; stays JS.
+pub async fn get() -> Result<Value, String> {
+    Err("js_only: GET route handler (per-tool status IO) stays JS".to_string())
 }

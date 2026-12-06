@@ -1,20 +1,27 @@
-//! The Rust port of `src/app/api/translator/console-logs/`.
-//!
-//! Replace each `unimplemented!` with the port of the source function. Return `Err` where
-//! the source throws or raises: the caller gets an error there too. After changing a
-//! signature, run `rust-anything refresh` to regenerate the bindings. `rust-anything diff` checks
-//! behavior against what the source recorded.
+//! Response envelopes ported from
+//! `src/app/api/translator/console-logs/route.js`; the log buffer
+//! itself (module state) stays JS.
 
 #![forbid(unsafe_code)]
 
-/// Port of `GET` (`src/app/api/translator/console-logs/route.js:6`).
-/// `js_only`: module-state consoleLogBuffer + NextResponse; stays in JS.
-pub async fn get() -> Result<serde_json::Value, String> {
-    Err("js_only: GET stays in JS (consoleLogBuffer module state + NextResponse)".into())
+use serde_json::{json, Value};
+
+/// GET success envelope (`route.js:9`).
+pub fn get_envelope(logs: &Value) -> Value {
+    json!({"success": true, "logs": logs})
 }
 
-/// Port of `DELETE` (`src/app/api/translator/console-logs/route.js:16`).
-/// `js_only`: module-state consoleLogBuffer + NextResponse; stays in JS.
-pub async fn delete() -> Result<serde_json::Value, String> {
-    Err("js_only: DELETE stays in JS (consoleLogBuffer module state + NextResponse)".into())
+/// DELETE success envelope (`route.js:19`).
+pub fn delete_envelope() -> Value {
+    json!({"success": true})
+}
+
+/// GET handler — IO; stays JS.
+pub async fn get() -> Result<Value, String> {
+    Err("js_only: GET route handler (log buffer) stays JS".to_string())
+}
+
+/// DELETE handler — IO; stays JS.
+pub async fn delete() -> Result<Value, String> {
+    Err("js_only: DELETE route handler (log buffer) stays JS".to_string())
 }
