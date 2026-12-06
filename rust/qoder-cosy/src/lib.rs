@@ -1,66 +1,65 @@
-//! JS bindings for `open-sse/shared/qoder/cosy.js`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
-
-use napi_derive::napi;
+//! Qoder COSY request signing — real-Rust port of
+//! `open-sse/shared/qoder/cosy.js` (`generateMachineId`,
+//! `deriveMachineId`, `buildCosyHeaders`), migrated off the
+//! rust-anything JS-semantics scaffold.
+//!
+//! Semantics: AES-128-CBC (key=IV) + RSA PKCS#1 v1.5 + MD5 signature +
+//! 19-header map. Nondeterminism (`crypto.randomUUID` / `Date.now` /
+//! RSA padding) is entropy-injected via the trailing `entropy`
+//! argument `{"now", "uuids", "rsaBytes"}` consumed in JS order
+//! (see `port.rs`); absent entropy falls back to OS entropy.
+//! Recorded-case verification: `tests/recorded.rs` replays the
+//! 305-case `cases.jsonl` corpus (157 recorded JS throws);
+//! `tests/unit.rs` pins corpus-derived expectations.
+//!
+//! Documented divergences (`INTENTIONAL_CHANGE` candidates):
+//! - **`Value` at the boundary**: JS accepts arbitrary values
+//!   (`body: Buffer|Uint8Array|string`, `creds` object, …) with full
+//!   JS coercion; args/results stay `&Value`/`Value` here, `Err`
+//!   carries the JS error message verbatim.
+//! - Callable `toString`/`valueOf`/`Symbol.toPrimitive` and faithful
+//!   `Date` args cannot cross the wire (see `port.rs` header).
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,utf16,port}.rs` graduated to the implementation (the
+//! typed API delegates to `port::`); `src/wire.rs` + `src/napi.rs`
+//! are the N-API/binary-wire transition glue behind the
+//! non-default `napi-compat` feature. `js-bridge` stays a plain
+//! dependency because `port.rs` uses its JS-semantics helpers.
+//! Slated for deletion — see the feature comment in `Cargo.toml`.
 
 pub mod js;
 pub mod port;
 pub mod utf16;
+#[cfg(feature = "napi-compat")]
+pub mod wire;
+#[cfg(feature = "napi-compat")]
+mod napi;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+use serde_json::Value;
+
+/// `generateMachineId()` → machine-id string (entropy uuid).
+pub fn generate_machine_id(entropy: Option<&Value>) -> Result<Value, String> {
+    port::generate_machine_id(entropy.cloned())
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// `deriveMachineId(seed)` → deterministic machine-id string.
+pub fn derive_machine_id(seed: &Value, entropy: Option<&Value>) -> Result<Value, String> {
+    port::derive_machine_id(seed.clone(), entropy.cloned())
 }
 
-/// `generateMachineId`.
-#[napi(js_name = "generateMachineId")]
-pub fn generate_machine_id(entropy: String) -> napi::Result<String> {
-    run(move || {
-        let entropy = crate::js::from_json(&entropy)?;
-        let out = port::generate_machine_id(entropy)?;
-        crate::js::to_json(&out)
-    })
-}
-
-/// `deriveMachineId`.
-#[napi(js_name = "deriveMachineId")]
-pub fn derive_machine_id(seed: String, entropy: String) -> napi::Result<String> {
-    run(move || {
-        let seed = crate::js::from_json(&seed)?;
-        let entropy = crate::js::from_json(&entropy)?;
-        let out = port::derive_machine_id(seed, entropy)?;
-        crate::js::to_json(&out)
-    })
-}
-
-/// `buildCosyHeaders`.
-#[napi(js_name = "buildCosyHeaders")]
+/// `buildCosyHeaders(body, requestUrl, creds)` → COSY header map.
 pub fn build_cosy_headers(
-    body: String,
-    request_url: String,
-    creds: String,
-    entropy: String,
-) -> napi::Result<String> {
-    run(move || {
-        let body = crate::js::from_json(&body)?;
-        let request_url = crate::js::from_json(&request_url)?;
-        let creds = crate::js::from_json(&creds)?;
-        let entropy = crate::js::from_json(&entropy)?;
-        let out = port::build_cosy_headers(body, request_url, creds, entropy)?;
-        crate::js::to_json(&out)
-    })
+    body: &Value,
+    request_url: &Value,
+    creds: &Value,
+    entropy: Option<&Value>,
+) -> Result<Value, String> {
+    port::build_cosy_headers(
+        body.clone(),
+        request_url.clone(),
+        creds.clone(),
+        entropy.cloned(),
+    )
 }

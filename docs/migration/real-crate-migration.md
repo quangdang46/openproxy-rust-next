@@ -814,6 +814,10 @@ Crates converted to the real-API pattern (hybrid: typed API default +
   coercion is unrepresentable. **12/12 recorded cases replayed, 0
   mismatches**, 8 unit tests.
 
+- `qoder-cosy` — **real** (3 exports). `generate_machine_id(Option<&Value>)`, `derive_machine_id(&Value, Option<&Value>)`, `build_cosy_headers(&Value×3, Option<&Value>) -> Result<Value, String>` delegate to the graduated `port::` (js/utf16/port always compiled via plain `js-bridge` dep; wire/napi behind `napi-compat`). AES-128-CBC + RSA PKCS1v15 signing with entropy-injected uuid/RSA-pad/`Date.now` consumption order preserved; 305-case corpus replay in `tests/recorded.rs`.
+- `ollama-to-openai` — **real** (2 exports). `ollama_to_open_ai_response(&Value×3)` / `ollama_body_to_open_ai(&Value×2) -> Result<Value, String>` delegate to the graduated `port::` (js/utf16/port always compiled via plain `js-bridge` dep; wire/napi behind `napi-compat`). Staged `(chunk,state,entropy)->{response,state}` contract with `state.ollama` init preserved; 299-case corpus replay in `tests/recorded.rs`.
+- `kiro-to-openai` — **real** (1 export). `kiro_to_open_ai_response(&Value×3) -> Result<Value, String>` delegates to the graduated `port::` (js/utf16/port always compiled via plain `js-bridge` dep; wire/napi behind `napi-compat`). SSE line parser + toolNameMap restore preserved; 303-case corpus replay in `tests/recorded.rs`.
+
 ## 7. Risks / open questions
 
 - **JS call sites**: every migrated crate's `index.cjs` is `require`d by a
