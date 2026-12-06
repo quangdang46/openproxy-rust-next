@@ -833,6 +833,12 @@ Crates converted to the real-API pattern (hybrid: typed API default +
 - `cli-utils` — **real** (13 exports covered; clipboard/pid/port helpers stay `js_only` stubs inside `port::` itself). Stdout `show_*` wrappers return printed text; 2056-case corpus replay (undefined-return rows compared as `Ok`).
 - `hermes-settings` — **real** (26 exports). Typed wrappers delegate to graduated `port::`; 1718-case corpus replay.
 
+- `gemini-to-openai` — **real** (1 export). `gemini_to_open_ai_response(&Value×3)` delegates to graduated `port::` (js-bridge plain dep; wire/napi behind `napi-compat`); 210-case corpus replay.
+- `commandcode-to-openai` — **real** (1 export). `command_code_to_open_ai_response(&Value×3)` delegates to graduated `port::`; 210-case corpus replay.
+- `claude-to-openai-response` — **real** (1 export). `claude_to_open_ai_response(&Value×3)` delegates to graduated `port::`; 327-case corpus replay.
+- `kiro-to-claude-response` — **real** (2 exports). `kiro_to_claude_response(&Value×3)` / `kiro_to_claude_non_streaming(&Value×2)` delegate to graduated `port::`; 259-case corpus replay.
+- `claude-to-openai` — **real** (1 export). `claude_to_open_ai_request(&Value×5)` delegates to graduated `port::`; 316-case corpus replay.
+
 ## 7. Risks / open questions
 
 - **JS call sites**: every migrated crate's `index.cjs` is `require`d by a
