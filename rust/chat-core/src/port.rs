@@ -1846,13 +1846,15 @@ pub fn build_request_detail(base: Value, overrides: Option<Value>) -> Result<Val
 pub fn format_done_line(arg0: Value) -> Result<Value, String> {
     // const { usage, latency } = arg0 — destructuring null/undefined throws.
     if arg0 == Value::Null || is_undef(&arg0) {
-        let t = if arg0 == Value::Null {
-            "null"
+        // V8 wording: null destructure reports "'object null' ... as it
+        // is null"; undefined reports "'usage' of 'undefined' ...".
+        let (of_what, is_what) = if arg0 == Value::Null {
+            ("object null", "null")
         } else {
-            "undefined"
+            ("undefined", "undefined")
         };
         return Err(format!(
-            "TypeError: Cannot destructure property 'usage' of '{t}' as it is {t}."
+            "TypeError: Cannot destructure property 'usage' of '{of_what}' as it is {is_what}."
         ));
     }
     let usage = opt_read(&arg0, "usage")?.unwrap_or_else(crate::js::undefined);

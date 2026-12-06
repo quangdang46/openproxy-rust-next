@@ -839,6 +839,10 @@ Crates converted to the real-API pattern (hybrid: typed API default +
 - `kiro-to-claude-response` — **real** (2 exports). `kiro_to_claude_response(&Value×3)` / `kiro_to_claude_non_streaming(&Value×2)` delegate to graduated `port::`; 259-case corpus replay.
 - `claude-to-openai` — **real** (1 export). `claude_to_open_ai_request(&Value×5)` delegates to graduated `port::`; 316-case corpus replay.
 
+- `claude-to-kiro-request` — **real** (1 export). `claude_to_kiro_request(&Value×5)` delegates to graduated `port::`; 253-case corpus replay.
+- `chat-core` — **real** (6/7 exports covered; `saveUsageStats` stdout sink has no corpus rows, stays via `port::`). Typed wrappers delegate to graduated `port::`; 516-case corpus replay.
+- `lib-auth` — **real** (8 corpus exports covered; `checkLock`/`recordFail` cookie-store state helpers and SAML instance/metadata builders have no corpus rows, stay via `port::`). Typed wrappers delegate to graduated `port::`; 503-case corpus replay.
+
 ## 7. Risks / open questions
 
 - **JS call sites**: every migrated crate's `index.cjs` is `require`d by a
