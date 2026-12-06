@@ -1,70 +1,35 @@
-//! JS bindings for `open-sse/executors/opencode.js`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
-
-use napi_derive::napi;
+//! Real-Rust port, migrated off the rust-anything scaffold. Pure
+//! helpers from the JS route are ported for real in `port::`;
+//! IO-bound handlers/DB lookups stay JS (called out per helper).
+//! `src/napi.rs` stays behind the non-default `napi-compat`
+//! feature; `js-bridge` is a plain dependency.
 
 pub mod js;
 pub mod port;
 pub mod utf16;
+#[cfg(feature = "napi-compat")]
+pub mod wire;
+#[cfg(feature = "napi-compat")]
+mod napi;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+use serde_json::Value;
+
+/// `hasValidOpencodeVersion(ua)` (`opencode.js:67`).
+pub fn has_valid_opencode_version(ua: &Value) -> bool {
+    port::has_valid_opencode_version(ua)
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// `descendingTimeHex(time, counter)` (`opencode.js:95`).
+pub fn descending_time_hex(time: u64, counter_value: u64) -> String {
+    port::descending_time_hex(time, counter_value)
 }
 
-/// `generateSessionId`.
-#[napi(js_name = "generateSessionId")]
-pub fn generate_session_id(timestamp: String) -> napi::Result<String> {
-    run(move || {
-        let timestamp = crate::js::from_json(&timestamp)?;
-        let out = port::generate_session_id(timestamp)?;
-        crate::js::to_json(&out)
-    })
+/// `OPENCODE_SESSION_RE` shape check (`opencode.js:27`).
+pub fn is_opencode_session_id(s: &str) -> bool {
+    port::is_opencode_session_id(s)
 }
 
-/// `translateSessionId`.
-#[napi(js_name = "translateSessionId")]
-pub fn translate_session_id(
-    session_id: String,
-    client_tool: Option<String>,
-) -> napi::Result<String> {
-    run(move || {
-        let session_id = crate::js::from_json(&session_id)?;
-        let out = port::translate_session_id(session_id, client_tool)?;
-        crate::js::to_json(&out)
-    })
-}
-
-/// `stableSessionId`.
-#[napi(js_name = "stableSessionId")]
-pub fn stable_session_id(credentials: String) -> napi::Result<String> {
-    run(move || {
-        let credentials = crate::js::from_json(&credentials)?;
-        let out = port::stable_session_id(credentials)?;
-        crate::js::to_json(&out)
-    })
-}
-
-/// `forgetOpencodeSession`.
-#[napi(js_name = "forgetOpencodeSession")]
-pub fn forget_opencode_session(session_id: String) -> napi::Result<String> {
-    run(move || {
-        let session_id = crate::js::from_json(&session_id)?;
-        let out = port::forget_opencode_session(session_id)?;
-        crate::js::to_json(&out)
-    })
+/// `normalizeSession(value)` (`opencode.js:146`).
+pub fn normalize_session(value: &Value) -> Option<String> {
+    port::normalize_session(value)
 }

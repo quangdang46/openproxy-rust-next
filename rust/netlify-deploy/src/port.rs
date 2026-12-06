@@ -1,23 +1,52 @@
-//! All exports are js_only (see rust-anything.json) — Next.js route
-//! handlers doing IO that cannot be recorded under plain Node.
-//!
-//! The Rust port of `src/app/api/proxy-pools/netlify-deploy/`.
-//!
-//! Replace each `unimplemented!` with the port of the source function. Return `Err` where
-//! the source throws or raises: the caller gets an error there too. After changing a
-//! signature, run `rust-anything refresh` to regenerate the bindings. `rust-anything diff` checks
-//! behavior against what the source recorded.
+//! Pure helper ported from
+//! `src/app/api/proxy-pools/netlify-deploy/route.js`
+//! (`sanitizeSiteName`); the POST handler (network IO) stays JS.
 
 #![forbid(unsafe_code)]
 
+use serde_json::Value;
 
-/// Port of `POST` (`src/app/api/proxy-pools/netlify-deploy/route.js:27`).
-///
-/// The original prints: write what it prints to `stdout`, which the caller then prints. `record` keeps the arguments after each call and the output; `diff` compares both.
-pub async fn post(
-    request: serde_json::Value,
-    stdout: &mut String,
-) -> Result<serde_json::Value, String> {
-    let _ = (&request, &stdout);
-    unimplemented!("port `POST` from src/app/api/proxy-pools/netlify-deploy/route.js")
+/// `sanitizeSiteName(raw)` (`route.js:13`): trim/lowercase,
+/// non-`[a-z0-9-]` → `-`, collapse `-` runs, strip edge hyphens.
+/// Empty results fall back to `relay-<base36(Date.now())>` in JS;
+/// the timestamp is a parameter here so the helper stays pure.
+pub fn sanitize_site_name(raw: &Value, fallback_stamp: &str) -> String {
+    let fallback = format!("relay-{fallback_stamp}");
+    let Some(s) = raw.as_str() else {
+        return fallback;
+    };
+    let name = s.trim().to_lowercase();
+    if name.is_empty() {
+        return fallback;
+    }
+    let mut cleaned = String::with_capacity(name.len());
+    let mut last_dash = false;
+    for c in name.chars() {
+        let c = if c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-' {
+            c
+        } else {
+            '-'
+        };
+        if c == '-' {
+            if last_dash {
+                continue;
+            }
+            last_dash = true;
+        } else {
+            last_dash = false;
+        }
+        cleaned.push(c);
+    }
+    let cleaned = cleaned.trim_matches('-');
+    if cleaned.is_empty() {
+        fallback
+    } else {
+        cleaned.to_string()
+    }
+}
+
+/// POST handler — IO; stays JS.
+pub async fn post(request: Value) -> Result<Value, String> {
+    let _ = &request;
+    Err("js_only: POST route handler (network IO) stays JS".to_string())
 }

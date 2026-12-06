@@ -953,3 +953,25 @@ the JS helpers; no recorded corpus exists for these crates.
 
 Unit expectations derive from the JS helpers; no recorded corpus
 exists for these crates.
+
+### Batch 16 (pure route helpers, 2026-12-06)
+
+- `models-custom` — `sanitize_caps` (`route.js:8`),
+  `sanitize_transport` (`route.js:23`).
+- `api-providers-client` — `mask_name`, `sanitize`,
+  `parse_positive_int`, `sort_connections`,
+  `is_usage_eligible` (`route.js:27,33,47,53,58`); provider
+  tables are parameters, lease check inlined from
+  `minimaxCodeLease.js:54`.
+- `api-headroom-start` / `restart` — `parse_port_from_url`
+  (`route.js:8`, both routes carry the same helper).
+- `providers-test-batch` — `get_auth_group` (`route.js:12`),
+  `is_compatible_provider` (`route.js:35`).
+- `netlify-deploy` — `sanitize_site_name` (`route.js:13`):
+  fallback stamp parameterised (JS `Date.now()` base36).
+- `executors-opencode` — `has_valid_opencode_version`,
+  `descending_time_hex`, session-id shape, `normalize_session`
+  (`opencode.js:23,27,67,95,146`); minting/state stays JS.
+
+Unit expectations derive from the JS helpers; no recorded corpus
+exists for these crates.
