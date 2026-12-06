@@ -933,3 +933,23 @@ corpus exists for these crates (0 rows audited 2026-12-06).
 All remaining GET/POST/DELETE handlers in these crates are
 exec/fs IO and stay JS (`js_only`). Unit expectations derive from
 the JS helpers; no recorded corpus exists for these crates.
+
+### Batch 15 (pure route helpers, 2026-12-06)
+
+- `api-providers` — `normalize_proxy_config` (`route.js:16`),
+  pool-id sentinel/trim half of `normalizeProxyPoolId`
+  (`route.js:32`; DB lookup stays JS).
+- `codex-profiles` — `is_valid_profile_name` (`route.js:10`),
+  `is_valid_model` (`route.js:14`).
+- `models-info` — `kind_endpoint`/`tts_voices_api`/`build_info`
+  (`route.js:6,16,18`); `lookup` tables stay JS-side.
+- `dashboard-guard` — `is_loopback_hostname` (`:105`),
+  `is_public_llm_api` (`:141`), `is_public_api` (`:195`),
+  `extract_api_key` (`:145`); token/settings checks stay JS.
+- `api-cli-tools` — `caller_key` branch of `resolveCliApiKey`
+  (`resolveApiKey.js:25`); DB fallback stays JS.
+- `settings-database` — `is_cli_request` (`route.js:10`).
+- `v1beta-models` — `add_model` dedupe/entry shape (`route.js:25`).
+
+Unit expectations derive from the JS helpers; no recorded corpus
+exists for these crates.

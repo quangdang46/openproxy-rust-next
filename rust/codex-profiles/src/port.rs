@@ -1,36 +1,47 @@
-//! The Rust port of `src/app/api/cli-tools/codex-profiles/`.
-//!
-//! `GET`, `POST` and `DELETE` stay JS-side (`js_only` in
-//! rust-anything.json): they do `fs/promises` + `os.homedir()` IO on
-//! `~/.codex/*.config.toml`, parse `request.json()` bodies and return
-//! `NextResponse.json`. The bindings below exist only so the generated
-//! `lib.rs` compiles; they return `Err` and are never the source of truth —
-//! `enable` rewires the JS original for js_only exports.
+//! Pure helpers ported from
+//! `src/app/api/cli-tools/codex-profiles/route.js`
+//! (`isValidProfileName`, `isValidModel`); GET/POST/DELETE
+//! handlers (fs IO) stay JS.
 
 #![forbid(unsafe_code)]
 
-/// Port of `GET` (`src/app/api/cli-tools/codex-profiles/route.js:19`).
-///
-/// `js_only`: Next.js route handler — `fs.readdir`/`readFile` on
-/// `~/.codex` + `NextResponse.json`; IO-bound.
-pub async fn get() -> Result<serde_json::Value, String> {
-    Err("js_only: GET is a Next.js route handler (fs/os IO on ~/.codex + NextResponse), stays JS-side".to_string())
+use serde_json::Value;
+
+/// `isValidProfileName(name)` (`route.js:10`):
+/// `/^[a-zA-Z0-9_-]+$/`, length ≤ 64, not `"config"` (any case).
+pub fn is_valid_profile_name(name: &Value) -> bool {
+    let Some(s) = name.as_str() else {
+        return false;
+    };
+    !s.is_empty()
+        && s.len() <= 64
+        && s.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
+        && !s.eq_ignore_ascii_case("config")
+        // JS `.length` counts UTF-16 units; the ASCII gate above
+        // makes the byte count equal for every passing string.
 }
 
-/// Port of `POST` (`src/app/api/cli-tools/codex-profiles/route.js:60`).
-///
-/// `js_only`: Next.js route handler — name/model validation + `fs.mkdir`/
-/// `writeFile` + `NextResponse.json`; IO-bound.
-pub async fn post(request: serde_json::Value) -> Result<serde_json::Value, String> {
-    let _ = &request;
-    Err("js_only: POST is a Next.js route handler (fs write on ~/.codex + NextResponse), stays JS-side".to_string())
+/// `isValidModel(model)` (`route.js:14`): non-blank trimmed,
+/// length ≤ 256, no CR/LF/quote.
+pub fn is_valid_model(model: &Value) -> bool {
+    let Some(s) = model.as_str() else {
+        return false;
+    };
+    !s.trim().is_empty() && s.chars().count() <= 256 && !s.bytes().any(|b| matches!(b, b'\r' | b'\n' | b'"'))
 }
 
-/// Port of `DELETE` (`src/app/api/cli-tools/codex-profiles/route.js:99`).
-///
-/// `js_only`: Next.js route handler — `fs.unlink` on `~/.codex` +
-/// `NextResponse.json`; IO-bound.
-pub async fn delete(request: serde_json::Value) -> Result<serde_json::Value, String> {
+/// GET handler — IO; stays JS.
+pub async fn get() -> Result<Value, String> {
+    Err("js_only: GET route handler (fs IO) stays JS".to_string())
+}
+
+/// POST handler — IO; stays JS.
+pub async fn post(request: Value) -> Result<Value, String> {
     let _ = &request;
-    Err("js_only: DELETE is a Next.js route handler (fs unlink on ~/.codex + NextResponse), stays JS-side".to_string())
+    Err("js_only: POST route handler (fs IO) stays JS".to_string())
+}
+
+/// DELETE handler — IO; stays JS.
+pub async fn delete() -> Result<Value, String> {
+    Err("js_only: DELETE route handler (fs IO) stays JS".to_string())
 }

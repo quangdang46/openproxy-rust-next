@@ -1,24 +1,45 @@
-//! The Rust port of `src/app/api/settings/database/`.
-//!
-//! Every export is a Next.js route handler bound to request/Response objects and
-//! IO (fs, SQLite, child_process, network, streams). All of them stay JS-side —
-//! see `js_only` in `rust-anything.json`. The stubs below exist only so the
-//! generated bindings compile; callers must not reach them (the JS wrapper
-//! keeps the original handlers for these exports).
-//!
-//! `rust-anything record` cannot import this module: `next/server` is
-//! unresolvable under plain Node (ERR_MODULE_NOT_FOUND), so no cases can be
-//! recorded and `gate` cannot pass. That is expected for route-glue units.
+//! Pure helper ported from
+//! `src/app/api/settings/database/route.js` (`isCliRequest`);
+//! GET/POST handlers (DB IO) stay JS.
 
 #![forbid(unsafe_code)]
 
-/// Port of `GET` (`src/app/api/settings/database/route.js:14`).
-///
-/// The original prints: write what it prints to `stdout`, which the caller then prints. `record` keeps the arguments after each call and the output; `diff` compares both.
-pub async fn get(
-    request: serde_json::Value,
-    stdout: &mut String,
-) -> Result<serde_json::Value, String> {
-    let _ = (&request, &stdout);
-    unimplemented!("port `GET` from src/app/api/settings/database/route.js")
+use serde_json::Value;
+
+/// `CLI_TOKEN_HEADER = "x-9r-cli-token"` (`route.js:7`).
+pub const CLI_TOKEN_HEADER: &str = "x-9r-cli-token";
+
+/// `isCliRequest(request)` (`route.js:10`): `Boolean(headers.get(...))`
+/// — any non-empty header value counts. `headers` is a
+/// `[(name, value)]` array; lookup is case-insensitive.
+pub fn is_cli_request(headers: &Value) -> bool {
+    headers.as_array().is_some_and(|arr| {
+        arr.iter().any(|e| {
+            let pair = e.as_array();
+            let (name, value) = match pair {
+                Some(a) => (
+                    a.first().and_then(Value::as_str),
+                    a.get(1).and_then(Value::as_str),
+                ),
+                None => (
+                    e.get("name").and_then(Value::as_str),
+                    e.get("value").and_then(Value::as_str),
+                ),
+            };
+            name.is_some_and(|n| n.eq_ignore_ascii_case(CLI_TOKEN_HEADER))
+                && value.is_some_and(|v| !v.is_empty())
+        })
+    })
+}
+
+/// GET handler — IO; stays JS.
+pub async fn get(request: Value) -> Result<Value, String> {
+    let _ = &request;
+    Err("js_only: GET route handler (DB IO) stays JS".to_string())
+}
+
+/// POST handler — IO; stays JS.
+pub async fn post(request: Value) -> Result<Value, String> {
+    let _ = &request;
+    Err("js_only: POST route handler (DB IO) stays JS".to_string())
 }

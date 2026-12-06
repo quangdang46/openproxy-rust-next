@@ -1,24 +1,44 @@
-//! The Rust port — every export is `js_only`.
-//!
-//! `OPTIONS`/`GET` stay JS-side (`js_only` in `rust-anything.json`): route handlers returning `Response`/`Response.json` — recordings capture `{}` per ADR-0003, so status/headers/body are unverifiable; the model list derives from the `PROVIDER_MODELS` JS constant.
-//! The stubs exist so the generated bindings compile.
+//! Pure helper ported from `src/app/api/v1beta/models/route.js`
+//! (`addModel`); OPTIONS/GET handlers stay JS (the
+//! `PROVIDER_MODELS` table stays JS-side).
 
 #![forbid(unsafe_code)]
 
-/// Port of `OPTIONS` (`src/app/api/v1beta/models/route.js:6`).
-///
-/// `js_only`: Next.js route handler returning a `Response` — not bridgeable.
-pub async fn options() -> Result<serde_json::Value, String> {
-    Err("js_only: OPTIONS is a Next.js route handler (Response), stays JS-side".to_string())
+use serde_json::{json, Value};
+
+/// Inserts a Gemini-format model entry if `name` is unseen
+/// (`route.js:25`): token limits are fixed at 128000/8192 and
+/// `methods` defaults to `["generateContent"]`.
+pub fn add_model(
+    models: &mut Value,
+    seen: &mut Vec<String>,
+    name: &str,
+    display_name: &str,
+    description: &str,
+    methods: Option<Vec<String>>,
+) {
+    if seen.iter().any(|s| s == name) {
+        return;
+    }
+    seen.push(name.to_string());
+    let methods = methods.unwrap_or_else(|| vec!["generateContent".to_string()]);
+    let Some(arr) = models.as_array_mut() else { return };
+    arr.push(json!({
+            "name": name,
+            "displayName": display_name,
+            "description": description,
+            "supportedGenerationMethods": methods,
+            "inputTokenLimit": 128000,
+            "outputTokenLimit": 8192,
+        }));
 }
-/// Port of `GET` (`src/app/api/v1beta/models/route.js:20`).
-///
-/// The original prints: write what it prints to `stdout`, which the caller then prints. `record` keeps the arguments after each call and the output; `diff` compares both.
-///
-/// `js_only`: Next.js route handler returning `Response.json` — the Response
-/// object cannot cross the bridge, and the model list derives from the
-/// `PROVIDER_MODELS` JS constant.
-pub async fn get(stdout: &mut String) -> Result<serde_json::Value, String> {
-    let _ = stdout;
-    Err("js_only: GET is a Next.js route handler (Response.json), stays JS-side".to_string())
+
+/// OPTIONS handler — stays JS.
+pub async fn options() -> Result<Value, String> {
+    Err("js_only: OPTIONS route handler stays JS".to_string())
+}
+
+/// GET handler — stays JS.
+pub async fn get() -> Result<Value, String> {
+    Err("js_only: GET route handler stays JS".to_string())
 }
