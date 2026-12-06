@@ -1,156 +1,78 @@
-//! JS bindings for `rust/gemini-to-openai-request/oracle.mjs`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
-
-use napi_derive::napi;
+//! Gemini → OpenAI request translation — real-Rust port of
+//! `geminiToOpenAIRequest` (`open-sse/translator/request/gemini-to-openai.js`),
+//! migrated off the rust-anything JS-semantics scaffold. Reference
+//! behavior: the JS wrapper at
+//! `js/9router/open-sse/translator/request/gemini-to-openai.js` and its
+//! oracle `js/9router/open-sse/translator/request/.gemini-to-openai.orig.js`;
+//! contract in `docs/behavioral-spec/04-core-engine/gemini-to-openai-request.md`.
+//!
+//! Semantics (mirroring the recorded JS original): the function is
+//! pure — a fresh `{model, messages, stream, ...}` object, no mutation
+//! of `body`, no entropy. `generationConfig.maxOutputTokens` goes
+//! through the inlined `adjustMaxTokens` rule (default/ceiling 64000,
+//! 32000 minimum with non-empty tools), `temperature`/`topP` pass
+//! through on a strict `!== undefined` check, `systemInstruction` text
+//! is pushed first as a `system` message, `contents` parts convert to
+//! OpenAI messages (`functionCall` → `tool_calls`, `functionResponse`
+//! results collected ahead of any co-located message), and
+//! `tools[].functionDeclarations` become OpenAI `function` tools. The
+//! `tool.functionDeclarations` iteration is the file's only unguarded
+//! iterable — non-iterable values throw the V8 source-text TypeError,
+//! which `Err` carries verbatim.
+//!
+//! Recorded-case verification: `tests/recorded.rs` replays the
+//! rust-anything `cases.jsonl` corpus (279 cases, 27 recorded JS
+//! throws) through the typed API; `tests/unit.rs` covers the domain
+//! rules. Final test execution is owner-run.
+//!
+//! Documented divergences (`INTENTIONAL_CHANGE` candidates — see
+//! docs/migration/real-crate-migration.md):
+//! - **`Value` at the boundary** (plan §2.3): `model`/`body`/`stream`
+//!   are arbitrary JSON in the original and stay `&Value` here — the
+//!   request body has no single typed shape, and the JS original
+//!   applies full JS coercion (`?.`, truthiness, `String()`,
+//!   `Number()`, `JSON.stringify`) throughout. The port honors wire
+//!   markers (`$undefined`, `$num`, `$utf16`, `$map`, `$set`, …)
+//!   exactly like plain JSON, so recorded marker cases replay with
+//!   full fidelity where the marker reaches the port unchanged.
+//! - **Errors are `String`s** carrying the JS error message verbatim
+//!   (e.g. `"TypeError: Cannot read properties of null (reading
+//!   'generationConfig')"`); the recorded corpus stores the bare
+//!   `Error.message`, which `tests/recorded.rs` strips before
+//!   comparing.
+//!
+//! ## Transition artifacts
+//!
+//! `src/{js,utf16,port}.rs` are pure Rust (`serde_json` only) and
+//! graduated to the implementation — the typed API delegates to
+//! `port::` directly. `src/wire.rs` + `src/napi.rs` are the
+//! rust-anything N-API/binary-wire transition glue, compiled only
+//! under the non-default `napi-compat` feature so `index.cjs` / the JS
+//! wrapper keep working during the JS→Rust transition. They are
+//! slated for deletion — see the feature comment in `Cargo.toml`.
 
 pub mod js;
 pub mod port;
-pub mod wire;
-
-#[allow(unused_imports)]
-use serde_json::Value;
 pub mod utf16;
+#[cfg(feature = "napi-compat")]
+pub mod wire;
+#[cfg(feature = "napi-compat")]
+mod napi;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
-}
+use serde_json::Value;
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
-}
-
-/// `geminiToOpenAIRequest`.
-#[napi(js_name = "geminiToOpenAIRequest")]
+/// `geminiToOpenAIRequest(model, body, stream)` → the OpenAI-shaped
+/// request body `{model, messages, stream, ...}`.
+///
+/// Port of `geminiToOpenAIRequest`
+/// (`open-sse/translator/request/gemini-to-openai.js`); registers for
+/// both the GEMINI and GEMINI_CLI formats with the same function. All
+/// three arguments are arbitrary JSON in the original and stay
+/// `&Value` here; `Err` carries the JS error message verbatim.
 pub fn gemini_to_open_ai_request(
-    model: String,
-    body: String,
-    stream: String,
-) -> napi::Result<String> {
-    run(move || {
-        let model = crate::js::from_json(&model)?;
-        let body = crate::js::from_json(&body)?;
-        let stream = crate::js::from_json(&stream)?;
-        let out = port::gemini_to_open_ai_request(model, body, stream)?;
-        crate::js::to_json(&out)
-    })
-}
-
-// ---- the binary wire ------------------------------------------------------------------------
-
-type WireBuffers = (
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint8Array,
-    napi::bindgen_prelude::Uint32Array,
-);
-
-thread_local! {
-    static WIRE: std::cell::RefCell<Option<WireBuffers>> = const { std::cell::RefCell::new(None) };
-    static PENDING: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-    static SCRATCH: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
-}
-
-/// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
-pub fn rust_anything_wire_init(
-    input: napi::bindgen_prelude::Uint8Array,
-    output: napi::bindgen_prelude::Uint8Array,
-    len: napi::bindgen_prelude::Uint32Array,
-) {
-    WIRE.with(|w| *w.borrow_mut() = Some((input, output, len)));
-}
-
-/// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
-pub fn rust_anything_wire_flush() -> f64 {
-    let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
-    WIRE.with(|w| {
-        let mut w = w.borrow_mut();
-        let Some((_, output, _)) = w.as_mut() else {
-            return -1.0;
-        };
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = bytes.len().min(out.len());
-        out[..n].copy_from_slice(&bytes[..n]);
-        n as f64
-    })
-}
-
-/// Reads the argument bytes (`wLen[0]` of them), runs `f`, and writes its result; a negative
-/// return is the size of a result that did not fit, kept for `rustAnythingWireFlush`.
-fn wire_io(
-    f: impl FnOnce(&mut wire::Reader, &mut wire::Writer) -> Result<(), String>,
-) -> napi::Result<f64> {
-    WIRE.with(|cell| {
-        let mut guard = cell.borrow_mut();
-        let Some((input, output, len)) = guard.as_mut() else {
-            return Err(napi::Error::from_reason(
-                "rust-anything: the wire buffers are not registered",
-            ));
-        };
-        let len = (len.first().copied().unwrap_or(0) as usize).min(input.len());
-        let mut w = wire::Writer(SCRATCH.with(|s| std::mem::take(&mut *s.borrow_mut())));
-        w.0.clear();
-        let result = run(|| f(&mut wire::Reader::new(&input[..len]), &mut w));
-        let keep = |w: wire::Writer| SCRATCH.with(|s| *s.borrow_mut() = w.0);
-        match result {
-            // A result of another shape than the TS type: JS runs the call through JSON.
-            Err(e) if e.reason.starts_with(wire::MISMATCH) => {
-                keep(w);
-                return Ok(f64::NAN);
-            }
-            Err(e) => {
-                keep(w);
-                let mut m = wire::Writer::default();
-                m.string16(&e.reason);
-                // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-                let out = unsafe { output.as_mut() };
-                if m.0.len() > out.len() {
-                    return Err(e);
-                }
-                out[..m.0.len()].copy_from_slice(&m.0);
-                return Ok(f64::INFINITY);
-            }
-            Ok(()) => {}
-        }
-        // SAFETY: the call is synchronous; JS does not touch `output` until it returns.
-        let out = unsafe { output.as_mut() };
-        let n = w.0.len();
-        if n > out.len() {
-            PENDING.with(|p| *p.borrow_mut() = w.0);
-            return Ok(-(n as f64));
-        }
-        out[..n].copy_from_slice(&w.0);
-        keep(w);
-        Ok(n as f64)
-    })
-}
-
-static S_GEMINI_TO_OPEN_AI_REQUEST_0: wire::Schema = wire::Schema::Dyn;
-static S_GEMINI_TO_OPEN_AI_REQUEST_1: wire::Schema = wire::Schema::Dyn;
-static S_GEMINI_TO_OPEN_AI_REQUEST_2: wire::Schema = wire::Schema::Dyn;
-static S_GEMINI_TO_OPEN_AI_REQUEST_OUT: wire::Schema = wire::Schema::Dyn;
-
-/// `geminiToOpenAIRequest` over the binary wire.
-#[napi(js_name = "geminiToOpenAIRequestWire")]
-pub fn gemini_to_open_ai_request_wire() -> napi::Result<f64> {
-    wire_io(|r, w| {
-        let model: Value = wire::read_value(r, &S_GEMINI_TO_OPEN_AI_REQUEST_0)?;
-        let body: Value = wire::read_value(r, &S_GEMINI_TO_OPEN_AI_REQUEST_1)?;
-        let stream: Value = wire::read_value(r, &S_GEMINI_TO_OPEN_AI_REQUEST_2)?;
-        let out = &port::gemini_to_open_ai_request(model, body, stream)?;
-        wire::write_value(w, out, &S_GEMINI_TO_OPEN_AI_REQUEST_OUT)?;
-        Ok(())
-    })
+    model: &Value,
+    body: &Value,
+    stream: &Value,
+) -> Result<Value, String> {
+    port::gemini_to_open_ai_request(model.clone(), body.clone(), stream.clone())
 }
