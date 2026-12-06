@@ -918,3 +918,18 @@ handlers stay JS (`js_only` stubs in `port.rs`):
 
 Unit tests derive expectations from the JS helpers; no recorded
 corpus exists for these crates (0 rows audited 2026-12-06).
+
+### Batch 14 (settings pure subsets, 2026-12-06)
+
+- `claude-settings` — `build_exa_mcp_entry` (`route.js:15`, constants
+  from `coworkPlugins.js:5-13`), `has_9_router`
+  (`!!settings?.env?.ANTHROPIC_BASE_URL`, `route.js:104`).
+- `cowork-settings` — `build_local_bridge_entries`
+  (`route.js:156`), `build_custom_entries` (`route.js:182`),
+  `has_9_router` (`route.js:261`: gateway provider + baseUrl).
+- `devin-settings` — `candidate_devin_paths` (`route.js:14`):
+  platform/env candidate list mirroring `resolveDevinBin`.
+
+All remaining GET/POST/DELETE handlers in these crates are
+exec/fs IO and stay JS (`js_only`). Unit expectations derive from
+the JS helpers; no recorded corpus exists for these crates.

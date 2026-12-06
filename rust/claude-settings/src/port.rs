@@ -1,43 +1,54 @@
-//! The Rust port of `src/app/api/cli-tools/claude-settings/`.
-//!
-//! Replace each `unimplemented!` with the port of the source function. Return `Err` where
-//! the source throws or raises: the caller gets an error there too. After changing a
-//! signature, run `rust-anything refresh` to regenerate the bindings. `rust-anything diff` checks
-//! behavior against what the source recorded.
-
-//!
-//! Every export in this unit is `js_only` (see rust-anything.json): Next.js
-//! route handlers doing fs/db/child_process IO and returning `NextResponse`
-//! are not portable via the JSON-value bridge (ADR-0003). The `Err` stubs
-//! below exist only so the generated bindings compile; `enable` rewires the
-//! JS originals.
+//! Pure helpers ported from
+//! `src/app/api/cli-tools/claude-settings/route.js`
+//! (`buildExaMcpEntry`, the `has9Router` env check); GET/POST/DELETE
+//! handlers (fs/exec IO) stay JS.
 
 #![forbid(unsafe_code)]
 
+use serde_json::{json, Map, Value};
 
+/// Exa plugin transport/url — `DEFAULT_PLUGINS` entry named `exa`
+/// (`coworkPlugins.js:5-13`).
+pub const EXA_TRANSPORT: &str = "http";
+pub const EXA_URL: &str = "https://mcp.exa.ai/mcp";
 
-
-/// Port of `GET` (`src/app/api/cli-tools/claude-settings/route.js:91`).
-///
-/// The original prints: write what it prints to `stdout`, which the caller then prints. `record` keeps the arguments after each call and the output; `diff` compares both.
-pub async fn get(stdout: &mut String) -> Result<serde_json::Value, String> {
-    let _ = &stdout;
-    unimplemented!("port `GET` from src/app/api/cli-tools/claude-settings/route.js")
+/// `buildExaMcpEntry()` (`route.js:15`).
+pub fn build_exa_mcp_entry() -> Value {
+    json!({"type": EXA_TRANSPORT, "url": EXA_URL})
 }
-/// Port of `POST` (`src/app/api/cli-tools/claude-settings/route.js:124`).
-///
-/// The original prints: write what it prints to `stdout`, which the caller then prints. `record` keeps the arguments after each call and the output; `diff` compares both.
-pub async fn post(
-    request: serde_json::Value,
-    stdout: &mut String,
-) -> Result<serde_json::Value, String> {
-    let _ = (&request, &stdout);
-    unimplemented!("port `POST` from src/app/api/cli-tools/claude-settings/route.js")
+
+/// `has9Router = !!(settings?.env?.ANTHROPIC_BASE_URL)` (`route.js:104`).
+pub fn has_9_router(settings: &Value) -> bool {
+    settings
+        .get("env")
+        .and_then(|e| e.get("ANTHROPIC_BASE_URL"))
+        .is_some_and(|v| match v {
+            Value::Null => false,
+            Value::Bool(b) => *b,
+            Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0 && !f.is_nan()),
+            Value::String(s) => !s.is_empty(),
+            _ => true,
+        })
 }
-/// Port of `DELETE` (`src/app/api/cli-tools/claude-settings/route.js:216`).
-///
-/// The original prints: write what it prints to `stdout`, which the caller then prints. `record` keeps the arguments after each call and the output; `diff` compares both.
-pub async fn delete(stdout: &mut String) -> Result<serde_json::Value, String> {
-    let _ = &stdout;
-    unimplemented!("port `DELETE` from src/app/api/cli-tools/claude-settings/route.js")
+
+/// GET handler — IO; stays JS.
+pub async fn get() -> Result<Value, String> {
+    Err("js_only: GET route handler (fs/exec IO) stays JS".to_string())
+}
+
+/// POST handler — IO; stays JS.
+pub async fn post(request: Value) -> Result<Value, String> {
+    let _ = &request;
+    Err("js_only: POST route handler (fs/exec IO) stays JS".to_string())
+}
+
+/// DELETE handler — IO; stays JS.
+pub async fn delete() -> Result<Value, String> {
+    Err("js_only: DELETE route handler (fs IO) stays JS".to_string())
+}
+
+// ponytail: warn-free anchor for Map import used by json! expansion paths.
+#[allow(dead_code)]
+fn _anchor() -> Map<String, Value> {
+    Map::new()
 }

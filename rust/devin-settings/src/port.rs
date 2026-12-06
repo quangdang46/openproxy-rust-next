@@ -1,17 +1,53 @@
-//! The Rust port of `src/app/api/cli-tools/devin-settings/`.
-//!
-//! Every export of this unit is IO-bound (child_process exec, fs.access,
-//! os.homedir/platform, NextResponse) and stays in JS — see `js_only` in
-//! rust-anything.json. The stub below keeps the binding shape; it always
-//! returns the js_only error and is never selected by `enable`.
+//! Pure helper ported from
+//! `src/app/api/cli-tools/devin-settings/route.js`
+//! (`candidateDevinPaths`, mirrors the executor's `resolveDevinBin`);
+//! GET/POST/DELETE handlers (exec/fs IO) stay JS.
 
 #![forbid(unsafe_code)]
 
+use serde_json::Value;
+use std::path::{Path, PathBuf};
 
-/// Port of `GET` (`src/app/api/cli-tools/devin-settings/route.js:67`).
-///
-/// The original prints: write what it prints to `stdout`, which the caller then prints. `record` keeps the arguments after each call and the output; `diff` compares both.
-pub async fn get(stdout: &mut String) -> Result<serde_json::Value, String> {
-    let _ = &stdout;
-    unimplemented!("port `GET` from src/app/api/cli-tools/devin-settings/route.js")
+/// `candidateDevinPaths()` (`route.js:14`): platform/env-conditional
+/// candidate install locations, in JS order. `home` and `platform`
+/// are parameters so the helper stays pure; `local_app_data` is the
+/// `LOCALAPPDATA` fallback (`home/AppData/Local`) when unset.
+pub fn candidate_devin_paths(home: &Path, is_windows: bool, local_app_data: Option<&Path>) -> Vec<PathBuf> {
+    let local_app_data = local_app_data
+        .map(Path::to_path_buf)
+        .unwrap_or_else(|| home.join("AppData").join("Local"));
+    let j = |parts: &[&str]| parts.iter().fold(PathBuf::new(), |acc, p| acc.join(p));
+    if is_windows {
+        vec![
+            j(&[local_app_data.to_str().unwrap_or_default(), "devin", "cli", "bin", "devin.exe"]),
+            home.join(".local").join("bin").join("devin.exe"),
+            home.join("scoop").join("shims").join("devin.exe"),
+            j(&[local_app_data.to_str().unwrap_or_default(), "Programs", "devin", "devin.exe"]),
+        ]
+    } else {
+        vec![
+            home.join(".local").join("share").join("devin").join("bin").join("devin"),
+            home.join(".devin").join("bin").join("devin"),
+            home.join(".local").join("bin").join("devin"),
+            PathBuf::from("/opt/homebrew/bin/devin"),
+            PathBuf::from("/usr/local/bin/devin"),
+            PathBuf::from("/usr/bin/devin"),
+        ]
+    }
+}
+
+/// GET handler — IO; stays JS.
+pub async fn get() -> Result<Value, String> {
+    Err("js_only: GET route handler (exec/fs IO) stays JS".to_string())
+}
+
+/// POST handler — IO; stays JS.
+pub async fn post(request: Value) -> Result<Value, String> {
+    let _ = &request;
+    Err("js_only: POST route handler (exec/fs IO) stays JS".to_string())
+}
+
+/// DELETE handler — IO; stays JS.
+pub async fn delete() -> Result<Value, String> {
+    Err("js_only: DELETE route handler (fs IO) stays JS".to_string())
 }
