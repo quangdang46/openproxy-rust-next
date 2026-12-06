@@ -1,36 +1,52 @@
-//! The Rust port of `src/app/api/cli-tools/deepseek-tui-settings/`.
-//!
-//! Replace each `unimplemented!` with the port of the source function. Return `Err` where
-//! the source throws or raises: the caller gets an error there too. After changing a
-//! signature, run `rust-anything refresh` to regenerate the bindings. `rust-anything diff` checks
-//! behavior against what the source recorded.
+//! Pure helpers ported from
+//! `src/app/api/cli-tools/deepseek-tui-settings/route.js`
+//! (`has9RouterConfig`, `build9RouterConfig`); handlers stay JS.
 
 #![forbid(unsafe_code)]
 
+use serde_json::Value;
 
-
-
-/// Port of `GET` (`src/app/api/cli-tools/deepseek-tui-settings/route.js:106`).
-///
-/// The original prints: write what it prints to `stdout`, which the caller then prints. `record` keeps the arguments after each call and the output; `diff` compares both.
-pub async fn get(stdout: &mut String) -> Result<serde_json::Value, String> {
-    let _ = &stdout;
-    unimplemented!("port `GET` from src/app/api/cli-tools/deepseek-tui-settings/route.js")
+/// `has9RouterConfig(config)` — provider is `openai` with a local
+/// `base_url` (`localhost|127.0.0.1|0.0.0.0`).
+pub fn has_9_router_config(config: &Value) -> bool {
+    if config.get("provider") != Some(&Value::String("openai".into())) {
+        return false;
+    }
+    let Some(url) = config
+        .get("providers.openai")
+        .and_then(|s| s.get("base_url"))
+        .and_then(Value::as_str)
+    else {
+        return false;
+    };
+    url.contains("localhost") || url.contains("127.0.0.1") || url.contains("0.0.0.0")
 }
-/// Port of `POST` (`src/app/api/cli-tools/deepseek-tui-settings/route.js:126`).
-///
-/// The original prints: write what it prints to `stdout`, which the caller then prints. `record` keeps the arguments after each call and the output; `diff` compares both.
-pub async fn post(
-    request: serde_json::Value,
-    stdout: &mut String,
-) -> Result<serde_json::Value, String> {
-    let _ = (&request, &stdout);
-    unimplemented!("port `POST` from src/app/api/cli-tools/deepseek-tui-settings/route.js")
+
+/// `build9RouterConfig(baseUrl, apiKey, model)` — TOML template
+/// with `/v1` normalisation, reproduced byte-for-byte.
+pub fn build_9_router_config(base_url: &str, api_key: &str, model: &str) -> String {
+    let normalized = if base_url.ends_with("/v1") {
+        base_url.to_string()
+    } else {
+        format!("{base_url}/v1")
+    };
+    format!(
+        "provider = \"openai\"\n\n[providers.openai]\nbase_url = \"{normalized}\"\napi_key = \"{api_key}\"\nmodel = \"{model}\"\n"
+    )
 }
-/// Port of `DELETE` (`src/app/api/cli-tools/deepseek-tui-settings/route.js:150`).
-///
-/// The original prints: write what it prints to `stdout`, which the caller then prints. `record` keeps the arguments after each call and the output; `diff` compares both.
-pub async fn delete(stdout: &mut String) -> Result<serde_json::Value, String> {
-    let _ = &stdout;
-    unimplemented!("port `DELETE` from src/app/api/cli-tools/deepseek-tui-settings/route.js")
+
+/// GET handler — IO; stays JS.
+pub async fn get() -> Result<Value, String> {
+    Err("js_only: GET route handler (fs/exec IO) stays JS".to_string())
+}
+
+/// POST handler — IO; stays JS.
+pub async fn post(request: Value) -> Result<Value, String> {
+    let _ = &request;
+    Err("js_only: POST route handler (fs/exec IO) stays JS".to_string())
+}
+
+/// DELETE handler — IO; stays JS.
+pub async fn delete() -> Result<Value, String> {
+    Err("js_only: DELETE route handler (fs IO) stays JS".to_string())
 }

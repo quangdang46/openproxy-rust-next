@@ -1,36 +1,42 @@
-//! The Rust port of `src/app/api/cli-tools/kilo-settings/`.
-//!
-//! All exports are Next.js route handlers doing filesystem/child_process/env IO —
-//! they stay JS-side (see `js_only` in rust-anything.json). The functions below
-//! exist only so the crate binds; callers must not reach them (the JS wrapper
-//! keeps the original handlers for these exports).
+//! Pure helpers ported from
+//! `src/app/api/cli-tools/kilo-settings/route.js`; GET/POST/DELETE
+//! handlers (fs/exec/NextResponse IO) stay JS (`js_only` Err stubs).
 
 #![forbid(unsafe_code)]
 
+use serde_json::Value;
 
-
-
-/// Port of `GET` (`src/app/api/cli-tools/kilo-settings/route.js:55`).
-///
-/// The original prints: write what it prints to `stdout`, which the caller then prints. `record` keeps the arguments after each call and the output; `diff` compares both.
-pub async fn get(stdout: &mut String) -> Result<serde_json::Value, String> {
-    let _ = &stdout;
-    unimplemented!("port `GET` from src/app/api/cli-tools/kilo-settings/route.js")
+/// `has9RouterConfig(auth)` (`route.js:47`) — `openai-compatible`
+/// or `9router` entry whose baseUrl/baseURL looks local/9router.
+pub fn has_9_router_config(auth: &Value) -> bool {
+    if matches!(auth, Value::Null) {
+        return false;
+    }
+    let Some(entry) = auth.get("openai-compatible").or_else(|| auth.get("9router")) else {
+        return false;
+    };
+    let base_url = entry
+        .get("baseUrl")
+        .or_else(|| entry.get("baseURL"))
+        .and_then(Value::as_str)
+        .unwrap_or_default();
+    base_url.contains("localhost")
+        || base_url.contains("127.0.0.1")
+        || base_url.contains("9router")
 }
-/// Port of `POST` (`src/app/api/cli-tools/kilo-settings/route.js:74`).
-///
-/// The original prints: write what it prints to `stdout`, which the caller then prints. `record` keeps the arguments after each call and the output; `diff` compares both.
-pub async fn post(
-    request: serde_json::Value,
-    stdout: &mut String,
-) -> Result<serde_json::Value, String> {
-    let _ = (&request, &stdout);
-    unimplemented!("port `POST` from src/app/api/cli-tools/kilo-settings/route.js")
+
+/// GET handler — IO; stays JS.
+pub async fn get() -> Result<Value, String> {
+    Err("js_only: GET route handler (fs/exec IO) stays JS".to_string())
 }
-/// Port of `DELETE` (`src/app/api/cli-tools/kilo-settings/route.js:109`).
-///
-/// The original prints: write what it prints to `stdout`, which the caller then prints. `record` keeps the arguments after each call and the output; `diff` compares both.
-pub async fn delete(stdout: &mut String) -> Result<serde_json::Value, String> {
-    let _ = &stdout;
-    unimplemented!("port `DELETE` from src/app/api/cli-tools/kilo-settings/route.js")
+
+/// POST handler — IO; stays JS.
+pub async fn post(request: Value) -> Result<Value, String> {
+    let _ = &request;
+    Err("js_only: POST route handler (fs/exec IO) stays JS".to_string())
+}
+
+/// DELETE handler — IO; stays JS.
+pub async fn delete() -> Result<Value, String> {
+    Err("js_only: DELETE route handler (fs IO) stays JS".to_string())
 }

@@ -1,44 +1,95 @@
-//! The Rust port of `src/app/api/cli-tools/codex-settings/`.
-//!
-//! `GET`/`POST`/`DELETE` all stay JS-side (`js_only` in
-//! rust-anything.json): they are Next.js route handlers doing
-//! `child_process.exec` (`which/where codex`), `fs` reads/writes of
-//! `~/.codex/config.toml` + `auth.json`, `confbox` TOML parse/stringify
-//! and `NextResponse` construction — all IO-bound. The only pure helpers
-//! (`setNestedSection`, `deleteNestedSection`, `has9RouterConfig`,
-//! `parsedToWritable`) are module-private, not exports.
-//!
-//! `record` cannot execute the original: `route.js` imports
-//! `next/server` and `confbox`; `next/server` is not resolvable by plain
-//! Node (Next 16 dropped that export-map entry), so the module cannot be
-//! imported outside the Next bundler.
+//! Pure helpers ported from
+//! `src/app/api/cli-tools/codex-settings/route.js` (`:18,21,34` and
+//! the config-text check); GET/POST/DELETE handlers stay JS.
 
 #![forbid(unsafe_code)]
 
+use serde_json::Value;
 
-
-
-/// Port of `GET` (`src/app/api/cli-tools/codex-settings/route.js:83`).
-///
-/// The original prints: write what it prints to `stdout`, which the caller then prints. `record` keeps the arguments after each call and the output; `diff` compares both.
-pub async fn get(stdout: &mut String) -> Result<serde_json::Value, String> {
-    let _ = &stdout;
-    unimplemented!("port `GET` from src/app/api/cli-tools/codex-settings/route.js")
+/// `has9RouterConfig(config)` — TOML text mentions the 9router
+/// model provider.
+pub fn has_9_router_config(config: &str) -> bool {
+    config.contains("model_provider = \"9router\"")
+        || config.contains("[model_providers.9router]")
 }
-/// Port of `POST` (`src/app/api/cli-tools/codex-settings/route.js:110`).
-///
-/// The original prints: write what it prints to `stdout`, which the caller then prints. `record` keeps the arguments after each call and the output; `diff` compares both.
-pub async fn post(
-    request: serde_json::Value,
-    stdout: &mut String,
-) -> Result<serde_json::Value, String> {
-    let _ = (&request, &stdout);
-    unimplemented!("port `POST` from src/app/api/cli-tools/codex-settings/route.js")
+
+/// `parsedToWritable(obj)` — `obj ?? {}`.
+pub fn parsed_to_writable(obj: Option<Value>) -> Value {
+    match obj {
+        None | Some(Value::Null) => Value::Object(Default::default()),
+        Some(v) => v,
+    }
 }
-/// Port of `DELETE` (`src/app/api/cli-tools/codex-settings/route.js:166`).
-///
-/// The original prints: write what it prints to `stdout`, which the caller then prints. `record` keeps the arguments after each call and the output; `diff` compares both.
-pub async fn delete(stdout: &mut String) -> Result<serde_json::Value, String> {
-    let _ = &stdout;
-    unimplemented!("port `DELETE` from src/app/api/cli-tools/codex-settings/route.js")
+
+/// `setNestedSection(obj, dottedKey, value)` — creates intermediate
+/// objects as needed, then sets the leaf.
+pub fn set_nested_section(obj: &mut Value, dotted_key: &str, value: Value) {
+    let keys: Vec<&str> = dotted_key.split('.').collect();
+    let Some((leaf, parents)) = keys.split_last() else {
+        return;
+    };
+    let mut cur = obj;
+    for k in parents {
+        let need_new = match cur {
+            Value::Object(m) => !m.get(*k).is_some_and(Value::is_object),
+            _ => return,
+        };
+        if need_new {
+            if let Value::Object(m) = cur {
+                m.insert((*k).to_string(), Value::Object(Default::default()));
+            }
+        }
+        cur = match cur.get_mut(*k) {
+            Some(v) => v,
+            None => return,
+        };
+    }
+    if let Value::Object(m) = cur {
+        m.insert((*leaf).to_string(), value);
+    }
+}
+
+/// `deleteNestedSection(obj, dottedKey)` — walks the optional chain
+/// and deletes the leaf if reached.
+pub fn delete_nested_section(obj: &mut Value, dotted_key: &str) {
+    let keys: Vec<&str> = dotted_key.split('.').collect();
+    let Some((leaf, parents)) = keys.split_last() else {
+        return;
+    };
+    fn walk<'a>(cur: &'a mut Value, parents: &[&str]) -> Option<&'a mut Value> {
+        if parents.is_empty() {
+            return Some(cur);
+        }
+        match cur {
+            Value::Object(m) => {
+                let next = m.get_mut(parents[0])?;
+                if next.is_null() {
+                    return None;
+                }
+                walk(next, &parents[1..])
+            }
+            _ => None,
+        }
+    }
+    if let Some(parent) = walk(obj, parents) {
+        if let Value::Object(m) = parent {
+            m.shift_remove(*leaf);
+        }
+    }
+}
+
+/// GET handler — IO; stays JS.
+pub async fn get() -> Result<Value, String> {
+    Err("js_only: GET route handler (fs/exec IO) stays JS".to_string())
+}
+
+/// POST handler — IO; stays JS.
+pub async fn post(request: Value) -> Result<Value, String> {
+    let _ = &request;
+    Err("js_only: POST route handler (fs/exec IO) stays JS".to_string())
+}
+
+/// DELETE handler — IO; stays JS.
+pub async fn delete() -> Result<Value, String> {
+    Err("js_only: DELETE route handler (fs IO) stays JS".to_string())
 }

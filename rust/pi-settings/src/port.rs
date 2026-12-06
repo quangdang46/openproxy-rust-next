@@ -1,33 +1,43 @@
-//! The Rust port of `src/app/api/cli-tools/pi-settings/`.
-//!
-//! `GET`/`POST`/`DELETE` all stay JS-side (`js_only` in
-//! rust-anything.json): they are Next.js route handlers doing
-//! `child_process.exec` (`which/where pi`), `fs` reads/writes of
-//! `~/.pi/agent/models.json` / `~/.pi/models.json`, `resolveCliApiKey`
-//! lookups and `NextResponse` construction — all IO-bound. The pure
-//! helpers (`has9RouterConfig`, `cap`, `withDefaults`) are
-//! module-private, not exports.
-//!
-//! `record` cannot execute the original: `route.js` imports
-//! `next/server`; `next/server` is not resolvable by plain Node
-//! (Next 16 dropped that export-map entry), so the module cannot be
-//! imported outside the Next bundler.
+//! Pure helpers ported from
+//! `src/app/api/cli-tools/pi-settings/route.js` (`:41`);
+//! GET/POST/DELETE handlers (fs/exec IO) stay JS (`js_only` stubs).
 
 #![forbid(unsafe_code)]
 
+use serde_json::Value;
 
-
-
-/// Port of `GET` (`src/app/api/cli-tools/pi-settings/route.js:77`).
-pub async fn get() -> Result<serde_json::Value, String> {
-    unimplemented!("port `GET` from src/app/api/cli-tools/pi-settings/route.js")
+/// `has9RouterConfig(settings)` (`baseUrl` spelling).
+pub fn has_9_router_config(settings: &Value) -> bool {
+    let Some(providers) = settings.get("providers").and_then(Value::as_object) else {
+        return false;
+    };
+    if let Some(p) = providers.get("9router") {
+        if p.get("baseUrl")
+            .and_then(Value::as_str)
+            .is_some_and(|u| !u.is_empty())
+        {
+            return true;
+        }
+    }
+    providers.values().any(|prov| {
+        prov.get("baseUrl")
+            .and_then(Value::as_str)
+            .is_some_and(|u| !u.is_empty() && u.contains("20128"))
+    })
 }
-/// Port of `POST` (`src/app/api/cli-tools/pi-settings/route.js:102`).
-pub async fn post(request: serde_json::Value) -> Result<serde_json::Value, String> {
+
+/// GET handler — IO; stays JS.
+pub async fn get() -> Result<Value, String> {
+    Err("js_only: GET route handler (fs/exec IO) stays JS".to_string())
+}
+
+/// POST handler — IO; stays JS.
+pub async fn post(request: Value) -> Result<Value, String> {
     let _ = &request;
-    unimplemented!("port `POST` from src/app/api/cli-tools/pi-settings/route.js")
+    Err("js_only: POST route handler (fs/exec IO) stays JS".to_string())
 }
-/// Port of `DELETE` (`src/app/api/cli-tools/pi-settings/route.js:188`).
-pub async fn delete() -> Result<serde_json::Value, String> {
-    unimplemented!("port `DELETE` from src/app/api/cli-tools/pi-settings/route.js")
+
+/// DELETE handler — IO; stays JS.
+pub async fn delete() -> Result<Value, String> {
+    Err("js_only: DELETE route handler (fs IO) stays JS".to_string())
 }

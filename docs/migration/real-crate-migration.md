@@ -890,3 +890,31 @@ Crates converted to the real-API pattern (hybrid: typed API default +
 - `gemini-to-openai-request` — **real** (Value passthrough per plan §2.3 — first request-side unit). `gemini_to_open_ai_request(&Value×3) -> Result<Value, String>` delegates to the graduated pure-Rust `port::` (js/utf16/port always compiled; wire/napi behind `napi-compat`). `adjustMaxTokens` (64000 ceiling, 32000 tool floor), strict-`undefined` temperature/top_p passthrough, system-instruction extraction, content conversion (results precede co-located message), and the unguarded `functionDeclarations` TypeError preserved; recorded throws compare message-equal modulo the port's `TypeError: ` prefix. **279/279 recorded cases replayed, 0 mismatches** (27 throws), 10 unit tests. Final test execution is owner-run.
 
 - `grok-tls-client` — **real** (1 export). `is_cloudflare_challenge(&Value) -> Result<Value, String>` delegates to the graduated `port::` (js/utf16/port always compiled via plain `js-bridge` dep; wire/napi behind `napi-compat`). `typeof text === "string" && /just a moment|attention required|cf-mitigated/i` guard preserved (non-strings → `false`); `GrokTlsUnavailableError`/`grokTlsFetch` stay JS-only. 22-case corpus replay in `tests/recorded.rs`, 3 unit tests.
+
+### Batch 13 (settings pure subsets, 2026-12-06)
+
+Pure helpers ported from their JS routes; GET/POST/DELETE IO
+handlers stay JS (`js_only` stubs in `port.rs`):
+
+- `cline-settings` — `has_9_router_config` (`route.js:47`: OpenAI
+  mode provider + local/openAiBaseUrl match).
+- `kilo-settings` — `has_9_router_config` (`route.js:47`:
+  `openai-compatible`/`9router` entry local baseUrl).
+- `copilot-settings` — `has_9_router_config`/`get_9_router_entry`
+  (`route.js:34,39`: first entry named `9Router`).
+- `crush-settings` — `has_9_router_config` (`base_url` spelling,
+  direct `9router` provider or any provider URL containing `20128`).
+- `pi-settings` — `has_9_router_config` (`baseUrl` spelling, same
+  rule as crush).
+- `openclaw-settings` — `has_9_router_config` (`route.js:60`:
+  `models.providers["9router"]` truthy), `resolve_agent_model`
+  (`route.js:15`: string passthrough, object `primary ?? ""`).
+- `codex-settings` — `has_9_router_config` (config-text check),
+  `parsed_to_writable` (`obj ?? {}`), `set_nested_section`,
+  `delete_nested_section` (`route.js:18,21,34`).
+- `deepseek-tui-settings` — `has_9_router_config` (`openai` provider
+  + local base_url), `build_9_router_config` (TOML template, byte
+  for byte, `/v1` normalisation).
+
+Unit tests derive expectations from the JS helpers; no recorded
+corpus exists for these crates (0 rows audited 2026-12-06).

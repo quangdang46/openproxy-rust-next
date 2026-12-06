@@ -1,87 +1,17 @@
-//! JS bindings for `src/app/api/cli-tools/kilo-settings/`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
-
-use napi_derive::napi;
+//! Real-Rust port, migrated off the rust-anything scaffold. Pure
+//! helpers from the JS route are ported for real in `port::`;
+//! IO-bound GET/POST/DELETE handlers stay JS (`js_only` stubs).
+//! `src/napi.rs` stays behind the non-default `napi-compat`
+//! feature; `js-bridge` is a plain dependency.
 
 pub mod js;
 pub mod port;
+#[cfg(feature = "napi-compat")]
+mod napi;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
-}
+use serde_json::Value;
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
-}
-
-#[allow(dead_code)]
-async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -> napi::Result<T> {
-    use futures::FutureExt as _;
-    match std::panic::AssertUnwindSafe(f).catch_unwind().await {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
-}
-
-/// `GET`.
-#[napi(js_name = "GET")]
-pub async fn get(_stdout: String) -> napi::Result<String> {
-    run_async(async move {
-        let mut _stdout = _stdout;
-        let (ret, error): (serde_json::Value, Option<String>) = match port::get(&mut _stdout).await {
-            Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-            Err(e) => (crate::js::undefined(), Some(e)),
-        };
-        let mut after = serde_json::Map::new();
-        after.insert("0".to_string(), serde_json::to_value(&_stdout).map_err(|e| e.to_string())?);
-        crate::js::to_json(&serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": String::new() }))
-    })
-    .await
-}
-
-/// `POST`.
-#[napi(js_name = "POST")]
-pub async fn post(_request: String, _stdout: String) -> napi::Result<String> {
-    run_async(async move {
-        let _request = crate::js::from_json(&_request)?;
-        let mut _stdout = _stdout;
-        let (ret, error): (serde_json::Value, Option<String>) = match port::post(_request, &mut _stdout).await {
-            Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-            Err(e) => (crate::js::undefined(), Some(e)),
-        };
-        let mut after = serde_json::Map::new();
-        after.insert("1".to_string(), serde_json::to_value(&_stdout).map_err(|e| e.to_string())?);
-        crate::js::to_json(&serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": String::new() }))
-    })
-    .await
-}
-
-/// `DELETE`.
-#[napi(js_name = "DELETE")]
-pub async fn delete(_stdout: String) -> napi::Result<String> {
-    run_async(async move {
-        let mut _stdout = _stdout;
-        let (ret, error): (serde_json::Value, Option<String>) = match port::delete(&mut _stdout).await {
-            Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-            Err(e) => (crate::js::undefined(), Some(e)),
-        };
-        let mut after = serde_json::Map::new();
-        after.insert("0".to_string(), serde_json::to_value(&_stdout).map_err(|e| e.to_string())?);
-        crate::js::to_json(&serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": String::new() }))
-    })
-    .await
+/// `has9RouterConfig(auth)` (`route.js:47`).
+pub fn has_9_router_config(auth: &Value) -> bool {
+    port::has_9_router_config(auth)
 }

@@ -1,40 +1,55 @@
-//! The Rust port of `src/app/api/cli-tools/openclaw-settings/`.
-//!
-//! Every export is a Next.js route handler bound to request/Response objects and
-//! IO (fs, SQLite, child_process, network, streams). All of them stay JS-side —
-//! see `js_only` in `rust-anything.json`. The stubs below exist only so the
-//! generated bindings compile; callers must not reach them (the JS wrapper
-//! keeps the original handlers for these exports).
-//!
-//! `rust-anything record` cannot import this module: `next/server` is
-//! unresolvable under plain Node (ERR_MODULE_NOT_FOUND), so no cases can be
-//! recorded and `gate` cannot pass. That is expected for route-glue units.
+//! Pure helpers ported from
+//! `src/app/api/cli-tools/openclaw-settings/route.js` (`:15,60`);
+//! GET/POST/DELETE handlers (fs/exec IO) stay JS (`js_only` stubs).
 
 #![forbid(unsafe_code)]
 
+use serde_json::Value;
 
+/// `resolveAgentModel(m)` — string passes through; object yields
+/// `primary ?? ""`; anything else yields `""`.
+pub fn resolve_agent_model(m: &Value) -> String {
+    if let Some(s) = m.as_str() {
+        return s.to_string();
+    }
+    if m.is_object() {
+        return m
+            .get("primary")
+            .and_then(Value::as_str)
+            .unwrap_or_default()
+            .to_string();
+    }
+    String::new()
+}
 
-/// Port of `GET` (`src/app/api/cli-tools/openclaw-settings/route.js:79`).
-///
-/// The original prints: write what it prints to `stdout`, which the caller then prints. `record` keeps the arguments after each call and the output; `diff` compares both.
-pub async fn get(stdout: &mut String) -> Result<serde_json::Value, String> {
-    let _ = &stdout;
-    unimplemented!("port `GET` from src/app/api/cli-tools/openclaw-settings/route.js")
+/// `has9RouterConfig(settings)` — `models.providers["9router"]`
+/// truthy.
+pub fn has_9_router_config(settings: &Value) -> bool {
+    settings
+        .get("models")
+        .and_then(|m| m.get("providers"))
+        .and_then(|p| p.get("9router"))
+        .is_some_and(|v| match v {
+            Value::Null => false,
+            Value::Bool(b) => *b,
+            Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0 && !f.is_nan()),
+            Value::String(s) => !s.is_empty(),
+            _ => true,
+        })
 }
-/// Port of `POST` (`src/app/api/cli-tools/openclaw-settings/route.js:138`).
-///
-/// The original prints: write what it prints to `stdout`, which the caller then prints. `record` keeps the arguments after each call and the output; `diff` compares both.
-pub async fn post(
-    request: serde_json::Value,
-    stdout: &mut String,
-) -> Result<serde_json::Value, String> {
-    let _ = (&request, &stdout);
-    unimplemented!("port `POST` from src/app/api/cli-tools/openclaw-settings/route.js")
+
+/// GET handler — IO; stays JS.
+pub async fn get() -> Result<Value, String> {
+    Err("js_only: GET route handler (fs/exec IO) stays JS".to_string())
 }
-/// Port of `DELETE` (`src/app/api/cli-tools/openclaw-settings/route.js:238`).
-///
-/// The original prints: write what it prints to `stdout`, which the caller then prints. `record` keeps the arguments after each call and the output; `diff` compares both.
-pub async fn delete(stdout: &mut String) -> Result<serde_json::Value, String> {
-    let _ = &stdout;
-    unimplemented!("port `DELETE` from src/app/api/cli-tools/openclaw-settings/route.js")
+
+/// POST handler — IO; stays JS.
+pub async fn post(request: Value) -> Result<Value, String> {
+    let _ = &request;
+    Err("js_only: POST route handler (fs/exec IO) stays JS".to_string())
+}
+
+/// DELETE handler — IO; stays JS.
+pub async fn delete() -> Result<Value, String> {
+    Err("js_only: DELETE route handler (fs IO) stays JS".to_string())
 }

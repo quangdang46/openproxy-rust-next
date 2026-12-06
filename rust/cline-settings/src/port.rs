@@ -1,36 +1,43 @@
-//! The Rust port of `src/app/api/cli-tools/cline-settings/`.
-//!
-//! All exports are Next.js route handlers doing filesystem/child_process/env IO —
-//! they stay JS-side (see `js_only` in rust-anything.json). The functions below
-//! exist only so the crate binds; callers must not reach them (the JS wrapper
-//! keeps the original handlers for these exports).
+//! Pure helpers ported from
+//! `src/app/api/cli-tools/cline-settings/route.js`; GET/POST/DELETE
+//! handlers (fs/exec/NextResponse IO) stay JS (`js_only` Err stubs).
 
 #![forbid(unsafe_code)]
 
+use serde_json::Value;
 
-
-
-/// Port of `GET` (`src/app/api/cli-tools/cline-settings/route.js:55`).
-///
-/// The original prints: write what it prints to `stdout`, which the caller then prints. `record` keeps the arguments after each call and the output; `diff` compares both.
-pub async fn get(stdout: &mut String) -> Result<serde_json::Value, String> {
-    let _ = &stdout;
-    unimplemented!("port `GET` from src/app/api/cli-tools/cline-settings/route.js")
+/// `has9RouterConfig(globalState)` (`route.js:47`) — openai provider
+/// in act/plan mode whose base URL looks local/9router.
+pub fn has_9_router_config(global_state: &Value) -> bool {
+    if matches!(global_state, Value::Null) {
+        return false;
+    }
+    let is_open_ai = global_state.get("actModeApiProvider")
+        == Some(&Value::String("openai".into()))
+        || global_state.get("planModeApiProvider")
+            == Some(&Value::String("openai".into()));
+    let base_url = global_state
+        .get("openAiBaseUrl")
+        .and_then(Value::as_str)
+        .unwrap_or_default();
+    is_open_ai
+        && (base_url.contains("localhost")
+            || base_url.contains("127.0.0.1")
+            || base_url.contains("9router"))
 }
-/// Port of `POST` (`src/app/api/cli-tools/cline-settings/route.js:79`).
-///
-/// The original prints: write what it prints to `stdout`, which the caller then prints. `record` keeps the arguments after each call and the output; `diff` compares both.
-pub async fn post(
-    request: serde_json::Value,
-    stdout: &mut String,
-) -> Result<serde_json::Value, String> {
-    let _ = (&request, &stdout);
-    unimplemented!("port `POST` from src/app/api/cli-tools/cline-settings/route.js")
+
+/// GET handler — IO; stays JS.
+pub async fn get() -> Result<Value, String> {
+    Err("js_only: GET route handler (fs/exec IO) stays JS".to_string())
 }
-/// Port of `DELETE` (`src/app/api/cli-tools/cline-settings/route.js:110`).
-///
-/// The original prints: write what it prints to `stdout`, which the caller then prints. `record` keeps the arguments after each call and the output; `diff` compares both.
-pub async fn delete(stdout: &mut String) -> Result<serde_json::Value, String> {
-    let _ = &stdout;
-    unimplemented!("port `DELETE` from src/app/api/cli-tools/cline-settings/route.js")
+
+/// POST handler — IO; stays JS.
+pub async fn post(request: Value) -> Result<Value, String> {
+    let _ = &request;
+    Err("js_only: POST route handler (fs/exec IO) stays JS".to_string())
+}
+
+/// DELETE handler — IO; stays JS.
+pub async fn delete() -> Result<Value, String> {
+    Err("js_only: DELETE route handler (fs IO) stays JS".to_string())
 }
