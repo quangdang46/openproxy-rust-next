@@ -1,26 +1,134 @@
-//! The Rust port of `src/app/api/usage/[connectionId]/codex-reset-credits/`.
-//!
-//! Replace each `unimplemented!` with the port of the source function. Return `Err` where
-//! the source throws or raises: the caller gets an error there too. After changing a
-//! signature, run `rust-anything refresh` to regenerate the bindings. `rust-anything diff` checks
-//! behavior against what the source recorded.
+//! Pure cores ported from
+//! `src/app/api/usage/[connectionId]/codex-reset-credits/route.js`
+//! (auth-expired pattern scan, connection guard, proxy-options
+//! shaping, consume-result→response mapping); DB, credential
+//! refresh and upstream calls stay JS.
 
 #![forbid(unsafe_code)]
 
-/// Port of `GET` (`src/app/api/usage/[connectionId]/codex-reset-credits/route.js:88`).
-pub async fn get(
-    _request: serde_json::Value,
-    arg1: serde_json::Value,
-) -> Result<serde_json::Value, String> {
-    let _ = (&_request, &arg1);
-    Err("js_only: GET stays in JS (localDb + Codex reset-credit upstream calls)".into())
+use serde_json::{json, Value};
+
+/// `AUTH_EXPIRED_PATTERNS` (`route.js:9`).
+pub const AUTH_EXPIRED_PATTERNS: &[&str] = &["expired", "authentication", "unauthorized", "401", "re-authorize"];
+
+fn truthy(v: Option<&Value>) -> bool {
+    match v {
+        None | Some(Value::Null) | Some(Value::Bool(false)) => false,
+        Some(Value::Number(n)) => n.as_f64().is_some_and(|x| x != 0.0 && !x.is_nan()),
+        Some(Value::String(s)) => !s.is_empty(),
+        Some(_) => true,
+    }
 }
 
-/// Port of `POST` (`src/app/api/usage/[connectionId]/codex-reset-credits/route.js:121`).
-pub async fn post(
-    request: serde_json::Value,
-    arg1: serde_json::Value,
-) -> Result<serde_json::Value, String> {
+fn get_str<'a>(obj: &'a Value, key: &str) -> Option<&'a str> {
+    obj.get(key).and_then(Value::as_str)
+}
+
+fn js_string(v: &Value) -> String {
+    match v {
+        Value::String(s) => s.clone(),
+        Value::Null => "null".to_string(),
+        Value::Bool(b) => b.to_string(),
+        Value::Number(n) => n.to_string(),
+        _ => serde_json::to_string(v).unwrap_or_default(),
+    }
+}
+
+/// `isAuthExpiredResult` (`route.js:11-16`): any of
+/// message/code/raw.detail/raw.error (JS-truthy only), stringified
+/// + lowercased, containing an auth-expired pattern.
+pub fn is_auth_expired_result(result: &Value) -> bool {
+    let raw = result.get("raw");
+    let candidates = [
+        result.get("message"),
+        result.get("code"),
+        raw.and_then(|r| r.get("detail")),
+        raw.and_then(|r| r.get("error")),
+    ];
+    candidates.iter().copied().filter(|v| truthy(*v)).any(|v| {
+        let s = js_string(v.unwrap()).to_lowercase();
+        AUTH_EXPIRED_PATTERNS.iter().any(|p| s.contains(p))
+    })
+}
+
+/// `isAuthExpiredError` (`route.js:18-20`).
+pub fn is_auth_expired_error(message: Option<&str>) -> bool {
+    match message {
+        Some(m) => is_auth_expired_result(&json!({"message": m})),
+        None => false,
+    }
+}
+
+/// Connection guard (`route.js:50-64`, DB load excluded):
+/// `Ok((is_oauth,))`-style verdict — returns the auth-type flags
+/// or the rejection `(status, body)`.
+pub fn connection_guard(connection: &Value) -> Result<(bool, bool), (u16, Value)> {
+    if connection.is_null() || !connection.is_object() {
+        return Err((404, json!({"error": "Connection not found"})));
+    }
+    if get_str(connection, "provider") != Some("codex") {
+        return Err((400, json!({"error": "Codex reset credits are only available for Codex connections."})));
+    }
+    let auth = get_str(connection, "authType").unwrap_or_default();
+    let is_oauth = auth == "oauth";
+    let is_access_token = auth == "access_token";
+    if !is_oauth && !is_access_token {
+        return Err((400, json!({"error": "Codex reset credits require an OAuth or access-token connection."})));
+    }
+    Ok((is_oauth, is_access_token))
+}
+
+/// `proxyOptions` shaping (`route.js:67-73`).
+pub fn proxy_options(proxy_config: &Value) -> Value {
+    let s = |k: &str| -> &str { get_str(proxy_config, k).unwrap_or("") };
+    json!({
+        "connectionProxyEnabled": proxy_config.get("connectionProxyEnabled") == Some(&Value::Bool(true)),
+        "connectionProxyUrl": s("connectionProxyUrl"),
+        "connectionNoProxy": s("connectionNoProxy"),
+        "vercelRelayUrl": s("vercelRelayUrl"),
+        "strictProxy": false,
+    })
+}
+
+/// `getResponseForConsumeResult` (`route.js:22-48`):
+/// `redeem_request_id` is the server-generated UUID (parameter).
+pub fn consume_response(result: &Value, redeem_request_id: &str) -> (u16, Value) {
+    if truthy(result.get("ok")) {
+        return (200, json!({
+            "code": result.get("code").cloned().unwrap_or(Value::Null),
+            "reset": true,
+            "windows_reset": result.get("windowsReset").cloned().unwrap_or(Value::Null),
+            "redeemRequestId": redeem_request_id,
+            "credit": result.get("raw").and_then(|r| r.get("credit")).cloned().unwrap_or(Value::Null),
+        }));
+    }
+    if truthy(result.get("noCredit")) {
+        return (409, json!({
+            "code": "no_credit",
+            "reset": false,
+            "windows_reset": result.get("windowsReset").cloned().unwrap_or(Value::Null),
+            "message": "No Codex reset credits available.",
+        }));
+    }
+    let status = result.get("status").and_then(Value::as_i64).unwrap_or(0);
+    let status = if (400..500).contains(&status) { status as u16 } else { 502 };
+    let message = get_str(result, "message").filter(|m| !m.is_empty()).unwrap_or("Codex reset credit consume returned an unexpected response.");
+    (status, json!({
+        "code": get_str(result, "code").filter(|c| !c.is_empty()).unwrap_or("unknown_response"),
+        "reset": false,
+        "windows_reset": result.get("windowsReset").cloned().unwrap_or(Value::Null),
+        "message": message,
+    }))
+}
+
+/// GET handler — IO; stays JS.
+pub async fn get(request: Value, arg1: Value) -> Result<Value, String> {
     let _ = (&request, &arg1);
-    Err("js_only: POST stays in JS (localDb + consumeCodexRateLimitResetCredit + crypto.randomUUID)".into())
+    Err("js_only: GET route handler (DB + upstream IO) stays JS".to_string())
+}
+
+/// POST handler — IO; stays JS.
+pub async fn post(request: Value, arg1: Value) -> Result<Value, String> {
+    let _ = (&request, &arg1);
+    Err("js_only: POST route handler (DB + upstream IO) stays JS".to_string())
 }

@@ -1,40 +1,38 @@
-//! JS bindings for `cli/src/cli/commands/show.js`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
+// Real-Rust port, migrated off the rust-anything scaffold. Pure
+// cores are ported for real in `port::`; IO stays JS (handlers
+// returning `js_only` are called out per helper).
+// `src/napi.rs` stays behind the non-default `napi-compat`
+// feature; `js-bridge` is a plain dependency.
 
 pub mod js;
 pub mod port;
 pub mod utf16;
+#[cfg(feature = "napi-compat")]
+mod napi;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+use serde_json::Value;
+
+/// `maskKey` (`connect.js:90`).
+pub fn mask_key(key: &str) -> String {
+    port::mask_key(key)
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// `parseArgs` (`show.js:29`).
+pub fn parse_args(argv: &[String]) -> Result<port::ShowOpts, String> {
+    port::parse_args(argv)
 }
 
-#[allow(dead_code)]
-async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -> napi::Result<T> {
-    use futures::FutureExt as _;
-    match std::panic::AssertUnwindSafe(f).catch_unwind().await {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// `inspect` record normalisation (`show.js:46`).
+pub fn inspect_record(id: &str, name: &str, files: &[String], show_result: &Result<Value, String>) -> Value {
+    port::inspect_record(id, name, files, show_result)
 }
 
-// `run` is js_only (TOOLS-registry/fs IO) — no napi export; the JS original
-// stays in place. port.rs keeps the stub for reference.
+/// `printRecord` lines (`show.js:62`).
+pub fn print_record(r: &Value) -> Vec<String> {
+    port::print_record(r)
+}
+
+/// Any-record-errored (`show.js:98`).
+pub fn has_error(records: &[Value]) -> bool {
+    port::has_error(records)
+}

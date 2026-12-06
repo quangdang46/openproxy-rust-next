@@ -1,48 +1,29 @@
-//! JS bindings for `src/app/api/pxpipe/install/`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
-
-use napi_derive::napi;
+// Real-Rust port, migrated off the rust-anything scaffold. Pure
+// cores are ported for real in `port::`; IO stays JS (handlers
+// returning `js_only` are called out per helper).
+// `src/napi.rs` stays behind the non-default `napi-compat`
+// feature; `js-bridge` is a plain dependency.
 
 pub mod js;
 pub mod port;
+#[cfg(feature = "napi-compat")]
+mod napi;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+use serde_json::Value;
+
+/// `PXPIPE_PACKAGE` (`install.js:7`).
+pub const PXPIPE_PACKAGE: &str = port::PXPIPE_PACKAGE;
+/// Install timeout ms (`install.js:9`).
+pub const INSTALL_TIMEOUT_MS: i64 = port::INSTALL_TIMEOUT_MS;
+/// Route `maxDuration` seconds (`route.js:7`).
+pub const MAX_DURATION_SECS: i64 = port::MAX_DURATION_SECS;
+
+/// Success merge (`route.js:13`).
+pub fn install_body(info: &Value, health: &Value) -> Value {
+    port::install_body(info, health)
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
-}
-
-#[allow(dead_code)]
-async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -> napi::Result<T> {
-    use futures::FutureExt as _;
-    match std::panic::AssertUnwindSafe(f).catch_unwind().await {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
-}
-
-/// `POST`.
-#[napi(js_name = "POST")]
-pub async fn post() -> napi::Result<String> {
-    run_async(async move {
-        let out = port::post().await?;
-        crate::js::to_json(&out)
-    })
-    .await
+/// Catch body (`route.js:15`).
+pub fn error_body(message: &str, code: Option<&str>) -> (u16, Value) {
+    port::error_body(message, code)
 }

@@ -1,46 +1,37 @@
-//! JS bindings for `gitbook/lib/`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
-
-use napi_derive::napi;
+// Real-Rust port, migrated off the rust-anything scaffold. Pure
+// cores are ported for real in `port::`; IO stays JS (handlers
+// returning `js_only` are called out per helper).
+// `src/napi.rs` stays behind the non-default `napi-compat`
+// feature; `js-bridge` is a plain dependency.
 
 pub mod js;
 pub mod port;
+#[cfg(feature = "napi-compat")]
+pub mod wire;
+#[cfg(feature = "napi-compat")]
+mod napi;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
+use serde_json::Value;
+
+/// `DEFAULT_LANG` (`languages.js:9`).
+pub const DEFAULT_LANG: &str = port::DEFAULT_LANG;
+
+/// Lang resolution (`content.js:15`).
+pub fn resolve_lang(lang: &Value, valid_lang: bool) -> String {
+    port::resolve_lang(lang, valid_lang)
 }
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
+/// Slug of one relative path (`content.js:34`).
+pub fn slug_of(relative_path: &str) -> Option<Vec<String>> {
+    port::slug_of(relative_path)
 }
 
-/// `loadContent`.
-#[napi(js_name = "loadContent")]
-pub fn load_content(lang: String, slug: Option<String>) -> napi::Result<String> {
-    run(move || {
-        let lang = crate::js::from_json(&lang)?;
-        let out = port::load_content(lang, slug)?;
-        crate::js::to_json(&out)
-    })
+/// All-slugs shaping (`content.js:21`).
+pub fn slugs_from(relative_paths: &[String]) -> Vec<Value> {
+    port::slugs_from(relative_paths)
 }
 
-/// `getAllSlugs`.
-#[napi(js_name = "getAllSlugs")]
-pub fn get_all_slugs(lang: String) -> napi::Result<String> {
-    run(move || {
-        let lang = crate::js::from_json(&lang)?;
-        let out = port::get_all_slugs(lang)?;
-        crate::js::to_json(&out)
-    })
+/// Slug-path normalisation (`content.js:16`).
+pub fn slug_path(slug: &Value) -> String {
+    port::slug_path(slug)
 }

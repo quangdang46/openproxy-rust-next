@@ -1,14 +1,20 @@
-//! The Rust port of `src/app/api/v1/responses/`.
-//!
-//! Replace each `unimplemented!` with the port of the source function. Return `Err` where
-//! the source throws or raises: the caller gets an error there too. After changing a
-//! signature, run `rust-anything refresh` to regenerate the bindings. `rust-anything diff` checks
-//! behavior against what the source recorded.
+//! Pure core ported from `src/app/api/v1/responses/route.js:13` (OPTIONS CORS headers);
+//! POST runs the chat pipeline — IO stays JS.
 
 #![forbid(unsafe_code)]
 
+use serde_json::{json, Value};
 
-/// Port of `OPTIONS` (`src/app/api/v1/responses/route.js:13`).
-pub async fn options() -> Result<serde_json::Value, String> {
-    unimplemented!("port `OPTIONS` from src/app/api/v1/responses/route.js")
+/// CORS headers (GET, POST, OPTIONS).
+pub fn cors_headers() -> Value {
+    json!({
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "*",
+    })
+}
+
+/// OPTIONS handler — stays JS.
+pub async fn options() -> Result<Value, String> {
+    Err("js_only: OPTIONS route handler stays JS".to_string())
 }

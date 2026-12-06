@@ -1113,3 +1113,45 @@ non-product scaffold entries (`_rec-shims`, `js-bridge`,
 `openai-types`, `*-oracle-tmp`); further conversion needs either
 deeper handler-core extraction or an owner decision on the
 IO boundary — not stub relabelling.
+
+### Batch 22 (pure cores continued, 2026-12-06)
+
+Sixteen more crates converted on the same pattern (pure cores
+ported from JS handler/helper bodies; IO stays JS):
+
+- v1 OPTIONS/cors: `video-status` (`GET, OPTIONS`), `api-v1-api-chat`,
+  `api-v1-responses`, `v1-messages` (`GET, POST, OPTIONS`),
+  `v1-systemone` (`POST, OPTIONS`).
+- Usage resets: `usage-claude-reset` (connection guard,
+  proxy-options shaping with strict `=== true`, consume-result
+  mapping with 4xx-or-409 + `Reset not applied:` fallback),
+  `usage-codex-reset-credits` (`AUTH_EXPIRED_PATTERNS` scan over
+  message/code/raw.detail/raw.error, connection guard, proxy
+  shaping, consume mapping incl. `no_credit`/502 branches).
+- Auth/misc: `mimo-login-status` (poll verdict over the already
+  ported `rust/src-lib` identity reader: expired/pending/done/
+  captured-but-missing), `api-mcp-plugin-message` (unknown-plugin
+  404 + catch bodies), `version-shutdown` (success body).
+- pxpipe: `pxpipe-health` (checklist entry/result shapes +
+  catch body from `service.js`), `api-pxpipe-stop`
+  (`{stopped, ...status}` overlay), `pxpipe-restart` and
+  `api-pxpipe-install` (catch bodies with `code || null`;
+  install also `PXPIPE_PACKAGE`/timeout/`maxDuration` constants
+  and the `{...info, health}` merge).
+- CLI/docs: `cli-cmd-show` (`parseArgs` incl. error cases, the
+  `connect.js:90` `maskKey` `first6…last4` variant, `inspect`
+  record normalisation, `printRecord` text), `gitbook-content`
+  (lang fallback to `en`, slug shaping over already-walked paths;
+  `isValidLang` already ported in `rust/gitbook-constants`).
+
+Final pass: 16 crates green (35 tests). Three mechanical fixes
+from the log: `Option` copy in the codex pattern scan, a literal
+`—` escape in `cli-cmd-show`, array→`Vec` in a gitbook test.
+Count at this point: 314 of 350 `rust/` crates carry the
+`napi-compat` real-crate marker. The remaining ~36 are
+stream/process/network IO-bound (provider pipelines, tunnel /
+tailscale process control, mitm, CLI menus/terminal UI, login
+probes, vercel deploy polling) plus non-product scaffold entries
+(`_rec-shims`, `js-bridge`, `openai-types`, three `*-oracle-tmp`
+crates); converting more needs deeper IO-boundary extraction or
+an owner decision — not stub relabelling.

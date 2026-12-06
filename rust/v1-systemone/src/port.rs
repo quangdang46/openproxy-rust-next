@@ -1,17 +1,26 @@
-//! The Rust port of `src/app/api/v1/systemone/`.
-//!
-//! All exports of this unit are IO-bound Next.js route handlers and stay
-//! JS-side — see `js_only` in rust-anything.json. The stubs below keep the
-//! binding shape and always return the js_only error.
+//! Pure core ported from `src/app/api/v1/systemone/route.js:6` (OPTIONS CORS headers);
+//! POST delegates to `handleSystemone` — IO stays JS.
 
 #![forbid(unsafe_code)]
 
-/// Port of `OPTIONS` (`src/app/api/v1/systemone/route.js:6`).
-pub async fn options() -> Result<serde_json::Value, String> {
-    unimplemented!("port `OPTIONS` from src/app/api/v1/systemone/route.js")
+use serde_json::{json, Value};
+
+/// CORS headers (POST, OPTIONS).
+pub fn cors_headers() -> Value {
+    json!({
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "POST, OPTIONS",
+        "Access-Control-Allow-Headers": "*",
+    })
 }
-/// Port of `POST` (`src/app/api/v1/systemone/route.js:19`).
-pub async fn post(request: serde_json::Value) -> Result<serde_json::Value, String> {
+
+/// OPTIONS handler — stays JS.
+pub async fn options() -> Result<Value, String> {
+    Err("js_only: OPTIONS route handler stays JS".to_string())
+}
+
+/// POST handler — IO; stays JS.
+pub async fn post(request: Value) -> Result<Value, String> {
     let _ = &request;
-    unimplemented!("port `POST` from src/app/api/v1/systemone/route.js")
+    Err("js_only: POST route handler stays JS".to_string())
 }
