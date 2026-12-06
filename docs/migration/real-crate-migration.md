@@ -1016,3 +1016,17 @@ exists for these crates.
 
 Unit expectations derive from the JS helpers; no recorded corpus
 exists for these crates.
+
+### Batch 19 (pure helpers, 2026-12-06)
+
+- `executors-chatgptWebTools` — `sse_chunk`,
+  `tool_completion_sse_chunks`, JSON rewrite of
+  `applyToolCallsToJsonResponse` (`chatgptWebTools.js:17,23,32,54`);
+  `<tool>` parsing stays in the already-ported `web-tools` crate.
+- `web-login` — web-login row filter/sort, existing-row match,
+  duplicate selection (`route.js:57,61,77`).
+- `audio-transcriptions` — `resolve_custom_model_transport`
+  lookup (`stt.js:28`).
+
+Unit expectations derive from the JS helpers; no recorded corpus
+exists for these crates.

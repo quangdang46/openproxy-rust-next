@@ -1,20 +1,34 @@
-//! The Rust port of `src/app/api/v1/audio/transcriptions/`.
-//!
-//! Every export stays JS-side (`js_only` in rust-anything.json): `OPTIONS`
-//! returns a CORS `Response` and `POST` is a thin wrapper delegating to
-//! `handleStt` (`src/sse/handlers/stt.js`) — provider dispatch, request
-//! parsing and response streaming are all IO-bound. The `Err` stubs below
-//! exist only so the generated bindings compile; `enable` must rewire both
-//! exports to the JS originals.
+//! Pure core ported from `src/sse/handlers/stt.js`
+//! (`resolveCustomModelTransport`'s lookup rule); the DB read and
+//! the STT handlers (multipart/network IO) stay JS.
 
 #![forbid(unsafe_code)]
 
-/// Port of `OPTIONS` (`src/app/api/v1/audio/transcriptions/route.js:6`).
-pub async fn options() -> Result<serde_json::Value, String> {
-    unimplemented!("port `OPTIONS` from src/app/api/v1/audio/transcriptions/route.js")
+use serde_json::Value;
+
+/// First custom model with `type === "stt"`, matching
+/// `providerAlias`/`id`, and a non-blank string `transport` →
+/// trimmed transport; else `null` (`stt.js:28`).
+pub fn resolve_custom_model_transport(custom_models: &[Value], provider: &str, model: &str) -> Option<String> {
+    custom_models.iter().find_map(|c| {
+        if c.get("type").and_then(Value::as_str) != Some("stt")
+            || c.get("providerAlias").and_then(Value::as_str) != Some(provider)
+            || c.get("id").and_then(Value::as_str) != Some(model)
+        {
+            return None;
+        }
+        let transport = c.get("transport").and_then(Value::as_str)?;
+        let trimmed = transport.trim();
+        if trimmed.is_empty() {
+            None
+        } else {
+            Some(trimmed.to_string())
+        }
+    })
 }
-/// Port of `POST` (`src/app/api/v1/audio/transcriptions/route.js:17`).
-pub async fn post(request: serde_json::Value) -> Result<serde_json::Value, String> {
+
+/// POST handler — IO; stays JS.
+pub async fn post(request: Value) -> Result<Value, String> {
     let _ = &request;
-    unimplemented!("port `POST` from src/app/api/v1/audio/transcriptions/route.js")
+    Err("js_only: POST audio transcription handler (multipart/network IO) stays JS".to_string())
 }

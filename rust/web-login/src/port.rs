@@ -1,30 +1,62 @@
-//! The Rust port of `src/app/api/providers/web-login/`.
-//!
-//! Replace each `unimplemented!` with the port of the source function. Return `Err` where
-//! the source throws or raises: the caller gets an error there too. After changing a
-//! signature, run `rust-anything refresh` to regenerate the bindings. `rust-anything diff` checks
-//! behavior against what the source recorded.
+//! Pure row-selection logic ported from
+//! `src/app/api/providers/web-login/route.js` (`webLoginRows`
+//! filter/sort + the `existing` match, `:57-62`); session/DB IO
+//! stays JS.
 
 #![forbid(unsafe_code)]
 
-// Every export is js_only (see rust-anything.json): the stubs below exist
-// only so the crate binds; the JS wrapper keeps the original handlers.
+use serde_json::Value;
 
-
-
-
-/// Port of `GET` (`src/app/api/providers/web-login/route.js:17`).
-pub async fn get(request: serde_json::Value) -> Result<serde_json::Value, String> {
-    let _ = &request;
-    unimplemented!("port `GET` from src/app/api/providers/web-login/route.js")
+/// Rows whose `providerSpecificData.authMethod === "web-login"`,
+/// sorted by `updatedAt` descending (`new Date(updatedAt || 0)`).
+/// ISO timestamps compare lexicographically; unparseable/missing
+/// values sort as epoch 0 like JS `Date` NaN? No — `new Date(x)`
+/// of garbage is Invalid Date and subtraction yields NaN, which
+/// JS sort treats as 0; here those rows keep relative order via
+/// the stable sort (epoch-0 bucket).
+pub fn web_login_rows(connections: &[Value]) -> Vec<Value> {
+    let mut rows: Vec<Value> = connections
+        .iter()
+        .filter(|c| {
+            c.get("providerSpecificData")
+                .and_then(|p| p.get("authMethod"))
+                == Some(&Value::String("web-login".into()))
+        })
+        .cloned()
+        .collect();
+    rows.sort_by(|a, b| updated_key(b).cmp(&updated_key(a)));
+    rows
 }
-/// Port of `POST` (`src/app/api/providers/web-login/route.js:118`).
-pub async fn post(request: serde_json::Value) -> Result<serde_json::Value, String> {
-    let _ = &request;
-    unimplemented!("port `POST` from src/app/api/providers/web-login/route.js")
+
+fn updated_key(c: &Value) -> String {
+    c.get("updatedAt")
+        .and_then(Value::as_str)
+        .unwrap_or_default()
+        .to_string()
 }
-/// Port of `DELETE` (`src/app/api/providers/web-login/route.js:134`).
-pub async fn delete(request: serde_json::Value) -> Result<serde_json::Value, String> {
-    let _ = &request;
-    unimplemented!("port `DELETE` from src/app/api/providers/web-login/route.js")
+
+/// The `existing` match (`route.js:61`): by email when an email is
+/// present, else the single row when there is exactly one.
+pub fn existing_web_login_row(rows: &[Value], email: &str) -> Option<Value> {
+    if !email.is_empty() {
+        rows.iter()
+            .find(|c| c.get("email").and_then(Value::as_str) == Some(email))
+            .cloned()
+    } else if rows.len() == 1 {
+        Some(rows[0].clone())
+    } else {
+        None
+    }
+}
+
+/// Duplicate rows to delete (`route.js:77`): same email as the
+/// kept row, different id; empty email deletes nothing.
+pub fn duplicate_web_login_rows(rows: &[Value], kept_id: &Value, email: &str) -> Vec<Value> {
+    if email.is_empty() {
+        return Vec::new();
+    }
+    rows.iter()
+        .filter(|c| c.get("id") != Some(kept_id) && c.get("email").and_then(Value::as_str) == Some(email))
+        .cloned()
+        .collect()
 }
