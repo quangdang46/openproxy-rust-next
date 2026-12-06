@@ -1,49 +1,20 @@
-//! JS bindings for `cli/src/cli/`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
-
-use napi_derive::napi;
+// Real-Rust port, migrated off the rust-anything scaffold. Pure
+// cores are ported for real in `port::`; IO stays JS (handlers
+// returning `js_only` are called out per helper).
+// `src/napi.rs` stays behind the non-default `napi-compat`
+// feature; `js-bridge` is a plain dependency.
 
 pub mod js;
 pub mod port;
 pub mod utf16;
+#[cfg(feature = "napi-compat")]
+mod napi;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
-}
+use serde_json::Value;
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
-}
-
-#[allow(dead_code)]
-async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -> napi::Result<T> {
-    use futures::FutureExt as _;
-    match std::panic::AssertUnwindSafe(f).catch_unwind().await {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
-}
-
-/// `startTerminalUI`.
-#[napi(js_name = "startTerminalUI")]
-pub async fn start_terminal_ui(port: f64) -> napi::Result<String> {
-    run_async(async move {
-        let out = port::start_terminal_ui(port).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
+/// ANSI palette (`terminalUI.js:8`).
+pub use port::colors;
+/// `renderHeader` (`terminalUI.js:21`).
+pub fn render_header(port: i64, keys: &Value, tunnel: &Value) -> String { port::render_header(port, keys, tunnel) }
+/// First-render placeholder (`terminalUI.js:59`).
+pub fn placeholder_header(port: i64) -> String { port::placeholder_header(port) }

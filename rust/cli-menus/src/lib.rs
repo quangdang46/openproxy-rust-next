@@ -1,94 +1,36 @@
-//! JS bindings for `cli/src/cli/menus/`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
-
-use napi_derive::napi;
+// Real-Rust port, migrated off the rust-anything scaffold. Pure
+// cores are ported for real in `port::`; IO stays JS (handlers
+// returning `js_only` are called out per helper).
+// `src/napi.rs` stays behind the non-default `napi-compat`
+// feature; `js-bridge` is a plain dependency.
 
 pub mod js;
 pub mod port;
 pub mod utf16;
+#[cfg(feature = "napi-compat")]
+mod napi;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
-}
+use serde_json::Value;
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
-}
-
-#[allow(dead_code)]
-async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -> napi::Result<T> {
-    use futures::FutureExt as _;
-    match std::panic::AssertUnwindSafe(f).catch_unwind().await {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
-}
-
-/// `showApiKeysMenu`.
-#[napi(js_name = "showApiKeysMenu")]
-pub async fn show_api_keys_menu(port: f64, breadcrumb: String) -> napi::Result<String> {
-    run_async(async move {
-        let breadcrumb = crate::js::from_json(&breadcrumb)?;
-        let out = port::show_api_keys_menu(port, breadcrumb).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `showCliToolsMenu`.
-#[napi(js_name = "showCliToolsMenu")]
-pub async fn show_cli_tools_menu(port: f64, breadcrumb: String) -> napi::Result<String> {
-    run_async(async move {
-        let breadcrumb = crate::js::from_json(&breadcrumb)?;
-        let out = port::show_cli_tools_menu(port, breadcrumb).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `showCombosMenu`.
-#[napi(js_name = "showCombosMenu")]
-pub async fn show_combos_menu(breadcrumb: String) -> napi::Result<String> {
-    run_async(async move {
-        let breadcrumb = crate::js::from_json(&breadcrumb)?;
-        let out = port::show_combos_menu(breadcrumb).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `showProvidersMenu`.
-#[napi(js_name = "showProvidersMenu")]
-pub async fn show_providers_menu(breadcrumb: String) -> napi::Result<String> {
-    run_async(async move {
-        let breadcrumb = crate::js::from_json(&breadcrumb)?;
-        let out = port::show_providers_menu(breadcrumb).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
-
-/// `showSettingsMenu`.
-#[napi(js_name = "showSettingsMenu")]
-pub async fn show_settings_menu(breadcrumb: String) -> napi::Result<String> {
-    run_async(async move {
-        let breadcrumb = crate::js::from_json(&breadcrumb)?;
-        let out = port::show_settings_menu(breadcrumb).await?;
-        crate::js::to_json(&out)
-    })
-    .await
-}
+/// ANSI colors (`providers.js:9`).
+pub use port::colors;
+/// `OAUTH_PROVIDERS` (`providers.js:147`).
+pub const OAUTH_PROVIDERS: &[(&str, &str)] = port::OAUTH_PROVIDERS;
+/// `APIKEY_PROVIDERS` (`providers.js:159`).
+pub const APIKEY_PROVIDERS: &[&str] = port::APIKEY_PROVIDERS;
+/// `PROVIDER_MODELS` (`providers.js:17`).
+pub const PROVIDER_MODELS: &[(&str, &[&str])] = port::PROVIDER_MODELS;
+/// `getAuthType` (`providers.js:169`).
+pub fn get_auth_type(provider_id: &str) -> &'static str { port::get_auth_type(provider_id) }
+/// Provider alias (`providers.js:270`).
+pub fn provider_alias(provider_id: &str) -> String { port::provider_alias(provider_id) }
+/// `countConnectionsByProvider` (`providers.js:178`).
+pub fn count_connections_by_provider(connections: &[Value]) -> Value { port::count_connections_by_provider(connections) }
+/// `buildProviderHeader` (`providers.js:269`).
+pub fn build_provider_header(provider_id: &str) -> String { port::build_provider_header(provider_id) }
+/// `formatModel` (`combos.js:12`).
+pub fn format_model(model: &Value) -> String { port::format_model(model) }
+/// `formatComboLabel` (`combos.js:200`).
+pub fn format_combo_label(combo: &Value) -> String { port::format_combo_label(combo) }
+/// `displayApiKeys` box (`apiKeys.js:14`).
+pub fn display_api_keys_box(keys: &[Value]) -> Vec<String> { port::display_api_keys_box(keys) }

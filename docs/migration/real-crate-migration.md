@@ -1235,3 +1235,37 @@ and non-product scaffold entries (`_rec-shims`, `js-bridge`,
 `*-oracle-tmp` crates). No evidenced pure subsets remain in the
 interactive/process crates — further conversion needs an owner
 decision on the IO boundary, not stub relabelling.
+
+### Batch 25 (pure cores continued, 2026-12-06)
+
+The last two product crates converted:
+
+- `cli-terminal-ui`: `renderHeader` text shaping (strict
+  `tunnel.enabled === true` gate, endpoint/tunnel/key lines with
+  the exact ANSI palette) + first-render placeholder; SWR
+  cache/refresh and the menu loop stay JS.
+- `cli-menus`: static tables ported verbatim from
+  `providers.js` (`OAUTH_PROVIDERS`, `APIKEY_PROVIDERS`,
+  `PROVIDER_MODELS` — 15 aliases / 89 model ids, extracted
+  programmatically from the JS source), `getAuthType`,
+  `provider_alias`, `countConnectionsByProvider`
+  (`provider || providerId`), `buildProviderHeader` (first-5
+  models + `(+N more)`), `formatModel` / `formatComboLabel`
+  (40-char truncation) from `combos.js`, and the
+  `displayApiKeys` box text from `apiKeys.js` over
+  already-formatted fields (masking/date helpers already live
+  in `rust/cli-utils`). The five interactive menu loops stay JS.
+
+Final pass: 2 crates green (6 tests). One mechanical fix: the
+generated doc header lost its `//!` prefixes on continuation
+lines. Count at this point: 333 of 350 `rust/` crates carry the
+`napi-compat` real-crate marker. The remaining 17 entries are
+all non-product scaffold with no product surface to convert:
+`_rec-shims`, `js-bridge` (shared dependency), `openai-types`
+(shared types), `openai-to-kiro` (recording leftovers only, no
+`src/`), and three `*-oracle-tmp` crates whose oracle scripts
+stage the pure cores already ported into their real crates
+(`executors-minimax-code`, `deepseek-web`, `executors-*`).
+Every product crate under `rust/` is now real: typed Rust API
+by default, generated bindings behind `napi-compat`, IO-bound
+handlers explicitly `js_only`.
