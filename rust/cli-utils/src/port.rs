@@ -134,11 +134,15 @@ fn js_repeat(unit: &str, count: f64) -> Result<String, String> {
         return Ok(String::new());
     }
     if count < 0.0 || count.is_infinite() {
-        return Err("RangeError: Invalid count value".to_string());
+        return Err(format!(
+            "RangeError: Invalid count value: {}",
+            crate::js::number_to_string(count)
+        ));
     }
     let n = count.trunc() as u64;
     if n > 0x3FFF_FFFF {
-        return Err("RangeError: Invalid count value".to_string());
+        // Past V8's max string length the error changes (see fn doc).
+        return Err("RangeError: Invalid string length".to_string());
     }
     let mut out = String::with_capacity(unit.len() * n as usize);
     for _ in 0..n {
@@ -1212,7 +1216,20 @@ pub async fn select_menu(
 /// `path.join(dataDir, "launcher.pid")` — platform path semantics.
 pub fn get_pid_file_path(data_dir: serde_json::Value) -> Result<serde_json::Value, String> {
     let Some(dir) = js_string_arg(&data_dir) else {
-        return Err("TypeError: path must be of type string".to_string());
+        // Node `path.join` ERR_INVALID_ARG_TYPE shape (corpus-pinned).
+        let received = match &data_dir {
+            Value::Number(n) => format!(
+                "type number ({})",
+                crate::js::number_to_string(n.as_f64().unwrap_or(f64::NAN))
+            ),
+            Value::Bool(b) => format!("type boolean ({b})"),
+            Value::Array(_) => "an instance of Array".to_string(),
+            Value::Null => "null".to_string(),
+            _ => "an instance of Object".to_string(),
+        };
+        return Err(format!(
+            "TypeError: The \"path\" argument must be of type string. Received {received}"
+        ));
     };
     for part in [&dir, "launcher.pid"] {
         if part.contains('\0') {

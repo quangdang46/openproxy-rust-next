@@ -1471,13 +1471,15 @@ pub fn normalize_gemini_contents(
     let fr_last = is_gemini4_model(model.as_ref());
     let mut out: Vec<Value> = Vec::new();
 
-    // `for (const c of contents || [])` — falsy → empty; non-iterable throws.
+    // `for (const c of contents || [])` — falsy → empty; non-iterable
+    // throws the V8 source-text error for this exact loop expression
+    // (`js/9router/open-sse/translator/formats/gemini.js:568`).
     let items = if js_truthy(&contents) {
         match &contents {
             Value::Array(a) => a.clone(),
             Value::String(s) => s.chars().map(|c| Value::String(c.to_string())).collect(),
             _ => {
-                return Err("TypeError: (intermediate value) is not iterable".to_string());
+                return Err("TypeError: (contents || []) is not iterable".to_string());
             }
         }
     } else {

@@ -715,7 +715,10 @@ pub fn resolve_hermes_home(profile: Value, root: Value) -> Result<Value, String>
     let profiles_root = path_resolve1(&path_join(&[base_str, "profiles".to_string()]))?;
     let dir = path_resolve1(&path_join(&[profiles_root.clone(), name.clone()]))?;
 
-    if dir != profiles_root && !dir.starts_with(&format!("{profiles_root}{}", js_sep())) {
+    // `win32_normalize` always joins with '\\', so the prefix check must
+    // use '\\' — `js_sep()` is '/' on POSIX and would reject every
+    // in-root profile there.
+    if dir != profiles_root && !dir.starts_with(&format!("{profiles_root}\\")) {
         return Err("Invalid Hermes profile path".to_string());
     }
 

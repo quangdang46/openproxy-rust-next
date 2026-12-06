@@ -829,6 +829,10 @@ Crates converted to the real-API pattern (hybrid: typed API default +
 - `systemone-core` — **real** (1 export). `build_systemone_url(&Value, &Value)` delegates to graduated `port::`; 89-case corpus replay.
 - `oauth-credential-manager` — **real** (6 exports). Typed wrappers delegate to graduated `port::`; 734-case corpus replay.
 
+- `gemini-format` — **real** (6 exports). Typed wrappers delegate to graduated `port::` (js-bridge plain dep; wire/napi behind `napi-compat`); 368-case corpus replay.
+- `cli-utils` — **real** (13 exports covered; clipboard/pid/port helpers stay `js_only` stubs inside `port::` itself). Stdout `show_*` wrappers return printed text; 2056-case corpus replay (undefined-return rows compared as `Ok`).
+- `hermes-settings` — **real** (26 exports). Typed wrappers delegate to graduated `port::`; 1718-case corpus replay.
+
 ## 7. Risks / open questions
 
 - **JS call sites**: every migrated crate's `index.cjs` is `require`d by a
