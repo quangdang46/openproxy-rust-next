@@ -847,6 +847,10 @@ Crates converted to the real-API pattern (hybrid: typed API default +
 - `version-route` — **real (pure subset)**. `compare_versions(&str, &str)` ports `route.js:33`; the npm-fetch `GET` handler stays JS (`js_only`). Unit tests derived from the JS original.
 - `muse-web-prompt` — **real**. `message_turns(&Value)` / `flatten_messages(&Value)` delegate to the graduated 728-line `port::`; smoke unit tests (no corpus exists).
 
+- `mitm-dns` — **real (pure subset)**. `tool_hosts()` ports the `TOOL_HOSTS` table (`mitmToolHosts.js:5`); all fs/process helpers stay JS (`js_only`).
+- `provider-node-detail` — **real (pure subset)**. `sanitize_provider_node_base_url(String, String)` ports `route.js:33-49`; PUT/DELETE persistence stays JS (`js_only`).
+- `omp-settings` — **real (pure subset)**. `has_9_router_in_yml(String)` / `build_omp_provider_yaml(String, String)` port `route.js:47,53`; GET/POST/DELETE handlers stay JS (`js_only`).
+
 ## 7. Risks / open questions
 
 - **JS call sites**: every migrated crate's `index.cjs` is `require`d by a
