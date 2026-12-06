@@ -1,58 +1,39 @@
-//! JS bindings for `src/app/api/oauth/xiaomi-mimo/login/start/`: generated from the signatures in `port.rs` by rust-anything.
-//! Regenerate with `rust-anything refresh` after changing them.
-
-use napi_derive::napi;
+// Real-Rust port, migrated off the rust-anything scaffold. Pure
+// cores are ported for real in `port::`; IO stays JS (handlers
+// returning `js_only` are called out per helper).
+// `src/napi.rs` stays behind the non-default `napi-compat`
+// feature; `js-bridge` is a plain dependency.
 
 pub mod js;
 pub mod port;
 pub mod utf16;
+#[cfg(feature = "napi-compat")]
+mod napi;
 
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| (*s).to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_else(|| "unknown panic".into())
-}
+use serde_json::Value;
 
-#[allow(dead_code)]
-fn run<T>(f: impl FnOnce() -> Result<T, String>) -> napi::Result<T> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
-}
-
-#[allow(dead_code)]
-async fn run_async<T>(f: impl std::future::Future<Output = Result<T, String>>) -> napi::Result<T> {
-    use futures::FutureExt as _;
-    match std::panic::AssertUnwindSafe(f).catch_unwind().await {
-        Ok(result) => result.map_err(napi::Error::from_reason),
-        Err(payload) => Err(napi::Error::from_reason(format!(
-            "Rust panic: {}",
-            panic_message(&*payload)
-        ))),
-    }
-}
-
-/// `POST`.
-#[napi(js_name = "POST")]
-pub async fn post(request: String) -> napi::Result<String> {
-    run_async(async move {
-        let request = crate::js::from_json(&request)?;
-        let mut stdout = String::new();
-        let (ret, error): (serde_json::Value, Option<String>) =
-            match port::post(request, &mut stdout).await {
-                Ok(out) => (serde_json::to_value(&out).map_err(|e| e.to_string())?, None),
-                Err(e) => (crate::js::undefined(), Some(e)),
-            };
-        let after = serde_json::Map::new();
-        crate::js::to_json(
-            &serde_json::json!({ "ret": ret, "after": after, "error": error, "stdout": stdout }),
-        )
-    })
-    .await
-}
+/// UA strings (`route.js:19`).
+pub const API_UA: &str = port::API_UA;
+pub const SSO_UA: &str = port::SSO_UA;
+/// Local proxy ports (`route.js:22`).
+pub const LOCAL_PROXY_PORTS: &[i64] = port::LOCAL_PROXY_PORTS;
+/// `SESSION_TTL_MS` (`mimoLoginSession.js:23`).
+pub const SESSION_TTL_MS: i64 = port::SESSION_TTL_MS;
+/// `SESSION_COOKIE` (`mimoLoginSession.js:22`).
+pub const SESSION_COOKIE: &str = port::SESSION_COOKIE;
+/// Region selection (`route.js:73`).
+pub fn select_region(body_region: Option<&str>) -> String { port::select_region(body_region) }
+/// Egress selection (`route.js:87`).
+pub fn select_egress(region: &str, probed: Option<&str>) -> (Option<String>, &'static str) { port::select_egress(region, probed) }
+/// Egress log masking (`route.js:125`).
+pub fn mask_egress(egress: Option<&str>) -> String { port::mask_egress(egress) }
+/// Hop-1 502 (`route.js:100`).
+pub fn unexpected_me_body(status: i64) -> (u16, Value) { port::unexpected_me_body(status) }
+/// Hop-2 502 (`route.js:111`).
+pub fn unexpected_login_body(status: i64) -> (u16, Value) { port::unexpected_login_body(status) }
+/// Success body (`route.js:128`).
+pub fn success_body(state: &str, page_url: &str, region: &str) -> Value { port::success_body(state, page_url, region) }
+/// Cookie options (`route.js:129`).
+pub fn session_cookie_options() -> Value { port::session_cookie_options() }
+/// Catch body (`route.js:138`).
+pub fn error_body(message: Option<&str>) -> (u16, Value) { port::error_body(message) }

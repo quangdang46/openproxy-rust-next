@@ -1,21 +1,45 @@
-//! The Rust port of `src/app/api/tunnel/tailscale-check/`.
-//!
-//! Replace each `unimplemented!` with the port of the source function. Return `Err` where
-//! the source throws or raises: the caller gets an error there too. After changing a
-//! signature, run `rust-anything refresh` to regenerate the bindings. `rust-anything diff` checks
-//! behavior against what the source recorded.
-
-//!
-//! Every export in this unit is `js_only` (see rust-anything.json): Next.js
-//! route handlers doing fs/db/child_process IO and returning `NextResponse`
-//! are not portable via the JSON-value bridge (ADR-0003). The `Err` stubs
-//! below exist only so the generated bindings compile; `enable` rewires the
-//! JS originals.
+//! Pure cores ported from
+//! `src/app/api/tunnel/tailscale-check/route.js` (probe constants
+//! + GET response shaping); exec probes and password-cache reads
+//! stay JS.
 
 #![forbid(unsafe_code)]
 
+use serde_json::{json, Value};
 
-/// Port of `GET` (`src/app/api/tunnel/tailscale-check/route.js:37`).
-pub async fn get() -> Result<serde_json::Value, String> {
-    unimplemented!("port `GET` from src/app/api/tunnel/tailscale-check/route.js")
+/// `PROBE_TIMEOUT_MS` (`route.js:10`).
+pub const PROBE_TIMEOUT_MS: i64 = 1500;
+
+/// GET response body (`route.js:50`): `daemonRunning` is the OR
+/// of the two daemon probes; `loggedIn` only when running.
+pub fn status_body(
+    installed: bool,
+    brew_available: bool,
+    custom_daemon_running: bool,
+    system_daemon_running: bool,
+    logged_in_probe: bool,
+    platform: &str,
+    has_cached_password: bool,
+) -> Value {
+    let daemon_running = custom_daemon_running || system_daemon_running;
+    json!({
+        "installed": installed,
+        "loggedIn": daemon_running && logged_in_probe,
+        "platform": platform,
+        "brewAvailable": brew_available,
+        "daemonRunning": daemon_running,
+        "customDaemonRunning": custom_daemon_running,
+        "systemDaemonRunning": system_daemon_running,
+        "hasCachedPassword": has_cached_password,
+    })
+}
+
+/// Catch body (`route.js:52`).
+pub fn error_body(message: &str) -> (u16, Value) {
+    (500, json!({"error": message}))
+}
+
+/// GET handler — IO; stays JS.
+pub async fn get() -> Result<Value, String> {
+    Err("js_only: GET route handler (probe IO) stays JS".to_string())
 }

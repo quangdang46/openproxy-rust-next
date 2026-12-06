@@ -1155,3 +1155,49 @@ probes, vercel deploy polling) plus non-product scaffold entries
 (`_rec-shims`, `js-bridge`, `openai-types`, three `*-oracle-tmp`
 crates); converting more needs deeper IO-boundary extraction or
 an owner decision — not stub relabelling.
+
+### Batch 23 (pure cores continued, 2026-12-06)
+
+Eleven more crates converted on the same pattern (pure cores
+ported from JS handler/helper bodies; IO stays JS):
+
+- MITM: `api-antigravity-mitm-alias` (PUT validation incl. the
+  `typeof null === "object"` gate quirk, DNS-enable gate verdict,
+  trim-mapping filter), `antigravity-mitm`
+  (`normalizeMitmRouterBaseUrlInput`, sudo/privilege verdicts over
+  explicit probes, GET status shaping, POST/PATCH error bodies).
+- Xiaomi login start: `api-oauth-xiaomi-mimo-login-start` (region
+  allowlist selection, CN-direct/egress selection, credential
+  masking for logs, 502 hop bodies, session-cookie options).
+- MCP probe: `cowork-mcp-tools` (JSON-RPC payloads/headers,
+  401/403 verdicts, strict-`id === 2` SSE result extraction,
+  tools mapping, timeout catch body).
+- Vercel relay deploy: `vercel-deploy` (token/project validation
+  with injected `Date.now()` base36 fallback, deploy payload with
+  the relay function source embedded verbatim, poll verdicts).
+- Tailscale: `tailscale-check` (response shaping: OR-ed daemon
+  probes, login only when running), `tailscale` (`HEALTH_CHECK`
+  constants, `funnel status --json` running verdict, install SSE
+  framing + wrong-password message mapping; all exec IO stays JS).
+- Engines: `deepseek-web` (typed surface over the already-ported
+  `rust/deepseek-stream-format` crate — the live JS delegates
+  there — plus `js_only` PoW stub), `executors-minimax-code`
+  (`classifyQuotaResponse` decision core from
+  `minimax-code.js` / `oracle.mjs`, incl. CJK quota markers and
+  the `??` message pick), `stream` + `stream-handler` (SSE header
+  sets, `[DONE]` frame, mode/timeout constants, status-line
+  shaping; stream factories stay JS).
+
+Final pass: 11 crates green (24 tests). Fixes from the log:
+missing `}` in the mimo hop-2 body, missing `PollVerdict`
+re-export, and the `deepseek-stream-format-rs` extern-crate name
+(dep key + stale lock). Count at this point: 325 of 350 `rust/`
+crates carry the `napi-compat` real-crate marker. The remaining
+25 are stream/process/network IO-bound (provider pipelines,
+tunnel enable/disable/install process control, CLI menus /
+terminal UI / HTTP client, mimo login-start probe loop) plus
+non-product scaffold entries (`_rec-shims`, `js-bridge`,
+`openai-types`, `openai-to-kiro` recording leftovers, three
+`*-oracle-tmp` crates); converting more needs deeper
+IO-boundary extraction or an owner decision — not stub
+relabelling.
