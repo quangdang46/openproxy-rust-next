@@ -1,20 +1,27 @@
-//! The Rust port of `src/app/api/v1/videos/edits/`.
-//!
-//! Replace each `unimplemented!` with the port of the source function. Return `Err` where
-//! the source throws or raises: the caller gets an error there too. After changing a
-//! signature, run `rust-anything refresh` to regenerate the bindings. `rust-anything diff` checks
-//! behavior against what the source recorded.
+//! Pure core ported from
+//! `src/app/api/v1/videos/edits/route.js` (OPTIONS CORS headers);
+//! POST delegates to the video pipeline — provider IO stays JS.
 
 #![forbid(unsafe_code)]
 
+use serde_json::{json, Value};
 
-
-/// Port of `OPTIONS` (`src/app/api/v1/videos/edits/route.js:3`).
-pub async fn options() -> Result<serde_json::Value, String> {
-    unimplemented!("port `OPTIONS` from src/app/api/v1/videos/edits/route.js")
+/// CORS headers (`route.js:6-8`).
+pub fn cors_headers() -> Value {
+    json!({
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "POST, OPTIONS",
+        "Access-Control-Allow-Headers": "*",
+    })
 }
-/// Port of `POST` (`src/app/api/v1/videos/edits/route.js:14`).
-pub async fn post(request: serde_json::Value) -> Result<serde_json::Value, String> {
+
+/// OPTIONS handler — stays JS.
+pub async fn options() -> Result<Value, String> {
+    Err("js_only: OPTIONS route handler stays JS".to_string())
+}
+
+/// POST handler — IO; stays JS.
+pub async fn post(request: Value) -> Result<Value, String> {
     let _ = &request;
-    unimplemented!("port `POST` from src/app/api/v1/videos/edits/route.js")
+    Err("js_only: POST route handler (video edit IO) stays JS".to_string())
 }

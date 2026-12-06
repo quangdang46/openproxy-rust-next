@@ -1076,3 +1076,40 @@ validation and `tts-voices` status selection; integral-float
 normalisation for minimax `contextLength`; mechanical compile
 fixes only elsewhere (lifetimes, missing wrapper export,
 i32-overflow test literals, test call signatures).
+
+### Batch 21 (pure cores continued, 2026-12-06)
+
+Sixteen more crates converted on the same pattern (pure cores
+ported from JS handler/helper bodies; IO stays JS via parameters
++ `js_only` stubs). All 16 pass their `tests/unit.rs`:
+
+- `api-kiro-social-exchange` (input validation with JS truthiness,
+  DB payload shaping with capitalised provider label, success body)
+- `social-authorize` (provider guard)
+- `api-shutdown` (production ban + Bearer secret gate)
+- `proxy-test` (probe input passthrough, failure/catch shaping)
+- `tunnel-status` (3s cache TTL verdict, `{...probes, download}` body)
+- `version-update` (production-only gate + bodies)
+- `saml-start` (`getSamlBaseUrl` over explicit settings/env/forwarded
+  inputs, trailing-slash trim, redirects, `saml_state` cookie options;
+  `isSamlConfigured` already lives in `rust/lib-auth`)
+- `api-auth-oidc-start` (`getPublicOrigin` analogue, cookie options,
+  start-cookie names, redirects; `buildOidcAuthorizationUrl` already
+  in `rust/lib-auth`)
+- `responses-compact` (`_compact` flagging + CORS)
+- `console-logs-stream` (SSE init/line/lines/clear framing)
+- `usage-stream` (quick-stats overlay + SSE framing/ping)
+- `hermes-profiles` (`PROFILE_NAME_RE`, `IDENTITY_FILES` set used by
+  the already-ported `hermes-settings` helpers, error body)
+- `video-generations`, `videos-extensions`, `api-v1-videos-edits`,
+  `api-v1-search` (OPTIONS CORS header sets; POST stays JS)
+
+Final pass: 16 crates green (27 tests), first run, no fixes
+needed. Count at this point: 298 of 350 `rust/` crates carry the
+`napi-compat` real-crate marker. The remaining ~52 are mostly
+stream/process/network IO-bound (provider pipelines, tunnel/pxpipe
+process control, mitm, CLI menus, OAuth login probes) plus
+non-product scaffold entries (`_rec-shims`, `js-bridge`,
+`openai-types`, `*-oracle-tmp`); further conversion needs either
+deeper handler-core extraction or an owner decision on the
+IO boundary — not stub relabelling.

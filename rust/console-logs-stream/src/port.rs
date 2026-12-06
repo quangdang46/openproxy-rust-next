@@ -1,19 +1,44 @@
-//! The Rust port of `src/app/api/translator/console-logs/stream/`.
-//!
-//! Every export is a Next.js route handler bound to request/Response objects and
-//! IO (fs, SQLite, child_process, network, streams). All of them stay JS-side —
-//! see `js_only` in `rust-anything.json`. The stubs below exist only so the
-//! generated bindings compile; callers must not reach them (the JS wrapper
-//! keeps the original handlers for these exports).
-//!
-//! `rust-anything record` cannot import this module: `next/server` is
-//! unresolvable under plain Node (ERR_MODULE_NOT_FOUND), so no cases can be
-//! recorded and `gate` cannot pass. That is expected for route-glue units.
+//! Pure SSE framing ported from
+//! `src/app/api/translator/console-logs/stream/route.js`
+//! (`data: {json}\n\n` envelopes); emitter/stream plumbing stays JS.
 
 #![forbid(unsafe_code)]
 
-/// Port of `GET` (`src/app/api/translator/console-logs/stream/route.js:7`).
-pub async fn get(request: serde_json::Value) -> Result<serde_json::Value, String> {
+use serde_json::{json, Value};
+
+/// Init envelope, only when buffered logs are non-empty
+/// (`route.js:27-29`): `None` → nothing enqueued.
+pub fn init_frame(buffered: &[Value]) -> Option<String> {
+    if buffered.is_empty() {
+        return None;
+    }
+    Some(format!("data: {}\n\n", compact(&json!({"type": "init", "logs": buffered}))))
+}
+
+/// Single-line frame (`route.js:34`).
+pub fn line_frame(line: &str) -> String {
+    format!("data: {}\n\n", compact(&json!({"type": "line", "line": line})))
+}
+
+/// Batch frame, skipped for empty/non-array input (`route.js:41`).
+pub fn lines_frame(lines: &Value) -> Option<String> {
+    match lines.as_array() {
+        Some(a) if !a.is_empty() => Some(format!("data: {}\n\n", compact(&json!({"type": "lines", "lines": a})))),
+        _ => None,
+    }
+}
+
+/// Clear frame (`route.js:50`).
+pub fn clear_frame() -> String {
+    format!("data: {}\n\n", compact(&json!({"type": "clear"})))
+}
+
+fn compact(v: &Value) -> String {
+    serde_json::to_string(v).unwrap_or_else(|_| "null".to_string())
+}
+
+/// GET handler — IO; stays JS.
+pub async fn get(request: Value) -> Result<Value, String> {
     let _ = &request;
-    unimplemented!("port `GET` from src/app/api/translator/console-logs/stream/route.js")
+    Err("js_only: GET route handler (stream IO) stays JS".to_string())
 }

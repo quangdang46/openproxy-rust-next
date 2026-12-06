@@ -1,21 +1,52 @@
-//! The Rust port of `src/app/api/settings/proxy-test/`.
-//!
-//! `POST` stays JS-side (`js_only` in rust-anything.json): it is a Next.js
-//! route handler that parses the request JSON and awaits
-//! `testProxyUrl()` (`@/lib/network/proxyTest` — real network probe with
-//! timeout) then builds a `NextResponse` — all IO-bound. There are no
-//! portable pure exports in this unit.
-//!
-//! `record` cannot execute the original: `route.js` imports
-//! `next/server`; `next/server` is not resolvable by plain Node
-//! (Next 16 dropped that export-map entry), so the module cannot be
-//! imported outside the Next bundler.
+//! Pure cores ported from
+//! `src/app/api/settings/proxy-test/route.js` (request shaping +
+//! result/error response shaping); the probe itself stays JS.
 
 #![forbid(unsafe_code)]
 
+use serde_json::{json, Value};
 
-/// Port of `POST` (`src/app/api/settings/proxy-test/route.js:4`).
-pub async fn post(request: serde_json::Value) -> Result<serde_json::Value, String> {
+/// Probe input (`route.js:8-12`): the three fields pass through
+/// under exactly these keys (absent → null).
+pub fn probe_input(body: &Value) -> Value {
+    json!({
+        "proxyUrl": body.get("proxyUrl").cloned().unwrap_or(Value::Null),
+        "testUrl": body.get("testUrl").cloned().unwrap_or(Value::Null),
+        "timeoutMs": body.get("timeoutMs").cloned().unwrap_or(Value::Null),
+    })
+}
+
+/// Failure shaping (`route.js:17-20`): status is the numeric
+/// result status else 500; error falls back to `"Proxy test failed"`.
+pub fn failure_body(result: &Value) -> (u16, Value) {
+    let status = result
+        .get("status")
+        .and_then(Value::as_u64)
+        .map(|n| n as u16)
+        .unwrap_or(500);
+    let error = result
+        .get("error")
+        .and_then(Value::as_str)
+        .filter(|s| !s.is_empty())
+        .unwrap_or("Proxy test failed");
+    (status, json!({"ok": false, "error": error}))
+}
+
+/// Catch shaping (`route.js:22-24`): `AbortError` → timeout text.
+pub fn catch_body(name: Option<&str>, message: Option<&str>) -> Value {
+    let error = if name == Some("AbortError") {
+        "Proxy test timed out".to_string()
+    } else {
+        match message {
+            Some(m) if !m.is_empty() => m.to_string(),
+            _ => "Proxy test failed".to_string(),
+        }
+    };
+    json!({"ok": false, "error": error})
+}
+
+/// POST handler — IO; stays JS.
+pub async fn post(request: Value) -> Result<Value, String> {
     let _ = &request;
-    unimplemented!("port `POST` from src/app/api/settings/proxy-test/route.js")
+    Err("js_only: POST route handler (network probe) stays JS".to_string())
 }

@@ -1,20 +1,21 @@
-//! The Rust port of `src/app/api/oauth/kiro/social-authorize/`.
-//!
-//! Replace each `unimplemented!` with the port of the source function. Return `Err` where
-//! the source throws or raises: the caller gets an error there too. After changing a
-//! signature, run `rust-anything refresh` to regenerate the bindings. `rust-anything diff` checks
-//! behavior against what the source recorded.
+//! Pure validation ported from
+//! `src/app/api/oauth/kiro/social-authorize/route.js`; PKCE
+//! generation and URL building (`KiroService`) stay JS.
 
 #![forbid(unsafe_code)]
 
+use serde_json::{json, Value};
 
-/// Port of `GET` (`src/app/api/oauth/kiro/social-authorize/route.js:10`).
-///
-/// The original prints: write what it prints to `stdout`, which the caller then prints. `record` keeps the arguments after each call and the output; `diff` compares both.
-pub async fn get(
-    request: serde_json::Value,
-    stdout: &mut String,
-) -> Result<serde_json::Value, String> {
-    let _ = (&request, &stdout);
-    unimplemented!("port `GET` from src/app/api/oauth/kiro/social-authorize/route.js")
+/// Provider guard (`route.js:16-21`): `"google"`/`"github"` only.
+pub fn validate_provider(provider: Option<&str>) -> Result<String, Value> {
+    match provider {
+        Some("google") | Some("github") => Ok(provider.unwrap().to_string()),
+        _ => Err(json!({"error": "Invalid provider. Use 'google' or 'github'", "status": 400})),
+    }
+}
+
+/// GET handler — IO; stays JS.
+pub async fn get(request: Value) -> Result<Value, String> {
+    let _ = &request;
+    Err("js_only: GET route handler (PKCE + URL IO) stays JS".to_string())
 }

@@ -1,23 +1,28 @@
-//! The Rust port of `src/app/api/v1/videos/generations/`.
-//!
-//! Both exports stay JS-side (`js_only` in rust-anything.json): `OPTIONS`
-//! returns a `Response` with CORS headers (a Response object cannot cross
-//! the JSON wire), and `POST` delegates to `handleVideoCreate` — a Next.js
-//! route handler doing DB/provider IO. There is no portable surface. The
-//! bindings below exist only so the generated `lib.rs` compiles; they are
-//! never reached because `index.cjs` re-exports the JS originals for
-//! js_only exports at enable time.
+//! Pure core ported from
+//! `src/app/api/v1/videos/generations/route.js` (OPTIONS CORS
+//! headers); POST delegates to `handleVideoCreate` — provider IO
+//! stays JS.
 
 #![forbid(unsafe_code)]
 
+use serde_json::{json, Value};
 
-
-/// Port of `OPTIONS` (`src/app/api/v1/videos/generations/route.js:3`).
-pub async fn options() -> Result<serde_json::Value, String> {
-    unimplemented!("port `OPTIONS` from src/app/api/v1/videos/generations/route.js")
+/// CORS headers (`route.js:6-8`).
+pub fn cors_headers() -> Value {
+    json!({
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "POST, OPTIONS",
+        "Access-Control-Allow-Headers": "*",
+    })
 }
-/// Port of `POST` (`src/app/api/v1/videos/generations/route.js:14`).
-pub async fn post(request: serde_json::Value) -> Result<serde_json::Value, String> {
+
+/// OPTIONS handler — stays JS.
+pub async fn options() -> Result<Value, String> {
+    Err("js_only: OPTIONS route handler stays JS".to_string())
+}
+
+/// POST handler — IO; stays JS.
+pub async fn post(request: Value) -> Result<Value, String> {
     let _ = &request;
-    unimplemented!("port `POST` from src/app/api/v1/videos/generations/route.js")
+    Err("js_only: POST route handler (video create IO) stays JS".to_string())
 }
