@@ -1030,3 +1030,17 @@ exists for these crates.
 
 Unit expectations derive from the JS helpers; no recorded corpus
 exists for these crates.
+
+### Remaining scaffold audit (2026-12-06, after batch 19)
+
+After batches 10-19 converted every evidenced pure helper, a full
+rescan of the ~120 remaining scaffold crates (JS source helpers
+vs `port.rs` citations) found no remaining pure function: what is
+left is Next.js route handlers and process/network/fs/stream/
+clock IO (`tailscale`, `tunnel-*`, `stream`, `stream-handler`,
+`debug-log`, pxpipe/headroom process control, DB-backed
+usage/settings routes, OAuth exchange flows). Those crates stay
+scaffold/`js_only` until the owner decides the IO boundary for
+the clean-Rust end state; relabelling them "real" without ports
+would be dishonest. Count at this point: 230 of 350 `rust/`
+crates carry the `napi-compat` real-crate marker.
